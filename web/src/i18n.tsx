@@ -366,6 +366,21 @@ const zh = {
   "Coordinate frame": "坐标系",
   "+{{count}} more": "另有 {{count}} 个",
   "{{scope}} scope": "{{scope}}范围",
+  "Natural-language exposition": "自然语言表述",
+  "From premises to result, with the conditions that make the formal statement hold. Full content appears only when the latest Lean kernel verification succeeded.": "从头到尾展示前提假设、推导过程、结果与条件；只有最新 Lean 内核验证成功时才完整显示。",
+  "Premises": "前提假设",
+  "Derivation process": "推导过程",
+  "Result": "结果",
+  "Conditions": "条件",
+  "Difference from the original": "与原文的区别",
+  "Verified theorem": "已验证定理",
+  "Narrative provenance": "表述来源",
+  "This prose explains the verified statement; it is not itself a proof or semantic approval.": "这段文字解释已验证的形式陈述，本身不是证明，也不等同于语义认可。",
+  "The latest Lean verification did not pass, so the full exposition is hidden.": "最新 Lean 验证未通过，因此完整表述已隐藏。",
+  "No Lean verification is available for this equation, so the full exposition is hidden.": "该公式尚无 Lean 验证，因此完整表述已隐藏。",
+  "Lean verification passed, but no curated natural-language exposition has been recorded.": "Lean 验证已通过，但尚未记录人工整理的自然语言表述。",
+  "Only content backed by a successful latest Lean verification is shown. A future LLM revision must also pass Lean verification and state its difference from the source before it is shown here.": "此处只显示有最新 Lean 验证成功作为依据的内容。未来若有 LLM 修订版本，它也必须先通过 Lean 验证，并说明与原文的差异，才会显示在这里。",
+  "No Lean-verified LLM revision is recorded for this equation.": "该公式尚无经 Lean 验证的 LLM 修订版本。",
 } as const;
 
 type MessageKey = keyof typeof zh;

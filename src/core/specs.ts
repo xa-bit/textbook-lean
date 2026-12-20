@@ -10,7 +10,7 @@ import type {
   EquationCategory,
   SymbolRecord,
 } from "./schemas.js";
-import { SCHEMA_VERSION } from "./schemas.js";
+import { NarrativeContentSchema, SCHEMA_VERSION } from "./schemas.js";
 import { nowIso, portableId, sha256 } from "./ids.js";
 
 const Provenance = z.enum(["explicit", "reconstructed", "inferred", "ambiguous"]);
@@ -104,6 +104,7 @@ const FormalizationFixtureSchema = z.object({
   }),
   lean: LeanFixtureSchema,
   semantic: SemanticFixtureSchema,
+  narrative: NarrativeContentSchema.optional(),
   provisional: z.boolean().default(false),
 });
 
@@ -401,7 +402,7 @@ export function applyFormalizationFile(
   equations: Equation[],
   file: FormalizationFile,
   sourceFile: string,
-): { derivations: number; symbols: number; assumptions: number; annotations: number } {
+): { derivations: number; symbols: number; assumptions: number; annotations: number; narratives: number } {
   const now = nowIso();
   const targetEquationByNumber = new Map(equations
     .filter((equation) => equation.source.equationNumber)
@@ -415,6 +416,7 @@ export function applyFormalizationFile(
 
   let symbolCount = 0;
   let assumptionCount = 0;
+  let narrativeCount = 0;
 
   db.transaction(() => {
     for (const annotation of file.annotations) {
@@ -617,6 +619,20 @@ export function applyFormalizationFile(
         sha256(JSON.stringify(fixture)),
       );
 
+      if (fixture.narrative) {
+        db.run(
+          `INSERT OR REPLACE INTO equation_narratives(
+            equation_id, content_json, provenance, model, prompt_version, input_hash, created_at
+          ) VALUES (?, ?, ?, NULL, NULL, ?, ?)`,
+          target.id,
+          JSON.stringify(fixture.narrative),
+          "curated_fixture",
+          sha256(JSON.stringify(fixture.narrative)),
+          now,
+        );
+        narrativeCount += 1;
+      }
+
       db.run(
         `UPDATE equations SET category = ?, formalization_status = 'derivation_reconstructed',
            semantic_status = 'not_started', derivation_id = ?, not_formalized_reason = NULL,
@@ -644,6 +660,7 @@ export function applyFormalizationFile(
     symbols: symbolCount,
     assumptions: assumptionCount,
     annotations: file.annotations.length,
+    narratives: narrativeCount,
   };
 }
 

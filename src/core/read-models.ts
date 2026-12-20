@@ -1,4 +1,5 @@
 import type { TextbookDb } from "./db.js";
+import type { NarrativeContent } from "./schemas.js";
 import { SCHEMA_VERSION } from "./schemas.js";
 import { getEquationById, getLeanDeclaration } from "./lean-codegen.js";
 import { getLatestSemanticReview, getLatestVerification } from "./semantic.js";
@@ -299,6 +300,33 @@ export function getLeanDetail(db: TextbookDb, declarationId: string) {
   };
 }
 
+export type NarrativeGate = "verified" | "missing_narrative" | "verification_failed" | "not_verified";
+
+export function getEquationNarrative(
+  db: TextbookDb,
+  equationId: string,
+  verification: { kernelVerified: boolean } | null | undefined,
+) {
+  const row = db.get<Record<string, unknown>>(
+    `SELECT * FROM equation_narratives WHERE equation_id = ?`,
+    equationId,
+  );
+  const verified = Boolean(verification?.kernelVerified);
+  const reason: NarrativeGate = verified
+    ? row ? "verified" : "missing_narrative"
+    : verification ? "verification_failed" : "not_verified";
+  return {
+    visible: Boolean(row) && verified,
+    reason,
+    provenance: row ? String(row.provenance) : null,
+    model: row ? (row.model as string | null) ?? null : null,
+    promptVersion: row ? (row.prompt_version as string | null) ?? null : null,
+    content: row && verified
+      ? JSON.parse(String(row.content_json)) as NarrativeContent
+      : null,
+  };
+}
+
 export function getEquationDetail(db: TextbookDb, equationId: string) {
   const equation = getEquationById(db, equationId);
   if (!equation) return undefined;
@@ -307,6 +335,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
   const assumptions = getAssumptionsForEquation(db, equationId);
   const derivation = equation.derivationId ? getDerivationById(db, equation.derivationId) : undefined;
   const lean = equation.leanDeclarationId ? getLeanDetail(db, equation.leanDeclarationId) : undefined;
+  const narrative = getEquationNarrative(db, equationId, lean?.latestVerification);
   const related = equation.relatedEquationIds
     .map((id) => getEquationById(db, id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
@@ -383,6 +412,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
     derivation: derivation ?? null,
     derivationGraph,
     lean: lean ?? null,
+    narrative,
     verificationHistory,
     semanticReviews,
     humanReviews,

@@ -30,6 +30,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Atomic derivation reconstruction with explicit/reconstructed labels | Implemented |
 | Lean 4 + Mathlib Lake project and safe process execution | Implemented |
 | Actual build, placeholder scan, axiom inspection, version checks | Implemented |
+| Natural-language exposition of verified equations | Implemented; premises, derivation, result, conditions, and source-difference notes, gated by the latest Lean kernel result |
 | Bounded proof repair using real compiler diagnostics | Implemented; a live model provider is optional |
 | Content-addressed caching and durable task state | Implemented |
 | Dependency-aware parallel task scheduling | Implemented |
@@ -89,6 +90,8 @@ npm run cli -- web --port 4317
 Open <http://127.0.0.1:4317>. The server binds to `127.0.0.1` by default. It serves the built web app and the JSON API. For frontend development, run `npm run dev:web` alongside `npm run dev:server`; Vite proxies `/api` to the local API.
 
 The header language switch toggles the interface between English and Chinese. The choice is saved in browser storage. Book titles, source excerpts, equations, and stored review text keep the language in which they were captured; interface labels, status labels, navigation, and dates switch.
+
+Each equation page also has a **Natural-language exposition** card. For a Lean-kernel-verified equation it shows, in order, the premises, derivation process, result, conditions, and a note on any difference from the original source. The complete card is shown only when the latest Lean verification succeeded. Unverified equations show a verification gate instead of a proof narrative; a future LLM-generated replacement would also have to pass Lean verification and record its difference from the original before it is shown. The bundled sample has no configured model provider, so no LLM-rewrite attempt is claimed for equations that did not pass verification.
 
 ### Run the GFD test
 
@@ -205,7 +208,7 @@ Key implementation points:
 `src/core/schemas.ts` defines versioned Zod schemas. `npm run schemas` writes JSON Schema draft-07 files into [`schemas/v1/`](schemas/v1/) for:
 
 - Book, Chapter, SourcePassage
-- Equation, Symbol, Assumption
+- Equation, EquationNarrative, Symbol, Assumption
 - Derivation, DerivationStep
 - LeanDeclaration, ProofAttempt, VerificationResult
 - SemanticReview, HumanReview
@@ -305,7 +308,7 @@ The model client records role, provider, model, prompt version, input hash, outp
 
 The first release intentionally has a clear boundary. The following are not claimed as finished:
 
-1. **Initial model-driven formalization:** derivation planning and Lean formalization roles have prompts and configuration, but the workflow does not yet turn an arbitrary equation with no curated specification into a first-draft specification automatically. This is the major functional gap relative to a fully autonomous pipeline.
+1. **Initial model-driven formalization:** derivation planning and Lean formalization roles have prompts and configuration, but the workflow does not yet turn an arbitrary equation with no curated specification into a first-draft specification automatically. This is the major functional gap relative to a fully autonomous pipeline. The natural-language module consequently gates unverified equations instead of inventing a narrative; an LLM-retry branch for failed Lean formalizations is not yet wired into the workflow.
 2. **Production math OCR:** PDF/OCR extraction is conservative and needs benchmarking against real scanned mathematical textbooks. It deliberately does not synthesize LaTeX from uncertain text.
 3. **DOCX ingestion:** not enabled.
 4. **Large-scale Mathlib premise retrieval and model evaluation:** only direct Mathlib reuse and compiler feedback are used. LeanDojo-style retrieval is not integrated.

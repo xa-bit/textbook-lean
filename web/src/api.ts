@@ -50,6 +50,28 @@ export interface Equation {
   createdAt: string;
 }
 
+export interface NarrativeSection {
+  premises: string[];
+  derivation: string[];
+  result: string[];
+  conditions: string[];
+  difference: string[];
+}
+
+export interface NarrativeContent {
+  en: NarrativeSection;
+  zh: NarrativeSection;
+}
+
+export interface EquationNarrative {
+  visible: boolean;
+  reason: "verified" | "missing_narrative" | "verification_failed" | "not_verified";
+  provenance: string | null;
+  model: string | null;
+  promptVersion: string | null;
+  content: NarrativeContent | null;
+}
+
 export interface SymbolRecord {
   id: string;
   scope: string;
@@ -211,6 +233,7 @@ export interface EquationDetail {
   semanticReviews: SemanticReview[];
   humanReviews: HumanReview[];
   tasks: Array<Record<string, unknown>>;
+  narrative?: EquationNarrative;
   relatedEquations: Array<{ id: string; equationNumber: string | null; raw: string; category: string; formalizationStatus: string; semanticStatus: string }>;
   formalizationSpec: {
     theoremName: string;

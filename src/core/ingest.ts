@@ -248,6 +248,7 @@ export async function ingestBook(
     const deletes: Array<[string, number]> = [
       [`DELETE FROM equation_symbols WHERE equation_id IN (SELECT id FROM equations WHERE book_id = ?)`, 1],
       [`DELETE FROM equation_assumptions WHERE equation_id IN (SELECT id FROM equations WHERE book_id = ?)`, 1],
+      [`DELETE FROM equation_narratives WHERE equation_id IN (SELECT id FROM equations WHERE book_id = ?)`, 1],
       [`DELETE FROM semantic_reviews WHERE declaration_id IN (SELECT id FROM lean_declarations WHERE book_id = ?)
          OR equation_id IN (SELECT id FROM equations WHERE book_id = ?)`, 2],
       [`DELETE FROM proof_attempts WHERE declaration_id IN (SELECT id FROM lean_declarations WHERE book_id = ?)`, 1],

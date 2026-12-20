@@ -118,6 +118,30 @@ export const EquationSchema = z.object({
   createdAt: DateTime,
 });
 
+export const NarrativeSectionSchema = z.object({
+  premises: z.array(z.string()),
+  derivation: z.array(z.string()),
+  result: z.array(z.string()),
+  conditions: z.array(z.string()),
+  difference: z.array(z.string()),
+});
+
+export const NarrativeContentSchema = z.object({
+  en: NarrativeSectionSchema,
+  zh: NarrativeSectionSchema,
+});
+
+export const EquationNarrativeSchema = z.object({
+  schemaVersion: SchemaVersion,
+  equationId: Id,
+  content: NarrativeContentSchema,
+  provenance: z.enum(["curated_fixture", "llm_revised", "human_authored"]),
+  model: z.string().nullable(),
+  promptVersion: z.string().nullable(),
+  inputHash: z.string().nullable(),
+  createdAt: DateTime,
+});
+
 export const SymbolSchema = z.object({
   schemaVersion: SchemaVersion,
   id: Id,
@@ -378,6 +402,9 @@ export type Book = z.infer<typeof BookSchema>;
 export type Chapter = z.infer<typeof ChapterSchema>;
 export type SourcePassage = z.infer<typeof SourcePassageSchema>;
 export type Equation = z.infer<typeof EquationSchema>;
+export type NarrativeSection = z.infer<typeof NarrativeSectionSchema>;
+export type NarrativeContent = z.infer<typeof NarrativeContentSchema>;
+export type EquationNarrative = z.infer<typeof EquationNarrativeSchema>;
 export type SymbolRecord = z.infer<typeof SymbolSchema>;
 export type Assumption = z.infer<typeof AssumptionSchema>;
 export type DerivationStep = z.infer<typeof DerivationStepSchema>;

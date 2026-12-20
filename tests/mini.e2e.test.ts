@@ -199,6 +199,26 @@ describe("mini-book end-to-end formalization", () => {
     })).toThrow(/semantic audit record/i);
   });
 
+  it("gates natural-language narratives behind kernel verification", () => {
+    const eq11 = db.get<Record<string, unknown>>(
+      `SELECT id FROM equations WHERE book_id = ? AND equation_number = '1.1'`,
+      bookId,
+    );
+    const detail11 = getEquationDetail(db, String(eq11?.id));
+    expect(detail11?.narrative.visible).toBe(true);
+    expect(detail11?.narrative.reason).toBe("verified");
+    expect(detail11?.narrative.content?.en.premises[0]).toContain("$x$");
+    expect(detail11?.narrative.content?.zh.result[0]).toContain("对所有实数");
+    const eq16 = db.get<Record<string, unknown>>(
+      `SELECT id FROM equations WHERE book_id = ? AND equation_number = '1.6'`,
+      bookId,
+    );
+    const detail16 = getEquationDetail(db, String(eq16?.id));
+    expect(detail16?.narrative.visible).toBe(false);
+    expect(detail16?.narrative.reason).toBe("not_verified");
+    expect(detail16?.narrative.content).toBeNull();
+  });
+
   it("makes a passing semantic audit pending rather than automatic approval", () => {
     const eq11 = db.get<Record<string, unknown>>(
       `SELECT id, formalization_status, semantic_status, lean_declaration_id FROM equations

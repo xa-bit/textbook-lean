@@ -32,6 +32,12 @@ All five targets were compiled by the real Lean toolchain with `lake build`. Eve
 
 The three `changes requested` rows are deliberate demonstrations of the project's central rule: **a theorem compiling in Lean is not evidence that it faithfully formalizes the textbook claim**. The provenance and user-facing review pages show the gap rather than hiding it.
 
+## Natural-language exposition
+
+Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays, in order, the premises, derivation process, result, conditions, and a note on differences from the original source. The five verified targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`.
+
+The module is gated by the latest Lean kernel result: if an equation is unverified, the API withholds the narrative content and the UI shows a gate message instead. The source-difference section records the known fidelity gaps for (2.12), (2.13a), and (2.13b); it does not turn them into accepted theorems. No LLM provider was configured in this run, so no LLM retry/replacement for an unverified equation was executed or claimed. A future LLM replacement would have to produce a Lean-verified formalization and state its difference from the source before this card would show it.
+
 ## Other selected equations
 
 - The **continuity equation (3.1)** is classified as a physical model equation and left at `empirical_or_assumed`. It is not counted as a proved theorem. Its record distinguishes mass conservation, the Cartesian/short-length-scale setting, and the inferred smoothness assumption.
@@ -49,7 +55,7 @@ The three `changes requested` rows are deliberate demonstrations of the project'
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language dashboard and equation examples.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language and natural-language exposition examples.
 
 To open this snapshot in the local control center:
 

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { postJson, useApi, type EquationDetail, type SemanticReview } from "../api";
 import { Badge, Breadcrumbs, Card, ConfidencePill, Empty, ErrorBox, Expression, Loading, MathText, PageHeader, RichText, SourceMeta } from "../components/ui";
 import { DerivationView } from "../components/DerivationView";
+import { NarrativeModule } from "../components/NarrativeModule";
 import { useI18n } from "../i18n";
 
 function SplitProof({ code }: { code: string }) {
@@ -150,6 +151,16 @@ export function EquationPage() {
         <div><span className="status-label">{t("Lean kernel")}</span>{verification?.kernelVerified ? <Badge value="kernel_verified" tone="good" /> : <Badge value={verification ? "verification_failed" : "not run"} />}</div>
         <div><span className="status-label">{t("Provenance")}</span><code>{label(spec?.provenance ?? "catalogued")}</code></div>
       </div>
+
+      {data.narrative && (
+        <NarrativeModule
+          narrative={data.narrative}
+          verification={verification}
+          semanticStatus={eq.semanticStatus}
+          theoremName={data.lean?.declaration.name ?? null}
+          declarationId={data.lean?.declaration.id ?? null}
+        />
+      )}
 
       <div className="two-column wide-left">
         <Card title={t("Original source expression")} subtitle={t("Preserved exactly as extracted; not replaced by a guessed formula.")}>

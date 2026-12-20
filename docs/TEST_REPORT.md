@@ -55,9 +55,9 @@ Books.Basic build exit code: 0
 | Command | Result |
 |---|---|
 | `npm install` | Completed; 219 packages added. |
-| `npm run schemas` | `Exported 16 JSON Schemas to .../schemas/v1`. |
+| `npm run schemas` | `Exported 17 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 611 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 616 kB before gzip). |
 
 The main web build output ended with:
 
@@ -76,15 +76,15 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (12 tests) 9ms
- ✓ tests/mini.e2e.test.ts (7 tests) 49425ms
+ ✓ tests/core.test.ts (12 tests) 20ms
+ ✓ tests/mini.e2e.test.ts (8 tests) 127002ms
 
  Test Files  2 passed (2)
-      Tests  19 passed (19)
-   Duration  50.13s
+      Tests  20 passed (20)
+   Duration  127.96s
 ```
 
-`tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It covers the required cases:
+`tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative for the verified (1.1) example and asserts that the verified page exposes it while the unverified (1.6) page remains gated. It covers the required cases:
 
 1. **Algebraic identity** — (1.1) `(x+y)^2 = x^2 + 2xy + y^2`, proved with `ring`.
 2. **Domain restriction** — (1.2) `x * x⁻¹ = 1` with the explicit hypothesis `x ≠ 0`.
@@ -238,12 +238,15 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 
 - `dashboard.png` — English dashboard with independent status cards, book scope, and the language switch;
 - `dashboard-zh.png` — the same dashboard in Chinese;
-- `equation-2-14.png` — original expression, normalized expression, source context, lines, symbols, assumptions;
-- `equation-2-14-zh.png` — the equation page in Chinese;
+- `equation-2-14.png` — equation page with natural-language exposition, source expression, normalized expression, and source context;
+- `equation-2-14-zh.png` — the same equation page in Chinese;
+- `narrative-2-12.png` — a complete natural-language exposition for a verified equation, including the source-difference note;
+- `narrative-2-12-zh.png` — the same exposition in Chinese;
+- `narrative-gate-2-1a-zh.png` — an unverified equation where the exposition is withheld behind the Lean-verification gate;
 - `derivation-2-14.png` — target formula and sequential reconstructed steps with their verification badges;
 - `lean-2-14.png` — theorem statement, proof code, build command, exit code, diagnostic evidence, axiom dependencies, and version metadata.
 
-The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible.
+The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account and the unverified gate visible.
 
 ## 7. Bilingual interface check
 
@@ -260,10 +263,35 @@ Actual observations:
 
 The interface localization covers navigation, headings, filters, buttons, status badges, dates, review forms, and explanatory interface labels. Source excerpts, equations, book titles, symbol descriptions, assumption statements, review findings, and other stored data intentionally keep the language in which they were captured. They are not machine-translated.
 
-## 8. Reproducibility notes
+## 8. Natural-language exposition check (post-release update)
+
+The GFD sample was re-run with `--no-cache` after adding bilingual narrative fixtures:
+
+```bash
+npm run cli -- run --book examples/gfd-selection.json --no-cache
+```
+
+It completed with 19 successful tasks. The final workspace contained five narrative rows and five fresh Lean verification rows, all `kernel_verified = 1` and `cache_hit = 0`. The narrative content is stored in `equation_narratives` and is servable through `getEquationDetail`.
+
+Backend gating was checked against the actual database:
+
+- Verified (2.12): `visible = true`, `reason = "verified"`, content present; the English and Chinese result sections both name the theorem `inertial_solution_2_11`.
+- Unverified (2.1a): `visible = false`, `reason = "not_verified"`, content `null`.
+
+A browser check against the new backend confirmed:
+
+- All seven verified page/locale combinations checked — (2.12) and (2.14) in both languages, plus (2.3a), (2.13a), and (2.13b) in Chinese — rendered the four ordered sections: premises, derivation process, result, conditions.
+- The verified (2.12) pages displayed two source-difference bullets and the two Lean/semantic status badges.
+- The unverified (2.1a) page rendered no `narrative-flow`; it showed the verification gate in Chinese and English.
+- The browser check recorded zero runtime exceptions.
+- The narrative screenshots include the source-difference section; the Chinese gate screenshot captures the unverified state.
+
+The five statements are backed by verified Lean theorems and are therefore fully shown. The three known source-fidelity gaps remain explicit in the difference section. The environment has no configured model provider (`models` roles default to deterministic and no model-provider key environment variable was set). Therefore no LLM rewrite was attempted or claimed for unverified equations; those pages show the gate and state that no Lean-verified LLM revision is recorded. A future LLM retry would have to pass Lean verification and record its difference from the original before this module would display it.
+
+## 9. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
-- The formalizations in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run.
+- The formalizations and the five natural-language accounts in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text is explanatory prose, not an additional proof or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
 - The final GFD run used `--no-cache`; all five Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.

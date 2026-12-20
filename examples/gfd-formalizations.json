@@ -198,6 +198,54 @@
           "The theorem checks the coordinate identity; it does not develop vector geometry beyond the two-dimensional Cartesian representation used here."
         ],
         "fidelityGaps": []
+      },
+      "narrative": {
+        "en": {
+          "premises": [
+            "Let $X,Y,\\Omega,t\\in\\mathbb{R}$. Define the rotating basis vectors $\\mathbf e_1(\\Omega,t)=(\\cos(\\Omega t),\\sin(\\Omega t))$ and $\\mathbf e_2(\\Omega,t)=(-\\sin(\\Omega t),\\cos(\\Omega t))$, and define the rotating coordinates $x_{\\mathrm r}=X\\cos(\\Omega t)+Y\\sin(\\Omega t)$, $y_{\\mathrm r}=-X\\sin(\\Omega t)+Y\\cos(\\Omega t)$. These definitions encode the source relations (2.3a,b).",
+            "The target is to reconstruct the inertial coordinates $(X,Y)$ by re-expanding the rotating coordinates in the rotating basis."
+          ],
+          "derivation": [
+            "Expand the first component: $(X\\cos(\\Omega t)+Y\\sin(\\Omega t))\\cos(\\Omega t)+(-X\\sin(\\Omega t)+Y\\cos(\\Omega t))(-\\sin(\\Omega t))$. Collecting terms gives $X(\\cos^2(\\Omega t)+\\sin^2(\\Omega t))$.",
+            "Apply the real identity $\\cos^2(\\Omega t)+\\sin^2(\\Omega t)=1$ to obtain $X$.",
+            "The second component expands analogously to $Y(\\sin^2(\\Omega t)+\\cos^2(\\Omega t))$, which the same identity reduces to $Y$.",
+            "The Lean proof unfolds the definitions, normalizes with ring_nf, and rewrites each component with Real.cos_sq_add_sin_sq."
+          ],
+          "result": [
+            "The theorem coordinates_2_3 proves that for every real $X,Y,\\Omega,t$, $(X,Y)=x_{\\mathrm r}\\mathbf e_1(\\Omega,t)+y_{\\mathrm r}\\mathbf e_2(\\Omega,t)$. This is the coordinate identity encoded by (2.3a,b)."
+          ],
+          "conditions": [
+            "All parameters are real. No $\\Omega\\ne0$ condition is needed because no division occurs, and no restriction on $t$ is used beyond $t\\in\\mathbb{R}$.",
+            "This is a coordinate/algebraic identity: no physical law, initial condition, or time interval is assumed."
+          ],
+          "difference": [
+            "The Lean statement combines source relations (2.3a,b) into the definitions plus one vector identity. It proves the algebraic coordinate transformation but does not formalize a physical rotation law. No known fidelity gap is recorded.",
+            "The rule audit passed; independent semantic review is pending."
+          ]
+        },
+        "zh": {
+          "premises": [
+            "设 $X,Y,\\Omega,t\\in\\mathbb{R}$。定义旋转基向量 $\\mathbf e_1(\\Omega,t)=(\\cos(\\Omega t),\\sin(\\Omega t))$、$\\mathbf e_2(\\Omega,t)=(-\\sin(\\Omega t),\\cos(\\Omega t))$，并定义旋转坐标 $x_{\\mathrm r}=X\\cos(\\Omega t)+Y\\sin(\\Omega t)$、$y_{\\mathrm r}=-X\\sin(\\Omega t)+Y\\cos(\\Omega t)$，对应原文 (2.3a,b)。",
+            "目标是把旋转坐标重新展开到旋转基上，得到原始惯性坐标 $(X,Y)$。"
+          ],
+          "derivation": [
+            "展开第一分量：$(X\\cos(\\Omega t)+Y\\sin(\\Omega t))\\cos(\\Omega t)+(-X\\sin(\\Omega t)+Y\\cos(\\Omega t))(-\\sin(\\Omega t))$。整理后得到 $X(\\cos^2(\\Omega t)+\\sin^2(\\Omega t))$。",
+            "使用实恒等式 $\\cos^2(\\Omega t)+\\sin^2(\\Omega t)=1$，得到 $X$。",
+            "第二分量同理展开为 $Y(\\sin^2(\\Omega t)+\\cos^2(\\Omega t))$，用同一恒等式化为 $Y$。",
+            "Lean 证明先展开定义，再用 ring_nf 化简，随后对每个分量使用 Real.cos_sq_add_sin_sq 完成重写。"
+          ],
+          "result": [
+            "Lean 定理 coordinates_2_3 证明：对任意实数 $X,Y,\\Omega,t$，$(X,Y)=x_{\\mathrm r}\\mathbf e_1(\\Omega,t)+y_{\\mathrm r}\\mathbf e_2(\\Omega,t)$。这正是 (2.3a,b) 所表达的坐标恒等式。"
+          ],
+          "conditions": [
+            "所有参数均为实数。由于证明中没有除法，不需要 $\\Omega\\ne0$；除 $t\\in\\mathbb{R}$ 外没有其他时间限制。",
+            "这是坐标/代数恒等式，不假设物理定律、初始条件或时间区间。"
+          ],
+          "difference": [
+            "Lean 把 (2.3a,b) 合并为定义加一个向量恒等式，证明的是代数坐标变换，不形式化物理旋转动力学。未记录已知保真缺口。",
+            "规则审核已通过，独立语义审核待定。"
+          ]
+        }
       }
     },
     {
@@ -459,6 +507,56 @@
         "fidelityGaps": [
           "The Lean theorem verifies that the functions in (2.12) satisfy (2.11). It does not formalize the textbook's general-solution claim that every solution has this form with constants V and φ."
         ]
+      },
+      "narrative": {
+        "en": {
+          "premises": [
+            "The source starts from the free-motion velocity equations (2.11): $\\dot u-2\\Omega v=0$ and $\\dot v+2\\Omega u=0$, with the Coriolis parameter written as $f=2\\Omega$.",
+            "Equation (2.12) proposes the sinusoidal functions $u(t)=V\\sin(2\\Omega t+\\varphi)$ and $v(t)=V\\cos(2\\Omega t+\\varphi)$. The Lean names are inertialU and inertialV.",
+            "The parameters $\\Omega,V,\\varphi,t$ are real; $V$ is an amplitude and $\\varphi$ is a phase."
+          ],
+          "derivation": [
+            "Differentiate $u$ with the chain rule: $u'(t)=V\\cos(2\\Omega t+\\varphi)\\cdot(2\\Omega)=2\\Omega\\,v(t)$.",
+            "Differentiate $v$: $v'(t)=-V\\sin(2\\Omega t+\\varphi)\\cdot(2\\Omega)=-2\\Omega\\,u(t)$.",
+            "Substitution into the left-hand sides of (2.11) leaves zero residuals in both equations. Lean proves the two derivative facts in helper lemmas and then closes the conjunction of residuals with ring."
+          ],
+          "result": [
+            "The theorem inertial_solution_2_11 proves that for every real $\\Omega,V,\\varphi,t$, the pair $(u,v)$ satisfies both equations of (2.11): the two zero-residual equations are formalized as a conjunction."
+          ],
+          "conditions": [
+            "No $\\Omega\\ne0$ condition is required because the stated theorem uses no division.",
+            "No sign restriction on $V$ is imposed, although the source says $V$ may be chosen nonnegative without loss of generality.",
+            "No initial condition is included, and the theorem does not quantify over all possible solutions."
+          ],
+          "difference": [
+            "The source presents (2.12) as the general solution of (2.11). The Lean theorem proves only that the displayed functions satisfy (2.11); it does not prove that every solution has this form, nor that $V$ and $\\varphi$ are the arbitrary constants of integration. The semantic audit therefore requests changes.",
+            "The substitution $f=2\\Omega$ is definitional. The formal statement is more general in $V$ because it allows negative real values."
+          ]
+        },
+        "zh": {
+          "premises": [
+            "原文从自由运动速度方程 (2.11) 出发：$\\dot u-2\\Omega v=0$、$\\dot v+2\\Omega u=0$，并把科里奥利参数记为 $f=2\\Omega$。",
+            "方程 (2.12) 给出正弦候选函数 $u(t)=V\\sin(2\\Omega t+\\varphi)$、$v(t)=V\\cos(2\\Omega t+\\varphi)$；Lean 中分别定义为 inertialU 与 inertialV。",
+            "参数 $\\Omega,V,\\varphi,t$ 均为实数；$V$ 是振幅，$\\varphi$ 是相位。"
+          ],
+          "derivation": [
+            "对 $u$ 使用链式法则求导：$u'(t)=V\\cos(2\\Omega t+\\varphi)\\cdot(2\\Omega)=2\\Omega\\,v(t)$。",
+            "对 $v$ 求导：$v'(t)=-V\\sin(2\\Omega t+\\varphi)\\cdot(2\\Omega)=-2\\Omega\\,u(t)$。",
+            "代入 (2.11) 后两个方程的左端残差均为零。Lean 先分别证明两个导数事实，再用环运算把两个零残差合取起来。"
+          ],
+          "result": [
+            "Lean 定理 inertial_solution_2_11 证明：对任意实数 $\\Omega,V,\\varphi,t$，上述 $(u,v)$ 满足 (2.11) 的两个方程。"
+          ],
+          "conditions": [
+            "该定理不需要 $\\Omega\\ne0$，因为证明中没有除法。",
+            "没有对 $V$ 施加符号限制；原文说不失一般性可取非负，而形式定理允许任意实数 $V$。",
+            "没有初值条件，也没有对全部可能的解进行量化。"
+          ],
+          "difference": [
+            "原文把 (2.12) 称为 (2.11) 的通解。Lean 定理只证明所列候选函数满足 (2.11)，没有证明任意解必为该形式，也没有证明 $V$ 与 $\\varphi$ 是任意积分常数。因此语义审核记录为“要求修改”。",
+            "$f=2\\Omega$ 是定义替换。由于允许 $V<0$，形式定理在符号上比原文的非负规范化更一般。"
+          ]
+        }
       }
     },
     {
@@ -753,6 +851,54 @@
         "fidelityGaps": [
           "The Lean theorem verifies the antiderivative relation dx/dt = u for the formula in (2.13a). It does not formalize uniqueness of the integration up to the constant x_0 or the determination of x_0 from initial data."
         ]
+      },
+      "narrative": {
+        "en": {
+          "premises": [
+            "The kinematic relation is $dx/dt=u$. From (2.12), $u(t)=V\\sin(2\\Omega t+\\varphi)$.",
+            "The source integrates this relation and writes (2.13a) as $x(t)=x_0-\\frac{V}{f}\\cos(ft+\\varphi)$. The Lean definition trajectoryX substitutes $f=2\\Omega$.",
+            "$x_0$ is an additive constant of integration; $x_0,V,\\Omega,\\varphi,t$ are real and $\\Omega\\ne0$."
+          ],
+          "derivation": [
+            "Differentiate the candidate trajectory. The constant $x_0$ disappears, the minus sign combines with the derivative of cosine, and the chain rule contributes the inner factor $2\\Omega$: $\\frac{d}{dt}[-\\frac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)]=\\frac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)\\cdot(2\\Omega)$.",
+            "Cancel the factor $2\\Omega$ to get $V\\sin(2\\Omega t+\\varphi)=u(t)$. This cancellation uses $\\Omega\\ne0$.",
+            "Lean applies the chain rule and finishes with field_simp; the hypothesis $h\\Omega:\\Omega\\ne0$ supplies the nonzero denominator."
+          ],
+          "result": [
+            "The theorem trajectory_x_deriv proves that for all real $x_0,V,\\Omega,\\varphi,t$ with $\\Omega\\ne0$, $\\frac{d}{dt}\\mathrm{trajectoryX}(t)=\\mathrm{inertialU}(t)$. The candidate is therefore an antiderivative of the horizontal velocity component."
+          ],
+          "conditions": [
+            "$\\Omega\\ne0$ is required because the candidate divides by $2\\Omega=f$. The source uses $f$ and treats the nonzero condition as part of the real-quotient domain; the formalization records it explicitly as $h\\Omega$.",
+            "No initial condition $x(0)=x_0$ is included, and no uniqueness or existence theorem for indefinite integration is formalized."
+          ],
+          "difference": [
+            "The source integrates $dx/dt=u$, introduces $x_0$, and says that $x_0$ is determined by the initial coordinates. Lean only verifies that the candidate differentiates back to $u$; uniqueness of the antiderivative and the determination of $x_0$ from initial data are not proved.",
+            "The source writes $f$; Lean substitutes $2\\Omega$ and adds $h\\Omega$ explicitly."
+          ]
+        },
+        "zh": {
+          "premises": [
+            "运动学关系为 $dx/dt=u$，其中由 (2.12) 得 $u(t)=V\\sin(2\\Omega t+\\varphi)$。",
+            "原文对该关系积分，把 (2.13a) 写成 $x(t)=x_0-\\frac{V}{f}\\cos(ft+\\varphi)$。Lean 定义 trajectoryX 时用 $f=2\\Omega$ 替换。",
+            "$x_0$ 是加性积分常数；$x_0,V,\\Omega,\\varphi,t$ 为实数且 $\\Omega\\ne0$。"
+          ],
+          "derivation": [
+            "对候选轨迹求导。常数 $x_0$ 消失，负号与余弦的导数结合，链式法则带来内部因子 $2\\Omega$：$\\frac{d}{dt}[-\\frac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)]=\\frac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)\\cdot(2\\Omega)$。",
+            "约去因子 $2\\Omega$，得到 $V\\sin(2\\Omega t+\\varphi)=u(t)$；约分需要 $\\Omega\\ne0$。",
+            "Lean 使用链式法则并用 field_simp 收尾；假设 $h\\Omega:\\Omega\\ne0$ 保证分母非零。"
+          ],
+          "result": [
+            "Lean 定理 trajectory_x_deriv 证明：对所有实数 $x_0,V,\\Omega,\\varphi,t$ 且 $\\Omega\\ne0$，有 $\\frac{d}{dt}\\mathrm{trajectoryX}(t)=\\mathrm{inertialU}(t)$。因此候选式是水平速度分量的一个原函数。"
+          ],
+          "conditions": [
+            "候选式含有除以 $2\\Omega=f$ 的项，因此需要 $\\Omega\\ne0$。原文用 $f$ 并默认实商定义域非零；形式化将其显式记录为 $h\\Omega$。",
+            "没有初值条件 $x(0)=x_0$，也没有形式化不定积分的唯一性或存在性。"
+          ],
+          "difference": [
+            "原文从 $dx/dt=u$ 积分并引入 $x_0$，并说明 $x_0$ 由初始坐标确定。Lean 只验证候选式的导数回到 $u$；没有证明原函数唯一性，也没有证明 $x_0$ 由初值确定。",
+            "原文使用 $f$；Lean 替换为 $2\\Omega$ 并显式加入 $h\\Omega$。"
+          ]
+        }
       }
     },
     {
@@ -1047,6 +1193,54 @@
         "fidelityGaps": [
           "The Lean theorem verifies the antiderivative relation dy/dt = v for the formula in (2.13b). It does not formalize uniqueness of the integration up to y_0 or the determination of y_0 from initial data."
         ]
+      },
+      "narrative": {
+        "en": {
+          "premises": [
+            "The kinematic relation is $dy/dt=v$. From (2.12), $v(t)=V\\cos(2\\Omega t+\\varphi)$.",
+            "The source integrates this relation and writes (2.13b) as $y(t)=y_0+\\frac{V}{f}\\sin(ft+\\varphi)$. The Lean definition trajectoryY substitutes $f=2\\Omega$.",
+            "$y_0$ is an additive constant of integration; $y_0,V,\\Omega,\\varphi,t$ are real and $\\Omega\\ne0$."
+          ],
+          "derivation": [
+            "Differentiate the candidate trajectory. The constant $y_0$ disappears, and the chain rule contributes $2\\Omega$: $\\frac{d}{dt}[\\frac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)]=\\frac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)\\cdot(2\\Omega)$.",
+            "Cancel the factor $2\\Omega$ to get $V\\cos(2\\Omega t+\\varphi)=v(t)$. This cancellation uses $\\Omega\\ne0$.",
+            "Lean applies the chain rule and finishes with field_simp; the hypothesis $h\\Omega:\\Omega\\ne0$ supplies the nonzero denominator."
+          ],
+          "result": [
+            "The theorem trajectory_y_deriv proves that for all real $y_0,V,\\Omega,\\varphi,t$ with $\\Omega\\ne0$, $\\frac{d}{dt}\\mathrm{trajectoryY}(t)=\\mathrm{inertialV}(t)$. The candidate is therefore an antiderivative of the vertical velocity component."
+          ],
+          "conditions": [
+            "$\\Omega\\ne0$ is required because the candidate divides by $2\\Omega=f$. The formalization records the nonzero condition explicitly as $h\\Omega$.",
+            "No initial condition $y(0)=y_0$ is included, and no uniqueness or existence theorem for indefinite integration is formalized."
+          ],
+          "difference": [
+            "The source integrates $dy/dt=v$, introduces $y_0$, and says that $y_0$ is determined by the initial coordinates. Lean only verifies that the candidate differentiates back to $v$; uniqueness of the antiderivative and the determination of $y_0$ from initial data are not proved.",
+            "The source writes $f$; Lean substitutes $2\\Omega$ and adds $h\\Omega$ explicitly."
+          ]
+        },
+        "zh": {
+          "premises": [
+            "运动学关系为 $dy/dt=v$，其中由 (2.12) 得 $v(t)=V\\cos(2\\Omega t+\\varphi)$。",
+            "原文对该关系积分，把 (2.13b) 写成 $y(t)=y_0+\\frac{V}{f}\\sin(ft+\\varphi)$。Lean 定义 trajectoryY 时用 $f=2\\Omega$ 替换。",
+            "$y_0$ 是加性积分常数；$y_0,V,\\Omega,\\varphi,t$ 为实数且 $\\Omega\\ne0$。"
+          ],
+          "derivation": [
+            "对候选轨迹求导。常数 $y_0$ 消失，链式法则带来 $2\\Omega$：$\\frac{d}{dt}[\\frac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)]=\\frac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)\\cdot(2\\Omega)$。",
+            "约去因子 $2\\Omega$，得到 $V\\cos(2\\Omega t+\\varphi)=v(t)$；约分需要 $\\Omega\\ne0$。",
+            "Lean 使用链式法则并用 field_simp 收尾；假设 $h\\Omega:\\Omega\\ne0$ 保证分母非零。"
+          ],
+          "result": [
+            "Lean 定理 trajectory_y_deriv 证明：对所有实数 $y_0,V,\\Omega,\\varphi,t$ 且 $\\Omega\\ne0$，有 $\\frac{d}{dt}\\mathrm{trajectoryY}(t)=\\mathrm{inertialV}(t)$。因此候选式是垂直速度分量的一个原函数。"
+          ],
+          "conditions": [
+            "候选式含有除以 $2\\Omega=f$ 的项，因此需要 $\\Omega\\ne0$；形式化将其显式记录为 $h\\Omega$。",
+            "没有初值条件 $y(0)=y_0$，也没有形式化不定积分的唯一性或存在性。"
+          ],
+          "difference": [
+            "原文从 $dy/dt=v$ 积分并引入 $y_0$，并说明 $y_0$ 由初始坐标确定。Lean 只验证候选式的导数回到 $v$；没有证明原函数唯一性，也没有证明 $y_0$ 由初值确定。",
+            "原文使用 $f$；Lean 替换为 $2\\Omega$ 并显式加入 $h\\Omega$。"
+          ]
+        }
       }
     },
     {
@@ -1333,6 +1527,54 @@
           "Equations (2.13a,b) are encoded as definitions; this theorem proves the algebraic circle identity for those trajectory functions, not an existence/uniqueness theorem for the underlying ODE."
         ],
         "fidelityGaps": []
+      },
+      "narrative": {
+        "en": {
+          "premises": [
+            "Use the two candidate trajectories from (2.13a,b): $x(t)=x_0-\\frac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)$ and $y(t)=y_0+\\frac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)$. These are the definitions trajectoryX and trajectoryY.",
+            "The goal is to derive (2.14), with $f=2\\Omega$: $(x-x_0)^2+(y-y_0)^2=(\\frac{V}{2\\Omega})^2$.",
+            "The parameters $x_0,y_0,V,\\Omega,\\varphi,t$ are real and $\\Omega\\ne0$."
+          ],
+          "derivation": [
+            "Let $\\theta=2\\Omega t+\\varphi$. Substitution gives $x-x_0=-\\frac{V}{2\\Omega}\\cos\\theta$ and $y-y_0=\\frac{V}{2\\Omega}\\sin\\theta$.",
+            "Square and add: $(x-x_0)^2+(y-y_0)^2=(\\frac{V}{2\\Omega})^2(\\cos^2\\theta+\\sin^2\\theta)$. The real identity $\\cos^2\\theta+\\sin^2\\theta=1$ yields $(\\frac{V}{2\\Omega})^2$.",
+            "Lean unfolds trajectoryX and trajectoryY, applies ring, rewrites with Real.sin_sq_add_cos_sq, and finishes with ring."
+          ],
+          "result": [
+            "The theorem inertial_trajectory_circle proves that for all real $x_0,y_0,V,\\Omega,\\varphi,t$ with $\\Omega\\ne0$, the parametric formulas satisfy $(x(t)-x_0)^2+(y(t)-y_0)^2=(\\frac{V}{2\\Omega})^2$."
+          ],
+          "conditions": [
+            "$\\Omega\\ne0$ is required because the trajectory definitions divide by $2\\Omega=f$. The parameter $V$ may be any real number; the source's radius $V/|f|$ corresponds to the absolute value of $\\frac{V}{2\\Omega}$, while the Lean theorem states the squared relation.",
+            "The theorem proves that points of the parametrized curve satisfy the circle equation. It does not separately formalize that the image of the parametrization covers the entire circle or gives its period."
+          ],
+          "difference": [
+            "The source says the trajectory is a circle centered at $(x_0,y_0)$ with radius $V/|f|$. Lean formalizes the algebraic circle equation; the geometric interpretation and the absolute-value form of the radius are not separate Lean theorems. The substitution $f=2\\Omega$ is definitional, and $h\\Omega$ is added because trajectoryX and trajectoryY divide by $\\Omega$.",
+            "No known fidelity gap is recorded; the rule audit passed, and independent semantic review is pending."
+          ]
+        },
+        "zh": {
+          "premises": [
+            "取 (2.13a,b) 的两条候选轨迹：$x(t)=x_0-\\frac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)$、$y(t)=y_0+\\frac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)$，即 Lean 中的 trajectoryX 与 trajectoryY。",
+            "目标是推导 (2.14)，其中 $f=2\\Omega$：$(x-x_0)^2+(y-y_0)^2=(\\frac{V}{2\\Omega})^2$。",
+            "参数 $x_0,y_0,V,\\Omega,\\varphi,t$ 均为实数且 $\\Omega\\ne0$。"
+          ],
+          "derivation": [
+            "令 $\\theta=2\\Omega t+\\varphi$。代入得到 $x-x_0=-\\frac{V}{2\\Omega}\\cos\\theta$、$y-y_0=\\frac{V}{2\\Omega}\\sin\\theta$。",
+            "平方后相加：$(x-x_0)^2+(y-y_0)^2=(\\frac{V}{2\\Omega})^2(\\cos^2\\theta+\\sin^2\\theta)$。再用实恒等式 $\\cos^2\\theta+\\sin^2\\theta=1$，得到 $(\\frac{V}{2\\Omega})^2$。",
+            "Lean 展开 trajectoryX 与 trajectoryY 的定义，先用 ring 整理，再用 Real.sin_sq_add_cos_sq 重写，最后用 ring 收尾。"
+          ],
+          "result": [
+            "Lean 定理 inertial_trajectory_circle 证明：对所有实数 $x_0,y_0,V,\\Omega,\\varphi,t$ 且 $\\Omega\\ne0$，上述参数化公式满足 $(x(t)-x_0)^2+(y(t)-y_0)^2=(\\frac{V}{2\\Omega})^2$。"
+          ],
+          "conditions": [
+            "轨迹定义中除以 $2\\Omega=f$，因此需要 $\\Omega\\ne0$。$V$ 可取任意实数；原文中的半径 $V/|f|$ 对应 $\\frac{V}{2\\Omega}$ 的绝对值，而 Lean 定理陈述的是平方关系。",
+            "定理证明参数化曲线上的点满足圆方程；它没有另外形式化参数化映射是否覆盖整个圆，也没有给出周期。"
+          ],
+          "difference": [
+            "原文说轨迹是以 $(x_0,y_0)$ 为圆心、半径为 $V/|f|$ 的圆。Lean 形式化的是代数圆方程；圆心、半径的几何解释以及半径的绝对值形式不是另外的 Lean 定理。$f=2\\Omega$ 是定义替换，$h\\Omega$ 则是因为 trajectoryX、trajectoryY 含有除以 $\\Omega$ 的项而加入。",
+            "未记录已知保真缺口；规则审核通过，独立的语义审核仍待定。"
+          ]
+        }
       }
     }
   ],

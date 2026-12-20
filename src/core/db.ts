@@ -233,6 +233,16 @@ CREATE TABLE IF NOT EXISTS formalization_specs (
   input_hash TEXT
 );
 
+CREATE TABLE IF NOT EXISTS equation_narratives (
+  equation_id TEXT PRIMARY KEY,
+  content_json TEXT NOT NULL,
+  provenance TEXT NOT NULL,
+  model TEXT,
+  prompt_version TEXT,
+  input_hash TEXT,
+  created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS proof_attempts (
   id TEXT PRIMARY KEY,
   declaration_id TEXT NOT NULL,
