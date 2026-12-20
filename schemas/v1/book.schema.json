@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/book.schema.json",
+  "title": "textbook-lean book schema v1",
+  "$ref": "#/definitions/book_v1",
+  "definitions": {
+    "book_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceFormat": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "latex",
+            "text",
+            "pdf",
+            "docx"
+          ]
+        },
+        "selection": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "title",
+        "sourcePath",
+        "sourceSha256",
+        "sourceFormat",
+        "selection",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

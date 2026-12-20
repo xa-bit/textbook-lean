@@ -1,0 +1,312 @@
+import { useCallback, useEffect, useState } from "react";
+
+export interface SourceLocation {
+  sourceFile: string;
+  page: number | null;
+  section: string | null;
+  equationNumber: string | null;
+  lineStart: number | null;
+  lineEnd: number | null;
+}
+
+export interface BookSummary {
+  id: string;
+  title: string;
+  sourcePath: string;
+  sourceSha256: string;
+  sourceFormat: string;
+  selection: { sections?: string[]; chapters?: string[] } | null;
+  formalizationsPath: string | null;
+  status: string;
+  createdAt: string;
+  counts?: Record<string, number>;
+  taskCounts?: Record<string, number>;
+}
+
+export interface Equation {
+  id: string;
+  bookId: string;
+  chapterId: string;
+  sectionId: string | null;
+  source: SourceLocation;
+  raw: string;
+  rawLatex: string | null;
+  normalized: string;
+  notationOrigin: string;
+  surroundingText: string;
+  variables: string[];
+  units: string[];
+  category: string;
+  extractionConfidence: number;
+  extractionNotes: string | null;
+  formalizationStatus: string;
+  semanticStatus: string;
+  assumptionIds: string[];
+  symbolIds: string[];
+  relatedEquationIds: string[];
+  derivationId: string | null;
+  leanDeclarationId: string | null;
+  notFormalizedReason: string | null;
+  createdAt: string;
+}
+
+export interface SymbolRecord {
+  id: string;
+  scope: string;
+  notation: string;
+  name: string;
+  description: string;
+  mathType: string | null;
+  domain: string | null;
+  units: string | null;
+  physicalMeaning: string | null;
+  objectKind: string;
+  coordinateSystem: string | null;
+  sourceLocation: SourceLocation;
+  restrictions: string[];
+  equations?: Array<{ id: string; equationNumber: string | null; raw: string }>;
+}
+
+export interface AssumptionRecord {
+  id: string;
+  statement: string;
+  explanation: string;
+  sourceLocation: SourceLocation;
+  explicitInSource: boolean;
+  kind: string;
+  equationIds: string[];
+  necessaryForTheorem: boolean;
+  leanRepresentation: string | null;
+  introducedDuringFormalization: boolean;
+  equations?: Array<{
+    id: string;
+    equationNumber: string | null;
+    raw: string;
+    category: string;
+    formalizationStatus: string;
+    semanticStatus: string;
+  }>;
+}
+
+export interface DerivationStep {
+  id: string;
+  derivationId: string;
+  ordinal: number;
+  previousExpression: string;
+  resultExpression: string;
+  operation: string;
+  explanation: string;
+  validity: string;
+  assumptionIds: string[];
+  definitionsUsed: string[];
+  sourceRefs: string[];
+  leanDeclarationId: string | null;
+  leanHelperNames: string[];
+  provenance: string;
+  verificationStatus: string;
+}
+
+export interface Derivation {
+  id: string;
+  bookId: string;
+  targetEquationId: string;
+  title: string;
+  summary: string;
+  status: string;
+  sourceEquationIds: string[];
+  dependsOnDerivationIds: string[];
+  stepIds: string[];
+  provenance: string;
+  model: string | null;
+  promptVersion: string | null;
+  unresolvedQuestions: string[];
+  steps?: DerivationStep[];
+  target?: { id: string; equationNumber: string | null; raw: string; category: string; formalizationStatus: string; semanticStatus: string } | null;
+  upstream?: Array<{ id: string; title: string; status: string; targetEquationId: string }>;
+  leanDeclarationId?: string | null;
+  leanDeclarationName?: string | null;
+}
+
+export interface LeanDeclaration {
+  id: string;
+  name: string;
+  kind: string;
+  moduleName: string;
+  filePath: string;
+  imports: string[];
+  header: string;
+  declarationCode: string;
+  proofCode: string;
+  fullSource: string;
+  sourceEquationNumbers: string[];
+  model: string | null;
+  promptVersion: string | null;
+  leanVersion: string | null;
+  mathlibRevision: string | null;
+}
+
+export interface VerificationResult {
+  id: string;
+  declarationId: string;
+  inputHash: string;
+  exitCode: number | null;
+  output: string;
+  placeholdersFound: string[];
+  theoremPresent: boolean;
+  axioms: string[];
+  customAxioms: string[];
+  expectedLeanVersion: string;
+  actualLeanVersion: string | null;
+  expectedMathlibRevision: string;
+  actualMathlibRevision: string | null;
+  buildCommand: string[];
+  kernelVerified: boolean;
+  cacheHit: boolean;
+  failureReason: string | null;
+  checkedAt: string;
+}
+
+export interface SemanticReview {
+  id: string;
+  reviewMethod: string;
+  reviewerRole: string;
+  reviewerProvider: string;
+  reviewerModel: string;
+  promptVersion: string;
+  status: string;
+  recommendation: string;
+  checks: Record<string, boolean | null>;
+  findings: string[];
+  additionalAssumptions: string[];
+  createdAt: string;
+}
+
+export interface HumanReview {
+  id: string;
+  scope: string;
+  decision: string;
+  reviewer: string;
+  comment: string;
+  createdAt: string;
+}
+
+export interface EquationDetail {
+  equation: Equation;
+  book: BookSummary | null;
+  chapter: { id: string; number: string; title: string; ordinal: number } | null;
+  section: { id: string; number: string; title: string; selected: boolean; lineStart: number; lineEnd: number } | null;
+  symbols: SymbolRecord[];
+  assumptions: AssumptionRecord[];
+  derivation: Derivation | null;
+  derivationGraph: Array<{ id: string; title: string; status: string; targetEquationId: string; relation: string }>;
+  lean: {
+    declaration: LeanDeclaration;
+    latestVerification: VerificationResult | null;
+    verificationHistory: VerificationResult[];
+    attempts: Array<Record<string, unknown>>;
+    semanticReviews: SemanticReview[];
+    equation: { id: string; equationNumber: string | null; raw: string } | null;
+  } | null;
+  verificationHistory: VerificationResult[];
+  semanticReviews: SemanticReview[];
+  humanReviews: HumanReview[];
+  tasks: Array<Record<string, unknown>>;
+  relatedEquations: Array<{ id: string; equationNumber: string | null; raw: string; category: string; formalizationStatus: string; semanticStatus: string }>;
+  formalizationSpec: {
+    theoremName: string;
+    provenance: string;
+    promptVersion: string | null;
+    expectations: {
+      expectedParameters?: string[];
+      expectedPatterns?: Array<{ pattern: string; description: string }>;
+      limitations?: string[];
+      fidelityGaps?: string[];
+    };
+    limitations: string[];
+  } | null;
+}
+
+export interface DashboardData {
+  totals: Record<string, number | Record<string, number>>;
+  books: BookSummary[];
+  chapters: Array<Record<string, any>>;
+  generatedAt: string;
+}
+
+function useApiInternal<T>(path: string | null): {
+  data: T | null;
+  loading: boolean;
+  error: string | null;
+  reload: () => void;
+} {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(Boolean(path));
+  const [error, setError] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (!path) {
+      setData(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+    fetch(path, { signal: controller.signal, headers: { accept: "application/json" } })
+      .then(async (response) => {
+        const text = await response.text();
+        let parsed: unknown = null;
+        try {
+          parsed = text ? JSON.parse(text) : null;
+        } catch {
+          throw new Error(`Server returned non-JSON (${response.status}).`);
+        }
+        if (!response.ok) {
+          const message = (parsed as { error?: string } | null)?.error ?? `Request failed with ${response.status}.`;
+          throw new Error(message);
+        }
+        setData(parsed as T);
+        setLoading(false);
+      })
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(reason instanceof Error ? reason.message : String(reason));
+        setLoading(false);
+      });
+    return () => controller.abort();
+  }, [path, tick]);
+  const reload = useCallback(() => setTick((value) => value + 1), []);
+  return { data, loading, error, reload };
+}
+
+export const useApi = useApiInternal;
+
+export async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const text = await response.text();
+  let parsed: unknown = null;
+  try {
+    parsed = text ? JSON.parse(text) : null;
+  } catch {
+    throw new Error("Server returned non-JSON response.");
+  }
+  if (!response.ok) {
+    const message = (parsed as { error?: string } | null)?.error ?? `Request failed with ${response.status}.`;
+    throw new Error(message);
+  }
+  return parsed as T;
+}
+
+export function buildQuery(params: Record<string, string | null | undefined>): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== null && value !== undefined && value !== "") query.set(key, value);
+  }
+  const text = query.toString();
+  return text ? `?${text}` : "";
+}

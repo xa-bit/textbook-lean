@@ -1,0 +1,159 @@
+import { describe, expect, it } from "vitest";
+import {
+  extractVariableTokens,
+  parseBookStructure,
+  parsePageMarker,
+  parseSectionBlocks,
+  splitEquationBlock,
+} from "../src/core/source.js";
+import { adaptLatexSource, adaptPlainTextSource } from "../src/core/adapters.js";
+import { representationBinderName, theoremBinderNames } from "../src/core/semantic.js";
+import { extractAxiomNames, findProofPlaceholders } from "../src/core/verification.js";
+
+describe("source structure", () => {
+  const markdown = [
+    "# Preface",
+    "",
+    "# Chapter 1",
+    "",
+    "# A Tiny Chapter",
+    "",
+    "## 1.1 Algebra",
+    "",
+    "A paragraph with an inline relation $a=b$.",
+    "",
+    "$$",
+    "(x+y)^2 = x^2 + 2xy + y^2 \\tag{1.1}",
+    "$$",
+    "",
+    "## 1.2 Later",
+    "",
+    "$$",
+    "u = v \\quad w = z \\tag{1.2a}",
+    "$$",
+  ].join("\n");
+
+  it("parses chapters, sections, and line ranges from explicit Markdown headings", () => {
+    const structure = parseBookStructure(markdown);
+    expect(structure.chapters.map((chapter) => chapter.number)).toEqual(["1"]);
+    expect(structure.chapters[0]?.title).toBe("A Tiny Chapter");
+    expect(structure.sections.map((section) => section.number)).toEqual(["1.1", "1.2"]);
+    expect(structure.sections[0]?.lineStart).toBe(7);
+    expect(structure.sections[0]?.lineEnd).toBe(14);
+    expect(structure.bodyStartLine).toBe(3);
+  });
+
+  it("ignores image payloads and keeps page markers out of prose", () => {
+    const lines = [
+      "<!-- textbook-lean:page:4 -->",
+      "",
+      "Before.",
+      "",
+      "$$",
+      "a = b \\tag{1.3}",
+      "$$",
+      "",
+      "![image](data:image/jpeg;base64,AAAA)",
+      "",
+      "After.",
+    ];
+    const blocks = parseSectionBlocks(lines, 1, lines.length);
+    expect(blocks.filter((block) => block.kind === "paragraph").map((block) => block.text)).toEqual(["Before.", "After."]);
+    expect(blocks.find((block) => block.kind === "equation")?.page).toBe(4);
+    expect(parsePageMarker("<!-- textbook-lean:page:12 -->")).toBe(12);
+    const withMarker = parseSectionBlocks(lines, 1, lines.length);
+    expect(withMarker.some((block) => block.text.includes("textbook-lean"))).toBe(false);
+  });
+});
+
+describe("equation segmentation", () => {
+  it("splits two LaTeX tag equations while preserving their labels", () => {
+    const segments = splitEquationBlock(
+      "x = y \\tag{2.3a} \\quad u = v \\tag{2.3b}",
+    );
+    expect(segments).toHaveLength(2);
+    expect(segments[0]).toMatchObject({ equationNumber: "2.3a", latex: "x = y", labelStyle: "tag" });
+    expect(segments[1]).toMatchObject({ equationNumber: "2.3b", latex: "u = v", labelStyle: "tag" });
+  });
+
+  it("recovers inline OCR-style labels", () => {
+    const segments = splitEquationBlock(
+      "\\mathbf{i} = \\mathbf{I} \\cos \\Omega t (2. 1 \\mathrm{a}) \\quad \\mathbf{I} = \\mathbf{i} \\cos \\Omega t (2. 2 \\mathrm{a})",
+    );
+    expect(segments.map((segment) => segment.equationNumber)).toEqual(["2.1a", "2.2a"]);
+    expect(segments[0]?.labelStyle).toBe("inline_label");
+  });
+
+  it("does not silently invent an equation number", () => {
+    const segments = splitEquationBlock("a = b");
+    expect(segments).toHaveLength(1);
+    expect(segments[0]?.equationNumber).toBeNull();
+    expect(segments[0]?.labelStyle).toBe("none");
+  });
+
+  it("extracts Greek and single-letter tokens without treating math commands as names", () => {
+    const tokens = extractVariableTokens("\\frac{d u}{d t} + 2 \\Omega v = 0");
+    expect(tokens).toContain("Omega");
+    expect(tokens).toContain("u");
+    expect(tokens).not.toContain("frac");
+  });
+});
+
+describe("LaTeX and plain-text adapters preserve line counts", () => {
+  it("rewrites LaTeX chapter, section, and display-math lines in place", () => {
+    const source = [
+      "\\documentclass{book}",
+      "\\title{A Small Study}",
+      "\\begin{document}",
+      "\\chapter{First}",
+      "\\section{Relation}",
+      "\\begin{equation}",
+      "a = b \\tag{1.1}",
+      "\\end{equation}",
+      "\\end{document}",
+    ].join("\n");
+    const adapted = adaptLatexSource(source);
+    expect(adapted.split("\n")).toHaveLength(source.split("\n").length);
+    expect(adapted).toContain("# Chapter 1 — First");
+    expect(adapted).toContain("## 1.1 Relation");
+    expect(adapted.split("\n").filter((line) => line === "$$")).toHaveLength(2);
+  });
+
+  it("wraps formula-like plain-text lines without guessing notation", () => {
+    const source = ["Chapter 1", "A Tiny Chapter", "1.1 Algebra", "x = y + 1"].join("\n");
+    const adapted = adaptPlainTextSource(source);
+    expect(adapted.split("\n")).toHaveLength(4);
+    expect(adapted).toContain("# Chapter 1");
+    expect(adapted).toContain("# A Tiny Chapter");
+    expect(adapted).toContain("## 1.1 Algebra");
+    expect(adapted).toContain("$$x = y + 1$$");
+  });
+});
+
+describe("semantic and verification gates", () => {
+  it("extracts explicit binders, including hidden hypotheses", () => {
+    const code = "theorem demo (x y : ℝ) (hx : x = 0) {n : ℕ} : True := by trivial";
+    expect(theoremBinderNames(code, "demo")).toEqual(["x", "y", "hx", "n"]);
+  });
+
+  it("extracts Unicode assumption binder names such as hΩ", () => {
+    expect(representationBinderName("hΩ : Ω ≠ 0")).toBe("hΩ");
+    expect(theoremBinderNames("theorem demo (x : ℝ) (hΩ : Ω ≠ 0) : True := by trivial", "demo")).toEqual(["x", "hΩ"]);
+  });
+
+  it("detects sorry, admit, and source-level axioms but ignores comments and strings", () => {
+    expect(findProofPlaceholders("theorem a : True := by sorry")).toContain("sorry");
+    expect(findProofPlaceholders("theorem a : True := by admit")).toContain("admit");
+    expect(findProofPlaceholders("axiom bad : False")).toContain("axiom bad");
+    expect(findProofPlaceholders('theorem a : True := by -- sorry\ntrivial\n"-- admit"')).toEqual([]);
+    expect(findProofPlaceholders("theorem a : True := by trivial")).toEqual([]);
+  });
+
+  it("parses axiom reports and does not silently accept a missing report", () => {
+    expect(
+      extractAxiomNames("'demo' depends on axioms: [propext, Classical.choice, Quot.sound]"),
+    ).toEqual({ names: ["propext", "Classical.choice", "Quot.sound"], reported: true });
+    expect(extractAxiomNames("'demo' does not depend on any axioms")).toEqual({ names: [], reported: true });
+    expect(extractAxiomNames("unrelated output").reported).toBe(false);
+  });
+});

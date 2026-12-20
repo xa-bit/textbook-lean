@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/derivation.schema.json",
+  "title": "textbook-lean derivation schema v1",
+  "$ref": "#/definitions/derivation_v1",
+  "definitions": {
+    "derivation_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "targetEquationId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reconstructed",
+            "needs_review",
+            "formalized",
+            "verified",
+            "blocked"
+          ]
+        },
+        "sourceEquationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "dependsOnDerivationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "stepIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "curated_fixture",
+            "model_generated",
+            "human_authored"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "promptVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unresolvedQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "bookId",
+        "targetEquationId",
+        "title",
+        "summary",
+        "status",
+        "sourceEquationIds",
+        "dependsOnDerivationIds",
+        "stepIds",
+        "provenance",
+        "model",
+        "promptVersion",
+        "inputHash",
+        "unresolvedQuestions",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,1627 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Curated formalization fixtures for selected sections of Introduction to Geophysical Fluid Dynamics",
+  "notes": "Human-authored formalization specifications used to exercise the full pipeline. They are not model output. Two proofs deliberately record fidelity gaps: the general-solution claim in §2.3 and the integration-constant/uniqueness claims are not fully formalized. The mechanical semantic audit must expose these gaps and must not mark them as passed.",
+  "formalizations": [
+    {
+      "equationNumber": "2.3a",
+      "title": "Coordinate transformation between inertial and rotating axes",
+      "summary": "Checks that the coordinates (x,y) of (2.3) indeed express the position vector in the rotating basis, using the rotating-plane relations of §2.1.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.1a",
+        "2.1b",
+        "2.3a",
+        "2.3b"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "Omega",
+          "notation": "Ω",
+          "name": "rotation rate",
+          "description": "Angular rate of the rotating framework. The Coriolis parameter is later defined as f = 2Ω.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Angular velocity of the rotating reference frame.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating framework of reference (§2.1–2.3)",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": [
+            "Ω ≠ 0 is needed where a trajectory formula divides by f = 2Ω."
+          ]
+        },
+        {
+          "key": "t",
+          "notation": "t",
+          "name": "time",
+          "description": "Time coordinate in the rotating framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "X",
+          "notation": "X",
+          "name": "inertial x-coordinate",
+          "description": "Position coordinate in the inertial framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "inertial plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "Y",
+          "notation": "Y",
+          "name": "inertial y-coordinate",
+          "description": "Position coordinate in the inertial framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "inertial plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "x",
+          "notation": "x",
+          "name": "rotating x-coordinate",
+          "description": "Position coordinate along the rotating x-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.3a",
+          "restrictions": []
+        },
+        {
+          "key": "y",
+          "notation": "y",
+          "name": "rotating y-coordinate",
+          "description": "Position coordinate along the rotating y-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.3b",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The source rotates the coordinate axes. Projecting the position vector onto the rotating basis gives the two coordinate formulas in (2.3a,b). The formal statement packages those formulas as definitions and proves the vector identity they encode.",
+        "steps": [
+          {
+            "previousExpression": "Rotating basis vectors expressed in the inertial basis (2.1a,b)",
+            "resultExpression": "rotatingE1(Ω,t) = (cos Ωt, sin Ωt), rotatingE2(Ω,t) = (−sin Ωt, cos Ωt)",
+            "operation": "Write the two-dimensional rotating basis in Cartesian components",
+            "explanation": "The vector relations (2.1a,b) are represented by pairs of components for the rotating basis.",
+            "validity": "Definitions of the rotating unit vectors; no physical approximation is made.",
+            "definitionsUsed": [
+              "rotatingE1",
+              "rotatingE2"
+            ],
+            "sourceRefs": [
+              "(2.1a)",
+              "(2.1b)",
+              "§2.1"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "rotatingE1",
+              "rotatingE2"
+            ]
+          },
+          {
+            "previousExpression": "Position vector r = X I + Y J = x i + y j, with r = (X,Y) in the inertial components",
+            "resultExpression": "x = X cos Ωt + Y sin Ωt, y = −X sin Ωt + Y cos Ωt",
+            "operation": "Collect components in the rotating basis",
+            "explanation": "The textbook defines the two coordinate relations (2.3a,b) directly. The formal definitions rotatingX and rotatingY encode them.",
+            "validity": "Algebraic projection using the definitions of the rotating basis.",
+            "sourceRefs": [
+              "(2.3a)",
+              "(2.3b)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "rotatingX",
+              "rotatingY"
+            ]
+          },
+          {
+            "previousExpression": "x = X cos Ωt + Y sin Ωt and y = −X sin Ωt + Y cos Ωt",
+            "resultExpression": "(X, Y) = x rotatingE1(Ω,t) + y rotatingE2(Ω,t)",
+            "operation": "Reassemble the position vector from its rotating coordinates",
+            "explanation": "Substitution and expansion of cos² + sin² = 1 yields the original inertial components.",
+            "validity": "The Pythagorean identity and ring algebra.",
+            "sourceRefs": [
+              "(2.3a)",
+              "(2.3b)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "coordinates_2_3"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coordinates_2_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def rotatingE1 (Ω t : ℝ) : ℝ × ℝ :=\n  (Real.cos (Ω * t), Real.sin (Ω * t))\n\nnoncomputable def rotatingE2 (Ω t : ℝ) : ℝ × ℝ :=\n  (-Real.sin (Ω * t), Real.cos (Ω * t))\n\nnoncomputable def rotatingX (X Y Ω t : ℝ) : ℝ :=\n  X * Real.cos (Ω * t) + Y * Real.sin (Ω * t)\n\nnoncomputable def rotatingY (X Y Ω t : ℝ) : ℝ :=\n  -X * Real.sin (Ω * t) + Y * Real.cos (Ω * t)",
+        "declarationCode": "theorem coordinates_2_3 (X Y Ω t : ℝ) :\n    (X, Y) = rotatingX X Y Ω t • rotatingE1 Ω t + rotatingY X Y Ω t • rotatingE2 Ω t := by\n  ext\n  · simp [rotatingX, rotatingY, rotatingE1, rotatingE2]\n    ring_nf\n    rw [← mul_add, Real.cos_sq_add_sin_sq, mul_one]\n  · simp [rotatingX, rotatingY, rotatingE1, rotatingE2]\n    ring_nf\n    rw [mul_comm Y (Real.sin (Ω * t) ^ 2), ← add_mul, Real.cos_sq_add_sin_sq, one_mul]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "noncomputable def rotatingX (X Y Ω t : ℝ) : ℝ := X * Real.cos (Ω * t) + Y * Real.sin (Ω * t)",
+            "description": "Equation (2.3a) encoded as rotatingX"
+          },
+          {
+            "pattern": "noncomputable def rotatingY (X Y Ω t : ℝ) : ℝ := -X * Real.sin (Ω * t) + Y * Real.cos (Ω * t)",
+            "description": "Equation (2.3b) encoded as rotatingY"
+          },
+          {
+            "pattern": "(X, Y) = rotatingX X Y Ω t • rotatingE1 Ω t + rotatingY X Y Ω t • rotatingE2 Ω t",
+            "description": "Position vector identity with the rotating coordinates"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem checks the coordinate identity; it does not develop vector geometry beyond the two-dimensional Cartesian representation used here."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.12",
+      "title": "Candidate inertial oscillation is a solution of the free-motion equations",
+      "summary": "Verifies that the functions in (2.12) satisfy the ODE system (2.11). The source also calls this the general solution; that stronger claim is NOT established by this theorem.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.11",
+        "2.12"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "Omega",
+          "notation": "Ω",
+          "name": "rotation rate",
+          "description": "Angular rate of the rotating framework. The Coriolis parameter is later defined as f = 2Ω.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Angular velocity of the rotating reference frame.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating framework of reference (§2.1–2.3)",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": [
+            "Ω ≠ 0 is needed where a trajectory formula divides by f = 2Ω."
+          ]
+        },
+        {
+          "key": "V",
+          "notation": "V",
+          "name": "particle speed amplitude",
+          "description": "An arbitrary constant of integration with dimensions of speed. The textbook notes that V can be chosen nonnegative without loss of generality.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": "Constant speed of the inertial oscillation.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "phi",
+          "notation": "φ",
+          "name": "phase constant",
+          "description": "An arbitrary constant of integration that sets the initial phase of the inertial oscillation.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "t",
+          "notation": "t",
+          "name": "time",
+          "description": "Time coordinate in the rotating framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "f",
+          "notation": "f",
+          "name": "Coriolis parameter",
+          "description": "The textbook introduces f = 2Ω for convenience in the free-motion problem. The formal definitions write 2Ω directly.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Twice the rotation-rate component normal to the motion plane.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": [
+            "f ≠ 0 is needed for the divisions in (2.13) and (2.14)."
+          ]
+        },
+        {
+          "key": "u",
+          "notation": "u",
+          "name": "x-component of velocity",
+          "description": "Velocity component along the rotating x-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.11",
+          "restrictions": []
+        },
+        {
+          "key": "v",
+          "notation": "v",
+          "name": "y-component of velocity",
+          "description": "Velocity component along the rotating y-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.11",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_definition",
+          "statement": "The Coriolis parameter is defined by f = 2Ω.",
+          "explanation": "The textbook introduces f = 2Ω immediately after (2.12) for convenience. The Lean definitions write 2Ω directly; f is retained here for provenance.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "V_nonnegative_wlog",
+          "statement": "The amplitude V may be chosen nonnegative without loss of generality.",
+          "explanation": "The textbook makes this normalization after (2.12). The identity checked by Lean also holds for arbitrary real V, so the formal theorem does not assume a sign restriction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The source presents (2.12) as the general solution of (2.11). The formal verification checks the forward direction only: differentiating the candidate functions and substituting them into (2.11) yields zero residuals.",
+        "steps": [
+          {
+            "previousExpression": "du/dt − 2Ωv = 0 and dv/dt + 2Ωu = 0",
+            "resultExpression": "du/dt = 2Ωv and dv/dt = −2Ωu",
+            "operation": "Rearrange the free-motion equations (2.11)",
+            "explanation": "This isolates the derivatives before substituting the candidate solution.",
+            "validity": "Elementary rearrangement.",
+            "definitionsUsed": [
+              "u",
+              "v",
+              "Ω"
+            ],
+            "sourceRefs": [
+              "(2.11)"
+            ],
+            "provenance": "explicit",
+            "leanHelperNames": [],
+            "verificationStatus": "not_applicable"
+          },
+          {
+            "previousExpression": "u = V sin(ft + φ), v = V cos(ft + φ) with f = 2Ω",
+            "resultExpression": "inertialU V Ω φ t = V sin(2Ωt + φ), inertialV V Ω φ t = V cos(2Ωt + φ)",
+            "operation": "Encode the candidate solution (2.12) with f replaced by 2Ω",
+            "explanation": "The source defines f = 2Ω. The Lean definitions write 2Ω explicitly to avoid an extra parameter.",
+            "validity": "Definitional substitution f = 2Ω.",
+            "sourceRefs": [
+              "(2.12)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "inertialU",
+              "inertialV"
+            ]
+          },
+          {
+            "previousExpression": "u = V sin(2Ωt + φ), v = V cos(2Ωt + φ)",
+            "resultExpression": "du/dt = 2Ωv, dv/dt = −2Ωu",
+            "operation": "Differentiate using the chain rule",
+            "explanation": "The derivatives of sine and cosine with the inner function 2Ωt + φ give the stated expressions.",
+            "validity": "Differentiability of sine and cosine and the chain rule; no sign restriction on V is needed.",
+            "definitionsUsed": [
+              "inertialU",
+              "inertialV"
+            ],
+            "sourceRefs": [
+              "(2.11)",
+              "(2.12)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "inertial_u_deriv",
+              "inertial_v_deriv"
+            ]
+          },
+          {
+            "previousExpression": "du/dt = 2Ωv, dv/dt = −2Ωu",
+            "resultExpression": "du/dt − 2Ωv = 0 and dv/dt + 2Ωu = 0",
+            "operation": "Substitute and simplify",
+            "explanation": "Substitution leaves zero residuals in both equations.",
+            "validity": "Ring algebra.",
+            "sourceRefs": [
+              "(2.11)",
+              "(2.12)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "inertial_solution_2_11"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook calls (2.12) the general solution. The formal theorem proves only that (2.12) satisfies (2.11), not that every solution has this form."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "inertial_solution_2_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def inertialU (V Ω φ : ℝ) (t : ℝ) : ℝ :=\n  V * Real.sin (2 * Ω * t + φ)\n\nnoncomputable def inertialV (V Ω φ : ℝ) (t : ℝ) : ℝ :=\n  V * Real.cos (2 * Ω * t + φ)\n\nlemma inertial_u_deriv (V Ω φ t : ℝ) :\n    deriv (fun τ : ℝ => inertialU V Ω φ τ) t = 2 * Ω * inertialV V Ω φ t := by\n  unfold inertialU inertialV\n  have hinner : HasDerivAt (fun τ : ℝ => 2 * Ω * τ + φ) (2 * Ω) t := by\n    have hid := (hasDerivAt_id t).const_mul (2 * Ω)\n    simpa using hid.add_const φ\n  have hsin := (Real.hasDerivAt_sin (2 * Ω * t + φ)).comp t hinner\n  have hmul := hsin.const_mul V\n  calc\n    deriv (fun τ : ℝ => V * Real.sin (2 * Ω * τ + φ)) t\n        = V * (Real.cos (2 * Ω * t + φ) * (2 * Ω)) := hmul.deriv\n    _ = 2 * Ω * (V * Real.cos (2 * Ω * t + φ)) := by ring\n\nlemma inertial_v_deriv (V Ω φ t : ℝ) :\n    deriv (fun τ : ℝ => inertialV V Ω φ τ) t = -(2 * Ω * inertialU V Ω φ t) := by\n  unfold inertialU inertialV\n  have hinner : HasDerivAt (fun τ : ℝ => 2 * Ω * τ + φ) (2 * Ω) t := by\n    have hid := (hasDerivAt_id t).const_mul (2 * Ω)\n    simpa using hid.add_const φ\n  have hcos := (Real.hasDerivAt_cos (2 * Ω * t + φ)).comp t hinner\n  have hmul := hcos.const_mul V\n  calc\n    deriv (fun τ : ℝ => V * Real.cos (2 * Ω * τ + φ)) t\n        = V * ((-Real.sin (2 * Ω * t + φ)) * (2 * Ω)) := hmul.deriv\n    _ = -(2 * Ω * (V * Real.sin (2 * Ω * t + φ))) := by ring",
+        "declarationCode": "theorem inertial_solution_2_11 (Ω V φ t : ℝ) :\n    deriv (fun τ : ℝ => inertialU V Ω φ τ) t - 2 * Ω * inertialV V Ω φ t = 0 ∧\n    deriv (fun τ : ℝ => inertialV V Ω φ τ) t + 2 * Ω * inertialU V Ω φ t = 0 := by\n  constructor\n  · rw [inertial_u_deriv V Ω φ t]\n    ring\n  · rw [inertial_v_deriv V Ω φ t]\n    ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "V",
+          "φ",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "noncomputable def inertialU (V Ω φ : ℝ) (t : ℝ) : ℝ := V * Real.sin (2 * Ω * t + φ)",
+            "description": "Equation (2.12) for u, written with f = 2Ω"
+          },
+          {
+            "pattern": "noncomputable def inertialV (V Ω φ : ℝ) (t : ℝ) : ℝ := V * Real.cos (2 * Ω * t + φ)",
+            "description": "Equation (2.12) for v, written with f = 2Ω"
+          },
+          {
+            "pattern": "deriv (fun τ : ℝ => inertialU V Ω φ τ) t - 2 * Ω * inertialV V Ω φ t = 0",
+            "description": "First equation of (2.11) has zero residual"
+          },
+          {
+            "pattern": "deriv (fun τ : ℝ => inertialV V Ω φ τ) t + 2 * Ω * inertialU V Ω φ t = 0",
+            "description": "Second equation of (2.11) has zero residual"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Only the forward solution-checking direction is formalized; generality and uniqueness are not proved.",
+          "The sign normalization V ≥ 0 is omitted because the identities hold for all real V."
+        ],
+        "fidelityGaps": [
+          "The Lean theorem verifies that the functions in (2.12) satisfy (2.11). It does not formalize the textbook's general-solution claim that every solution has this form with constants V and φ."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.13a",
+      "title": "Differentiated x-trajectory recovers the velocity component",
+      "summary": "Checks that the candidate x-coordinate from integrating u in (2.13a) has derivative u. The theorem does not prove uniqueness of the antiderivative.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.12",
+        "2.13a"
+      ],
+      "dependsOn": [
+        "2.12"
+      ],
+      "symbols": [
+        {
+          "key": "Omega",
+          "notation": "Ω",
+          "name": "rotation rate",
+          "description": "Angular rate of the rotating framework. The Coriolis parameter is later defined as f = 2Ω.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Angular velocity of the rotating reference frame.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating framework of reference (§2.1–2.3)",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": [
+            "Ω ≠ 0 is needed where a trajectory formula divides by f = 2Ω."
+          ]
+        },
+        {
+          "key": "V",
+          "notation": "V",
+          "name": "particle speed amplitude",
+          "description": "An arbitrary constant of integration with dimensions of speed. The textbook notes that V can be chosen nonnegative without loss of generality.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": "Constant speed of the inertial oscillation.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "phi",
+          "notation": "φ",
+          "name": "phase constant",
+          "description": "An arbitrary constant of integration that sets the initial phase of the inertial oscillation.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "t",
+          "notation": "t",
+          "name": "time",
+          "description": "Time coordinate in the rotating framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "x0",
+          "notation": "x_0",
+          "name": "x-position integration constant",
+          "description": "Additional constant of integration fixed by the initial x-coordinate.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.13a",
+          "restrictions": []
+        },
+        {
+          "key": "x",
+          "notation": "x",
+          "name": "rotating x-coordinate",
+          "description": "Position coordinate along the rotating x-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.3a",
+          "restrictions": []
+        },
+        {
+          "key": "f",
+          "notation": "f",
+          "name": "Coriolis parameter",
+          "description": "The textbook introduces f = 2Ω for convenience in the free-motion problem. The formal definitions write 2Ω directly.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Twice the rotation-rate component normal to the motion plane.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": [
+            "f ≠ 0 is needed for the divisions in (2.13) and (2.14)."
+          ]
+        },
+        {
+          "key": "u",
+          "notation": "u",
+          "name": "x-component of velocity",
+          "description": "Velocity component along the rotating x-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.11",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_definition",
+          "statement": "The Coriolis parameter is defined by f = 2Ω.",
+          "explanation": "The textbook introduces f = 2Ω immediately after (2.12) for convenience. The Lean definitions write 2Ω directly; f is retained here for provenance.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "V_nonnegative_wlog",
+          "statement": "The amplitude V may be chosen nonnegative without loss of generality.",
+          "explanation": "The textbook makes this normalization after (2.12). The identity checked by Lean also holds for arbitrary real V, so the formal theorem does not assume a sign restriction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "f_nonzero",
+          "statement": "f = 2Ω is nonzero (equivalently Ω ≠ 0).",
+          "explanation": "Equations (2.13) and (2.14) divide by f. The surrounding prose does not state this restriction explicitly. It is recorded as a mathematical domain assumption inferred during formalization; Lean's division is total, so the hypothesis is included to match the real-quotient domain of the textbook.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hΩ : Ω ≠ 0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a",
+            "2.13b",
+            "2.14"
+          ]
+        },
+        {
+          "key": "initial_position_constants",
+          "statement": "x_0 and y_0 are constants of integration determined by the particle's initial coordinates.",
+          "explanation": "Equation (2.13) states that x_0 and y_0 are additional constants of integration; the text says they are to be determined from the initial coordinates.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a",
+            "2.13b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The source integrates u = V sin(ft + φ) once and writes x = x0 − (V/f) cos(ft + φ). The Lean check verifies the antiderivative relation by differentiating the candidate x-trajectory. It does not prove a uniqueness or existence theorem for indefinite integration.",
+        "steps": [
+          {
+            "previousExpression": "u = V sin(ft + φ) from (2.12)",
+            "resultExpression": "dx/dt = u",
+            "operation": "Use the definition of the velocity component",
+            "explanation": "The source states that the coordinates change according to dx/dt = u and dy/dt = v.",
+            "validity": "Kinematic definition of the velocity component.",
+            "definitionsUsed": [
+              "u",
+              "x"
+            ],
+            "sourceRefs": [
+              "(2.12)",
+              "§2.3"
+            ],
+            "provenance": "explicit",
+            "leanHelperNames": [],
+            "verificationStatus": "not_applicable"
+          },
+          {
+            "previousExpression": "dx/dt = V sin(ft + φ), f = 2Ω",
+            "resultExpression": "x = x_0 − (V/f) cos(ft + φ)",
+            "operation": "Integrate with respect to time, introducing x0 as an additive constant",
+            "explanation": "The source presents the result of this integration. The formal definition trajectoryX encodes it after substituting f = 2Ω.",
+            "validity": "Indefinite integration. The formal argument checks a candidate antiderivative rather than proving uniqueness.",
+            "definitionsUsed": [
+              "trajectoryX"
+            ],
+            "sourceRefs": [
+              "(2.13a)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "trajectoryX"
+            ]
+          },
+          {
+            "previousExpression": "x = x_0 − (V/(2Ω)) cos(2Ωt + φ)",
+            "resultExpression": "dx/dt = V sin(2Ωt + φ) = u",
+            "operation": "Differentiate the candidate trajectory using the chain rule",
+            "explanation": "The derivative calculation recovers u; Ω ≠ 0 is the domain condition needed for the real quotient 1/(2Ω).",
+            "validity": "Chain rule and field algebra under Ω ≠ 0.",
+            "definitionsUsed": [
+              "trajectoryX",
+              "inertialU"
+            ],
+            "sourceRefs": [
+              "(2.13a)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "trajectory_x_deriv"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [
+          "The theorem verifies that the candidate x-trajectory satisfies dx/dt = u; uniqueness of the antiderivative and the determination of x0 from initial data are not formalized."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trajectory_x_deriv",
+        "imports": [
+          "2.12"
+        ],
+        "definitionsCode": "noncomputable def trajectoryX (x0 V Ω φ : ℝ) (t : ℝ) : ℝ :=\n  x0 - (V / (2 * Ω)) * Real.cos (2 * Ω * t + φ)",
+        "declarationCode": "theorem trajectory_x_deriv (x0 V Ω φ t : ℝ) (hΩ : Ω ≠ 0) :\n    deriv (trajectoryX x0 V Ω φ) t = inertialU V Ω φ t := by\n  have hinner : HasDerivAt (fun τ : ℝ => 2 * Ω * τ + φ) (2 * Ω) t := by\n    have hid := (hasDerivAt_id t).const_mul (2 * Ω)\n    simpa using hid.add_const φ\n  have hcos := (Real.hasDerivAt_cos (2 * Ω * t + φ)).comp t hinner\n  have hmul : HasDerivAt (fun τ : ℝ => -(V / (2 * Ω)) * Real.cos (2 * Ω * τ + φ))\n      ((-(V / (2 * Ω))) * ((-Real.sin (2 * Ω * t + φ)) * (2 * Ω))) t :=\n    hcos.const_mul (-(V / (2 * Ω)))\n  have hx : HasDerivAt (fun τ : ℝ => trajectoryX x0 V Ω φ τ)\n      ((-(V / (2 * Ω))) * ((-Real.sin (2 * Ω * t + φ)) * (2 * Ω))) t := by\n    have hadd := hmul.const_add x0\n    simpa [trajectoryX, sub_eq_add_neg, neg_mul, mul_neg] using hadd\n  have h2 : (2 * Ω : ℝ) ≠ 0 := mul_ne_zero (by norm_num) hΩ\n  have hvalue : (-(V / (2 * Ω))) * ((-Real.sin (2 * Ω * t + φ)) * (2 * Ω)) =\n      V * Real.sin (2 * Ω * t + φ) := by\n    field_simp [h2]\n  rw [hx.deriv, hvalue]\n  unfold inertialU\n  ring",
+        "additionalAssumptionKeys": [
+          "f_nonzero"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x0",
+          "V",
+          "Ω",
+          "φ",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "noncomputable def trajectoryX (x0 V Ω φ : ℝ) (t : ℝ) : ℝ := x0 - (V / (2 * Ω)) * Real.cos (2 * Ω * t + φ)",
+            "description": "Equation (2.13a) written with f = 2Ω"
+          },
+          {
+            "pattern": "theorem trajectory_x_deriv (x0 V Ω φ t : ℝ) (hΩ : Ω ≠ 0)",
+            "description": "Inferred domain restriction for division by f is explicit"
+          },
+          {
+            "pattern": "deriv (trajectoryX x0 V Ω φ) t = inertialU V Ω φ t",
+            "description": "The coordinate formula is checked by the defining differential relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem checks a candidate antiderivative rather than proving uniqueness of the indefinite integral.",
+          "The initial coordinate x_0 is an arbitrary parameter; the theorem does not impose an initial-time condition."
+        ],
+        "fidelityGaps": [
+          "The Lean theorem verifies the antiderivative relation dx/dt = u for the formula in (2.13a). It does not formalize uniqueness of the integration up to the constant x_0 or the determination of x_0 from initial data."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.13b",
+      "title": "Differentiated y-trajectory recovers the velocity component",
+      "summary": "Checks that the candidate y-coordinate in (2.13b) has derivative v. Uniqueness of the antiderivative is not asserted.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.12",
+        "2.13b"
+      ],
+      "dependsOn": [
+        "2.12"
+      ],
+      "symbols": [
+        {
+          "key": "Omega",
+          "notation": "Ω",
+          "name": "rotation rate",
+          "description": "Angular rate of the rotating framework. The Coriolis parameter is later defined as f = 2Ω.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Angular velocity of the rotating reference frame.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating framework of reference (§2.1–2.3)",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": [
+            "Ω ≠ 0 is needed where a trajectory formula divides by f = 2Ω."
+          ]
+        },
+        {
+          "key": "V",
+          "notation": "V",
+          "name": "particle speed amplitude",
+          "description": "An arbitrary constant of integration with dimensions of speed. The textbook notes that V can be chosen nonnegative without loss of generality.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": "Constant speed of the inertial oscillation.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "phi",
+          "notation": "φ",
+          "name": "phase constant",
+          "description": "An arbitrary constant of integration that sets the initial phase of the inertial oscillation.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "t",
+          "notation": "t",
+          "name": "time",
+          "description": "Time coordinate in the rotating framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "y0",
+          "notation": "y_0",
+          "name": "y-position integration constant",
+          "description": "Additional constant of integration fixed by the initial y-coordinate.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.13b",
+          "restrictions": []
+        },
+        {
+          "key": "y",
+          "notation": "y",
+          "name": "rotating y-coordinate",
+          "description": "Position coordinate along the rotating y-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.3b",
+          "restrictions": []
+        },
+        {
+          "key": "f",
+          "notation": "f",
+          "name": "Coriolis parameter",
+          "description": "The textbook introduces f = 2Ω for convenience in the free-motion problem. The formal definitions write 2Ω directly.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Twice the rotation-rate component normal to the motion plane.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": [
+            "f ≠ 0 is needed for the divisions in (2.13) and (2.14)."
+          ]
+        },
+        {
+          "key": "v",
+          "notation": "v",
+          "name": "y-component of velocity",
+          "description": "Velocity component along the rotating y-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.11",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_definition",
+          "statement": "The Coriolis parameter is defined by f = 2Ω.",
+          "explanation": "The textbook introduces f = 2Ω immediately after (2.12) for convenience. The Lean definitions write 2Ω directly; f is retained here for provenance.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "V_nonnegative_wlog",
+          "statement": "The amplitude V may be chosen nonnegative without loss of generality.",
+          "explanation": "The textbook makes this normalization after (2.12). The identity checked by Lean also holds for arbitrary real V, so the formal theorem does not assume a sign restriction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "f_nonzero",
+          "statement": "f = 2Ω is nonzero (equivalently Ω ≠ 0).",
+          "explanation": "Equations (2.13) and (2.14) divide by f. The surrounding prose does not state this restriction explicitly. It is recorded as a mathematical domain assumption inferred during formalization; Lean's division is total, so the hypothesis is included to match the real-quotient domain of the textbook.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hΩ : Ω ≠ 0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a",
+            "2.13b",
+            "2.14"
+          ]
+        },
+        {
+          "key": "initial_position_constants",
+          "statement": "x_0 and y_0 are constants of integration determined by the particle's initial coordinates.",
+          "explanation": "Equation (2.13) states that x_0 and y_0 are additional constants of integration; the text says they are to be determined from the initial coordinates.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a",
+            "2.13b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The source integrates v = V cos(ft + φ) once and writes y = y0 + (V/f) sin(ft + φ). The Lean check verifies the antiderivative relation by differentiation.",
+        "steps": [
+          {
+            "previousExpression": "v = V cos(ft + φ) from (2.12)",
+            "resultExpression": "dy/dt = v",
+            "operation": "Use the definition of the velocity component",
+            "explanation": "The source states dy/dt = v.",
+            "validity": "Kinematic definition.",
+            "definitionsUsed": [
+              "v",
+              "y"
+            ],
+            "sourceRefs": [
+              "(2.12)",
+              "§2.3"
+            ],
+            "provenance": "explicit",
+            "leanHelperNames": [],
+            "verificationStatus": "not_applicable"
+          },
+          {
+            "previousExpression": "dy/dt = V cos(ft + φ), f = 2Ω",
+            "resultExpression": "y = y_0 + (V/f) sin(ft + φ)",
+            "operation": "Integrate with respect to time, introducing y0",
+            "explanation": "The source states this integration result.",
+            "validity": "Indefinite integration; the formal check verifies the candidate antiderivative.",
+            "definitionsUsed": [
+              "trajectoryY"
+            ],
+            "sourceRefs": [
+              "(2.13b)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "trajectoryY"
+            ]
+          },
+          {
+            "previousExpression": "y = y_0 + (V/(2Ω)) sin(2Ωt + φ)",
+            "resultExpression": "dy/dt = V cos(2Ωt + φ) = v",
+            "operation": "Differentiate the candidate trajectory using the chain rule",
+            "explanation": "The derivative calculation recovers v under Ω ≠ 0.",
+            "validity": "Chain rule and field algebra under Ω ≠ 0.",
+            "definitionsUsed": [
+              "trajectoryY",
+              "inertialV"
+            ],
+            "sourceRefs": [
+              "(2.13b)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "trajectory_y_deriv"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uniqueness of the antiderivative and determination of y0 from initial data are not formalized."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trajectory_y_deriv",
+        "imports": [
+          "2.12"
+        ],
+        "definitionsCode": "noncomputable def trajectoryY (y0 V Ω φ : ℝ) (t : ℝ) : ℝ :=\n  y0 + (V / (2 * Ω)) * Real.sin (2 * Ω * t + φ)",
+        "declarationCode": "theorem trajectory_y_deriv (y0 V Ω φ t : ℝ) (hΩ : Ω ≠ 0) :\n    deriv (trajectoryY y0 V Ω φ) t = inertialV V Ω φ t := by\n  have hinner : HasDerivAt (fun τ : ℝ => 2 * Ω * τ + φ) (2 * Ω) t := by\n    have hid := (hasDerivAt_id t).const_mul (2 * Ω)\n    simpa using hid.add_const φ\n  have hsin := (Real.hasDerivAt_sin (2 * Ω * t + φ)).comp t hinner\n  have hmul : HasDerivAt (fun τ : ℝ => (V / (2 * Ω)) * Real.sin (2 * Ω * τ + φ))\n      ((V / (2 * Ω)) * (Real.cos (2 * Ω * t + φ) * (2 * Ω))) t :=\n    hsin.const_mul (V / (2 * Ω))\n  have hy : HasDerivAt (fun τ : ℝ => trajectoryY y0 V Ω φ τ)\n      ((V / (2 * Ω)) * (Real.cos (2 * Ω * t + φ) * (2 * Ω))) t := by\n    have hadd := hmul.const_add y0\n    simpa [trajectoryY] using hadd\n  have h2 : (2 * Ω : ℝ) ≠ 0 := mul_ne_zero (by norm_num) hΩ\n  have hvalue : (V / (2 * Ω)) * (Real.cos (2 * Ω * t + φ) * (2 * Ω)) =\n      V * Real.cos (2 * Ω * t + φ) := by\n    field_simp [h2]\n  rw [hy.deriv, hvalue]\n  unfold inertialV\n  ring",
+        "additionalAssumptionKeys": [
+          "f_nonzero"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "y0",
+          "V",
+          "Ω",
+          "φ",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "noncomputable def trajectoryY (y0 V Ω φ : ℝ) (t : ℝ) : ℝ := y0 + (V / (2 * Ω)) * Real.sin (2 * Ω * t + φ)",
+            "description": "Equation (2.13b) written with f = 2Ω"
+          },
+          {
+            "pattern": "theorem trajectory_y_deriv (y0 V Ω φ t : ℝ) (hΩ : Ω ≠ 0)",
+            "description": "Inferred domain restriction for division by f is explicit"
+          },
+          {
+            "pattern": "deriv (trajectoryY y0 V Ω φ) t = inertialV V Ω φ t",
+            "description": "The coordinate formula is checked by the defining differential relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem checks a candidate antiderivative rather than proving uniqueness of the indefinite integral.",
+          "The initial coordinate y_0 is an arbitrary parameter; no initial-time condition is imposed."
+        ],
+        "fidelityGaps": [
+          "The Lean theorem verifies the antiderivative relation dy/dt = v for the formula in (2.13b). It does not formalize uniqueness of the integration up to y_0 or the determination of y_0 from initial data."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.14",
+      "title": "Inertial trajectories lie on a circle",
+      "summary": "Proves the circle relation (2.14) by substituting the trajectory formulas (2.13) and applying sin² + cos² = 1.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.13a",
+        "2.13b",
+        "2.14"
+      ],
+      "dependsOn": [
+        "2.13a",
+        "2.13b"
+      ],
+      "symbols": [
+        {
+          "key": "Omega",
+          "notation": "Ω",
+          "name": "rotation rate",
+          "description": "Angular rate of the rotating framework. The Coriolis parameter is later defined as f = 2Ω.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Angular velocity of the rotating reference frame.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating framework of reference (§2.1–2.3)",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": [
+            "Ω ≠ 0 is needed where a trajectory formula divides by f = 2Ω."
+          ]
+        },
+        {
+          "key": "V",
+          "notation": "V",
+          "name": "particle speed amplitude",
+          "description": "An arbitrary constant of integration with dimensions of speed. The textbook notes that V can be chosen nonnegative without loss of generality.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": "Constant speed of the inertial oscillation.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "phi",
+          "notation": "φ",
+          "name": "phase constant",
+          "description": "An arbitrary constant of integration that sets the initial phase of the inertial oscillation.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": []
+        },
+        {
+          "key": "t",
+          "notation": "t",
+          "name": "time",
+          "description": "Time coordinate in the rotating framework.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.1a",
+          "restrictions": []
+        },
+        {
+          "key": "x0",
+          "notation": "x_0",
+          "name": "x-position integration constant",
+          "description": "Additional constant of integration fixed by the initial x-coordinate.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.13a",
+          "restrictions": []
+        },
+        {
+          "key": "y0",
+          "notation": "y_0",
+          "name": "y-position integration constant",
+          "description": "Additional constant of integration fixed by the initial y-coordinate.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.13b",
+          "restrictions": []
+        },
+        {
+          "key": "x",
+          "notation": "x",
+          "name": "rotating x-coordinate",
+          "description": "Position coordinate along the rotating x-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.3a",
+          "restrictions": []
+        },
+        {
+          "key": "y",
+          "notation": "y",
+          "name": "rotating y-coordinate",
+          "description": "Position coordinate along the rotating y-axis.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.3b",
+          "restrictions": []
+        },
+        {
+          "key": "f",
+          "notation": "f",
+          "name": "Coriolis parameter",
+          "description": "The textbook introduces f = 2Ω for convenience in the free-motion problem. The formal definitions write 2Ω directly.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s⁻¹",
+          "physicalMeaning": "Twice the rotation-rate component normal to the motion plane.",
+          "objectKind": "scalar",
+          "coordinateSystem": "rotating plane",
+          "sourceEquationNumber": "2.12",
+          "restrictions": [
+            "f ≠ 0 is needed for the divisions in (2.13) and (2.14)."
+          ]
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_definition",
+          "statement": "The Coriolis parameter is defined by f = 2Ω.",
+          "explanation": "The textbook introduces f = 2Ω immediately after (2.12) for convenience. The Lean definitions write 2Ω directly; f is retained here for provenance.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "V_nonnegative_wlog",
+          "statement": "The amplitude V may be chosen nonnegative without loss of generality.",
+          "explanation": "The textbook makes this normalization after (2.12). The identity checked by Lean also holds for arbitrary real V, so the formal theorem does not assume a sign restriction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.12",
+          "equations": []
+        },
+        {
+          "key": "f_nonzero",
+          "statement": "f = 2Ω is nonzero (equivalently Ω ≠ 0).",
+          "explanation": "Equations (2.13) and (2.14) divide by f. The surrounding prose does not state this restriction explicitly. It is recorded as a mathematical domain assumption inferred during formalization; Lean's division is total, so the hypothesis is included to match the real-quotient domain of the textbook.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hΩ : Ω ≠ 0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a",
+            "2.13b",
+            "2.14"
+          ]
+        },
+        {
+          "key": "initial_position_constants",
+          "statement": "x_0 and y_0 are constants of integration determined by the particle's initial coordinates.",
+          "explanation": "Equation (2.13) states that x_0 and y_0 are additional constants of integration; the text says they are to be determined from the initial coordinates.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a",
+            "2.13b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The textbook substitutes (2.13a,b) into (x−x0)²+(y−y0)² and uses the Pythagorean identity to obtain a constant radius squared.",
+        "steps": [
+          {
+            "previousExpression": "x − x_0 = −(V/f) cos(ft + φ) and y − y_0 = (V/f) sin(ft + φ)",
+            "resultExpression": "(x − x_0)² + (y − y_0)² = (V/f)² (cos²(ft + φ) + sin²(ft + φ))",
+            "operation": "Substitute (2.13a,b) and factor",
+            "explanation": "Expanding the squares and factoring the common amplitude squared.",
+            "validity": "Ring algebra; f = 2Ω and f ≠ 0 are recorded as assumptions.",
+            "definitionsUsed": [
+              "trajectoryX",
+              "trajectoryY"
+            ],
+            "sourceRefs": [
+              "(2.13a)",
+              "(2.13b)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "trajectoryX",
+              "trajectoryY"
+            ]
+          },
+          {
+            "previousExpression": "cos² θ + sin² θ = 1",
+            "resultExpression": "(x − x_0)² + (y − y_0)² = (V/f)²",
+            "operation": "Apply the Pythagorean identity",
+            "explanation": "The trigonometric identity removes the time-dependent phase.",
+            "validity": "Real trigonometric identity.",
+            "sourceRefs": [
+              "(2.14)"
+            ],
+            "provenance": "inferred",
+            "leanHelperNames": [
+              "Real.sin_sq_add_cos_sq",
+              "inertial_trajectory_circle"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inertial_trajectory_circle",
+        "imports": [
+          "2.13a",
+          "2.13b"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem inertial_trajectory_circle (x0 y0 V Ω φ t : ℝ) (hΩ : Ω ≠ 0) :\n    (trajectoryX x0 V Ω φ t - x0) ^ 2 + (trajectoryY y0 V Ω φ t - y0) ^ 2 =\n      (V / (2 * Ω)) ^ 2 := by\n  unfold trajectoryX trajectoryY\n  calc\n    (x0 - (V / (2 * Ω)) * Real.cos (2 * Ω * t + φ) - x0) ^ 2 +\n        (y0 + (V / (2 * Ω)) * Real.sin (2 * Ω * t + φ) - y0) ^ 2\n        = (V / (2 * Ω)) ^ 2 *\n            (Real.sin (2 * Ω * t + φ) ^ 2 + Real.cos (2 * Ω * t + φ) ^ 2) := by\n          ring\n    _ = (V / (2 * Ω)) ^ 2 := by\n          rw [Real.sin_sq_add_cos_sq]\n          ring",
+        "additionalAssumptionKeys": [
+          "f_nonzero"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x0",
+          "y0",
+          "V",
+          "Ω",
+          "φ",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inertial_trajectory_circle (x0 y0 V Ω φ t : ℝ) (hΩ : Ω ≠ 0)",
+            "description": "All source parameters and the inferred nonzero-division hypothesis are explicit"
+          },
+          {
+            "pattern": "(trajectoryX x0 V Ω φ t - x0) ^ 2 + (trajectoryY y0 V Ω φ t - y0) ^ 2 = (V / (2 * Ω)) ^ 2",
+            "description": "Equation (2.14) with f = 2Ω"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem inherits the inferred assumption f = 2Ω ≠ 0 from (2.13).",
+          "Equations (2.13a,b) are encoded as definitions; this theorem proves the algebraic circle identity for those trajectory functions, not an existence/uniqueness theorem for the underlying ODE."
+        ],
+        "fidelityGaps": []
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "equationNumber": "3.1",
+      "category": "physical_model_equation",
+      "formalizationStatus": "empirical_or_assumed",
+      "reason": "Mass conservation is a physical premise of the model, not a mathematical theorem proved from finer principles. The displayed differential form also assumes Cartesian coordinates and smooth fields.",
+      "symbols": [
+        {
+          "key": "rho",
+          "notation": "ρ",
+          "name": "fluid density",
+          "description": "Density of the fluid in the mass budget.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "kg m⁻³",
+          "physicalMeaning": "Mass per unit volume.",
+          "objectKind": "scalar",
+          "coordinateSystem": "Cartesian coordinates (x,y,z)",
+          "sourceEquationNumber": "3.1",
+          "restrictions": []
+        },
+        {
+          "key": "coord_x",
+          "notation": "x",
+          "name": "eastward coordinate",
+          "description": "Horizontal Cartesian coordinate; the source takes x eastward and y northward in §3.2.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "Cartesian coordinates",
+          "sourceEquationNumber": "3.1",
+          "restrictions": []
+        },
+        {
+          "key": "coord_y",
+          "notation": "y",
+          "name": "northward coordinate",
+          "description": "Horizontal Cartesian coordinate.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "Cartesian coordinates",
+          "sourceEquationNumber": "3.1",
+          "restrictions": []
+        },
+        {
+          "key": "coord_z",
+          "notation": "z",
+          "name": "vertical coordinate",
+          "description": "Vertical Cartesian coordinate.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "Cartesian coordinates",
+          "sourceEquationNumber": "3.1",
+          "restrictions": []
+        },
+        {
+          "key": "w",
+          "notation": "w",
+          "name": "vertical velocity component",
+          "description": "Vertical component of the fluid velocity.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m s⁻¹",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": "Cartesian coordinates",
+          "sourceEquationNumber": "3.1",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "mass_conservation",
+          "statement": "Mass is conserved in the fluid model.",
+          "explanation": "The source calls this a necessary statement in fluid mechanics and derives the local balance from it. It is a physical premise and is not proved by Lean in this project.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.1",
+          "equations": [
+            "3.1"
+          ]
+        },
+        {
+          "key": "cartesian_short_length_scale",
+          "statement": "A Cartesian coordinate system is used and curvature terms are neglected; the source restricts this to length scales substantially shorter than the global scale.",
+          "explanation": "The text explicitly notes spherical curvature corrections and then sets them aside.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.1",
+          "equations": [
+            "3.1"
+          ]
+        },
+        {
+          "key": "smooth_mass_fields",
+          "statement": "ρ, u, v, and w are sufficiently smooth for the displayed partial derivatives to exist in the classical sense.",
+          "explanation": "Implicit in writing the classical differential continuity equation. Recorded during analysis rather than silently assumed.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.1",
+          "equations": [
+            "3.1"
+          ]
+        }
+      ]
+    },
+    {
+      "equationNumber": "3.6",
+      "category": "physical_model_equation",
+      "formalizationStatus": "empirical_or_assumed",
+      "reason": "The linear seawater equation of state is a constitutive/empirical model used for most applications. It is not proved as a theorem. Treating it as an exact identity would erase the incompressibility and linearization assumptions.",
+      "symbols": [
+        {
+          "key": "rho0",
+          "notation": "ρ_0",
+          "name": "reference density",
+          "description": "Reference density for seawater; the text gives a typical value of 1028 kg/m³.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "kg m⁻³",
+          "physicalMeaning": "Reference density in the linearized equation of state.",
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        },
+        {
+          "key": "alpha_thermal",
+          "notation": "α",
+          "name": "thermal expansion coefficient",
+          "description": "Coefficient of thermal expansion. The text gives a typical value of 1.7×10⁻⁴ K⁻¹.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "K⁻¹",
+          "physicalMeaning": "Relative density decrease per increase in temperature near the reference state.",
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        },
+        {
+          "key": "T",
+          "notation": "T",
+          "name": "temperature",
+          "description": "Temperature (degrees Celsius or Kelvin in the source).",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "K",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        },
+        {
+          "key": "T0",
+          "notation": "T_0",
+          "name": "reference temperature",
+          "description": "Reference temperature; the source gives 10 °C = 283 K as a typical value.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "K",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        },
+        {
+          "key": "beta_saline",
+          "notation": "β",
+          "name": "saline contraction coefficient",
+          "description": "Coefficient of saline contraction; the source calls it β by analogy with α.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "psu⁻¹",
+          "physicalMeaning": "Relative density increase per increase in salinity near the reference state.",
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        },
+        {
+          "key": "S",
+          "notation": "S",
+          "name": "salinity",
+          "description": "Salinity, expressed in psu or parts per thousand in the source.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "psu",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        },
+        {
+          "key": "S0",
+          "notation": "S_0",
+          "name": "reference salinity",
+          "description": "Reference salinity; the source gives 35 as a typical value.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "psu",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "3.6",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "seawater_incompressible",
+          "statement": "For most applications the density of seawater may be treated as independent of pressure.",
+          "explanation": "The source explicitly states this incompressibility assumption before displaying (3.6).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.6",
+          "equations": [
+            "3.6"
+          ]
+        },
+        {
+          "key": "linear_density_TS",
+          "statement": "Density is approximated as linearly dependent on temperature and salinity near the reference values.",
+          "explanation": "The source says 'it can be assumed' that density is linearly dependent on T and S. This is a model approximation, not an exact constitutive law.",
+          "explicitInSource": true,
+          "kind": "empirical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.6",
+          "equations": [
+            "3.6"
+          ]
+        },
+        {
+          "key": "small_deviations_reference",
+          "statement": "T − T_0 and S − S_0 are small enough that the linear approximation is acceptable.",
+          "explanation": "Implicit in a first-order expansion about (T_0,S_0). Recorded explicitly so no reader mistakes (3.6) for a global exact law.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.6",
+          "equations": [
+            "3.6"
+          ]
+        },
+        {
+          "key": "constant_expansion_coefficients",
+          "statement": "α and β are treated as constants over the validity range.",
+          "explanation": "The displayed linear relation uses constant coefficients; dependence on T, S, or p is neglected.",
+          "explicitInSource": false,
+          "kind": "empirical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.6",
+          "equations": [
+            "3.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

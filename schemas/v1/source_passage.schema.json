@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/source_passage.schema.json",
+  "title": "textbook-lean source_passage schema v1",
+  "$ref": "#/definitions/source_passage_v1",
+  "definitions": {
+    "source_passage_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "chapterId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sectionId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "body",
+            "equation",
+            "heading",
+            "figure_caption",
+            "reference"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "lineStart": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "lineEnd": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "bookId",
+        "chapterId",
+        "sectionId",
+        "kind",
+        "text",
+        "lineStart",
+        "lineEnd",
+        "page",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

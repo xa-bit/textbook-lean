@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/symbol.schema.json",
+  "title": "textbook-lean symbol schema v1",
+  "$ref": "#/definitions/symbol_v1",
+  "definitions": {
+    "symbol_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "chapterId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "book",
+            "chapter",
+            "local"
+          ]
+        },
+        "notation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "mathType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "units": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "physicalMeaning": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objectKind": {
+          "type": "string",
+          "enum": [
+            "scalar",
+            "vector",
+            "matrix",
+            "tensor",
+            "function",
+            "operator",
+            "set",
+            "other",
+            "unknown"
+          ]
+        },
+        "coordinateSystem": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceLocation": {
+          "type": "object",
+          "properties": {
+            "sourceFile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "section": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "equationNumber": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lineStart": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lineEnd": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "sourceFile",
+            "page",
+            "section",
+            "equationNumber",
+            "lineStart",
+            "lineEnd"
+          ],
+          "additionalProperties": false
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relatedEquationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "bookId",
+        "chapterId",
+        "scope",
+        "notation",
+        "name",
+        "description",
+        "mathType",
+        "domain",
+        "units",
+        "physicalMeaning",
+        "objectKind",
+        "coordinateSystem",
+        "sourceLocation",
+        "restrictions",
+        "relatedEquationIds"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

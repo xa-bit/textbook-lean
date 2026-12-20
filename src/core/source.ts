@@ -1,0 +1,465 @@
+import { normalizeTag, sha256, truncate } from "./ids.js";
+
+export interface ParsedChapter {
+  number: string;
+  title: string;
+  ordinal: number;
+  lineStart: number;
+}
+
+export interface ParsedSection {
+  number: string;
+  title: string;
+  chapterNumber: string;
+  lineStart: number;
+  lineEnd: number;
+}
+
+export interface ParsedStructure {
+  bodyStartLine: number;
+  chapters: ParsedChapter[];
+  sections: ParsedSection[];
+}
+
+export interface SourceBlock {
+  kind: "paragraph" | "equation" | "heading" | "other" | "figure_caption";
+  lineStart: number;
+  lineEnd: number;
+  text: string;
+  page: number | null;
+}
+
+export interface RawEquationSegment {
+  equationNumber: string | null;
+  latex: string;
+  labelStyle: "tag" | "inline_label" | "none";
+}
+
+export function parseBookStructure(content: string): ParsedStructure {
+  const lines = content.split(/\r?\n/);
+  let bodyStart = lines.findIndex((line) => /^#\s+Chapter\s+\d+\b/.test(line));
+  if (bodyStart < 0) bodyStart = 0;
+
+  const chapters: ParsedChapter[] = [];
+  const sections: ParsedSection[] = [];
+  let chapter: ParsedChapter | null = null;
+  let section: ParsedSection | null = null;
+  let chapterNeedsTitle = false;
+
+  const closeSection = (lineIndex: number) => {
+    if (section) {
+      section.lineEnd = lineIndex;
+      section = null;
+    }
+  };
+
+  for (let i = bodyStart; i < lines.length; i += 1) {
+    const line = lines[i] ?? "";
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (parsePageMarker(trimmed) !== null) continue;
+
+    const chapterMatch = /^#\s+Chapter\s+(\d+)\b[:\-—]?\s*(.*)$/.exec(trimmed);
+    if (chapterMatch) {
+      closeSection(i);
+      const number = chapterMatch[1]!;
+      const rest = (chapterMatch[2] ?? "").trim();
+      chapter = {
+        number,
+        title: rest,
+        ordinal: Number.parseInt(number, 10) - 1,
+        lineStart: i + 1,
+      };
+      chapterNeedsTitle = rest.length === 0;
+      chapters.push(chapter);
+      chapterNeedsTitle = rest.length === 0;
+      continue;
+    }
+
+    if (/^#\s+/.test(trimmed)) {
+      const title = trimmed.replace(/^#\s+/, "").trim();
+      if (chapter && chapterNeedsTitle) {
+        chapter.title = title;
+        chapterNeedsTitle = false;
+      }
+      closeSection(i);
+      continue;
+    }
+
+    const sectionMatch = /^##\s+(\d+)\.(\d+)(?:\.(\d+))?\s+(.*)$/.exec(trimmed);
+    if (sectionMatch) {
+      if (sectionMatch[3]) {
+        // A numbered subsection is part of its parent section. It is retained in
+        // the text but does not end the parent's line range.
+        continue;
+      }
+      closeSection(i);
+      if (!chapter) continue;
+      section = {
+        number: `${sectionMatch[1]}.${sectionMatch[2]}`,
+        title: (sectionMatch[4] ?? "").trim(),
+        chapterNumber: chapter.number,
+        lineStart: i + 1,
+        lineEnd: lines.length,
+      };
+      sections.push(section);
+      continue;
+    }
+
+    if (/^##\s+/.test(trimmed)) {
+      // Unnumbered back-matter headings (e.g. "Analytical Problems") end the
+      // currently selected section but are not part of a numbered section.
+      closeSection(i);
+      continue;
+    }
+
+    if (/^#\s+/.test(trimmed)) {
+      closeSection(i);
+    }
+  }
+  closeSection(lines.length);
+
+  const seen = new Map<string, number>();
+  for (const item of sections) {
+    const key = `${item.chapterNumber}:${item.number}:${item.lineStart}`;
+    seen.set(key, (seen.get(key) ?? 0) + 1);
+  }
+  return {
+    bodyStartLine: bodyStart + 1,
+    chapters,
+    sections,
+  };
+}
+
+function isImageOrBinaryLine(line: string): boolean {
+  const trimmed = line.trim();
+  return (
+    trimmed.startsWith("![") ||
+    trimmed.includes("data:image/") ||
+    trimmed.length > 20_000
+  );
+}
+
+export function parseSectionBlocks(
+  lines: string[],
+  lineStart: number,
+  lineEnd: number,
+): SourceBlock[] {
+  const blocks: SourceBlock[] = [];
+  let paragraph: { start: number; parts: string[] } | null = null;
+  let currentPage: number | null = null;
+  let i = lineStart - 1;
+  const last = Math.min(lineEnd, lines.length) - 1;
+
+  const flush = () => {
+    if (paragraph && paragraph.parts.length > 0) {
+      const text = paragraph.parts.join("\n").replace(/[ \t]+/g, " ").trim();
+      if (text) {
+        blocks.push({
+          kind: /^Figure\s+\d/.test(text) ? "figure_caption" : "paragraph",
+          lineStart: paragraph.start + 1,
+          lineEnd: paragraph.start + paragraph.parts.length,
+          text,
+          page: currentPage,
+        });
+      }
+    }
+    paragraph = null;
+  };
+
+  while (i <= last) {
+    const line = lines[i] ?? "";
+    const trimmed = line.trim();
+    const pageMarker = parsePageMarker(trimmed);
+    if (pageMarker !== null) {
+      flush();
+      currentPage = pageMarker;
+      i += 1;
+      continue;
+    }
+    if (!trimmed) {
+      flush();
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith("<details>") || trimmed.startsWith("<details ")) {
+      flush();
+      const start = i;
+      while (i <= last && !(lines[i] ?? "").includes("</details>")) i += 1;
+      blocks.push({ kind: "other", lineStart: start + 1, lineEnd: i + 1, text: "", page: currentPage });
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith("$$")) {
+      flush();
+      const start = i;
+      const singleLine = trimmed.length > 4 && trimmed.endsWith("$$");
+      let content: string;
+      if (singleLine) {
+        content = trimmed.slice(2, -2).trim();
+        i += 1;
+      } else {
+        content = trimmed.slice(2);
+        i += 1;
+        while (i <= last) {
+          const inner = lines[i] ?? "";
+          if (inner.trim() === "$$") {
+            i += 1;
+            break;
+          }
+          content += `\n${inner}`;
+          i += 1;
+        }
+      }
+      blocks.push({
+        kind: "equation",
+        lineStart: start + 1,
+        lineEnd: i,
+        text: content.trim(),
+        page: currentPage,
+      });
+      continue;
+    }
+
+    if (/^#{1,6}\s+/.test(trimmed)) {
+      flush();
+      blocks.push({ kind: "heading", lineStart: i + 1, lineEnd: i + 1, text: trimmed, page: currentPage });
+      i += 1;
+      continue;
+    }
+
+    if (isImageOrBinaryLine(line)) {
+      flush();
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith("<") && trimmed.endsWith(">") && !trimmed.includes(" ")) {
+      // Standalone HTML container tags carry no mathematical content.
+      flush();
+      i += 1;
+      continue;
+    }
+
+    if (!paragraph) paragraph = { start: i, parts: [] };
+    paragraph.parts.push(trimmed);
+    i += 1;
+  }
+  flush();
+  return blocks;
+}
+
+export const PAGE_MARKER_PREFIX = "<!-- textbook-lean:page:";
+
+export function parsePageMarker(trimmedLine: string): number | null {
+  if (!trimmedLine.startsWith(PAGE_MARKER_PREFIX) || !trimmedLine.endsWith("-->")) return null;
+  const raw = trimmedLine.slice(PAGE_MARKER_PREFIX.length, -3).trim();
+  const page = Number.parseInt(raw, 10);
+  return Number.isFinite(page) && page > 0 ? page : null;
+}
+
+function cleanSegment(segment: string): string {
+  return segment
+    .replace(/\\label\s*\{[^{}]*\}/g, "")
+    .replace(/^\s*(?:\\quad|\\qquad|\\[,;:!]|\s|,|;|\\\\)+/, "")
+    .replace(/(?:\\quad|\\qquad|\\[,;:!]|\s|,|;|\\\\)+\s*$/, "")
+    .replace(/\\(?:displaystyle|textstyle)\b/g, "")
+    .trim();
+}
+
+const INLINE_LABEL = /\(\s*(\d+)\s*\.\s*(\d+)\s*(?:\\mathrm\s*\{([A-Za-z]+)\}|([A-Za-z]))?\s*\)/g;
+
+/**
+ * Splits a display-math block into individual numbered equations. It supports
+ * both LaTeX \tag{...} and the inline `(2. 1 \mathrm{a})` labels produced by
+ * the OCR/Markdown pipeline used by the sample book.
+ */
+export function splitEquationBlock(block: string): RawEquationSegment[] {
+  const tagMatches = [...block.matchAll(/\\tag\s*\{([^{}]+)\}/g)];
+  if (tagMatches.length > 0) {
+    const segments: RawEquationSegment[] = [];
+    let cursor = 0;
+    for (const match of tagMatches) {
+      const index = match.index ?? 0;
+      const latex = cleanSegment(block.slice(cursor, index));
+      if (latex) {
+        segments.push({
+          equationNumber: normalizeEquationNumber(match[1] ?? ""),
+          latex,
+          labelStyle: "tag",
+        });
+      }
+      cursor = index + match[0].length;
+    }
+    const tail = cleanSegment(block.slice(cursor));
+    if (tail && !/^[.,;]+$/.test(tail)) {
+      segments.push({ equationNumber: null, latex: tail, labelStyle: "none" });
+    }
+    if (segments.length > 0) return segments;
+  }
+
+  const inlineMatches = [...block.matchAll(INLINE_LABEL)];
+  if (inlineMatches.length > 0) {
+    const segments: RawEquationSegment[] = [];
+    let cursor = 0;
+    for (const match of inlineMatches) {
+      const index = match.index ?? 0;
+      const latex = cleanSegment(block.slice(cursor, index));
+      const n = match[1]!;
+      const m = match[2]!;
+      const letter = match[3] ?? match[4] ?? "";
+      if (latex) {
+        segments.push({
+          equationNumber: normalizeEquationNumber(`${n}.${m}${letter}`),
+          latex,
+          labelStyle: "inline_label",
+        });
+      }
+      cursor = index + match[0].length;
+    }
+    const tail = cleanSegment(block.slice(cursor));
+    if (tail && !/^[.,;]+$/.test(tail)) {
+      segments.push({ equationNumber: null, latex: tail, labelStyle: "none" });
+    }
+    if (segments.length > 0) return segments;
+  }
+
+  const unnumbered: RawEquationSegment[] = [
+    { equationNumber: null, latex: cleanSegment(block), labelStyle: "none" },
+  ];
+  return unnumbered.filter((segment) => segment.latex.length > 0);
+}
+
+export function normalizeEquationNumber(raw: string): string | null {
+  const cleaned = normalizeTag(raw);
+  if (!cleaned) return null;
+  return cleaned;
+}
+
+/**
+ * `align`/`array` blocks can leave a segment that contains only an environment
+ * delimiter. Such a segment is a formatting artifact, not a mathematical
+ * expression, and must not enter the equation catalog as a fake formula.
+ */
+export function isStructuralFragment(latex: string): boolean {
+  const stripped = latex
+    .replace(/\\(?:begin|end)\s*\{[^{}]*\}(?:\s*\{[^{}]*\})?/g, "")
+    .replace(/\\(?:label|nonumber|notag)\b(?:\s*\{[^{}]*\})?/g, "")
+    .replace(/\\(?:left|right)\s*[.[\]()]/g, "")
+    .replace(/\\\\/g, "")
+    .replace(/\\[,;:!]/g, "")
+    .replace(/\\(?:qquad|quad)\b/g, "")
+    .replace(/[\s{}&.,;:]/g, "");
+  return stripped.length === 0;
+}
+
+export function normalizeLatexExpression(latex: string): string {
+  return cleanSegment(latex)
+    .replace(/\\tag\s*\{[^{}]+\}/g, "")
+    .replace(/\((\d+\s*\.\s*\d+(?:\\mathrm\{[A-Za-z]+\}|[A-Za-z])?)\)/g, "")
+    .replace(/\\(?:label|nonumber|notag)\b/g, "")
+    .replace(/\\left|\\right|\\displaystyle/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const GREEK = [
+  "alpha",
+  "beta",
+  "gamma",
+  "delta",
+  "epsilon",
+  "varepsilon",
+  "zeta",
+  "eta",
+  "theta",
+  "vartheta",
+  "iota",
+  "kappa",
+  "lambda",
+  "mu",
+  "nu",
+  "xi",
+  "pi",
+  "rho",
+  "sigma",
+  "tau",
+  "upsilon",
+  "phi",
+  "varphi",
+  "chi",
+  "psi",
+  "omega",
+  "Gamma",
+  "Delta",
+  "Theta",
+  "Lambda",
+  "Xi",
+  "Pi",
+  "Sigma",
+  "Upsilon",
+  "Phi",
+  "Psi",
+  "Omega",
+];
+
+export function extractVariableTokens(latex: string): string[] {
+  const tokens = new Set<string>();
+  for (const name of GREEK) {
+    if (new RegExp(`\\\\${name}\\b`).test(latex)) tokens.add(name);
+  }
+  const stripped = latex
+    .replace(/\\(?:begin|end)\s*\{[^{}]*\}/g, " ")
+    .replace(/\\(?:frac|dfrac|tfrac|sqrt|mathbf|boldsymbol|vec|hat|bar|tilde|mathrm|text|operatorname|tag)\s*/g, " ")
+    .replace(/\\(?:partial|nabla|times|cdot|sin|cos|tan|exp|log|ln|lim|sum|int)\b/g, " ")
+    .replace(/\\[A-Za-z]+/g, " ")
+    .replace(/[^A-Za-z]/g, " ");
+  for (const token of stripped.split(/\s+/)) {
+    if (token.length === 1 && !/[A-Z]/.test(token) && !["e", "d"].includes(token)) {
+      tokens.add(token);
+    } else if (token.length > 1 && /^[A-Za-z]+$/.test(token) && token === token.toLowerCase()) {
+      // Multi-letter identifiers are intentionally not auto-split into symbols;
+      // mathematical words like "cos" have already been removed above.
+      tokens.add(token);
+    }
+  }
+  return [...tokens].sort((a, b) => a.localeCompare(b));
+}
+
+export function extractUnits(text: string): string[] {
+  const units = new Set<string>();
+  for (const match of text.matchAll(/\\mathrm\s*\{([^{}]*(?:kg|m\/|m\^|s\^|K|psu|Pa|N\/)[^{}]*)\}/g)) {
+    units.add(match[1]!.replace(/\s+/g, " ").trim());
+  }
+  for (const label of ["kg/m³", "kg/m^3", "m/s", "K", "psu", "Pa"]) {
+    if (text.includes(label)) units.add(label);
+  }
+  return [...units];
+}
+
+export function extractedSurroundingText(
+  blocks: SourceBlock[],
+  equationIndex: number,
+): string {
+  let previous: SourceBlock | undefined;
+  for (let i = equationIndex - 1; i >= 0; i -= 1) {
+    if (blocks[i]?.kind === "paragraph" || blocks[i]?.kind === "figure_caption") {
+      previous = blocks[i];
+      break;
+    }
+  }
+  let next: SourceBlock | undefined;
+  for (let i = equationIndex + 1; i < blocks.length; i += 1) {
+    if (blocks[i]?.kind === "paragraph") {
+      next = blocks[i];
+      break;
+    }
+  }
+  return truncate([previous?.text, next?.text].filter(Boolean).join("\n\n"));
+}
+
+export function sectionPassageId(bookId: string, sectionId: string, lineStart: number, text: string): string {
+  return `${bookId}-${sectionId}-p${lineStart}-${sha256(text).slice(0, 6)}`;
+}

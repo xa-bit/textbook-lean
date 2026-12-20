@@ -1,0 +1,66 @@
+# GFD sample output
+
+This directory is a snapshot of a real partial-book run on *Introduction to Geophysical Fluid Dynamics* using sections **2.1, 2.3, 2.5, 3.1, and 3.3**.
+
+- **Book ID:** `book_gfd_ce60786f`
+- **Source SHA-256:** `ce60786fc8ec7a558fdb47bcbfd1bd5e5c13389c2bb948421d7331e67925fdae`
+- **Selection:** sections 2.1, 2.3, 2.5, 3.1, 3.3
+- **Extracted equations:** 41
+- **Reconstructed derivations:** 5
+- **Kernel-verified theorems:** 5
+- **Semantically reviewed equations:** 0 (the rule audits are mechanical pre-audits; no independent model or human semantic approval was recorded)
+- **Semantic review pending:** 2
+- **Semantic changes requested:** 3
+- **Physical/model equations:** 2
+- **Lean:** 4.37.1; **Mathlib:** v4.37.1
+- **Workflow tasks:** 19 succeeded, 0 failed
+- **Coverage flag:** **partial-book** — only the five selected sections are counted. The original source is not included in this snapshot.
+
+The source book itself remains outside the repository and under its own terms. The snapshot contains the extracted evidence for the selected sections and the generated formalizations.
+
+## What was actually verified
+
+All five targets were compiled by the real Lean toolchain with `lake build`. Every recorded verification has exit code 0, no proof placeholders, no custom axioms, and actual Lean/Mathlib versions matching the pins.
+
+| Target | Lean theorem | Lean status | Semantic status | What the formal theorem establishes |
+|---|---|---|---|---|
+| (2.3a) | `coordinates_2_3` | kernel verified | review pending (rule audit passed) | The rotating-basis coordinates recover the inertial position vector; exactly the coordinate identity encoded by (2.3a,b). |
+| (2.12) | `inertial_solution_2_11` | kernel verified | changes requested | The functions in (2.12) satisfy the free-motion ODEs (2.11). **The textbook's “general solution” claim is not proved**, so the audit flags a known fidelity gap. |
+| (2.13a) | `trajectory_x_deriv` | kernel verified | changes requested | The candidate x-trajectory differentiates back to u. **Uniqueness of the antiderivative and the initial-time determination of x₀ are not formalized.** |
+| (2.13b) | `trajectory_y_deriv` | kernel verified | changes requested | The candidate y-trajectory differentiates back to v. **Uniqueness and the initial-time determination of y₀ are not formalized.** |
+| (2.14) | `inertial_trajectory_circle` | kernel verified | review pending (rule audit passed) | The algebraic circle relation obtained from the trajectory formulas, using sin² + cos² = 1 and the inferred assumption Ω ≠ 0. |
+
+The three `changes requested` rows are deliberate demonstrations of the project's central rule: **a theorem compiling in Lean is not evidence that it faithfully formalizes the textbook claim**. The provenance and user-facing review pages show the gap rather than hiding it.
+
+## Other selected equations
+
+- The **continuity equation (3.1)** is classified as a physical model equation and left at `empirical_or_assumed`. It is not counted as a proved theorem. Its record distinguishes mass conservation, the Cartesian/short-length-scale setting, and the inferred smoothness assumption.
+- The **linear seawater equation of state (3.6)** is classified as a physical/constitutive model at `empirical_or_assumed`. Its assumptions include incompressibility, linear dependence on temperature and salinity, small deviations from the reference state, and constant coefficients. It is not presented as an exact theorem.
+- The remaining extracted equations are preserved in the catalog with `extracted` status and are counted as not formalized. They were not silently discarded.
+- Unselected sections (2.2, 2.4, and the rest of the book) are present structurally but are outside the selected scope; the coverage ledger's whole-book row is flagged `partial_book_coverage`.
+
+## Evidence in this snapshot
+
+- [`workspace/database/textbook-lean.sqlite`](workspace/database/textbook-lean.sqlite) — the SQLite snapshot (queryable by the application).
+- [`workspace/books/book_gfd_ce60786f/overview.md`](workspace/books/book_gfd_ce60786f/overview.md) — generated overview with independent status counts.
+- [`workspace/books/book_gfd_ce60786f/reports/`](workspace/books/book_gfd_ce60786f/reports/) — final verification report, coverage ledger, workflow tasks, and summary. The source copy is intentionally omitted.
+- [`workspace/books/book_gfd_ce60786f/catalog/equations.json`](workspace/books/book_gfd_ce60786f/catalog/equations.json) — the 41-equation catalog.
+- [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the five derivations with atomic steps and provenance.
+- [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
+- [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
+- [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer.
+
+To open this snapshot in the local control center:
+
+```bash
+npm run cli -- web --workspace samples/gfd/workspace --port 4317
+```
+
+Then open <http://127.0.0.1:4317>. The complete `lake build` verification of the repository's generated modules is also runnable from `lean/` with `lake build`.
+
+## Provenance note
+
+The formalizations in this run are **curated, human-authored fixtures** from [`examples/gfd-formalizations.json`](../../examples/gfd-formalizations.json), not model output. No live model credentials were configured. The semantic records are rule audits; they do not claim independent model or human approval.
+
+Full commands, exit codes, and actual toolchain output for this run are recorded in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md).

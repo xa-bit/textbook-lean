@@ -1,0 +1,253 @@
+# Test report
+
+- **Date:** 2026-12-20 (Europe/Rome)
+- **Host:** macOS 26.6, arm64
+- **Working directory:** `/Users/xsc/d/git project/textbook-lean`
+- **Node.js:** v24.21.0; **npm:** 11.19.0
+- **Lean:** 4.37.1 (arm64-apple-darwin24.6.0, commit `6be762c4573d467cf3159beda61a8e74cc269a36`)
+- **Lake:** 5.0.0-src+6be762c (Lean 4.37.1)
+- **Mathlib:** `v4.37.1` at manifest revision `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
+
+This report records commands actually executed in this environment and their real results. It does not substitute a test plan for a test run.
+
+## 1. Toolchain setup and verification
+
+The repository pins Lean/Mathlib `v4.37.1` in `lean/lean-toolchain`, `lean/lakefile.lean`, and the application config defaults.
+
+Commands executed in `lean/`:
+
+```bash
+export PATH="$HOME/.elan/bin:$PATH"
+lake update
+lake exe cache get
+```
+
+Results:
+
+- `lake update` completed with Mathlib checked out at tag `v4.37.1` and its pinned dependencies.
+- `lake exe cache get` completed successfully and decompressed **9211** cache files. (The first reconnaissance attempt with Lean 4.19.0 had failed because its prebuilt cache binary was incompatible with this macOS version; the project moved to 4.37.1.)
+- `lake build Books.Basic` built the bootstrap module importing the full Mathlib.
+
+The application's own environment probe:
+
+```bash
+npm run cli -- lean-check
+```
+
+Actual output included:
+
+```json
+{
+  "lakeExecutable": "/Users/xsc/.elan/bin/lake",
+  "actualLeanVersion": "4.37.1",
+  "actualMathlibRevision": "v4.37.1"
+}
+```
+
+and:
+
+```text
+Books.Basic build exit code: 0
+```
+
+## 2. Application build and data contracts
+
+| Command | Result |
+|---|---|
+| `npm install` | Completed; 219 packages added. |
+| `npm run schemas` | `Exported 16 JSON Schemas to .../schemas/v1`. |
+| `npm run typecheck` | Passed for server and web TypeScript. |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 586 kB before gzip). |
+
+The main web build output ended with:
+
+```text
+✓ built in 538ms
+```
+
+## 3. Automated tests
+
+Final command:
+
+```bash
+npm test
+```
+
+Actual result:
+
+```text
+ ✓ tests/core.test.ts (12 tests) 10ms
+ ✓ tests/mini.e2e.test.ts (7 tests) 64791ms
+
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Duration  65.32s
+```
+
+`tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It covers the required cases:
+
+1. **Algebraic identity** — (1.1) `(x+y)^2 = x^2 + 2xy + y^2`, proved with `ring`.
+2. **Domain restriction** — (1.2) `x * x⁻¹ = 1` with the explicit hypothesis `x ≠ 0`.
+3. **Derivative-based derivation** — (1.3) `d/dt t^2 = 2t`.
+4. **Integral-based derivation** — (1.4) `∫_0^X 2t dt = X^2`, using Mathlib's fundamental theorem of calculus.
+5. **Multiple assumptions** — (1.5) `0 < a + b` from explicit `0 < a` and `0 < b`.
+6. **Physical model assumption** — (1.6) constant density; category `physical_model_equation`, status `empirical_or_assumed`, no Lean theorem.
+7. **Approximation** — (1.7) small-angle sine approximation; category `approximation`, status `not_formalizable_from_available_information`, no exact theorem, with no invented error bound.
+8. **Incomplete source derivation** — (1.8) the source omits intermediate algebra; the two expansion steps are explicitly recorded as `reconstructed` and backed by named Lean helper lemmas rather than claimed to be source-explicit.
+9. **Compiles but semantically wrong** — (1.9) source states `sin²x + cos²x = 1` for every real `x`; the Lean theorem adds a hidden hypothesis `x = 0`. It compiled and is recorded as **kernel-verified**, but the semantic rule audit returned **changes_requested**, with the hidden binder and missing source-shaped statement recorded. A human semantic acceptance attempt was also refused by the test.
+
+The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun.
+
+## 4. GFD sample run
+
+Command:
+
+```bash
+npm run cli -- run --book examples/gfd-selection.json
+```
+
+Result:
+
+```json
+{
+  "bookId": "book_gfd_ce60786f",
+  "status": "completed",
+  "taskCounts": {
+    "succeeded": 19
+  }
+}
+```
+
+The selection was sections **2.1, 2.3, 2.5, 3.1, and 3.3** of the user-supplied local source. The source SHA-256 recorded in the book row and snapshot is:
+
+```text
+ce60786fc8ec7a558fdb47bcbfd1bd5e5c13389c2bb948421d7331e67925fdae
+```
+
+Final counts from the sample database and `overview.md`:
+
+| Measure | Count |
+|---|---:|
+| Extracted equations | 41 |
+| Reconstructed derivations | 5 |
+| Kernel-verified theorems | 5 |
+| Semantically reviewed equations | 0 |
+| Semantic review pending (rule audit passed; independent review pending) | 2 |
+| Semantic changes requested (known fidelity gaps) | 3 |
+| Physical/model equations | 2 |
+| Extracted but not formalized (including unselected non-target equations) | 34 |
+| Workflow tasks succeeded | 19 |
+| Workflow tasks failed | 0 |
+
+Coverage is explicitly **partial-book**. The ledger reports 41 equations in the selected scope and does not pretend that unselected sections were processed.
+
+A later command was run after the Unicode binder-name bug in the rule audit was fixed and the audit version was bumped to `semantic-rule-audit-v2`:
+
+```bash
+npm run cli -- resume --book-id book_gfd_ce60786f
+```
+
+It completed with all 19 tasks succeeded; compile tasks were reused and semantic audit tasks were re-run by their changed content/version key. This produced the final semantic states in the committed snapshot.
+
+## 5. GFD Lean verification evidence
+
+Actual latest verification records (from `samples/gfd/workspace/database/textbook-lean.sqlite`) after the final run:
+
+| Target | Theorem | Command | Exit code | Lean | Mathlib | Placeholders | Custom axioms | Kernel verified |
+|---|---|---|---:|---|---|---|---|---|
+| (2.3a) | `coordinates_2_3` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_3a` | 0 | 4.37.1 | v4.37.1 | none | none | true |
+| (2.12) | `inertial_solution_2_11` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_12` | 0 | 4.37.1 | v4.37.1 | none | none | true |
+| (2.13a) | `trajectory_x_deriv` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_13a` | 0 | 4.37.1 | v4.37.1 | none | none | true |
+| (2.13b) | `trajectory_y_deriv` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_13b` | 0 | 4.37.1 | v4.37.1 | none | none | true |
+| (2.14) | `inertial_trajectory_circle` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_14` | 0 | 4.37.1 | v4.37.1 | none | none | true |
+
+Axiom reports for these theorems list only Mathlib foundations (`propext`, `Classical.choice`, `Quot.sound`), with no project-specific axioms. The generated modules were also built through the package root:
+
+```bash
+cd lean
+lake build
+```
+
+Result:
+
+```text
+Build completed successfully (18461 jobs).
+```
+
+The command-line toolchain emitted advisory warnings suggesting Lean's optional module-system syntax for files importing Mathlib. These warnings did not affect exit status or verification; they are visible in the raw build output.
+
+### What the kernel checks do not establish
+
+The semantic rule-audit records for the GFD sample make the remaining gaps concrete:
+
+- **(2.12)**: Lean verifies that the functions in (2.12) satisfy the free-motion ODEs. The source's **general-solution** claim is not formalized; the record's `semantic_status` is `changes_requested`.
+- **(2.13a)**, **(2.13b)**: Lean verifies the candidate coordinate's derivative. The source's determination of the integration constants and uniqueness claims are not formalized; both records are `changes_requested`.
+- **(2.3a)**: The rule audit passed, but the equation is `semantic_review_pending` because no independent model or human semantic review was recorded.
+- **(2.14)**: The rule audit passed, but the equation is likewise `semantic_review_pending`.
+- **(3.1)** and **(3.6)**: Physical/model equations with `empirical_or_assumed` status; not counted as Lean-verified theorems.
+- No equation in the sample is marked `semantic_reviewed` or `human_approved`.
+
+These are actual records in the database and UI, not notes added to this report after the fact.
+
+## 6. Local API and interface checks
+
+The compiled server was run against the snapshot workspace:
+
+```bash
+node dist/cli.js web --workspace samples/gfd/workspace --port 4318
+```
+
+`GET /api/health` returned:
+
+```json
+{"ok":true,"service":"textbook-lean","workspace":".../samples/gfd/workspace","books":1}
+```
+
+`GET /api/dashboard` returned the independent counts, including:
+
+```json
+{
+  "books": 1,
+  "chapters": 16,
+  "extractedEquations": 41,
+  "reconstructedDerivations": 5,
+  "leanVerifiedTheorems": 5,
+  "semanticReviewedResults": 0,
+  "semanticReviewPending": 2,
+  "semanticChangesRequested": 3,
+  "failedVerification": 0,
+  "workflowTaskCounts": {"succeeded": 19}
+}
+```
+
+The human-review API was exercised against an equation with a known fidelity gap:
+
+```bash
+curl -sS -X POST -H 'content-type: application/json' \
+  -d '{"decision":"accept","reviewer":"api-check","comment":"Should be refused because the rule audit requested changes."}' \
+  http://127.0.0.1:4318/api/equations/book_gfd_ce60786f-ch02-eq025/reviews
+```
+
+Actual response:
+
+```json
+{"error":"Human semantic approval refused: no passing semantic audit record exists."}
+```
+
+The built interface was rendered in headless Chrome and inspected visually. The screenshots stored in [`samples/gfd/screenshots/`](../samples/gfd/screenshots/) are:
+
+- `dashboard.png` — independent status cards and book scope;
+- `equation-2-14.png` — original expression, normalized expression, source context, lines, symbols, assumptions;
+- `derivation-2-14.png` — target formula and sequential reconstructed steps with their verification badges;
+- `lean-2-14.png` — theorem statement, proof code, build command, exit code, diagnostic evidence, axiom dependencies, and version metadata.
+
+The screenshots were taken from the sample workspace after the final web build. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible.
+
+## 7. Reproducibility notes
+
+- The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
+- The formalizations in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run.
+- The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
+- The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
+- The final GFD run used `--no-cache`; all five Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.
+- A successful compile is intentionally not treated as semantic approval anywhere in the code or in this report.

@@ -1,0 +1,712 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Original mini-book formalization fixtures for textbook-lean regression tests",
+  "notes": "Includes algebraic, domain-restricted, derivative, integral, multiply-assumption, physical-model, approximation, omitted-step, and intentionally wrong semantic-interpretation cases.",
+  "formalizations": [
+    {
+      "equationNumber": "1.1",
+      "title": "Expansion of a square of a sum",
+      "summary": "Expands (x+y)^2 using distributivity and collects like terms.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "1.1"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "mx",
+          "notation": "x",
+          "name": "real variable x",
+          "description": "A real number used in the identity.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.1",
+          "restrictions": []
+        },
+        {
+          "key": "my",
+          "notation": "y",
+          "name": "real variable y",
+          "description": "A real number used in the identity.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.1",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Direct ring expansion.",
+        "steps": [
+          {
+            "previousExpression": "(x + y) ^ 2",
+            "resultExpression": "x ^ 2 + 2 * x * y + y ^ 2",
+            "operation": "Expand and collect like terms",
+            "explanation": "Distribute both factors and combine the two xy terms.",
+            "validity": "Ring algebra over the reals.",
+            "sourceRefs": [
+              "(1.1)"
+            ],
+            "provenance": "explicit",
+            "leanHelperNames": [
+              "square_sum_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "square_sum_test",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem square_sum_test (x y : ℝ) :\n    (x + y) ^ 2 = x ^ 2 + 2 * x * y + y ^ 2 := by\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem square_sum_test (x y : ℝ) : (x + y) ^ 2 = x ^ 2 + 2 * x * y + y ^ 2",
+            "description": "Equation (1.1) as a universally quantified real identity"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "1.2",
+      "title": "Multiplicative inverse of a nonzero real",
+      "summary": "Verifies the domain-restricted identity x·x⁻¹ = 1 with x ≠ 0 explicit.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "1.2"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "mx",
+          "notation": "x",
+          "name": "real variable x",
+          "description": "A real number used in the identity.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.1",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "mx_nonzero",
+          "statement": "x ≠ 0.",
+          "explanation": "The source states that x is nonzero; the displayed identity with x⁻¹ is not valid at x = 0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hx : x ≠ 0",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "1.2",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Use the field inverse law with the explicit nonzero hypothesis.",
+        "steps": [
+          {
+            "previousExpression": "x ≠ 0",
+            "resultExpression": "x * x⁻¹ = 1",
+            "operation": "Apply the multiplicative inverse law",
+            "explanation": "The source explicitly restricts the identity to nonzero x.",
+            "validity": "Field algebra and the explicit assumption x ≠ 0.",
+            "sourceRefs": [
+              "(1.2)"
+            ],
+            "provenance": "explicit",
+            "leanHelperNames": [
+              "mul_inv_cancel_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "mul_inv_cancel_test",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem mul_inv_cancel_test (x : ℝ) (hx : x ≠ 0) :\n    x * x⁻¹ = 1 := by\n  exact mul_inv_cancel₀ hx",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem mul_inv_cancel_test (x : ℝ) (hx : x ≠ 0)",
+            "description": "The source's nonzero condition is an explicit Lean hypothesis"
+          },
+          {
+            "pattern": "x * x⁻¹ = 1",
+            "description": "Equation (1.2)"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "1.3",
+      "title": "Derivative of the square",
+      "summary": "Verifies d/dt (t²) = 2t using Mathlib's power derivative theorem.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.3"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "mt",
+          "notation": "t",
+          "name": "time variable t",
+          "description": "A real variable in the differentiation identity.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.3",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Differentiate the square with the power rule.",
+        "steps": [
+          {
+            "previousExpression": "t ^ 2",
+            "resultExpression": "2 * t",
+            "operation": "Apply the power rule for derivatives",
+            "explanation": "Differentiate the identity function squared; the result is 2t.",
+            "validity": "Differentiability of polynomials and the power rule.",
+            "sourceRefs": [
+              "(1.3)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "deriv_square_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "deriv_square_test",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem deriv_square_test (t : ℝ) :\n    deriv (fun τ : ℝ => τ ^ 2) t = 2 * t := by\n  simpa using (hasDerivAt_pow 2 t).deriv",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem deriv_square_test (t : ℝ) : deriv (fun τ : ℝ => τ ^ 2) t = 2 * t",
+            "description": "Equation (1.3) with the derivative written as a function of t"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "1.4",
+      "title": "Integral of 2t from 0 to X",
+      "summary": "Verifies the definite integral by the fundamental theorem of calculus, using the derivative of t².",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.4"
+      ],
+      "dependsOn": [
+        "1.3"
+      ],
+      "symbols": [
+        {
+          "key": "mt",
+          "notation": "t",
+          "name": "time variable t",
+          "description": "A real variable in the differentiation identity.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "s",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.3",
+          "restrictions": []
+        },
+        {
+          "key": "mX",
+          "notation": "X",
+          "name": "upper integration limit X",
+          "description": "The upper limit of the definite integral. The variable t is bound inside the integral.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "m",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.4",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Recognize 2t as the derivative of t², then apply the fundamental theorem of calculus.",
+        "steps": [
+          {
+            "previousExpression": "deriv (fun t : ℝ => t ^ 2) = fun t : ℝ => 2 * t",
+            "resultExpression": "∫ t in (0 : ℝ)..X, 2 * t = X ^ 2 - 0 ^ 2",
+            "operation": "Apply the fundamental theorem of calculus",
+            "explanation": "The integrand is a derivative of t²; evaluating the antiderivative at the endpoints gives X².",
+            "validity": "The derivative identity from (1.3), differentiability of t², and continuity of 2t on the interval.",
+            "sourceRefs": [
+              "(1.3)",
+              "(1.4)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "integral_two_t_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "integral_two_t_test",
+        "imports": [
+          "1.3"
+        ],
+        "definitionsCode": "open scoped Interval",
+        "declarationCode": "theorem integral_two_t_test (X : ℝ) :\n    ∫ t in (0 : ℝ)..X, 2 * t = X ^ 2 := by\n  have hderiv : deriv (fun t : ℝ => t ^ 2) = fun t : ℝ => 2 * t := by\n    funext t\n    simpa using (hasDerivAt_pow 2 t).deriv\n  have hdiff : ∀ x ∈ Set.uIcc (0 : ℝ) X, DifferentiableAt ℝ (fun t : ℝ => t ^ 2) x := by\n    intro x _\n    fun_prop\n  have hcont : ContinuousOn (fun t : ℝ => 2 * t) (Set.uIcc (0 : ℝ) X) := by\n    fun_prop\n  simpa using intervalIntegral.integral_deriv_eq_sub' (fun t : ℝ => t ^ 2) hderiv hdiff hcont",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem integral_two_t_test (X : ℝ) : ∫ t in (0 : ℝ)..X, 2 * t = X ^ 2",
+            "description": "Equation (1.4) as a definite integral with upper limit X"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "1.5",
+      "title": "Sum of two positive reals is positive",
+      "summary": "Verifies a + b > 0 with both positivity assumptions explicit.",
+      "category": "lemma_or_proposition",
+      "sourceEquationNumbers": [
+        "1.5"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "ma",
+          "notation": "a",
+          "name": "real variable a",
+          "description": "A real summand.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.5",
+          "restrictions": []
+        },
+        {
+          "key": "mb",
+          "notation": "b",
+          "name": "real variable b",
+          "description": "A real summand.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.5",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "ma_pos",
+          "statement": "a > 0.",
+          "explanation": "The source states a > 0 before asserting a + b > 0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "ha : 0 < a",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "1.5",
+          "equations": []
+        },
+        {
+          "key": "mb_pos",
+          "statement": "b > 0.",
+          "explanation": "The source states b > 0 before asserting a + b > 0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hb : 0 < b",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "1.5",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Use the two explicit positivity assumptions and linear arithmetic.",
+        "steps": [
+          {
+            "previousExpression": "0 < a and 0 < b",
+            "resultExpression": "0 < a + b",
+            "operation": "Add the two inequalities",
+            "explanation": "Both hypotheses are stated in the source prose and become explicit Lean binders.",
+            "validity": "Order algebra over the reals.",
+            "sourceRefs": [
+              "(1.5)"
+            ],
+            "provenance": "explicit",
+            "leanHelperNames": [
+              "sum_pos_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "sum_pos_test",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem sum_pos_test (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :\n    0 < a + b := by\n  linarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem sum_pos_test (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : 0 < a + b",
+            "description": "Equation (1.5) with both source assumptions explicit"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "1.8",
+      "title": "Difference of squares identity reconstructed from an omitted expansion",
+      "summary": "The source asserts (a+b)^2-(a-b)^2=4ab without intermediate algebra. The intermediate expansions are reconstructed and labelled, not claimed to be explicit source steps.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "1.8"
+      ],
+      "dependsOn": [],
+      "symbols": [
+        {
+          "key": "ma",
+          "notation": "a",
+          "name": "real variable a",
+          "description": "A real summand.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.5",
+          "restrictions": []
+        },
+        {
+          "key": "mb",
+          "notation": "b",
+          "name": "real variable b",
+          "description": "A real summand.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": null,
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.5",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Reconstruct the omitted expansion in two named intermediate lemmas, then combine them.",
+        "steps": [
+          {
+            "previousExpression": "(a + b) ^ 2",
+            "resultExpression": "a ^ 2 + 2 * a * b + b ^ 2",
+            "operation": "Expand the first square",
+            "explanation": "The source does not display this intermediate expansion; it is reconstructed from the surrounding assertion.",
+            "validity": "Ring algebra.",
+            "sourceRefs": [
+              "(1.8) — target assertion only"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "sum_sq_expansion"
+            ]
+          },
+          {
+            "previousExpression": "(a - b) ^ 2",
+            "resultExpression": "a ^ 2 - 2 * a * b + b ^ 2",
+            "operation": "Expand the second square",
+            "explanation": "Reconstructed intermediate step, not present explicitly in the source.",
+            "validity": "Ring algebra.",
+            "sourceRefs": [
+              "(1.8) — target assertion only"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "diff_sq_expansion"
+            ]
+          },
+          {
+            "previousExpression": "(a ^ 2 + 2 * a * b + b ^ 2) - (a ^ 2 - 2 * a * b + b ^ 2)",
+            "resultExpression": "4 * a * b",
+            "operation": "Subtract and collect like terms",
+            "explanation": "The two a² and b² terms cancel, leaving 4ab.",
+            "validity": "Ring algebra.",
+            "sourceRefs": [
+              "(1.8)"
+            ],
+            "provenance": "reconstructed",
+            "leanHelperNames": [
+              "square_difference_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "square_difference_test",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "lemma sum_sq_expansion (a b : ℝ) :\n    (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by\n  ring\n\nlemma diff_sq_expansion (a b : ℝ) :\n    (a - b) ^ 2 = a ^ 2 - 2 * a * b + b ^ 2 := by\n  ring\n\ntheorem square_difference_test (a b : ℝ) :\n    (a + b) ^ 2 - (a - b) ^ 2 = 4 * a * b := by\n  rw [sum_sq_expansion a b, diff_sq_expansion a b]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem square_difference_test (a b : ℝ) : (a + b) ^ 2 - (a - b) ^ 2 = 4 * a * b",
+            "description": "Equation (1.8) with both variables universally quantified"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The source omits intermediate algebra; the recorded expansion steps are labelled reconstructed and are backed by named Lean helper lemmas."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "1.9",
+      "title": "INTENTIONALLY WRONG semantic interpretation for regression testing",
+      "summary": "The source states the identity for every real x. This Lean theorem adds a hidden hypothesis x = 0. It is expected to compile but FAIL semantic review. It exists only to prove that kernel acceptance is not semantic approval.",
+      "category": "mathematical_theorem",
+      "sourceEquationNumbers": [
+        "1.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Deliberately invalid semantic formalization: a hidden hypothesis narrows the source's universal claim.",
+        "steps": [
+          {
+            "previousExpression": "Real.sin x ^ 2 + Real.cos x ^ 2 = 1",
+            "resultExpression": "The same conclusion under the extra unreported assumption x = 0",
+            "operation": "INTENTIONALLY UNSOUND interpretation for test coverage",
+            "explanation": "This formalization must never be shown as semantically approved. The mechanical audit is expected to flag the hidden binder.",
+            "validity": "The proof is valid for x = 0 only; it does not formalize the source statement for arbitrary real x.",
+            "sourceRefs": [
+              "(1.9)"
+            ],
+            "provenance": "ambiguous",
+            "leanHelperNames": [
+              "pythagorean_wrong_test"
+            ]
+          }
+        ],
+        "unresolvedQuestions": [
+          "INTENTIONAL TEST TRAP: the theorem adds x = 0 without source support."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pythagorean_wrong_test",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem pythagorean_wrong_test (x : ℝ) (hx : x = 0) :\n    Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := by\n  rw [hx]\n  simp",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pythagorean_wrong_test (x : ℝ) :",
+            "description": "The source is universal in x and has no extra hypothesis"
+          },
+          {
+            "pattern": "Real.sin x ^ 2 + Real.cos x ^ 2 = 1",
+            "description": "Equation (1.9) conclusion"
+          }
+        ],
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "equationNumber": "1.6",
+      "category": "physical_model_equation",
+      "formalizationStatus": "empirical_or_assumed",
+      "reason": "A constant-density model is a physical premise, not a mathematical theorem. The system records it as a model assumption and does not create a proven theorem from it.",
+      "symbols": [
+        {
+          "key": "mrho",
+          "notation": "ρ",
+          "name": "density",
+          "description": "Fluid density in the model assumption.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "kg m⁻³",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.6",
+          "restrictions": []
+        },
+        {
+          "key": "mrho0",
+          "notation": "ρ_0",
+          "name": "constant reference density",
+          "description": "The assumed constant density value.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "kg m⁻³",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.6",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "constant_density",
+          "statement": "The density is taken to be constant for the model.",
+          "explanation": "The source explicitly labels this as an incompressibility model assumption; it is a physical premise, not a mathematical theorem.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "1.6",
+          "equations": []
+        }
+      ]
+    },
+    {
+      "equationNumber": "1.7",
+      "category": "approximation",
+      "formalizationStatus": "not_formalizable_from_available_information",
+      "reason": "The source gives only sin θ ≈ θ for small θ and supplies no quantitative error bound. It must not be formalized as an exact equality.",
+      "symbols": [
+        {
+          "key": "mtheta",
+          "notation": "θ",
+          "name": "small angle",
+          "description": "Angle in the small-angle approximation.",
+          "mathType": "ℝ",
+          "domain": "real",
+          "units": "rad",
+          "physicalMeaning": null,
+          "objectKind": "scalar",
+          "coordinateSystem": null,
+          "sourceEquationNumber": "1.7",
+          "restrictions": []
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "small_angle",
+          "statement": "The angle θ is small and higher-order terms in the sine expansion are neglected.",
+          "explanation": "The source's approximation is only for small angles. No error bound is supplied, so the formal system must not turn it into an exact equality.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.7",
+          "equations": []
+        }
+      ]
+    }
+  ]
+}

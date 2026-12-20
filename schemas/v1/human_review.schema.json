@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/human_review.schema.json",
+  "title": "textbook-lean human_review schema v1",
+  "$ref": "#/definitions/human_review_v1",
+  "definitions": {
+    "human_review_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "equationId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "derivationId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "equation",
+            "derivation",
+            "semantic_review",
+            "symbol",
+            "assumption"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "reject",
+            "request_changes",
+            "edit"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comment": {
+          "type": "string"
+        },
+        "previousValue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "newValue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "equationId",
+        "derivationId",
+        "scope",
+        "decision",
+        "reviewer",
+        "comment",
+        "previousValue",
+        "newValue",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

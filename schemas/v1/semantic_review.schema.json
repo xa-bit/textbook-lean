@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/semantic_review.schema.json",
+  "title": "textbook-lean semantic_review schema v1",
+  "$ref": "#/definitions/semantic_review_v1",
+  "definitions": {
+    "semantic_review_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "equationId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "declarationId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewMethod": {
+          "type": "string",
+          "enum": [
+            "human",
+            "model",
+            "rule_audit"
+          ]
+        },
+        "reviewerRole": {
+          "type": "string"
+        },
+        "reviewerProvider": {
+          "type": "string"
+        },
+        "reviewerModel": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "changes_requested",
+            "blocked"
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additionalAssumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "revise",
+            "block"
+          ]
+        },
+        "sourceSha256": {
+          "type": "string"
+        },
+        "declarationInputHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "equationId",
+        "declarationId",
+        "reviewMethod",
+        "reviewerRole",
+        "reviewerProvider",
+        "reviewerModel",
+        "promptVersion",
+        "status",
+        "checks",
+        "findings",
+        "additionalAssumptions",
+        "recommendation",
+        "sourceSha256",
+        "declarationInputHash",
+        "inputHash",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

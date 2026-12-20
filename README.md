@@ -1,0 +1,329 @@
+# textbook-lean
+
+**A traceable, Lean-verified mathematical knowledge base for textbooks.**
+
+`textbook-lean` turns user-provided textbook sections into linked source passages, an equation catalog, scoped symbol and assumption registries, reconstructed derivation steps, Lean 4 + Mathlib declarations, actual compiler evidence, independent semantic review records, and a local reading interface.
+
+The project is deliberately about more than compilation. For every listed equation it keeps separate answers to:
+
+1. What does the textbook actually say?
+2. Which symbols, definitions, and assumptions does it use?
+3. Which intermediate derivations are explicit, reconstructed, inferred, or unresolved?
+4. What formal statement was sent to Lean?
+5. Which Lean command actually ran, with which pinned versions, and what was its result?
+6. Has a separate semantic reviewer accepted that the formal statement matches the source?
+7. What physical/model assumptions and applicability limitations remain?
+
+A theorem compiling in Lean does **not** make it semantically reviewed. A curated specification is not proof that arbitrary model output is correct. The local interface and database expose these distinctions rather than collapsing them into a single “done” percentage.
+
+## At a glance
+
+| Capability | State in this repository |
+|---|---|
+| Standalone Node.js + TypeScript application | Implemented |
+| SQLite authoritative state (`node:sqlite`) | Implemented |
+| Versioned data schemas and exported JSON Schemas | Implemented |
+| Source ingestion for Markdown, LaTeX, text, and a conservative PDF/OCR path | Implemented, with explicit confidence limits |
+| Stable book/chapter/section/equation IDs and line provenance | Implemented |
+| Equation catalog that keeps unformalized equations | Implemented |
+| Scoped symbol and assumption registries | Implemented |
+| Atomic derivation reconstruction with explicit/reconstructed labels | Implemented |
+| Lean 4 + Mathlib Lake project and safe process execution | Implemented |
+| Actual build, placeholder scan, axiom inspection, version checks | Implemented |
+| Bounded proof repair using real compiler diagnostics | Implemented; a live model provider is optional |
+| Content-addressed caching and durable task state | Implemented |
+| Dependency-aware parallel task scheduling | Implemented |
+| Pause/resume and failed-task retry | Implemented via CLI |
+| Semantic rule audit, model role, and human review records | Implemented; a rule audit never counts as semantic approval |
+| Local React/KaTeX control center | Implemented |
+| Curated GFD sample with several verified derivations | See [the GFD sample report](samples/gfd/README.md) |
+| Portable mini-book regression tests, including a compiled-but-semantically-wrong theorem | Implemented |
+| Automatic LLM-driven first-draft formalization of arbitrary equations | **Not implemented yet**; see [Remaining work](#remaining-work) |
+| DOCX ingestion | **Not enabled**; fails with an explicit message |
+
+## Quick start
+
+### Prerequisites
+
+- Node.js 24 or newer (tested with 24.21.0).
+- `elan` with the pinned Lean toolchain, and network access for the first Mathlib cache download.
+- Recommended for PDF ingestion only: `pdftotext`, `pdfinfo`, `pdftoppm` (poppler) and `tesseract`. PDF input without a clear text layer fails with instructions when the OCR fallback is unavailable.
+- No sibling repository of this project and no external pipeline is required.
+
+### Install the application
+
+```bash
+cd textbook-lean
+npm install
+npm run build
+npm run schemas
+```
+
+### Install the pinned Lean environment
+
+The repository pins Lean and Mathlib to `v4.37.1`:
+
+```bash
+cd lean
+export PATH="$HOME/.elan/bin:$PATH"
+lake update
+lake exe cache get
+lake build Books.Basic
+cd ..
+```
+
+The Mathlib cache can be several gigabytes. `lake exe cache get` is the normal consumer path; without it, Lake may compile much of Mathlib locally. Do not edit `lean/lean-toolchain` or the Mathlib tag independently; they belong to the same compatibility unit.
+
+Verify the environment from the application:
+
+```bash
+npm run cli -- lean-check
+```
+
+### Run the local web control center
+
+```bash
+npm run cli -- web --port 4317
+```
+
+Open <http://127.0.0.1:4317>. The server binds to `127.0.0.1` by default. It serves the built web app and the JSON API. For frontend development, run `npm run dev:web` alongside `npm run dev:server`; Vite proxies `/api` to the local API.
+
+### Run the GFD test
+
+`examples/gfd-selection.json` selects sections 2.1, 2.3, 2.5, 3.1, and 3.3 of the local copy of *Introduction to Geophysical Fluid Dynamics* and points to the reviewed formalization fixture `examples/gfd-formalizations.json`.
+
+```bash
+npm run cli -- run --book examples/gfd-selection.json
+```
+
+The source path is resolved relative to the book JSON file. Adjust `sourcePath` if your copy lives somewhere else. The original source is copied into the book workspace and is never modified.
+
+Useful commands:
+
+```bash
+# Stop after generating Lean files without compiling
+npm run cli -- run --book examples/gfd-selection.json --stop-after generate
+
+# Resume a paused or interrupted run
+npm run cli -- resume --book-id <book_id>
+
+# Retry failed workflow tasks after fixing the cause
+npm run cli -- resume --book-id <book_id> --retry-failed
+
+# Inspect one equation / declaration through the API
+curl http://127.0.0.1:4317/api/equations/<equation_id>
+curl http://127.0.0.1:4317/api/lean-declarations/<declaration_id>
+```
+
+The GFD run is intentionally a **partial-book scope**: only the selected sections are extracted, while the unselected sections remain visible in chapter structure. The coverage ledger marks this as partial. The run is a test of the full pipeline, not a claim that the book has been formalized.
+
+### Run the tests
+
+```bash
+npm test
+```
+
+`npm test` runs unit tests and a portable mini-book end-to-end test. The end-to-end test requires a prepared Lean/Mathlib environment and compiles its generated modules with the actual toolchain. It covers:
+
+- a basic algebraic identity;
+- a domain-restricted identity (`x ≠ 0`);
+- a derivative-based derivation;
+- an integral-based derivation using the fundamental theorem of calculus;
+- a proposition with multiple assumptions;
+- a physical model equation that must not become a theorem;
+- a small-angle approximation that must not become an exact equality;
+- a source omission where intermediate steps are reconstructed and labelled;
+- an intentionally semantically wrong theorem that **does compile**, is kernel-verified, and is rejected by semantic review.
+
+The mini-book fixture and its formalization file live in `tests/fixtures/`.
+
+For actual command output from the completed sample run, see [the test report](docs/TEST_REPORT.md).
+
+## How the sample was authored and what is honest about it
+
+The delivered GFD sample uses **curated formalization fixtures** in `examples/gfd-formalizations.json`. They are human-written mathematical specifications and proofs, explicitly labelled `curated_fixture` in the database. They are not model output. This was a deliberate choice: the environment has no live model credentials, and claiming that an unattended model produced verified proofs would be false.
+
+The sample includes real fidelity gaps:
+
+- For §2.3, the Lean theorem verifies that the functions in (2.12) satisfy the free-motion ODEs. The textbook also calls them the *general solution*; the theorem does not establish that every solution has this form. The rule audit records this gap and sets the equation's semantic status to `changes_requested` rather than pretending it is fully reviewed.
+- For (2.13a) and (2.13b), Lean verifies the antiderivative relation by differentiation. The equations define constants of integration and uniqueness/initial-condition claims are not formalized. The audit flags these as known gaps.
+- Equation (3.1), the continuity equation, is recorded as a physical model equation. It is not presented as a mathematical theorem, and a formal theorem was not generated for it.
+- Equation (3.6), the linear seawater equation of state, is recorded as a physical/constitutive model with incompressibility, linearization, small-deviation, and constant-coefficient assumptions. It is not counted as Lean-verified.
+- The GFD run does not claim a semantic human approval. Its rule audits that pass leave equations at `semantic_review_pending`; no live independent model reviewer or human reviewer was used for the committed sample.
+
+The local web interface shows these states explicitly. This is the intended behavior: exposing a gap is a successful outcome of this system, whereas hiding one behind “the compile succeeded” would be a failure.
+
+## Architecture overview
+
+The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The short version:
+
+```text
+Source file (read-only, hashed)
+   │
+   ▼
+Ingestion + source adapters (line/page provenance, equations, labels)
+   │
+   ▼
+Symbols / assumptions / equation classification
+   │
+   ▼
+Reviewed or model-generated formalization specification
+   │
+   ▼
+Derivation DAG + atomic steps
+   │
+   ▼
+Lean module per equation (Mathlib imports, frozen statement/definitions)
+   │
+   ▼
+Lake/Lean process → actual build output, axiom report, version checks
+   │
+   ├── failure → bounded proof repair → recompile → exact result
+   │
+   ▼
+Semantic rule audit (mechanical pre-audit, never approval)
+   │
+   ├── configured independent model or human review → semantic_reviewed/human_approved
+   │
+   ▼
+SQLite records + JSON artifacts + reports + local web inspection
+```
+
+Key implementation points:
+
+- **Lean boundary:** `src/core/verification.ts` resolves `lake`, invokes it with argument arrays (no shell strings), runs `lake build <module>`, then a temporary `#print axioms` check. It rejects `sorry`, `admit`, source-level `axiom` declarations, project-specific axioms, version mismatches, and stale/missing artifacts. `kernel_verified` is recorded only with all checks.
+- **Frozen repair contract:** proof repair may change only the proof, bounded by a maximum attempt count. A proposed change to the theorem statement or shared definitions is rejected. See `src/core/proof-repair.ts`.
+- **Durability:** phase orchestration is LangGraph.js, but the database is authoritative. Per-derivation tasks, dependencies, attempts, errors, and input hashes live in SQLite and drive scheduling and resume.
+- **Caching:** source/spec/Lean verification caches are content-aware. A cache hit is recorded as such. Source, specification, Lean/Mathlib, and semantic-reviewer inputs invalidate the relevant tasks; an unrelated equation is not globally invalidated.
+- **Semantic separation:** a mechanical rule audit can catch missing fragments, extra Lean binders, unrepresented necessary assumptions, known fidelity gaps, and approximation/physical-model misclassification. It cannot promote an equation to `semantic_reviewed`; that requires a separate recorded model or human review.
+- **Source preservation:** original files are copied to the workspace and never edited. Page numbers are preserved when the format provides them; Markdown inputs show “page not available” instead of inventing one.
+
+## Data contracts
+
+`src/core/schemas.ts` defines versioned Zod schemas. `npm run schemas` writes JSON Schema draft-07 files into [`schemas/v1/`](schemas/v1/) for:
+
+- Book, Chapter, SourcePassage
+- Equation, Symbol, Assumption
+- Derivation, DerivationStep
+- LeanDeclaration, ProofAttempt, VerificationResult
+- SemanticReview, HumanReview
+- CoverageLedgerEntry, WorkflowTask, ModelRun
+
+Every schema has a stable ID and retains source provenance. The data is in SQLite independently of the Lean files; the JSON/JSONL workspace artifacts are inspection/export views, not a replacement for the database.
+
+## Workspace layout
+
+```text
+workspace/
+├── books/
+│   └── <book-id>/
+│       ├── source/          original input copy
+│       ├── extracted/       equation/source JSON and JSONL
+│       ├── catalog/         equation catalog
+│       ├── derivations/     reconstructed steps
+│       ├── assumptions/     assumption registry view
+│       ├── symbols/         symbol registry view
+│       ├── lean/            mirrors of generated Lean files
+│       ├── review/          semantic and human review records
+│       ├── reports/         verification, coverage, workflow, summary
+│       └── overview.md
+├── database/
+│   └── textbook-lean.sqlite
+└── lean/                    (generated files are mirrored in the repository Lean project)
+```
+
+The repository Lean project (rather than a per-book copy) owns the Lake manifest and Mathlib dependency. Generated modules are written into `lean/Books/<Book>/...` and mirrored under each book's workspace so the artifact remains inspectable.
+
+## Model configuration
+
+No model is required to install, run, test, or inspect the committed sample. The default role provider is `deterministic`.
+
+If a live model is wanted, create `textbook-lean.config.json` (or use `npm run cli -- init`), configure roles, and provide secret environment variables. For example:
+
+```json
+{
+  "workspace": "./workspace",
+  "lean": {
+    "projectDir": "./lean",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "mathlibRevision": "v4.37.1"
+  },
+  "models": {
+    "roles": {
+      "proof_repair": {
+        "provider": "openai_compatible",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-4.1-mini",
+        "apiKeyEnv": "OPENAI_API_KEY",
+        "temperature": 0,
+        "maxTokens": 4096,
+        "timeoutMs": 120000,
+        "retries": 1
+      },
+      "semantic_auditor": {
+        "provider": "openai_compatible",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-4.1-mini",
+        "apiKeyEnv": "OPENAI_API_KEY",
+        "temperature": 0,
+        "maxTokens": 4096,
+        "timeoutMs": 120000,
+        "retries": 1
+      }
+    }
+  }
+}
+```
+
+Set `OPENAI_API_KEY` in the environment (or `.env`); never put a key in the repository, config file, or Lean files. Each role has its own provider, endpoint, model, temperature, token limit, timeout, retry count, and API-key environment-variable name. The API URL is configurable so OpenAI-compatible local services can be used. The bundled `.env.example` contains variable names only.
+
+The model client records role, provider, model, prompt version, input hash, output, attempts, duration, and cache status. It redacts no secrets into logs because it never reads keys from files. The proof-repair prompt gives the model the actual Lean diagnostics, the source context, and the recorded assumptions; the driver rejects any response that changes the frozen statement/definitions and always re-runs Lean.
+
+**Important current boundary:** the system does not yet use a model to produce the *initial* derivation/formalization specification for an arbitrary equation. Initial specifications in the delivered workflow are curated or reviewed. A model can be configured for independent semantic review of an existing formal statement, and for proof repair. See [Remaining work](#remaining-work).
+
+## Testing and reproducibility
+
+- `npm run typecheck` checks the backend and web TypeScript.
+- `npm run build` builds the Node application and Vite web bundle.
+- `npm test` runs unit tests plus the real Lean end-to-end mini-book test (requires the pinned Lean environment).
+- `npm run cli -- lean-check` builds the `Books.Basic` bootstrap module against Mathlib and reports the actual environment.
+- The generated GFD modules are in `lean/Books/Gfd/`. The mini-book modules are generated during tests under `lean/Books/Mini/` and removed afterward.
+- Caches are content-keyed. A Lean result is not labeled fresh after its source/environment key changes; semantic review/model caches include the role configuration and prompt version.
+- The authoritative commands, exit codes, and actual results from the delivered run are recorded in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+## Security and execution safety
+
+- Lean is executed with `spawn`/argument arrays, not shell-string concatenation. Paths containing spaces are passed as separate arguments.
+- Model API keys are read from environment variables only. The config stores the variable *name*.
+- The local server defaults to `127.0.0.1`. Binding to another host is explicitly warned about because the interface has no authentication layer and is intended as a local reading/review tool.
+- Source files are copied, never modified, overwritten, or deleted. Re-ingesting a source rebuilds its structured catalog while preserving human review rows as an audit trail.
+- The application validates model responses with schemas and rejects repairs that alter the theorem/definitions. Lean remains the source of truth for proof acceptance.
+
+## Remaining work
+
+The first release intentionally has a clear boundary. The following are not claimed as finished:
+
+1. **Initial model-driven formalization:** derivation planning and Lean formalization roles have prompts and configuration, but the workflow does not yet turn an arbitrary equation with no curated specification into a first-draft specification automatically. This is the major functional gap relative to a fully autonomous pipeline.
+2. **Production math OCR:** PDF/OCR extraction is conservative and needs benchmarking against real scanned mathematical textbooks. It deliberately does not synthesize LaTeX from uncertain text.
+3. **DOCX ingestion:** not enabled.
+4. **Large-scale Mathlib premise retrieval and model evaluation:** only direct Mathlib reuse and compiler feedback are used. LeanDojo-style retrieval is not integrated.
+5. **Full physical units/dimensional analysis:** units are recorded on symbols/equations where the source gives them, but there is no dimension-aware Lean type system.
+6. **Full-book scalability of the UI/API read models:** the current API loads some dashboard aggregates in application code; the schema and indexes are designed for larger workspaces, but load testing at full-book scale has not been completed.
+7. **Semantic review strength:** the rule audit is explicitly a mechanical pre-audit. A real independent semantic reviewer (human or configured model) is required before `semantic_reviewed`. The sample's rule audits that pass remain pending by design.
+
+The project report states these limits rather than hiding behind placeholder interfaces.
+
+## Repository map
+
+- [`src/core/`](src/core) — schemas, extraction, registries, formalization, verification, semantic review, workflow
+- [`web/`](web) — React + TypeScript + KaTeX local interface
+- [`lean/`](lean) — Lake project, pinned toolchain, generated sample modules
+- [`schemas/v1/`](schemas/v1) — exported JSON Schemas
+- [`examples/`](examples) — GFD selection and curated formalization fixture
+- [`tests/`](tests) — unit tests and original mini-book end-to-end fixture
+- [`samples/gfd/`](samples/gfd) — generated sample lifecycle output
+- [`docs/`](docs) — architecture, ADR, and actual test report
+
+## License
+
+Apache License 2.0 for this project's code. The user-supplied textbooks remain under their own terms; the repository does not redistribute a source book. See [LICENSE](LICENSE).

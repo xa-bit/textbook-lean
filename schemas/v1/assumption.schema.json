@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/assumption.schema.json",
+  "title": "textbook-lean assumption schema v1",
+  "$ref": "#/definitions/assumption_v1",
+  "definitions": {
+    "assumption_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "chapterId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "sourceLocation": {
+          "type": "object",
+          "properties": {
+            "sourceFile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "section": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "equationNumber": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lineStart": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lineEnd": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "sourceFile",
+            "page",
+            "section",
+            "equationNumber",
+            "lineStart",
+            "lineEnd"
+          ],
+          "additionalProperties": false
+        },
+        "explicitInSource": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "mathematical",
+            "physical",
+            "empirical",
+            "computational",
+            "definitional"
+          ]
+        },
+        "equationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "necessaryForTheorem": {
+          "type": "boolean"
+        },
+        "leanRepresentation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "introducedDuringFormalization": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "bookId",
+        "chapterId",
+        "statement",
+        "explanation",
+        "sourceLocation",
+        "explicitInSource",
+        "kind",
+        "equationIds",
+        "necessaryForTheorem",
+        "leanRepresentation",
+        "introducedDuringFormalization"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/derivation_step.schema.json",
+  "title": "textbook-lean derivation_step schema v1",
+  "$ref": "#/definitions/derivation_step_v1",
+  "definitions": {
+    "derivation_step_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "derivationId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previousExpression": {
+          "type": "string"
+        },
+        "resultExpression": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "validity": {
+          "type": "string"
+        },
+        "assumptionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "definitionsUsed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "leanDeclarationId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leanHelperNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "reconstructed",
+            "inferred",
+            "ambiguous"
+          ]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "proved",
+            "failed",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "derivationId",
+        "ordinal",
+        "previousExpression",
+        "resultExpression",
+        "operation",
+        "explanation",
+        "validity",
+        "assumptionIds",
+        "definitionsUsed",
+        "sourceRefs",
+        "leanDeclarationId",
+        "leanHelperNames",
+        "provenance",
+        "verificationStatus"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

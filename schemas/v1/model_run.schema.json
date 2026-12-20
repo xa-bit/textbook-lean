@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/model_run.schema.json",
+  "title": "textbook-lean model_run schema v1",
+  "$ref": "#/definitions/model_run_v1",
+  "definitions": {
+    "model_run_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "role": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maxTokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "attempts": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "role",
+        "provider",
+        "model",
+        "promptVersion",
+        "temperature",
+        "maxTokens",
+        "inputHash",
+        "output",
+        "attempts",
+        "durationMs",
+        "cached",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

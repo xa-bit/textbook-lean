@@ -1,0 +1,290 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/equation.schema.json",
+  "title": "textbook-lean equation schema v1",
+  "$ref": "#/definitions/equation_v1",
+  "definitions": {
+    "equation_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "sectionId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "sourceFile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "section": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "equationNumber": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lineStart": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lineEnd": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "sourceFile",
+            "page",
+            "section",
+            "equationNumber",
+            "lineStart",
+            "lineEnd"
+          ],
+          "additionalProperties": false
+        },
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rawLatex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normalized": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notationOrigin": {
+          "type": "string",
+          "enum": [
+            "source_latex",
+            "text_extraction",
+            "ocr",
+            "reconstructed"
+          ]
+        },
+        "surroundingText": {
+          "type": "string"
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "algebraic_identity",
+            "mathematical_theorem",
+            "lemma_or_proposition",
+            "mathematical_derivation",
+            "differential_or_integral_equation",
+            "boundary_or_initial_condition",
+            "physical_model_equation",
+            "empirical_relationship",
+            "approximation",
+            "asymptotic_expression",
+            "numerical_method",
+            "numerical_or_experimental_result",
+            "unknown"
+          ]
+        },
+        "extractionConfidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "extractionNotes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formalizationStatus": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "extracted",
+            "needs_disambiguation",
+            "derivation_reconstructed",
+            "formalization_pending",
+            "lean_compiled",
+            "kernel_verified",
+            "semantic_review_pending",
+            "semantic_reviewed",
+            "human_approved",
+            "blocked",
+            "not_formalizable_from_available_information",
+            "empirical_or_assumed",
+            "verification_failed"
+          ]
+        },
+        "semanticStatus": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "review_pending",
+            "reviewed",
+            "changes_requested",
+            "blocked"
+          ]
+        },
+        "assumptionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "symbolIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "relatedEquationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "derivationId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leanDeclarationId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notFormalizedReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "bookId",
+        "chapterId",
+        "sectionId",
+        "source",
+        "raw",
+        "rawLatex",
+        "normalized",
+        "notationOrigin",
+        "surroundingText",
+        "variables",
+        "units",
+        "category",
+        "extractionConfidence",
+        "extractionNotes",
+        "formalizationStatus",
+        "semanticStatus",
+        "assumptionIds",
+        "symbolIds",
+        "relatedEquationIds",
+        "derivationId",
+        "leanDeclarationId",
+        "notFormalizedReason",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
