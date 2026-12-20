@@ -266,6 +266,8 @@ The web app is client-side routed and reads the JSON API:
 
 KaTeX renders original and derived expressions. The UI links each step to its related Lean declaration and exposes the source line/page evidence. The human review form writes a review record through the API and does not edit the Lean source.
 
+The header language switch toggles the interface between English and Chinese and saves the choice in browser storage. Navigation, headings, filters, buttons, status badges, dates, and review controls are localized. Stored source excerpts, equations, titles, findings, and review text are shown in their original language; they are not machine-translated.
+
 ## 13. Known limitations of the first release
 
 The architecture intentionally keeps these limitations visible:

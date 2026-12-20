@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { buildQuery, useApi, type BookSummary, type Equation } from "../api";
 import { Badge, Card, ConfidencePill, Empty, ErrorBox, Loading, MathText, PageHeader } from "../components/ui";
+import { useI18n } from "../i18n";
 
 const CATEGORIES = [
   "definition", "algebraic_identity", "mathematical_theorem", "lemma_or_proposition",
@@ -18,6 +19,7 @@ const LEAN_STATUSES = [
 const SEMANTIC_STATUSES = ["not_started", "review_pending", "reviewed", "changes_requested", "blocked"];
 
 export function EquationsPage() {
+  const { t, label } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const books = useApi<{ items: BookSummary[] }>("/api/books");
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
@@ -58,65 +60,65 @@ export function EquationsPage() {
   return (
     <>
       <PageHeader
-        title="Equations"
-        subtitle={sectionFilter ? "Filtered to one section from the book browser." : "Search the extracted mathematical catalog by source text, category, or formalization state."}
+        title={t("Equations")}
+        subtitle={sectionFilter ? t("Filtered to one section from the book browser.") : t("Search the extracted mathematical catalog by source text, category, or formalization state.")}
       />
       <Card className="filter-card">
         <form className="filters" onSubmit={apply}>
           <label className="filter-field grow">
-            <span>Search source text or expression</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="e.g. Coriolis, 2.14, kinetic, density…" />
+            <span>{t("Search source text or expression")}</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("e.g. Coriolis, 2.14, kinetic, density…")} />
           </label>
           <label className="filter-field">
-            <span>Book</span>
+            <span>{t("Book")}</span>
             <select value={bookId} onChange={(event) => setBookId(event.target.value)}>
-              <option value="">All books</option>
+              <option value="">{t("All books")}</option>
               {books.data?.items.map((book) => <option key={book.id} value={book.id}>{book.title}</option>)}
             </select>
           </label>
           <label className="filter-field">
-            <span>Category</span>
+            <span>{t("Category")}</span>
             <select value={category} onChange={(event) => setCategory(event.target.value)}>
-              <option value="">All categories</option>
-              {CATEGORIES.map((item) => <option key={item} value={item}>{item.replace(/_/g, " ")}</option>)}
+              <option value="">{t("All categories")}</option>
+              {CATEGORIES.map((item) => <option key={item} value={item}>{label(item)}</option>)}
             </select>
           </label>
           <label className="filter-field">
-            <span>Formalization</span>
+            <span>{t("Formalization")}</span>
             <select value={leanStatus} onChange={(event) => setLeanStatus(event.target.value)}>
-              <option value="">All states</option>
-              {LEAN_STATUSES.map((item) => <option key={item} value={item}>{item.replace(/_/g, " ")}</option>)}
+              <option value="">{t("All states")}</option>
+              {LEAN_STATUSES.map((item) => <option key={item} value={item}>{label(item)}</option>)}
             </select>
           </label>
           <label className="filter-field">
-            <span>Semantic</span>
+            <span>{t("Semantic")}</span>
             <select value={semanticStatus} onChange={(event) => setSemanticStatus(event.target.value)}>
-              <option value="">All states</option>
-              {SEMANTIC_STATUSES.map((item) => <option key={item} value={item}>{item.replace(/_/g, " ")}</option>)}
+              <option value="">{t("All states")}</option>
+              {SEMANTIC_STATUSES.map((item) => <option key={item} value={item}>{label(item)}</option>)}
             </select>
           </label>
           <div className="filter-actions">
-            <button type="submit" className="button primary">Apply</button>
-            <button type="button" className="button ghost" onClick={clearFilters}>Clear</button>
+            <button type="submit" className="button primary">{t("Apply")}</button>
+            <button type="button" className="button ghost" onClick={clearFilters}>{t("Clear")}</button>
           </div>
         </form>
       </Card>
-      {loading && <Loading label="Searching the equation catalog…" />}
+      {loading && <Loading label={t("Searching the equation catalog…")} />}
       {error && <ErrorBox error={error} />}
       {data && (
         <div className="result-summary">
-          <span><strong>{data.total}</strong> equations match</span>
-          {sectionFilter && <span>Section filter: <code>{sectionFilter}</code></span>}
-          {searchParams.get("chapterId") && <span>Chapter filter active</span>}
+          <span>{t("{{count}} equations match", { count: data.total })}</span>
+          {sectionFilter && <span>{t("Section filter:")} <code>{sectionFilter}</code></span>}
+          {searchParams.get("chapterId") && <span>{t("Chapter filter active")}</span>}
         </div>
       )}
-      {data && data.items.length === 0 && <Empty>No equations match these filters. Try clearing the search or processing another section.</Empty>}
+      {data && data.items.length === 0 && <Empty>{t("No equations match these filters. Try clearing the search or processing another section.")}</Empty>}
       <div className="equation-list">
         {data?.items.map((equation) => (
           <Link to={`/equations/${equation.id}`} className="equation-row" key={equation.id}>
             <div className="equation-row-main">
               <div className="equation-id-line">
-                <span className="eq-number">{equation.source.equationNumber ? `(${equation.source.equationNumber})` : "unnumbered"}</span>
+                <span className="eq-number">{equation.source.equationNumber ? `(${equation.source.equationNumber})` : t("unnumbered")}</span>
                 <Badge value={equation.category} />
                 <Badge value={equation.formalizationStatus} />
                 <Badge value={equation.semanticStatus} />
@@ -128,8 +130,8 @@ export function EquationsPage() {
             </div>
             <div className="equation-row-side">
               <span>§ {equation.source.section ?? "—"}</span>
-              <span>line {equation.source.lineStart}</span>
-              <span>{equation.source.page ? `p. ${equation.source.page}` : "page unknown"}</span>
+              <span>{t("line {{line}}", { line: equation.source.lineStart ?? "" })}</span>
+              <span>{equation.source.page ? t("p. {{page}}", { page: equation.source.page }) : t("page unknown")}</span>
             </div>
           </Link>
         ))}

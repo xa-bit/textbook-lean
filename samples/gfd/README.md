@@ -49,7 +49,7 @@ The three `changes requested` rows are deliberate demonstrations of the project'
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language dashboard and equation examples.
 
 To open this snapshot in the local control center:
 

@@ -2,8 +2,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { buildQuery, useApi, type AssumptionRecord, type BookSummary } from "../api";
 import { Badge, Card, Empty, ErrorBox, Loading, MathText, PageHeader } from "../components/ui";
+import { useI18n } from "../i18n";
 
 export function AssumptionsPage() {
+  const { t, label } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const books = useApi<{ items: BookSummary[] }>("/api/books");
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
@@ -43,23 +45,23 @@ export function AssumptionsPage() {
   return (
     <>
       <PageHeader
-        title="Assumption explorer"
-        subtitle="Follow an assumption to the equations that depend on it, and distinguish explicit source assumptions from ones introduced during formalization."
+        title={t("Assumption explorer")}
+        subtitle={t("Follow an assumption to the equations that depend on it, and distinguish explicit source assumptions from ones introduced during formalization.")}
       />
       <Card>
         <form className="filters" onSubmit={apply}>
-          <label className="filter-field grow"><span>Search statements and explanations</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="incompressible, nonzero, small, smooth…" /></label>
-          <label className="filter-field"><span>Book</span><select value={bookId} onChange={(event) => setBookId(event.target.value)}><option value="">All books</option>{books.data?.items.map((book) => <option key={book.id} value={book.id}>{book.title}</option>)}</select></label>
-          <label className="filter-field"><span>Kind</span><select value={kind} onChange={(event) => setKind(event.target.value)}><option value="">All kinds</option><option value="mathematical">mathematical</option><option value="physical">physical</option><option value="empirical">empirical</option><option value="computational">computational</option><option value="definitional">definitional</option></select></label>
-          <label className="filter-field"><span>Introduced during formalization</span><select value={introduced} onChange={(event) => setIntroduced(event.target.value)}><option value="">Either</option><option value="true">Yes</option><option value="false">No</option></select></label>
-          <label className="filter-field"><span>Explicit in source</span><select value={explicit} onChange={(event) => setExplicit(event.target.value)}><option value="">Either</option><option value="true">Yes</option><option value="false">No / inferred</option></select></label>
-          <label className="filter-field"><span>Necessary for theorem</span><select value={necessary} onChange={(event) => setNecessary(event.target.value)}><option value="">Either</option><option value="true">Yes</option><option value="false">No / contextual</option></select></label>
-          <div className="filter-actions"><button className="button primary" type="submit">Apply</button><button className="button ghost" type="button" onClick={() => setSearchParams(new URLSearchParams())}>Clear</button></div>
+          <label className="filter-field grow"><span>{t("Search statements and explanations")}</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("incompressible, nonzero, small, smooth…")} /></label>
+          <label className="filter-field"><span>{t("Book")}</span><select value={bookId} onChange={(event) => setBookId(event.target.value)}><option value="">{t("All books")}</option>{books.data?.items.map((book) => <option key={book.id} value={book.id}>{book.title}</option>)}</select></label>
+          <label className="filter-field"><span>{t("Kind")}</span><select value={kind} onChange={(event) => setKind(event.target.value)}><option value="">{t("All kinds")}</option><option value="mathematical">{label("mathematical")}</option><option value="physical">{label("physical")}</option><option value="empirical">{label("empirical")}</option><option value="computational">{label("computational")}</option><option value="definitional">{label("definitional")}</option></select></label>
+          <label className="filter-field"><span>{t("Introduced during formalization")}</span><select value={introduced} onChange={(event) => setIntroduced(event.target.value)}><option value="">{t("Either")}</option><option value="true">{t("Yes")}</option><option value="false">{t("No")}</option></select></label>
+          <label className="filter-field"><span>{t("Explicit in source")}</span><select value={explicit} onChange={(event) => setExplicit(event.target.value)}><option value="">{t("Either")}</option><option value="true">{t("Yes")}</option><option value="false">{t("No / inferred")}</option></select></label>
+          <label className="filter-field"><span>{t("Necessary for theorem")}</span><select value={necessary} onChange={(event) => setNecessary(event.target.value)}><option value="">{t("Either")}</option><option value="true">{t("Yes")}</option><option value="false">{t("No / contextual")}</option></select></label>
+          <div className="filter-actions"><button className="button primary" type="submit">{t("Apply")}</button><button className="button ghost" type="button" onClick={() => setSearchParams(new URLSearchParams())}>{t("Clear")}</button></div>
         </form>
       </Card>
       {loading && <Loading />}
       {error && <ErrorBox error={error} />}
-      {data && data.items.length === 0 && <Empty>No assumptions match these filters.</Empty>}
+      {data && data.items.length === 0 && <Empty>{t("No assumptions match these filters.")}</Empty>}
       <div className="assumption-feed">
         {data?.items.map((assumption) => (
           <Card key={assumption.id} className="assumption-full">
@@ -71,26 +73,26 @@ export function AssumptionsPage() {
             </div>
             <p className="assumption-statement">{assumption.statement}</p>
             <p>{assumption.explanation}</p>
-            {assumption.leanRepresentation && <p><span className="muted">Lean representation: </span><code>{assumption.leanRepresentation}</code></p>}
+            {assumption.leanRepresentation && <p><span className="muted">{t("Lean representation:")} </span><code>{assumption.leanRepresentation}</code></p>}
             <div className="source-line">
-              <span>Source: {assumption.sourceLocation.sourceFile.split("/").pop()}</span>
+              <span>{t("Source:")} {assumption.sourceLocation.sourceFile.split("/").pop()}</span>
               {assumption.sourceLocation.section && <span>§{assumption.sourceLocation.section}</span>}
               {assumption.sourceLocation.equationNumber && <span>({assumption.sourceLocation.equationNumber})</span>}
-              {assumption.sourceLocation.page !== null && <span>p. {assumption.sourceLocation.page}</span>}
-              {assumption.sourceLocation.lineStart && <span>line {assumption.sourceLocation.lineStart}</span>}
+              {assumption.sourceLocation.page !== null && <span>{t("p. {{page}}", { page: assumption.sourceLocation.page })}</span>}
+              {assumption.sourceLocation.lineStart && <span>{t("line {{line}}", { line: assumption.sourceLocation.lineStart ?? "" })}</span>}
             </div>
-            <h3 className="subhead">Equations linked to this assumption</h3>
+            <h3 className="subhead">{t("Equations linked to this assumption")}</h3>
             {assumption.equations && assumption.equations.length > 0 ? (
               <div className="related-list">
                 {assumption.equations.map((equation) => (
                   <Link key={equation.id} to={`/equations/${equation.id}`} className="related-row">
-                    <span className="eq-number">{equation.equationNumber ? `(${equation.equationNumber})` : "unnumbered"}</span>
+                    <span className="eq-number">{equation.equationNumber ? `(${equation.equationNumber})` : t("unnumbered")}</span>
                     <span className="related-formula"><MathText>{equation.raw}</MathText></span>
                     <Badge value={equation.formalizationStatus} />
                   </Link>
                 ))}
               </div>
-            ) : <Empty>No equation links recorded.</Empty>}
+            ) : <Empty>{t("No equation links recorded.")}</Empty>}
             <div className="muted small-note">{assumption.id}</div>
           </Card>
         ))}

@@ -35,7 +35,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Dependency-aware parallel task scheduling | Implemented |
 | Pause/resume and failed-task retry | Implemented via CLI |
 | Semantic rule audit, model role, and human review records | Implemented; a rule audit never counts as semantic approval |
-| Local React/KaTeX control center | Implemented |
+| Local React/KaTeX control center | Implemented; English/Chinese interface with a header language switch |
 | Curated GFD sample with several verified derivations | See [the GFD sample report](samples/gfd/README.md) |
 | Portable mini-book regression tests, including a compiled-but-semantically-wrong theorem | Implemented |
 | Automatic LLM-driven first-draft formalization of arbitrary equations | **Not implemented yet**; see [Remaining work](#remaining-work) |
@@ -87,6 +87,8 @@ npm run cli -- web --port 4317
 ```
 
 Open <http://127.0.0.1:4317>. The server binds to `127.0.0.1` by default. It serves the built web app and the JSON API. For frontend development, run `npm run dev:web` alongside `npm run dev:server`; Vite proxies `/api` to the local API.
+
+The header language switch toggles the interface between English and Chinese. The choice is saved in browser storage. Book titles, source excerpts, equations, and stored review text keep the language in which they were captured; interface labels, status labels, navigation, and dates switch.
 
 ### Run the GFD test
 
@@ -316,7 +318,7 @@ The project report states these limits rather than hiding behind placeholder int
 ## Repository map
 
 - [`src/core/`](src/core) — schemas, extraction, registries, formalization, verification, semantic review, workflow
-- [`web/`](web) — React + TypeScript + KaTeX local interface
+- [`web/`](web) — React + TypeScript + KaTeX local interface, with an English/Chinese language switch
 - [`lean/`](lean) — Lake project, pinned toolchain, generated sample modules
 - [`schemas/v1/`](schemas/v1) — exported JSON Schemas
 - [`examples/`](examples) — GFD selection and curated formalization fixture

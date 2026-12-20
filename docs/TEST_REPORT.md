@@ -57,7 +57,7 @@ Books.Basic build exit code: 0
 | `npm install` | Completed; 219 packages added. |
 | `npm run schemas` | `Exported 16 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 586 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 611 kB before gzip). |
 
 The main web build output ended with:
 
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (12 tests) 10ms
- ✓ tests/mini.e2e.test.ts (7 tests) 64791ms
+ ✓ tests/core.test.ts (12 tests) 9ms
+ ✓ tests/mini.e2e.test.ts (7 tests) 49425ms
 
  Test Files  2 passed (2)
       Tests  19 passed (19)
-   Duration  65.32s
+   Duration  50.13s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It covers the required cases:
@@ -236,14 +236,31 @@ Actual response:
 
 The built interface was rendered in headless Chrome and inspected visually. The screenshots stored in [`samples/gfd/screenshots/`](../samples/gfd/screenshots/) are:
 
-- `dashboard.png` — independent status cards and book scope;
+- `dashboard.png` — English dashboard with independent status cards, book scope, and the language switch;
+- `dashboard-zh.png` — the same dashboard in Chinese;
 - `equation-2-14.png` — original expression, normalized expression, source context, lines, symbols, assumptions;
+- `equation-2-14-zh.png` — the equation page in Chinese;
 - `derivation-2-14.png` — target formula and sequential reconstructed steps with their verification badges;
 - `lean-2-14.png` — theorem statement, proof code, build command, exit code, diagnostic evidence, axiom dependencies, and version metadata.
 
-The screenshots were taken from the sample workspace after the final web build. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible.
+The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible.
 
-## 7. Reproducibility notes
+## 7. Bilingual interface check
+
+The web header now contains a Chinese/English language switch. The implementation was checked with a headless-Chrome DevTools Protocol script against the running local application, not merely by inspecting the bundle.
+
+Actual observations:
+
+- On a fresh browser profile, `navigator.language` was `zh-CN`; the initial control state was `中文`, the stored locale was `zh`, and `<html lang>` was `zh-CN`.
+- Clicking `EN` changed the page heading to `Mathematical knowledge, without collapsing its statuses`, the navigation to `Dashboard / Books / Equations / Assumptions / Symbols`, the stored locale to `en`, and `<html lang>` to `en`.
+- Clicking `中文` restored the Chinese heading (`保留状态层次，不压缩数学知识`) and navigation.
+- A later browser run started with the saved `EN` choice, confirming persistence through the browser-storage key used by the interface.
+- The check visited nine UI routes in English and the same nine in Chinese, and found each representative translated label. It recorded **18/18 checks successful, zero `.error-box` elements, and zero runtime exceptions**.
+- The browser screenshots in `samples/gfd/screenshots/` were refreshed from this final build.
+
+The interface localization covers navigation, headings, filters, buttons, status badges, dates, review forms, and explanatory interface labels. Source excerpts, equations, book titles, symbol descriptions, assumption statements, review findings, and other stored data intentionally keep the language in which they were captured. They are not machine-translated.
+
+## 8. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
 - The formalizations in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run.

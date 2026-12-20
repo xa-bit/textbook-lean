@@ -1,6 +1,7 @@
 import katex from "katex";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { useI18n } from "../i18n";
 
 export function MathText({ children, block = false }: { children: string; block?: boolean }) {
   const html = katex.renderToString(children, {
@@ -47,9 +48,11 @@ export function RichText({ text }: { text: string }) {
 }
 
 export function Badge({ value, tone }: { value: string; tone?: "good" | "warn" | "bad" | "info" | "neutral" }) {
+  const { label } = useI18n();
+  const text = label(value);
   return (
-    <span className={`badge ${tone ?? toneFor(value)}`} title={value}>
-      {value.replace(/_/g, " ")}
+    <span className={`badge ${tone ?? toneFor(value)}`} title={text}>
+      {text}
     </span>
   );
 }
@@ -93,8 +96,9 @@ export function Empty({ children }: { children: ReactNode }) {
   return <div className="empty">{children}</div>;
 }
 
-export function Loading({ label = "Loading…" }: { label?: string }) {
-  return <div className="loading">{label}</div>;
+export function Loading({ label }: { label?: string }) {
+  const { t } = useI18n();
+  return <div className="loading">{label ?? t("Loading…")}</div>;
 }
 
 export function ErrorBox({ error }: { error: string }) {
@@ -131,8 +135,9 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 }
 
 export function Breadcrumbs({ items }: { items: Array<{ label: string; to?: string }> }) {
+  const { t } = useI18n();
   return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
+    <nav className="breadcrumbs" aria-label={t("Breadcrumb")}>
       {items.map((item, index) => (
         <span key={`${item.label}-${index}`}>
           {index > 0 && <span className="crumb-sep">/</span>}
@@ -153,23 +158,27 @@ export function SourceMeta({ location }: {
     lineEnd?: number | null;
   };
 }) {
+  const { t } = useI18n();
   return (
     <div className="source-meta">
-      {location.section && <span>Section {location.section}</span>}
-      {location.equationNumber && <span>Equation ({location.equationNumber})</span>}
+      {location.section && <span>{t("Section {{section}}", { section: location.section })}</span>}
+      {location.equationNumber && <span>{t("Equation ({{number}})", { number: location.equationNumber })}</span>}
       {location.page !== null && location.page !== undefined
-        ? <span>Page {location.page}</span>
-        : <span>Page not available in extraction</span>}
-      {location.lineStart && <span>Lines {location.lineStart}{location.lineEnd && location.lineEnd !== location.lineStart ? `–${location.lineEnd}` : ""}</span>}
+        ? <span>{t("Page {{page}}", { page: location.page })}</span>
+        : <span>{t("Page not available in extraction")}</span>}
+      {location.lineStart && <span>{t("Lines {{range}}", {
+        range: `${location.lineStart}${location.lineEnd && location.lineEnd !== location.lineStart ? `–${location.lineEnd}` : ""}`,
+      })}</span>}
       {location.sourceFile && <span className="source-file" title={location.sourceFile}>{location.sourceFile.split("/").pop()}</span>}
     </div>
   );
 }
 
 export function ConfidencePill({ value }: { value: number }) {
+  const { t } = useI18n();
   const pct = Math.round(value * 100);
   const tone = pct >= 90 ? "good" : pct >= 70 ? "warn" : "bad";
-  return <span className={`badge ${tone}`} title="Extraction confidence">{pct}% extraction confidence</span>;
+  return <span className={`badge ${tone}`} title={t("Extraction confidence")}>{t("{{pct}}% extraction confidence", { pct })}</span>;
 }
 
 export function MathOrPlain({ value, block = false }: { value: string; block?: boolean }) {
