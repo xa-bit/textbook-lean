@@ -32,6 +32,14 @@ All five targets were compiled by the real Lean toolchain with `lake build`. Eve
 
 The three `changes requested` rows are deliberate demonstrations of the project's central rule: **a theorem compiling in Lean is not evidence that it faithfully formalizes the textbook claim**. The provenance and user-facing review pages show the gap rather than hiding it.
 
+## Source ↔ Lean comparison
+
+Before the narrative, each formula page shows a two-pane **Source ↔ Lean comparison** window. The left pane keeps the source formula, a source description, and the source prerequisites. Its curated descriptions and prerequisite lists make the source assumptions explicit; for the five verified targets these are recorded alongside the Lean side in `examples/gfd-formalizations.json`.
+
+One source transcription needs a marked correction: equation (2.3a) appears in the LaTeX extraction as `x = + X cos Ωt + Y sin Ωt`. The leading `+` is a transcription artifact. The left pane therefore labels the original as **Original (as written)**, shows it first, then displays the **Corrected formula** `x = X cos Ωt + Y sin Ωt` below it with the reason. Other formulas have no correction mark.
+
+The right pane shows the readable Lean formula and the assumptions Lean actually requires (all real parameters, the explicit `hΩ : Ω ≠ 0` for the trajectory theorems, definitions, and missing hypotheses such as no initial condition or general-solution claim). The right pane is populated only when the latest Lean kernel verification succeeded. For the other 36 catalogued equations, only the left source side is available and the right pane shows a gate. This is a human-review aid; it does not add semantic approval.
+
 ## Natural-language exposition
 
 Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays, in order, the premises, derivation process, result, conditions, and a note on differences from the original source. The five verified targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`.
@@ -55,7 +63,7 @@ The module is gated by the latest Lean kernel result: if an equation is unverifi
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language and natural-language exposition examples.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison, marked-correction, and gated Lean examples.
 
 To open this snapshot in the local control center:
 

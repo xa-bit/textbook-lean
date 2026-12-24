@@ -225,13 +225,13 @@ The database, not the graph checkpoint, is the authoritative source for completi
 `src/core/schemas.ts` contains versioned Zod schemas (`SCHEMA_VERSION = "1.0.0"`) for:
 
 - Book, Chapter, SourcePassage;
-- Equation, EquationNarrative, Symbol, Assumption;
+- Equation, EquationNarrative, EquationComparison, Symbol, Assumption;
 - Derivation, DerivationStep;
 - LeanDeclaration, ProofAttempt, VerificationResult;
 - SemanticReview, HumanReview;
 - CoverageLedgerEntry, WorkflowTask, ModelRun.
 
-`npm run schemas` exports JSON Schema draft-07 files under `schemas/v1/` with stable `$id` URLs and an `index.json`. The SQLite schema mirrors these contracts while allowing query indexes and append-only event/task tables. Narrative content is stored in `equation_narratives`; `getEquationDetail` returns it only when the latest verification record for the equation is kernel-verified.
+`npm run schemas` exports JSON Schema draft-07 files under `schemas/v1/` with stable `$id` URLs and an `index.json`. The SQLite schema mirrors these contracts while allowing query indexes and append-only event/task tables. Narrative content is stored in `equation_narratives`, and side-by-side source/Lean comparison content in `equation_comparisons`. The comparison source side may be returned without verification, but its Lean formula and Lean prerequisites are withheld unless the latest verification record for the equation is kernel-verified; `getEquationNarrative` applies the same kernel gate to the full narrative.
 
 Every object has a stable ID. Equation IDs are chapter-based sequence IDs (`...-ch02-eq029`). Symbol IDs include the key and book. Review and verification records use generated stable IDs and retain their input hashes.
 
@@ -259,6 +259,7 @@ The web app is client-side routed and reads the JSON API:
 - book/chapter/section browser;
 - equation search with category/formalization/semantic filters;
 - formula inspection page with source, normalized form, context, symbols, assumptions, derivation graph, atomic step viewer, Lean statement/proof, build result, semantic audit, applicability, limitations, and human-review form;
+- a Source ↔ Lean comparison window before the narrative: a source pane (formula, description, prerequisites, optional marked correction) and a Lean pane (formula and required premises), with the Lean pane gated by the latest kernel verification;
 - a gated natural-language exposition on each formula page, ordered as premises, derivation process, result, conditions, and source-difference notes; the server returns its content only when the latest Lean verification is kernel-verified;
 - dedicated derivation viewer;
 - Lean proof viewer with build output, diagnostics, axiom dependencies, attempts, and history;
@@ -270,6 +271,8 @@ KaTeX renders original and derived expressions. The UI links each step to its re
 The header language switch toggles the interface between English and Chinese and saves the choice in browser storage. Navigation, headings, filters, buttons, status badges, dates, and review controls are localized. Stored source excerpts, equations, titles, findings, and review text are shown in their original language; they are not machine-translated.
 
 The natural-language exposition is explanatory text, not another verification result. The read model checks the latest Lean verification before returning the narrative content; unverified equations receive a gate instead of the full account. A future LLM revision path would need to produce a formalization that itself passes Lean verification and record its difference from the source before it could appear in the same module.
+
+The Source ↔ Lean comparison window is a human-review aid rather than a proof. The left pane keeps source content and marked transcription corrections; the right pane is only populated with the curated Lean formula and required premises after the kernel gate opens. For equations without a curated comparison record, the UI still shows the extracted formula and source context on the left and a gate on the right. Curated comparison records for the GFD targets live in `equation_comparisons` and their fixture source is `examples/gfd-formalizations.json`.
 
 ## 13. Known limitations of the first release
 

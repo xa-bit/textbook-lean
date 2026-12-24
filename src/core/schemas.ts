@@ -142,6 +142,36 @@ export const EquationNarrativeSchema = z.object({
   createdAt: DateTime,
 });
 
+export const ComparisonCorrectionSchema = z.object({
+  original: z.string().min(1),
+  corrected: z.string().min(1),
+  reason: z.string(),
+});
+
+export const ComparisonLocalizedSchema = z.object({
+  sourceDescription: z.string(),
+  sourcePrerequisites: z.array(z.string()).default([]),
+  correction: ComparisonCorrectionSchema.nullable().default(null),
+  leanFormula: z.array(z.string()).default([]),
+  leanPrerequisites: z.array(z.string()).default([]),
+});
+
+export const EquationComparisonContentSchema = z.object({
+  en: ComparisonLocalizedSchema,
+  zh: ComparisonLocalizedSchema,
+});
+
+export const EquationComparisonSchema = z.object({
+  schemaVersion: SchemaVersion,
+  equationId: Id,
+  content: EquationComparisonContentSchema,
+  provenance: z.enum(["curated_fixture", "llm_revised", "human_authored"]),
+  model: z.string().nullable(),
+  promptVersion: z.string().nullable(),
+  inputHash: z.string().nullable(),
+  createdAt: DateTime,
+});
+
 export const SymbolSchema = z.object({
   schemaVersion: SchemaVersion,
   id: Id,
@@ -405,6 +435,10 @@ export type Equation = z.infer<typeof EquationSchema>;
 export type NarrativeSection = z.infer<typeof NarrativeSectionSchema>;
 export type NarrativeContent = z.infer<typeof NarrativeContentSchema>;
 export type EquationNarrative = z.infer<typeof EquationNarrativeSchema>;
+export type ComparisonCorrection = z.infer<typeof ComparisonCorrectionSchema>;
+export type ComparisonLocalized = z.infer<typeof ComparisonLocalizedSchema>;
+export type EquationComparisonContent = z.infer<typeof EquationComparisonContentSchema>;
+export type EquationComparison = z.infer<typeof EquationComparisonSchema>;
 export type SymbolRecord = z.infer<typeof SymbolSchema>;
 export type Assumption = z.infer<typeof AssumptionSchema>;
 export type DerivationStep = z.infer<typeof DerivationStepSchema>;

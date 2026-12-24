@@ -219,6 +219,29 @@ describe("mini-book end-to-end formalization", () => {
     expect(detail16?.narrative.content).toBeNull();
   });
 
+  it("gates Lean comparison details behind kernel verification", () => {
+    const eq11 = db.get<Record<string, unknown>>(
+      `SELECT id FROM equations WHERE book_id = ? AND equation_number = '1.1'`,
+      bookId,
+    );
+    const detail11 = getEquationDetail(db, String(eq11?.id));
+    expect(detail11?.comparison.verified).toBe(true);
+    expect(detail11?.comparison.reason).toBe("verified");
+    expect(detail11?.comparison.source?.en.description).toContain("square of a sum");
+    expect(detail11?.comparison.source?.zh.prerequisites.join(" ")).toContain("实数");
+    expect(detail11?.comparison.lean?.en.formula[0]).toContain("x^2");
+    expect(detail11?.comparison.lean?.zh.prerequisites[0]).toContain("没有其他假设");
+
+    const eq16 = db.get<Record<string, unknown>>(
+      `SELECT id FROM equations WHERE book_id = ? AND equation_number = '1.6'`,
+      bookId,
+    );
+    const detail16 = getEquationDetail(db, String(eq16?.id));
+    expect(detail16?.comparison.verified).toBe(false);
+    expect(detail16?.comparison.reason).toBe("not_verified");
+    expect(detail16?.comparison.lean).toBeNull();
+  });
+
   it("makes a passing semantic audit pending rather than automatic approval", () => {
     const eq11 = db.get<Record<string, unknown>>(
       `SELECT id, formalization_status, semantic_status, lean_declaration_id FROM equations

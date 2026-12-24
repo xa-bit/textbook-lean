@@ -72,6 +72,31 @@ export interface EquationNarrative {
   content: NarrativeContent | null;
 }
 
+export interface ComparisonCorrection {
+  original: string;
+  corrected: string;
+  reason: string;
+}
+
+export interface ComparisonSource {
+  description: string;
+  prerequisites: string[];
+  correction: ComparisonCorrection | null;
+}
+
+export interface ComparisonLean {
+  formula: string[];
+  prerequisites: string[];
+}
+
+export interface EquationComparison {
+  source: { en: ComparisonSource; zh: ComparisonSource } | null;
+  lean: { en: ComparisonLean; zh: ComparisonLean } | null;
+  verified: boolean;
+  reason: "verified" | "missing_comparison" | "verification_failed" | "not_verified";
+  provenance: string | null;
+}
+
 export interface SymbolRecord {
   id: string;
   scope: string;
@@ -234,6 +259,7 @@ export interface EquationDetail {
   humanReviews: HumanReview[];
   tasks: Array<Record<string, unknown>>;
   narrative?: EquationNarrative;
+  comparison?: EquationComparison;
   relatedEquations: Array<{ id: string; equationNumber: string | null; raw: string; category: string; formalizationStatus: string; semanticStatus: string }>;
   formalizationSpec: {
     theoremName: string;

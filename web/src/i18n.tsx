@@ -381,6 +381,20 @@ const zh = {
   "Lean verification passed, but no curated natural-language exposition has been recorded.": "Lean 验证已通过，但尚未记录人工整理的自然语言表述。",
   "Only content backed by a successful latest Lean verification is shown. A future LLM revision must also pass Lean verification and state its difference from the source before it is shown here.": "此处只显示有最新 Lean 验证成功作为依据的内容。未来若有 LLM 修订版本，它也必须先通过 Lean 验证，并说明与原文的差异，才会显示在这里。",
   "No Lean-verified LLM revision is recorded for this equation.": "该公式尚无经 Lean 验证的 LLM 修订版本。",
+  "Source ↔ Lean comparison": "原文 ↔ Lean 对照",
+  "Compare the source statement with what Lean actually requires. The full Lean side is shown only after the latest Lean kernel verification succeeds.": "对照原文陈述与 Lean 实际要求。只有最新 Lean 内核验证通过后，才显示完整的 Lean 一侧。",
+  "Original source": "原文",
+  "Original source formula": "原文公式",
+  "Original (as written)": "原文（原本）",
+  "Corrected formula": "纠错版",
+  "Correction marked": "已标记纠错",
+  "Source description": "原文描述",
+  "Source prerequisites": "原文前提",
+  "Lean formula": "Lean 公式",
+  "Lean prerequisites": "Lean 前提假设",
+  "This equation has no Lean verification, so its Lean formula and required assumptions are hidden.": "该公式尚无 Lean 验证，因此 Lean 公式与前提假设已隐藏。",
+  "The latest Lean verification failed, so the Lean formula and required assumptions are hidden.": "最新 Lean 验证未通过，因此 Lean 公式与前提假设已隐藏。",
+  "Lean verification passed, but no curated comparison summary has been recorded.": "Lean 验证已通过，但尚未记录人工整理的对照摘要。",
 } as const;
 
 type MessageKey = keyof typeof zh;

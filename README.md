@@ -31,6 +31,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Lean 4 + Mathlib Lake project and safe process execution | Implemented |
 | Actual build, placeholder scan, axiom inspection, version checks | Implemented |
 | Natural-language exposition of verified equations | Implemented; premises, derivation, result, conditions, and source-difference notes, gated by the latest Lean kernel result |
+| Source-vs-Lean comparison window | Implemented; two panes for the source formula/description/prerequisites and the Lean formula/prerequisites, with marked source corrections |
 | Bounded proof repair using real compiler diagnostics | Implemented; a live model provider is optional |
 | Content-addressed caching and durable task state | Implemented |
 | Dependency-aware parallel task scheduling | Implemented |
@@ -90,6 +91,8 @@ npm run cli -- web --port 4317
 Open <http://127.0.0.1:4317>. The server binds to `127.0.0.1` by default. It serves the built web app and the JSON API. For frontend development, run `npm run dev:web` alongside `npm run dev:server`; Vite proxies `/api` to the local API.
 
 The header language switch toggles the interface between English and Chinese. The choice is saved in browser storage. Book titles, source excerpts, equations, and stored review text keep the language in which they were captured; interface labels, status labels, navigation, and dates switch.
+
+Before the narrative, each equation page starts with a **Source ↔ Lean comparison** window. Its left pane shows the original source formula, the source description, and the prerequisites stated in the source. If a source extraction or transcription is corrected, the original formula is labelled "Original (as written)" and the corrected version appears below as "Corrected formula", with the reason. Its right pane shows a readable Lean formula and the assumptions Lean actually needs; it is shown only for an equation whose latest Lean kernel verification succeeded. Unverified equations keep the left source pane and replace the right pane with a gate. For other extracted equations without a curated comparison summary, the left pane falls back to the raw extracted formula and the captured surrounding source text, plus any non-formalization source assumptions.
 
 Each equation page also has a **Natural-language exposition** card. For a Lean-kernel-verified equation it shows, in order, the premises, derivation process, result, conditions, and a note on any difference from the original source. The complete card is shown only when the latest Lean verification succeeded. Unverified equations show a verification gate instead of a proof narrative; a future LLM-generated replacement would also have to pass Lean verification and record its difference from the original before it is shown. The bundled sample has no configured model provider, so no LLM-rewrite attempt is claimed for equations that did not pass verification.
 
@@ -208,7 +211,7 @@ Key implementation points:
 `src/core/schemas.ts` defines versioned Zod schemas. `npm run schemas` writes JSON Schema draft-07 files into [`schemas/v1/`](schemas/v1/) for:
 
 - Book, Chapter, SourcePassage
-- Equation, EquationNarrative, Symbol, Assumption
+- Equation, EquationNarrative, EquationComparison, Symbol, Assumption
 - Derivation, DerivationStep
 - LeanDeclaration, ProofAttempt, VerificationResult
 - SemanticReview, HumanReview

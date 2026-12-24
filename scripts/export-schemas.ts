@@ -3,7 +3,7 @@ import path from "node:path";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import {
   AssumptionSchema, BookSchema, ChapterSchema, CoverageLedgerEntrySchema, DerivationSchema,
-  DerivationStepSchema, EquationNarrativeSchema, EquationSchema, HumanReviewSchema, LeanDeclarationSchema, ModelRunSchema,
+  DerivationStepSchema, EquationComparisonSchema, EquationNarrativeSchema, EquationSchema, HumanReviewSchema, LeanDeclarationSchema, ModelRunSchema,
   ProofAttemptSchema, SemanticReviewSchema, SourcePassageSchema, SymbolSchema,
   VerificationResultSchema, WorkflowTaskSchema,
 } from "../src/core/schemas.js";
@@ -14,6 +14,7 @@ const exported = {
   source_passage: SourcePassageSchema,
   equation: EquationSchema,
   equation_narrative: EquationNarrativeSchema,
+  equation_comparison: EquationComparisonSchema,
   symbol: SymbolSchema,
   assumption: AssumptionSchema,
   derivation: DerivationSchema,

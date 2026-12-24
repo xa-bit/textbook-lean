@@ -55,14 +55,14 @@ Books.Basic build exit code: 0
 | Command | Result |
 |---|---|
 | `npm install` | Completed; 219 packages added. |
-| `npm run schemas` | `Exported 17 JSON Schemas to .../schemas/v1`. |
+| `npm run schemas` | `Exported 18 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 616 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 622 kB before gzip). |
 
 The main web build output ended with:
 
 ```text
-✓ built in 538ms
+✓ built in 535ms
 ```
 
 ## 3. Automated tests
@@ -76,15 +76,15 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (12 tests) 20ms
- ✓ tests/mini.e2e.test.ts (8 tests) 127002ms
+ ✓ tests/core.test.ts (12 tests) 10ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 44935ms
 
  Test Files  2 passed (2)
-      Tests  20 passed (20)
-   Duration  127.96s
+      Tests  21 passed (21)
+   Duration  45.40s
 ```
 
-`tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative for the verified (1.1) example and asserts that the verified page exposes it while the unverified (1.6) page remains gated. It covers the required cases:
+`tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
 
 1. **Algebraic identity** — (1.1) `(x+y)^2 = x^2 + 2xy + y^2`, proved with `ring`.
 2. **Domain restriction** — (1.2) `x * x⁻¹ = 1` with the explicit hypothesis `x ≠ 0`.
@@ -238,15 +238,19 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 
 - `dashboard.png` — English dashboard with independent status cards, book scope, and the language switch;
 - `dashboard-zh.png` — the same dashboard in Chinese;
-- `equation-2-14.png` — equation page with natural-language exposition, source expression, normalized expression, and source context;
+- `equation-2-14.png` — equation page with the source-vs-Lean comparison and the full natural-language exposition;
 - `equation-2-14-zh.png` — the same equation page in Chinese;
+- `comparison-2-12.png` — the source-vs-Lean comparison window for verified (2.12) in English;
+- `comparison-2-12-zh.png` — the same comparison window in Chinese;
+- `comparison-2-3a-zh.png` — the marked source correction for (2.3a), with "Original (as written)", "Corrected formula", and the reason;
+- `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available, Lean pane gated, followed by the natural-language gate;
 - `narrative-2-12.png` — a complete natural-language exposition for a verified equation, including the source-difference note;
 - `narrative-2-12-zh.png` — the same exposition in Chinese;
-- `narrative-gate-2-1a-zh.png` — an unverified equation where the exposition is withheld behind the Lean-verification gate;
+- `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
 - `derivation-2-14.png` — target formula and sequential reconstructed steps with their verification badges;
 - `lean-2-14.png` — theorem statement, proof code, build command, exit code, diagnostic evidence, axiom dependencies, and version metadata.
 
-The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account and the unverified gate visible.
+The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account and the unverified gate visible. The comparison screenshots show the source and Lean premises side by side, a marked correction, and the gate on the Lean pane for an unverified equation.
 
 ## 7. Bilingual interface check
 
@@ -288,10 +292,32 @@ A browser check against the new backend confirmed:
 
 The five statements are backed by verified Lean theorems and are therefore fully shown. The three known source-fidelity gaps remain explicit in the difference section. The environment has no configured model provider (`models` roles default to deterministic and no model-provider key environment variable was set). Therefore no LLM rewrite was attempted or claimed for unverified equations; those pages show the gate and state that no Lean-verified LLM revision is recorded. A future LLM retry would have to pass Lean verification and record its difference from the original before this module would display it.
 
-## 9. Reproducibility notes
+## 9. Source ↔ Lean comparison check (follow-up)
+
+The GFD sample was run again with `--no-cache` after adding the comparison fixtures. It completed with 19 successful tasks. The final workspace contains five `equation_comparisons` rows, five `equation_narratives` rows, and five fresh Lean verifications, all `kernel_verified = 1` and `cache_hit = 0`.
+
+Backend checks against the actual read model:
+
+- All five verified targets — (2.3a), (2.12), (2.13a), (2.13b), (2.14) — returned `verified = true`, `reason = "verified"`, a source half, and a Lean half.
+- Only (2.3a) has a curated correction: the original `x = + X cos Ωt + Y sin Ωt` and the corrected `x = X cos Ωt + Y sin Ωt`, with the reason recorded.
+- Unverified (2.1a) returned `verified = false`, `reason = "not_verified"`, and `lean = null`.
+
+A headless-Chrome CDP check against the updated backend covered these nine page/locale combinations:
+
+- Verified pages: (2.3a) and (2.12) in both Chinese and English, plus (2.13a), (2.13b), and (2.14) in Chinese.
+  - Each rendered the comparison card **before** the natural-language card.
+  - The source pane showed the source formula, source description, and source prerequisites; the Lean pane showed two or three displayed formula lines and the Lean prerequisites, with a `kernel verified`/`内核已验证` badge and no gate.
+- (2.3a) showed the correction badge, the original labelled `原文（原本）`/`Original (as written)`, the corrected formula below it labelled `纠错版`/`Corrected formula`, and the correction reason.
+- (2.1a) in Chinese and English rendered the left fallback from the extracted formula and source context, and the right Lean pane showed only the gate; no Lean formula or Lean prerequisites were rendered.
+- After splitting the wide Lean formulas, every displayed formula line fitted inside its 1440-pixel pane without horizontal overflow.
+- The check recorded zero runtime exceptions.
+
+The mini end-to-end suite adds the comparison record to (1.1), asserts its source/Lean content and gating, and verifies that unverified (1.6) has `lean = null`. The comparison content and correction are curated human-authored fixtures, not model output.
+
+## 10. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
-- The formalizations and the five natural-language accounts in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text is explanatory prose, not an additional proof or semantic approval.
+- The formalizations, the five natural-language accounts, and the five source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
 - The final GFD run used `--no-cache`; all five Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.

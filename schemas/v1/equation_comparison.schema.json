@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://textbook-lean.local/schemas/v1/equation_comparison.schema.json",
+  "title": "textbook-lean equation_comparison schema v1",
+  "$ref": "#/definitions/equation_comparison_v1",
+  "definitions": {
+    "equation_comparison_v1": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "equationId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "object",
+              "properties": {
+                "sourceDescription": {
+                  "type": "string"
+                },
+                "sourcePrerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": []
+                },
+                "correction": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "original": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "corrected": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "original",
+                        "corrected",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "leanFormula": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": []
+                },
+                "leanPrerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": []
+                }
+              },
+              "required": [
+                "sourceDescription"
+              ],
+              "additionalProperties": false
+            },
+            "zh": {
+              "type": "object",
+              "properties": {
+                "sourceDescription": {
+                  "type": "string"
+                },
+                "sourcePrerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": []
+                },
+                "correction": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "original": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "corrected": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "original",
+                        "corrected",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "leanFormula": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": []
+                },
+                "leanPrerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": []
+                }
+              },
+              "required": [
+                "sourceDescription"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "en",
+            "zh"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "curated_fixture",
+            "llm_revised",
+            "human_authored"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "promptVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "equationId",
+        "content",
+        "provenance",
+        "model",
+        "promptVersion",
+        "inputHash",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

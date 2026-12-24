@@ -1,5 +1,5 @@
 import type { TextbookDb } from "./db.js";
-import type { NarrativeContent } from "./schemas.js";
+import type { EquationComparisonContent, NarrativeContent } from "./schemas.js";
 import { SCHEMA_VERSION } from "./schemas.js";
 import { getEquationById, getLeanDeclaration } from "./lean-codegen.js";
 import { getLatestSemanticReview, getLatestVerification } from "./semantic.js";
@@ -327,6 +327,45 @@ export function getEquationNarrative(
   };
 }
 
+export type ComparisonGate = "verified" | "missing_comparison" | "verification_failed" | "not_verified";
+
+export function getEquationComparison(
+  db: TextbookDb,
+  equationId: string,
+  verification: { kernelVerified: boolean } | null | undefined,
+) {
+  const row = db.get<Record<string, unknown>>(
+    `SELECT * FROM equation_comparisons WHERE equation_id = ?`,
+    equationId,
+  );
+  const content = row ? JSON.parse(String(row.content_json)) as EquationComparisonContent : null;
+  const verified = Boolean(verification?.kernelVerified);
+  const reason: ComparisonGate = verified
+    ? content ? "verified" : "missing_comparison"
+    : verification ? "verification_failed" : "not_verified";
+  const source = (locale: "en" | "zh") => {
+    if (!content) return null;
+    const part = content[locale];
+    return {
+      description: part.sourceDescription,
+      prerequisites: part.sourcePrerequisites,
+      correction: part.correction,
+    };
+  };
+  const lean = (locale: "en" | "zh") => {
+    if (!content || !verified) return null;
+    const part = content[locale];
+    return { formula: part.leanFormula, prerequisites: part.leanPrerequisites };
+  };
+  return {
+    source: content ? { en: source("en")!, zh: source("zh")! } : null,
+    lean: verified && content ? { en: lean("en")!, zh: lean("zh")! } : null,
+    verified,
+    reason,
+    provenance: row ? String(row.provenance) : null,
+  };
+}
+
 export function getEquationDetail(db: TextbookDb, equationId: string) {
   const equation = getEquationById(db, equationId);
   if (!equation) return undefined;
@@ -336,6 +375,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
   const derivation = equation.derivationId ? getDerivationById(db, equation.derivationId) : undefined;
   const lean = equation.leanDeclarationId ? getLeanDetail(db, equation.leanDeclarationId) : undefined;
   const narrative = getEquationNarrative(db, equationId, lean?.latestVerification);
+  const comparison = getEquationComparison(db, equationId, lean?.latestVerification);
   const related = equation.relatedEquationIds
     .map((id) => getEquationById(db, id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
@@ -413,6 +453,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
     derivationGraph,
     lean: lean ?? null,
     narrative,
+    comparison,
     verificationHistory,
     semanticReviews,
     humanReviews,

@@ -4,6 +4,7 @@ import { postJson, useApi, type EquationDetail, type SemanticReview } from "../a
 import { Badge, Breadcrumbs, Card, ConfidencePill, Empty, ErrorBox, Expression, Loading, MathText, PageHeader, RichText, SourceMeta } from "../components/ui";
 import { DerivationView } from "../components/DerivationView";
 import { NarrativeModule } from "../components/NarrativeModule";
+import { ComparisonPanel } from "../components/ComparisonPanel";
 import { useI18n } from "../i18n";
 
 function SplitProof({ code }: { code: string }) {
@@ -151,6 +152,18 @@ export function EquationPage() {
         <div><span className="status-label">{t("Lean kernel")}</span>{verification?.kernelVerified ? <Badge value="kernel_verified" tone="good" /> : <Badge value={verification ? "verification_failed" : "not run"} />}</div>
         <div><span className="status-label">{t("Provenance")}</span><code>{label(spec?.provenance ?? "catalogued")}</code></div>
       </div>
+
+      {data.comparison && (
+        <ComparisonPanel
+          comparison={data.comparison}
+          verification={verification}
+          rawFormula={eq.raw}
+          sourceContext={eq.surroundingText}
+          assumptions={data.assumptions}
+          theoremName={data.lean?.declaration.name ?? null}
+          declarationId={data.lean?.declaration.id ?? null}
+        />
+      )}
 
       {data.narrative && (
         <NarrativeModule

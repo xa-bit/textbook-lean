@@ -246,6 +246,52 @@
             "规则审核已通过，独立语义审核待定。"
           ]
         }
+      },
+      "comparison": {
+        "en": {
+          "sourceDescription": "The source relates the rotating coordinates $(x,y)$ to the inertial coordinates $(X,Y)$ of the same point in the plane. Equation (2.3a) gives the $x$-projection, and its companion (2.3b) gives the $y$-projection.",
+          "sourcePrerequisites": [
+            "Two sets of axes with a common origin: the inertial $(X,Y)$ frame and the rotating $(x,y)$ frame, whose axes differ by the angle $\\Omega t$.",
+            "The components are the usual cosine/sine projections of the rotating axes. The source uses the two relations (2.3a,b) together to specify the coordinate transformation."
+          ],
+          "correction": {
+            "original": "x = + X \\cos \\Omega t + Y \\sin \\Omega t",
+            "corrected": "x = X \\cos \\Omega t + Y \\sin \\Omega t",
+            "reason": "The source transcription has an extra leading plus sign after '='. Removing it preserves the intended projection relation and matches the verified identity; it is a notation correction, not a change of the physics."
+          },
+          "leanFormula": [
+            "(X,Y)=x_{\\mathrm r}\\,\\mathbf e_1(\\Omega,t)+y_{\\mathrm r}\\,\\mathbf e_2(\\Omega,t)",
+            "x_{\\mathrm r}=X\\cos(\\Omega t)+Y\\sin(\\Omega t)",
+            "y_{\\mathrm r}=-X\\sin(\\Omega t)+Y\\cos(\\Omega t)"
+          ],
+          "leanPrerequisites": [
+            "Any real $X,Y,\\Omega,t$ (four universally quantified variables); no $\\Omega\\ne0$ or initial-condition hypothesis is used.",
+            "The basis vectors $\\mathbf e_1,\\mathbf e_2$ and the coordinates $x_{\\mathrm r},y_{\\mathrm r}$ are the definitions introduced for the theorem; Lean packages $(2.3\\mathrm a)$ and $(2.3\\mathrm b)$ into one vector identity.",
+            "The proof expands the definitions and uses the identity $\\sin^2\\theta+\\cos^2\\theta=1$."
+          ]
+        },
+        "zh": {
+          "sourceDescription": "原文用旋转坐标 $(x,y)$ 与惯性坐标 $(X,Y)$ 描述平面内同一点的位置。方程 (2.3a) 给出 $x$ 的投影关系，配套的 (2.3b) 给出 $y$ 的投影关系。",
+          "sourcePrerequisites": [
+            "两套共原点的坐标轴：惯性坐标 $(X,Y)$ 与旋转坐标 $(x,y)$，两套坐标轴相差角度 $\\Omega t$。",
+            "各分量是旋转轴通常的余弦/正弦投影；原文用 (2.3a,b) 两条关系共同给出坐标变换。"
+          ],
+          "correction": {
+            "original": "x = + X \\cos \\Omega t + Y \\sin \\Omega t",
+            "corrected": "x = X \\cos \\Omega t + Y \\sin \\Omega t",
+            "reason": "原文转录在等号后多了一个前导加号。去掉它保持原意的投影关系，并与已验证的恒等式一致；这是记号纠正，不改变物理内容。"
+          },
+          "leanFormula": [
+            "(X,Y)=x_{\\mathrm r}\\,\\mathbf e_1(\\Omega,t)+y_{\\mathrm r}\\,\\mathbf e_2(\\Omega,t)",
+            "x_{\\mathrm r}=X\\cos(\\Omega t)+Y\\sin(\\Omega t)",
+            "y_{\\mathrm r}=-X\\sin(\\Omega t)+Y\\cos(\\Omega t)"
+          ],
+          "leanPrerequisites": [
+            "任取实数 $X,Y,\\Omega,t$（四个全称实变量）；不需要 $\\Omega\\ne0$，也不需要初值条件。",
+            "基向量 $\\mathbf e_1,\\mathbf e_2$ 和坐标 $x_{\\mathrm r},y_{\\mathrm r}$ 是定理引入的定义；Lean 把 (2.3a) 与 (2.3b) 合并成一个向量恒等式。",
+            "证明展开这些定义并使用了 $\\sin^2\\theta+\\cos^2\\theta=1$。"
+          ]
+        }
       }
     },
     {
@@ -555,6 +601,48 @@
           "difference": [
             "原文把 (2.12) 称为 (2.11) 的通解。Lean 定理只证明所列候选函数满足 (2.11)，没有证明任意解必为该形式，也没有证明 $V$ 与 $\\varphi$ 是任意积分常数。因此语义审核记录为“要求修改”。",
             "$f=2\\Omega$ 是定义替换。由于允许 $V<0$，形式定理在符号上比原文的非负规范化更一般。"
+          ]
+        }
+      },
+      "comparison": {
+        "en": {
+          "sourceDescription": "The source starts from the free-motion velocity equations (2.11) and presents the sinusoidal pair (2.12) as their general solution. Here $f=2\\Omega$, and $V$ and $\\phi$ are called arbitrary constants of integration; the source also says $V$ may be chosen nonnegative without loss of generality.",
+          "sourcePrerequisites": [
+            "Free-motion velocity equations (2.11): $\\dot u-2\\Omega v=0$ and $\\dot v+2\\Omega u=0$, with the Coriolis parameter written $f=2\\Omega$ in (2.12).",
+            "$V$ and $\\phi$ are two constants of integration; the source says they are determined by the initial conditions.",
+            "The source treats $V\\ge0$ as a normalization, not as a physical force law."
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{inertialU}(t)=V\\sin(2\\Omega t+\\varphi),\\quad \\mathrm{inertialV}(t)=V\\cos(2\\Omega t+\\varphi)",
+            "\\dfrac{d}{dt}\\mathrm{inertialU}(t)-2\\Omega\\,\\mathrm{inertialV}(t)=0",
+            "\\dfrac{d}{dt}\\mathrm{inertialV}(t)+2\\Omega\\,\\mathrm{inertialU}(t)=0"
+          ],
+          "leanPrerequisites": [
+            "All parameters $\\Omega,V,\\varphi,t$ are arbitrary real numbers; the theorem is stated for every real $t$.",
+            "The candidate functions are defined with $2\\Omega$ in place of $f$: $u(t)=V\\sin(2\\Omega t+\\varphi)$ and $v(t)=V\\cos(2\\Omega t+\\varphi)$.",
+            "No $\\Omega\\ne0$, no $V\\ge0$ restriction, and no initial condition are required for this forward verification.",
+            "The Lean theorem proves only that these displayed functions satisfy (2.11); it does not assert that every solution has this form."
+          ]
+        },
+        "zh": {
+          "sourceDescription": "原文从无外力速度方程 (2.11) 出发，把正弦函数对 (2.12) 称为通解。这里 $f=2\\Omega$，$V$ 与 $\\phi$ 称为任意积分常数；原文还说不失一般性可取 $V\\ge0$。",
+          "sourcePrerequisites": [
+            "无外力速度方程 (2.11)：$\\dot u-2\\Omega v=0$ 与 $\\dot v+2\\Omega u=0$；在 (2.12) 中把科里奥利参数写成 $f=2\\Omega$。",
+            "$V$ 与 $\\phi$ 是两个积分常数；原文说它们由初值条件确定。",
+            "原文把 $V\\ge0$ 当作规范化，不把它当作额外的物理定律。"
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{inertialU}(t)=V\\sin(2\\Omega t+\\varphi),\\quad \\mathrm{inertialV}(t)=V\\cos(2\\Omega t+\\varphi)",
+            "\\dfrac{d}{dt}\\mathrm{inertialU}(t)-2\\Omega\\,\\mathrm{inertialV}(t)=0",
+            "\\dfrac{d}{dt}\\mathrm{inertialV}(t)+2\\Omega\\,\\mathrm{inertialU}(t)=0"
+          ],
+          "leanPrerequisites": [
+            "所有参数 $\\Omega,V,\\varphi,t$ 都是任意实数；定理对所有实数 $t$ 陈述。",
+            "候选函数用 $2\\Omega$ 代替 $f$ 定义：$u(t)=V\\sin(2\\Omega t+\\varphi)$，$v(t)=V\\cos(2\\Omega t+\\varphi)$。",
+            "这个正向验证不需要 $\\Omega\\ne0$、不需要 $V\\ge0$ 限制，也不使用初值条件。",
+            "Lean 只证明这些给定函数满足 (2.11)，没有断言所有解都具有这种形式。"
           ]
         }
       }
@@ -899,6 +987,46 @@
             "原文使用 $f$；Lean 替换为 $2\\Omega$ 并显式加入 $h\\Omega$。"
           ]
         }
+      },
+      "comparison": {
+        "en": {
+          "sourceDescription": "The source integrates the kinematic relation $dx/dt=u$ using the velocity component $u(t)=V\\sin(2\\Omega t+\\varphi)$ from (2.12) and obtains the $x$-trajectory (2.13a). The constant $x_0$ is called a constant of integration determined by the initial coordinates; the source writes $f=2\\Omega$.",
+          "sourcePrerequisites": [
+            "Kinematics $dx/dt=u$; this is the defining relation between the $x$-velocity component and the $x$-coordinate.",
+            "Velocity component $u(t)=V\\sin(2\\Omega t+\\varphi)$ from (2.12), with $f=2\\Omega$.",
+            "$x_0$ is the additive constant of integration. The source says it is determined by the initial coordinate; it does not assert a separate initial time value in (2.13a).",
+            "The division by $f$ in the displayed formula is understood where $f\\ne0$ (equivalently $\\Omega\\ne0$); the source does not state this as a separate hypothesis there."
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{trajectoryX}(t)=x_0-\\dfrac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)",
+            "\\dfrac{d}{dt}\\mathrm{trajectoryX}(t)=\\mathrm{inertialU}(t)=V\\sin(2\\Omega t+\\varphi)"
+          ],
+          "leanPrerequisites": [
+            "$x_0,V,\\Omega,\\varphi,t$ are real, and the theorem has the explicit extra hypothesis $h_\\Omega:\\Omega\\ne0$.",
+            "$\\mathrm{trajectoryX}$ and $\\mathrm{inertialU}$ are defined respectively by the two displayed formulas.",
+            "No initial condition $x(0)=x_0$ is imposed, and uniqueness or determination of the integration constant by initial data is not formalized."
+          ]
+        },
+        "zh": {
+          "sourceDescription": "原文把运动学关系 $dx/dt=u$ 与来自 (2.12) 的速度分量 $u(t)=V\\sin(2\\Omega t+\\varphi)$ 结合，积分得到 $x$ 轨迹 (2.13a)。常数 $x_0$ 称为由初始坐标确定的积分常数；原文用 $f=2\\Omega$ 书写。",
+          "sourcePrerequisites": [
+            "运动学关系 $dx/dt=u$，即 $x$ 方向速度与 $x$ 坐标的定义关系。",
+            "来自 (2.12) 的速度分量 $u(t)=V\\sin(2\\Omega t+\\varphi)$，其中 $f=2\\Omega$。",
+            "$x_0$ 是加性积分常数；原文说它由初始坐标确定，但 (2.13a) 没有单独固定某一初始时刻的数值。",
+            "显示公式中的除法按 $f\\ne0$（等价于 $\\Omega\\ne0$）理解；原文在那里没有把它单独写成显式假设。"
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{trajectoryX}(t)=x_0-\\dfrac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)",
+            "\\dfrac{d}{dt}\\mathrm{trajectoryX}(t)=\\mathrm{inertialU}(t)=V\\sin(2\\Omega t+\\varphi)"
+          ],
+          "leanPrerequisites": [
+            "$x_0,V,\\Omega,\\varphi,t$ 为实数，且定理带有显式额外假设 $h_\\Omega:\\Omega\\ne0$。",
+            "$\\mathrm{trajectoryX}$ 与 $\\mathrm{inertialU}$ 分别由上面两个显示公式定义。",
+            "没有施加初值条件 $x(0)=x_0$，也没有形式化唯一性或积分常数由初值确定这一层。"
+          ]
+        }
       }
     },
     {
@@ -1241,6 +1369,46 @@
             "原文使用 $f$；Lean 替换为 $2\\Omega$ 并显式加入 $h\\Omega$。"
           ]
         }
+      },
+      "comparison": {
+        "en": {
+          "sourceDescription": "The source integrates the kinematic relation $dy/dt=v$ using the velocity component $v(t)=V\\cos(2\\Omega t+\\varphi)$ from (2.12) and obtains the $y$-trajectory (2.13b). The constant $y_0$ is a constant of integration determined by the initial coordinates; the source writes $f=2\\Omega$.",
+          "sourcePrerequisites": [
+            "Kinematics $dy/dt=v$; this is the defining relation between the $y$-velocity component and the $y$-coordinate.",
+            "Velocity component $v(t)=V\\cos(2\\Omega t+\\varphi)$ from (2.12), with $f=2\\Omega$.",
+            "$y_0$ is the additive constant of integration, determined in the source discussion by the initial coordinate.",
+            "The division by $f$ in the displayed formula is understood where $f\\ne0$ (equivalently $\\Omega\\ne0$); the source does not state this as a separate hypothesis there."
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{trajectoryY}(t)=y_0+\\dfrac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)",
+            "\\dfrac{d}{dt}\\mathrm{trajectoryY}(t)=\\mathrm{inertialV}(t)=V\\cos(2\\Omega t+\\varphi)"
+          ],
+          "leanPrerequisites": [
+            "$y_0,V,\\Omega,\\varphi,t$ are real, and the theorem has the explicit extra hypothesis $h_\\Omega:\\Omega\\ne0$.",
+            "$\\mathrm{trajectoryY}$ and $\\mathrm{inertialV}$ are defined respectively by the two displayed formulas.",
+            "No initial condition $y(0)=y_0$ is imposed, and uniqueness or determination of the integration constant by initial data is not formalized."
+          ]
+        },
+        "zh": {
+          "sourceDescription": "原文把运动学关系 $dy/dt=v$ 与来自 (2.12) 的速度分量 $v(t)=V\\cos(2\\Omega t+\\varphi)$ 结合，积分得到 $y$ 轨迹 (2.13b)。常数 $y_0$ 是由初始坐标确定的积分常数；原文用 $f=2\\Omega$ 书写。",
+          "sourcePrerequisites": [
+            "运动学关系 $dy/dt=v$，即 $y$ 方向速度与 $y$ 坐标的定义关系。",
+            "来自 (2.12) 的速度分量 $v(t)=V\\cos(2\\Omega t+\\varphi)$，其中 $f=2\\Omega$。",
+            "$y_0$ 是加性积分常数；原文在后续讨论中说它由初始坐标确定。",
+            "显示公式中的除法按 $f\\ne0$（等价于 $\\Omega\\ne0$）理解；原文在那里没有把它单独写成显式假设。"
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{trajectoryY}(t)=y_0+\\dfrac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)",
+            "\\dfrac{d}{dt}\\mathrm{trajectoryY}(t)=\\mathrm{inertialV}(t)=V\\cos(2\\Omega t+\\varphi)"
+          ],
+          "leanPrerequisites": [
+            "$y_0,V,\\Omega,\\varphi,t$ 为实数，且定理带有显式额外假设 $h_\\Omega:\\Omega\\ne0$。",
+            "$\\mathrm{trajectoryY}$ 与 $\\mathrm{inertialV}$ 分别由上面两个显示公式定义。",
+            "没有施加初值条件 $y(0)=y_0$，也没有形式化唯一性或积分常数由初值确定这一层。"
+          ]
+        }
       }
     },
     {
@@ -1573,6 +1741,48 @@
           "difference": [
             "原文说轨迹是以 $(x_0,y_0)$ 为圆心、半径为 $V/|f|$ 的圆。Lean 形式化的是代数圆方程；圆心、半径的几何解释以及半径的绝对值形式不是另外的 Lean 定理。$f=2\\Omega$ 是定义替换，$h\\Omega$ 则是因为 trajectoryX、trajectoryY 含有除以 $\\Omega$ 的项而加入。",
             "未记录已知保真缺口；规则审核通过，独立的语义审核仍待定。"
+          ]
+        }
+      },
+      "comparison": {
+        "en": {
+          "sourceDescription": "The source substitutes the two trajectory formulas (2.13a,b) into the squared distance from $(x_0,y_0)$, uses $\\sin^2\\theta+\\cos^2\\theta=1$, and writes the result as (2.14). The following sentence reads this as a circle centered at $(x_0,y_0)$ with radius $V/|f|$, where $f=2\\Omega$.",
+          "sourcePrerequisites": [
+            "$(x,y)$ are the trajectories given by (2.13a,b), with $f=2\\Omega$; hence the time dependence enters through $f t+\\varphi$.",
+            "$x_0,y_0,V$ and $\\varphi$ are constants; $x_0,y_0$ are the integration constants from the trajectory formulas.",
+            "The source's geometric radius $V/|f|$ uses its earlier normalization $V\\ge0$ and assumes $f\\ne0$ for the division.",
+            "The algebraic step uses the Pythagorean identity $\\sin^2+\\cos^2=1$."
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{trajectoryX}(t)=x_0-\\dfrac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)",
+            "\\mathrm{trajectoryY}(t)=y_0+\\dfrac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)",
+            "\\left(\\mathrm{trajectoryX}(t)-x_0\\right)^2+\\left(\\mathrm{trajectoryY}(t)-y_0\\right)^2=\\left(\\dfrac{V}{2\\Omega}\\right)^2"
+          ],
+          "leanPrerequisites": [
+            "$x_0,y_0,V,\\Omega,\\varphi,t$ are real, and the theorem has the explicit extra hypothesis $h_\\Omega:\\Omega\\ne0$.",
+            "$\\mathrm{trajectoryX}$ and $\\mathrm{trajectoryY}$ are defined with $2\\Omega$ in the denominator; no $V\\ge0$ assumption is required for the squared relation.",
+            "The Lean theorem proves the algebraic circle equation. It does not separately formalize the geometric interpretation as a circle of radius $V/|f|$ or its periodicity."
+          ]
+        },
+        "zh": {
+          "sourceDescription": "原文把两条轨迹公式 (2.13a,b) 代入到相对 $(x_0,y_0)$ 的距离平方，使用 $\\sin^2\\theta+\\cos^2\\theta=1$，得到 (2.14)。紧接着一句把这个关系解释为以 $(x_0,y_0)$ 为圆心、半径 $V/|f|$ 的圆，其中 $f=2\\Omega$。",
+          "sourcePrerequisites": [
+            "$(x,y)$ 是由 (2.13a,b) 给出的轨迹，且 $f=2\\Omega$；时间依赖只通过 $f t+\\varphi$ 进入。",
+            "$x_0,y_0,V$ 与 $\\varphi$ 为常数；$x_0,y_0$ 是轨迹公式中的积分常数。",
+            "原文用几何半径 $V/|f|$ 时使用了前面的规范化 $V\\ge0$，并假定了除法所需的 $f\\ne0$。",
+            "代数化简使用勾股恒等式 $\\sin^2+\\cos^2=1$。"
+          ],
+          "correction": null,
+          "leanFormula": [
+            "\\mathrm{trajectoryX}(t)=x_0-\\dfrac{V}{2\\Omega}\\cos(2\\Omega t+\\varphi)",
+            "\\mathrm{trajectoryY}(t)=y_0+\\dfrac{V}{2\\Omega}\\sin(2\\Omega t+\\varphi)",
+            "\\left(\\mathrm{trajectoryX}(t)-x_0\\right)^2+\\left(\\mathrm{trajectoryY}(t)-y_0\\right)^2=\\left(\\dfrac{V}{2\\Omega}\\right)^2"
+          ],
+          "leanPrerequisites": [
+            "$x_0,y_0,V,\\Omega,\\varphi,t$ 为实数，且定理带有显式额外假设 $h_\\Omega:\\Omega\\ne0$。",
+            "$\\mathrm{trajectoryX}$ 与 $\\mathrm{trajectoryY}$ 用 $2\\Omega$ 作分母定义；平方关系不需要 $V\\ge0$ 假设。",
+            "Lean 证明的是代数圆方程，没有单独形式化半径为 $V/|f|$ 的几何解释或周期。"
           ]
         }
       }
