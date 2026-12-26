@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (16 tests) 14ms
- ✓ tests/mini.e2e.test.ts (9 tests) 43311ms
+ ✓ tests/core.test.ts (16 tests) 13ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 44863ms
 
  Test Files  2 passed (2)
       Tests  25 passed (25)
-   Duration  43.78s
+   Duration  45.32s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -241,6 +241,7 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 - `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available with its expanded context, Lean pane gated, followed by the natural-language gate;
 - `equation-2-6-zh.png` — (2.6) after the array-formula repair: the inline equation, original expression, normalized expression, and context all render with no red KaTeX error;
 - `equation-2-8a-zh.png` — the other previously broken array-based formula (2.8a), likewise repaired;
+- `equation-2-4a-zh.png` — the completed (2.4a) page after adding its bilingual natural-language account and source-vs-Lean comparison;
 - `narrative-2-12.png` — a complete natural-language exposition for a verified equation, difference first, then premises, derivation, result, and conditions;
 - `narrative-2-12-zh.png` — the same difference-first exposition in Chinese;
 - `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
@@ -364,7 +365,7 @@ Changes and results:
 - Added support for unnumbered formalization targets: fixtures accept an `equationId` instead of an `equationNumber`, derivation IDs remain unique, semantic rule-audit traceability uses the equation ID when a number is absent, and unnumbered Lean modules get a stable hash suffix. Without the suffix the previous 24-character fallback collapsed all eight unnumbered module names to the same module.
 - The final `npm run cli -- run --book examples/gfd-selection.json --no-cache` completed **112 successful workflow tasks, 0 failed**. All 36 latest verification records have exit code 0, `kernelVerified = true`, `cacheHit = false`, no proof placeholders, and no custom axioms. A full root `lake build` also succeeded (18523 jobs).
 - By category, the 36 in-scope targets are 18 `mathematical_derivation`, 11 `definition`, 4 `algebraic_identity`, and 3 `differential_or_integral_equation`.
-- Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. The five natural-language accounts and the five curated source-vs-Lean comparisons remain the original five; the 31 new targets do not acquire narrative claims.
+- Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. All 36 targets now also have curated bilingual natural-language accounts and source-vs-Lean comparison records (31 of each added after the initial verification run), so a verified page is no longer empty above the proof: its premises, derivation, result, conditions, source difference, and Lean prerequisite summary are visible. These explanatory records do not alter the semantic states.
 - The unit suite now has 16 tests (25 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The new unit cases cover unique unnumbered Lean module names and equationId-only fixture validation.
 
 ### Limits of these kernel checks
@@ -420,7 +421,7 @@ Changes and results:
 ## 13. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
-- The 36 formalization specifications, the five natural-language accounts, and the five source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
+- The 36 formalization specifications and the 36 bilingual natural-language accounts/source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
 - The final GFD run used `--no-cache`; all 36 Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.

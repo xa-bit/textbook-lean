@@ -20,7 +20,7 @@ The source book itself remains outside the repository and under its own terms. T
 
 ## What was actually verified
 
-All **36 in-scope chapter-2 targets** — 28 numbered `2.*` equations and 8 unnumbered display equations — are compiled by the real Lean toolchain with `lake build`. Every recorded verification has exit code 0, no proof placeholders, no custom axioms, and actual Lean/Mathlib versions matching the pins. The table below highlights the original five targets that also carry curated narrative/comparison records; the additional 31 are listed in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §12. Unnumbered targets are addressed by their stable `equationId` (they keep no invented equation number).
+All **36 in-scope chapter-2 targets** — 28 numbered `2.*` equations and 8 unnumbered display equations — are compiled by the real Lean toolchain with `lake build`. Every recorded verification has exit code 0, no proof placeholders, no custom axioms, and actual Lean/Mathlib versions matching the pins. All 36 also carry curated bilingual natural-language accounts and source-vs-Lean comparison records. The table below highlights the original five and the complete 36-target inventory is in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §12. Unnumbered targets are addressed by their stable `equationId` (they keep no invented equation number).
 
 | Target | Lean theorem | Lean status | Semantic status | What the formal theorem establishes |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ The three `changes requested` rows are deliberate demonstrations of the project'
 
 ## Source ↔ Lean comparison
 
-Before the narrative, each formula page shows a two-pane **Source ↔ Lean comparison** window. The left pane keeps the source formula, a source description, the source prerequisites, and the captured original context passage including its display equations. The passage is shown in full by default; longer contexts can be collapsed to four lines with a "收起"/"Show less" control. Context extraction keeps intervening display equations and stops at non-text boundaries; all 41 equations in this snapshot have display math in their stored context. Its curated descriptions and prerequisite lists make the source assumptions explicit; the original five formalization fixtures also carry curated source-vs-Lean comparison records in `examples/gfd-formalizations.json`.
+Before the narrative, each formula page shows a two-pane **Source ↔ Lean comparison** window. The left pane keeps the source formula, a source description, the source prerequisites, and the captured original context passage including its display equations. The passage is shown in full by default; longer contexts can be collapsed to four lines with a "收起"/"Show less" control. Context extraction keeps intervening display equations and stops at non-text boundaries; all 41 equations in this snapshot have display math in their stored context. Its curated descriptions and prerequisite lists make the source assumptions explicit; all 36 formalization fixtures also carry curated source-vs-Lean comparison records in `examples/gfd-formalizations.json`.
 
 One source transcription needs a marked correction: equation (2.3a) appears in the LaTeX extraction as `x = + X cos Ωt + Y sin Ωt`. The leading `+` is a transcription artifact. The left pane therefore labels the original as **Original (as written)**, shows it first, then displays the **Corrected formula** `x = X cos Ωt + Y sin Ωt` below it with the reason. Other formulas have no correction mark.
 
@@ -42,7 +42,7 @@ The right pane shows the readable Lean formula and the assumptions Lean actually
 
 ## Natural-language exposition
 
-Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays the differences from the original source first, then the premises, derivation process, result, and conditions. The original five targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`; the 31 additional verified targets have kernel-checked Lean statements but no curated narrative yet.
+Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays the differences from the original source first, then the premises, derivation process, result, and conditions. All 36 targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`. For the 31 newly verified targets these accounts describe the specific Lean definitions, hypotheses, proof route, and limits; they do not replace semantic review.
 
 The module is gated by the latest Lean kernel result: if an equation is unverified, the API withholds the narrative content and the UI shows a gate message instead. The source-difference section records the known fidelity gaps for (2.12), (2.13a), and (2.13b); it does not turn them into accepted theorems. No LLM provider was configured in this run, so no LLM retry/replacement for an unverified equation was executed or claimed. A future LLM replacement would have to produce a Lean-verified formalization and state its difference from the source before this card would show it.
 
