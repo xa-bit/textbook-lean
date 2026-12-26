@@ -57,12 +57,12 @@ Books.Basic build exit code: 0
 | `npm install` | Completed; 219 packages added. |
 | `npm run schemas` | `Exported 18 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 622 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 623 kB before gzip). |
 
 The main web build output ended with:
 
 ```text
-✓ built in 535ms
+✓ built in 542ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (12 tests) 10ms
- ✓ tests/mini.e2e.test.ts (9 tests) 44935ms
+ ✓ tests/core.test.ts (12 tests) 9ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 62054ms
 
  Test Files  2 passed (2)
       Tests  21 passed (21)
-   Duration  45.40s
+   Duration  62.59s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -240,17 +240,17 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 - `dashboard-zh.png` — the same dashboard in Chinese;
 - `equation-2-14.png` — equation page with the source-vs-Lean comparison and the full natural-language exposition;
 - `equation-2-14-zh.png` — the same equation page in Chinese;
-- `comparison-2-12.png` — the source-vs-Lean comparison window for verified (2.12) in English;
+- `comparison-2-12.png` — the source-vs-Lean comparison window for verified (2.12) in English, including the original-context excerpt preview;
 - `comparison-2-12-zh.png` — the same comparison window in Chinese;
-- `comparison-2-3a-zh.png` — the marked source correction for (2.3a), with "Original (as written)", "Corrected formula", and the reason;
-- `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available, Lean pane gated, followed by the natural-language gate;
-- `narrative-2-12.png` — a complete natural-language exposition for a verified equation, including the source-difference note;
-- `narrative-2-12-zh.png` — the same exposition in Chinese;
+- `comparison-2-3a-zh.png` — the marked source correction for (2.3a), with "Original (as written)", "Corrected formula", the reason, and the original-context preview;
+- `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available with its context preview, Lean pane gated, followed by the natural-language gate;
+- `narrative-2-12.png` — a complete natural-language exposition for a verified equation, difference first, then premises, derivation, result, and conditions;
+- `narrative-2-12-zh.png` — the same difference-first exposition in Chinese;
 - `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
 - `derivation-2-14.png` — target formula and sequential reconstructed steps with their verification badges;
 - `lean-2-14.png` — theorem statement, proof code, build command, exit code, diagnostic evidence, axiom dependencies, and version metadata.
 
-The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account and the unverified gate visible. The comparison screenshots show the source and Lean premises side by side, a marked correction, and the gate on the Lean pane for an unverified equation.
+The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account (with the source-difference note first) and the unverified gate visible. The comparison screenshots show the source and Lean premises side by side, the original-context excerpt preview, a marked correction, and the gate on the Lean pane for an unverified equation.
 
 ## 7. Bilingual interface check
 
@@ -284,7 +284,7 @@ Backend gating was checked against the actual database:
 
 A browser check against the new backend confirmed:
 
-- All seven verified page/locale combinations checked — (2.12) and (2.14) in both languages, plus (2.3a), (2.13a), and (2.13b) in Chinese — rendered the four ordered sections: premises, derivation process, result, conditions.
+- All seven verified page/locale combinations checked — (2.12) and (2.14) in both languages, plus (2.3a), (2.13a), and (2.13b) in Chinese — rendered the four ordered sections: premises, derivation process, result, conditions. (The final UI follow-up below moves the source-difference block ahead of these sections.)
 - The verified (2.12) pages displayed two source-difference bullets and the two Lean/semantic status badges.
 - The unverified (2.1a) page rendered no `narrative-flow`; it showed the verification gate in Chinese and English.
 - The browser check recorded zero runtime exceptions.
@@ -306,11 +306,19 @@ A headless-Chrome CDP check against the updated backend covered these nine page/
 
 - Verified pages: (2.3a) and (2.12) in both Chinese and English, plus (2.13a), (2.13b), and (2.14) in Chinese.
   - Each rendered the comparison card **before** the natural-language card.
-  - The source pane showed the source formula, source description, and source prerequisites; the Lean pane showed two or three displayed formula lines and the Lean prerequisites, with a `kernel verified`/`内核已验证` badge and no gate.
+  - The source pane showed the source formula, source description, source prerequisites, and the original-context excerpt preview; the Lean pane showed two or three displayed formula lines and the Lean prerequisites, with a `kernel verified`/`内核已验证` badge and no gate.
 - (2.3a) showed the correction badge, the original labelled `原文（原本）`/`Original (as written)`, the corrected formula below it labelled `纠错版`/`Corrected formula`, and the correction reason.
 - (2.1a) in Chinese and English rendered the left fallback from the extracted formula and source context, and the right Lean pane showed only the gate; no Lean formula or Lean prerequisites were rendered.
 - After splitting the wide Lean formulas, every displayed formula line fitted inside its 1440-pixel pane without horizontal overflow.
 - The check recorded zero runtime exceptions.
+
+A final UI follow-up added the original-context preview to the source pane and moved the source-difference note to the top of the natural-language card. It was checked in headless Chrome on seven page/locale combinations: (2.12) in Chinese and English, (2.3a), (2.13a), (2.13b), and (2.14) in Chinese, and (2.1a) in Chinese.
+
+- The preview uses the stored `surroundingText` from ingestion; it is not synthesized. Contexts longer than 280 characters start collapsed to four lines. (2.12), (2.14), and (2.1a) exposed the `展开上下文`/`Show full context` control. Clicking the control on (2.12) and (2.1a) removed the clamp and changed the label to `收起`/`Show less`; clicking again restored the preview. (2.3a), (2.13a), and (2.13b) have short contexts and show them in full without a toggle.
+- Expanding the (2.1a) context rendered the original Markdown `**Ωt**` as a proper bold `Ωt` instead of literal asterisks.
+- For (2.1a), where no curated source description exists, the left pane omits the separate `Source description` block and shows the context preview once, avoiding duplicated text.
+- On every verified page checked, the `与原文的区别`/`Difference from the original` block is now the first body element of the natural-language card, before the theorem/provenance row and the numbered premises/derivation/result/conditions. The card subtitle was updated to match this order.
+- The follow-up recorded zero runtime exceptions.
 
 The mini end-to-end suite adds the comparison record to (1.1), asserts its source/Lean content and gating, and verifies that unverified (1.6) has `lean = null`. The comparison content and correction are curated human-authored fixtures, not model output.
 

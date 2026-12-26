@@ -61,11 +61,17 @@ export function NarrativeModule({
   return (
     <Card
       title={t("Natural-language exposition")}
-      subtitle={t("From premises to result, with the conditions that make the formal statement hold. Full content appears only when the latest Lean kernel verification succeeded.")}
+      subtitle={t("First the difference from the original source, then the premises, derivation process, result, and conditions. Full content appears only when the latest Lean kernel verification succeeded.")}
       actions={<div className="badge-row">{kernelBadge}<Badge value={semanticStatus} /></div>}
     >
       {content ? (
         <>
+          {content.difference.length > 0 && (
+            <section className="narrative-difference">
+              <h3>{t("Difference from the original")}</h3>
+              <NarrativeList items={content.difference} />
+            </section>
+          )}
           <div className="narrative-evidence">
             {theoremName && (
               <span>
@@ -88,12 +94,6 @@ export function NarrativeModule({
             <NarrativeBlock index="03" title={t("Result")} items={content.result} kind="result" />
             <NarrativeBlock index="04" title={t("Conditions")} items={content.conditions} />
           </div>
-          {content.difference.length > 0 && (
-            <section className="narrative-difference">
-              <h3>{t("Difference from the original")}</h3>
-              <NarrativeList items={content.difference} />
-            </section>
-          )}
           <p className="muted small-note">
             {t("This prose explains the verified statement; it is not itself a proof or semantic approval.")}
           </p>

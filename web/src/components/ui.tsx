@@ -41,7 +41,16 @@ export function RichText({ text }: { text: string }) {
         if (part.startsWith("$") && part.endsWith("$")) {
           return <MathText key={index}>{part.slice(1, -1)}</MathText>;
         }
-        return <span key={index}>{part}</span>;
+        const textParts = part.split(/(\*\*[^*\n]+\*\*)/g);
+        return (
+          <span key={index}>
+            {textParts.map((textPart, textIndex) => (
+              textPart.startsWith("**") && textPart.endsWith("**")
+                ? <strong key={textIndex}>{textPart.slice(2, -2)}</strong>
+                : textPart
+            ))}
+          </span>
+        );
       })}
     </div>
   );

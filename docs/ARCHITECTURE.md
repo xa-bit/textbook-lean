@@ -259,8 +259,8 @@ The web app is client-side routed and reads the JSON API:
 - book/chapter/section browser;
 - equation search with category/formalization/semantic filters;
 - formula inspection page with source, normalized form, context, symbols, assumptions, derivation graph, atomic step viewer, Lean statement/proof, build result, semantic audit, applicability, limitations, and human-review form;
-- a Source ↔ Lean comparison window before the narrative: a source pane (formula, description, prerequisites, optional marked correction) and a Lean pane (formula and required premises), with the Lean pane gated by the latest kernel verification;
-- a gated natural-language exposition on each formula page, ordered as premises, derivation process, result, conditions, and source-difference notes; the server returns its content only when the latest Lean verification is kernel-verified;
+- a Source ↔ Lean comparison window before the narrative: a source pane (formula, description, original-context preview, prerequisites, optional marked correction) and a Lean pane (formula and required premises), with the Lean pane gated by the latest kernel verification;
+- a gated natural-language exposition on each formula page, starting with source-difference notes, then premises, derivation process, result, and conditions; the server returns its content only when the latest Lean verification is kernel-verified;
 - dedicated derivation viewer;
 - Lean proof viewer with build output, diagnostics, axiom dependencies, attempts, and history;
 - assumption explorer with forward and reverse equation links;
@@ -272,7 +272,7 @@ The header language switch toggles the interface between English and Chinese and
 
 The natural-language exposition is explanatory text, not another verification result. The read model checks the latest Lean verification before returning the narrative content; unverified equations receive a gate instead of the full account. A future LLM revision path would need to produce a formalization that itself passes Lean verification and record its difference from the source before it could appear in the same module.
 
-The Source ↔ Lean comparison window is a human-review aid rather than a proof. The left pane keeps source content and marked transcription corrections; the right pane is only populated with the curated Lean formula and required premises after the kernel gate opens. For equations without a curated comparison record, the UI still shows the extracted formula and source context on the left and a gate on the right. Curated comparison records for the GFD targets live in `equation_comparisons` and their fixture source is `examples/gfd-formalizations.json`.
+The Source ↔ Lean comparison window is a human-review aid rather than a proof. The left pane keeps source content, an expandable preview of the captured source-context passage, and marked transcription corrections; the right pane is only populated with the curated Lean formula and required premises after the kernel gate opens. For equations without a curated comparison record, the UI still shows the extracted formula and source context on the left and a gate on the right. Curated comparison records for the GFD targets live in `equation_comparisons` and their fixture source is `examples/gfd-formalizations.json`.
 
 ## 13. Known limitations of the first release
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type {
   AssumptionRecord,
@@ -43,7 +44,12 @@ export function ComparisonPanel({
   const sourceContent = comparison.source?.[locale] ?? null;
   const leanContent = comparison.lean?.[locale] ?? null;
   const verified = Boolean(verification?.kernelVerified);
-  const sourceDescription = sourceContent?.description || sourceContext || t("No surrounding prose was captured.");
+  const sourceDescription = sourceContent?.description ?? null;
+  const contextIsLong = sourceContext.length > 280;
+  const [contextExpanded, setContextExpanded] = useState(false);
+  useEffect(() => {
+    setContextExpanded(false);
+  }, [sourceContext]);
   const sourcePrerequisites = sourceContent?.prerequisites ?? assumptions
     .filter((assumption) => !assumption.introducedDuringFormalization)
     .map((assumption) => assumption.statement)
@@ -91,9 +97,32 @@ export function ComparisonPanel({
             </div>
           )}
 
-          <div className="comparison-description-block">
-            <ComparisonLabel>{t("Source description")}</ComparisonLabel>
-            <div className="comparison-description"><RichText text={sourceDescription} /></div>
+          {sourceDescription && (
+            <div className="comparison-description-block">
+              <ComparisonLabel>{t("Source description")}</ComparisonLabel>
+              <div className="comparison-description"><RichText text={sourceDescription} /></div>
+            </div>
+          )}
+
+          <div className="comparison-context-block">
+            <ComparisonLabel>{t("Original context excerpt")}</ComparisonLabel>
+            <div className={`comparison-context ${contextIsLong && !contextExpanded ? "is-collapsed" : ""}`}>
+              {sourceContext ? (
+                <RichText text={sourceContext} />
+              ) : (
+                <span className="muted">{t("No surrounding prose was captured.")}</span>
+              )}
+            </div>
+            {contextIsLong && (
+              <button
+                type="button"
+                className="comparison-context-toggle"
+                aria-expanded={contextExpanded}
+                onClick={() => setContextExpanded((value) => !value)}
+              >
+                {contextExpanded ? t("Show less") : t("Show full context")}
+              </button>
+            )}
           </div>
 
           {sourcePrerequisites.length > 0 && (
