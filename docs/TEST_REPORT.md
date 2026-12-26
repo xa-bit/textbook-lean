@@ -62,7 +62,7 @@ Books.Basic build exit code: 0
 The main web build output ended with:
 
 ```text
-✓ built in 547ms
+✓ built in 543ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (13 tests) 10ms
- ✓ tests/mini.e2e.test.ts (9 tests) 49099ms
+ ✓ tests/core.test.ts (14 tests) 12ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 44290ms
 
  Test Files  2 passed (2)
-      Tests  22 passed (22)
-   Duration  49.61s
+      Tests  23 passed (23)
+   Duration  44.81s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -96,7 +96,7 @@ Actual result:
 8. **Incomplete source derivation** — (1.8) the source omits intermediate algebra; the two expansion steps are explicitly recorded as `reconstructed` and backed by named Lean helper lemmas rather than claimed to be source-explicit.
 9. **Compiles but semantically wrong** — (1.9) source states `sin²x + cos²x = 1` for every real `x`; the Lean theorem adds a hidden hypothesis `x = 0`. It compiled and is recorded as **kernel-verified**, but the semantic rule audit returned **changes_requested**, with the hidden binder and missing source-shaped statement recorded. A human semantic acceptance attempt was also refused by the test.
 
-The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun, and the extraction of display equations into the surrounding source context (including its boundary guard).
+The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun, the extraction of display equations into the surrounding source context (including its boundary guard), and that labels inside LaTeX array environments leave each recovered formula balanced and KaTeX-renderable.
 
 ## 4. GFD sample run
 
@@ -245,6 +245,8 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 - `comparison-2-12-zh.png` — the same comparison window in Chinese;
 - `comparison-2-3a-zh.png` — the marked source correction for (2.3a), with "Original (as written)", "Corrected formula", the reason, and the expanded context containing its embedded equations;
 - `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available with its expanded context, Lean pane gated, followed by the natural-language gate;
+- `equation-2-6-zh.png` — (2.6) after the array-formula repair: the inline equation, original expression, normalized expression, and context all render with no red KaTeX error;
+- `equation-2-8a-zh.png` — the other previously broken array-based formula (2.8a), likewise repaired;
 - `narrative-2-12.png` — a complete natural-language exposition for a verified equation, difference first, then premises, derivation, result, and conditions;
 - `narrative-2-12-zh.png` — the same difference-first exposition in Chinese;
 - `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
@@ -339,9 +341,25 @@ The fix in `src/core/source.ts` now:
 
 After re-running the GFD sample with `--no-cache`, all 41 equations (41/41) have embedded display math in their stored source context, versus 0/41 before the change. The run still completed 19 tasks, with five `kernel_verified = 1`, `cache_hit = 0` verification rows. A snapshot comparison against the previous database found no changes across the 41 rows for category, formalization status, or semantic status. For (2.11), the context contains tagged display equations (2.11) and (2.12); for (2.12), it contains the tagged (2.12) equation.
 
-Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the final test run is 22 passed (13 unit + 9 real Lean e2e).
+Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the final test run is 23 passed (14 unit + 9 real Lean e2e).
 
-## 11. Reproducibility notes
+## 11. KaTeX array-formula repair (follow-up)
+
+A reported red formula was reproduced on (2.6); the KaTeX error read `Expected & or \\ or \cr or \end at end of input`. This was a formatting/extraction bug, not a display-font issue.
+
+- The source block stores (2.6) inside `\begin{array}{l} ... \tag {2.6} \\ \end{array}`. `splitEquationBlock` cut the segment at `\tag` and lost the trailing `\end{array}`, so the stored `raw` and normalized formula were unbalanced LaTeX. (2.8a) had the same defect. The second element of the (2.8) array (2.8b) started inside the array and lacked its own `\begin{array}{l}`.
+- The source-context excerpt itself rendered, because it contains the complete original block. The red text occurred in the focused formula fields that use the split formula.
+
+`splitEquationBlock` now tracks the LaTeX environment stack at every segment boundary and closes/reopens environments around the cut, so every labeled segment is self-contained while structural delimiter fragments are still discarded. A unit test renders a tag-in-array case and an inline-label array case through KaTeX and asserts there is no `katex-error`.
+
+After re-running the GFD sample with `--no-cache`:
+
+- Only the stored `raw`/`normalized` formulas for (2.6), (2.8a), and (2.8b) changed; all other formulas, and all 41 rows' category, formalization status, and semantic status, are unchanged.
+- A scan of all 41 stored raw formulas, all 41 normalized formulas, and every `$...$`/`$$...$$` part of every source context found **zero KaTeX errors**.
+- Headless Chrome confirmed `.katex-error` count 0 on the (2.6) and (2.8a) pages; the repaired formulas are pictured in `equation-2-6-zh.png` and `equation-2-8a-zh.png`.
+- The run again completed 19 tasks and five fresh Lean verifications (`kernel_verified = 1`, `cache_hit = 0`).
+
+## 12. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
 - The formalizations, the five natural-language accounts, and the five source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.

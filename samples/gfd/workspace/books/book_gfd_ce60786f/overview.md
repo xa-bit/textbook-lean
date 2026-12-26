@@ -61,4 +61,4 @@ These are deliberately not collapsed into one completion percentage.
 
 Lean kernel acceptance is evidence only for the formal statement that Lean checked. It is not evidence that the formal statement preserves the textbook's meaning. The semantic status is tracked separately and is never promoted merely because compilation succeeded.
 
-Generated at 2026-12-26T09:27:43.158Z.
+Generated at 2026-12-26T11:48:33.276Z.

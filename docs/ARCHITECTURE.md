@@ -91,6 +91,7 @@ For every format, the original source is copied into `workspace/books/<book-id>/
 - a single unnumbered display equation, with an explicit “no equation number recovered” note.
 
 It never invents a label. A display block with two labels becomes two catalog rows, each retaining its source line range.
+When a label occurs inside a LaTeX environment such as `array`, splitting closes and reopens that environment so each catalog formula is self-contained and KaTeX-renderable.
 
 The `surroundingText` context is built from the contiguous paragraph/equation run around a target, including the display equations themselves rather than only prose paragraphs. It stops at headings and non-text containers and includes one following equation plus its explanation when the following paragraph is a lead-in to that equation. This keeps the source context coherent and prevents figure captions from unrelated material leaking into classification or review prompts.
 

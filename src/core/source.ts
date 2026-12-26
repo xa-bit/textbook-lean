@@ -271,6 +271,50 @@ function cleanSegment(segment: string): string {
 
 const INLINE_LABEL = /\(\s*(\d+)\s*\.\s*(\d+)\s*(?:\\mathrm\s*\{([A-Za-z]+)\}|([A-Za-z]))?\s*\)/g;
 
+const ENVIRONMENT_TOKEN = /\\(begin|end)\s*\{([^{}]+)\}(?:\s*\[[^\]]*\])?(?:\s*\{[^{}]*\})?/g;
+
+function environmentName(opener: string): string {
+  const name = /^\\begin\s*\{([^{}]+)\}/.exec(opener)?.[1];
+  return name ?? "";
+}
+
+function environmentStackAt(text: string): string[] {
+  const stack: string[] = [];
+  for (const match of text.matchAll(ENVIRONMENT_TOKEN)) {
+    if (match[1] === "begin") {
+      stack.push(match[0]);
+      continue;
+    }
+    const name = match[2];
+    for (let i = stack.length - 1; i >= 0; i -= 1) {
+      if (environmentName(stack[i] ?? "") === name) {
+        stack.splice(i);
+        break;
+      }
+    }
+  }
+  return stack;
+}
+
+/**
+ * A label can occur inside an environment such as `array`. Cutting at the label
+ * would otherwise lose the environment's `\end{...}` (or, for the following
+ * inside-label segment, its `\begin{...}`). Close/reopen environments so each
+ * extracted formula is self-contained and valid KaTeX.
+ */
+function balancedSegment(block: string, start: number, end: number): string {
+  const body = cleanSegment(block.slice(start, end));
+  if (!body) return "";
+  const before = environmentStackAt(block.slice(0, start));
+  const after = environmentStackAt(block.slice(0, end));
+  const prefix = before.join("");
+  const suffix = [...after]
+    .reverse()
+    .map((opener) => `\\end{${environmentName(opener)}}`)
+    .join("");
+  return `${prefix}${body}${suffix}`;
+}
+
 /**
  * Splits a display-math block into individual numbered equations. It supports
  * both LaTeX \tag{...} and the inline `(2. 1 \mathrm{a})` labels produced by
@@ -283,7 +327,7 @@ export function splitEquationBlock(block: string): RawEquationSegment[] {
     let cursor = 0;
     for (const match of tagMatches) {
       const index = match.index ?? 0;
-      const latex = cleanSegment(block.slice(cursor, index));
+      const latex = balancedSegment(block, cursor, index);
       if (latex) {
         segments.push({
           equationNumber: normalizeEquationNumber(match[1] ?? ""),
@@ -293,7 +337,7 @@ export function splitEquationBlock(block: string): RawEquationSegment[] {
       }
       cursor = index + match[0].length;
     }
-    const tail = cleanSegment(block.slice(cursor));
+    const tail = balancedSegment(block, cursor, block.length);
     if (tail && !/^[.,;]+$/.test(tail)) {
       segments.push({ equationNumber: null, latex: tail, labelStyle: "none" });
     }
@@ -306,7 +350,7 @@ export function splitEquationBlock(block: string): RawEquationSegment[] {
     let cursor = 0;
     for (const match of inlineMatches) {
       const index = match.index ?? 0;
-      const latex = cleanSegment(block.slice(cursor, index));
+      const latex = balancedSegment(block, cursor, index);
       const n = match[1]!;
       const m = match[2]!;
       const letter = match[3] ?? match[4] ?? "";
@@ -319,7 +363,7 @@ export function splitEquationBlock(block: string): RawEquationSegment[] {
       }
       cursor = index + match[0].length;
     }
-    const tail = cleanSegment(block.slice(cursor));
+    const tail = balancedSegment(block, cursor, block.length);
     if (tail && !/^[.,;]+$/.test(tail)) {
       segments.push({ equationNumber: null, latex: tail, labelStyle: "none" });
     }

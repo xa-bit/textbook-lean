@@ -1,7 +1,9 @@
+import katex from "katex";
 import { describe, expect, it } from "vitest";
 import {
   extractVariableTokens,
   extractedSurroundingText,
+  isStructuralFragment,
   parseBookStructure,
   parsePageMarker,
   parseSectionBlocks,
@@ -131,6 +133,23 @@ describe("equation segmentation", () => {
     );
     expect(segments.map((segment) => segment.equationNumber)).toEqual(["2.1a", "2.2a"]);
     expect(segments[0]?.labelStyle).toBe("inline_label");
+  });
+
+  it("keeps array environments balanced when labels split an array block", () => {
+    const render = (latex: string) => katex.renderToString(latex, { displayMode: true, throwOnError: false });
+    const tagged = splitEquationBlock(String.raw`\begin{array}{l} a = b \\ = c \tag{2.6} \\ \end{array}`)[0];
+    expect(tagged?.equationNumber).toBe("2.6");
+    expect(tagged?.latex).toContain("\\end{array}");
+    expect(render(tagged?.latex ?? "")).not.toContain("katex-error");
+
+    const inline = splitEquationBlock(String.raw`\begin{array}{l} a = b (2.8a) \\ c = d (2.8b) \\ \end{array}`)
+      .filter((segment) => !isStructuralFragment(segment.latex));
+    expect(inline.map((segment) => segment.equationNumber)).toEqual(["2.8a", "2.8b"]);
+    for (const segment of inline) {
+      expect(segment.latex).toContain("\\begin{array}{l}");
+      expect(segment.latex).toContain("\\end{array}");
+      expect(render(segment.latex)).not.toContain("katex-error");
+    }
   });
 
   it("does not silently invent an equation number", () => {
