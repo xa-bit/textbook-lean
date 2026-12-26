@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   extractVariableTokens,
+  extractedSurroundingText,
   parseBookStructure,
   parsePageMarker,
   parseSectionBlocks,
@@ -41,6 +42,54 @@ describe("source structure", () => {
     expect(structure.sections[0]?.lineStart).toBe(7);
     expect(structure.sections[0]?.lineEnd).toBe(14);
     expect(structure.bodyStartLine).toBe(3);
+  });
+
+  it("keeps display equations and their lead-in follow-up in extracted context", () => {
+    const lines = [
+      "Lead-in paragraph.",
+      "",
+      "$$",
+      "x = y \\tag{1.1}",
+      "$$",
+      "",
+      "The general solution is",
+      "",
+      "$$",
+      "z = w \\tag{1.2}",
+      "$$",
+      "",
+      "where the next paragraph explains it.",
+    ];
+    const blocks = parseSectionBlocks(lines, 1, lines.length);
+    const equationIndex = blocks.findIndex((block) => block.kind === "equation");
+    expect(equationIndex).toBeGreaterThan(0);
+    const context = extractedSurroundingText(blocks, equationIndex);
+    expect(context).toContain("Lead-in paragraph.");
+    expect(context).toContain("$$\nx = y \\tag{1.1}\n$$");
+    expect(context).toContain("The general solution is");
+    expect(context).toContain("$$\nz = w \\tag{1.2}\n$$");
+    expect(context).toContain("where the next paragraph explains it.");
+
+    const boundedLines = [
+      "Lead-in paragraph.",
+      "",
+      "$$",
+      "x = y \\tag{1.1}",
+      "$$",
+      "",
+      "<details>",
+      "Figure asset container.",
+      "</details>",
+      "",
+      "Figure 1.1 A far definition caption that must not be pulled in.",
+      "",
+      "A paragraph after the boundary.",
+    ];
+    const boundedBlocks = parseSectionBlocks(boundedLines, 1, boundedLines.length);
+    const boundedContext = extractedSurroundingText(boundedBlocks, boundedBlocks.findIndex((block) => block.kind === "equation"));
+    expect(boundedContext).toContain("Lead-in paragraph.");
+    expect(boundedContext).toContain("x = y \\tag{1.1}");
+    expect(boundedContext).not.toContain("definition caption");
   });
 
   it("ignores image payloads and keeps page markers out of prose", () => {

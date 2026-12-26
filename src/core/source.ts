@@ -443,21 +443,52 @@ export function extractedSurroundingText(
   blocks: SourceBlock[],
   equationIndex: number,
 ): string {
-  let previous: SourceBlock | undefined;
-  for (let i = equationIndex - 1; i >= 0; i -= 1) {
+  const isContextBlock = (block: SourceBlock | undefined) =>
+    block?.kind === "paragraph" || block?.kind === "figure_caption" || block?.kind === "equation";
+
+  // Equation runs are interrupted by headings and non-text containers. Stay
+  // within the contiguous run so a context preview does not jump across
+  // figures or unrelated section material.
+  let runStart = equationIndex;
+  while (runStart > 0 && isContextBlock(blocks[runStart - 1])) runStart -= 1;
+  let runEnd = equationIndex;
+  while (runEnd + 1 < blocks.length && isContextBlock(blocks[runEnd + 1])) runEnd += 1;
+
+  let from = equationIndex;
+  for (let i = equationIndex - 1; i >= runStart; i -= 1) {
     if (blocks[i]?.kind === "paragraph" || blocks[i]?.kind === "figure_caption") {
-      previous = blocks[i];
+      from = i;
       break;
     }
   }
-  let next: SourceBlock | undefined;
-  for (let i = equationIndex + 1; i < blocks.length; i += 1) {
+
+  let nextParagraph = -1;
+  for (let i = equationIndex + 1; i <= runEnd; i += 1) {
     if (blocks[i]?.kind === "paragraph") {
-      next = blocks[i];
+      nextParagraph = i;
       break;
     }
   }
-  return truncate([previous?.text, next?.text].filter(Boolean).join("\n\n"));
+
+  // Include any consecutive equations after the target, but stop at the next
+  // prose paragraph. If that paragraph leads into another equation block,
+  // include that equation and its following paragraph as well; otherwise the
+  // excerpt ends mid-thought ("the solution is ...") without showing it.
+  let to = nextParagraph >= 0 ? nextParagraph : runEnd;
+  if (nextParagraph >= 0 && nextParagraph + 1 <= runEnd && blocks[nextParagraph + 1]?.kind === "equation") {
+    let i = nextParagraph + 1;
+    while (i <= runEnd && blocks[i]?.kind === "equation") i += 1;
+    if (i <= runEnd && (blocks[i]?.kind === "paragraph" || blocks[i]?.kind === "figure_caption")) {
+      to = i;
+    }
+  }
+
+  const rendered = blocks.slice(from, to + 1).flatMap((block) => {
+    if (block.kind === "equation") return [`$$\n${block.text}\n$$`];
+    if (block.kind === "paragraph" || block.kind === "figure_caption") return [block.text];
+    return [];
+  });
+  return truncate(rendered.join("\n\n"));
 }
 
 export function sectionPassageId(bookId: string, sectionId: string, lineStart: number, text: string): string {

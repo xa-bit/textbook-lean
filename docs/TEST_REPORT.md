@@ -62,7 +62,7 @@ Books.Basic build exit code: 0
 The main web build output ended with:
 
 ```text
-✓ built in 542ms
+✓ built in 547ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (12 tests) 9ms
- ✓ tests/mini.e2e.test.ts (9 tests) 62054ms
+ ✓ tests/core.test.ts (13 tests) 10ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 49099ms
 
  Test Files  2 passed (2)
-      Tests  21 passed (21)
-   Duration  62.59s
+      Tests  22 passed (22)
+   Duration  49.61s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -96,7 +96,7 @@ Actual result:
 8. **Incomplete source derivation** — (1.8) the source omits intermediate algebra; the two expansion steps are explicitly recorded as `reconstructed` and backed by named Lean helper lemmas rather than claimed to be source-explicit.
 9. **Compiles but semantically wrong** — (1.9) source states `sin²x + cos²x = 1` for every real `x`; the Lean theorem adds a hidden hypothesis `x = 0`. It compiled and is recorded as **kernel-verified**, but the semantic rule audit returned **changes_requested**, with the hidden binder and missing source-shaped statement recorded. A human semantic acceptance attempt was also refused by the test.
 
-The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun.
+The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun, and the extraction of display equations into the surrounding source context (including its boundary guard).
 
 ## 4. GFD sample run
 
@@ -238,19 +238,20 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 
 - `dashboard.png` — English dashboard with independent status cards, book scope, and the language switch;
 - `dashboard-zh.png` — the same dashboard in Chinese;
-- `equation-2-14.png` — equation page with the source-vs-Lean comparison and the full natural-language exposition;
+- `equation-2-14.png` — equation page with the source-vs-Lean comparison and the full difference-first natural-language exposition;
 - `equation-2-14-zh.png` — the same equation page in Chinese;
-- `comparison-2-12.png` — the source-vs-Lean comparison window for verified (2.12) in English, including the original-context excerpt preview;
+- `comparison-2-11-zh.png` — the source-vs-Lean comparison for unverified (2.11); the context excerpt contains the display equations (2.11) and (2.12) with their tags;
+- `comparison-2-12.png` — the source-vs-Lean comparison window for verified (2.12) in English, including the expanded original-context excerpt with its display equation;
 - `comparison-2-12-zh.png` — the same comparison window in Chinese;
-- `comparison-2-3a-zh.png` — the marked source correction for (2.3a), with "Original (as written)", "Corrected formula", the reason, and the original-context preview;
-- `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available with its context preview, Lean pane gated, followed by the natural-language gate;
+- `comparison-2-3a-zh.png` — the marked source correction for (2.3a), with "Original (as written)", "Corrected formula", the reason, and the expanded context containing its embedded equations;
+- `comparison-gate-2-1a-zh.png` — an unverified equation: source pane available with its expanded context, Lean pane gated, followed by the natural-language gate;
 - `narrative-2-12.png` — a complete natural-language exposition for a verified equation, difference first, then premises, derivation, result, and conditions;
 - `narrative-2-12-zh.png` — the same difference-first exposition in Chinese;
 - `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
 - `derivation-2-14.png` — target formula and sequential reconstructed steps with their verification badges;
 - `lean-2-14.png` — theorem statement, proof code, build command, exit code, diagnostic evidence, axiom dependencies, and version metadata.
 
-The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account (with the source-difference note first) and the unverified gate visible. The comparison screenshots show the source and Lean premises side by side, the original-context excerpt preview, a marked correction, and the gate on the Lean pane for an unverified equation.
+The screenshots were refreshed after the final web build against the same final GFD data. The equation and Lean screenshots make the "kernel-verified but semantic-review-pending" separation visible; the narrative screenshots make both the full verified account (with the source-difference note first) and the unverified gate visible. The comparison screenshots show the source and Lean premises side by side, the original-context excerpt with its embedded display equations, a marked correction, and the gate on the Lean pane for an unverified equation.
 
 ## 7. Bilingual interface check
 
@@ -312,17 +313,35 @@ A headless-Chrome CDP check against the updated backend covered these nine page/
 - After splitting the wide Lean formulas, every displayed formula line fitted inside its 1440-pixel pane without horizontal overflow.
 - The check recorded zero runtime exceptions.
 
-A final UI follow-up added the original-context preview to the source pane and moved the source-difference note to the top of the natural-language card. It was checked in headless Chrome on seven page/locale combinations: (2.12) in Chinese and English, (2.3a), (2.13a), (2.13b), and (2.14) in Chinese, and (2.1a) in Chinese.
+A final UI follow-up added the original-context excerpt to the source pane and moved the source-difference note to the top of the natural-language card. After the context-extraction fix described in §10, the final preview and ordering were checked in headless Chrome on seven Chinese equation pages — (2.11), (2.12), (2.3a), (2.13a), (2.13b), (2.14), and (2.1a) — and on (2.12) in English.
 
-- The preview uses the stored `surroundingText` from ingestion; it is not synthesized. Contexts longer than 280 characters start collapsed to four lines. (2.12), (2.14), and (2.1a) exposed the `展开上下文`/`Show full context` control. Clicking the control on (2.12) and (2.1a) removed the clamp and changed the label to `收起`/`Show less`; clicking again restored the preview. (2.3a), (2.13a), and (2.13b) have short contexts and show them in full without a toggle.
-- Expanding the (2.1a) context rendered the original Markdown `**Ωt**` as a proper bold `Ωt` instead of literal asterisks.
-- For (2.1a), where no curated source description exists, the left pane omits the separate `Source description` block and shows the context preview once, avoiding duplicated text.
-- On every verified page checked, the `与原文的区别`/`Difference from the original` block is now the first body element of the natural-language card, before the theorem/provenance row and the numbered premises/derivation/result/conditions. The card subtitle was updated to match this order.
-- The follow-up recorded zero runtime exceptions.
+- The excerpt uses the stored `surroundingText` from ingestion; it is not synthesized. It now includes the embedded display equations (§10) and is shown in full by default. All seven checked contexts exceed 280 characters and expose a `收起`/`Show less` control. Clicking it collapses the preview to four lines and changes the label to `展开上下文`/`Show full context`; clicking again restores the expanded preview. The English (2.12) page exposes "Show less".
+- The original Markdown `**Ωt**` in the (2.1a) context rendered as a proper bold `Ωt`, not literal asterisks.
+- For (2.1a), where no curated source description exists, the left pane omits the separate `Source description` block and shows the context excerpt once, avoiding duplicated text.
+- On every verified page checked, the `与原文的区别`/`Difference from the original` block is the first body element of the natural-language card, before the theorem/provenance row and the numbered premises/derivation/result/conditions. The card subtitle matches this order.
+- The final check recorded zero runtime exceptions.
 
 The mini end-to-end suite adds the comparison record to (1.1), asserts its source/Lean content and gating, and verifies that unverified (1.6) has `lean = null`. The comparison content and correction are curated human-authored fixtures, not model output.
 
-## 10. Reproducibility notes
+## 10. Source-context extraction fix (follow-up)
+
+A user check of (2.11) and (2.12) found that the stored source context omitted the display equations. Diagnosis against the source and the database:
+
+- The target formulas and their labels were correct. (2.11) is the pair of ODEs `du/dt - 2Ωv = 0, dv/dt + 2Ωu = 0`; (2.12) is the sinusoidal pair. Their `\tag` labels match source lines 1678–1685. No numbering swap was found.
+- `extractedSurroundingText` previously kept only the previous and next prose paragraphs and discarded the intervening equation blocks. Thus the (2.11) context skipped both the (2.11) and (2.12) display blocks, and the (2.12) context skipped its own block. The (2.11) context also looked like it leaned toward (2.12) because its next paragraph is the lead-in "The general solution to this system of linear equations is". This was a project extraction bug, not user error.
+
+The fix in `src/core/source.ts` now:
+
+- collects the intervening equation blocks within the contiguous paragraph/equation run, not just prose;
+- includes the target equation and adjacent equations, and stops at heading/non-text boundaries so unrelated figure captions are not pulled in;
+- includes one further equation and its explanation when the next paragraph leads into that equation, preventing a mid-thought cutoff;
+- wraps display math as `$$...$$` so the existing `RichText` renderer displays it as KaTeX display math.
+
+After re-running the GFD sample with `--no-cache`, all 41 equations (41/41) have embedded display math in their stored source context, versus 0/41 before the change. The run still completed 19 tasks, with five `kernel_verified = 1`, `cache_hit = 0` verification rows. A snapshot comparison against the previous database found no changes across the 41 rows for category, formalization status, or semantic status. For (2.11), the context contains tagged display equations (2.11) and (2.12); for (2.12), it contains the tagged (2.12) equation.
+
+Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the final test run is 22 passed (13 unit + 9 real Lean e2e).
+
+## 11. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
 - The formalizations, the five natural-language accounts, and the five source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.

@@ -46,9 +46,9 @@ export function ComparisonPanel({
   const verified = Boolean(verification?.kernelVerified);
   const sourceDescription = sourceContent?.description ?? null;
   const contextIsLong = sourceContext.length > 280;
-  const [contextExpanded, setContextExpanded] = useState(false);
+  const [contextExpanded, setContextExpanded] = useState(true);
   useEffect(() => {
-    setContextExpanded(false);
+    setContextExpanded(true);
   }, [sourceContext]);
   const sourcePrerequisites = sourceContent?.prerequisites ?? assumptions
     .filter((assumption) => !assumption.introducedDuringFormalization)
