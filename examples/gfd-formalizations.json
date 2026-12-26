@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "Curated formalization fixtures for selected sections of Introduction to Geophysical Fluid Dynamics",
-  "notes": "Human-authored formalization specifications used to exercise the full pipeline. They are not model output. Two proofs deliberately record fidelity gaps: the general-solution claim in §2.3 and the integration-constant/uniqueness claims are not fully formalized. The mechanical semantic audit must expose these gaps and must not mark them as passed.",
+  "notes": "Human-authored formalization specifications used to exercise the full pipeline. The original five curated proofs and the 31 follow-up chapter-2 kinematics proofs are explicit reviewed formalization inputs, not model output. Semantic limitations remain separately audited.",
   "formalizations": [
     {
       "equationNumber": "2.3a",
@@ -1786,6 +1786,1704 @@
           ]
         }
       }
+    },
+    {
+      "equationNumber": "2.1a",
+      "title": "Rotating basis vector i in the inertial basis",
+      "summary": "Lean formalization of (2.1a): Rotating basis vector i in the inertial basis.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "2.1a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem basis_i_2_1a.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.1a)",
+            "resultExpression": "Lean theorem basis_i_2_1a",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Rotating basis vector i in the inertial basis",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "basis_i_2_1a",
+        "imports": [
+          "2.3a"
+        ],
+        "definitionsCode": "noncomputable section\n\ndef axisI2 : ℝ × ℝ := (1, 0)\ndef axisJ2 : ℝ × ℝ := (0, 1)\n\ndef rotatingXf (X Y : ℝ → ℝ) (Ω : ℝ) (t : ℝ) : ℝ :=\n  X t * Real.cos (Ω * t) + Y t * Real.sin (Ω * t)\n\ndef rotatingYf (X Y : ℝ → ℝ) (Ω : ℝ) (t : ℝ) : ℝ :=\n  -X t * Real.sin (Ω * t) + Y t * Real.cos (Ω * t)\n\ndef relativeVelocityVec (u v Ω t : ℝ) : ℝ × ℝ :=\n  u • rotatingE1 Ω t + v • rotatingE2 Ω t\n\ndef k2_x (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ := rotatingXf X Y Ω t\ndef k2_y (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ := rotatingYf X Y Ω t\ndef k2_u (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ := deriv (rotatingXf X Y Ω) t\ndef k2_v (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ := deriv (rotatingYf X Y Ω) t\ndef k2_a (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ :=\n  deriv (fun τ => deriv (rotatingXf X Y Ω) τ) t\ndef k2_b (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ :=\n  deriv (fun τ => deriv (rotatingYf X Y Ω) τ) t\ndef k2_U (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ :=\n  rotatingX (deriv X t) (deriv Y t) Ω t\ndef k2_V (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ :=\n  rotatingY (deriv X t) (deriv Y t) Ω t\ndef k2_A (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ :=\n  rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\ndef k2_B (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ :=\n  rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n\ndef k2_relativeVelocityVec2 (x y : ℝ → ℝ) (Ω t : ℝ) : ℝ × ℝ :=\n  deriv x t • rotatingE1 Ω t + deriv y t • rotatingE2 Ω t\ndef k2_absoluteVelocityInertial2 (X Y : ℝ → ℝ) (t : ℝ) : ℝ × ℝ :=\n  deriv X t • axisI2 + deriv Y t • axisJ2\ndef k2_absoluteVelocityRotating2 (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ × ℝ :=\n  k2_U X Y Ω t • rotatingE1 Ω t + k2_V X Y Ω t • rotatingE2 Ω t\ndef k2_relativeAccelVec2 (x y : ℝ → ℝ) (Ω t : ℝ) : ℝ × ℝ :=\n  deriv (fun τ => deriv x τ) t • rotatingE1 Ω t\n    + deriv (fun τ => deriv y τ) t • rotatingE2 Ω t\ndef k2_absoluteAccelInertial2 (X Y : ℝ → ℝ) (t : ℝ) : ℝ × ℝ :=\n  deriv (deriv X) t • axisI2 + deriv (deriv Y) t • axisJ2\ndef k2_absoluteAccelRotating2 (X Y : ℝ → ℝ) (Ω t : ℝ) : ℝ × ℝ :=\n  k2_A X Y Ω t • rotatingE1 Ω t + k2_B X Y Ω t • rotatingE2 Ω t\n\ntheorem absolute_velocity_2_6 (Xdot Ydot Ω t : ℝ) :\n    Xdot • axisI2 + Ydot • axisJ2 =\n      rotatingX Xdot Ydot Ω t • rotatingE1 Ω t + rotatingY Xdot Ydot Ω t • rotatingE2 Ω t := by\n  ext\n  · simp [rotatingX, rotatingY, rotatingE1, rotatingE2, axisI2, axisJ2]\n    linear_combination -(Xdot : ℝ) * Real.cos_sq_add_sin_sq (Ω * t)\n  · simp [rotatingX, rotatingY, rotatingE1, rotatingE2, axisI2, axisJ2]\n    linear_combination -(Ydot : ℝ) * Real.cos_sq_add_sin_sq (Ω * t)\n\nabbrev k3_Vec3 : Type := Fin 3 → ℝ\n\ndef k3_OmegaVec (Ω φ : ℝ) : k3_Vec3 :=\n  ![0, Ω * Real.cos φ, Ω * Real.sin φ]\ndef k3_OmegaKVec (Ω : ℝ) : k3_Vec3 :=\n  ![0, 0, Ω]\ndef k3_velocityVec (u v w : ℝ → ℝ) (t : ℝ) : k3_Vec3 :=\n  ![u t, v t, w t]\ndef k3_derivVelocityVec (u v w : ℝ → ℝ) (t : ℝ) : k3_Vec3 :=\n  ![deriv u t, deriv v t, deriv w t]\ndef k3_coriolisAccel (Ω φ : ℝ) (vel : k3_Vec3) : k3_Vec3 :=\n  2 • crossProduct (k3_OmegaVec Ω φ) vel\ndef k3_eq029 (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) : k3_Vec3 :=\n  k3_derivVelocityVec u v w t + k3_coriolisAccel Ω φ (k3_velocityVec u v w t)\ndef k3_fCoriolis (Ω φ : ℝ) : ℝ := 2 * Ω * Real.sin φ\ndef k3_fStar (Ω φ : ℝ) : ℝ := 2 * Ω * Real.cos φ\ndef k3_absoluteVelocityVec (ω u r : k3_Vec3) : k3_Vec3 :=\n  u + crossProduct ω r\ndef k3_absoluteAccelerationVec (ω a u r : k3_Vec3) : k3_Vec3 :=\n  a + 2 • crossProduct ω u + crossProduct ω (crossProduct ω r)\ndef k3_rotatingDerivative (ω : k3_Vec3) (f : ℝ → k3_Vec3) (t : ℝ) : k3_Vec3 :=\n  deriv f t + crossProduct ω (f t)\n\ntheorem k3_eq029_comp_x_2_20a (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 0 =\n      deriv u t + 2 * Ω * Real.cos φ * w t - 2 * Ω * Real.sin φ * v t := by\n  simp [k3_eq029, k3_coriolisAccel, k3_derivVelocityVec, k3_velocityVec,\n    k3_OmegaVec, crossProduct]\n  ring\n\ntheorem k3_eq029_comp_y_2_20b (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 1 =\n      deriv v t + 2 * Ω * Real.sin φ * u t := by\n  simp [k3_eq029, k3_coriolisAccel, k3_derivVelocityVec, k3_velocityVec,\n    k3_OmegaVec, crossProduct]\n  ring\n\ntheorem k3_eq029_comp_z_2_20c (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 2 =\n      deriv w t - 2 * Ω * Real.cos φ * u t := by\n  simp [k3_eq029, k3_coriolisAccel, k3_derivVelocityVec, k3_velocityVec,\n    k3_OmegaVec, crossProduct]\n  ring\n\nend",
+        "declarationCode": "theorem basis_i_2_1a (Ω t : ℝ) :\n    rotatingE1 Ω t = Real.cos (Ω * t) • axisI2 + Real.sin (Ω * t) • axisJ2 := by\n  ext <;> simp [rotatingE1, axisI2, axisJ2]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem basis_i_2_1a (Ω t : ℝ) :\n    rotatingE1 Ω t = Real.cos (Ω * t) • axisI2 + Real.sin (Ω * t) • axisJ2",
+            "description": "Theorem signature for basis_i_2_1a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The rotating basis is represented by the previously defined rotatingE1 and by explicit unit vectors I=(1,0), J=(0,1)."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.1b",
+      "title": "Rotating basis vector j in the inertial basis",
+      "summary": "Lean formalization of (2.1b): Rotating basis vector j in the inertial basis.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "2.1b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem basis_j_2_1b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.1b)",
+            "resultExpression": "Lean theorem basis_j_2_1b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Rotating basis vector j in the inertial basis",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "basis_j_2_1b",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem basis_j_2_1b (Ω t : ℝ) :\n    rotatingE2 Ω t = -(Real.sin (Ω * t)) • axisI2 + Real.cos (Ω * t) • axisJ2 := by\n  ext <;> simp [rotatingE2, axisI2, axisJ2]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem basis_j_2_1b (Ω t : ℝ) :\n    rotatingE2 Ω t = -(Real.sin (Ω * t)) • axisI2 + Real.cos (Ω * t) • axisJ2",
+            "description": "Theorem signature for basis_j_2_1b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The rotating basis is represented by the previously defined rotatingE2 and by explicit unit vectors I=(1,0), J=(0,1)."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.2a",
+      "title": "Inverse rotating-basis relation for I",
+      "summary": "Lean formalization of (2.2a): Inverse rotating-basis relation for I.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "2.2a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem inverse_basis_i_2_2a.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.2a)",
+            "resultExpression": "Lean theorem inverse_basis_i_2_2a",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Inverse rotating-basis relation for I",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "inverse_basis_i_2_2a",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem inverse_basis_i_2_2a (Ω t : ℝ) :\n    axisI2 = Real.cos (Ω * t) • rotatingE1 Ω t - Real.sin (Ω * t) • rotatingE2 Ω t := by\n  ext\n  · simp [rotatingE1, rotatingE2, axisI2, axisJ2]\n    nlinarith [Real.cos_sq_add_sin_sq (Ω * t)]\n  · simp [rotatingE1, rotatingE2, axisI2, axisJ2]\n    ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inverse_basis_i_2_2a (Ω t : ℝ) :\n    axisI2 = Real.cos (Ω * t) • rotatingE1 Ω t - Real.sin (Ω * t) • rotatingE2 Ω t",
+            "description": "Theorem signature for inverse_basis_i_2_2a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proved in the real Euclidean plane R x R using the sine/cosine Pythagorean identity."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.2b",
+      "title": "Inverse rotating-basis relation for J",
+      "summary": "Lean formalization of (2.2b): Inverse rotating-basis relation for J.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "2.2b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem inverse_basis_j_2_2b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.2b)",
+            "resultExpression": "Lean theorem inverse_basis_j_2_2b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Inverse rotating-basis relation for J",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "inverse_basis_j_2_2b",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem inverse_basis_j_2_2b (Ω t : ℝ) :\n    axisJ2 = Real.sin (Ω * t) • rotatingE1 Ω t + Real.cos (Ω * t) • rotatingE2 Ω t := by\n  ext\n  · simp [rotatingE1, rotatingE2, axisI2, axisJ2]\n    ring\n  · simp [rotatingE1, rotatingE2, axisI2, axisJ2]\n    nlinarith [Real.cos_sq_add_sin_sq (Ω * t)]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inverse_basis_j_2_2b (Ω t : ℝ) :\n    axisJ2 = Real.sin (Ω * t) • rotatingE1 Ω t + Real.cos (Ω * t) • rotatingE2 Ω t",
+            "description": "Theorem signature for inverse_basis_j_2_2b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proved in the real Euclidean plane R x R using the sine/cosine Pythagorean identity."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.3b",
+      "title": "Rotating coordinate y from inertial coordinates",
+      "summary": "Lean formalization of (2.3b): Rotating coordinate y from inertial coordinates.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.3b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem coordinate_y_2_3b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.3b)",
+            "resultExpression": "Lean theorem coordinate_y_2_3b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Rotating coordinate y from inertial coordinates",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "coordinate_y_2_3b",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem coordinate_y_2_3b (X Y Ω t : ℝ) :\n    rotatingY X Y Ω t = -X * Real.sin (Ω * t) + Y * Real.cos (Ω * t) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coordinate_y_2_3b (X Y Ω t : ℝ) :\n    rotatingY X Y Ω t = -X * Real.sin (Ω * t) + Y * Real.cos (Ω * t)",
+            "description": "Theorem signature for coordinate_y_2_3b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is the defining equation for rotatingY, already used by the verified 2.3a entry."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.4a",
+      "title": "Time derivative of the rotating x-coordinate",
+      "summary": "Lean formalization of (2.4a): Time derivative of the rotating x-coordinate.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.4a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem coordinate_x_deriv_2_4a.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.4a)",
+            "resultExpression": "Lean theorem coordinate_x_deriv_2_4a",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Time derivative of the rotating x-coordinate",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "coordinate_x_deriv_2_4a",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem coordinate_x_deriv_2_4a (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    deriv (rotatingXf X Y Ω) t =\n      deriv X t * Real.cos (Ω * t) + deriv Y t * Real.sin (Ω * t)\n        - Ω * X t * Real.sin (Ω * t) + Ω * Y t * Real.cos (Ω * t) := by\n  unfold rotatingXf\n  have hX' : HasDerivAt X (deriv X t) t := hX.hasDerivAt\n  have hY' : HasDerivAt Y (deriv Y t) t := hY.hasDerivAt\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-Real.sin (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_cos (Ω * t)).comp t hlin\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Real.cos (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_sin (Ω * t)).comp t hlin\n  have h := (hX'.mul hcos).add (hY'.mul hsin)\n  convert h.deriv using 1\n  ring_nf",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coordinate_x_deriv_2_4a (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    deriv (rotatingXf X Y Ω) t =\n      deriv X t * Real.cos (Ω * t) + deriv Y t * Real.sin (Ω * t)\n        - Ω * X t * Real.sin (Ω * t) + Ω * Y t * Real.cos (Ω * t)",
+            "description": "Theorem signature for coordinate_x_deriv_2_4a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires X and Y to be differentiable at t in the classical sense; the derivative is Mathlib deriv."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.4b",
+      "title": "Time derivative of the rotating y-coordinate",
+      "summary": "Lean formalization of (2.4b): Time derivative of the rotating y-coordinate.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.4b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem coordinate_y_deriv_2_4b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.4b)",
+            "resultExpression": "Lean theorem coordinate_y_deriv_2_4b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Time derivative of the rotating y-coordinate",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "coordinate_y_deriv_2_4b",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem coordinate_y_deriv_2_4b (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    deriv (rotatingYf X Y Ω) t =\n      -deriv X t * Real.sin (Ω * t) + deriv Y t * Real.cos (Ω * t)\n        - Ω * X t * Real.cos (Ω * t) - Ω * Y t * Real.sin (Ω * t) := by\n  unfold rotatingYf\n  have hX' : HasDerivAt X (deriv X t) t := hX.hasDerivAt\n  have hY' : HasDerivAt Y (deriv Y t) t := hY.hasDerivAt\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-Real.sin (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_cos (Ω * t)).comp t hlin\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Real.cos (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_sin (Ω * t)).comp t hlin\n  have h := (hX'.neg.mul hsin).add (hY'.mul hcos)\n  convert h.deriv using 1\n  simp [Pi.neg_apply]\n  ring_nf",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coordinate_y_deriv_2_4b (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    deriv (rotatingYf X Y Ω) t =\n      -deriv X t * Real.sin (Ω * t) + deriv Y t * Real.cos (Ω * t)\n        - Ω * X t * Real.cos (Ω * t) - Ω * Y t * Real.sin (Ω * t)",
+            "description": "Theorem signature for coordinate_y_deriv_2_4b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires X and Y to be differentiable at t in the classical sense; the derivative is Mathlib deriv."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.5",
+      "title": "Relative velocity in the rotating 2D basis",
+      "summary": "Lean formalization of (2.5): Relative velocity in the rotating 2D basis.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k2_relative_velocity_2_5.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.5)",
+            "resultExpression": "Lean theorem k2_relative_velocity_2_5",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Relative velocity in the rotating 2D basis",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k2_relative_velocity_2_5",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k2_relative_velocity_2_5 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_relativeVelocityVec2 (rotatingXf X Y Ω) (rotatingYf X Y Ω) Ω t =\n      relativeVelocityVec (k2_u X Y Ω t) (k2_v X Y Ω t) Ω t := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k2_relative_velocity_2_5 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_relativeVelocityVec2 (rotatingXf X Y Ω) (rotatingYf X Y Ω) Ω t =\n      relativeVelocityVec (k2_u X Y Ω t) (k2_v X Y Ω t) Ω t",
+            "description": "Theorem signature for k2_relative_velocity_2_5"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Encoded as a definitional identity for the component vector; the actual derivative equalities are definitions k2_u and k2_v."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.6",
+      "title": "Absolute velocity in the rotating 2D basis",
+      "summary": "Lean formalization of (2.6): Absolute velocity in the rotating 2D basis.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k2_absolute_velocity_2_6.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.6)",
+            "resultExpression": "Lean theorem k2_absolute_velocity_2_6",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Absolute velocity in the rotating 2D basis",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k2_absolute_velocity_2_6",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k2_absolute_velocity_2_6 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_absoluteVelocityInertial2 X Y t = k2_absoluteVelocityRotating2 X Y Ω t := by\n  unfold k2_absoluteVelocityInertial2 k2_absoluteVelocityRotating2 k2_U k2_V\n  exact absolute_velocity_2_6 (deriv X t) (deriv Y t) Ω t",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k2_absolute_velocity_2_6 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_absoluteVelocityInertial2 X Y t = k2_absoluteVelocityRotating2 X Y Ω t",
+            "description": "Theorem signature for k2_absolute_velocity_2_6"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proved from the basis-rotation identity; formalizes (2.6) using the definitions k2_U and k2_V for U and V."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.7",
+      "title": "Relations between absolute and relative velocity components",
+      "summary": "Lean formalization of (2.7): Relations between absolute and relative velocity components.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k2_velocity_relations_2_7.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.7)",
+            "resultExpression": "Lean theorem k2_velocity_relations_2_7",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Relations between absolute and relative velocity components",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k2_velocity_relations_2_7",
+        "imports": [
+          "2.1a",
+          "2.4a",
+          "2.4b"
+        ],
+        "definitionsCode": "theorem velocity_relations_2_7 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    rotatingX (deriv X t) (deriv Y t) Ω t =\n        deriv (rotatingXf X Y Ω) t - Ω * rotatingY (X t) (Y t) Ω t ∧\n    rotatingY (deriv X t) (deriv Y t) Ω t =\n        deriv (rotatingYf X Y Ω) t + Ω * rotatingX (X t) (Y t) Ω t := by\n  constructor\n  · rw [coordinate_x_deriv_2_4a X Y Ω t hX hY]\n    simp [rotatingX, rotatingY]\n    ring\n  · rw [coordinate_y_deriv_2_4b X Y Ω t hX hY]\n    simp [rotatingX, rotatingY]\n    ring",
+        "declarationCode": "theorem k2_velocity_relations_2_7 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    k2_U X Y Ω t = k2_u X Y Ω t - Ω * k2_y X Y Ω t ∧\n    k2_V X Y Ω t = k2_v X Y Ω t + Ω * k2_x X Y Ω t := by\n  constructor\n  · have h := (velocity_relations_2_7 X Y Ω t hX hY).1\n    simpa [k2_U, k2_u, k2_y, k2_x, rotatingYf, rotatingY] using h\n  · have h := (velocity_relations_2_7 X Y Ω t hX hY).2\n    simpa [k2_V, k2_v, k2_y, k2_x, rotatingXf, rotatingX] using h",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k2_velocity_relations_2_7 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : DifferentiableAt ℝ X t) (hY : DifferentiableAt ℝ Y t) :\n    k2_U X Y Ω t = k2_u X Y Ω t - Ω * k2_y X Y Ω t ∧\n    k2_V X Y Ω t = k2_v X Y Ω t + Ω * k2_x X Y Ω t",
+            "description": "Theorem signature for k2_velocity_relations_2_7"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires differentiability of X and Y at t, as in the differentiated coordinate relations."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.8a",
+      "title": "Second time derivative of the rotating x-coordinate",
+      "summary": "Lean formalization of (2.8a): Second time derivative of the rotating x-coordinate.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.8a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem second_deriv_x_2_8a.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.8a)",
+            "resultExpression": "Lean theorem second_deriv_x_2_8a",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Second time derivative of the rotating x-coordinate",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "second_deriv_x_2_8a",
+        "imports": [
+          "2.1a",
+          "2.4a"
+        ],
+        "definitionsCode": "open Filter\nopen scoped Topology",
+        "declarationCode": "theorem second_deriv_x_2_8a (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    deriv (fun τ => deriv (rotatingXf X Y Ω) τ) t =\n      rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n        + 2 * Ω * rotatingY (deriv X t) (deriv Y t) Ω t\n        - Ω ^ 2 * rotatingX (X t) (Y t) Ω t := by\n  let F : ℝ → ℝ := fun τ =>\n    deriv X τ * Real.cos (Ω * τ) + deriv Y τ * Real.sin (Ω * τ)\n      - Ω * X τ * Real.sin (Ω * τ) + Ω * Y τ * Real.cos (Ω * τ)\n  have heq : (fun τ => deriv (rotatingXf X Y Ω) τ) =ᶠ[𝓝 t] F := by\n    filter_upwards [hX, hY] with τ hXτ hYτ\n    exact coordinate_x_deriv_2_4a X Y Ω τ hXτ hYτ\n  have hXt : DifferentiableAt ℝ X t := hX.self_of_nhds\n  have hYt : DifferentiableAt ℝ Y t := hY.self_of_nhds\n  have hdX : HasDerivAt (deriv X) (deriv (deriv X) t) t := hDX.hasDerivAt\n  have hdY : HasDerivAt (deriv Y) (deriv (deriv Y) t) t := hDY.hasDerivAt\n  have hX_at : HasDerivAt X (deriv X t) t := hXt.hasDerivAt\n  have hY_at : HasDerivAt Y (deriv Y t) t := hYt.hasDerivAt\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-Real.sin (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_cos (Ω * t)).comp t hlin\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Real.cos (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_sin (Ω * t)).comp t hlin\n  have h1 : HasDerivAt (fun τ => deriv X τ * Real.cos (Ω * τ))\n      (deriv (deriv X) t * Real.cos (Ω * t)\n        + deriv X t * (-Real.sin (Ω * t) * Ω)) t := hdX.mul hcos\n  have h2 : HasDerivAt (fun τ => deriv Y τ * Real.sin (Ω * τ))\n      (deriv (deriv Y) t * Real.sin (Ω * t)\n        + deriv Y t * (Real.cos (Ω * t) * Ω)) t := hdY.mul hsin\n  have h3 : HasDerivAt (fun τ => Ω * X τ * Real.sin (Ω * τ))\n      ((Ω * deriv X t) * Real.sin (Ω * t)\n        + (Ω * X t) * (Real.cos (Ω * t) * Ω)) t := (hX_at.const_mul Ω).mul hsin\n  have h4 : HasDerivAt (fun τ => Ω * Y τ * Real.cos (Ω * τ))\n      ((Ω * deriv Y t) * Real.cos (Ω * t)\n        + (Ω * Y t) * (-Real.sin (Ω * t) * Ω)) t := (hY_at.const_mul Ω).mul hcos\n  have hF : HasDerivAt F _ t := ((h1.add h2).sub h3).add h4\n  have hFeq : deriv F t =\n      rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n        + 2 * Ω * rotatingY (deriv X t) (deriv Y t) Ω t\n        - Ω ^ 2 * rotatingX (X t) (Y t) Ω t := by\n    rw [hF.deriv]\n    simp [rotatingX, rotatingY]\n    ring\n  rw [heq.deriv_eq, hFeq]\n\ntheorem k2_accel_2_8_a (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    k2_a X Y Ω t =\n      k2_A X Y Ω t + 2 * Ω * k2_V X Y Ω t - Ω ^ 2 * k2_x X Y Ω t := by\n  simpa [k2_a, k2_A, k2_V, k2_x, rotatingXf, rotatingX, rotatingY] using\n    second_deriv_x_2_8a X Y Ω t hX hY hDX hDY",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY",
+          "hDX",
+          "hDY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem second_deriv_x_2_8a (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    deriv (fun τ => deriv (rotatingXf X Y Ω) τ) t =\n      rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n        + 2 * Ω * rotatingY (deriv X t) (deriv Y t) Ω t\n        - Ω ^ 2 * rotatingX (X t) (Y t) Ω t",
+            "description": "Theorem signature for second_deriv_x_2_8a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires X,Y differentiable on a neighborhood of t and deriv X, deriv Y differentiable at t. The helper k2_accel_2_8_a rewrites the formula with a,A,V,x."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.8b",
+      "title": "Second time derivative of the rotating y-coordinate",
+      "summary": "Lean formalization of (2.8b): Second time derivative of the rotating y-coordinate.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.8b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem second_deriv_y_2_8b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.8b)",
+            "resultExpression": "Lean theorem second_deriv_y_2_8b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Second time derivative of the rotating y-coordinate",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "second_deriv_y_2_8b",
+        "imports": [
+          "2.1a",
+          "2.4b"
+        ],
+        "definitionsCode": "open Filter\nopen scoped Topology",
+        "declarationCode": "theorem second_deriv_y_2_8b (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    deriv (fun τ => deriv (rotatingYf X Y Ω) τ) t =\n      rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n        - 2 * Ω * rotatingX (deriv X t) (deriv Y t) Ω t\n        - Ω ^ 2 * rotatingY (X t) (Y t) Ω t := by\n  let F : ℝ → ℝ := fun τ =>\n    -deriv X τ * Real.sin (Ω * τ) + deriv Y τ * Real.cos (Ω * τ)\n      - Ω * X τ * Real.cos (Ω * τ) - Ω * Y τ * Real.sin (Ω * τ)\n  have heq : (fun τ => deriv (rotatingYf X Y Ω) τ) =ᶠ[𝓝 t] F := by\n    filter_upwards [hX, hY] with τ hXτ hYτ\n    exact coordinate_y_deriv_2_4b X Y Ω τ hXτ hYτ\n  have hXt : DifferentiableAt ℝ X t := hX.self_of_nhds\n  have hYt : DifferentiableAt ℝ Y t := hY.self_of_nhds\n  have hdX : HasDerivAt (deriv X) (deriv (deriv X) t) t := hDX.hasDerivAt\n  have hdY : HasDerivAt (deriv Y) (deriv (deriv Y) t) t := hDY.hasDerivAt\n  have hX_at : HasDerivAt X (deriv X t) t := hXt.hasDerivAt\n  have hY_at : HasDerivAt Y (deriv Y t) t := hYt.hasDerivAt\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-Real.sin (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_cos (Ω * t)).comp t hlin\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Real.cos (Ω * t) * Ω) t :=\n    (Real.hasDerivAt_sin (Ω * t)).comp t hlin\n  have h1 : HasDerivAt (fun τ => -deriv X τ * Real.sin (Ω * τ))\n      ((-deriv (deriv X) t) * Real.sin (Ω * t)\n        + (-deriv X t) * (Real.cos (Ω * t) * Ω)) t := hdX.neg.mul hsin\n  have h2 : HasDerivAt (fun τ => deriv Y τ * Real.cos (Ω * τ))\n      (deriv (deriv Y) t * Real.cos (Ω * t)\n        + deriv Y t * (-Real.sin (Ω * t) * Ω)) t := hdY.mul hcos\n  have h3 : HasDerivAt (fun τ => Ω * X τ * Real.cos (Ω * τ))\n      ((Ω * deriv X t) * Real.cos (Ω * t)\n        + (Ω * X t) * (-Real.sin (Ω * t) * Ω)) t := (hX_at.const_mul Ω).mul hcos\n  have h4 : HasDerivAt (fun τ => Ω * Y τ * Real.sin (Ω * τ))\n      ((Ω * deriv Y t) * Real.sin (Ω * t)\n        + (Ω * Y t) * (Real.cos (Ω * t) * Ω)) t := (hY_at.const_mul Ω).mul hsin\n  have hF : HasDerivAt F _ t := ((h1.add h2).sub h3).sub h4\n  have hFeq : deriv F t =\n      rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n        - 2 * Ω * rotatingX (deriv X t) (deriv Y t) Ω t\n        - Ω ^ 2 * rotatingY (X t) (Y t) Ω t := by\n    rw [hF.deriv]\n    simp [rotatingX, rotatingY]\n    ring\n  rw [heq.deriv_eq, hFeq]\n\ntheorem k2_accel_2_8_b (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    k2_b X Y Ω t =\n      k2_B X Y Ω t - 2 * Ω * k2_U X Y Ω t - Ω ^ 2 * k2_y X Y Ω t := by\n  simpa [k2_b, k2_B, k2_U, k2_y, rotatingYf, rotatingX, rotatingY] using\n    second_deriv_y_2_8b X Y Ω t hX hY hDX hDY",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY",
+          "hDX",
+          "hDY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem second_deriv_y_2_8b (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    deriv (fun τ => deriv (rotatingYf X Y Ω) τ) t =\n      rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n        - 2 * Ω * rotatingX (deriv X t) (deriv Y t) Ω t\n        - Ω ^ 2 * rotatingY (X t) (Y t) Ω t",
+            "description": "Theorem signature for second_deriv_y_2_8b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires X,Y differentiable on a neighborhood of t and deriv X, deriv Y differentiable at t. The helper k2_accel_2_8_b rewrites the formula with b,B,U,y."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.9",
+      "title": "Inversion of the absolute-acceleration transformation",
+      "summary": "Lean formalization of (2.9): Inversion of the absolute-acceleration transformation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k2_accel_inversion_2_9.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.9)",
+            "resultExpression": "Lean theorem k2_accel_inversion_2_9",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Inversion of the absolute-acceleration transformation",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k2_accel_inversion_2_9",
+        "imports": [
+          "2.1a",
+          "2.7",
+          "2.8a",
+          "2.8b"
+        ],
+        "definitionsCode": "open Filter\nopen scoped Topology",
+        "declarationCode": "theorem k2_accel_inversion_2_9 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    k2_A X Y Ω t = k2_a X Y Ω t - 2 * Ω * k2_v X Y Ω t - Ω ^ 2 * k2_x X Y Ω t ∧\n    k2_B X Y Ω t = k2_b X Y Ω t + 2 * Ω * k2_u X Y Ω t - Ω ^ 2 * k2_y X Y Ω t := by\n  have hvel := k2_velocity_relations_2_7 X Y Ω t hX.self_of_nhds hY.self_of_nhds\n  have ha := k2_accel_2_8_a X Y Ω t hX hY hDX hDY\n  have hb := k2_accel_2_8_b X Y Ω t hX hY hDX hDY\n  constructor\n  · rw [ha, hvel.2]\n    ring\n  · rw [hb, hvel.1]\n    ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY",
+          "hDX",
+          "hDY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k2_accel_inversion_2_9 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    k2_A X Y Ω t = k2_a X Y Ω t - 2 * Ω * k2_v X Y Ω t - Ω ^ 2 * k2_x X Y Ω t ∧\n    k2_B X Y Ω t = k2_b X Y Ω t + 2 * Ω * k2_u X Y Ω t - Ω ^ 2 * k2_y X Y Ω t",
+            "description": "Theorem signature for k2_accel_inversion_2_9"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proved by rewriting the acceleration conversion with (2.7); uses the same local differentiability assumptions as (2.8)."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.10",
+      "title": "Absolute acceleration in the 3D rotating frame",
+      "summary": "Lean formalization of (2.10): Absolute acceleration in the 3D rotating frame.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem absolute_acceleration_2_10.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.10)",
+            "resultExpression": "Lean theorem absolute_acceleration_2_10",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Absolute acceleration in the 3D rotating frame",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "absolute_acceleration_2_10",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem absolute_acceleration_2_10 (Ω φ : ℝ) (a u r : k3_Vec3) :\n    k3_absoluteAccelerationVec (k3_OmegaVec Ω φ) a u r =\n      a + 2 • crossProduct (k3_OmegaVec Ω φ) u +\n        crossProduct (k3_OmegaVec Ω φ)\n          (crossProduct (k3_OmegaVec Ω φ) r) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "a",
+          "u",
+          "r"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_acceleration_2_10 (Ω φ : ℝ) (a u r : k3_Vec3) :\n    k3_absoluteAccelerationVec (k3_OmegaVec Ω φ) a u r =\n      a + 2 • crossProduct (k3_OmegaVec Ω φ) u +\n        crossProduct (k3_OmegaVec Ω φ)\n          (crossProduct (k3_OmegaVec Ω φ) r)",
+            "description": "Theorem signature for absolute_acceleration_2_10"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Encoded as an algebraic vector identity for the local rotation vector (2.19); the rotating-frame derivation from coordinate kinematics is not separately proved."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.11",
+      "title": "Inertial-oscillation velocity equations",
+      "summary": "Lean formalization of (2.11): Inertial-oscillation velocity equations.",
+      "category": "differential_or_integral_equation",
+      "sourceEquationNumbers": [
+        "2.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem velocity_system_2_11.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.11)",
+            "resultExpression": "Lean theorem velocity_system_2_11",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Inertial-oscillation velocity equations",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "velocity_system_2_11",
+        "imports": [
+          "2.12"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem velocity_system_2_11 (Ω V φ t : ℝ) :\n    deriv (fun τ : ℝ => inertialU V Ω φ τ) t - 2 * Ω * inertialV V Ω φ t = 0 ∧\n    deriv (fun τ : ℝ => inertialV V Ω φ τ) t + 2 * Ω * inertialU V Ω φ t = 0 := by\n  exact inertial_solution_2_11 Ω V φ t",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "V",
+          "φ",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem velocity_system_2_11 (Ω V φ t : ℝ) :\n    deriv (fun τ : ℝ => inertialU V Ω φ τ) t - 2 * Ω * inertialV V Ω φ t = 0 ∧\n    deriv (fun τ : ℝ => inertialV V Ω φ τ) t + 2 * Ω * inertialU V Ω φ t = 0",
+            "description": "Theorem signature for velocity_system_2_11"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Uses the already verified velocity solution (2.12) to prove the two first-order equations; uniqueness and general-solution claims are not addressed here."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.19",
+      "title": "Rotation vector in the local east-north-up frame",
+      "summary": "Lean formalization of (2.19): Rotation vector in the local east-north-up frame.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_omega_vec_2_19.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.19)",
+            "resultExpression": "Lean theorem k3_omega_vec_2_19",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Rotation vector in the local east-north-up frame",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_omega_vec_2_19",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_omega_vec_2_19 (Ω φ : ℝ) :\n    k3_OmegaVec Ω φ = ![0, Ω * Real.cos φ, Ω * Real.sin φ] := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_omega_vec_2_19 (Ω φ : ℝ) :\n    k3_OmegaVec Ω φ = ![0, Ω * Real.cos φ, Ω * Real.sin φ]",
+            "description": "Theorem signature for k3_omega_vec_2_19"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.20a",
+      "title": "x-component of du/dt + 2 Omega x u",
+      "summary": "Lean formalization of (2.20a): x-component of du/dt + 2 Omega x u.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.20a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem acceleration_component_x_2_20a.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.20a)",
+            "resultExpression": "Lean theorem acceleration_component_x_2_20a",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "x-component of du/dt + 2 Omega x u",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "acceleration_component_x_2_20a",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem acceleration_component_x_2_20a (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 0 =\n      deriv u t + 2 * Ω * Real.cos φ * w t - 2 * Ω * Real.sin φ * v t :=\n  k3_eq029_comp_x_2_20a Ω φ u v w t",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "u",
+          "v",
+          "w",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem acceleration_component_x_2_20a (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 0 =\n      deriv u t + 2 * Ω * Real.cos φ * w t - 2 * Ω * Real.sin φ * v t",
+            "description": "Theorem signature for acceleration_component_x_2_20a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Components are ordered (x,y,z)=(east,north,up), with j the y-axis and k the z-axis."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.20b",
+      "title": "y-component of du/dt + 2 Omega x u",
+      "summary": "Lean formalization of (2.20b): y-component of du/dt + 2 Omega x u.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.20b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem acceleration_component_y_2_20b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.20b)",
+            "resultExpression": "Lean theorem acceleration_component_y_2_20b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "y-component of du/dt + 2 Omega x u",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "acceleration_component_y_2_20b",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem acceleration_component_y_2_20b (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 1 =\n      deriv v t + 2 * Ω * Real.sin φ * u t :=\n  k3_eq029_comp_y_2_20b Ω φ u v w t",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "u",
+          "v",
+          "w",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem acceleration_component_y_2_20b (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 1 =\n      deriv v t + 2 * Ω * Real.sin φ * u t",
+            "description": "Theorem signature for acceleration_component_y_2_20b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Components are ordered (x,y,z)=(east,north,up), with j the y-axis and k the z-axis."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.20c",
+      "title": "z-component of du/dt + 2 Omega x u",
+      "summary": "Lean formalization of (2.20c): z-component of du/dt + 2 Omega x u.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.20c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem acceleration_component_z_2_20c.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.20c)",
+            "resultExpression": "Lean theorem acceleration_component_z_2_20c",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "z-component of du/dt + 2 Omega x u",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "acceleration_component_z_2_20c",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem acceleration_component_z_2_20c (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 2 =\n      deriv w t - 2 * Ω * Real.cos φ * u t :=\n  k3_eq029_comp_z_2_20c Ω φ u v w t",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "u",
+          "v",
+          "w",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem acceleration_component_z_2_20c (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    (k3_eq029 Ω φ u v w t) 2 =\n      deriv w t - 2 * Ω * Real.cos φ * u t",
+            "description": "Theorem signature for acceleration_component_z_2_20c"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Components are ordered (x,y,z)=(east,north,up), with j the y-axis and k the z-axis."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.21",
+      "title": "Definition of the Coriolis parameter f",
+      "summary": "Lean formalization of (2.21): Definition of the Coriolis parameter f.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_f_coriolis_2_21.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.21)",
+            "resultExpression": "Lean theorem k3_f_coriolis_2_21",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Definition of the Coriolis parameter f",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_f_coriolis_2_21",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_f_coriolis_2_21 (Ω φ : ℝ) :\n    k3_fCoriolis Ω φ = 2 * Ω * Real.sin φ := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_f_coriolis_2_21 (Ω φ : ℝ) :\n    k3_fCoriolis Ω φ = 2 * Ω * Real.sin φ",
+            "description": "Theorem signature for k3_f_coriolis_2_21"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.22",
+      "title": "Definition of the reciprocal Coriolis parameter f_star",
+      "summary": "Lean formalization of (2.22): Definition of the reciprocal Coriolis parameter f_star.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_f_star_2_22.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.22)",
+            "resultExpression": "Lean theorem k3_f_star_2_22",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Definition of the reciprocal Coriolis parameter f_star",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_f_star_2_22",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_f_star_2_22 (Ω φ : ℝ) :\n    k3_fStar Ω φ = 2 * Ω * Real.cos φ := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_f_star_2_22 (Ω φ : ℝ) :\n    k3_fStar Ω φ = 2 * Ω * Real.cos φ",
+            "description": "Theorem signature for k3_f_star_2_22"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.23a",
+      "title": "Unforced horizontal momentum equation: u-component",
+      "summary": "Lean formalization of (2.23a): Unforced horizontal momentum equation: u-component.",
+      "category": "differential_or_integral_equation",
+      "sourceEquationNumbers": [
+        "2.23a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_horizontal_momentum_x_2_23a.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.23a)",
+            "resultExpression": "Lean theorem k3_horizontal_momentum_x_2_23a",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unforced horizontal momentum equation: u-component",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_horizontal_momentum_x_2_23a",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_horizontal_momentum_x_2_23a (u v w : ℝ → ℝ) (Ω φ t : ℝ)\n    (hw : w t = 0) (hx : (k3_eq029 Ω φ u v w t) 0 = 0) :\n    deriv u t - k3_fCoriolis Ω φ * v t = 0 := by\n  rw [k3_eq029_comp_x_2_20a] at hx\n  rw [k3_fCoriolis]\n  rw [hw] at hx\n  ring_nf at hx ⊢\n  exact hx",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "w",
+          "Ω",
+          "φ",
+          "t",
+          "hw",
+          "hx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_horizontal_momentum_x_2_23a (u v w : ℝ → ℝ) (Ω φ t : ℝ)\n    (hw : w t = 0) (hx : (k3_eq029 Ω φ u v w t) 0 = 0) :\n    deriv u t - k3_fCoriolis Ω φ * v t = 0",
+            "description": "Theorem signature for k3_horizontal_momentum_x_2_23a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Derived from the x-component (2.20a) under w(t)=0 and vanishing x-component of the total acceleration expression."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "2.23b",
+      "title": "Unforced horizontal momentum equation: v-component",
+      "summary": "Lean formalization of (2.23b): Unforced horizontal momentum equation: v-component.",
+      "category": "differential_or_integral_equation",
+      "sourceEquationNumbers": [
+        "2.23b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_horizontal_momentum_y_2_23b.",
+        "steps": [
+          {
+            "previousExpression": "Displayed equation (2.23b)",
+            "resultExpression": "Lean theorem k3_horizontal_momentum_y_2_23b",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unforced horizontal momentum equation: v-component",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_horizontal_momentum_y_2_23b",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_horizontal_momentum_y_2_23b (u v w : ℝ → ℝ) (Ω φ t : ℝ)\n    (hy : (k3_eq029 Ω φ u v w t) 1 = 0) :\n    deriv v t + k3_fCoriolis Ω φ * u t = 0 := by\n  rw [k3_eq029_comp_y_2_20b] at hy\n  rw [k3_fCoriolis]\n  ring_nf at hy ⊢\n  exact hy",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "w",
+          "Ω",
+          "φ",
+          "t",
+          "hy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_horizontal_momentum_y_2_23b (u v w : ℝ → ℝ) (Ω φ t : ℝ)\n    (hy : (k3_eq029 Ω φ u v w t) 1 = 0) :\n    deriv v t + k3_fCoriolis Ω φ * u t = 0",
+            "description": "Theorem signature for k3_horizontal_momentum_y_2_23b"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Derived from the y-component (2.20b) under the vanishing y-component hypothesis; no w=0 hypothesis is needed for this component."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "title": "Unnumbered: absolute velocity in the inertial 2D basis",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: absolute velocity in the inertial 2D basis.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem absolute_velocity_inertial_definition_2.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem absolute_velocity_inertial_definition_2",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: absolute velocity in the inertial 2D basis",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "absolute_velocity_inertial_definition_2",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem absolute_velocity_inertial_definition_2 (X Y : ℝ → ℝ) (t : ℝ) :\n    k2_absoluteVelocityInertial2 X Y t = deriv X t • axisI2 + deriv Y t • axisJ2 := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_velocity_inertial_definition_2 (X Y : ℝ → ℝ) (t : ℝ) :\n    k2_absoluteVelocityInertial2 X Y t = deriv X t • axisI2 + deriv Y t • axisJ2",
+            "description": "Theorem signature for absolute_velocity_inertial_definition_2"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq010"
+    },
+    {
+      "title": "Unnumbered: relative acceleration component chain",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: relative acceleration component chain.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem relative_acceleration_chain_2.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem relative_acceleration_chain_2",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: relative acceleration component chain",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "relative_acceleration_chain_2",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem relative_acceleration_chain_2 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_relativeAccelVec2 (rotatingXf X Y Ω) (rotatingYf X Y Ω) Ω t =\n        deriv (fun τ => k2_u X Y Ω τ) t • rotatingE1 Ω t\n          + deriv (fun τ => k2_v X Y Ω τ) t • rotatingE2 Ω t ∧\n      deriv (fun τ => k2_u X Y Ω τ) t • rotatingE1 Ω t\n          + deriv (fun τ => k2_v X Y Ω τ) t • rotatingE2 Ω t =\n        k2_a X Y Ω t • rotatingE1 Ω t + k2_b X Y Ω t • rotatingE2 Ω t := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem relative_acceleration_chain_2 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_relativeAccelVec2 (rotatingXf X Y Ω) (rotatingYf X Y Ω) Ω t =\n        deriv (fun τ => k2_u X Y Ω τ) t • rotatingE1 Ω t\n          + deriv (fun τ => k2_v X Y Ω τ) t • rotatingE2 Ω t ∧\n      deriv (fun τ => k2_u X Y Ω τ) t • rotatingE1 Ω t\n          + deriv (fun τ => k2_v X Y Ω τ) t • rotatingE2 Ω t =\n        k2_a X Y Ω t • rotatingE1 Ω t + k2_b X Y Ω t • rotatingE2 Ω t",
+            "description": "Theorem signature for relative_acceleration_chain_2"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq015"
+    },
+    {
+      "title": "Unnumbered: absolute acceleration component chain",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: absolute acceleration component chain.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem absolute_acceleration_chain_2.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem absolute_acceleration_chain_2",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: absolute acceleration component chain",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "absolute_acceleration_chain_2",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem absolute_acceleration_chain_2 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_absoluteAccelInertial2 X Y t =\n        rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE1 Ω t\n          + rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE2 Ω t ∧\n      rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE1 Ω t\n          + rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE2 Ω t =\n        k2_absoluteAccelRotating2 X Y Ω t := by\n  constructor\n  · simpa [k2_absoluteAccelInertial2] using\n      absolute_velocity_2_6 (deriv (deriv X) t) (deriv (deriv Y) t) Ω t\n  · simp [k2_absoluteAccelRotating2, k2_A, k2_B]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_acceleration_chain_2 (X Y : ℝ → ℝ) (Ω t : ℝ) :\n    k2_absoluteAccelInertial2 X Y t =\n        rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE1 Ω t\n          + rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE2 Ω t ∧\n      rotatingX (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE1 Ω t\n          + rotatingY (deriv (deriv X) t) (deriv (deriv Y) t) Ω t • rotatingE2 Ω t =\n        k2_absoluteAccelRotating2 X Y Ω t",
+            "description": "Theorem signature for absolute_acceleration_chain_2"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq016"
+    },
+    {
+      "title": "Unnumbered: relative and absolute acceleration conversion",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: relative and absolute acceleration conversion.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem relative_acceleration_conversion_2.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem relative_acceleration_conversion_2",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: relative and absolute acceleration conversion",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "relative_acceleration_conversion_2",
+        "imports": [
+          "2.1a",
+          "2.8a",
+          "2.8b"
+        ],
+        "definitionsCode": "open Filter\nopen scoped Topology",
+        "declarationCode": "theorem relative_acceleration_conversion_2 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    k2_a X Y Ω t = k2_A X Y Ω t + 2 * Ω * k2_V X Y Ω t - Ω ^ 2 * k2_x X Y Ω t ∧\n    k2_b X Y Ω t = k2_B X Y Ω t - 2 * Ω * k2_U X Y Ω t - Ω ^ 2 * k2_y X Y Ω t := by\n  exact ⟨k2_accel_2_8_a X Y Ω t hX hY hDX hDY, k2_accel_2_8_b X Y Ω t hX hY hDX hDY⟩",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "Ω",
+          "t",
+          "hX",
+          "hY",
+          "hDX",
+          "hDY"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem relative_acceleration_conversion_2 (X Y : ℝ → ℝ) (Ω t : ℝ)\n    (hX : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ X τ)\n    (hY : ∀ᶠ τ in 𝓝 t, DifferentiableAt ℝ Y τ)\n    (hDX : DifferentiableAt ℝ (deriv X) t)\n    (hDY : DifferentiableAt ℝ (deriv Y) t) :\n    k2_a X Y Ω t = k2_A X Y Ω t + 2 * Ω * k2_V X Y Ω t - Ω ^ 2 * k2_x X Y Ω t ∧\n    k2_b X Y Ω t = k2_B X Y Ω t - 2 * Ω * k2_U X Y Ω t - Ω ^ 2 * k2_y X Y Ω t",
+            "description": "Theorem signature for relative_acceleration_conversion_2"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proved under the same local differentiability assumptions as (2.8); the symbols have the meanings fixed by the shared model (a,A,V,x and b,B,U,y)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq017"
+    },
+    {
+      "title": "Unnumbered: rotation vector along k",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: rotation vector along k.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_omega_k_vec_eq.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem k3_omega_k_vec_eq",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: rotation vector along k",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_omega_k_vec_eq",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_omega_k_vec_eq (Ω : ℝ) :\n    k3_OmegaKVec Ω = ![0, 0, Ω] := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_omega_k_vec_eq (Ω : ℝ) :\n    k3_OmegaKVec Ω = ![0, 0, Ω]",
+            "description": "Theorem signature for k3_omega_k_vec_eq"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq019"
+    },
+    {
+      "title": "Unnumbered: absolute velocity transformation in 3D",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: absolute velocity transformation in 3D.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem absolute_velocity_3d_2_19.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem absolute_velocity_3d_2_19",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: absolute velocity transformation in 3D",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "absolute_velocity_3d_2_19",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem absolute_velocity_3d_2_19 (Ω φ : ℝ) (u r : k3_Vec3) :\n    k3_absoluteVelocityVec (k3_OmegaVec Ω φ) u r =\n      u + crossProduct (k3_OmegaVec Ω φ) r := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "u",
+          "r"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_velocity_3d_2_19 (Ω φ : ℝ) (u r : k3_Vec3) :\n    k3_absoluteVelocityVec (k3_OmegaVec Ω φ) u r =\n      u + crossProduct (k3_OmegaVec Ω φ) r",
+            "description": "Theorem signature for absolute_velocity_3d_2_19"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq020"
+    },
+    {
+      "title": "Unnumbered: rotating-frame derivative operator d/dt + Omega x",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: rotating-frame derivative operator d/dt + Omega x.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem rotating_derivative_OmegaVec_apply.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem rotating_derivative_OmegaVec_apply",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: rotating-frame derivative operator d/dt + Omega x",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "rotating_derivative_OmegaVec_apply",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem rotating_derivative_OmegaVec_apply (Ω φ : ℝ) (f : ℝ → k3_Vec3) (t : ℝ) :\n    k3_rotatingDerivative (k3_OmegaVec Ω φ) f t =\n      deriv f t + crossProduct (k3_OmegaVec Ω φ) (f t) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "f",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rotating_derivative_OmegaVec_apply (Ω φ : ℝ) (f : ℝ → k3_Vec3) (t : ℝ) :\n    k3_rotatingDerivative (k3_OmegaVec Ω φ) f t =\n      deriv f t + crossProduct (k3_OmegaVec Ω φ) (f t)",
+            "description": "Theorem signature for rotating_derivative_OmegaVec_apply"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq022"
+    },
+    {
+      "title": "Unnumbered: rotating-frame acceleration expression du/dt + 2 Omega x u",
+      "summary": "Lean formalization of unnumbered formula : Unnumbered: rotating-frame acceleration expression du/dt + 2 Omega x u.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Formalize the displayed equation as the Lean theorem k3_eq029_eq_deriv_plus_two_cross.",
+        "steps": [
+          {
+            "previousExpression": "Unnumbered display ",
+            "resultExpression": "Lean theorem k3_eq029_eq_deriv_plus_two_cross",
+            "operation": "Encode in the real-valued kinematic model and prove in Lean 4/Mathlib.",
+            "explanation": "Unnumbered: rotating-frame acceleration expression du/dt + 2 Omega x u",
+            "validity": "The Lean proof is checked by the kernel; semantic limitations are listed separately.",
+            "provenance": "reconstructed"
+          }
+        ]
+      },
+      "lean": {
+        "theoremName": "k3_eq029_eq_deriv_plus_two_cross",
+        "imports": [
+          "2.1a"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem k3_eq029_eq_deriv_plus_two_cross (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    k3_eq029 Ω φ u v w t =\n      k3_derivVelocityVec u v w t +\n        2 • crossProduct (k3_OmegaVec Ω φ) (k3_velocityVec u v w t) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "u",
+          "v",
+          "w",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem k3_eq029_eq_deriv_plus_two_cross (Ω φ : ℝ) (u v w : ℝ → ℝ) (t : ℝ) :\n    k3_eq029 Ω φ u v w t =\n      k3_derivVelocityVec u v w t +\n        2 • crossProduct (k3_OmegaVec Ω φ) (k3_velocityVec u v w t)",
+            "description": "Theorem signature for k3_eq029_eq_deriv_plus_two_cross"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq029"
     }
   ],
   "annotations": [

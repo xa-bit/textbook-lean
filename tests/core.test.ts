@@ -11,6 +11,8 @@ import {
 } from "../src/core/source.js";
 import { adaptLatexSource, adaptPlainTextSource } from "../src/core/adapters.js";
 import { representationBinderName, theoremBinderNames } from "../src/core/semantic.js";
+import { FormalizationFileSchema } from "../src/core/specs.js";
+import { equationModuleSegment } from "../src/core/lean-codegen.js";
 import { extractAxiomNames, findProofPlaceholders } from "../src/core/verification.js";
 
 describe("source structure", () => {
@@ -195,6 +197,34 @@ describe("LaTeX and plain-text adapters preserve line counts", () => {
     expect(adapted).toContain("# A Tiny Chapter");
     expect(adapted).toContain("## 1.1 Algebra");
     expect(adapted).toContain("$$x = y + 1$$");
+  });
+});
+
+describe("unnumbered formalization support", () => {
+  it("gives different unnumbered equations distinct Lean module names", () => {
+    const a = equationModuleSegment(null, "book_gfd_ce60786f-ch02-eq010");
+    const b = equationModuleSegment(null, "book_gfd_ce60786f-ch02-eq015");
+    expect(a).not.toBe(b);
+    expect(a).toMatch(/^Eq_[A-Za-z0-9_]+$/);
+  });
+
+  it("accepts equationId-only fixtures but not fixtures with no target", () => {
+    const fixture = {
+      title: "Unnumbered test",
+      category: "definition",
+      derivation: {
+        steps: [{
+          previousExpression: "display",
+          resultExpression: "Lean theorem demo",
+          operation: "formalize",
+          provenance: "explicit",
+        }],
+      },
+      lean: { theoremName: "demo", declarationCode: "theorem demo : True := by trivial" },
+      semantic: {},
+    };
+    expect(FormalizationFileSchema.safeParse({ formalizations: [{ ...fixture, equationId: "eq-1" }] }).success).toBe(true);
+    expect(FormalizationFileSchema.safeParse({ formalizations: [fixture] }).success).toBe(false);
   });
 });
 

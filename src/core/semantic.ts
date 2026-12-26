@@ -361,13 +361,17 @@ function ruleAudit(input: {
     findings.push("A physical model equation was treated as a mathematical theorem without an explicit model-assumption flag.");
   }
 
-  const sourceLinked = input.equationNumber !== null &&
-    declaration.sourceEquationNumbers.includes(input.equationNumber) &&
+  const targetLinked = input.equationNumber !== null
+    ? declaration.sourceEquationNumbers.includes(input.equationNumber)
+    : declaration.equationId === input.equationId;
+  const sourceLinked = targetLinked &&
     verification.kernelVerified &&
     verification.theoremPresent;
   checks.target_matches_referenced_source_expression = sourceLinked && patternsPresent;
   if (!sourceLinked) {
-    findings.push("The Lean declaration is not traceably linked to the target equation number in the database.");
+    findings.push(input.equationNumber !== null
+      ? "The Lean declaration is not traceably linked to the target equation number in the database."
+      : "The Lean declaration is not traceably linked to the target unnumbered equation in the database.");
   }
 
   const allFalse = Object.values(checks).some((value) => value === false);

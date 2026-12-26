@@ -63,7 +63,7 @@ export function equationModuleSegment(equationNumber: string | null, fallback: s
     const sanitized = equationNumber.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
     if (sanitized) return `Eq_${sanitized}`;
   }
-  return `Eq_${portableId(fallback, 24).replace(/-/g, "_")}`;
+  return `Eq_${portableId(fallback, 24).replace(/-/g, "_")}_${sha256(fallback).slice(0, 8)}`;
 }
 
 export function moduleForEquation(

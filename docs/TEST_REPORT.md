@@ -1,6 +1,6 @@
 # Test report
 
-- **Date:** 2026-12-20 (Europe/Rome)
+- **Date:** 2026-12-26 (Europe/Rome)
 - **Host:** macOS 26.6, arm64
 - **Working directory:** `/Users/xsc/d/git project/textbook-lean`
 - **Node.js:** v24.21.0; **npm:** 11.19.0
@@ -62,7 +62,7 @@ Books.Basic build exit code: 0
 The main web build output ended with:
 
 ```text
-✓ built in 543ms
+✓ built in 536ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (14 tests) 12ms
- ✓ tests/mini.e2e.test.ts (9 tests) 44290ms
+ ✓ tests/core.test.ts (16 tests) 14ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 43311ms
 
  Test Files  2 passed (2)
-      Tests  23 passed (23)
-   Duration  44.81s
+      Tests  25 passed (25)
+   Duration  43.78s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -96,7 +96,7 @@ Actual result:
 8. **Incomplete source derivation** — (1.8) the source omits intermediate algebra; the two expansion steps are explicitly recorded as `reconstructed` and backed by named Lean helper lemmas rather than claimed to be source-explicit.
 9. **Compiles but semantically wrong** — (1.9) source states `sin²x + cos²x = 1` for every real `x`; the Lean theorem adds a hidden hypothesis `x = 0`. It compiled and is recorded as **kernel-verified**, but the semantic rule audit returned **changes_requested**, with the hidden binder and missing source-shaped statement recorded. A human semantic acceptance attempt was also refused by the test.
 
-The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun, the extraction of display equations into the surrounding source context (including its boundary guard), and that labels inside LaTeX array environments leave each recovered formula balanced and KaTeX-renderable.
+The mini-book's equations, symbols, assumptions, steps, source lines, and Lean results are verified through the same pipeline used by the GFD sample. The unit suite additionally checks Unicode Lean binder names (for example `hΩ`), the rule-audit inputs that exposed the need for the 2.13/2.14 semantic rerun, the extraction of display equations into the surrounding source context (including its boundary guard), that labels inside LaTeX array environments leave each recovered formula balanced and KaTeX-renderable, that unnumbered equations get distinct Lean module names, and that equationId-only formalization fixtures are accepted while fixtures with no target are rejected.
 
 ## 4. GFD sample run
 
@@ -113,7 +113,7 @@ Result:
   "bookId": "book_gfd_ce60786f",
   "status": "completed",
   "taskCounts": {
-    "succeeded": 19
+    "succeeded": 112
   }
 }
 ```
@@ -124,34 +124,28 @@ The selection was sections **2.1, 2.3, 2.5, 3.1, and 3.3** of the user-supplied 
 ce60786fc8ec7a558fdb47bcbfd1bd5e5c13389c2bb948421d7331e67925fdae
 ```
 
-Final counts from the sample database and `overview.md`:
+Final counts from the sample database and `overview.md` after the chapter-2 completeness follow-up (§12):
 
 | Measure | Count |
 |---|---:|
 | Extracted equations | 41 |
-| Reconstructed derivations | 5 |
-| Kernel-verified theorems | 5 |
+| Reconstructed derivations | 36 |
+| Kernel-verified theorems | 36 |
 | Semantically reviewed equations | 0 |
-| Semantic review pending (rule audit passed; independent review pending) | 2 |
+| Semantic review pending (rule audit passed; independent review pending) | 33 |
 | Semantic changes requested (known fidelity gaps) | 3 |
 | Physical/model equations | 2 |
-| Extracted but not formalized (including unselected non-target equations) | 34 |
-| Workflow tasks succeeded | 19 |
+| Extracted but not formalized (outside the requested chapter-2 targets) | 3 |
+| Workflow tasks succeeded | 112 |
 | Workflow tasks failed | 0 |
 
-Coverage is explicitly **partial-book**. The ledger reports 41 equations in the selected scope and does not pretend that unselected sections were processed.
+Coverage is explicitly **partial-book**. The ledger reports 41 equations in the selected scope and does not pretend that unselected sections were processed. Of these, all 36 in-scope chapter-2 targets (28 numbered 2.* equations plus 8 unnumbered equations) now have kernel-verified Lean declarations.
 
-A later command was run after the Unicode binder-name bug in the rule audit was fixed and the audit version was bumped to `semantic-rule-audit-v2`:
-
-```bash
-npm run cli -- resume --book-id book_gfd_ce60786f
-```
-
-It completed with all 19 tasks succeeded; compile tasks were reused and semantic audit tasks were re-run by their changed content/version key. This produced the final semantic states in the committed snapshot.
+The latest full sample run was the `--no-cache` chapter-2 follow-up; it superseded the earlier `resume` milestones and produced 112 successful tasks. The historical run details in §5 and the earlier follow-up sections are retained as provenance for those milestones.
 
 ## 5. GFD Lean verification evidence
 
-Actual latest verification records (from `samples/gfd/workspace/database/textbook-lean.sqlite`) after the final run:
+The table below records the original five formalizations, retained as the historical §5 milestone. The §12 follow-up expanded the verified inventory to all 36 in-scope targets; the complete current inventory is in §12. The original five records are:
 
 | Target | Theorem | Command | Exit code | Lean | Mathlib | Placeholders | Custom axioms | Kernel verified |
 |---|---|---|---:|---|---|---|---|---|
@@ -161,7 +155,7 @@ Actual latest verification records (from `samples/gfd/workspace/database/textboo
 | (2.13b) | `trajectory_y_deriv` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_13b` | 0 | 4.37.1 | v4.37.1 | none | none | true |
 | (2.14) | `inertial_trajectory_circle` | `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter02.Eq_2_14` | 0 | 4.37.1 | v4.37.1 | none | none | true |
 
-Axiom reports for these theorems list only Mathlib foundations (`propext`, `Classical.choice`, `Quot.sound`), with no project-specific axioms. The generated modules were also built through the package root:
+Axiom reports for all 36 kernel-verified theorems list only Mathlib foundations (`propext`, `Classical.choice`, `Quot.sound`), with no project-specific axioms. The generated modules were also built through the package root:
 
 ```bash
 cd lean
@@ -171,7 +165,7 @@ lake build
 Result:
 
 ```text
-Build completed successfully (18461 jobs).
+Build completed successfully (18523 jobs).
 ```
 
 The command-line toolchain emitted advisory warnings suggesting Lean's optional module-system syntax for files importing Mathlib. These warnings did not affect exit status or verification; they are visible in the raw build output.
@@ -187,7 +181,7 @@ The semantic rule-audit records for the GFD sample make the remaining gaps concr
 - **(3.1)** and **(3.6)**: Physical/model equations with `empirical_or_assumed` status; not counted as Lean-verified theorems.
 - No equation in the sample is marked `semantic_reviewed` or `human_approved`.
 
-These are actual records in the database and UI, not notes added to this report after the fact.
+For the additional 31 chapter-2 targets in §12, many entries encode definitions or algebraic identities rather than physical derivations; their limitations and the differentiability/component assumptions used by the deeper formulas are recorded in §12. These are actual records in the database and UI, not notes added to this report after the fact.
 
 ## 6. Local API and interface checks
 
@@ -339,9 +333,9 @@ The fix in `src/core/source.ts` now:
 - includes one further equation and its explanation when the next paragraph leads into that equation, preventing a mid-thought cutoff;
 - wraps display math as `$$...$$` so the existing `RichText` renderer displays it as KaTeX display math.
 
-After re-running the GFD sample with `--no-cache`, all 41 equations (41/41) have embedded display math in their stored source context, versus 0/41 before the change. The run still completed 19 tasks, with five `kernel_verified = 1`, `cache_hit = 0` verification rows. A snapshot comparison against the previous database found no changes across the 41 rows for category, formalization status, or semantic status. For (2.11), the context contains tagged display equations (2.11) and (2.12); for (2.12), it contains the tagged (2.12) equation.
+After re-running the GFD sample with `--no-cache`, all 41 equations (41/41) have embedded display math in their stored source context, versus 0/41 before the change. At that milestone, the run still completed 19 tasks, with five `kernel_verified = 1`, `cache_hit = 0` verification rows. A snapshot comparison against the previous database found no changes across the 41 rows for category, formalization status, or semantic status. For (2.11), the context contains tagged display equations (2.11) and (2.12); for (2.12), it contains the tagged (2.12) equation.
 
-Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the final test run is 23 passed (14 unit + 9 real Lean e2e).
+Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the test run at that milestone was 23 passed (14 unit + 9 real Lean e2e); the final follow-up count is 25 passed in §12.
 
 ## 11. KaTeX array-formula repair (follow-up)
 
@@ -357,13 +351,77 @@ After re-running the GFD sample with `--no-cache`:
 - Only the stored `raw`/`normalized` formulas for (2.6), (2.8a), and (2.8b) changed; all other formulas, and all 41 rows' category, formalization status, and semantic status, are unchanged.
 - A scan of all 41 stored raw formulas, all 41 normalized formulas, and every `$...$`/`$$...$$` part of every source context found **zero KaTeX errors**.
 - Headless Chrome confirmed `.katex-error` count 0 on the (2.6) and (2.8a) pages; the repaired formulas are pictured in `equation-2-6-zh.png` and `equation-2-8a-zh.png`.
-- The run again completed 19 tasks and five fresh Lean verifications (`kernel_verified = 1`, `cache_hit = 0`).
+- At that milestone, the run again completed 19 tasks and five fresh Lean verifications (`kernel_verified = 1`, `cache_hit = 0`).
 
-## 12. Reproducibility notes
+## 12. Full selected-scope chapter-2 verification (follow-up)
+
+The requested scope was the **currently selected** GFD sections only: 28 numbered `2.*` equations and 8 unnumbered display equations interspersed among them (36 targets). It was not a request to expand the selection to the rest of the chapter. The original five curated targets already had verified seeds; the remaining 31 targets had no formalization specification and could not be sent to Lean without one.
+
+Changes and results:
+
+- Added 31 curated formalization fixtures in `examples/gfd-formalizations.json`; the sample now has 36 formalization specs and 36 reconstructed derivations. All are labeled curated fixtures, not model output.
+- Added a shared kinematic foundation in the generated `Eq_2_1a` module: real 2D basis/coordinate definitions, derivative identities, and a 3D `Fin 3 → ℝ` cross-product model. Target modules import this foundation and keep short, traceable theorem declarations.
+- Added support for unnumbered formalization targets: fixtures accept an `equationId` instead of an `equationNumber`, derivation IDs remain unique, semantic rule-audit traceability uses the equation ID when a number is absent, and unnumbered Lean modules get a stable hash suffix. Without the suffix the previous 24-character fallback collapsed all eight unnumbered module names to the same module.
+- The final `npm run cli -- run --book examples/gfd-selection.json --no-cache` completed **112 successful workflow tasks, 0 failed**. All 36 latest verification records have exit code 0, `kernelVerified = true`, `cacheHit = false`, no proof placeholders, and no custom axioms. A full root `lake build` also succeeded (18523 jobs).
+- By category, the 36 in-scope targets are 18 `mathematical_derivation`, 11 `definition`, 4 `algebraic_identity`, and 3 `differential_or_integral_equation`.
+- Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. The five natural-language accounts and the five curated source-vs-Lean comparisons remain the original five; the 31 new targets do not acquire narrative claims.
+- The unit suite now has 16 tests (25 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The new unit cases cover unique unnumbered Lean module names and equationId-only fixture validation.
+
+### Limits of these kernel checks
+
+- Many newly verified targets are definitions or algebraic identity encodings (`definition`, `algebraic_identity`). Their Lean theorems are definitional or algebraic checks, not derivations of physical laws.
+- (2.8a), (2.8b), and the unnumbered acceleration conversion require local differentiability assumptions on X and Y and differentiability of their first derivatives. Those hypotheses are explicit in the Lean statements.
+- (2.23a) and (2.23b) are obtained from the (2.20) component expressions under the explicit hypotheses that the relevant total acceleration component vanishes; the x equation also requires `w t = 0`.
+- The (2.10) and unnumbered rotating-frame vector identities are algebraic formalizations using the local rotation vector. They do not independently prove the rotating-frame derivation from coordinate kinematics.
+- (2.11) is proved from the already verified (2.12) velocity solution. It verifies that the candidate satisfies the ODEs; it does not prove uniqueness or the general solution.
+- These checks do not constitute semantic approval; the semantic statuses above remain separate from kernel acceptance.
+
+### Inventory of the 36 in-scope kernel-verified targets
+
+| Target | Lean theorem | Category | Semantic state |
+|---|---|---|---|
+| (2.1a) | `basis_i_2_1a` | algebraic_identity | review pending |
+| (2.2a) | `inverse_basis_i_2_2a` | algebraic_identity | review pending |
+| (2.1b) | `basis_j_2_1b` | algebraic_identity | review pending |
+| (2.2b) | `inverse_basis_j_2_2b` | algebraic_identity | review pending |
+| (2.3a) | `coordinates_2_3` | mathematical_derivation | review pending |
+| (2.3b) | `coordinate_y_2_3b` | mathematical_derivation | review pending |
+| (2.4a) | `coordinate_x_deriv_2_4a` | mathematical_derivation | review pending |
+| (2.4b) | `coordinate_y_deriv_2_4b` | mathematical_derivation | review pending |
+| (2.5) | `k2_relative_velocity_2_5` | definition | review pending |
+| unnumbered, line 1545 | `absolute_velocity_inertial_definition_2` | definition | review pending |
+| (2.6) | `k2_absolute_velocity_2_6` | mathematical_derivation | review pending |
+| (2.7) | `k2_velocity_relations_2_7` | mathematical_derivation | review pending |
+| (2.8a) | `second_deriv_x_2_8a` | mathematical_derivation | review pending |
+| (2.8b) | `second_deriv_y_2_8b` | mathematical_derivation | review pending |
+| unnumbered, line 1571 | `relative_acceleration_chain_2` | definition | review pending |
+| unnumbered, line 1575 | `absolute_acceleration_chain_2` | definition | review pending |
+| unnumbered, line 1581 | `relative_acceleration_conversion_2` | mathematical_derivation | review pending |
+| (2.9) | `k2_accel_inversion_2_9` | mathematical_derivation | review pending |
+| unnumbered, line 1595 | `k3_omega_k_vec_eq` | definition | review pending |
+| unnumbered, line 1601 | `absolute_velocity_3d_2_19` | definition | review pending |
+| (2.10) | `absolute_acceleration_2_10` | mathematical_derivation | review pending |
+| unnumbered, line 1611 | `rotating_derivative_OmegaVec_apply` | definition | review pending |
+| (2.11) | `velocity_system_2_11` | differential_or_integral_equation | review pending |
+| (2.12) | `inertial_solution_2_11` | mathematical_derivation | changes requested |
+| (2.13a) | `trajectory_x_deriv` | mathematical_derivation | changes requested |
+| (2.13b) | `trajectory_y_deriv` | mathematical_derivation | changes requested |
+| (2.14) | `inertial_trajectory_circle` | mathematical_derivation | review pending |
+| (2.19) | `k3_omega_vec_2_19` | definition | review pending |
+| unnumbered, line 1839 | `k3_eq029_eq_deriv_plus_two_cross` | definition | review pending |
+| (2.20a) | `acceleration_component_x_2_20a` | mathematical_derivation | review pending |
+| (2.20b) | `acceleration_component_y_2_20b` | mathematical_derivation | review pending |
+| (2.20c) | `acceleration_component_z_2_20c` | mathematical_derivation | review pending |
+| (2.21) | `k3_f_coriolis_2_21` | definition | review pending |
+| (2.22) | `k3_f_star_2_22` | definition | review pending |
+| (2.23a) | `k3_horizontal_momentum_x_2_23a` | differential_or_integral_equation | review pending |
+| (2.23b) | `k3_horizontal_momentum_y_2_23b` | differential_or_integral_equation | review pending |
+
+## 13. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
-- The formalizations, the five natural-language accounts, and the five source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
+- The 36 formalization specifications, the five natural-language accounts, and the five source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
-- The final GFD run used `--no-cache`; all five Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.
+- The final GFD run used `--no-cache`; all 36 Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.
 - A successful compile is intentionally not treated as semantic approval anywhere in the code or in this report.

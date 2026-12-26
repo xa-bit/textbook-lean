@@ -38,7 +38,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Pause/resume and failed-task retry | Implemented via CLI |
 | Semantic rule audit, model role, and human review records | Implemented; a rule audit never counts as semantic approval |
 | Local React/KaTeX control center | Implemented; English/Chinese interface with a header language switch |
-| Curated GFD sample with several verified derivations | See [the GFD sample report](samples/gfd/README.md) |
+| Curated GFD sample with 36 verified chapter-2 targets | See [the GFD sample report](samples/gfd/README.md) |
 | Portable mini-book regression tests, including a compiled-but-semantically-wrong theorem | Implemented |
 | Automatic LLM-driven first-draft formalization of arbitrary equations | **Not implemented yet**; see [Remaining work](#remaining-work) |
 | DOCX ingestion | **Not enabled**; fails with an explicit message |

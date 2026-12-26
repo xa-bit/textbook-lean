@@ -82,7 +82,8 @@ const SemanticFixtureSchema = z.object({
 });
 
 const FormalizationFixtureSchema = z.object({
-  equationNumber: z.string().min(1),
+  equationNumber: z.string().min(1).optional(),
+  equationId: z.string().min(1).optional(),
   title: z.string().min(1),
   summary: z.string().default(""),
   category: z.enum([
@@ -107,6 +108,13 @@ const FormalizationFixtureSchema = z.object({
   narrative: NarrativeContentSchema.optional(),
   comparison: EquationComparisonContentSchema.optional(),
   provisional: z.boolean().default(false),
+}).superRefine((fixture, ctx) => {
+  if (!fixture.equationNumber && !fixture.equationId) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: "A formalization fixture needs equationNumber or equationId." });
+  }
+  if (fixture.equationNumber && fixture.equationId) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Use either equationNumber or equationId, not both." });
+  }
 });
 
 const EquationAnnotationSchema = z.object({
@@ -464,15 +472,26 @@ export function applyFormalizationFile(
     }
 
     for (const fixture of file.formalizations) {
-      const target = equationByNumber(equations, fixture.equationNumber);
+      const fixtureKey = fixture.equationNumber ?? fixture.equationId ?? "unknown";
+      const target = fixture.equationNumber
+        ? equationByNumber(equations, fixture.equationNumber)
+        : equations.find((equation) => equation.id === fixture.equationId);
+      if (!target) {
+        throw new Error(`Formalization fixture targets unknown equation id '${fixture.equationId}'.`);
+      }
       const sourceNumbers = [...new Set([
         ...fixture.sourceEquationNumbers,
-        fixture.equationNumber,
+        ...(fixture.equationNumber ? [fixture.equationNumber] : []),
       ])];
       const sourceEquations = sourceNumbers.map((number) => equationByNumber(equations, number));
+      if (!sourceEquations.some((equation) => equation.id === target.id)) {
+        sourceEquations.push(target);
+      }
       const sourceIds = sourceEquations.map((equation) => equation.id);
       const dependencyDerivationIds = fixture.dependsOn.map(derivationIdFor);
-      const derivationId = derivationIdFor(fixture.equationNumber);
+      const derivationId = fixture.equationNumber
+        ? derivationIdFor(fixture.equationNumber)
+        : `${book.id}-derivation-${portableId(fixtureKey, 64)}`;
 
       const symbolIds: string[] = [];
       for (const symbolFixture of fixture.symbols) {
@@ -520,7 +539,7 @@ export function applyFormalizationFile(
       for (const key of declaredAdditional) {
         if (!recordedAdditional.has(key)) {
           throw new Error(
-            `Lean specification for (${fixture.equationNumber}) declares additional assumption '${key}' without recording it.`,
+            `Lean specification for (${fixtureKey}) declares additional assumption '${key}' without recording it.`,
           );
         }
       }
@@ -663,7 +682,7 @@ export function applyFormalizationFile(
         if (sourceEquation.id === target.id) continue;
         updateEquationLinks(db, sourceEquation, [], [], [target.id]);
       }
-      db.event("info", "formalization_spec_applied", `Applied derived formalization for (${fixture.equationNumber})`, {
+      db.event("info", "formalization_spec_applied", `Applied derived formalization for (${fixtureKey})`, {
         bookId: book.id,
         targetId: target.id,
         data: { derivationId, sourceFile, extendsSource },

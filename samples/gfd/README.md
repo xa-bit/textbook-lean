@@ -6,21 +6,21 @@ This directory is a snapshot of a real partial-book run on *Introduction to Geop
 - **Source SHA-256:** `ce60786fc8ec7a558fdb47bcbfd1bd5e5c13389c2bb948421d7331e67925fdae`
 - **Selection:** sections 2.1, 2.3, 2.5, 3.1, 3.3
 - **Extracted equations:** 41
-- **Reconstructed derivations:** 5
-- **Kernel-verified theorems:** 5
+- **Reconstructed derivations:** 36
+- **Kernel-verified theorems:** 36
 - **Semantically reviewed equations:** 0 (the rule audits are mechanical pre-audits; no independent model or human semantic approval was recorded)
-- **Semantic review pending:** 2
+- **Semantic review pending:** 33
 - **Semantic changes requested:** 3
 - **Physical/model equations:** 2
 - **Lean:** 4.37.1; **Mathlib:** v4.37.1
-- **Workflow tasks:** 19 succeeded, 0 failed
+- **Workflow tasks:** 112 succeeded, 0 failed
 - **Coverage flag:** **partial-book** — only the five selected sections are counted. The original source is not included in this snapshot.
 
 The source book itself remains outside the repository and under its own terms. The snapshot contains the extracted evidence for the selected sections and the generated formalizations.
 
 ## What was actually verified
 
-All five targets were compiled by the real Lean toolchain with `lake build`. Every recorded verification has exit code 0, no proof placeholders, no custom axioms, and actual Lean/Mathlib versions matching the pins.
+All **36 in-scope chapter-2 targets** — 28 numbered `2.*` equations and 8 unnumbered display equations — are compiled by the real Lean toolchain with `lake build`. Every recorded verification has exit code 0, no proof placeholders, no custom axioms, and actual Lean/Mathlib versions matching the pins. The table below highlights the original five targets that also carry curated narrative/comparison records; the additional 31 are listed in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §12. Unnumbered targets are addressed by their stable `equationId` (they keep no invented equation number).
 
 | Target | Lean theorem | Lean status | Semantic status | What the formal theorem establishes |
 |---|---|---|---|---|
@@ -30,19 +30,19 @@ All five targets were compiled by the real Lean toolchain with `lake build`. Eve
 | (2.13b) | `trajectory_y_deriv` | kernel verified | changes requested | The candidate y-trajectory differentiates back to v. **Uniqueness and the initial-time determination of y₀ are not formalized.** |
 | (2.14) | `inertial_trajectory_circle` | kernel verified | review pending (rule audit passed) | The algebraic circle relation obtained from the trajectory formulas, using sin² + cos² = 1 and the inferred assumption Ω ≠ 0. |
 
-The three `changes requested` rows are deliberate demonstrations of the project's central rule: **a theorem compiling in Lean is not evidence that it faithfully formalizes the textbook claim**. The provenance and user-facing review pages show the gap rather than hiding it.
+The three `changes requested` rows are deliberate demonstrations of the project's central rule: **a theorem compiling in Lean is not evidence that it faithfully formalizes the textbook claim**. The provenance and user-facing review pages show the gap rather than hiding it. Across the 36 verified targets, 33 remain at the mechanical `review_pending` state and none is marked `semantic_reviewed`: no independent model or human semantic approval was recorded.
 
 ## Source ↔ Lean comparison
 
-Before the narrative, each formula page shows a two-pane **Source ↔ Lean comparison** window. The left pane keeps the source formula, a source description, the source prerequisites, and the captured original context passage including its display equations. The passage is shown in full by default; longer contexts can be collapsed to four lines with a "收起"/"Show less" control. Context extraction keeps intervening display equations and stops at non-text boundaries; all 41 equations in this snapshot have display math in their stored context. Its curated descriptions and prerequisite lists make the source assumptions explicit; for the five verified targets these are recorded alongside the Lean side in `examples/gfd-formalizations.json`.
+Before the narrative, each formula page shows a two-pane **Source ↔ Lean comparison** window. The left pane keeps the source formula, a source description, the source prerequisites, and the captured original context passage including its display equations. The passage is shown in full by default; longer contexts can be collapsed to four lines with a "收起"/"Show less" control. Context extraction keeps intervening display equations and stops at non-text boundaries; all 41 equations in this snapshot have display math in their stored context. Its curated descriptions and prerequisite lists make the source assumptions explicit; the original five formalization fixtures also carry curated source-vs-Lean comparison records in `examples/gfd-formalizations.json`.
 
 One source transcription needs a marked correction: equation (2.3a) appears in the LaTeX extraction as `x = + X cos Ωt + Y sin Ωt`. The leading `+` is a transcription artifact. The left pane therefore labels the original as **Original (as written)**, shows it first, then displays the **Corrected formula** `x = X cos Ωt + Y sin Ωt` below it with the reason. Other formulas have no correction mark.
 
-The right pane shows the readable Lean formula and the assumptions Lean actually requires (all real parameters, the explicit `hΩ : Ω ≠ 0` for the trajectory theorems, definitions, and missing hypotheses such as no initial condition or general-solution claim). The right pane is populated only when the latest Lean kernel verification succeeded. For the other 36 catalogued equations, only the left source side is available and the right pane shows a gate. This is a human-review aid; it does not add semantic approval.
+The right pane shows the readable Lean formula and the assumptions Lean actually requires (all real parameters, the explicit `hΩ : Ω ≠ 0` for the trajectory theorems, definitions, and missing hypotheses such as no initial condition or general-solution claim). The right pane is populated only when the latest Lean kernel verification succeeded. It is populated for all 36 in-scope chapter-2 targets; for the remaining 5 catalogued equations (the 3.1/3.6 physical/model records and 3 extracted equations) only the left source side is available and the right pane shows a gate. This is a human-review aid; it does not add semantic approval.
 
 ## Natural-language exposition
 
-Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays the differences from the original source first, then the premises, derivation process, result, and conditions. The five verified targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`.
+Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays the differences from the original source first, then the premises, derivation process, result, and conditions. The original five targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`; the 31 additional verified targets have kernel-checked Lean statements but no curated narrative yet.
 
 The module is gated by the latest Lean kernel result: if an equation is unverified, the API withholds the narrative content and the UI shows a gate message instead. The source-difference section records the known fidelity gaps for (2.12), (2.13a), and (2.13b); it does not turn them into accepted theorems. No LLM provider was configured in this run, so no LLM retry/replacement for an unverified equation was executed or claimed. A future LLM replacement would have to produce a Lean-verified formalization and state its difference from the source before this card would show it.
 
@@ -50,7 +50,7 @@ The module is gated by the latest Lean kernel result: if an equation is unverifi
 
 - The **continuity equation (3.1)** is classified as a physical model equation and left at `empirical_or_assumed`. It is not counted as a proved theorem. Its record distinguishes mass conservation, the Cartesian/short-length-scale setting, and the inferred smoothness assumption.
 - The **linear seawater equation of state (3.6)** is classified as a physical/constitutive model at `empirical_or_assumed`. Its assumptions include incompressibility, linear dependence on temperature and salinity, small deviations from the reference state, and constant coefficients. It is not presented as an exact theorem.
-- The remaining extracted equations are preserved in the catalog with `extracted` status and are counted as not formalized. They were not silently discarded.
+- The remaining 3 equations stay at `extracted` status, and the 2 physical/model equations above stay `empirical_or_assumed`; they are preserved in the catalog and counted as not formalized, not silently discarded.
 - Unselected sections (2.2, 2.4, and the rest of the book) are present structurally but are outside the selected scope; the coverage ledger's whole-book row is flagged `partial_book_coverage`.
 
 ## Evidence in this snapshot
@@ -59,7 +59,7 @@ The module is gated by the latest Lean kernel result: if an equation is unverifi
 - [`workspace/books/book_gfd_ce60786f/overview.md`](workspace/books/book_gfd_ce60786f/overview.md) — generated overview with independent status counts.
 - [`workspace/books/book_gfd_ce60786f/reports/`](workspace/books/book_gfd_ce60786f/reports/) — final verification report, coverage ledger, workflow tasks, and summary. The source copy is intentionally omitted.
 - [`workspace/books/book_gfd_ce60786f/catalog/equations.json`](workspace/books/book_gfd_ce60786f/catalog/equations.json) — the 41-equation catalog.
-- [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the five derivations with atomic steps and provenance.
+- [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the 36 derivations with atomic steps and provenance.
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).

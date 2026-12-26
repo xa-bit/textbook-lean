@@ -146,7 +146,7 @@ theorem <name> <binders> : <source-shaped conclusion> := by
   <proof>
 ```
 
-Module names derive from the stable book, chapter, and equation IDs. The generated file is written both under the Lean project and the book workspace. The database stores the exact `fullSource` and all artifact locations. Builds are per-module Lake targets; upstream equation modules are real imports.
+Module names derive from the stable book, chapter, and equation IDs. Numbered targets use the equation number; unnumbered targets keep their `equationId` and receive a stable hash suffix so they never reuse a number or collide with a neighboring unnumbered module. Unnumbered fixtures target that stable ID instead of fabricating an `equationNumber`. The generated file is written both under the Lean project and the book workspace. The database stores the exact `fullSource` and all artifact locations. Builds are per-module Lake targets; upstream equation modules are real imports, and a shared foundation module can carry common definitions and lemmas.
 
 Curated fixtures and model-generated specifications share the same downstream schema. The provenance field distinguishes `curated_fixture` from `model_generated`.
 
