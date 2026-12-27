@@ -25,6 +25,23 @@ export const RejectedChainProposalSchema = z.object({
   reason: z.string().min(1),
 });
 
+export const ChainSequenceStepSchema = z.object({
+  targetEquationNumber: z.string().min(1),
+  outcome: z.enum(["root", "linked", "unlinked"]),
+  startsNewChain: z.boolean(),
+  parentEquationNumbers: z.array(z.string()),
+  rootRationale: z.string().optional(),
+  unresolved: z.array(z.string()).default([]),
+});
+
+export const ChainSequenceSchema = z.object({
+  mode: z.literal("ordered-chapter-chain"),
+  chapterNumber: z.string().min(1),
+  fromEquationNumber: z.string().optional(),
+  throughEquationNumber: z.string().min(1),
+  steps: z.array(ChainSequenceStepSchema),
+});
+
 export const ChainProposalFileSchema = z.object({
   schemaVersion: z.string().min(1),
   kind: z.literal("derivation-chain-llm-proposal"),
@@ -39,9 +56,11 @@ export const ChainProposalFileSchema = z.object({
   edges: z.array(ChainProposalEdgeSchema),
   rejectedCandidates: z.array(RejectedChainProposalSchema).optional().default([]),
   unresolved: z.array(z.string()).optional().default([]),
+  sequence: ChainSequenceSchema.optional(),
 });
 
 export type ChainProposalEdge = z.infer<typeof ChainProposalEdgeSchema>;
+export type ChainSequenceStep = z.infer<typeof ChainSequenceStepSchema>;
 export type ChainProposalFile = z.infer<typeof ChainProposalFileSchema>;
 
 export function loadChainProposalFile(filePath: string): ChainProposalFile {
@@ -120,8 +139,10 @@ export function applyChainProposalFile(options: ApplyChainProposalOptions): Appl
     }
     const source = sources[0]!;
     const target = targets[0]!;
-    if (source.id === target.id || source.lineStart >= target.lineStart) {
-      throw new Error(`Proposal edge ${index + 1}: ${edge.sourceEquationNumber} -> ${edge.targetEquationNumber} is not a backward source relation.`);
+    const sameBlockEarlier = source.lineStart === target.lineStart && source.id.localeCompare(target.id) < 0;
+    const backward = source.lineStart < target.lineStart || sameBlockEarlier;
+    if (source.id === target.id || !backward) {
+      throw new Error(`Proposal edge ${index + 1}: ${edge.sourceEquationNumber} -> ${edge.targetEquationNumber} is not an earlier source relation.`);
     }
     if (
       edge.evidenceLineStart < 1

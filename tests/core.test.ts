@@ -222,6 +222,33 @@ describe("LaTeX and plain-text adapters preserve line counts", () => {
   });
 });
 
+describe("ordered chapter-chain extraction through 2.4", () => {
+  it("records an ordered chain with one root and only earlier accepted parents", () => {
+    const raw = JSON.parse(fs.readFileSync(
+      new URL("../examples/gfd-chain-sequence-2-1-2-4.json", import.meta.url),
+      "utf8",
+    ));
+    const file = ChainProposalFileSchema.parse(raw);
+    const steps = file.sequence?.steps ?? [];
+    expect(steps.map((step) => step.targetEquationNumber)).toEqual([
+      "2.1a", "2.2a", "2.1b", "2.2b", "2.3a", "2.3b", "2.4a", "2.4b",
+    ]);
+    expect(steps.map((step) => step.outcome)).toEqual([
+      "root", "linked", "linked", "linked", "linked", "linked", "linked", "linked",
+    ]);
+    const rank = new Map(steps.map((step, index) => [step.targetEquationNumber, index]));
+    for (const step of steps) {
+      for (const parent of step.parentEquationNumbers) {
+        expect(rank.get(parent)).toBeLessThan(rank.get(step.targetEquationNumber)!);
+      }
+    }
+    for (const edge of file.edges) {
+      expect(rank.get(edge.sourceEquationNumber)).toBeLessThan(rank.get(edge.targetEquationNumber)!);
+    }
+    expect(file.edges).toHaveLength(12);
+  });
+});
+
 describe("default model role configuration", () => {
   it("uses models.default for unconfigured roles and lets an explicit role override it", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "textbook-lean-config-"));
@@ -358,9 +385,12 @@ describe("LLM-assisted candidate chain assembly", () => {
     })).toThrow(/quoted evidence was not found/);
   });
 
-  it("locates evidence before the target and accepts a fenced JSON model response", () => {
+  it("locates evidence through the target block and accepts a fenced JSON model response", () => {
     const lines = ["Repeated cue", "Repeated cue", "target equation"];
     expect(locateEvidenceLines(lines, "Repeated cue", 3)).toEqual({ lineStart: 2, lineEnd: 2 });
+    // The target and its parent can share one display block (e.g. 2.1a and 2.2a).
+    expect(locateEvidenceLines(["a first line", "shared parent and target"], "shared parent", 2))
+      .toEqual({ lineStart: 2, lineEnd: 2 });
     const response = parseChainExtractorResponse("```json\n" + JSON.stringify({
       targetEquationNumber: "2.8a",
       parents: [{

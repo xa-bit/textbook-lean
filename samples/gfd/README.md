@@ -14,7 +14,7 @@ This directory is a snapshot of a real partial-book run on *Introduction to Geop
 - **Physical/model equations:** 2
 - **Lean:** 4.37.1; **Mathlib:** v4.37.1
 - **Workflow tasks:** 112 succeeded, 0 failed
-- **Candidate source-derivation links (experimental, unverified):** 22 links over 13 target equations — 14 explicit citations, 6 recorded LLM-proposal edges, and 2 live DeepSeek-proposal edges; see below
+- **Candidate source-derivation links (experimental, unverified):** 30 links over 16 target equations — 14 explicit citations, 6 recorded LLM-proposal edges, and 10 live DeepSeek-proposal edges; see below
 - **Coverage flag:** **partial-book** — only the five selected sections are counted. The original source is not included in this snapshot.
 
 The source book itself remains outside the repository and under its own terms. The snapshot contains the extracted evidence for the selected sections and the generated formalizations.
@@ -62,7 +62,9 @@ The `2.1 → 2.3` steps are explicitly marked as reconstructed (the source state
 
 A live follow-up then returned to **(2.4)** as the target. With the default OpenCode Go `deepseek-v4.1-flash` model configured, two real calls produced [`examples/gfd-chain-live-2-4.json`](../../examples/gfd-chain-live-2-4.json). The model proposed four candidate edges: the direct differentiations `2.3a → 2.4a` and `2.3b → 2.4b`, plus `2.3b → 2.4a` (identifying the overbraced `Ωy`) and `2.3a → 2.4b` (the `−Ωx` substitution). It also recorded the missing product-rule expansion, the unstated time-independence of `Ω`, and the missing b-component algebra as unresolved items. Applying the file through `chain-apply` added two new cross-component edges and skipped two duplicates. The (2.4a) page now shows two candidate upstream paths, one from the x transformation and one from the y relation; these are complementary premises of the displayed formula, not two equivalent proofs. The full from-first-principles analysis is in [`docs/2.4-from-zero.md`](../../docs/2.4-from-zero.md).
 
-The final snapshot contains **22 candidate links over 13 target equations** in the `derivation_chain_candidates` table and [`chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json): 14 deterministic explicit-citation edges, 6 recorded LLM-proposal edges, and 2 live DeepSeek-proposal edges. All are still **unreviewed source candidates, not derived or Lean-checked steps**. The LLM is not used for the final formalization or for any kernel check; it does not alter a kernel-verification status or semantic-review state. The layers and their limits are documented in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13–15.
+An ordered chapter-2 run then processed the formulas in original source layout: 2.1a, 2.2a, 2.1b, 2.2b, 2.3a, 2.3b, 2.4a, 2.4b. At each step it exposed only already-accepted nodes to the model; a target had to choose an accepted parent or explicitly declare itself a new starting point. The result was one root (2.1a), seven linked steps, zero unlinked steps, and 12 proposed edges. Applying it added eight new edges and skipped four existing pairs. All eight formulas now have at least one candidate path from 2.1a. The exact ordered decisions are in [`examples/gfd-chain-sequence-2-1-2-4.json`](../../examples/gfd-chain-sequence-2-1-2-4.json).
+
+The final snapshot contains **30 candidate links over 16 target equations** in the `derivation_chain_candidates` table and [`chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json): 14 deterministic explicit-citation edges, 6 recorded LLM-proposal edges, and 10 live DeepSeek-proposal edges (2 from the earlier 2.4 run plus 8 from the ordered sequence). All are still **unreviewed source candidates, not derived or Lean-checked steps**. The LLM is not used for the final formalization or for any kernel check; it does not alter a kernel-verification status or semantic-review state. The layers and their limits are documented in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13–16.
 
 ## Other selected equations
 
@@ -78,10 +80,12 @@ The final snapshot contains **22 candidate links over 13 target equations** in t
 - [`workspace/books/book_gfd_ce60786f/reports/`](workspace/books/book_gfd_ce60786f/reports/) — final verification report, coverage ledger, workflow tasks, and summary. The source copy is intentionally omitted.
 - [`workspace/books/book_gfd_ce60786f/catalog/equations.json`](workspace/books/book_gfd_ce60786f/catalog/equations.json) — the 41-equation catalog.
 - [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the 36 derivations with atomic steps and provenance.
-- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 22 experimental, unverified candidate edges with their origins and evidence.
+- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 30 experimental, unverified candidate edges with their origins and evidence.
 - [`workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json`](workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json) — the recorded 2.8-proposal summary, rejected candidates, and unresolved notes.
 - [`workspace/books/book_gfd_ce60786f/chains/gfd-chain-live-2-4-applied.json`](workspace/books/book_gfd_ce60786f/chains/gfd-chain-live-2-4-applied.json) — the live 2.4 apply summary, including two duplicate skips and the model's unresolved notes.
 - [`examples/gfd-chain-live-2-4.json`](../../examples/gfd-chain-live-2-4.json) — the live DeepSeek proposal file, with `origin = llm_proposal`.
+- [`examples/gfd-chain-sequence-2-1-2-4.json`](../../examples/gfd-chain-sequence-2-1-2-4.json) — the ordered run with per-step outcome, accepted parents, unresolved notes, and its 12 candidate edges.
+- [`workspace/books/book_gfd_ce60786f/chains/gfd-chain-sequence-2-1-2-4-applied.json`](workspace/books/book_gfd_ce60786f/chains/gfd-chain-sequence-2-1-2-4-applied.json) — the ordered-sequence apply summary (8 inserted, 4 duplicate pairs skipped).
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).

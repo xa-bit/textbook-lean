@@ -8,6 +8,7 @@ import { checkLeanProject, inspectLeanEnvironment } from "./core/verification.js
 import type { BookRunInput } from "./core/ingest.js";
 import { SCHEMA_VERSION } from "./core/schemas.js";
 import { extractChainProposalsWithModel, readBookSourceLines } from "./core/chain-llm.js";
+import { extractOrderedChainSequenceWithModel } from "./core/chain-sequence.js";
 import { applyChainProposalFile, loadChainProposalFile } from "./core/chain-proposals.js";
 import { writeChainCandidateArtifact } from "./core/chain-artifacts.js";
 
@@ -77,6 +78,12 @@ Commands:
   chain-apply --book-id <book_id> --file chain-proposals.json
       Validate a proposal file against the current book and add its edges to
       the candidate graph without re-ingesting or rerunning Lean.
+
+  chain-sequence --book-id <book_id> --chapter 2 --through 2.4 \
+                 [--from 2.1] [--out chain-sequence.json]
+      Extract formulas in formula order, giving the model only the previously
+      accepted chain. Each target must link to that chain or declare itself a
+      new starting point. Writes an unverified sequence proposal file.
 
   lean-check
       Inspect the pinned Lean environment and build the Books.Basic bootstrap module.
@@ -185,6 +192,43 @@ async function main(): Promise<void> {
         out: outputPath,
         bookId,
         targets,
+        edges: proposalFile.edges.length,
+        unresolved: proposalFile.unresolved.length,
+        model: proposalFile.provenance.model,
+        promptVersion: proposalFile.provenance.promptVersion,
+      }, null, 2));
+      return;
+    }
+    if (args.command === "chain-sequence") {
+      const bookId = flagString(args.flags, "book-id");
+      const chapterNumber = flagString(args.flags, "chapter");
+      const throughEquationNumber = flagString(args.flags, "through");
+      const fromEquationNumber = flagString(args.flags, "from");
+      const out = flagString(args.flags, "out") ?? "chain-sequence.json";
+      if (!bookId) throw new Error("chain-sequence requires --book-id <book_id>.");
+      if (!chapterNumber) throw new Error("chain-sequence requires --chapter <number>.");
+      if (!throughEquationNumber) throw new Error("chain-sequence requires --through <equation number>.");
+      const proposalFile = await extractOrderedChainSequenceWithModel({
+        db,
+        config,
+        bookId,
+        chapterNumber,
+        fromEquationNumber,
+        throughEquationNumber,
+      });
+      const outputPath = path.resolve(out);
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, JSON.stringify(proposalFile, null, 2) + "\n");
+      const steps = proposalFile.sequence?.steps ?? [];
+      console.log(JSON.stringify({
+        out: outputPath,
+        bookId,
+        chapterNumber,
+        throughEquationNumber,
+        steps: steps.length,
+        linked: steps.filter((step) => step.outcome === "linked").length,
+        roots: steps.filter((step) => step.outcome === "root").length,
+        unlinked: steps.filter((step) => step.outcome === "unlinked").length,
         edges: proposalFile.edges.length,
         unresolved: proposalFile.unresolved.length,
         model: proposalFile.provenance.model,

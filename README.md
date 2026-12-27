@@ -28,7 +28,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Equation catalog that keeps unformalized equations | Implemented |
 | Scoped symbol and assumption registries | Implemented |
 | Atomic derivation reconstruction with explicit/reconstructed labels | Implemented |
-| Partial source-derived derivation-chain candidates | **Experimental**: deterministic explicit citations plus optional LLM-proposed parent edges; shows candidate paths with source evidence, not Lean-checked chain steps |
+| Partial source-derived derivation-chain candidates | **Experimental**: deterministic explicit citations plus optional LLM-proposed parent edges and ordered chapter-sequence extraction; shows candidate paths with source evidence, not Lean-checked chain steps |
 | Lean 4 + Mathlib Lake project and safe process execution | Implemented |
 | Actual build, placeholder scan, axiom inspection, version checks | Implemented |
 | Natural-language exposition of verified equations | Implemented; premises, derivation, result, conditions, and source-difference notes, gated by the latest Lean kernel result |
@@ -291,6 +291,8 @@ Set `OPENAI_API_KEY` in the environment (or `.env`); never put a key in the repo
 The experimental `chain_extractor` role proposes immediate source parents for a target equation from earlier catalogued equations and source context. Run `npm run cli -- chain-extract --book-id <id> --targets 2.8a,2.8b --out chain-proposals.json` to ask a configured provider for structured proposals. The command writes an unverified proposal file; attach it with `chainProposalsPath` in the book-run JSON. Validation checks that cited equations exist, point backward, and that every quoted evidence fragment occurs in the stated source lines. Recorded proposals can be used when no live provider is configured. The GFD sample uses a recorded six-edge proposal for the (2.8) pilot and a live two-call DeepSeek proposal for (2.4); their origins are `recorded_llm_proposal` and `llm_proposal`, respectively. [The 2.4 pilot note](docs/2.4-from-zero.md) records the actual run, unresolved assumptions, and from-first-principles analysis.
 
 The experimental `chain-apply` command validates a saved proposal file against an existing book and adds its candidates to the graph without re-ingesting or rerunning Lean. The live `2.4a,2.4b` proposal, its rejected/unresolved notes, and the from-first-principles derivation analysis are in [the 2.4 pilot note](docs/2.4-from-zero.md).
+
+`chain-sequence --book-id <id> --chapter 2 --through 2.4` is the ordered variant. It walks numbered equations in original source order and gives each target only previously accepted nodes, plus the accepted graph so far. A target must choose an accepted parent or declare itself a new starting point; an unlinked target is recorded and excluded from later candidate lists. The GFD pilot processed eight equations through (2.4) with one root, seven linked steps, zero unlinked steps, and 12 candidate edges; see [the supporting tests/report](docs/TEST_REPORT.md) §16. It remains candidate extraction, not Lean chain verification.
 
 **Important current boundary:** the system does not yet use a model to produce the *initial* derivation/formalization specification for an arbitrary equation. Initial specifications in the delivered workflow are curated or reviewed. A model can be configured for independent semantic review of an existing formal statement, and for proof repair. See [Remaining work](#remaining-work).
 
