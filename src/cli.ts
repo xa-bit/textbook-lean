@@ -11,6 +11,7 @@ import { extractChainProposalsWithModel, readBookSourceLines } from "./core/chai
 import { extractOrderedChainSequenceWithModel } from "./core/chain-sequence.js";
 import { applyChainProposalFile, loadChainProposalFile } from "./core/chain-proposals.js";
 import { writeChainCandidateArtifact } from "./core/chain-artifacts.js";
+import { verifyOrderedChainSequence } from "./core/chain-verification.js";
 
 try {
   if (fs.existsSync(".env")) process.loadEnvFile?.(".env");
@@ -84,6 +85,11 @@ Commands:
       Extract formulas in formula order, giving the model only the previously
       accepted chain. Each target must link to that chain or declare itself a
       new starting point. Writes an unverified sequence proposal file.
+
+  chain-verify --book-id <book_id> --sequence chain-sequence.json [--out report.json]
+      Check each extracted target against at least one candidate root-to-target
+      path whose equation nodes all have a latest kernel-verified Lean theorem.
+      This is node coverage, not a proof that the edge operations are implications.
 
   lean-check
       Inspect the pinned Lean environment and build the Books.Basic bootstrap module.
@@ -264,6 +270,27 @@ async function main(): Promise<void> {
         candidateCount,
         ...summary,
         summaryPath,
+      }, null, 2));
+      return;
+    }
+    if (args.command === "chain-verify") {
+      const bookId = flagString(args.flags, "book-id");
+      const sequencePathArg = flagString(args.flags, "sequence") ?? flagString(args.flags, "file");
+      if (!bookId) throw new Error("chain-verify requires --book-id <book_id>.");
+      if (!sequencePathArg) throw new Error("chain-verify requires --sequence <chain-sequence.json>.");
+      const sequencePath = path.resolve(sequencePathArg);
+      const sequenceFile = loadChainProposalFile(sequencePath);
+      const generatedAt = new Date().toISOString();
+      const report = verifyOrderedChainSequence({ db, bookId, sequenceFile, generatedAt });
+      const outputPath = path.resolve(flagString(args.flags, "out") ?? "chain-verification.json");
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, JSON.stringify(report, null, 2) + "\n");
+      console.log(JSON.stringify({
+        out: outputPath,
+        bookId,
+        ...report.totals,
+        verificationLevel: report.verificationLevel,
+        stepImplicationsVerified: report.stepImplicationsVerified,
       }, null, 2));
       return;
     }

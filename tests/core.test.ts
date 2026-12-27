@@ -31,6 +31,7 @@ import {
   locateEvidenceLines,
   parseChainExtractorResponse,
 } from "../src/core/chain-llm.js";
+import { findKernelVerifiedChainPath } from "../src/core/chain-verification.js";
 import {
   assembleDerivationChainPaths,
   type ChainCandidateLink,
@@ -321,6 +322,20 @@ describe("LLM-assisted candidate chain assembly", () => {
       makeLink("b", "1.2", "1.1", 2, 1),
     ];
     expect(assembleDerivationChainPaths(links, "1.2")).toEqual([]);
+  });
+
+  it("finds a root-to-target path only when every node is kernel-verified", () => {
+    const links = [
+      makeLink("a", "1.1", "1.2", 1, 2),
+      makeLink("b", "1.2", "1.4", 2, 4),
+      makeLink("c", "1.1", "1.3", 1, 3),
+      makeLink("d", "1.3", "1.4", 3, 4),
+    ];
+    const verifiedWithout3 = new Set(["1.1", "1.2", "1.4"]);
+    expect(findKernelVerifiedChainPath(links, "1.4", (id) => verifiedWithout3.has(id))?.map((edge) => edge.id))
+      .toEqual(["a", "b"]);
+    expect(findKernelVerifiedChainPath(links, "1.4", () => false)).toBeNull();
+    expect(findKernelVerifiedChainPath(links, "1.1", () => true)).toEqual([]);
   });
 
   it("validates literal evidence before inserting an LLM proposal edge", () => {

@@ -435,7 +435,7 @@ function mapChainCandidateRow(row: Record<string, unknown>): ChainCandidateLink 
   };
 }
 
-function loadDerivationChainLinks(db: TextbookDb, bookId: string): ChainCandidateLink[] {
+export function loadDerivationChainLinks(db: TextbookDb, bookId: string): ChainCandidateLink[] {
   return db.all<Record<string, unknown>>(
     `${CHAIN_CANDIDATE_SELECT}
      WHERE c.book_id = ?

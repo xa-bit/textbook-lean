@@ -62,7 +62,7 @@ Books.Basic build exit code: 0
 The main web build output ended with:
 
 ```text
-✓ built in 521ms
+✓ built in 520ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (24 tests) 17ms
- ✓ tests/mini.e2e.test.ts (9 tests) 44078ms
+ ✓ tests/core.test.ts (25 tests) 16ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 45306ms
 
  Test Files  2 passed (2)
-      Tests  33 passed (33)
-   Duration  44.55s
+      Tests  34 passed (34)
+   Duration  45.67s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -138,7 +138,7 @@ Final counts from the sample database and `overview.md` after the chapter-2 comp
 | Extracted but not formalized (outside the requested chapter-2 targets) | 3 |
 | Workflow tasks succeeded | 112 |
 | Workflow tasks failed | 0 |
-| Candidate source-derivation links (experimental, unverified; §13–16) | 30 (14 explicit + 6 recorded LLM + 10 live LLM; includes 8 new ordered-sequence links) |
+| Candidate source-derivation links (experimental, unverified; §13–17) | 55 (14 explicit + 6 recorded LLM + 35 live LLM; includes 25 new links from the full 2.* ordered run) |
 
 Coverage is explicitly **partial-book**. The ledger reports 41 equations in the selected scope and does not pretend that unselected sections were processed. Of these, all 36 in-scope chapter-2 targets (28 numbered 2.* equations plus 8 unnumbered equations) now have kernel-verified Lean declarations.
 
@@ -370,7 +370,7 @@ Changes and results:
 - The final `npm run cli -- run --book examples/gfd-selection.json --no-cache` completed **112 successful workflow tasks, 0 failed**. All 36 latest verification records have exit code 0, `kernelVerified = true`, `cacheHit = false`, no proof placeholders, and no custom axioms. A full root `lake build` also succeeded (18523 jobs).
 - By category, the 36 in-scope targets are 18 `mathematical_derivation`, 11 `definition`, 4 `algebraic_identity`, and 3 `differential_or_integral_equation`.
 - Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. All 36 targets now also have curated bilingual natural-language accounts and source-vs-Lean comparison records (31 of each added after the initial verification run), so a verified page is no longer empty above the proof: its premises, derivation, result, conditions, source difference, and Lean prerequisite summary are visible. These explanatory records do not alter the semantic states.
-- At the final state after the ordered extraction in §16, the unit suite has 24 tests (33 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The cases include unique unnumbered Lean module names, equationId-only fixture validation, explicit-reference candidate extraction, candidate-path assembly, cycle rejection, literal-evidence proposal validation, same-block evidence lookup, fenced JSON response parsing, the `models.default` fallback/override rule, and validation of the recorded eight-step ordered sequence.
+- At the final state after the full-chapter extraction and node-level Lean gate in §17, the unit suite has 25 tests (34 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The cases include unique unnumbered Lean module names, equationId-only fixture validation, explicit-reference candidate extraction, candidate-path assembly, cycle rejection, literal-evidence proposal validation, same-block evidence lookup, fenced JSON response parsing, the `models.default` fallback/override rule, validation of the recorded eight-step ordered sequence, and verified-path selection that rejects paths through an unverified node.
 
 ### Limits of these kernel checks
 
@@ -530,21 +530,52 @@ The eight processed equations, in source order, were:
 | 7 | 2.4a | linked | 2.3a, 2.3b |
 | 8 | 2.4b | linked | 2.3b, 2.3a |
 
-The live run produced 12 proposed edges, seven linked steps, one root, and **zero unlinked** steps. It also produced nine unresolved notes (for example the omitted projection, inversion, product-rule, and Ω-constant assumptions). Applying the file inserted eight new edges and skipped four pairs that were already present. After application the snapshot has **30 candidate edges** over 16 target equations: 14 deterministic explicit citations, 6 recorded LLM edges, and 10 live LLM edges (2 from the earlier 2.4 pilot plus 8 new ordered-sequence edges).
+The live run produced 12 proposed edges, seven linked steps, one root, and **zero unlinked** steps. It also produced nine unresolved notes (for example the omitted projection, inversion, product-rule, and Ω-constant assumptions). Applying the file inserted eight new edges and skipped four pairs that were already present. At that intermediate point the snapshot had **30 candidate edges** over 16 target equations: 14 deterministic explicit citations, 6 recorded LLM edges, and 10 live LLM edges (2 from the earlier 2.4 pilot plus 8 new ordered-sequence edges). Section 17 later extends the same ordered process to every numbered 2.* target and reaches 55 edges.
 
 Path counts from the sole source root 2.1a are now: 1 path to 2.2a and to 2.1b; 2 paths to 2.2b; 4 each to 2.3a and 2.3b; 8 each to 2.4a, 2.4b, 2.8a, and 2.8b. These are candidate-path counts from the combined graph, not independent proofs; older shortcut edges still coexist with the sequential-run edges, so the page shows more paths than the single sequential run by itself. The sequence file records exactly which steps and parents the ordered run accepted.
 
-New tests cover the recorded sequence: its source order, 1-root/7-linked outcome, earlier-only parents, and 12 edges. The same-block evidence case was added after this experiment exposed a locator bug: using only `line_start` hid a parent quote that shared the target's display block. The final suite passes **33 tests** (24 unit + 9 real-Lean e2e); `npm run typecheck`, `npm run build` (final main bundle about 631 kB, 521 ms), and `lake build` pass.
+New tests cover the recorded sequence: its source order, 1-root/7-linked outcome, earlier-only parents, and 12 edges. The same-block evidence case was added after this experiment exposed a locator bug: using only `line_start` hid a parent quote that shared the target's display block. At that point the suite passed **33 tests** (24 unit + 9 real-Lean e2e); typecheck, build, and `lake build` also passed. Section 17 adds one more unit test and the final metrics above.
 
 Limits: the sequence currently processes numbered equations only (the 2.1–2.4 range has none unnumbered); the model's root/linked decisions remain candidates; multiple parents are stored as independent edges, not an explicit AND premise set; and no Lean step theorem was generated. The result proves that extraction is now cumulative and connected, not that the chain is mathematically or semantically verified.
 
-## 17. Reproducibility notes
+## 17. Full numbered 2.* ordered extraction and the Lean node gate
+
+### Extraction scope and result
+
+This expansion uses the **28 numbered equations whose numbers begin with `2.`** and were in the previously verified scope. The eight unnumbered equations previously formalized remain in the database and keep their existing candidate links; they are not sequence steps because they have no `2.*` number. Both roots below are deliberately recorded as new starting points rather than forced links to an unrelated earlier equation.
+
+```bash
+npm run cli -- chain-sequence --book-id book_gfd_ce60786f \
+  --chapter 2 --through 2.23b --out examples/gfd-chain-sequence-2-all.json
+```
+
+The source-order run processed all 28 numbered targets, from 2.1a through 2.23b: **26 linked, 2 roots, 0 unlinked**. The roots are 2.1a (the geometric rotation basis) and 2.19 (the new three-dimensional local east–north–up rotation-vector setup). The model proposed 47 candidate edges and recorded 29 unresolved notes. Applying the file inserted **25 new edges** and skipped 22 pairs already present. The graph now contains **55 candidate edges** over 28 distinct edge targets: 26 numbered 2.* equations plus the two previously existing unnumbered targets. The other two numbered equations are the roots 2.1a and 2.19. Origin counts are 14 explicit citations, 6 recorded LLM proposals, and 35 live LLM proposals. All 28 numbered formulas therefore occur in the ordered extraction, and every non-root has at least one candidate path from 2.1a or 2.19. All candidates remain in the graph; nothing was discarded merely because a shorter path exists.
+
+The full sequence records the accepted parents for every step. For example, 2.4a still accepts the joint 2.3a/2.3b pair and all eight old paths remain; 2.7 accepts six parents; 2.14 accepts 2.13a and 2.13b; 2.20a–c link to the new 2.19 root; and 2.23a/b link through 2.20a/b and 2.21.
+
+### What the Lean gate checked
+
+`chain-verify` adds the new node-level gate (the report is under `workspace/books/book_gfd_ce60786f/chains/`):
+
+```bash
+npm run cli -- chain-verify --book-id book_gfd_ce60786f \
+  --sequence examples/gfd-chain-sequence-2-all.json \
+  --out workspace/books/book_gfd_ce60786f/chains/gfd-chain-sequence-2-all-verification.json
+```
+
+For each of the 28 sequence steps it requires at least one candidate root-to-target path whose every equation node has a latest Lean declaration with `kernelVerified = true`. When several paths qualify, the report chooses one deterministically; it does not remove the other candidates. Roots pass with a zero-edge path. Result: **28 accepted, 0 rejected**; selected paths contain 0–5 edges. The report records the selected path, each node's theorem name, latest verification id, exit code 0, and `kernelVerified = true`. `lake build` also succeeded for the checked-in Lean modules (18523 jobs).
+
+This is deliberately labelled `verificationLevel: "path_nodes_kernel_verified"` and `stepImplicationsVerified: false` in the report. It proves that for each accepted target there is a candidate path whose equation nodes individually passed Lean's kernel check; it does **not** prove the proposed operation on any edge, nor that all required assumptions agree. For example, the selected node-covered path for 2.4a is 2.1a → 2.3a → 2.4a; it does not by that fact validate the omitted overbrace substitution via 2.3b, which remains a joint premise recorded in the candidate graph. Full step-implication Lean theorems are still the next, stronger layer.
+
+Final verification: `npm test` passes **34 tests** (25 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 631 kB, 520 ms), and `lake build` (18523 jobs) pass. The added unit test checks that path selection skips a path through an unverified node, returns edges in root-to-target order, returns null when the target itself is unverified, and accepts a verified zero-edge root.
+
+## 18. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
 - The 36 formalization specifications and the 36 bilingual natural-language accounts/source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. They were created without a live model; the later DeepSeek calls only supplied experimental candidate parent edges for the chain layer. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
 - The final GFD run used `--no-cache`; all 36 Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.
-- The snapshot's `derivation_chain_candidates` table and `chains/candidates.json` combine reproducible explicit-citation extraction results with six recorded LLM-proposal edges for the (2.8) pilot, two live-model edges for the (2.4) pilot, and eight new live edges from the ordered chapter-2 run. The recorded proposal is assistant-authored and labelled `recorded_llm_proposal`; live files are `origin = llm_proposal` from real OpenCode Go `deepseek-v4.1-flash` calls. None is a verified derivation.
-- The checked-in `textbook-lean.config.json` contains only the OpenCode Go endpoint/model and the API-key environment-variable name. The actual `OPENCODE_API_KEY` is in ignored `.env`, not in Git. The live 2.4 pilot and the ordered 2.1–2.4 sequence were applied with `chain-apply` after the recorded 2.8 sample run; a future full run must include those proposal files explicitly (or re-apply them) to reproduce the same expanded candidate graph.
+- The snapshot's `derivation_chain_candidates` table and `chains/candidates.json` combine reproducible explicit-citation extraction results with six recorded LLM-proposal edges for the (2.8) pilot, two live-model edges for the (2.4) pilot, eight live edges from the ordered 2.1–2.4 run, and 25 live edges from the full numbered 2.* run. The recorded proposal is assistant-authored and labelled `recorded_llm_proposal`; live files are `origin = llm_proposal` from real OpenCode Go `deepseek-v4.1-flash` calls. None is a verified derivation. The node-level Lean gate report is `chains/gfd-chain-sequence-2-all-verification.json`; it reuses the latest verification records and does not replace the per-equation theorems with step-implication theorems.
+- The checked-in `textbook-lean.config.json` contains only the OpenCode Go endpoint/model and the API-key environment-variable name. The actual `OPENCODE_API_KEY` is in ignored `.env`, not in Git. The live 2.4 pilot and both ordered sequence files were applied with `chain-apply` after the recorded 2.8 sample run; a future full run must include those proposal files explicitly (or re-apply them) to reproduce the same expanded candidate graph.
 - A successful compile is intentionally not treated as semantic approval anywhere in the code or in this report.
