@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 import {
@@ -14,6 +17,7 @@ import { representationBinderName, theoremBinderNames } from "../src/core/semant
 import { FormalizationFileSchema } from "../src/core/specs.js";
 import { equationModuleSegment } from "../src/core/lean-codegen.js";
 import { extractAxiomNames, findProofPlaceholders } from "../src/core/verification.js";
+import { loadConfig, roleConfig } from "../src/core/config.js";
 import {
   EXPLICIT_REFERENCE_METHOD,
   extractExplicitReferenceCandidates,
@@ -215,6 +219,35 @@ describe("LaTeX and plain-text adapters preserve line counts", () => {
     expect(adapted).toContain("# A Tiny Chapter");
     expect(adapted).toContain("## 1.1 Algebra");
     expect(adapted).toContain("$$x = y + 1$$");
+  });
+});
+
+describe("default model role configuration", () => {
+  it("uses models.default for unconfigured roles and lets an explicit role override it", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "textbook-lean-config-"));
+    try {
+      fs.writeFileSync(path.join(dir, "config.json"), JSON.stringify({
+        models: {
+          default: {
+            provider: "openai_compatible",
+            baseUrl: "https://opencode.ai/inference/go/openai/v1",
+            model: "deepseek-v4.1-flash",
+            apiKeyEnv: "OPENCODE_API_KEY",
+            temperature: 0.3,
+          },
+          roles: {
+            proof_repair: { provider: "deterministic", model: "deterministic-v1" },
+          },
+        },
+      }));
+      const config = loadConfig({ cwd: dir, configPath: "config.json" });
+      expect(roleConfig(config, "chain_extractor").model).toBe("deepseek-v4.1-flash");
+      expect(roleConfig(config, "chain_extractor").baseUrl)
+        .toBe("https://opencode.ai/inference/go/openai/v1");
+      expect(roleConfig(config, "proof_repair").provider).toBe("deterministic");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

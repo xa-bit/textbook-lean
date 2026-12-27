@@ -14,7 +14,7 @@ This directory is a snapshot of a real partial-book run on *Introduction to Geop
 - **Physical/model equations:** 2
 - **Lean:** 4.37.1; **Mathlib:** v4.37.1
 - **Workflow tasks:** 112 succeeded, 0 failed
-- **Candidate source-derivation links (experimental, unverified):** 20 links over 13 target equations — 14 explicit citations plus 6 recorded LLM-proposal edges; see below
+- **Candidate source-derivation links (experimental, unverified):** 22 links over 13 target equations — 14 explicit citations, 6 recorded LLM-proposal edges, and 2 live DeepSeek-proposal edges; see below
 - **Coverage flag:** **partial-book** — only the five selected sections are counted. The original source is not included in this snapshot.
 
 The source book itself remains outside the repository and under its own terms. The snapshot contains the extracted evidence for the selected sections and the generated formalizations.
@@ -45,13 +45,13 @@ The right pane shows the readable Lean formula and the assumptions Lean actually
 
 Each formula page includes a **Natural-language exposition** card. For a Lean-kernel-verified target it displays the differences from the original source first, then the premises, derivation process, result, and conditions. All 36 targets in this snapshot have curated bilingual accounts (English and Chinese) in the database and in `examples/gfd-formalizations.json`. For the 31 newly verified targets these accounts describe the specific Lean definitions, hypotheses, proof route, and limits; they do not replace semantic review.
 
-The module is gated by the latest Lean kernel result: if an equation is unverified, the API withholds the narrative content and the UI shows a gate message instead. The source-difference section records the known fidelity gaps for (2.12), (2.13a), and (2.13b); it does not turn them into accepted theorems. No LLM provider was configured in this run, so no LLM retry/replacement for an unverified equation was executed or claimed. A future LLM replacement would have to produce a Lean-verified formalization and state its difference from the source before this card would show it.
+The module is gated by the latest Lean kernel result: if an equation is unverified, the API withholds the narrative content and the UI shows a gate message instead. The source-difference section records the known fidelity gaps for (2.12), (2.13a), and (2.13b); it does not turn them into accepted theorems. The formalization run had no LLM provider configured, so no LLM retry/replacement for an unverified equation was executed or claimed. Later chain experiments used the configured DeepSeek model only for candidate parent edges, not for these narratives or proofs. A future LLM replacement would have to produce a Lean-verified formalization and state its difference from the source before this card would show it.
 
 ## Partial source-derivation chain extraction (experiment)
 
 The deterministic first layer scans the paragraph immediately before each equation run in the selected sections for explicit numeric citations. A citation such as `(2.2)` expands to the labelled sources `2.2a` and `2.2b`; only references to earlier equations are retained. This produced **14 candidate links targeting 7 equations**: (2.6), (2.7), the unnumbered acceleration conversion after (2.8), (2.9), the unnumbered `U = u + Ω × r` expression after (2.9), (2.10), and (2.11). Equation pages show the incoming and outgoing links with their citations, evidence paragraphs, and line ranges.
 
-The second, experimental layer adds LLM-assisted parent proposals for the implicit wording that the explicit extractor misses. With no live provider configured in this run, it used the recorded proposal [`examples/gfd-chain-proposals.json`](../../examples/gfd-chain-proposals.json), labelled `origin = recorded_llm_proposal`. The proposal contributed **6 candidate edges**:
+The second, experimental layer adds LLM-assisted parent proposals for the implicit wording that the explicit extractor misses. The first 2.8 pilot had no live provider configured, so it used the recorded proposal [`examples/gfd-chain-proposals.json`](../../examples/gfd-chain-proposals.json), labelled `origin = recorded_llm_proposal`. The proposal contributed **6 candidate edges**:
 
 ```text
 2.1a → 2.3a → 2.4a → 2.8a
@@ -60,7 +60,9 @@ The second, experimental layer adds LLM-assisted parent proposals for the implic
 
 The `2.1 → 2.3` steps are explicitly marked as reconstructed (the source states the position-vector equality but does not say "using (2.1)"). Two proposed adjacency edges `2.7 → 2.8a` and `2.7 → 2.8b` were rejected, and unresolved notation/substitution questions about the underbraced U, V, x, and y labels were preserved in [`chains/llm-proposal-summary.json`](workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json). The equation page now shows an **原文推理路径 / Source reasoning paths** card; the (2.8a) page displays the complete path with per-step origin, relation, rationale, verbatim quote, and line range. See the screenshot `derivation-chain-paths-2-8a-zh.png`.
 
-The snapshot now contains **20 candidate links over 13 target equations** in the `derivation_chain_candidates` table and [`chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json): 14 deterministic explicit-citation edges and 6 recorded LLM-proposal edges. All are still **unreviewed source candidates, not derived or Lean-checked steps**. The LLM is not used for the final formalization or for any kernel check; it does not alter a kernel-verification status or semantic-review state. No live model endpoint was called in this run. The layers and their limits are documented in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13–14.
+A live follow-up then returned to **(2.4)** as the target. With the default OpenCode Go `deepseek-v4.1-flash` model configured, two real calls produced [`examples/gfd-chain-live-2-4.json`](../../examples/gfd-chain-live-2-4.json). The model proposed four candidate edges: the direct differentiations `2.3a → 2.4a` and `2.3b → 2.4b`, plus `2.3b → 2.4a` (identifying the overbraced `Ωy`) and `2.3a → 2.4b` (the `−Ωx` substitution). It also recorded the missing product-rule expansion, the unstated time-independence of `Ω`, and the missing b-component algebra as unresolved items. Applying the file through `chain-apply` added two new cross-component edges and skipped two duplicates. The (2.4a) page now shows two candidate upstream paths, one from the x transformation and one from the y relation; these are complementary premises of the displayed formula, not two equivalent proofs. The full from-first-principles analysis is in [`docs/2.4-from-zero.md`](../../docs/2.4-from-zero.md).
+
+The final snapshot contains **22 candidate links over 13 target equations** in the `derivation_chain_candidates` table and [`chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json): 14 deterministic explicit-citation edges, 6 recorded LLM-proposal edges, and 2 live DeepSeek-proposal edges. All are still **unreviewed source candidates, not derived or Lean-checked steps**. The LLM is not used for the final formalization or for any kernel check; it does not alter a kernel-verification status or semantic-review state. The layers and their limits are documented in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13–15.
 
 ## Other selected equations
 
@@ -76,12 +78,14 @@ The snapshot now contains **20 candidate links over 13 target equations** in the
 - [`workspace/books/book_gfd_ce60786f/reports/`](workspace/books/book_gfd_ce60786f/reports/) — final verification report, coverage ledger, workflow tasks, and summary. The source copy is intentionally omitted.
 - [`workspace/books/book_gfd_ce60786f/catalog/equations.json`](workspace/books/book_gfd_ce60786f/catalog/equations.json) — the 41-equation catalog.
 - [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the 36 derivations with atomic steps and provenance.
-- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 20 experimental, unverified candidate edges with their origins and evidence.
-- [`workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json`](workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json) — the recorded-proposal import summary, rejected candidates, and unresolved notes.
+- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 22 experimental, unverified candidate edges with their origins and evidence.
+- [`workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json`](workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json) — the recorded 2.8-proposal summary, rejected candidates, and unresolved notes.
+- [`workspace/books/book_gfd_ce60786f/chains/gfd-chain-live-2-4-applied.json`](workspace/books/book_gfd_ce60786f/chains/gfd-chain-live-2-4-applied.json) — the live 2.4 apply summary, including two duplicate skips and the model's unresolved notes.
+- [`examples/gfd-chain-live-2-4.json`](../../examples/gfd-chain-live-2-4.json) — the live DeepSeek proposal file, with `origin = llm_proposal`.
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, LLM-assisted candidate paths, and repaired array-formula examples.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, LLM-assisted candidate paths for (2.8a) and (2.4a), and repaired array-formula examples.
 
 To open this snapshot in the local control center:
 
@@ -93,6 +97,6 @@ Then open <http://127.0.0.1:4317>. The complete `lake build` verification of the
 
 ## Provenance note
 
-The formalizations in this run are **curated, human-authored fixtures** from [`examples/gfd-formalizations.json`](../../examples/gfd-formalizations.json), not model output. No live model credentials were configured. The semantic records are rule audits; they do not claim independent model or human approval.
+The formalizations in this run are **curated, human-authored fixtures** from [`examples/gfd-formalizations.json`](../../examples/gfd-formalizations.json), not model output. They were created without a live model; the later DeepSeek calls only supplied experimental candidate parent edges for the chain layer. The semantic records are rule audits; they do not claim independent model or human approval.
 
 Full commands, exit codes, and actual toolchain output for this run are recorded in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md).

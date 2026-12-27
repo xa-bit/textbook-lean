@@ -105,14 +105,17 @@ export function locateEvidenceLines(
     for (let end = start; end < Math.min(lastAllowed, start + 12); end += 1) {
       const candidate = normalizeEvidenceText(lines.slice(start, end + 1).join(" "));
       if (candidate.includes(wanted)) {
+        // Use the shortest window for this start line; keep scanning starts
+        // so a repeated phrase resolves to the latest occurrence before target.
         found = { lineStart: start + 1, lineEnd: end + 1 };
+        break;
       }
     }
   }
   return found;
 }
 
-function readBookSourceLines(config: AppConfig, db: TextbookDb, bookId: string): string[] {
+export function readBookSourceLines(config: AppConfig, db: TextbookDb, bookId: string): string[] {
   const book = db.get<{ source_path: string }>(`SELECT source_path FROM books WHERE id = ?`, bookId);
   if (!book) throw new Error(`Book not found: ${bookId}`);
   const copied = path.join(config.workspacePath, "books", bookId, "source", path.basename(book.source_path));

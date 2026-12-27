@@ -7,7 +7,9 @@ import { runBook, type PausePhase } from "./core/pipeline.js";
 import { checkLeanProject, inspectLeanEnvironment } from "./core/verification.js";
 import type { BookRunInput } from "./core/ingest.js";
 import { SCHEMA_VERSION } from "./core/schemas.js";
-import { extractChainProposalsWithModel } from "./core/chain-llm.js";
+import { extractChainProposalsWithModel, readBookSourceLines } from "./core/chain-llm.js";
+import { applyChainProposalFile, loadChainProposalFile } from "./core/chain-proposals.js";
+import { writeChainCandidateArtifact } from "./core/chain-artifacts.js";
 
 try {
   if (fs.existsSync(".env")) process.loadEnvFile?.(".env");
@@ -71,6 +73,10 @@ Commands:
       Ask a configured chain_extractor model for immediate source premises.
       Writes an unverified proposal file that can be attached through
       chainProposalsPath in a book-run JSON file.
+
+  chain-apply --book-id <book_id> --file chain-proposals.json
+      Validate a proposal file against the current book and add its edges to
+      the candidate graph without re-ingesting or rerunning Lean.
 
   lean-check
       Inspect the pinned Lean environment and build the Books.Basic bootstrap module.
@@ -183,6 +189,37 @@ async function main(): Promise<void> {
         unresolved: proposalFile.unresolved.length,
         model: proposalFile.provenance.model,
         promptVersion: proposalFile.provenance.promptVersion,
+      }, null, 2));
+      return;
+    }
+    if (args.command === "chain-apply") {
+      const bookId = flagString(args.flags, "book-id");
+      const file = flagString(args.flags, "file");
+      if (!bookId) throw new Error("chain-apply requires --book-id <book_id>.");
+      if (!file) throw new Error("chain-apply requires --file <chain-proposals.json>.");
+      const proposalPath = path.resolve(file);
+      const proposalFile = loadChainProposalFile(proposalPath);
+      const lines = readBookSourceLines(config, db, bookId);
+      const generatedAt = new Date().toISOString();
+      const summary = applyChainProposalFile({ db, bookId, proposalFile, lines, now: generatedAt });
+      const bookDir = path.join(config.workspacePath, "books", bookId);
+      const candidateCount = writeChainCandidateArtifact(db, bookDir, bookId, generatedAt);
+      const summaryPath = path.join(bookDir, "chains", `${path.basename(proposalPath, ".json")}-applied.json`);
+      fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
+      fs.writeFileSync(summaryPath, JSON.stringify({
+        schemaVersion: SCHEMA_VERSION,
+        bookId,
+        generatedAt,
+        sourceFile: path.basename(proposalPath),
+        candidateCount,
+        ...summary,
+      }, null, 2) + "\n");
+      console.log(JSON.stringify({
+        bookId,
+        file: proposalPath,
+        candidateCount,
+        ...summary,
+        summaryPath,
       }, null, 2));
       return;
     }

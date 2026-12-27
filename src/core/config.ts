@@ -27,6 +27,8 @@ export const RoleConfigSchema = z.object({
 });
 
 const ModelsConfigSchema = z.object({
+  /** Fallback for roles without an explicit role entry or environment override. */
+  default: RoleConfigSchema.optional(),
   roles: z.record(z.enum(MODEL_ROLES), RoleConfigSchema).default({}),
 });
 
@@ -105,6 +107,7 @@ export function roleConfig(config: AppConfig, role: ModelRole): RoleConfig {
       retries: 1,
     });
   }
+  if (config.models.default) return config.models.default;
   return defaultRoleConfig();
 }
 

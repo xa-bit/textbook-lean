@@ -27,11 +27,11 @@ import {
   type ExtractedChainCandidate,
 } from "./derivation-chain.js";
 import {
-  LLM_PARENT_SELECTION_METHOD,
   applyChainProposalFile,
   loadChainProposalFile,
   type AppliedChainProposalSummary,
 } from "./chain-proposals.js";
+import { writeChainCandidateArtifact } from "./chain-artifacts.js";
 import {
   adaptLatexSource,
   adaptPlainTextSource,
@@ -609,41 +609,7 @@ export async function ingestBook(
     partialCoverage: selectedSections.length !== structure.sections.length,
     fullExtractionMethod,
   });
-  const storedChainCandidates = db.all<Record<string, unknown>>(
-    `SELECT id, target_equation_id, source_equation_id, method, origin, relation, rationale,
-            reference_text, evidence_text, evidence_line_start, evidence_line_end,
-            status, model, prompt_version, created_at
-     FROM derivation_chain_candidates WHERE book_id = ?
-     ORDER BY evidence_line_start, evidence_line_end, target_equation_id, source_equation_id, id`,
-    bookId,
-  ).map((row) => ({
-    id: String(row.id),
-    targetEquationId: String(row.target_equation_id),
-    sourceEquationId: String(row.source_equation_id),
-    method: String(row.method),
-    origin: String(row.origin),
-    relation: String(row.relation),
-    rationale: String(row.rationale),
-    referenceText: String(row.reference_text),
-    evidenceText: String(row.evidence_text),
-    evidenceLineStart: Number(row.evidence_line_start),
-    evidenceLineEnd: Number(row.evidence_line_end),
-    status: String(row.status),
-    model: (row.model as string | null) ?? null,
-    promptVersion: (row.prompt_version as string | null) ?? null,
-    createdAt: String(row.created_at),
-  }));
-  writeJsonArtifact(bookDir, "chains/candidates.json", {
-    schemaVersion: SCHEMA_VERSION,
-    bookId,
-    generatedAt: now,
-    status: "experimental_candidates",
-    methods: [EXPLICIT_REFERENCE_METHOD, LLM_PARENT_SELECTION_METHOD],
-    note: "Explicit citations and LLM-proposed parent links are unverified candidates, not Lean-checked derivation steps.",
-    selectedSections: selectedSections.map((section) => section.number),
-    total: storedChainCandidates.length,
-    links: storedChainCandidates,
-  });
+  writeChainCandidateArtifact(db, bookDir, bookId, now);
   const recordedProposalSummary = appliedChainProposals as AppliedChainProposalSummary | null;
   if (recordedProposalSummary) {
     writeJsonArtifact(bookDir, "chains/llm-proposal-summary.json", {

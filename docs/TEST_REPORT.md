@@ -57,12 +57,12 @@ Books.Basic build exit code: 0
 | `npm install` | Completed; 219 packages added. |
 | `npm run schemas` | `Exported 18 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 630 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 631 kB before gzip). |
 
 The main web build output ended with:
 
 ```text
-✓ built in 523ms
+✓ built in 515ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (22 tests) 16ms
- ✓ tests/mini.e2e.test.ts (9 tests) 40113ms
+ ✓ tests/core.test.ts (23 tests) 17ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 44302ms
 
  Test Files  2 passed (2)
-      Tests  31 passed (31)
-   Duration  40.60s
+      Tests  32 passed (32)
+   Duration  44.79s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -138,11 +138,11 @@ Final counts from the sample database and `overview.md` after the chapter-2 comp
 | Extracted but not formalized (outside the requested chapter-2 targets) | 3 |
 | Workflow tasks succeeded | 112 |
 | Workflow tasks failed | 0 |
-| Candidate source-derivation links (experimental, unverified; §13–14) | 20 (14 explicit + 6 recorded LLM) |
+| Candidate source-derivation links (experimental, unverified; §13–15) | 22 (14 explicit + 6 recorded LLM + 2 live LLM) |
 
 Coverage is explicitly **partial-book**. The ledger reports 41 equations in the selected scope and does not pretend that unselected sections were processed. Of these, all 36 in-scope chapter-2 targets (28 numbered 2.* equations plus 8 unnumbered equations) now have kernel-verified Lean declarations.
 
-The latest full sample run was the `--no-cache` chapter-2 follow-up; it superseded the earlier `resume` milestones and produced 112 successful tasks. It also ran the partial source-chain extraction and the LLM-assisted parent-proposal pilot described in §13–14. The historical run details in §5 and the earlier follow-up sections are retained as provenance for those milestones.
+The latest full sample run was the `--no-cache` chapter-2 follow-up; it superseded the earlier `resume` milestones and produced 112 successful tasks. It also ran the partial source-chain extraction and the LLM-assisted parent-proposal pilot described in §13–14; the separate live (2.4) pilot in §15 was then applied without rerunning Lean. The historical run details in §5 and the earlier follow-up sections are retained as provenance for those milestones.
 
 ## 5. GFD Lean verification evidence
 
@@ -244,7 +244,8 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 - `equation-2-8a-zh.png` — the other previously broken array-based formula (2.8a), likewise repaired;
 - `equation-2-4a-zh.png` — the completed (2.4a) page after adding its bilingual natural-language account and source-vs-Lean comparison;
 - `derivation-chain-candidates-2-7-zh.png` — the experimental candidate-link card on (2.7): four incoming explicit citations and downstream candidate citations, each with its source paragraph and line;
-- `derivation-chain-paths-2-8a-zh.png` — the LLM-assisted upstream path (2.1a) → (2.3a) → (2.4a) → (2.8a), with expanded per-step evidence, relation, origin, line range, model, and prompt version;
+- `derivation-chain-paths-2-8a-zh.png` — the LLM-assisted upstream paths for (2.8a) after the live (2.4) additions: the original `2.1a → 2.3a → 2.4a → 2.8a` route and the live cross-component route through (2.3b), with expanded per-step evidence, relation, origin, line range, model, and prompt version;
+- `derivation-chain-paths-2-4a-zh.png` — the two live-expanded candidate paths to (2.4a): `2.1a → 2.3a → 2.4a` (differentiation) and `2.1b → 2.3b → 2.4a` (overbrace identification); the original and live origins are distinguished;
 - `narrative-2-12.png` — a complete natural-language exposition for a verified equation, difference first, then premises, derivation, result, and conditions;
 - `narrative-2-12-zh.png` — the same difference-first exposition in Chinese;
 - `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
@@ -369,7 +370,7 @@ Changes and results:
 - The final `npm run cli -- run --book examples/gfd-selection.json --no-cache` completed **112 successful workflow tasks, 0 failed**. All 36 latest verification records have exit code 0, `kernelVerified = true`, `cacheHit = false`, no proof placeholders, and no custom axioms. A full root `lake build` also succeeded (18523 jobs).
 - By category, the 36 in-scope targets are 18 `mathematical_derivation`, 11 `definition`, 4 `algebraic_identity`, and 3 `differential_or_integral_equation`.
 - Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. All 36 targets now also have curated bilingual natural-language accounts and source-vs-Lean comparison records (31 of each added after the initial verification run), so a verified page is no longer empty above the proof: its premises, derivation, result, conditions, source difference, and Lean prerequisite summary are visible. These explanatory records do not alter the semantic states.
-- At the final state after the LLM chain pilot in §14, the unit suite has 22 tests (31 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The earlier cases cover unique unnumbered Lean module names, equationId-only fixture validation, and explicit-reference candidate extraction. The four new cases cover full candidate-path assembly, cycle rejection, literal-evidence proposal validation, evidence-line location, and parsing a fenced JSON model response. The 22 unit tests include the two explicit-citation cases described in §13.
+- At the final state after the live pilot in §15, the unit suite has 23 tests (32 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The cases include unique unnumbered Lean module names, equationId-only fixture validation, explicit-reference candidate extraction, candidate-path assembly, cycle rejection, literal-evidence proposal validation, evidence-line lookup, fenced JSON response parsing, and the `models.default` fallback/override rule.
 
 ### Limits of these kernel checks
 
@@ -460,24 +461,49 @@ What was implemented:
 
 Experiment result:
 
-- No live provider credentials were present, so no live `chain-extract` API call was made in this run; that command gives a clear "chain_extractor is not configured" error. The experiment used a **recorded LLM proposal** authored in the session, with `origin = recorded_llm_proposal`, model `deepseek-v4.1-flash`, and prompt version `source-chain-extractor-v1`. This is not a provider trace and is not claimed as one.
+- This first pilot had no live provider configured, so no live `chain-extract` API call was made for it; at that point the command gave a clear "chain_extractor is not configured" error. The experiment used a **recorded LLM proposal** authored in the session, with `origin = recorded_llm_proposal`, model `deepseek-v4.1-flash`, and prompt version `source-chain-extractor-v1`. This is not a provider trace and is not claimed as one. A later live pilot is documented in §15.
 - The proposal contributed **6 candidate edges**: `2.1a → 2.3a`, `2.3a → 2.4a`, `2.4a → 2.8a`, and the matching `b` chain. Two explicit rejected candidates, `2.7 → 2.8a` and `2.7 → 2.8b`, were not inserted: textual adjacency is not a premise. The recorded unresolved list notes that the `2.1 → 2.3` links are reconstructed and that possible notation/substitution dependencies involving (2.7) are not counted as chain edges.
-- The refreshed sample now has **20 candidate edges** in total: 14 deterministic explicit-citation edges plus 6 recorded LLM-proposal edges, over 13 target equations. The (2.8a) page has exactly one upstream candidate path: `2.1a → 2.3a → 2.4a → 2.8a`; (2.8b) has the `b` counterpart. Each step still carries `status = candidate`; no Lean step theorem or chain-level kernel verification exists yet.
+- At the end of this first pilot the sample had **20 candidate edges**: 14 deterministic explicit-citation edges plus 6 recorded LLM-proposal edges, over 13 target equations. At that point the (2.8a) page had exactly one upstream candidate path: `2.1a → 2.3a → 2.4a → 2.8a`; (2.8b) had the `b` counterpart. Each step still carries `status = candidate`; no Lean step theorem or chain-level kernel verification exists yet.
 - The 36 kernel-verified targets, the semantic-review state, and the 112 successful tasks are unchanged. The screenshot [`derivation-chain-paths-2-8a-zh.png`](../samples/gfd/screenshots/derivation-chain-paths-2-8a-zh.png) shows the complete path, expanded evidence, Chinese provenance labels, and unverified-candidate disclaimer.
-- The unit suite is now 22 tests (31 total with the 9 real-Lean e2e tests); the four new cases cover path assembly, cycle rejection, quote validation before insertion, evidence-line lookup, and fenced JSON response parsing. `npm run typecheck` and `npm run build` pass. The final build reported a 630 kB main bundle (523 ms).
+- At that point the unit suite was 22 tests (31 total with the 9 real-Lean e2e tests). `npm run typecheck` and `npm run build` passed. The later live pilot adds one config test; final counts are in §3 and §15.
 
 Limits:
 
 - This is an LLM-assisted candidate interpretation, not semantic approval and not a Lean-checked chain. The prompt asks for direct parents only; it does not establish truth or compose proofs.
 - The pilot models the main component-wise differentiating route only. It does not resolve every notation/substitution dependency (for example the underbraced U, V, x, and y labels), and the `2.1 → 2.3` projection step is reconstructed rather than explicit.
-- The live-provider prompt/parse/locate path is implemented but was only exercised offline in this environment; no live provider response is recorded. Recorded proposals remain clearly labelled.
+- In this first pilot the live-provider prompt/parse/locate path was not exercised; no live provider response was recorded yet. Recorded proposals remain clearly labelled. The live run is in §15.
 
-## 15. Reproducibility notes
+## 15. Live 2.4 from-zero model pilot and default model
+
+The user asked for the OpenCode Go configuration and DeepSeek Flash to be the default, then to return to (2.4) as the next experiment. This section records that run.
+
+Configuration:
+
+- `models.default` is now a fallback for any role with no explicit role config or environment override. The committed `textbook-lean.config.json` points it at the OpenCode Go gateway: `https://opencode.ai/inference/go/openai/v1`, model `deepseek-v4.1-flash`, temperature 0.3, requested max tokens 384000, timeout 600000 ms, one retry. The API key is only read from the ignored local `OPENCODE_API_KEY` variable (copied into the ignored `.env`); no key is committed.
+- The OpenCode Go gateway requires the `x-opencode-session` routing header. `ModelClient` now sends a random per-client session UUID for `opencode.ai` endpoints, matching the reference project's behavior. A direct Node fetch probe with the configured endpoint/model passed before the production call path was run.
+- The default is a fallback: explicit role entries and `TEXTBOOK_LEAN_PROVIDER` still take precedence. In this experiment only `chain_extractor` was invoked; the semantic-auditor and proof-repair roles were not run.
+
+Actual live run:
+
+- `npm run cli -- chain-extract --book-id book_gfd_ce60786f --targets 2.4a,2.4b --out examples/gfd-chain-live-2-4.json` made two real provider calls (one per target), recorded in `model_runs` as `deepseek-v4.1-flash`, provider `openai_compatible`, prompt `source-chain-extractor-v1`, one attempt each, roughly 8.4 s and 13.4 s. The first run had `cached = 0`; a repeat path used the stored model cache. No semantic audit or proof repair was invoked.
+- The model returned four candidate edges: `2.3a → 2.4a` (differentiate the x equation), `2.3b → 2.4a` (identify the `Ωy` overbrace), `2.3b → 2.4b` (differentiate the y equation), and `2.3a → 2.4b` (identify the `−Ωx` term). It recorded three unresolved items: the omitted product-rule expansion, the unstated time-independence of `Ω`, and the omitted intermediate algebra for the b component.
+- `npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-chain-live-2-4.json` validated all four quotes against lines 1520/1524 and inserted the two cross-component edges; the two direct differentiation edges were already present and were skipped. The candidate graph is now **22 edges** over 13 targets: 14 explicit citations, 6 recorded LLM edges, and 2 live LLM edges. The sample database and artifacts include both live model runs and both cached repeats.
+- The (2.4a) page now shows two upstream candidate paths: `2.1a → 2.3a → 2.4a` and `2.1b → 2.3b → 2.4a`; (2.4b) has the symmetric pair. They are not alternative proofs: the first captures differentiation and the second captures the overbrace/substitution that makes the displayed formula exact. The path viewer still enumerates root-to-target paths and does not yet encode that these are joint (AND) premises.
+- The from-zero derivation and the model's unresolved items are documented in [`docs/2.4-from-zero.md`](2.4-from-zero.md); the screenshot `derivation-chain-paths-2-4a-zh.png` shows the two live-expanded paths with origin, relation, rationale, quote, line, and model/prompt labels.
+
+What did **not** change: the 36 kernel-verified targets, 112 successful tasks, semantic-review statuses, and all Lean proof files remain as in §12–14. No chain-level Lean theorem was created. The live experiment is a candidate-evidence exercise, not a semantic approval.
+
+Tests: after the live run the unit suite has 23 tests (32 total with 9 real-Lean e2e); `npm run typecheck`, `npm run build` (final main bundle about 631 kB, 515 ms), and `lake build` pass. The added config case verifies that `models.default` applies to an unconfigured role while an explicit role entry still wins.
+
+Next modeling step: represent the missing intermediate claims explicitly (position-vector projection, product-rule expansion, and the two-parent AND relation for (2.4)), then generate and kernel-check one Lean implication per step in a shared context.
+
+## 16. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
-- The 36 formalization specifications and the 36 bilingual natural-language accounts/source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
+- The 36 formalization specifications and the 36 bilingual natural-language accounts/source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. They were created without a live model; the later DeepSeek calls only supplied experimental candidate parent edges for the chain layer. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
 - The final GFD run used `--no-cache`; all 36 Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.
-- The snapshot's `derivation_chain_candidates` table and `chains/candidates.json` combine reproducible explicit-citation extraction results with six recorded LLM-proposal edges for the (2.8) pilot. The recorded proposal is assistant-authored and is clearly labelled `recorded_llm_proposal`; neither kind is a verified derivation.
+- The snapshot's `derivation_chain_candidates` table and `chains/candidates.json` combine reproducible explicit-citation extraction results with six recorded LLM-proposal edges for the (2.8) pilot and two live-model edges for the (2.4) pilot. The recorded proposal is assistant-authored and labelled `recorded_llm_proposal`; the live file is `origin = llm_proposal` from real OpenCode Go `deepseek-v4.1-flash` calls. None is a verified derivation.
+- The checked-in `textbook-lean.config.json` contains only the OpenCode Go endpoint/model and the API-key environment-variable name. The actual `OPENCODE_API_KEY` is in ignored `.env`, not in Git. The live 2.4 pilot was applied with `chain-apply` after the recorded 2.8 sample run; a future full run must include the live proposal file explicitly if it wants the same expanded graph.
 - A successful compile is intentionally not treated as semantic approval anywhere in the code or in this report.

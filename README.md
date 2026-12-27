@@ -150,7 +150,7 @@ For actual command output from the completed sample run, see [the test report](d
 
 ## How the sample was authored and what is honest about it
 
-The delivered GFD sample uses **curated formalization fixtures** in `examples/gfd-formalizations.json`. They are human-written mathematical specifications and proofs, explicitly labelled `curated_fixture` in the database. They are not model output. This was a deliberate choice: the environment has no live model credentials, and claiming that an unattended model produced verified proofs would be false.
+The delivered GFD sample uses **curated formalization fixtures** in `examples/gfd-formalizations.json`. They are human-written mathematical specifications and proofs, explicitly labelled `curated_fixture` in the database. They are not model output. The later live DeepSeek calls were used only for experimental source-chain candidates, not to generate or verify these formalizations; claiming that an unattended model produced verified proofs would be false.
 
 The sample includes real fidelity gaps:
 
@@ -245,7 +245,7 @@ The repository Lean project (rather than a per-book copy) owns the Lake manifest
 
 ## Model configuration
 
-No model is required to install, run, test, or inspect the committed sample. The default role provider is `deterministic`.
+Installing, testing, and inspecting the committed sample do not require a model. This checkout includes `textbook-lean.config.json`, whose `models.default` selects the OpenCode Go gateway model `deepseek-v4.1-flash` for roles without an explicit role entry. Model-backed commands need `OPENCODE_API_KEY` in the environment or ignored `.env`; commands that do not invoke a model continue to work without it. An explicit role config or `TEXTBOOK_LEAN_PROVIDER` environment override takes precedence over the default.
 
 If a live model is wanted, create `textbook-lean.config.json` (or use `npm run cli -- init`), configure roles, and provide secret environment variables. For example:
 
@@ -286,9 +286,11 @@ If a live model is wanted, create `textbook-lean.config.json` (or use `npm run c
 
 Set `OPENAI_API_KEY` in the environment (or `.env`); never put a key in the repository, config file, or Lean files. Each role has its own provider, endpoint, model, temperature, token limit, timeout, retry count, and API-key environment-variable name. The API URL is configurable so OpenAI-compatible local services can be used. The bundled `.env.example` contains variable names only.
 
-The model client records role, provider, model, prompt version, input hash, output, attempts, duration, and cache status. It redacts no secrets into logs because it never reads keys from files. The proof-repair prompt gives the model the actual Lean diagnostics, the source context, and the recorded assumptions; the driver rejects any response that changes the frozen statement/definitions and always re-runs Lean.
+`models.default` is the fallback when neither a role entry nor `TEXTBOOK_LEAN_PROVIDER` supplies a provider. The OpenCode Go gateway also receives a per-client `x-opencode-session` header. The model client records role, provider, model, prompt version, input hash, output, attempts, duration, and cache status. It redacts no secrets into logs because it never reads keys from files. The proof-repair prompt gives the model the actual Lean diagnostics, the source context, and the recorded assumptions; the driver rejects any response that changes the frozen statement/definitions and always re-runs Lean.
 
-The experimental `chain_extractor` role proposes immediate source parents for a target equation from earlier catalogued equations and source context. Run `npm run cli -- chain-extract --book-id <id> --targets 2.8a,2.8b --out chain-proposals.json` to ask a configured provider for structured proposals. The command writes an unverified proposal file; attach it with `chainProposalsPath` in the book-run JSON. Validation checks that cited equations exist, point backward, and that every quoted evidence fragment occurs in the stated source lines. Recorded proposals can be used when no live provider is configured. The GFD sample uses a recorded six-edge proposal for the (2.8) pilot; its `origin` is `recorded_llm_proposal`.
+The experimental `chain_extractor` role proposes immediate source parents for a target equation from earlier catalogued equations and source context. Run `npm run cli -- chain-extract --book-id <id> --targets 2.8a,2.8b --out chain-proposals.json` to ask a configured provider for structured proposals. The command writes an unverified proposal file; attach it with `chainProposalsPath` in the book-run JSON. Validation checks that cited equations exist, point backward, and that every quoted evidence fragment occurs in the stated source lines. Recorded proposals can be used when no live provider is configured. The GFD sample uses a recorded six-edge proposal for the (2.8) pilot and a live two-call DeepSeek proposal for (2.4); their origins are `recorded_llm_proposal` and `llm_proposal`, respectively. [The 2.4 pilot note](docs/2.4-from-zero.md) records the actual run, unresolved assumptions, and from-first-principles analysis.
+
+The experimental `chain-apply` command validates a saved proposal file against an existing book and adds its candidates to the graph without re-ingesting or rerunning Lean. The live `2.4a,2.4b` proposal, its rejected/unresolved notes, and the from-first-principles derivation analysis are in [the 2.4 pilot note](docs/2.4-from-zero.md).
 
 **Important current boundary:** the system does not yet use a model to produce the *initial* derivation/formalization specification for an arbitrary equation. Initial specifications in the delivered workflow are curated or reviewed. A model can be configured for independent semantic review of an existing formal statement, and for proof repair. See [Remaining work](#remaining-work).
 

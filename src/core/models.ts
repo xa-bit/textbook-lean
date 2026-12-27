@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { AppConfig, ModelRole, RoleConfig } from "./config.js";
 import { roleConfig } from "./config.js";
 import type { TextbookDb } from "./db.js";
@@ -84,6 +85,7 @@ function normalizeRoleConfig(config: AppConfig, role: ModelRole): RoleConfig {
 export class ModelClient {
   readonly db: TextbookDb;
   readonly config: AppConfig;
+  private readonly opencodeSessionId = randomUUID();
 
   constructor(db: TextbookDb, config: AppConfig) {
     this.db = db;
@@ -144,12 +146,15 @@ export class ModelClient {
     for (let attempt = 0; attempt <= config.retries; attempt += 1) {
       attempts = attempt + 1;
       try {
+        const headers: Record<string, string> = {
+          "content-type": "application/json",
+          authorization: `Bearer ${apiKey}`,
+        };
+        // OpenCode Go's OpenAI-compatible gateway requires a routing-session header.
+        if (/opencode\.ai/i.test(baseUrl)) headers["x-opencode-session"] = this.opencodeSessionId;
         const response = await fetch(`${baseUrl}/chat/completions`, {
           method: "POST",
-          headers: {
-            "content-type": "application/json",
-            authorization: `Bearer ${apiKey}`,
-          },
+          headers,
           body: JSON.stringify({
             model: config.model,
             messages: [

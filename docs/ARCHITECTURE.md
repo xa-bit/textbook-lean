@@ -246,7 +246,7 @@ Every object has a stable ID. Equation IDs are chapter-based sequence IDs (`...-
 
 ## 11. Model provider layer
 
-`RoleConfigSchema` supports provider (`deterministic` or `openai_compatible`), base URL, model, API-key environment variable name, temperature, maximum tokens, timeout, and retries for each of:
+`RoleConfigSchema` supports provider (`deterministic` or `openai_compatible`), base URL, model, API-key environment variable name, temperature, maximum tokens, timeout, and retries. A project-level `models.default` is the fallback for roles without an explicit entry; `TEXTBOOK_LEAN_PROVIDER` environment configuration takes precedence. The committed `textbook-lean.config.json` selects OpenCode Go `deepseek-v4.1-flash` as that default. Current roles are:
 
 - document_extractor;
 - mathematical_analyst;
@@ -257,7 +257,7 @@ Every object has a stable ID. Equation IDs are chapter-based sequence IDs (`...-
 - semantic_auditor;
 - mathematical_explainer.
 
-Secrets are read only from environment variables whose names appear in config. They are never written to model-run records, logs, or source.
+The model client sends OpenCode Go's required `x-opencode-session` header for endpoints under `opencode.ai`. Secrets are read only from environment variables whose names appear in config. They are never written to model-run records, logs, or source.
 
 The first release's deterministic ingestion/catalog path is what runs by default. Proof repair and the independent semantic-auditor call use the model client only when a role is configured. Their prompts, response parsing, bounded retry behavior, and records are implemented. Initial model-driven derivation/formalization is not required for the bundled workflow and is listed as remaining work in the README.
 
