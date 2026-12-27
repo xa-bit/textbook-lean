@@ -229,6 +229,15 @@ const zh = {
   "No assumptions were recorded for this equation.": "未记录该方程的假设。",
   "Derivation graph": "推导依赖图",
   "Directed dependencies; the target is shown relative to upstream derivations.": "有向依赖；目标相对上游推导展示。",
+  "candidate": "候选",
+  "Candidate derivation links from source text": "原文推导链候选（初步）",
+  "Experimental, partial extraction from explicit equation citations. These links are not Lean-verified derivation steps.": "实验性、部分抽取：来自原文显式公式引用。这些链接不是经 Lean 验证的推导步骤。",
+  "Candidate only.": "仅候选。",
+  "The extractor only follows explicit equation references in the paragraph immediately before the target equation. Implicit steps and informal clues are not included.": "抽取器只追踪紧邻目标公式前一段中的显式公式引用；尚不包含隐式步骤和文字线索。",
+  "Incoming cited sources": "本公式引用的上游公式",
+  "Equations that cite this equation": "引用了本公式的后续公式",
+  "this equation": "本公式",
+  "Open source equation": "打开来源公式",
   "Lean formalization": "Lean 形式化",
   "The theorem statement is a distinct object from the textbook claim; fidelity is audited separately.": "定理陈述是与教材断言不同的对象；保真性另行审核。",
   "No Lean declaration has been generated for this equation.": "尚未为该方程生成 Lean 声明。",
@@ -404,6 +413,7 @@ type MessageKey = keyof typeof zh;
 
 const valueZh: Record<string, string> = {
   completed: "已完成",
+  candidate: "候选",
   succeeded: "已成功",
   failed: "失败",
   pending: "待处理",

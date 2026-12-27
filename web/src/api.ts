@@ -237,6 +237,30 @@ export interface HumanReview {
   createdAt: string;
 }
 
+export interface ChainCandidateEndpoint {
+  id: string;
+  equationNumber: string | null;
+  raw: string;
+  lineStart: number | null;
+}
+
+export interface DerivationChainCandidateLink {
+  id: string;
+  method: string;
+  referenceText: string;
+  evidenceText: string;
+  evidenceLineStart: number;
+  evidenceLineEnd: number;
+  status: string;
+  source: ChainCandidateEndpoint;
+  target: ChainCandidateEndpoint;
+}
+
+export interface DerivationChainCandidates {
+  incoming: DerivationChainCandidateLink[];
+  outgoing: DerivationChainCandidateLink[];
+}
+
 export interface EquationDetail {
   equation: Equation;
   book: BookSummary | null;
@@ -246,6 +270,7 @@ export interface EquationDetail {
   assumptions: AssumptionRecord[];
   derivation: Derivation | null;
   derivationGraph: Array<{ id: string; title: string; status: string; targetEquationId: string; relation: string }>;
+  derivationChainCandidates: DerivationChainCandidates;
   lean: {
     declaration: LeanDeclaration;
     latestVerification: VerificationResult | null;

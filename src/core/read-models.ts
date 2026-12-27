@@ -366,6 +366,49 @@ export function getEquationComparison(
   };
 }
 
+export function getDerivationChainCandidatesForEquation(db: TextbookDb, equationId: string) {
+  const rows = db.all<Record<string, unknown>>(
+    `SELECT c.id, c.method, c.reference_text, c.evidence_text,
+            c.evidence_line_start, c.evidence_line_end, c.status,
+            s.id AS source_id, s.equation_number AS source_number, s.raw AS source_raw,
+            s.line_start AS source_line_start,
+            t.id AS target_id, t.equation_number AS target_number, t.raw AS target_raw,
+            t.line_start AS target_line_start
+     FROM derivation_chain_candidates c
+     JOIN equations s ON s.id = c.source_equation_id
+     JOIN equations t ON t.id = c.target_equation_id
+     WHERE c.target_equation_id = ? OR c.source_equation_id = ?
+     ORDER BY c.evidence_line_start, c.evidence_line_end, c.target_equation_id, c.source_equation_id`,
+    equationId,
+    equationId,
+  );
+  const links = rows.map((row) => ({
+    id: String(row.id),
+    method: String(row.method),
+    referenceText: String(row.reference_text),
+    evidenceText: String(row.evidence_text),
+    evidenceLineStart: Number(row.evidence_line_start),
+    evidenceLineEnd: Number(row.evidence_line_end),
+    status: String(row.status),
+    source: {
+      id: String(row.source_id),
+      equationNumber: (row.source_number as string | null) ?? null,
+      raw: String(row.source_raw),
+      lineStart: row.source_line_start === null ? null : Number(row.source_line_start),
+    },
+    target: {
+      id: String(row.target_id),
+      equationNumber: (row.target_number as string | null) ?? null,
+      raw: String(row.target_raw),
+      lineStart: row.target_line_start === null ? null : Number(row.target_line_start),
+    },
+  }));
+  return {
+    incoming: links.filter((link) => link.target.id === equationId),
+    outgoing: links.filter((link) => link.source.id === equationId),
+  };
+}
+
 export function getEquationDetail(db: TextbookDb, equationId: string) {
   const equation = getEquationById(db, equationId);
   if (!equation) return undefined;
@@ -451,6 +494,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
     assumptions,
     derivation: derivation ?? null,
     derivationGraph,
+    derivationChainCandidates: getDerivationChainCandidatesForEquation(db, equationId),
     lean: lean ?? null,
     narrative,
     comparison,

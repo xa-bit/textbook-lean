@@ -194,6 +194,25 @@ CREATE TABLE IF NOT EXISTS derivation_steps (
 );
 CREATE INDEX IF NOT EXISTS idx_steps_derivation ON derivation_steps(derivation_id);
 
+-- Partial, experimental extraction of candidate links between equations.
+-- These rows are not verified derivation steps and never imply kernel proof.
+CREATE TABLE IF NOT EXISTS derivation_chain_candidates (
+  id TEXT PRIMARY KEY,
+  book_id TEXT NOT NULL,
+  target_equation_id TEXT NOT NULL,
+  source_equation_id TEXT NOT NULL,
+  method TEXT NOT NULL,
+  reference_text TEXT NOT NULL,
+  evidence_text TEXT NOT NULL,
+  evidence_line_start INTEGER NOT NULL,
+  evidence_line_end INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'candidate',
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_chain_candidates_target ON derivation_chain_candidates(target_equation_id);
+CREATE INDEX IF NOT EXISTS idx_chain_candidates_source ON derivation_chain_candidates(source_equation_id);
+CREATE INDEX IF NOT EXISTS idx_chain_candidates_book ON derivation_chain_candidates(book_id);
+
 CREATE TABLE IF NOT EXISTS lean_declarations (
   id TEXT PRIMARY KEY,
   book_id TEXT NOT NULL,

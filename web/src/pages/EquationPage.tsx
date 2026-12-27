@@ -265,6 +265,62 @@ export function EquationPage() {
         </>
       )}
 
+      {(data.derivationChainCandidates.incoming.length > 0 || data.derivationChainCandidates.outgoing.length > 0) && (
+        <Card
+          title={t("Candidate derivation links from source text")}
+          subtitle={t("Experimental, partial extraction from explicit equation citations. These links are not Lean-verified derivation steps.")}
+        >
+          <div className="notice">
+            <strong>{t("Candidate only.")}</strong>{" "}
+            {t("The extractor only follows explicit equation references in the paragraph immediately before the target equation. Implicit steps and informal clues are not included.")}
+          </div>
+          {data.derivationChainCandidates.incoming.length > 0 && (
+            <>
+              <h3 className="subhead">{t("Incoming cited sources")}</h3>
+              <div className="graph-list chain-candidate-list">
+                {data.derivationChainCandidates.incoming.map((link) => (
+                  <div key={link.id} className="graph-node depends_on chain-candidate">
+                    <div className="badge-row">
+                      <Badge value="candidate" tone="warn" />
+                      <span className="muted small-note">{t("Lines {{range}}", { range: link.evidenceLineStart === link.evidenceLineEnd ? String(link.evidenceLineStart) : `${link.evidenceLineStart}–${link.evidenceLineEnd}` })}</span>
+                      <code>{link.referenceText}</code>
+                    </div>
+                    <div>
+                      <Link to={`/equations/${link.source.id}`}>{link.source.equationNumber ? t("Equation ({{number}})", { number: link.source.equationNumber }) : t("Unnumbered equation")}</Link>
+                      {" → "}{t("this equation")}
+                    </div>
+                    <RichText text={link.evidenceText} />
+                    <Link to={`/equations/${link.source.id}`}>{t("Open source equation")}</Link>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {data.derivationChainCandidates.outgoing.length > 0 && (
+            <>
+              <h3 className="subhead">{t("Equations that cite this equation")}</h3>
+              <div className="graph-list chain-candidate-list">
+                {data.derivationChainCandidates.outgoing.map((link) => (
+                  <div key={link.id} className="graph-node self chain-candidate">
+                    <div className="badge-row">
+                      <Badge value="candidate" tone="warn" />
+                      <span className="muted small-note">{t("Lines {{range}}", { range: link.evidenceLineStart === link.evidenceLineEnd ? String(link.evidenceLineStart) : `${link.evidenceLineStart}–${link.evidenceLineEnd}` })}</span>
+                      <code>{link.referenceText}</code>
+                    </div>
+                    <div>
+                      {t("this equation")}{" → "}
+                      <Link to={`/equations/${link.target.id}`}>{link.target.equationNumber ? t("Equation ({{number}})", { number: link.target.equationNumber }) : t("Unnumbered equation")}</Link>
+                    </div>
+                    <RichText text={link.evidenceText} />
+                    <Link to={`/equations/${link.target.id}`}>{t("Open target equation")}</Link>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </Card>
+      )}
+
       <Card title={t("Lean formalization")} subtitle={t("The theorem statement is a distinct object from the textbook claim; fidelity is audited separately.")}>
         {!data.lean ? <Empty>{t("No Lean declaration has been generated for this equation.")}</Empty> : (
           <>

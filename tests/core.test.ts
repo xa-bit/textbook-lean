@@ -14,6 +14,11 @@ import { representationBinderName, theoremBinderNames } from "../src/core/semant
 import { FormalizationFileSchema } from "../src/core/specs.js";
 import { equationModuleSegment } from "../src/core/lean-codegen.js";
 import { extractAxiomNames, findProofPlaceholders } from "../src/core/verification.js";
+import {
+  EXPLICIT_REFERENCE_METHOD,
+  extractExplicitReferenceCandidates,
+  resolveExplicitReference,
+} from "../src/core/derivation-chain.js";
 
 describe("source structure", () => {
   const markdown = [
@@ -197,6 +202,70 @@ describe("LaTeX and plain-text adapters preserve line counts", () => {
     expect(adapted).toContain("# A Tiny Chapter");
     expect(adapted).toContain("## 1.1 Algebra");
     expect(adapted).toContain("$$x = y + 1$$");
+  });
+});
+
+describe("explicit-reference derivation candidates", () => {
+  const lines = [
+    "# Chapter 1",                                                   // 1
+    "## 1.1 Chain",                                                  // 2
+    "",                                                              // 3
+    "$$a = b \\tag{1.1}$$",                                        // 4
+    "",                                                              // 5
+    "$$c = d \\tag{1.2a}$$",                                       // 6
+    "",                                                              // 7
+    "$$e = f \\tag{1.2b}$$",                                       // 8
+    "",                                                              // 9
+    "Using (1.2) and (1.1), we obtain",                              // 10
+    "",                                                              // 11
+    "$$g = h \\tag{1.3a}$$",                                       // 12
+    "",                                                              // 13
+    "$$i = j \\tag{1.3b}$$",                                       // 14
+    "",                                                              // 15
+    "The relation (1.2a), with the future reference (1.5), gives",  // 16
+    "",                                                              // 17
+    "$$k = l \\tag{1.4}$$",                                        // 18
+    "",                                                              // 19
+    "$$m = n \\tag{1.5}$$",                                        // 20
+  ];
+  const equations = [
+    { id: "eq-1-1", equationNumber: "1.1", lineStart: 4 },
+    { id: "eq-1-2a", equationNumber: "1.2a", lineStart: 6 },
+    { id: "eq-1-2b", equationNumber: "1.2b", lineStart: 8 },
+    { id: "eq-1-3a", equationNumber: "1.3a", lineStart: 12 },
+    { id: "eq-1-3b", equationNumber: "1.3b", lineStart: 14 },
+    { id: "eq-1-4", equationNumber: "1.4", lineStart: 18 },
+    { id: "eq-1-5", equationNumber: "1.5", lineStart: 20 },
+  ];
+  const label = new Map(equations.map((equation) => [equation.id, equation.equationNumber]));
+
+  it("extracts only explicit backward references into the immediately following equation run", () => {
+    const links = extractExplicitReferenceCandidates(
+      lines,
+      [{ number: "1.1", lineStart: 1, lineEnd: lines.length }],
+      equations,
+    );
+    const pairs = links.map((link) => `${label.get(link.sourceEquationId)} -> ${label.get(link.targetEquationId)}`);
+    expect(new Set(pairs)).toEqual(new Set([
+      "1.1 -> 1.3a", "1.1 -> 1.3b",
+      "1.2a -> 1.3a", "1.2a -> 1.3b",
+      "1.2b -> 1.3a", "1.2b -> 1.3b",
+      "1.2a -> 1.4", "1.2a -> 1.5",
+    ]));
+    expect(pairs).not.toContain("1.5 -> 1.4");
+    expect(links.every((link) => link.method === EXPLICIT_REFERENCE_METHOD)).toBe(true);
+    expect(links.find((link) => link.targetEquationId === "eq-1-3a")?.evidenceLineStart).toBe(10);
+    expect(links.find((link) => link.targetEquationId === "eq-1-3a")?.evidenceText).toContain("Using (1.2) and (1.1)");
+  });
+
+  it("expands a bare family citation but does not confuse 2.1 with 2.10", () => {
+    const family = [
+      { id: "a", equationNumber: "2.1a", lineStart: 1 },
+      { id: "b", equationNumber: "2.1b", lineStart: 1 },
+      { id: "ten", equationNumber: "2.10", lineStart: 1 },
+    ];
+    expect(resolveExplicitReference("2", "1", null, family).map((item) => item.id)).toEqual(["a", "b"]);
+    expect(resolveExplicitReference("2", "1", "b", family).map((item) => item.id)).toEqual(["b"]);
   });
 });
 

@@ -14,6 +14,7 @@ This directory is a snapshot of a real partial-book run on *Introduction to Geop
 - **Physical/model equations:** 2
 - **Lean:** 4.37.1; **Mathlib:** v4.37.1
 - **Workflow tasks:** 112 succeeded, 0 failed
+- **Candidate source-derivation links (experimental, unverified):** 14 links, 7 target equations; see below
 - **Coverage flag:** **partial-book** — only the five selected sections are counted. The original source is not included in this snapshot.
 
 The source book itself remains outside the repository and under its own terms. The snapshot contains the extracted evidence for the selected sections and the generated formalizations.
@@ -46,6 +47,14 @@ Each formula page includes a **Natural-language exposition** card. For a Lean-ke
 
 The module is gated by the latest Lean kernel result: if an equation is unverified, the API withholds the narrative content and the UI shows a gate message instead. The source-difference section records the known fidelity gaps for (2.12), (2.13a), and (2.13b); it does not turn them into accepted theorems. No LLM provider was configured in this run, so no LLM retry/replacement for an unverified equation was executed or claimed. A future LLM replacement would have to produce a Lean-verified formalization and state its difference from the source before this card would show it.
 
+## Partial source-derivation chain extraction (experiment)
+
+The snapshot also contains the first narrow attempt to extract chain evidence from the source, independent of Lean step verification. Ingestion scans the paragraph immediately before each equation run in the selected sections for explicit numeric citations. A citation such as `(2.2)` expands to the labelled sources `2.2a` and `2.2b`; only references to earlier equations are retained.
+
+This yielded **14 candidate links targeting 7 equations**: (2.6), (2.7), the unnumbered acceleration conversion after (2.8), (2.9), the unnumbered `U = u + Ω × r` expression after (2.9), (2.10), and (2.11). For example, (2.7) has candidate incoming links from (2.3a), (2.3b), (2.4a), and (2.4b); (2.9) is linked to (2.10) and (2.11) as well as the unnumbered vector expression. Equation pages show the incoming and outgoing cards, the matched citation, the source paragraph, and its line range.
+
+These are **unreviewed source citations, not derived or Lean-checked steps**. The extractor does not follow implicit wording such as "the preceding expressions" or "the last relations", does not yet connect candidate links to Lean step theorems, and changes no kernel-verification status. The records are in the `derivation_chain_candidates` table and [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json); the extraction method is described in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13.
+
 ## Other selected equations
 
 - The **continuity equation (3.1)** is classified as a physical model equation and left at `empirical_or_assumed`. It is not counted as a proved theorem. Its record distinguishes mass conservation, the Cartesian/short-length-scale setting, and the inferred smoothness assumption.
@@ -60,10 +69,11 @@ The module is gated by the latest Lean kernel result: if an equation is unverifi
 - [`workspace/books/book_gfd_ce60786f/reports/`](workspace/books/book_gfd_ce60786f/reports/) — final verification report, coverage ledger, workflow tasks, and summary. The source copy is intentionally omitted.
 - [`workspace/books/book_gfd_ce60786f/catalog/equations.json`](workspace/books/book_gfd_ce60786f/catalog/equations.json) — the 41-equation catalog.
 - [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the 36 derivations with atomic steps and provenance.
+- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 14 experimental, unverified source-citation candidates and their evidence paragraphs.
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, and repaired array-formula examples.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, and repaired array-formula examples.
 
 To open this snapshot in the local control center:
 

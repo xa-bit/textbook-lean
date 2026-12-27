@@ -22,6 +22,11 @@ import type {
 import { SCHEMA_VERSION } from "./schemas.js";
 import { readPdfAsMarkdown } from "./pdf.js";
 import {
+  EXPLICIT_REFERENCE_METHOD,
+  extractExplicitReferenceCandidates,
+  type ExtractedChainCandidate,
+} from "./derivation-chain.js";
+import {
   adaptLatexSource,
   adaptPlainTextSource,
   deriveSourceTitle,
@@ -132,6 +137,7 @@ export function prepareBookDirectories(bookDir: string): void {
     "extracted",
     "catalog",
     "derivations",
+    "chains",
     "assumptions",
     "symbols",
     "lean",
@@ -233,6 +239,7 @@ export async function ingestBook(
   const equations: Equation[] = [];
   const passages: SourcePassage[] = [];
   const chapterEquationCounters = new Map<string, number>();
+  let chainCandidates: Array<ExtractedChainCandidate & { id: string }> = [];
   const docsBySection = new Map<string, { selected: boolean }>();
   for (const section of structure.sections) {
     docsBySection.set(
@@ -255,6 +262,7 @@ export async function ingestBook(
       [`DELETE FROM proof_attempts WHERE declaration_id IN (SELECT id FROM lean_declarations WHERE book_id = ?)`, 1],
       [`DELETE FROM verification_results WHERE declaration_id IN (SELECT id FROM lean_declarations WHERE book_id = ?)`, 1],
       [`DELETE FROM derivation_steps WHERE derivation_id IN (SELECT id FROM derivations WHERE book_id = ?)`, 1],
+      [`DELETE FROM derivation_chain_candidates WHERE book_id = ?`, 1],
       [`DELETE FROM formalization_specs WHERE equation_id IN (SELECT id FROM equations WHERE book_id = ?)`, 1],
       [`DELETE FROM lean_declarations WHERE book_id = ?`, 1],
       [`DELETE FROM derivations WHERE book_id = ?`, 1],
@@ -475,6 +483,53 @@ export async function ingestBook(
       );
     }
 
+    chainCandidates = extractExplicitReferenceCandidates(
+      lines,
+      selectedSections.map((section) => ({
+        number: section.number,
+        lineStart: section.lineStart,
+        lineEnd: section.lineEnd,
+      })),
+      equations.map((equation) => ({
+        id: equation.id,
+        equationNumber: equation.source.equationNumber,
+        lineStart: equation.source.lineStart ?? 0,
+      })),
+    ).map((candidate) => ({
+      ...candidate,
+      id: `${bookId}-chain-${shortHash([
+        candidate.targetEquationId,
+        candidate.sourceEquationId,
+        candidate.evidenceLineStart,
+        candidate.evidenceLineEnd,
+      ].join("|"), 16)}`,
+    }));
+    for (const candidate of chainCandidates) {
+      db.run(
+        `INSERT INTO derivation_chain_candidates(
+           id, book_id, target_equation_id, source_equation_id, method,
+           reference_text, evidence_text, evidence_line_start, evidence_line_end,
+           status, created_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?)`,
+        candidate.id,
+        bookId,
+        candidate.targetEquationId,
+        candidate.sourceEquationId,
+        candidate.method,
+        candidate.referenceText,
+        candidate.evidenceText,
+        candidate.evidenceLineStart,
+        candidate.evidenceLineEnd,
+        now,
+      );
+    }
+    if (chainCandidates.length > 0) {
+      db.event("info", "derivation_chain_candidates_extracted", `Extracted ${chainCandidates.length} candidate source derivation links`, {
+        bookId,
+        data: { method: EXPLICIT_REFERENCE_METHOD, count: chainCandidates.length },
+      });
+    }
+
     const partial = selectedSections.length !== structure.sections.length;
     db.run(
       `INSERT INTO coverage_ledger(
@@ -521,6 +576,17 @@ export async function ingestBook(
     totalSectionCount: structure.sections.length,
     partialCoverage: selectedSections.length !== structure.sections.length,
     fullExtractionMethod,
+  });
+  writeJsonArtifact(bookDir, "chains/candidates.json", {
+    schemaVersion: SCHEMA_VERSION,
+    bookId,
+    generatedAt: now,
+    status: "experimental_candidates",
+    method: EXPLICIT_REFERENCE_METHOD,
+    note: "Only explicit citations in the paragraph immediately before an equation run were extracted. These are unverified candidates, not Lean-checked derivation steps.",
+    selectedSections: selectedSections.map((section) => section.number),
+    total: chainCandidates.length,
+    links: chainCandidates,
   });
   fs.writeFileSync(
     path.join(bookDir, "extracted", "source.txt"),

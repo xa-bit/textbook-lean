@@ -28,6 +28,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Equation catalog that keeps unformalized equations | Implemented |
 | Scoped symbol and assumption registries | Implemented |
 | Atomic derivation reconstruction with explicit/reconstructed labels | Implemented |
+| Partial source-derived derivation-chain candidates | **Experimental first pass**; explicit citation extraction with source evidence only, not Lean-checked chain steps |
 | Lean 4 + Mathlib Lake project and safe process execution | Implemented |
 | Actual build, placeholder scan, axiom inspection, version checks | Implemented |
 | Natural-language exposition of verified equations | Implemented; premises, derivation, result, conditions, and source-difference notes, gated by the latest Lean kernel result |

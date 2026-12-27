@@ -128,6 +128,10 @@ The curated specification loader rejects reusing an assumption key with a differ
 
 ## 6. Derivations and Lean generation
 
+A separate experimental layer, `derivation_chain_candidates`, records possible source-derivation links. Ingestion scans only the paragraph immediately before each equation run in the selected sections for explicit parenthesised citations (for example `(2.2)` or `(2.8a)`). It stores source and target equation IDs, the matched citation, the preceding paragraph, its line range, the method, and `status = 'candidate'`. It expands family citations to labelled variants, rejects forward and self links, and includes unnumbered target equations. The records are also written to `chains/candidates.json`.
+
+These candidates are not `derivation_steps`: extraction does not connect them to Lean step statements, does not compile step implications, and does not alter any verification status. Implicit wording and unmarked intermediate steps are not extracted yet. The equation API and page show incoming and outgoing candidates only as unverified review evidence.
+
 A derivation is a target equation, source equation IDs, upstream derivation IDs, ordered steps, provenance, unresolved questions, and optional model/prompt versions. Steps carry previous/result expressions, an operation, an explanation, validity justification, definitions, source references, assumptions, provenance (`explicit`, `reconstructed`, `inferred`, `ambiguous`), and Lean helper names.
 
 Generated Lean is organized as one module per target equation:

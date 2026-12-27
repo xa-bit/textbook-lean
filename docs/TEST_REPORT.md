@@ -1,6 +1,6 @@
 # Test report
 
-- **Date:** 2026-12-26 (Europe/Rome)
+- **Date:** 2026-12-27 (Europe/Rome)
 - **Host:** macOS 26.6, arm64
 - **Working directory:** `/Users/xsc/d/git project/textbook-lean`
 - **Node.js:** v24.21.0; **npm:** 11.19.0
@@ -57,12 +57,12 @@ Books.Basic build exit code: 0
 | `npm install` | Completed; 219 packages added. |
 | `npm run schemas` | `Exported 18 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 623 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 626 kB before gzip). |
 
 The main web build output ended with:
 
 ```text
-✓ built in 536ms
+✓ built in 550ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (16 tests) 13ms
- ✓ tests/mini.e2e.test.ts (9 tests) 44863ms
+ ✓ tests/core.test.ts (18 tests) 14ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 43489ms
 
  Test Files  2 passed (2)
-      Tests  25 passed (25)
-   Duration  45.32s
+      Tests  27 passed (27)
+   Duration  43.94s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -138,10 +138,11 @@ Final counts from the sample database and `overview.md` after the chapter-2 comp
 | Extracted but not formalized (outside the requested chapter-2 targets) | 3 |
 | Workflow tasks succeeded | 112 |
 | Workflow tasks failed | 0 |
+| Candidate source-derivation links (experimental, unverified; §13) | 14 |
 
 Coverage is explicitly **partial-book**. The ledger reports 41 equations in the selected scope and does not pretend that unselected sections were processed. Of these, all 36 in-scope chapter-2 targets (28 numbered 2.* equations plus 8 unnumbered equations) now have kernel-verified Lean declarations.
 
-The latest full sample run was the `--no-cache` chapter-2 follow-up; it superseded the earlier `resume` milestones and produced 112 successful tasks. The historical run details in §5 and the earlier follow-up sections are retained as provenance for those milestones.
+The latest full sample run was the `--no-cache` chapter-2 follow-up; it superseded the earlier `resume` milestones and produced 112 successful tasks. It also ran the partial source-chain extraction described in §13. The historical run details in §5 and the earlier follow-up sections are retained as provenance for those milestones.
 
 ## 5. GFD Lean verification evidence
 
@@ -242,6 +243,7 @@ The built interface was rendered in headless Chrome and inspected visually. The 
 - `equation-2-6-zh.png` — (2.6) after the array-formula repair: the inline equation, original expression, normalized expression, and context all render with no red KaTeX error;
 - `equation-2-8a-zh.png` — the other previously broken array-based formula (2.8a), likewise repaired;
 - `equation-2-4a-zh.png` — the completed (2.4a) page after adding its bilingual natural-language account and source-vs-Lean comparison;
+- `derivation-chain-candidates-2-7-zh.png` — the experimental candidate-link card on (2.7): four incoming explicit citations and downstream candidate citations, each with its source paragraph and line;
 - `narrative-2-12.png` — a complete natural-language exposition for a verified equation, difference first, then premises, derivation, result, and conditions;
 - `narrative-2-12-zh.png` — the same difference-first exposition in Chinese;
 - `narrative-gate-2-1a-zh.png` — an unverified equation where the natural-language exposition is withheld behind the Lean-verification gate;
@@ -336,7 +338,7 @@ The fix in `src/core/source.ts` now:
 
 After re-running the GFD sample with `--no-cache`, all 41 equations (41/41) have embedded display math in their stored source context, versus 0/41 before the change. At that milestone, the run still completed 19 tasks, with five `kernel_verified = 1`, `cache_hit = 0` verification rows. A snapshot comparison against the previous database found no changes across the 41 rows for category, formalization status, or semantic status. For (2.11), the context contains tagged display equations (2.11) and (2.12); for (2.12), it contains the tagged (2.12) equation.
 
-Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the test run at that milestone was 23 passed (14 unit + 9 real Lean e2e); the final follow-up count is 25 passed in §12.
+Headless-Chrome checks after the fix confirmed the display equations render, the context is expanded by default, the collapse/re-expand toggle works on all checked pages, no literal `$$` or `\tag` text reaches the DOM, and no runtime exceptions occurred. A new unit test covers context inclusion, the lead-in lookahead, and the boundary guard; the test run at that milestone was 23 passed (14 unit + 9 real Lean e2e); the final report count is 27 passed (18 unit + 9 real Lean e2e) in §3.
 
 ## 11. KaTeX array-formula repair (follow-up)
 
@@ -366,7 +368,7 @@ Changes and results:
 - The final `npm run cli -- run --book examples/gfd-selection.json --no-cache` completed **112 successful workflow tasks, 0 failed**. All 36 latest verification records have exit code 0, `kernelVerified = true`, `cacheHit = false`, no proof placeholders, and no custom axioms. A full root `lake build` also succeeded (18523 jobs).
 - By category, the 36 in-scope targets are 18 `mathematical_derivation`, 11 `definition`, 4 `algebraic_identity`, and 3 `differential_or_integral_equation`.
 - Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. All 36 targets now also have curated bilingual natural-language accounts and source-vs-Lean comparison records (31 of each added after the initial verification run), so a verified page is no longer empty above the proof: its premises, derivation, result, conditions, source difference, and Lean prerequisite summary are visible. These explanatory records do not alter the semantic states.
-- The unit suite now has 16 tests (25 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The new unit cases cover unique unnumbered Lean module names and equationId-only fixture validation.
+- At the final state after the extraction experiment in §13, the unit suite has 18 tests (27 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The earlier cases cover unique unnumbered Lean module names and equationId-only fixture validation. The latest two cases cover explicit-reference candidate extraction; they assert that family citations expand to labelled equations, future citations are not used as backward links, and 2.1 does not match 2.10.
 
 ### Limits of these kernel checks
 
@@ -418,11 +420,37 @@ Changes and results:
 | (2.23a) | `k3_horizontal_momentum_x_2_23a` | differential_or_integral_equation | review pending |
 | (2.23b) | `k3_horizontal_momentum_y_2_23b` | differential_or_integral_equation | review pending |
 
-## 13. Reproducibility notes
+## 13. Partial source-derivation chain extraction (experiment)
+
+A first, deliberately narrow extraction pass was added. It does **not** add step-level Lean verification and does not change any existing derivation-step or kernel-verification state.
+
+What is implemented:
+
+- `src/core/derivation-chain.ts` scans the paragraph immediately before each equation run in the selected sections. It extracts parenthesised citations such as `(2.2)`, `(2.4)` and, when present, a labelled member such as `(2.8a)`. A bare family citation `(2.2)` resolves to every catalogued variant `2.2a`, `2.2b`; the match is bounded so `(2.1)` does not match `2.10`. Only sources earlier than the target are kept.
+- New table `derivation_chain_candidates` stores source and target equation IDs, the extractor method, the matched citation, the complete preceding paragraph as evidence, its line range, `status = 'candidate'`, and creation time. Ingestion rebuilds these rows. The same records are written to `chains/candidates.json`.
+- The equation API now returns `derivationChainCandidates.incoming` and `.outgoing`; the equation page renders a candidate card with the method disclaimer, evidence paragraph, source line, and links to the cited or citing equations. The card uses a warning "候选" badge and never a verification badge.
+- The new unit tests cover family expansion, the `2.1`/`2.10` boundary, forward-reference rejection, evidence lines, and consecutive display blocks sharing a citation paragraph.
+
+Observed on the GFD sample after a fresh `--no-cache` run:
+
+- **14 candidate links** were extracted, targeting **7 equations**: (2.6), (2.7), the unnumbered acceleration conversion after (2.8), (2.9), the unnumbered `U = u + Ω × r` expression after (2.9), (2.10), and (2.11).
+- Examples: (2.3a), (2.3b), (2.4a), and (2.4b) each have a candidate link to (2.7), from the paragraph "Use of (2.4) and (2.3) in the preceding expression yields …"; (2.7) has candidate links to (2.9), (2.10), and the unnumbered `U = u + Ω × r`; (2.9) has candidate links to (2.10), the unnumbered acceleration conversion, and (2.11).
+- No Lean files or `derivation_steps` rows were changed by this extraction. All 36 existing kernel-verified theorems and the 112 successful workflow tasks remain unchanged.
+
+Limits of this first pass:
+
+- It follows only explicit numeric citations, and only in the immediately preceding paragraph. It misses implicit steps such as "the first time derivative of the preceding expressions yields" for (2.4), "the general solution to this system" for (2.12), and "from the last relations" for (2.14).
+- The candidate graph is not yet connected to Lean step statements, shared contexts, or proof terms. It cannot say that a chain is valid; it says only that a source paragraph cites another source equation.
+- The same evidence paragraph is repeated for each link in the equation-card view. It is a partial review aid, not a finished chain explorer.
+
+The next step is to add step-level Lean claims for a small selected chain and keep these candidate links as the source provenance to review, rather than treating extraction as proof.
+
+## 14. Reproducibility notes
 
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
 - The 36 formalization specifications and the 36 bilingual natural-language accounts/source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. No live model credentials were configured in this run. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.
 - The database in `samples/gfd/workspace/database/textbook-lean.sqlite` is a `VACUUM INTO` snapshot of the workspace database, not a hand-edited fixture.
 - The final GFD run used `--no-cache`; all 36 Lean verification rows in the snapshot record `cache_hit = 0`, i.e. fresh `lake build` executions for the final sample.
+- The snapshot's `derivation_chain_candidates` table and `chains/candidates.json` are reproducible explicit-citation extraction results, not model output or verified derivations.
 - A successful compile is intentionally not treated as semantic approval anywhere in the code or in this report.
