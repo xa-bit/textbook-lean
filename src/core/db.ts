@@ -207,6 +207,11 @@ CREATE TABLE IF NOT EXISTS derivation_chain_candidates (
   evidence_line_start INTEGER NOT NULL,
   evidence_line_end INTEGER NOT NULL,
   status TEXT NOT NULL DEFAULT 'candidate',
+  origin TEXT NOT NULL DEFAULT 'explicit_reference',
+  relation TEXT NOT NULL DEFAULT 'explicit_citation',
+  rationale TEXT NOT NULL DEFAULT '',
+  model TEXT,
+  prompt_version TEXT,
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_chain_candidates_target ON derivation_chain_candidates(target_equation_id);
@@ -428,7 +433,19 @@ export class TextbookDb {
     fs.mkdirSync(path.dirname(dbPath), { recursive: true });
     this.sqlite = new DatabaseSync(dbPath);
     this.sqlite.exec(SCHEMA_SQL);
+    this.ensureColumn("derivation_chain_candidates", "origin", "TEXT NOT NULL DEFAULT 'explicit_reference'");
+    this.ensureColumn("derivation_chain_candidates", "relation", "TEXT NOT NULL DEFAULT 'explicit_citation'");
+    this.ensureColumn("derivation_chain_candidates", "rationale", "TEXT NOT NULL DEFAULT ''");
+    this.ensureColumn("derivation_chain_candidates", "model", "TEXT");
+    this.ensureColumn("derivation_chain_candidates", "prompt_version", "TEXT");
     this.sqlite.prepare("INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)").run(SCHEMA_VERSION);
+  }
+
+  private ensureColumn(table: string, column: string, definition: string): void {
+    const columns = this.sqlite.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
+    if (!columns.some((item) => item.name === column)) {
+      this.sqlite.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+    }
   }
 
   close(): void {

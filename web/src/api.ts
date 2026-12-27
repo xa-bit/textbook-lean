@@ -247,6 +247,11 @@ export interface ChainCandidateEndpoint {
 export interface DerivationChainCandidateLink {
   id: string;
   method: string;
+  origin: string;
+  relation: string;
+  rationale: string;
+  model: string | null;
+  promptVersion: string | null;
   referenceText: string;
   evidenceText: string;
   evidenceLineStart: number;
@@ -261,6 +266,11 @@ export interface DerivationChainCandidates {
   outgoing: DerivationChainCandidateLink[];
 }
 
+export interface DerivationChainPath {
+  id: string;
+  edges: DerivationChainCandidateLink[];
+}
+
 export interface EquationDetail {
   equation: Equation;
   book: BookSummary | null;
@@ -271,6 +281,7 @@ export interface EquationDetail {
   derivation: Derivation | null;
   derivationGraph: Array<{ id: string; title: string; status: string; targetEquationId: string; relation: string }>;
   derivationChainCandidates: DerivationChainCandidates;
+  derivationChainPaths: DerivationChainPath[];
   lean: {
     declaration: LeanDeclaration;
     latestVerification: VerificationResult | null;

@@ -19,6 +19,19 @@ import {
   extractExplicitReferenceCandidates,
   resolveExplicitReference,
 } from "../src/core/derivation-chain.js";
+import {
+  ChainProposalFileSchema,
+  applyChainProposalFile,
+} from "../src/core/chain-proposals.js";
+import {
+  locateEvidenceLines,
+  parseChainExtractorResponse,
+} from "../src/core/chain-llm.js";
+import {
+  assembleDerivationChainPaths,
+  type ChainCandidateLink,
+} from "../src/core/read-models.js";
+import type { TextbookDb } from "../src/core/db.js";
 
 describe("source structure", () => {
   const markdown = [
@@ -202,6 +215,130 @@ describe("LaTeX and plain-text adapters preserve line counts", () => {
     expect(adapted).toContain("# A Tiny Chapter");
     expect(adapted).toContain("## 1.1 Algebra");
     expect(adapted).toContain("$$x = y + 1$$");
+  });
+});
+
+describe("LLM-assisted candidate chain assembly", () => {
+  const makeLink = (
+    id: string,
+    source: string,
+    target: string,
+    sourceLine: number,
+    targetLine: number,
+  ): ChainCandidateLink => ({
+    id,
+    method: "llm_parent_selection",
+    origin: "recorded_llm_proposal",
+    relation: "second_time_derivative",
+    rationale: "test rationale",
+    model: "test-model",
+    promptVersion: "test-prompt",
+    referenceText: "",
+    evidenceText: "test evidence",
+    evidenceLineStart: 1,
+    evidenceLineEnd: 1,
+    status: "candidate",
+    source: { id: source, equationNumber: source, raw: "x", lineStart: sourceLine },
+    target: { id: target, equationNumber: target, raw: "y", lineStart: targetLine },
+  });
+
+  it("assembles the full 2.1 -> 2.3 -> 2.4 -> 2.8 path from candidate edges", () => {
+    const links = [
+      makeLink("a", "2.1a", "2.3a", 1, 2),
+      makeLink("b", "2.3a", "2.4a", 2, 3),
+      makeLink("c", "2.4a", "2.8a", 3, 4),
+      makeLink("other", "2.7", "2.8a", 3.5, 4),
+    ];
+    const paths = assembleDerivationChainPaths(links, "2.8a");
+    expect(paths).toHaveLength(2);
+    expect(paths.find((path) => path.id === "a>b>c")?.edges.map((edge) => edge.source.equationNumber))
+      .toEqual(["2.1a", "2.3a", "2.4a"]);
+  });
+
+  it("does not loop when the candidate graph contains a cycle", () => {
+    const links = [
+      makeLink("a", "1.1", "1.2", 1, 2),
+      makeLink("b", "1.2", "1.1", 2, 1),
+    ];
+    expect(assembleDerivationChainPaths(links, "1.2")).toEqual([]);
+  });
+
+  it("validates literal evidence before inserting an LLM proposal edge", () => {
+    const lines = [
+      "Using (1.2) gives the next relation.",
+      "A second derivative with respect to time gives",
+      "the final relation.",
+    ];
+    const equations = [
+      { id: "eq12", equation_number: "1.2", line_start: 1 },
+      { id: "eq13", equation_number: "1.3", line_start: 2 },
+    ];
+    const inserted: unknown[][] = [];
+    const fakeDb = {
+      all: (sql: string) => {
+        if (sql.includes("FROM equations")) return equations;
+        if (sql.includes("FROM derivation_chain_candidates")) return [];
+        throw new Error(`Unexpected query: ${sql}`);
+      },
+      run: (_sql: string, ...params: unknown[]) => inserted.push(params),
+    } as unknown as TextbookDb;
+    const file = ChainProposalFileSchema.parse({
+      schemaVersion: "1.0.0",
+      kind: "derivation-chain-llm-proposal",
+      bookId: "book_test",
+      provenance: {
+        origin: "recorded_llm_proposal",
+        provider: "test",
+        model: "test-model",
+        promptVersion: "test-prompt",
+      },
+      edges: [{
+        sourceEquationNumber: "1.2",
+        targetEquationNumber: "1.3",
+        relation: "first_time_derivative",
+        rationale: "Differentiate the preceding relation.",
+        evidenceQuote: "A second derivative with respect to time gives",
+        evidenceLineStart: 2,
+        evidenceLineEnd: 2,
+      }],
+    });
+    const summary = applyChainProposalFile({
+      db: fakeDb,
+      bookId: "book_test",
+      proposalFile: file,
+      lines,
+      now: "2026-01-01T00:00:00.000Z",
+    });
+    expect(summary.inserted).toBe(1);
+    expect(inserted).toHaveLength(1);
+    expect(inserted[0]).toContain("recorded_llm_proposal");
+    expect(inserted[0]).toContain("first_time_derivative");
+    expect(inserted[0]).toContain("test-model");
+
+    file.edges[0]!.evidenceQuote = "This quote is not in the source";
+    expect(() => applyChainProposalFile({
+      db: fakeDb,
+      bookId: "book_test",
+      proposalFile: file,
+      lines,
+      now: "2026-01-01T00:00:00.000Z",
+    })).toThrow(/quoted evidence was not found/);
+  });
+
+  it("locates evidence before the target and accepts a fenced JSON model response", () => {
+    const lines = ["Repeated cue", "Repeated cue", "target equation"];
+    expect(locateEvidenceLines(lines, "Repeated cue", 3)).toEqual({ lineStart: 2, lineEnd: 2 });
+    const response = parseChainExtractorResponse("```json\n" + JSON.stringify({
+      targetEquationNumber: "2.8a",
+      parents: [{
+        sourceEquationNumber: "2.4a",
+        relation: "second_time_derivative",
+        rationale: "Differentiate again.",
+        evidenceQuote: "Repeated cue",
+      }],
+      unresolved: [],
+    }) + "\n```");
+    expect(response.parents[0]?.sourceEquationNumber).toBe("2.4a");
   });
 });
 

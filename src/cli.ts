@@ -7,6 +7,7 @@ import { runBook, type PausePhase } from "./core/pipeline.js";
 import { checkLeanProject, inspectLeanEnvironment } from "./core/verification.js";
 import type { BookRunInput } from "./core/ingest.js";
 import { SCHEMA_VERSION } from "./core/schemas.js";
+import { extractChainProposalsWithModel } from "./core/chain-llm.js";
 
 try {
   if (fs.existsSync(".env")) process.loadEnvFile?.(".env");
@@ -66,6 +67,11 @@ Commands:
       Resume from durable workflow task records. Already-succeeded tasks whose
       inputs still match are not re-executed.
 
+  chain-extract --book-id <book_id> --targets 2.8a,2.8b [--out chain-proposals.json]
+      Ask a configured chain_extractor model for immediate source premises.
+      Writes an unverified proposal file that can be attached through
+      chainProposalsPath in a book-run JSON file.
+
   lean-check
       Inspect the pinned Lean environment and build the Books.Basic bootstrap module.
 
@@ -81,6 +87,7 @@ function readBookRequest(bookFile: string): BookRunInput {
   const parsed = JSON.parse(fs.readFileSync(absolute, "utf8")) as BookRunInput & {
     sourcePath?: string;
     formalizationsPath?: string;
+    chainProposalsPath?: string;
   };
   if (!parsed.sourcePath) throw new Error(`The book file ${absolute} must contain sourcePath.`);
   const base = path.dirname(absolute);
@@ -93,6 +100,11 @@ function readBookRequest(bookFile: string): BookRunInput {
       ? (path.isAbsolute(parsed.formalizationsPath)
         ? parsed.formalizationsPath
         : path.resolve(base, parsed.formalizationsPath))
+      : undefined,
+    chainProposalsPath: parsed.chainProposalsPath
+      ? (path.isAbsolute(parsed.chainProposalsPath)
+        ? parsed.chainProposalsPath
+        : path.resolve(base, parsed.chainProposalsPath))
       : undefined,
   };
 }
@@ -151,6 +163,29 @@ async function main(): Promise<void> {
 
   const db = openDb(config.workspacePath);
   try {
+    if (args.command === "chain-extract") {
+      const bookId = flagString(args.flags, "book-id");
+      const targetText = flagString(args.flags, "targets") ?? flagString(args.flags, "target");
+      const out = flagString(args.flags, "out") ?? "chain-proposals.json";
+      if (!bookId) throw new Error("chain-extract requires --book-id <book_id>.");
+      if (!targetText) throw new Error("chain-extract requires --targets <2.8a,2.8b>.");
+      const targets = targetText.split(",").map((item) => item.trim()).filter(Boolean);
+      if (targets.length === 0) throw new Error("chain-extract requires at least one target equation.");
+      const proposalFile = await extractChainProposalsWithModel({ db, config, bookId, targets });
+      const outputPath = path.resolve(out);
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, JSON.stringify(proposalFile, null, 2) + "\n");
+      console.log(JSON.stringify({
+        out: outputPath,
+        bookId,
+        targets,
+        edges: proposalFile.edges.length,
+        unresolved: proposalFile.unresolved.length,
+        model: proposalFile.provenance.model,
+        promptVersion: proposalFile.provenance.promptVersion,
+      }, null, 2));
+      return;
+    }
     if (args.command === "run") {
       const bookFile = flagString(args.flags, "book") ?? args.positionals[0];
       if (!bookFile) throw new Error("run requires --book <file> or a positional book JSON file.");

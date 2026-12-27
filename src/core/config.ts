@@ -8,6 +8,7 @@ export const MODEL_ROLES = [
   "derivation_planner",
   "lean_formalizer",
   "proof_repair",
+  "chain_extractor",
   "semantic_auditor",
   "mathematical_explainer",
 ] as const;

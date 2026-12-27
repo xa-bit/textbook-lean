@@ -265,14 +265,64 @@ export function EquationPage() {
         </>
       )}
 
-      {(data.derivationChainCandidates.incoming.length > 0 || data.derivationChainCandidates.outgoing.length > 0) && (
+      {(data.derivationChainPaths ?? []).length > 0 && (
         <Card
-          title={t("Candidate derivation links from source text")}
-          subtitle={t("Experimental, partial extraction from explicit equation citations. These links are not Lean-verified derivation steps.")}
+          title={t("Source reasoning paths")}
+          subtitle={t("Candidate paths assembled from explicit citations and LLM-proposed parent links. They are not Lean-checked chains.")}
         >
           <div className="notice">
             <strong>{t("Candidate only.")}</strong>{" "}
-            {t("The extractor only follows explicit equation references in the paragraph immediately before the target equation. Implicit steps and informal clues are not included.")}
+            {t("These paths connect candidate source links. A root is where the extracted graph stops, not a claim that the equation is an axiom.")}
+          </div>
+          <div className="chain-path-list">
+            {(data.derivationChainPaths ?? []).map((path, pathIndex) => (
+              <div className="chain-path" key={path.id}>
+                <div className="badge-row">
+                  <Badge value="candidate" tone="warn" />
+                  <span className="muted small-note">{t("Path {{number}}", { number: pathIndex + 1 })}</span>
+                </div>
+                <div className="chain-path-sequence">
+                  {path.edges.map((edge, edgeIndex) => (
+                    <span className="chain-hop" key={edge.id}>
+                      {edgeIndex === 0 && (
+                        <Link to={`/equations/${edge.source.id}`}>{edge.source.equationNumber ? t("Equation ({{number}})", { number: edge.source.equationNumber }) : t("Unnumbered equation")}</Link>
+                      )}
+                      <span className="chain-arrow">{label(edge.relation)} →</span>
+                      <Link to={`/equations/${edge.target.id}`}>{edge.target.equationNumber ? t("Equation ({{number}})", { number: edge.target.equationNumber }) : t("Unnumbered equation")}</Link>
+                    </span>
+                  ))}
+                </div>
+                <details className="chain-path-evidence">
+                  <summary>{t("Step evidence")}</summary>
+                  <ol className="chain-path-steps">
+                    {path.edges.map((edge) => (
+                      <li key={edge.id}>
+                        <div className="badge-row">
+                          <Badge value={edge.origin} tone={edge.origin === "explicit_reference" ? "info" : "warn"} />
+                          <span className="muted small-note">{label(edge.relation)}</span>
+                          <span className="muted small-note">{t("Lines {{range}}", { range: edge.evidenceLineStart === edge.evidenceLineEnd ? String(edge.evidenceLineStart) : `${edge.evidenceLineStart}–${edge.evidenceLineEnd}` })}</span>
+                        </div>
+                        {edge.rationale && <p><strong>{t("Rationale:")}</strong> {edge.rationale}</p>}
+                        <RichText text={edge.evidenceText} />
+                        {(edge.model || edge.promptVersion) && <div className="muted small-note">{edge.model ?? ""}{edge.promptVersion ? ` · ${edge.promptVersion}` : ""}</div>}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {(data.derivationChainCandidates.incoming.length > 0 || data.derivationChainCandidates.outgoing.length > 0) && (
+        <Card
+          title={t("Candidate derivation links from source text")}
+          subtitle={t("Explicit citations and LLM-proposed parent links. These are not Lean-verified derivation steps.")}
+        >
+          <div className="notice">
+            <strong>{t("Candidate only.")}</strong>{" "}
+            {t("Candidate only. Explicit citations are deterministic; LLM-proposed links are provisional judgments. Neither is a Lean-checked derivation step.")}
           </div>
           {data.derivationChainCandidates.incoming.length > 0 && (
             <>
@@ -282,14 +332,18 @@ export function EquationPage() {
                   <div key={link.id} className="graph-node depends_on chain-candidate">
                     <div className="badge-row">
                       <Badge value="candidate" tone="warn" />
+                      {link.origin !== "explicit_reference" && <Badge value={link.origin} tone="info" />}
                       <span className="muted small-note">{t("Lines {{range}}", { range: link.evidenceLineStart === link.evidenceLineEnd ? String(link.evidenceLineStart) : `${link.evidenceLineStart}–${link.evidenceLineEnd}` })}</span>
-                      <code>{link.referenceText}</code>
+                      {link.referenceText && <code>{link.referenceText}</code>}
+                      <span className="muted small-note">{label(link.relation)}</span>
                     </div>
                     <div>
                       <Link to={`/equations/${link.source.id}`}>{link.source.equationNumber ? t("Equation ({{number}})", { number: link.source.equationNumber }) : t("Unnumbered equation")}</Link>
                       {" → "}{t("this equation")}
                     </div>
+                    {link.rationale && <p><strong>{t("Rationale:")}</strong> {link.rationale}</p>}
                     <RichText text={link.evidenceText} />
+                    {link.model && <div className="muted small-note">{link.model}{link.promptVersion ? ` · ${link.promptVersion}` : ""}</div>}
                     <Link to={`/equations/${link.source.id}`}>{t("Open source equation")}</Link>
                   </div>
                 ))}
@@ -304,14 +358,18 @@ export function EquationPage() {
                   <div key={link.id} className="graph-node self chain-candidate">
                     <div className="badge-row">
                       <Badge value="candidate" tone="warn" />
+                      {link.origin !== "explicit_reference" && <Badge value={link.origin} tone="info" />}
                       <span className="muted small-note">{t("Lines {{range}}", { range: link.evidenceLineStart === link.evidenceLineEnd ? String(link.evidenceLineStart) : `${link.evidenceLineStart}–${link.evidenceLineEnd}` })}</span>
-                      <code>{link.referenceText}</code>
+                      {link.referenceText && <code>{link.referenceText}</code>}
+                      <span className="muted small-note">{label(link.relation)}</span>
                     </div>
                     <div>
                       {t("this equation")}{" → "}
                       <Link to={`/equations/${link.target.id}`}>{link.target.equationNumber ? t("Equation ({{number}})", { number: link.target.equationNumber }) : t("Unnumbered equation")}</Link>
                     </div>
+                    {link.rationale && <p><strong>{t("Rationale:")}</strong> {link.rationale}</p>}
                     <RichText text={link.evidenceText} />
+                    {link.model && <div className="muted small-note">{link.model}{link.promptVersion ? ` · ${link.promptVersion}` : ""}</div>}
                     <Link to={`/equations/${link.target.id}`}>{t("Open target equation")}</Link>
                   </div>
                 ))}

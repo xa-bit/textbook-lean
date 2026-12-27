@@ -27,6 +27,12 @@ import {
   type ExtractedChainCandidate,
 } from "./derivation-chain.js";
 import {
+  LLM_PARENT_SELECTION_METHOD,
+  applyChainProposalFile,
+  loadChainProposalFile,
+  type AppliedChainProposalSummary,
+} from "./chain-proposals.js";
+import {
   adaptLatexSource,
   adaptPlainTextSource,
   deriveSourceTitle,
@@ -43,6 +49,8 @@ export interface BookRunInput {
   bookSlug?: string;
   selection?: BookSelection | null;
   formalizationsPath?: string;
+  /** Optional recorded LLM chain-proposal JSON, validated against this source. */
+  chainProposalsPath?: string;
 }
 
 export interface IngestResult {
@@ -240,6 +248,7 @@ export async function ingestBook(
   const passages: SourcePassage[] = [];
   const chapterEquationCounters = new Map<string, number>();
   let chainCandidates: Array<ExtractedChainCandidate & { id: string }> = [];
+  let appliedChainProposals: AppliedChainProposalSummary | null = null;
   const docsBySection = new Map<string, { selected: boolean }>();
   for (const section of structure.sections) {
     docsBySection.set(
@@ -530,6 +539,29 @@ export async function ingestBook(
       });
     }
 
+    if (input.chainProposalsPath) {
+      const proposalFile = loadChainProposalFile(path.resolve(input.chainProposalsPath));
+      appliedChainProposals = applyChainProposalFile({
+        db,
+        bookId,
+        proposalFile,
+        lines,
+        now,
+      });
+      db.event("info", "recorded_llm_chain_proposals_applied", `Applied ${appliedChainProposals.inserted} recorded LLM chain-proposal edges`, {
+        bookId,
+        data: {
+          origin: appliedChainProposals.origin,
+          model: appliedChainProposals.model,
+          promptVersion: appliedChainProposals.promptVersion,
+          inserted: appliedChainProposals.inserted,
+          skippedAsDuplicate: appliedChainProposals.skippedAsDuplicate,
+          rejectedCandidates: appliedChainProposals.rejectedCandidates,
+          unresolved: appliedChainProposals.unresolved,
+        },
+      });
+    }
+
     const partial = selectedSections.length !== structure.sections.length;
     db.run(
       `INSERT INTO coverage_ledger(
@@ -577,17 +609,51 @@ export async function ingestBook(
     partialCoverage: selectedSections.length !== structure.sections.length,
     fullExtractionMethod,
   });
+  const storedChainCandidates = db.all<Record<string, unknown>>(
+    `SELECT id, target_equation_id, source_equation_id, method, origin, relation, rationale,
+            reference_text, evidence_text, evidence_line_start, evidence_line_end,
+            status, model, prompt_version, created_at
+     FROM derivation_chain_candidates WHERE book_id = ?
+     ORDER BY evidence_line_start, evidence_line_end, target_equation_id, source_equation_id, id`,
+    bookId,
+  ).map((row) => ({
+    id: String(row.id),
+    targetEquationId: String(row.target_equation_id),
+    sourceEquationId: String(row.source_equation_id),
+    method: String(row.method),
+    origin: String(row.origin),
+    relation: String(row.relation),
+    rationale: String(row.rationale),
+    referenceText: String(row.reference_text),
+    evidenceText: String(row.evidence_text),
+    evidenceLineStart: Number(row.evidence_line_start),
+    evidenceLineEnd: Number(row.evidence_line_end),
+    status: String(row.status),
+    model: (row.model as string | null) ?? null,
+    promptVersion: (row.prompt_version as string | null) ?? null,
+    createdAt: String(row.created_at),
+  }));
   writeJsonArtifact(bookDir, "chains/candidates.json", {
     schemaVersion: SCHEMA_VERSION,
     bookId,
     generatedAt: now,
     status: "experimental_candidates",
-    method: EXPLICIT_REFERENCE_METHOD,
-    note: "Only explicit citations in the paragraph immediately before an equation run were extracted. These are unverified candidates, not Lean-checked derivation steps.",
+    methods: [EXPLICIT_REFERENCE_METHOD, LLM_PARENT_SELECTION_METHOD],
+    note: "Explicit citations and LLM-proposed parent links are unverified candidates, not Lean-checked derivation steps.",
     selectedSections: selectedSections.map((section) => section.number),
-    total: chainCandidates.length,
-    links: chainCandidates,
+    total: storedChainCandidates.length,
+    links: storedChainCandidates,
   });
+  const recordedProposalSummary = appliedChainProposals as AppliedChainProposalSummary | null;
+  if (recordedProposalSummary) {
+    writeJsonArtifact(bookDir, "chains/llm-proposal-summary.json", {
+      schemaVersion: SCHEMA_VERSION,
+      bookId,
+      generatedAt: now,
+      sourceFile: path.basename(input.chainProposalsPath ?? ""),
+      ...recordedProposalSummary,
+    });
+  }
   fs.writeFileSync(
     path.join(bookDir, "extracted", "source.txt"),
     "Original source is preserved under source/. This file is a processing view only.\n",

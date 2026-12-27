@@ -366,25 +366,55 @@ export function getEquationComparison(
   };
 }
 
-export function getDerivationChainCandidatesForEquation(db: TextbookDb, equationId: string) {
-  const rows = db.all<Record<string, unknown>>(
-    `SELECT c.id, c.method, c.reference_text, c.evidence_text,
-            c.evidence_line_start, c.evidence_line_end, c.status,
-            s.id AS source_id, s.equation_number AS source_number, s.raw AS source_raw,
-            s.line_start AS source_line_start,
-            t.id AS target_id, t.equation_number AS target_number, t.raw AS target_raw,
-            t.line_start AS target_line_start
-     FROM derivation_chain_candidates c
-     JOIN equations s ON s.id = c.source_equation_id
-     JOIN equations t ON t.id = c.target_equation_id
-     WHERE c.target_equation_id = ? OR c.source_equation_id = ?
-     ORDER BY c.evidence_line_start, c.evidence_line_end, c.target_equation_id, c.source_equation_id`,
-    equationId,
-    equationId,
-  );
-  const links = rows.map((row) => ({
+export interface ChainCandidateEndpoint {
+  id: string;
+  equationNumber: string | null;
+  raw: string;
+  lineStart: number | null;
+}
+
+export interface ChainCandidateLink {
+  id: string;
+  method: string;
+  origin: string;
+  relation: string;
+  rationale: string;
+  model: string | null;
+  promptVersion: string | null;
+  referenceText: string;
+  evidenceText: string;
+  evidenceLineStart: number;
+  evidenceLineEnd: number;
+  status: string;
+  source: ChainCandidateEndpoint;
+  target: ChainCandidateEndpoint;
+}
+
+export interface ChainCandidatePath {
+  id: string;
+  edges: ChainCandidateLink[];
+}
+
+const CHAIN_CANDIDATE_SELECT = `SELECT c.id, c.method, c.origin, c.relation, c.rationale,
+       c.model, c.prompt_version, c.reference_text, c.evidence_text,
+       c.evidence_line_start, c.evidence_line_end, c.status,
+       s.id AS source_id, s.equation_number AS source_number, s.raw AS source_raw,
+       s.line_start AS source_line_start,
+       t.id AS target_id, t.equation_number AS target_number, t.raw AS target_raw,
+       t.line_start AS target_line_start
+FROM derivation_chain_candidates c
+JOIN equations s ON s.id = c.source_equation_id
+JOIN equations t ON t.id = c.target_equation_id`;
+
+function mapChainCandidateRow(row: Record<string, unknown>): ChainCandidateLink {
+  return {
     id: String(row.id),
     method: String(row.method),
+    origin: String(row.origin ?? "explicit_reference"),
+    relation: String(row.relation ?? "explicit_citation"),
+    rationale: String(row.rationale ?? ""),
+    model: (row.model as string | null) ?? null,
+    promptVersion: (row.prompt_version as string | null) ?? null,
     referenceText: String(row.reference_text),
     evidenceText: String(row.evidence_text),
     evidenceLineStart: Number(row.evidence_line_start),
@@ -402,11 +432,81 @@ export function getDerivationChainCandidatesForEquation(db: TextbookDb, equation
       raw: String(row.target_raw),
       lineStart: row.target_line_start === null ? null : Number(row.target_line_start),
     },
-  }));
+  };
+}
+
+function loadDerivationChainLinks(db: TextbookDb, bookId: string): ChainCandidateLink[] {
+  return db.all<Record<string, unknown>>(
+    `${CHAIN_CANDIDATE_SELECT}
+     WHERE c.book_id = ?
+     ORDER BY c.evidence_line_start, c.evidence_line_end, c.target_equation_id, c.source_equation_id, c.id`,
+    bookId,
+  ).map(mapChainCandidateRow);
+}
+
+export function getDerivationChainCandidatesForEquation(db: TextbookDb, equationId: string) {
+  const links = db.all<Record<string, unknown>>(
+    `${CHAIN_CANDIDATE_SELECT}
+     WHERE c.target_equation_id = ? OR c.source_equation_id = ?
+     ORDER BY c.evidence_line_start, c.evidence_line_end, c.target_equation_id, c.source_equation_id, c.id`,
+    equationId,
+    equationId,
+  ).map(mapChainCandidateRow);
   return {
     incoming: links.filter((link) => link.target.id === equationId),
     outgoing: links.filter((link) => link.source.id === equationId),
   };
+}
+
+/**
+ * Enumerate simple backward paths from a candidate root to the requested
+ * equation. These paths merely connect unverified edges; they do not assert a
+ * proof or a fully resolved derivation.
+ */
+export function assembleDerivationChainPaths(
+  links: ChainCandidateLink[],
+  targetEquationId: string,
+  limits: { maxDepth?: number; maxPaths?: number } = {},
+): ChainCandidatePath[] {
+  const maxDepth = limits.maxDepth ?? 12;
+  const maxPaths = limits.maxPaths ?? 40;
+  const incomingByTarget = new Map<string, ChainCandidateLink[]>();
+  for (const link of links) {
+    if (link.status === "rejected") continue;
+    const bucket = incomingByTarget.get(link.target.id) ?? [];
+    bucket.push(link);
+    incomingByTarget.set(link.target.id, bucket);
+  }
+
+  const paths: ChainCandidatePath[] = [];
+  const visit = (nodeId: string, reversed: ChainCandidateLink[], visited: Set<string>) => {
+    if (paths.length >= maxPaths || reversed.length >= maxDepth) return;
+    const incoming = incomingByTarget.get(nodeId) ?? [];
+    if (incoming.length === 0) {
+      if (reversed.length > 0) {
+        const edges = reversed.slice().reverse();
+        paths.push({ id: edges.map((edge) => edge.id).join(">"), edges });
+      }
+      return;
+    }
+    for (const edge of incoming) {
+      if (visited.has(edge.source.id)) continue;
+      const nextVisited = new Set(visited);
+      nextVisited.add(edge.source.id);
+      visit(edge.source.id, [...reversed, edge], nextVisited);
+    }
+  };
+  visit(targetEquationId, [], new Set([targetEquationId]));
+  paths.sort((a, b) => (
+    (a.edges[0]?.source.lineStart ?? Number.MAX_SAFE_INTEGER) - (b.edges[0]?.source.lineStart ?? Number.MAX_SAFE_INTEGER)
+    || a.edges.length - b.edges.length
+    || a.id.localeCompare(b.id)
+  ));
+  return paths.slice(0, maxPaths);
+}
+
+export function getDerivationChainPaths(db: TextbookDb, bookId: string, targetEquationId: string) {
+  return assembleDerivationChainPaths(loadDerivationChainLinks(db, bookId), targetEquationId);
 }
 
 export function getEquationDetail(db: TextbookDb, equationId: string) {
@@ -495,6 +595,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
     derivation: derivation ?? null,
     derivationGraph,
     derivationChainCandidates: getDerivationChainCandidatesForEquation(db, equationId),
+    derivationChainPaths: getDerivationChainPaths(db, equation.bookId, equationId),
     lean: lean ?? null,
     narrative,
     comparison,

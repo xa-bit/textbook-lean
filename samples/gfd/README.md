@@ -14,7 +14,7 @@ This directory is a snapshot of a real partial-book run on *Introduction to Geop
 - **Physical/model equations:** 2
 - **Lean:** 4.37.1; **Mathlib:** v4.37.1
 - **Workflow tasks:** 112 succeeded, 0 failed
-- **Candidate source-derivation links (experimental, unverified):** 14 links, 7 target equations; see below
+- **Candidate source-derivation links (experimental, unverified):** 20 links over 13 target equations — 14 explicit citations plus 6 recorded LLM-proposal edges; see below
 - **Coverage flag:** **partial-book** — only the five selected sections are counted. The original source is not included in this snapshot.
 
 The source book itself remains outside the repository and under its own terms. The snapshot contains the extracted evidence for the selected sections and the generated formalizations.
@@ -49,11 +49,18 @@ The module is gated by the latest Lean kernel result: if an equation is unverifi
 
 ## Partial source-derivation chain extraction (experiment)
 
-The snapshot also contains the first narrow attempt to extract chain evidence from the source, independent of Lean step verification. Ingestion scans the paragraph immediately before each equation run in the selected sections for explicit numeric citations. A citation such as `(2.2)` expands to the labelled sources `2.2a` and `2.2b`; only references to earlier equations are retained.
+The deterministic first layer scans the paragraph immediately before each equation run in the selected sections for explicit numeric citations. A citation such as `(2.2)` expands to the labelled sources `2.2a` and `2.2b`; only references to earlier equations are retained. This produced **14 candidate links targeting 7 equations**: (2.6), (2.7), the unnumbered acceleration conversion after (2.8), (2.9), the unnumbered `U = u + Ω × r` expression after (2.9), (2.10), and (2.11). Equation pages show the incoming and outgoing links with their citations, evidence paragraphs, and line ranges.
 
-This yielded **14 candidate links targeting 7 equations**: (2.6), (2.7), the unnumbered acceleration conversion after (2.8), (2.9), the unnumbered `U = u + Ω × r` expression after (2.9), (2.10), and (2.11). For example, (2.7) has candidate incoming links from (2.3a), (2.3b), (2.4a), and (2.4b); (2.9) is linked to (2.10) and (2.11) as well as the unnumbered vector expression. Equation pages show the incoming and outgoing cards, the matched citation, the source paragraph, and its line range.
+The second, experimental layer adds LLM-assisted parent proposals for the implicit wording that the explicit extractor misses. With no live provider configured in this run, it used the recorded proposal [`examples/gfd-chain-proposals.json`](../../examples/gfd-chain-proposals.json), labelled `origin = recorded_llm_proposal`. The proposal contributed **6 candidate edges**:
 
-These are **unreviewed source citations, not derived or Lean-checked steps**. The extractor does not follow implicit wording such as "the preceding expressions" or "the last relations", does not yet connect candidate links to Lean step theorems, and changes no kernel-verification status. The records are in the `derivation_chain_candidates` table and [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json); the extraction method is described in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13.
+```text
+2.1a → 2.3a → 2.4a → 2.8a
+2.1b → 2.3b → 2.4b → 2.8b
+```
+
+The `2.1 → 2.3` steps are explicitly marked as reconstructed (the source states the position-vector equality but does not say "using (2.1)"). Two proposed adjacency edges `2.7 → 2.8a` and `2.7 → 2.8b` were rejected, and unresolved notation/substitution questions about the underbraced U, V, x, and y labels were preserved in [`chains/llm-proposal-summary.json`](workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json). The equation page now shows an **原文推理路径 / Source reasoning paths** card; the (2.8a) page displays the complete path with per-step origin, relation, rationale, verbatim quote, and line range. See the screenshot `derivation-chain-paths-2-8a-zh.png`.
+
+The snapshot now contains **20 candidate links over 13 target equations** in the `derivation_chain_candidates` table and [`chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json): 14 deterministic explicit-citation edges and 6 recorded LLM-proposal edges. All are still **unreviewed source candidates, not derived or Lean-checked steps**. The LLM is not used for the final formalization or for any kernel check; it does not alter a kernel-verification status or semantic-review state. No live model endpoint was called in this run. The layers and their limits are documented in [`docs/TEST_REPORT.md`](../../docs/TEST_REPORT.md) §13–14.
 
 ## Other selected equations
 
@@ -69,11 +76,12 @@ These are **unreviewed source citations, not derived or Lean-checked steps**. Th
 - [`workspace/books/book_gfd_ce60786f/reports/`](workspace/books/book_gfd_ce60786f/reports/) — final verification report, coverage ledger, workflow tasks, and summary. The source copy is intentionally omitted.
 - [`workspace/books/book_gfd_ce60786f/catalog/equations.json`](workspace/books/book_gfd_ce60786f/catalog/equations.json) — the 41-equation catalog.
 - [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json) — the 36 derivations with atomic steps and provenance.
-- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 14 experimental, unverified source-citation candidates and their evidence paragraphs.
+- [`workspace/books/book_gfd_ce60786f/chains/candidates.json`](workspace/books/book_gfd_ce60786f/chains/candidates.json) — the 20 experimental, unverified candidate edges with their origins and evidence.
+- [`workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json`](workspace/books/book_gfd_ce60786f/chains/llm-proposal-summary.json) — the recorded-proposal import summary, rejected candidates, and unresolved notes.
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, and repaired array-formula examples.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, LLM-assisted candidate paths, and repaired array-formula examples.
 
 To open this snapshot in the local control center:
 

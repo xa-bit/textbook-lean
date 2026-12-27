@@ -9,6 +9,7 @@ export const PROMPT_VERSIONS: Record<ModelRole, string> = {
   derivation_planner: "derivation-planner-v1",
   lean_formalizer: "lean-formalizer-v1",
   proof_repair: "proof-repair-v1",
+  chain_extractor: "source-chain-extractor-v1",
   semantic_auditor: "semantic-auditor-v1",
   mathematical_explainer: "mathematical-explainer-v1",
 };
@@ -66,6 +67,8 @@ function roleSystemPrompt(role: ModelRole): string {
       return `${shared}\nTranslate the reviewed derivation into Lean 4 + Mathlib. Prefer explicit intermediate lemmas and readable calc chains. Do not use sorry, admit, or project axioms.`;
     case "proof_repair":
       return `${shared}\nRepair the proof using the actual Lean diagnostics. Do not weaken the theorem statement, remove hypotheses, or alter the mathematical meaning to make it compile. Return the full replacement code.`;
+    case "chain_extractor":
+      return `${shared}\nExtract candidate direct source premises for one target equation from the supplied list of earlier equations. Use explicit citations and textual or mathematical cues, quote exact source text, and never infer a parent merely from adjacency. Return only the requested JSON object; candidates are not proofs.`;
     case "semantic_auditor":
       return `${shared}\nIndependently compare the original textbook statement with the Lean theorem. Kernel acceptance is not evidence of semantic fidelity.` +
         " Check all ten fidelity questions and return the requested JSON. Reject hidden assumptions, changed quantifiers, strengthened or weakened conclusions, approximations promoted to exact equalities, and physical premises presented as mathematical theorems.";

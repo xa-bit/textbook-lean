@@ -128,9 +128,11 @@ The curated specification loader rejects reusing an assumption key with a differ
 
 ## 6. Derivations and Lean generation
 
-A separate experimental layer, `derivation_chain_candidates`, records possible source-derivation links. Ingestion scans only the paragraph immediately before each equation run in the selected sections for explicit parenthesised citations (for example `(2.2)` or `(2.8a)`). It stores source and target equation IDs, the matched citation, the preceding paragraph, its line range, the method, and `status = 'candidate'`. It expands family citations to labelled variants, rejects forward and self links, and includes unnumbered target equations. The records are also written to `chains/candidates.json`.
+A separate experimental layer, `derivation_chain_candidates`, records possible source-derivation links. Ingestion first scans the paragraph immediately before each equation run in the selected sections for explicit parenthesised citations (for example `(2.2)` or `(2.8a)`). It stores source and target equation IDs, the matched citation, the preceding paragraph, its line range, the method, and `status = 'candidate'`. It expands family citations to labelled variants, rejects forward and self links, and includes unnumbered target equations. These records are also written to `chains/candidates.json`.
 
-These candidates are not `derivation_steps`: extraction does not connect them to Lean step statements, does not compile step implications, and does not alter any verification status. Implicit wording and unmarked intermediate steps are not extracted yet. The equation API and page show incoming and outgoing candidates only as unverified review evidence.
+The same table can hold LLM-proposed parent edges through a separate `chain_extractor` role. The optional `chain-extract` CLI command asks for the immediate earlier equations actually used to reach a target, not a full proof. Its proposal JSON includes a relation, rationale, and verbatim evidence quote. Ingestion can load that JSON through `chainProposalsPath`; it validates book identity, equation IDs, backward ordering, duplicate pairs, and that each quote occurs in the stated source lines before inserting an `origin = 'llm_proposal'` (or `recorded_llm_proposal`) edge. Prompt/model/prompt-version information remains stored. A malformed proposal aborts ingestion rather than becoming a silent link.
+
+The equation read model assembles simple backward candidate paths over the combined explicit and LLM graph and the page shows each path plus every step's origin, relation, rationale, quote, and line range. These candidates are not `derivation_steps`: extraction does not connect them to Lean step statements, does not compile step implications, and does not alter any verification status. A root only means the extracted graph stops there; it is not asserted to be an axiom. Implicit wording and unmarked intermediate steps remain only proposals until reviewed.
 
 A derivation is a target equation, source equation IDs, upstream derivation IDs, ordered steps, provenance, unresolved questions, and optional model/prompt versions. Steps carry previous/result expressions, an operation, an explanation, validity justification, definitions, source references, assumptions, provenance (`explicit`, `reconstructed`, `inferred`, `ambiguous`), and Lean helper names.
 
@@ -251,6 +253,7 @@ Every object has a stable ID. Equation IDs are chapter-based sequence IDs (`...-
 - derivation_planner;
 - lean_formalizer;
 - proof_repair;
+- chain_extractor (experimental, unverified source parent proposals);
 - semantic_auditor;
 - mathematical_explainer.
 

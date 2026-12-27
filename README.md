@@ -28,7 +28,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Equation catalog that keeps unformalized equations | Implemented |
 | Scoped symbol and assumption registries | Implemented |
 | Atomic derivation reconstruction with explicit/reconstructed labels | Implemented |
-| Partial source-derived derivation-chain candidates | **Experimental first pass**; explicit citation extraction with source evidence only, not Lean-checked chain steps |
+| Partial source-derived derivation-chain candidates | **Experimental**: deterministic explicit citations plus optional LLM-proposed parent edges; shows candidate paths with source evidence, not Lean-checked chain steps |
 | Lean 4 + Mathlib Lake project and safe process execution | Implemented |
 | Actual build, placeholder scan, axiom inspection, version checks | Implemented |
 | Natural-language exposition of verified equations | Implemented; premises, derivation, result, conditions, and source-difference notes, gated by the latest Lean kernel result |
@@ -287,6 +287,8 @@ If a live model is wanted, create `textbook-lean.config.json` (or use `npm run c
 Set `OPENAI_API_KEY` in the environment (or `.env`); never put a key in the repository, config file, or Lean files. Each role has its own provider, endpoint, model, temperature, token limit, timeout, retry count, and API-key environment-variable name. The API URL is configurable so OpenAI-compatible local services can be used. The bundled `.env.example` contains variable names only.
 
 The model client records role, provider, model, prompt version, input hash, output, attempts, duration, and cache status. It redacts no secrets into logs because it never reads keys from files. The proof-repair prompt gives the model the actual Lean diagnostics, the source context, and the recorded assumptions; the driver rejects any response that changes the frozen statement/definitions and always re-runs Lean.
+
+The experimental `chain_extractor` role proposes immediate source parents for a target equation from earlier catalogued equations and source context. Run `npm run cli -- chain-extract --book-id <id> --targets 2.8a,2.8b --out chain-proposals.json` to ask a configured provider for structured proposals. The command writes an unverified proposal file; attach it with `chainProposalsPath` in the book-run JSON. Validation checks that cited equations exist, point backward, and that every quoted evidence fragment occurs in the stated source lines. Recorded proposals can be used when no live provider is configured. The GFD sample uses a recorded six-edge proposal for the (2.8) pilot; its `origin` is `recorded_llm_proposal`.
 
 **Important current boundary:** the system does not yet use a model to produce the *initial* derivation/formalization specification for an arbitrary equation. Initial specifications in the delivered workflow are curated or reviewed. A model can be configured for independent semantic review of an existing formal statement, and for proof repair. See [Remaining work](#remaining-work).
 
