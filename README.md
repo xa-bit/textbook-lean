@@ -87,7 +87,23 @@ npm run cli -- lean-check
 ### Run the local web control center
 
 ```bash
-npm run cli -- web --port 4317
+npm start
+# equivalent: npm run cli -- web --port 4317
+```
+
+`npm start` reads the default `./workspace` by default. In this checkout that workspace is built from `examples/gfd-combined-selection.json` (sections 2.1, 2.3, 2.5, 3.1, 3.3 plus whole chapters 15 and 16): 232 formulas, 41 kernel-verified Lean declarations, and 368 candidate relations after the recorded/live chain files are re-applied. Its Book page therefore exposes chapter 15 and 16 pages with their full extracted content. The two historical snapshots remain separate (`samples/gfd` and `samples/gfd-ch15-16`).
+
+To rebuild the combined workspace data:
+
+```bash
+npm run gfd:combined
+for f in examples/gfd-chain-live-2-4.json \
+         examples/gfd-chain-sequence-2-1-2-4.json \
+         examples/gfd-chain-sequence-2-all.json \
+         examples/gfd-ch15-chain-sequence.json \
+         examples/gfd-ch16-chain-sequence.json; do
+  npm run cli -- chain-apply --book-id book_gfd_ce60786f --file "$f"
+done
 ```
 
 Open <http://127.0.0.1:4317>. The server binds to `127.0.0.1` by default. It serves the built web app and the JSON API. For frontend development, run `npm run dev:web` alongside `npm run dev:server`; Vite proxies `/api` to the local API.
@@ -100,10 +116,10 @@ Each equation page also has a **Natural-language exposition** card. For a Lean-k
 
 ### Run the GFD test
 
-`examples/gfd-selection.json` selects sections 2.1, 2.3, 2.5, 3.1, and 3.3 of the local copy of *Introduction to Geophysical Fluid Dynamics* and points to the reviewed formalization fixture `examples/gfd-formalizations.json`.
+`examples/gfd-selection.json` selects sections 2.1, 2.3, 2.5, 3.1, and 3.3 of the local copy of *Introduction to Geophysical Fluid Dynamics* and points to the reviewed formalization fixture `examples/gfd-formalizations.json`. Run it in a separate workspace so it does not replace the combined default workspace:
 
 ```bash
-npm run cli -- run --book examples/gfd-selection.json
+npm run cli -- run --book examples/gfd-selection.json --workspace workspace-gfd-ch2
 ```
 
 The source path is resolved relative to the book JSON file. Adjust `sourcePath` if your copy lives somewhere else. The original source is copied into the book workspace and is never modified.
@@ -112,7 +128,7 @@ Useful commands:
 
 ```bash
 # Stop after generating Lean files without compiling
-npm run cli -- run --book examples/gfd-selection.json --stop-after generate
+npm run cli -- run --book examples/gfd-selection.json --workspace workspace-gfd-ch2 --stop-after generate
 
 # Resume a paused or interrupted run
 npm run cli -- resume --book-id <book_id>

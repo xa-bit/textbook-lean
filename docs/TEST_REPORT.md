@@ -77,11 +77,11 @@ Actual result:
 
 ```text
  ✓ tests/core.test.ts (26 tests) 17ms
- ✓ tests/mini.e2e.test.ts (9 tests) 43893ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 37289ms
 
  Test Files  2 passed (2)
       Tests  35 passed (35)
-   Duration  44.42s
+   Duration  37.72s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -629,7 +629,24 @@ The UI walkthrough also exposed a **stale-data issue in the original chapter-2 s
 
 Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 647 kB, 549 ms), and `lake build` (18533 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
 
-## 19. Reproducibility notes
+## 19. Default `npm start` workspace: combined chapters 2/3 and 15–16
+
+The browser complaint ("click chapter 15 and the worksheet is empty") was not a page bug after the chapter UI was added. The default `./workspace` still held only the old section selection (2.1, 2.3, 2.5, 3.1, 3.3), so chapter 15 had no extracted equations. `examples/gfd-combined-selection.json` now combines those five original sections with whole chapters 15 and 16, and `examples/gfd-combined-formalizations.json` combines the 36 old fixtures with the 5 chapter-15–16 fixtures (41 total). The root workspace was rebuilt with:
+
+```bash
+npm run gfd:combined
+npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-chain-live-2-4.json
+npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-chain-sequence-2-1-2-4.json
+npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-chain-sequence-2-all.json
+npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-ch15-chain-sequence.json
+npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-ch16-chain-sequence.json
+```
+
+The reingest produced **232 formulas** (41 from the old chapter-2/3 selection + 191 from chapters 15–16), 18 selected sections, 41 formalization fixtures, and 41 kernel-verified declarations (26 `semantic_reviewed`, 12 `kernel_verified`, 3 `formalization_pending` at the semantic gate; the rest are 189 `extracted` and 2 `empirical_or_assumed`). Before chain files were re-applied the new combined run produced 135 candidate edges (129 explicit references gained from cross-chapter citations plus 6 recorded). Re-applying the five live files added 233 edges without changing earlier proofs; the final graph is **368 candidate edges over 190 target equations**: 129 explicit, 6 recorded LLM, 233 live LLM. This matches the sum of the old 55-edge graph and 313-edge chapter-15/16 graph; no additional edges were invented by the merge. The combined workspace uses one book id (`book_gfd_ce60786f`) and a new title; `gfd:test` now points at an isolated `workspace-gfd-ch2` so it cannot silently replace the default combined workspace.
+
+Verified against the running `npm start` process at `127.0.0.1:4317`: `GET /api/books/book_gfd_ce60786f` reports the combined selection and selected sections; `GET /api/chapters/book_gfd_ce60786f-ch15` reports chapter 15 with 96 formulas, 163 passages and 144 relation candidates. A fresh headless-Chrome navigation to `/chapters/book_gfd_ce60786f-ch15` rendered 96 formula items, 0 KaTeX errors and 0 browser exceptions. The old and chapter-specific snapshots were retained unchanged except for the earlier chapter-index repair in `samples/gfd`.
+
+## 20. Reproducibility notes
 
 - The chapter-15–16 extraction lives in a separate ignored working workspace and a separate committed snapshot, `samples/gfd-ch15-16/`; it does not overwrite `samples/gfd/`. The snapshot omits `source/` and keeps only the redacted `extracted/source.txt` processing view. Its selected-scope metadata is recorded in `examples/gfd-ch15-16-selection.json`.
 - The five chapter-15–16 formalization fixtures were authored for this pilot: two conditional thermal-wind derivations and three definitions of dimensionless numbers. Their 186 unformalized peers are explicitly still at `extracted`; no model output is counted as a proof unless its actual Lean compilation record says kernel-verified. The `semantic_reviewed` statuses for these five come from the configured model reviewer plus the mechanical rule audit, not a human review.
