@@ -1060,6 +1060,105 @@
       }
     },
     {
+      "equationNumber": "15.57",
+      "title": "Definition of the pseudo-time grid-relocation coefficient α",
+      "summary": "Definitional Lean theorem for (15.57): define α = L/(T F), with nonzero time-scale T and gradient-scale F to keep the source quotient on its ordinary domain.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.57"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_timescale_15_57",
+          "statement": "T != 0",
+          "explanation": "The source's time scale T is a nonzero time; nonzero keeps the quotient defined in the usual real-number reading.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hT",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.57",
+          "equations": [
+            "15.57"
+          ]
+        },
+        {
+          "key": "nonzero_gradient_scale_15_57",
+          "statement": "F != 0",
+          "explanation": "F is the typical change in the function f; nonzero keeps the quotient defined in the usual real-number reading.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hF",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.57",
+          "equations": [
+            "15.57"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The text defines α := L/(T F) from a distance scale L, time scale T and typical function-change scale F. The Lean theorem records this definition and its quotient domain conditions.",
+        "steps": [
+          {
+            "previousExpression": "L, T and F are the stated distance, time and gradient scales",
+            "resultExpression": "gfd15_alpha57 L T F = L / (T * F)",
+            "operation": "Introduce the definition of α from the source.",
+            "explanation": "This is a definitional identity, not a claim that the grid-relocation algorithm converges or that the scales are positive.",
+            "validity": "Kernel-checked by rfl after the definition; nonzero denominator conditions are explicit.",
+            "assumptionKeys": [
+              "nonzero_timescale_15_57",
+              "nonzero_gradient_scale_15_57"
+            ],
+            "definitionsUsed": [
+              "gfd15_alpha57"
+            ],
+            "sourceRefs": [
+              "15.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alpha_definition_15_57",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_alpha57 (L T F : ℝ) : ℝ := L / (T * F)",
+        "declarationCode": "theorem alpha_definition_15_57 (L T F : ℝ) (hT : T ≠ 0) (hF : F ≠ 0) :\n    gfd15_alpha57 L T F = L / (T * F) := by\n  have _ := hT\n  have _ := hF\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_timescale_15_57",
+          "nonzero_gradient_scale_15_57"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "L",
+          "T",
+          "F",
+          "hT",
+          "hF"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem alpha_definition_15_57",
+            "description": "Definitional identity for α"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is only the definition of α = L/(T F) with nonzero-denominator conditions. It does not prove convergence of the pseudo-time iteration or that the chosen scales are appropriate."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.6",
       "title": "Reduced-gravity zonal momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.6): take the source equation (12.19a), refrain from varying in y, so v * ∂u/∂y vanishes; the resulting equation is (15.6).",
