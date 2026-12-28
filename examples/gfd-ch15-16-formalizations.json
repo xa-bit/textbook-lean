@@ -281,6 +281,234 @@
       "provisional": true
     },
     {
+      "equationNumber": "15.6",
+      "title": "Reduced-gravity zonal momentum balance after neglecting y-variation",
+      "summary": "Conditional Lean derivation of (15.6): take the source equation (12.19a), refrain from varying in y, so v * ∂u/∂y vanishes; the resulting equation is (15.6).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reduced_gravity_12_19a",
+          "statement": "∂u/∂t + u ∂u/∂x + v ∂u/∂y - f v = -g' ∂h/∂x (equation 12.19a)",
+          "explanation": "The source explicitly says that (15.6) is obtained by using the reduced-gravity model (12.19) on an f-plane, with the reduced-gravity constant g' = g(rho0-rho1)/rho0. This is an earlier equation in the same book, not a new fitted assumption.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h1219a",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.6",
+          "equations": [
+            "15.6"
+          ]
+        },
+        {
+          "key": "no_y_variation_15_6",
+          "statement": "∂u/∂y = 0 for all t, x, y",
+          "explanation": "The source text says: 'We neglect all variations in the y-direction.' This is applied to the u-velocity in (12.19a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hyu",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.6",
+          "equations": [
+            "15.6"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Start with (12.19a), substitute ∂u/∂y=0, and simplify; the surviving terms are exactly (15.6).",
+        "steps": [
+          {
+            "previousExpression": "∂u/∂t + u ∂u/∂x + v ∂u/∂y - f v = -g' ∂h/∂x with ∂u/∂y=0",
+            "resultExpression": "∂u/∂t + u ∂u/∂x - f v = -g' ∂h/∂x",
+            "operation": "Specialize the source equation (12.19a) to y-independent u and remove the zero advective term.",
+            "explanation": "This closes the ordered-extraction gap at (15.6) using the earlier source equation named by the text itself; it does not introduce a new physical assumption.",
+            "validity": "Kernel-checked conditional implication in Lean from the stated (12.19a) premise and the no-y-variation premise.",
+            "assumptionKeys": [
+              "reduced_gravity_12_19a",
+              "no_y_variation_15_6"
+            ],
+            "definitionsUsed": [
+              "gfd15_dT6",
+              "gfd15_dX6",
+              "gfd15_dY6"
+            ],
+            "sourceRefs": [
+              "12.19a",
+              "15.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "reduced_gravity_u_15_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_dT6 (u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ :=\n  deriv (fun τ => u τ x y) t\n\nnoncomputable def gfd15_dX6 (u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ :=\n  deriv (fun ξ => u t ξ y) x\n\nnoncomputable def gfd15_dY6 (u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ :=\n  deriv (fun η => u t x η) y",
+        "declarationCode": "theorem reduced_gravity_u_15_6\n    (u v h : ℝ → ℝ → ℝ → ℝ) (f gp : ℝ)\n    (h1219a : ∀ t x y,\n      gfd15_dT6 u t x y + u t x y * gfd15_dX6 u t x y\n        + v t x y * gfd15_dY6 u t x y - f * v t x y\n        = -gp * gfd15_dX6 h t x y)\n    (hyu : ∀ t x y, gfd15_dY6 u t x y = 0)\n    (t x y : ℝ) :\n    gfd15_dT6 u t x y + u t x y * gfd15_dX6 u t x y - f * v t x y\n      = -gp * gfd15_dX6 h t x y := by\n  simpa [hyu t x y] using h1219a t x y",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "h",
+          "f",
+          "gp",
+          "h1219a",
+          "hyu",
+          "t",
+          "x",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem reduced_gravity_u_15_6",
+            "description": "Specialization of (12.19a) to (15.6)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem assumes (12.19a), which is an earlier equation in the same source. That equation is not extracted in this chapter scope, so it is an explicit premise rather than an extra fitted assumption.",
+          "The cancellation uses ∂u/∂y=0, exactly the y-independence stated in the source. It does not claim that an f-plane or y-independent flow exists physically."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "15.7",
+      "title": "Reduced-gravity meridional momentum balance after neglecting y-variation",
+      "summary": "Conditional Lean derivation of (15.7): specialize (12.19b) to y-independent v and h; both ∂v/∂y and ∂h/∂y vanish, leaving (15.7).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reduced_gravity_12_19b",
+          "statement": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -g' ∂h/∂y (equation 12.19b)",
+          "explanation": "The source explicitly invokes the reduced-gravity model (12.19) on an f-plane when writing (15.7). It is an earlier equation of the same book, not an added modeling choice.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h1219b",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.7",
+          "equations": [
+            "15.7"
+          ]
+        },
+        {
+          "key": "no_y_variation_v_15_7",
+          "statement": "∂v/∂y = 0 for all t, x, y",
+          "explanation": "The source says it neglects all variations in the y-direction.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hyv",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.7",
+          "equations": [
+            "15.7"
+          ]
+        },
+        {
+          "key": "no_y_variation_h_15_7",
+          "statement": "∂h/∂y = 0 for all t, x, y",
+          "explanation": "The same y-independence statement applies to the layer thickness h in (12.19b).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hyh",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.7",
+          "equations": [
+            "15.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Specialize (12.19b) to y-independent v and h; then both y-derivative terms vanish, leaving (15.7).",
+        "steps": [
+          {
+            "previousExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -g' ∂h/∂y with ∂v/∂y=∂h/∂y=0",
+            "resultExpression": "∂v/∂t + u ∂v/∂x + f u = 0",
+            "operation": "Use (12.19b) and cancel its two zero y-derivative terms.",
+            "explanation": "This closes the ordered-extraction gap at (15.7) via the earlier source equation named by the text, with no additional fitted assumption.",
+            "validity": "Kernel-checked conditional implication in Lean from the (12.19b) and y-independence premises.",
+            "assumptionKeys": [
+              "reduced_gravity_12_19b",
+              "no_y_variation_v_15_7",
+              "no_y_variation_h_15_7"
+            ],
+            "definitionsUsed": [
+              "gfd15_dT7",
+              "gfd15_dX7",
+              "gfd15_dY7"
+            ],
+            "sourceRefs": [
+              "12.19b",
+              "15.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "reduced_gravity_v_15_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_dT7 (v : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ :=\n  deriv (fun τ => v τ x y) t\n\nnoncomputable def gfd15_dX7 (v : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ :=\n  deriv (fun ξ => v t ξ y) x\n\nnoncomputable def gfd15_dY7 (v : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ :=\n  deriv (fun η => v t x η) y",
+        "declarationCode": "theorem reduced_gravity_v_15_7\n    (u v h : ℝ → ℝ → ℝ → ℝ) (f gp : ℝ)\n    (h1219b : ∀ t x y,\n      gfd15_dT7 v t x y + u t x y * gfd15_dX7 v t x y\n        + v t x y * gfd15_dY7 v t x y + f * u t x y\n        = -gp * gfd15_dY7 h t x y)\n    (hyv : ∀ t x y, gfd15_dY7 v t x y = 0)\n    (hyh : ∀ t x y, gfd15_dY7 h t x y = 0)\n    (t x y : ℝ) :\n    gfd15_dT7 v t x y + u t x y * gfd15_dX7 v t x y + f * u t x y = 0 := by\n  simpa [hyv t x y, hyh t x y] using h1219b t x y",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "h",
+          "f",
+          "gp",
+          "h1219b",
+          "hyv",
+          "hyh",
+          "t",
+          "x",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem reduced_gravity_v_15_7",
+            "description": "Specialization of (12.19b) to (15.7)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem assumes (12.19b), an earlier equation in the same source. That equation is outside the extracted chapter scope, so it is an explicit premise rather than an extra fitted assumption.",
+          "The two cancellations use ∂v/∂y=0 and ∂h/∂y=0, the y-independence stated by the source. No physical existence claim is made."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
       "equationNumber": "16.1",
       "title": "Temporal Rossby number definition",
       "summary": "Definitional Lean check of (16.1) using the RHS written in the textbook.",

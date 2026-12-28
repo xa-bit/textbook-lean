@@ -105,7 +105,8 @@ export function buildChapterReasoningChain(args: {
   const steps = sequenceFile.sequence.steps.map((step, index) => {
     const formula = byNumber.get(step.targetEquationNumber);
     if (!formula) throw new Error(`Sequence target not found in chapter ${chapterNumber}: ${step.targetEquationNumber}`);
-    const evidence = sequenceFile.edges
+    const resolution = step.resolution;
+    const graphEvidence = sequenceFile.edges
       .filter((edge: ChainProposalEdge) => edge.targetEquationNumber === step.targetEquationNumber
         && step.parentEquationNumbers.includes(edge.sourceEquationNumber))
       .map((edge) => ({
@@ -117,17 +118,31 @@ export function buildChapterReasoningChain(args: {
         evidenceLineStart: edge.evidenceLineStart,
         evidenceLineEnd: edge.evidenceLineEnd,
       }));
+    const resolutionEvidence = resolution ? [{
+      sourceEquationNumber: resolution.sourceEquationNumber,
+      targetEquationNumber: step.targetEquationNumber,
+      relation: "specialize_source_model",
+      rationale: resolution.explanation,
+      evidenceQuote: resolution.sourceQuote,
+      evidenceLineStart: resolution.sourceLineStart,
+      evidenceLineEnd: resolution.sourceLineEnd,
+    }] : [];
+    const evidence = resolution ? resolutionEvidence : graphEvidence;
     const verification = formula.leanDeclarationId ? getLatestVerification(db, formula.leanDeclarationId) : undefined;
-    const mode: ReasoningStepMode = step.outcome === "root"
-      ? "assumption"
-      : step.outcome === "linked"
-        ? "derivation"
-        : "unresolved";
-    const rationale = step.outcome === "root"
-      ? step.rootRationale ?? "The ordered extraction marked this equation as a new chain starting point."
-      : evidence.length > 0
-        ? unique(evidence.map((item) => item.rationale)).join(" ")
-        : step.unresolved.join(" ");
+    const mode: ReasoningStepMode = resolution
+      ? "derivation"
+      : step.outcome === "root"
+        ? "assumption"
+        : step.outcome === "linked"
+          ? "derivation"
+          : "unresolved";
+    const rationale = resolution
+      ? resolution.explanation
+      : step.outcome === "root"
+        ? step.rootRationale ?? "The ordered extraction marked this equation as a new chain starting point."
+        : evidence.length > 0
+          ? unique(evidence.map((item) => item.rationale)).join(" ")
+          : step.unresolved.join(" ");
     return {
       index: index + 1,
       targetEquationId: formula.id,
@@ -138,13 +153,13 @@ export function buildChapterReasoningChain(args: {
       sectionTitle: sectionTitle.get(formula.sectionId) ?? "",
       sourceLineStart: formula.lineStart,
       sourceLineEnd: formula.lineEnd,
-      outcome: step.outcome,
+      outcome: resolution ? "linked" : step.outcome,
       mode,
-      premiseEquationNumbers: step.parentEquationNumbers,
+      premiseEquationNumbers: resolution ? [resolution.sourceEquationNumber] : step.parentEquationNumbers,
       relationLabels: unique(evidence.map((item) => item.relation)),
       rationale,
       evidence,
-      unresolved: step.unresolved,
+      unresolved: resolution ? [] : step.unresolved,
       lean: {
         kernelVerified: Boolean(verification?.kernelVerified),
         formalizationStatus: formula.formalizationStatus,

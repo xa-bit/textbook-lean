@@ -605,6 +605,7 @@ const valueZh: Record<string, string> = {
   derivation: "推导",
   unresolved: "待补",
   "Lean verified": "Lean 已验证",
+  specialize_source_model: "代入原文模型",
 };
 
 function interpolate(template: string, vars?: Vars): string {

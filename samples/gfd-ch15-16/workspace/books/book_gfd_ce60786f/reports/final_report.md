@@ -1,14 +1,16 @@
 # Verification report: Introduction to Geophysical Fluid Dynamics — chapters 15–16
 
-Run completed for book `book_gfd_ce60786f` at 2026-12-28T15:43:56.143Z.
+Run completed for book `book_gfd_ce60786f` at 2026-12-28T19:09:55.864Z.
 
 ## Lean commands actually executed
 
 - `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter15.Eq_15_3` → exit code 0, kernel-verified: true, cache hit: true
 - `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter15.Eq_15_4` → exit code 0, kernel-verified: true, cache hit: true
-- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter16.Eq_16_1` → exit code 0, kernel-verified: true, cache hit: false
-- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter16.Eq_16_2` → exit code 0, kernel-verified: true, cache hit: false
-- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter16.Eq_16_3` → exit code 0, kernel-verified: true, cache hit: false
+- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter15.Eq_15_6` → exit code 0, kernel-verified: true, cache hit: false
+- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter15.Eq_15_7` → exit code 0, kernel-verified: true, cache hit: false
+- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter16.Eq_16_1` → exit code 0, kernel-verified: true, cache hit: true
+- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter16.Eq_16_2` → exit code 0, kernel-verified: true, cache hit: true
+- `/Users/xsc/.elan/bin/lake build Books.Gfd.Chapter16.Eq_16_3` → exit code 0, kernel-verified: true, cache hit: true
 
 No result here is marked kernel-verified unless the command above exited successfully, no proof placeholder was present, the theorem was declared, no non-foundational axioms were used, and the recorded Lean/Mathlib versions matched the pinned environment.
 

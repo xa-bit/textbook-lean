@@ -25,6 +25,17 @@ export const RejectedChainProposalSchema = z.object({
   reason: z.string().min(1),
 });
 
+export const ChainGapResolutionSchema = z.object({
+  status: z.literal("resolved"),
+  sourceEquationNumber: z.string().min(1),
+  sourceQuote: z.string().min(1),
+  sourceLineStart: z.number().int().positive(),
+  sourceLineEnd: z.number().int().positive(),
+  explanation: z.string().min(1),
+  premises: z.array(z.string()).default([]),
+  leanTheorem: z.string().min(1),
+});
+
 export const ChainSequenceStepSchema = z.object({
   targetEquationNumber: z.string().min(1),
   outcome: z.enum(["root", "linked", "unlinked"]),
@@ -32,7 +43,12 @@ export const ChainSequenceStepSchema = z.object({
   parentEquationNumbers: z.array(z.string()),
   rootRationale: z.string().optional(),
   unresolved: z.array(z.string()).default([]),
+  /** A later checked resolution of an initially unlinked ordered step. The
+   * original outcome stays recorded; this overlay is used only by the
+   * reasoning-chain reader. */
+  resolution: ChainGapResolutionSchema.optional(),
 });
+
 
 export const ChainSequenceSchema = z.object({
   mode: z.literal("ordered-chapter-chain"),

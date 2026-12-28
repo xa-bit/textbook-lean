@@ -38,7 +38,7 @@ Ordered chapter-level extraction was run with `chain-sequence`:
 | chapter 16 | 91 | 83 | 6 | 2 | 140 | 99 | 41 |
 | combined | **176** | **150** | **21** | **5** | **260** | **198** | **62** |
 
-The 5 unlinked formulas remain explicitly unlinked: 15.5, 15.6, 15.7, 16.15, 16.34. Some source derivations refer to earlier chapters (e.g. 12.19), to an unnumbered display, or to omitted intermediate algebra; they were not forced into a connection. Thus **171/176** numbered formulas have an accepted path (150 linked plus 21 declared roots); **5 do not**.
+The 5 unlinked formulas in the candidate ordered extraction remain explicitly unlinked: 15.5, 15.6, 15.7, 16.15, 16.34. Some source derivations refer to earlier chapters (e.g. 12.19), to an unnumbered display, or to omitted intermediate algebra; they were not forced into a connection. Thus **171/176** numbered formulas have an accepted path (150 linked plus 21 declared roots); **5 do not**. A later proof pass resolves **15.6 and 15.7** from the earlier source equations (12.19a/b) by the source's own y-independence condition (see the reasoning-chain and Lean notes below); the original sequence file records those resolutions as an overlay, not as newly invented graph edges. **15.5** remains unresolved because the source only says it “can be discretized” from (15.3).
 
 Files:
 
@@ -55,9 +55,9 @@ Files:
 - **(15.4)** the y-direction thermal-wind counterpart;
 - **(16.1), (16.2), (16.3)** definitions of the temporal Rossby number, Rossby number, and Ekman number.
 
-The latest results are **5 kernel-verified** Lean declarations, all with exit code 0, no placeholders, and no custom axioms. All five also passed the mechanical rule audit and the configured model semantic review (`semantic_reviewed`). The remaining **186 formulas are still `extracted`** and have no formalization proof. This is therefore a complete extraction and only a first formalization slice, not an all-191 Lean verification.
+The latest results are **7 kernel-verified** Lean declarations, all with exit code 0, no placeholders, and no custom axioms. All seven also passed the mechanical rule audit and the configured model semantic review (`semantic_reviewed`). In addition to 15.3, 15.4 and the three chapter-16 definitions, **15.6 and 15.7 are now derived from the source's reduced-gravity equations (12.19a/b) by setting the y-derivatives to zero**; the theorems keep (12.19a/b) as explicit premises, not new fitted assumptions. The remaining **184 formulas are still `extracted`** and have no formalization proof. This is a complete extraction and a seven-theorem formalization slice, not an all-191 Lean verification.
 
-The proofs make assumptions explicit. The thermal-wind theorems assume nonzero f and rho0, differentiability of the relevant slices, and equality of mixed partials; the dimensionless definitions assume nonzero denominators because Lean's real division is total at zero. `lake build` of the combined chapter-2 / chapter-15 / chapter-16 Lean project succeeds (18533 jobs); `npm test` passes 35 tests (26 unit + 9 real-Lean e2e).
+The proofs make assumptions explicit. The thermal-wind theorems assume nonzero f and rho0, differentiability of the relevant slices, and equality of mixed partials; the dimensionless definitions assume nonzero denominators because Lean's real division is total at zero. `lake build` of the combined chapter-2 / chapter-15 / chapter-16 Lean project succeeds (18537 jobs); `npm test` passes 35 tests (26 unit + 9 real-Lean e2e).
 
 Files:
 
@@ -79,7 +79,7 @@ Then open <http://127.0.0.1:4317/books>, choose this book, and press **Open chap
 
 Each chapter page has three extraction tabs; chapter 15 also has a leading **Reasoning chain** tab (an artifact produced by `npm run gfd:chain15`):
 
-1. **Reasoning chain** (chapter 15 only) — 85 source-ordered steps `(15.*)`: 15 assumptions/starting points, 67 “from … derive …” steps, and 3 open gaps (15.5–15.7). Each card shows the rendered formula, rationale, candidate relation labels, source evidence, unresolved questions, and the latest Lean status. 2/85 nodes are Lean verified (15.3 and 15.4); this is an extraction-grounded candidate chain, not a proof that every implication holds.
+1. **Reasoning chain** (chapter 15 only) — 85 source-ordered steps `(15.*)`: 15 assumptions/starting points, 69 “from … derive …” steps, and 1 open gap (15.5). The two former gaps 15.6 and 15.7 are now derivations from the earlier source equations (12.19a/b), explicitly using the source's y-independence; each node keeps its equation label. Each card shows the rendered formula, rationale, relation labels, source evidence, unresolved questions, and latest Lean status. **4/85 nodes are Lean verified** (15.3, 15.4, 15.6, 15.7); the other linked implications remain candidates, not proofs.
 1. **Formulas** — searchable/filterable source-ordered list plus a detail panel with rendered LaTeX, badges, context, variables/units, source lines and incoming/outgoing relation links.
 2. **Logical relations** — all candidate relations touching the chapter, with relation type, origin, rationale, evidence quote and source lines.
 3. **Whole chapter source** — the full source-order mix of source passages and formula cards (loads in pages of 80).
@@ -89,6 +89,6 @@ Each chapter page has three extraction tabs; chapter 15 also has a leading **Rea
 ![Chapter 15 source-order timeline](screenshots/chapter-15-source-zh.png)
 ![Chapter 15 reasoning chain](screenshots/chapter-15-reasoning-chain-zh.png)
 
-A headless-Chrome smoke check verified the chapter-15 page: 96 formula items, 144 relation rows after "show more", 259 source-timeline items (96 formulas + 163 passages), filter `15.30` → 6 matches, no KaTeX errors and no browser exceptions. The reasoning-chain tab opens by default when its artifact exists: 45 cards first, 85 after "show more"; the "Lean verified only" filter returns the two verified nodes; the first cards show `假设 15.1`, `假设 15.2`, `由 15.1, 15.2 得 15.3` and `由 15.3, 15.2 得 15.4`; no KaTeX errors or browser exceptions. The route uses `GET /api/chapters/:chapterId`, built from the same read model as `chapter-ir`; it performs no model calls or writes.
+A headless-Chrome smoke check verified the chapter-15 page: 96 formula items, 144 relation rows after "show more", 259 source-timeline items (96 formulas + 163 passages), filter `15.30` → 6 matches, no KaTeX errors and no browser exceptions. The reasoning-chain tab opens by default when its artifact exists: 45 cards first, 85 after "show more"; the "Lean verified only" filter returns four verified nodes; the first cards show `假设 15.1`, `假设 15.2`, `由 15.1, 15.2 得 15.3`, `由 15.3, 15.2 得 15.4`, `缺少前置 15.5`, `由 12.19a 得 15.6` and `由 12.19b 得 15.7`; the gap filter returns only 15.5; no KaTeX errors or browser exceptions. The route uses `GET /api/chapters/:chapterId`, built from the same read model as `chapter-ir`; it performs no model calls or writes.
 
-All extraction records remain candidates; **5/191** formulas have kernel-verified proofs, and **186/191** are explicitly unformalized.
+All extraction records remain candidates; **7/191** formulas have kernel-verified proofs, and **184/191** are explicitly unformalized.
