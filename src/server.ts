@@ -4,6 +4,7 @@ import express from "express";
 import { z } from "zod";
 import type { AppConfig } from "./core/config.js";
 import { openDb } from "./core/db.js";
+import { getChapterFormulaIrById } from "./core/chapter-ir.js";
 import {
   getBookDetail,
   getCoverage,
@@ -71,6 +72,15 @@ export async function startServer(config: AppConfig, options: ServerOptions = {}
     const detail = getBookDetail(db, request.params.bookId);
     if (!detail) {
       response.status(404).json({ error: "Book not found." });
+      return;
+    }
+    response.json(detail);
+  });
+
+  app.get("/api/chapters/:chapterId", (request, response) => {
+    const detail = getChapterFormulaIrById(db, request.params.chapterId);
+    if (!detail) {
+      response.status(404).json({ error: "Chapter not found." });
       return;
     }
     response.json(detail);

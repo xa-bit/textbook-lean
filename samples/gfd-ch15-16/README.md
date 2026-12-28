@@ -66,10 +66,27 @@ Files:
 - [`workspace/books/book_gfd_ce60786f/reports/verification.json`](workspace/books/book_gfd_ce60786f/reports/verification.json)
 - [`workspace/books/book_gfd_ce60786f/derivations/derivations.json`](workspace/books/book_gfd_ce60786f/derivations/derivations.json)
 
-## Open it
+## Browse the chapter in the web UI
 
 ```bash
 npm run cli -- web --workspace samples/gfd-ch15-16/workspace --port 4317
 ```
 
-Then open <http://127.0.0.1:4317>. All extraction records remain candidates; **5/191** formulas have kernel-verified proofs, and **186/191** are explicitly unformalized.
+Then open <http://127.0.0.1:4317/books>, choose this book, and press **Open chapter** / **打开章节** next to chapter 15 or 16. Direct links:
+
+- chapter 15: <http://127.0.0.1:4317/chapters/book_gfd_ce60786f-ch15>
+- chapter 16: <http://127.0.0.1:4317/chapters/book_gfd_ce60786f-ch16>
+
+Each chapter page has three tabs:
+
+1. **Formulas** — searchable/filterable source-ordered list plus a detail panel with rendered LaTeX, badges, context, variables/units, source lines and incoming/outgoing relation links.
+2. **Logical relations** — all candidate relations touching the chapter, with relation type, origin, rationale, evidence quote and source lines.
+3. **Whole chapter source** — the full source-order mix of source passages and formula cards (loads in pages of 80).
+
+![Chapter 15 formula browser](screenshots/chapter-15-formulas-zh.png)
+![Chapter 15 logical relation browser](screenshots/chapter-15-relations-zh.png)
+![Chapter 15 source-order timeline](screenshots/chapter-15-source-zh.png)
+
+A headless-Chrome smoke check verified the chapter-15 page: 96 formula items, 144 relation rows after "show more", 259 source-timeline items (96 formulas + 163 passages), filter `15.30` → 6 matches, no KaTeX errors and no browser exceptions. The route uses `GET /api/chapters/:chapterId`, built from the same read model as `chapter-ir`; it performs no model calls or writes.
+
+All extraction records remain candidates; **5/191** formulas have kernel-verified proofs, and **186/191** are explicitly unformalized.

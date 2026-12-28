@@ -57,7 +57,10 @@ export function BookPage() {
               <div key={chapter.id} className="chapter-block">
                 <div className="chapter-head">
                   <h3>{t("Chapter {{number}} — {{title}}", { number: chapter.number, title: chapter.title })}</h3>
-                  <Link to={`/equations?chapterId=${chapter.id}`}>{t("Open chapter")}</Link>
+                  <div className="chapter-head-links">
+                    <Link to={`/chapters/${chapter.id}`}>{t("Open chapter")}</Link>
+                    <Link to={`/equations?chapterId=${chapter.id}`}>{t("Browse equations")}</Link>
+                  </div>
                 </div>
                 {chapter.sections.length === 0 ? <div className="muted">{t("No numbered sections.")}</div> : (
                   <div className="section-grid">

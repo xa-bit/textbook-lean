@@ -2,6 +2,7 @@ import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { DashboardPage } from "./pages/DashboardPage";
 import { BooksPage } from "./pages/BooksPage";
 import { BookPage } from "./pages/BookPage";
+import { ChapterPage } from "./pages/ChapterPage";
 import { EquationsPage } from "./pages/EquationsPage";
 import { EquationPage } from "./pages/EquationPage";
 import { DerivationPage } from "./pages/DerivationPage";
@@ -61,6 +62,7 @@ export function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/books" element={<BooksPage />} />
           <Route path="/books/:bookId" element={<BookPage />} />
+          <Route path="/chapters/:chapterId" element={<ChapterPage />} />
           <Route path="/equations" element={<EquationsPage />} />
           <Route path="/equations/:equationId" element={<EquationPage />} />
           <Route path="/derivations/:derivationId" element={<DerivationPage />} />

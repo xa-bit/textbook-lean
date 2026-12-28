@@ -140,6 +140,8 @@ The equation read model assembles simple backward candidate paths over the combi
 
 `chapter-ir` exports the chapter as a standalone read model: source-ordered formula records, all body/figure-caption passages, section boundaries and the candidate relation graph, without re-parsing the source. It is intended as the intermediate representation between whole-chapter extraction and future per-formula formalization. The chapter-15–16 pilot demonstrates this layer: 191 formulas and 304 passages were extracted into two bundles and 313 candidate relations were recorded; only five formulas have kernel-verified proofs so far, because the fixture work for the remaining 186 has not been done.
 
+The web UI exposes this layer at `/chapters/:chapterId` (`GET /api/chapters/:chapterId`). The Book page links each chapter's "Open chapter" to this chapter workspace. Its tabs cover (1) a searchable formula list and detail view with context and relation links, (2) the candidate relation graph, and (3) the whole chapter in source order with passages and formulas interleaved. The view is read-only and makes no model calls.
+
 A derivation is a target equation, source equation IDs, upstream derivation IDs, ordered steps, provenance, unresolved questions, and optional model/prompt versions. Steps carry previous/result expressions, an operation, an explanation, validity justification, definitions, source references, assumptions, provenance (`explicit`, `reconstructed`, `inferred`, `ambiguous`), and Lean helper names.
 
 Generated Lean is organized as one module per target equation:

@@ -311,6 +311,77 @@ export interface EquationDetail {
   } | null;
 }
 
+export interface ChapterFormulaRecord {
+  id: string;
+  number: string | null;
+  orderInChapter: number;
+  sectionId: string;
+  sectionNumber: string;
+  lineStart: number;
+  lineEnd: number;
+  rawLatex: string;
+  normalized: string;
+  surroundingText: string;
+  variables: string[];
+  units: string[];
+  category: string;
+  extractionConfidence: number;
+  formalizationStatus: string;
+  semanticStatus: string;
+  derivationId: string | null;
+  leanDeclarationId: string | null;
+}
+
+export interface ChapterPassage {
+  id: string;
+  sectionId: string;
+  kind: string;
+  text: string;
+  lineStart: number;
+  lineEnd: number;
+  page: number | null;
+}
+
+export interface ChapterRelation {
+  id: string;
+  sourceEquationId: string;
+  sourceEquationNumber: string | null;
+  targetEquationId: string;
+  targetEquationNumber: string | null;
+  relation: string;
+  rationale: string;
+  method: string;
+  origin: string;
+  model: string | null;
+  promptVersion: string | null;
+  evidenceQuote: string;
+  referenceText: string;
+  evidenceLineStart: number;
+  evidenceLineEnd: number;
+  status: string;
+}
+
+export interface ChapterFormulaIr {
+  schemaVersion: string;
+  kind: "chapter-formula-ir";
+  generatedAt: string;
+  book: { id: string; title: string; sourcePath: string; sourceSha256: string };
+  chapter: { id: string; number: string; title: string; ordinal: number };
+  summary: {
+    sections: number;
+    formulas: number;
+    numberedFormulas: number;
+    unnumberedFormulas: number;
+    passages: number;
+    relationCandidates: number;
+    relationTargets: number;
+  };
+  sections: Array<{ id: string; number: string; title: string; lineStart: number; lineEnd: number; selected: boolean }>;
+  formulas: ChapterFormulaRecord[];
+  passages: ChapterPassage[];
+  relations: ChapterRelation[];
+}
+
 export interface DashboardData {
   totals: Record<string, number | Record<string, number>>;
   books: BookSummary[];

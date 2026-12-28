@@ -57,12 +57,12 @@ Books.Basic build exit code: 0
 | `npm install` | Completed; 219 packages added. |
 | `npm run schemas` | `Exported 18 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 631 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 647 kB before gzip). |
 
 The main web build output ended with:
 
 ```text
-✓ built in 542ms
+✓ built in 549ms
 ```
 
 ## 3. Automated tests
@@ -77,11 +77,11 @@ Actual result:
 
 ```text
  ✓ tests/core.test.ts (26 tests) 17ms
- ✓ tests/mini.e2e.test.ts (9 tests) 43669ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 43893ms
 
  Test Files  2 passed (2)
       Tests  35 passed (35)
-   Duration  44.12s
+   Duration  44.42s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -619,7 +619,13 @@ All five latest verification records have `exitCode = 0`, `kernelVerified = true
 
 As a check of the stronger path-node gate, `chain-verify` accepted 0/85 chapter-15 steps and 3/91 chapter-16 steps: its rule requires every node on one candidate path to have a verified declaration, and most nodes do not yet have one. The five individual formalized formulas are still genuine kernel-verified theorems; the weak node gate simply cannot traverse through the 186 unformalized formulas. Genuine step-implication Lean proofs remain future work.
 
-Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 631 kB, 542 ms), and `lake build` (18533 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
+### Web chapter browser
+
+The browser UI now has a first-class chapter route, `/chapters/:chapterId`, backed by `GET /api/chapters/:chapterId` (the same `buildChapterFormulaIr` read model as `chapter-ir`). The Book page's chapter header links to it as well as retaining the chapter-filtered equation list. The page has three tabs: a searchable/filterable formula browser with source context and incoming/outgoing relation details; the complete candidate-relation list; and the whole chapter in source order as source passages interleaved with formula cards. Large lists reveal in pages of 80. This makes the chapter-scoped formula bundles and relation graph browsable without calling a model or writing the database.
+
+A headless-Chrome smoke check against the chapter-15 page verified: 96 formula items; filter `15.30` → 6 matches; 144 relation rows after "show more"; 259 source-timeline items (96 formulas + 163 passages), with more loaded incrementally; no KaTeX errors and no browser exceptions. Screenshots: `samples/gfd-ch15-16/screenshots/chapter-15-formulas-zh.png`, `chapter-15-relations-zh.png`, and `chapter-15-source-zh.png`.
+
+Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 647 kB, 549 ms), and `lake build` (18533 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
 
 ## 19. Reproducibility notes
 

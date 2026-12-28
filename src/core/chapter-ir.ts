@@ -141,3 +141,16 @@ export function buildChapterFormulaIr(db: TextbookDb, bookId: string, chapterNum
     relations,
   };
 }
+
+/**
+ * Look up a chapter by stable id and export its formula bundle. The chapter id
+ * already includes the book id, so callers need only one route parameter.
+ */
+export function getChapterFormulaIrById(db: TextbookDb, chapterId: string) {
+  const row = db.get<{ book_id: string; number: string }>(
+    `SELECT book_id, number FROM chapters WHERE id = ?`,
+    chapterId,
+  );
+  if (!row) return undefined;
+  return buildChapterFormulaIr(db, row.book_id, row.number);
+}
