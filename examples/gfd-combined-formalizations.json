@@ -1698,6 +1698,122 @@
       }
     },
     {
+      "equationNumber": "15.37",
+      "title": "Definition of the frequency-dependent deformation radius R_omega",
+      "summary": "Definitional Lean theorem for (15.37): R_omega = sqrt(g'H/(f^2-omega^2)), with explicit H>0, g'≥0 and f^2>omega^2 domain conditions.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_initial_thickness_15_37",
+          "statement": "H > 0",
+          "explanation": "H is the undisturbed upper-layer thickness.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.37",
+          "equations": [
+            "15.37"
+          ]
+        },
+        {
+          "key": "nonnegative_reduced_gravity_15_37",
+          "statement": "g' >= 0",
+          "explanation": "The square root is over g'H/(f^2-omega^2); this side condition keeps the radicand nonnegative when the denominator is positive.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgp",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.37",
+          "equations": [
+            "15.37"
+          ]
+        },
+        {
+          "key": "subinertial_frequency_15_37",
+          "statement": "f^2 - omega^2 > 0",
+          "explanation": "The forcing frequency is subinertial so the denominator under the square root is positive.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.37",
+          "equations": [
+            "15.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The source defines R_omega as sqrt(g'H/(f^2-omega^2)). The Lean theorem records that definition and its square-root/denominator domain conditions.",
+        "steps": [
+          {
+            "previousExpression": "reduced gravity g', layer thickness H, inertial frequency f and forcing frequency omega",
+            "resultExpression": "gfd15_Romega37 g' H f omega = sqrt(g'H/(f^2-omega^2))",
+            "operation": "Introduce the frequency-dependent deformation-radius definition.",
+            "explanation": "Definitional identity; it does not prove the forced solution (15.34)-(15.36) or the far-field Ekman limit.",
+            "validity": "Kernel-checked by rfl after the definition.",
+            "assumptionKeys": [
+              "positive_initial_thickness_15_37",
+              "nonnegative_reduced_gravity_15_37",
+              "subinertial_frequency_15_37"
+            ],
+            "definitionsUsed": [
+              "gfd15_Romega37"
+            ],
+            "sourceRefs": [
+              "15.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "R_omega_definition_15_37",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_Romega37 (gp H f omega : ℝ) : ℝ :=\n  Real.sqrt (gp * H / (f ^ 2 - omega ^ 2))",
+        "declarationCode": "theorem R_omega_definition_15_37 (gp H f omega : ℝ)\n    (hH : 0 < H) (hgp : 0 ≤ gp) (hden : 0 < f ^ 2 - omega ^ 2) :\n    gfd15_Romega37 gp H f omega = Real.sqrt (gp * H / (f ^ 2 - omega ^ 2)) := by\n  have _ := hH\n  have _ := hgp\n  have _ := hden\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonnegative_reduced_gravity_15_37",
+          "subinertial_frequency_15_37"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gp",
+          "H",
+          "f",
+          "omega",
+          "hH",
+          "hgp",
+          "hden"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem R_omega_definition_15_37",
+            "description": "Definition of R_omega"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is only the definition R_omega=sqrt(g'H/(f^2-omega^2)) with explicit H>0, g'≥0 and subinertial denominator conditions. It does not solve the forced boundary-value problem."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.4",
       "title": "Thermal-wind relation for the y direction",
       "summary": "Conditional Lean proof of (15.4): the y-direction geostrophic balance plus hydrostatic balance and mixed-partial regularity gives u_z = (g/(rho0 f)) rho_y.",
