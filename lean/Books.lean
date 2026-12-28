@@ -36,6 +36,7 @@ import Books.Gfd.Chapter02.Eq_book_gfd_ce60786f_ch02_e_62d5dd86
 import Books.Gfd.Chapter02.Eq_book_gfd_ce60786f_ch02_e_b07daac3
 import Books.Gfd.Chapter02.Eq_book_gfd_ce60786f_ch02_e_b0cb0425
 import Books.Gfd.Chapter15.Eq_15_23
+import Books.Gfd.Chapter15.Eq_15_29
 import Books.Gfd.Chapter15.Eq_15_3
 import Books.Gfd.Chapter15.Eq_15_30a
 import Books.Gfd.Chapter15.Eq_15_30c

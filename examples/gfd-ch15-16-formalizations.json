@@ -142,6 +142,125 @@
       }
     },
     {
+      "equationNumber": "15.29",
+      "title": "Stationarity with respect to the potential-vorticity multiplier as a rearranged constraint",
+      "summary": "Lean proof of the equivalent form (15.29): subtract (f/H)h(x) from the rearranged constraint (15.23). The source obtains this as the δλ stationarity condition; algebraically it is the same constraint expressed as zero.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "15.23",
+        "15.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "potential_vorticity_rearranged_15_23_for_1529",
+          "statement": "f + ∂v/∂x = (f/H) h(x)",
+          "explanation": "Equation (15.23), the rearranged form of the potential-vorticity constraint, at the point x.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h23",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.23",
+          "equations": [
+            "15.29"
+          ]
+        },
+        {
+          "key": "v_differentiable_15_29",
+          "statement": "v is differentiable at x",
+          "explanation": "The displayed ∂v/∂x is represented by deriv v x; differentiability at the selected point is stated explicitly rather than hidden in the notation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": "hv",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.29",
+          "equations": [
+            "15.29"
+          ]
+        },
+        {
+          "key": "nonzero_initial_thickness_15_29",
+          "statement": "H != 0",
+          "explanation": "H is the positive initial layer thickness; this keeps f/H an ordinary nonzero-denominator real expression.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.29",
+          "equations": [
+            "15.29"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Move the right-hand side of (15.23) to the left: f + ∂v/∂x - (f/H)h = 0. The source obtains this form as the δλ stationarity condition; it is algebraically equivalent to (15.23).",
+        "steps": [
+          {
+            "previousExpression": "f + ∂v/∂x = (f/H) h(x)",
+            "resultExpression": "f + ∂v/∂x - (f/H) h(x) = 0",
+            "operation": "Subtract the right-hand side from both sides.",
+            "explanation": "This is the λ-variation condition written in the source as (15.29). No approximation is involved.",
+            "validity": "Kernel-checked algebra in Lean conditional on (15.23).",
+            "assumptionKeys": [
+              "potential_vorticity_rearranged_15_23_for_1529",
+              "v_differentiable_15_29",
+              "nonzero_initial_thickness_15_29"
+            ],
+            "definitionsUsed": [
+              "gfd15_vx29"
+            ],
+            "sourceRefs": [
+              "15.23",
+              "15.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "stationarity_lambda_15_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_vx29 (v : ℝ → ℝ) (x : ℝ) : ℝ := deriv v x",
+        "declarationCode": "theorem stationarity_lambda_15_29\n    (v h : ℝ → ℝ) (f H : ℝ) (x : ℝ)\n    (hv : DifferentiableAt ℝ v x) (hH : H ≠ 0)\n    (h23 : f + gfd15_vx29 v x = (f / H) * h x) :\n    f + gfd15_vx29 v x - (f / H) * h x = 0 := by\n  have _ := hv\n  have _ := hH\n  linarith",
+        "additionalAssumptionKeys": [
+          "v_differentiable_15_29",
+          "nonzero_initial_thickness_15_29"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "h",
+          "f",
+          "H",
+          "x",
+          "hv",
+          "hH",
+          "h23"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem stationarity_lambda_15_29",
+            "description": "Equivalent zero form of the constraint (15.23)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem verifies the exact algebraic equivalence between (15.29) and the rearranged constraint (15.23), not the variational derivation of the Euler-Lagrange condition. The differentiability of v at x and the nonzero H domain condition are explicit pointwise hypotheses."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.3",
       "title": "Thermal-wind relation from geostrophic and hydrostatic balance",
       "summary": "Conditional Lean proof of (15.3): differentiating the geostrophic relation in z and using hydrostatic balance gives the thermal-wind shear.",
