@@ -31,6 +31,7 @@ export const ChainGapResolutionSchema = z.object({
   sourceQuote: z.string().min(1),
   sourceLineStart: z.number().int().positive(),
   sourceLineEnd: z.number().int().positive(),
+  relation: z.string().min(1).optional(),
   explanation: z.string().min(1),
   premises: z.array(z.string()).default([]),
   leanTheorem: z.string().min(1),

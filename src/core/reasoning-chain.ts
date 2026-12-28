@@ -121,7 +121,7 @@ export function buildChapterReasoningChain(args: {
     const resolutionEvidence = resolution ? [{
       sourceEquationNumber: resolution.sourceEquationNumber,
       targetEquationNumber: step.targetEquationNumber,
-      relation: "specialize_source_model",
+      relation: resolution.relation ?? "specialize_source_model",
       rationale: resolution.explanation,
       evidenceQuote: resolution.sourceQuote,
       evidenceLineStart: resolution.sourceLineStart,

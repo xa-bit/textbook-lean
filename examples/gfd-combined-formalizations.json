@@ -1236,6 +1236,234 @@
       "provisional": true
     },
     {
+      "equationNumber": "15.30a",
+      "title": "Coastal-upwelling zonal momentum equation from the reduced-gravity model (12.19a)",
+      "summary": "Conditional Lean derivation of (15.30a): specialize the source equation (12.19a) to the f-plane coastal-upwelling setting with f>0 and no y-variation. The resulting u-momentum equation is the same model relation already displayed as (15.6).",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "15.30a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reduced_gravity_12_19a_15_30a",
+          "statement": "∂u/∂t + u∂u/∂x + v∂u/∂y - f v = -g'∂h/∂x (12.19a)",
+          "explanation": "The source section uses a reduced-gravity ocean on an f-plane. Equation (12.19a) is the earlier source equation for the zonal component before dropping the y-derivative.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h1219a",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30a",
+          "equations": [
+            "15.30a"
+          ]
+        },
+        {
+          "key": "f_positive_15_30a",
+          "statement": "f > 0",
+          "explanation": "The section states a reduced-gravity ocean on an f-plane with f > 0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hfpos",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30a",
+          "equations": [
+            "15.30a"
+          ]
+        },
+        {
+          "key": "no_y_variation_u_15_30a",
+          "statement": "∂u/∂y = 0",
+          "explanation": "The source says 'In the absence of longshore variations'. This makes the v∂u/∂y term vanish.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hyu",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30a",
+          "equations": [
+            "15.30a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Specialize (12.19a) with f>0 and ∂u/∂y=0, removing the y-advection term and obtaining (15.30a).",
+        "steps": [
+          {
+            "previousExpression": "∂u/∂t + u∂u/∂x + v∂u/∂y - f v = -g'∂h/∂x with ∂u/∂y=0 and f>0",
+            "resultExpression": "∂u/∂t + u∂u/∂x - f v = -g'∂h/∂x",
+            "operation": "Specialize the reduced-gravity zonal momentum equation (12.19a) to f>0 and y-independent u.",
+            "explanation": "The text returns to a reduced-gravity model on an f-plane without longshore variations and writes this u equation as (15.30a). It is the same equation as (15.6); the longshore wind stress appears in the v equation (15.30b), not here.",
+            "validity": "Kernel-checked identity in Lean.",
+            "assumptionKeys": [
+              "reduced_gravity_12_19a_15_30a",
+              "f_positive_15_30a",
+              "no_y_variation_u_15_30a"
+            ],
+            "definitionsUsed": [
+              "gfd15_dT30a",
+              "gfd15_dX30a",
+              "gfd15_dY30a"
+            ],
+            "sourceRefs": [
+              "12.19a",
+              "15.6",
+              "15.30a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "zonal_momentum_reused_15_30a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_dT30a (u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun τ => u τ x y) t\nnoncomputable def gfd15_dX30a (u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun ξ => u t ξ y) x\nnoncomputable def gfd15_dY30a (u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun η => u t x η) y",
+        "declarationCode": "theorem zonal_momentum_reused_15_30a\n    (u v h : ℝ → ℝ → ℝ → ℝ) (f gp : ℝ) (hfpos : 0 < f) (t x y : ℝ)\n    (h1219a : gfd15_dT30a u t x y + u t x y * gfd15_dX30a u t x y\n      + v t x y * gfd15_dY30a u t x y - f * v t x y\n      = -gp * gfd15_dX30a h t x y)\n    (hyu : gfd15_dY30a u t x y = 0) :\n    gfd15_dT30a u t x y + u t x y * gfd15_dX30a u t x y - f * v t x y\n      = -gp * gfd15_dX30a h t x y := by\n  have _ := hfpos\n  simpa [hyu] using h1219a",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "h",
+          "f",
+          "gp",
+          "hfpos",
+          "t",
+          "x",
+          "y",
+          "h1219a",
+          "hyu"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem zonal_momentum_reused_15_30a",
+            "description": "Reuse (15.6) as (15.30a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem is conditional on (12.19a), f>0 and ∂u/∂y=0. It is a specialization to the same model relation as (15.6), not proof of that physical model or of the full coastal-upwelling system. The wind-stress forcing belongs to (15.30b)."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "15.30c",
+      "title": "Coastal-upwelling continuity equation from the reduced-gravity model (12.19c)",
+      "summary": "Conditional Lean derivation of (15.30c): specialize the source continuity equation (12.19c) to the no-longshore-variation setting, so the ∂(hv)/∂y flux vanishes; the result is the same continuity equation already displayed as (15.8).",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "15.30c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reduced_gravity_12_19c_15_30c",
+          "statement": "∂h/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0 (12.19c)",
+          "explanation": "The reduced-gravity model's continuity equation as stated earlier in the source.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h1219c",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30c",
+          "equations": [
+            "15.30c"
+          ]
+        },
+        {
+          "key": "no_y_flux_15_30c",
+          "statement": "∂(h v)/∂y = 0",
+          "explanation": "The source says 'In the absence of longshore variations', so the y-flux derivative vanishes.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hyhv",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30c",
+          "equations": [
+            "15.30c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Specialize (12.19c) to no y variation, so ∂(h v)/∂y=0, and get (15.30c).",
+        "steps": [
+          {
+            "previousExpression": "∂h/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0 with ∂(h v)/∂y=0",
+            "resultExpression": "∂h/∂t + ∂(h u)/∂x = 0",
+            "operation": "Drop the zero y-flux divergence from the reduced-gravity continuity equation (12.19c).",
+            "explanation": "The text returns to a reduced-gravity model without longshore variations and writes the same continuity equation as (15.30c). It is identical to (15.8); no forcing term is added to continuity.",
+            "validity": "Kernel-checked identity in Lean.",
+            "assumptionKeys": [
+              "reduced_gravity_12_19c_15_30c",
+              "no_y_flux_15_30c"
+            ],
+            "definitionsUsed": [
+              "gfd15_dT30c",
+              "gfd15_dX30c",
+              "gfd15_dY30c",
+              "gfd15_hu30c",
+              "gfd15_hv30c"
+            ],
+            "sourceRefs": [
+              "12.19c",
+              "15.8",
+              "15.30c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "continuity_reused_15_30c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_dT30c (h : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun τ => h τ x y) t\nnoncomputable def gfd15_dX30c (h : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun ξ => h t ξ y) x\nnoncomputable def gfd15_dY30c (h : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun η => h t x η) y\nnoncomputable def gfd15_hu30c (h u : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := h t x y * u t x y\nnoncomputable def gfd15_hv30c (h v : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := h t x y * v t x y",
+        "declarationCode": "theorem continuity_reused_15_30c\n    (u v h : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ)\n    (h1219c : gfd15_dT30c h t x y + gfd15_dX30c (gfd15_hu30c h u) t x y\n      + gfd15_dY30c (gfd15_hv30c h v) t x y = 0)\n    (hyhv : gfd15_dY30c (gfd15_hv30c h v) t x y = 0) :\n    gfd15_dT30c h t x y + gfd15_dX30c (gfd15_hu30c h u) t x y = 0 := by\n  simpa [hyhv] using h1219c",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "h",
+          "t",
+          "x",
+          "y",
+          "h1219c",
+          "hyhv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem continuity_reused_15_30c",
+            "description": "Reuse (15.8) as (15.30c)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem is conditional on (12.19c) and the no-longshore-variation condition ∂(hv)/∂y=0. It is a specialization to the same continuity equation as (15.8), not proof of the full coastal-upwelling model or of its solvability."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
       "equationNumber": "15.4",
       "title": "Thermal-wind relation for the y direction",
       "summary": "Conditional Lean proof of (15.4): the y-direction geostrophic balance plus hydrostatic balance and mixed-partial regularity gives u_z = (g/(rho0 f)) rho_y.",
@@ -1367,6 +1595,143 @@
         ]
       },
       "provisional": true
+    },
+    {
+      "equationNumber": "15.43",
+      "title": "Divided form of the rearranged potential-vorticity relation",
+      "summary": "Conditional Lean derivation of (15.43): divide (15.23) by h(x), using the same pointwise nonzero-thickness and regularity assumptions.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "15.23",
+        "15.43"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "potential_vorticity_rearranged_15_23",
+          "statement": "f + ∂v/∂x = (f/H) h(x)",
+          "explanation": "Equation (15.23), the rearranged potential-vorticity constraint at the point x.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h23",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.23",
+          "equations": [
+            "15.43"
+          ]
+        },
+        {
+          "key": "nonzero_layer_thickness_15_43",
+          "statement": "h(x) != 0",
+          "explanation": "Positive layer thickness is required to divide both sides by h(x).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.43",
+          "equations": [
+            "15.43"
+          ]
+        },
+        {
+          "key": "nonzero_initial_thickness_15_43",
+          "statement": "H != 0",
+          "explanation": "H is the positive initial layer thickness; this keeps f/H an ordinary nonzero-denominator expression.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.43",
+          "equations": [
+            "15.43"
+          ]
+        },
+        {
+          "key": "v_differentiable_15_43",
+          "statement": "v is differentiable at x",
+          "explanation": "The displayed ∂v/∂x is represented by deriv v x; differentiability at x justifies treating it as the partial derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hv",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.43",
+          "equations": [
+            "15.43"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "From (15.23), divide both sides by h(x) and cancel h(x)/h(x)=1.",
+        "steps": [
+          {
+            "previousExpression": "f + ∂v/∂x = (f/H) h(x)",
+            "resultExpression": "(1/h)(f + ∂v/∂x) = f/H",
+            "operation": "Divide both sides by h(x) and simplify.",
+            "explanation": "This is the potential-vorticity equation in the form printed as (15.43).",
+            "validity": "Kernel-checked pointwise algebra in Lean from (15.23) and explicit nonzero/regularity side conditions.",
+            "assumptionKeys": [
+              "potential_vorticity_rearranged_15_23",
+              "nonzero_layer_thickness_15_43",
+              "nonzero_initial_thickness_15_43",
+              "v_differentiable_15_43"
+            ],
+            "definitionsUsed": [
+              "gfd15_vx43"
+            ],
+            "sourceRefs": [
+              "15.23",
+              "15.43"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_divided_15_43",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_vx43 (v : ℝ → ℝ) (x : ℝ) : ℝ := deriv v x",
+        "declarationCode": "theorem potential_vorticity_divided_15_43\n    (v h : ℝ → ℝ) (f H : ℝ) (x : ℝ)\n    (hh : h x ≠ 0) (hH : H ≠ 0) (hv : DifferentiableAt ℝ v x)\n    (h23 : f + gfd15_vx43 v x = (f / H) * h x) :\n    (1 / h x) * (f + gfd15_vx43 v x) = f / H := by\n  have _ := hH\n  have _ := hv\n  rw [h23]\n  field_simp [hh]",
+        "additionalAssumptionKeys": [
+          "nonzero_layer_thickness_15_43",
+          "nonzero_initial_thickness_15_43",
+          "v_differentiable_15_43"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "h",
+          "f",
+          "H",
+          "x",
+          "hh",
+          "hH",
+          "hv",
+          "h23"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem potential_vorticity_divided_15_43",
+            "description": "Divide (15.23) by h to obtain (15.43)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem works at a single point x and assumes h(x) ≠ 0, H ≠ 0 and differentiability of v at x, matching the side conditions used for (15.23). It derives only the algebraic form (15.43), not conservation of potential vorticity."
+        ],
+        "fidelityGaps": []
+      }
     },
     {
       "equationNumber": "15.6",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "kind": "chapter-reasoning-chain",
-  "generatedAt": "2026-12-28T19:28:30.902Z",
+  "generatedAt": "2026-12-28T19:46:11.393Z",
   "bookId": "book_gfd_ce60786f",
   "chapterNumber": "15",
   "chapterTitle": "Dynamics of Stratified Rotating Flows",
@@ -15,10 +15,10 @@
   },
   "summary": {
     "steps": 85,
-    "assumptions": 15,
-    "derivations": 69,
+    "assumptions": 14,
+    "derivations": 70,
     "unresolved": 1,
-    "leanVerified": 5
+    "leanVerified": 8
   },
   "steps": [
     {
@@ -123,7 +123,7 @@
         "semanticStatus": "reviewed",
         "declarationId": "book_gfd_ce60786f-ch15-eq003-lean",
         "theoremName": "thermal_wind_15_3",
-        "checkedAt": "2026-12-28T19:27:05.520Z"
+        "checkedAt": "2026-12-28T19:43:22.345Z"
       }
     },
     {
@@ -177,7 +177,7 @@
         "semanticStatus": "reviewed",
         "declarationId": "book_gfd_ce60786f-ch15-eq004-lean",
         "theoremName": "thermal_wind_y_15_4",
-        "checkedAt": "2026-12-28T19:27:18.498Z"
+        "checkedAt": "2026-12-28T19:43:41.679Z"
       }
     },
     {
@@ -247,7 +247,7 @@
         "semanticStatus": "reviewed",
         "declarationId": "book_gfd_ce60786f-ch15-eq007-lean",
         "theoremName": "reduced_gravity_u_15_6",
-        "checkedAt": "2026-12-28T19:27:18.498Z"
+        "checkedAt": "2026-12-28T19:43:47.232Z"
       }
     },
     {
@@ -287,7 +287,7 @@
         "semanticStatus": "reviewed",
         "declarationId": "book_gfd_ce60786f-ch15-eq008-lean",
         "theoremName": "reduced_gravity_v_15_7",
-        "checkedAt": "2026-12-28T19:27:18.500Z"
+        "checkedAt": "2026-12-28T19:43:47.232Z"
       }
     },
     {
@@ -1069,7 +1069,7 @@
         "semanticStatus": "reviewed",
         "declarationId": "book_gfd_ce60786f-ch15-eq024-lean",
         "theoremName": "potential_vorticity_rearranged_15_23",
-        "checkedAt": "2026-12-28T19:27:18.495Z"
+        "checkedAt": "2026-12-28T19:43:22.346Z"
       }
     },
     {
@@ -1383,23 +1383,34 @@
       "sectionTitle": "Coastal upwelling",
       "sourceLineStart": 13341,
       "sourceLineEnd": 13343,
-      "outcome": "root",
-      "mode": "assumption",
-      "premiseEquationNumbers": [],
-      "relationLabels": [],
-      "rationale": "Equation (15.30a) is introduced as a governing equation for a new physical setup—a reduced-gravity ocean on an f-plane bounded by a vertical wall and driven by surface stress—immediately after the preceding variational problem. The text states the equations of motion directly for this new problem rather than deriving (15.30a) from equations (15.1)–(15.29). Thus it is an independent model starting relation, not a continuation of the prior energy/potential-vorticity chain.",
-      "evidence": [],
-      "unresolved": [
-        "(15.30a) The supplied allowed-parent set does not include equation (15.6), whose raw form matches (15.30a), and no allowed earlier equation derives the local acceleration and nonlinear advection terms in (15.30a).",
-        "(15.30a) The underlying reduced-gravity model is invoked by the surrounding text but is not provided as an allowed parent."
+      "outcome": "linked",
+      "mode": "derivation",
+      "premiseEquationNumbers": [
+        "12.19a"
       ],
+      "relationLabels": [
+        "reuse_source_equation"
+      ],
+      "rationale": "The coastal-upwelling section starts from a reduced-gravity ocean on an f-plane with no longshore variations. Specializing the earlier source equation (12.19a) with f>0 and ∂u/∂y=0 removes the y-advection term and yields (15.30a), the same u-momentum equation already displayed as (15.6). This is a derivation from an existing source equation, not a new model assumption.",
+      "evidence": [
+        {
+          "sourceEquationNumber": "12.19a",
+          "targetEquationNumber": "15.30a",
+          "relation": "reuse_source_equation",
+          "rationale": "The coastal-upwelling section starts from a reduced-gravity ocean on an f-plane with no longshore variations. Specializing the earlier source equation (12.19a) with f>0 and ∂u/∂y=0 removes the y-advection term and yields (15.30a), the same u-momentum equation already displayed as (15.6). This is a derivation from an existing source equation, not a new model assumption.",
+          "evidenceQuote": "In the absence of longshore variations, the equations of motion are",
+          "evidenceLineStart": 13339,
+          "evidenceLineEnd": 13339
+        }
+      ],
+      "unresolved": [],
       "lean": {
-        "kernelVerified": false,
-        "formalizationStatus": "extracted",
-        "semanticStatus": "not_started",
-        "declarationId": null,
-        "theoremName": null,
-        "checkedAt": null
+        "kernelVerified": true,
+        "formalizationStatus": "semantic_reviewed",
+        "semanticStatus": "reviewed",
+        "declarationId": "book_gfd_ce60786f-ch15-eq034-lean",
+        "theoremName": "zonal_momentum_reused_15_30a",
+        "checkedAt": "2026-12-28T19:43:41.655Z"
       }
     },
     {
@@ -1445,33 +1456,31 @@
       "outcome": "linked",
       "mode": "derivation",
       "premiseEquationNumbers": [
-        "15.8"
+        "12.19c"
       ],
       "relationLabels": [
-        "reuse_layer_thickness_continuity"
+        "reuse_source_equation"
       ],
-      "rationale": "Equation (15.8) already states the layer-thickness continuity equation for the reduced-gravity f-plane model without longshore variations. The target retains the same reduced-gravity setting and absence of longshore variations, so it carries over this continuity equation unchanged; the added surface stress affects the v-momentum equation (15.30b), not continuity.",
+      "rationale": "The coastal-upwelling section uses the same reduced-gravity model with no longshore variations. Specializing the earlier source continuity equation (12.19c) by setting ∂(h v)/∂y=0 yields (15.30c), identical to (15.8). This is a derivation from an existing source equation, not a new model assumption.",
       "evidence": [
         {
-          "sourceEquationNumber": "15.8",
+          "sourceEquationNumber": "12.19c",
           "targetEquationNumber": "15.30c",
-          "relation": "reuse_layer_thickness_continuity",
-          "rationale": "Equation (15.8) already states the layer-thickness continuity equation for the reduced-gravity f-plane model without longshore variations. The target retains the same reduced-gravity setting and absence of longshore variations, so it carries over this continuity equation unchanged; the added surface stress affects the v-momentum equation (15.30b), not continuity.",
-          "evidenceQuote": "\\frac {\\partial h}{\\partial t} + \\frac {\\partial}{\\partial x} (h u) = 0.",
-          "evidenceLineStart": 13108,
-          "evidenceLineEnd": 13108
+          "relation": "reuse_source_equation",
+          "rationale": "The coastal-upwelling section uses the same reduced-gravity model with no longshore variations. Specializing the earlier source continuity equation (12.19c) by setting ∂(h v)/∂y=0 yields (15.30c), identical to (15.8). This is a derivation from an existing source equation, not a new model assumption.",
+          "evidenceQuote": "In the absence of longshore variations, the equations of motion are",
+          "evidenceLineStart": 13339,
+          "evidenceLineEnd": 13339
         }
       ],
-      "unresolved": [
-        "(15.30c) The source does not explicitly cross-reference (15.8) in deriving (15.30c) or repeat the continuity derivation; the link is supported by the identical equation and retained model assumptions."
-      ],
+      "unresolved": [],
       "lean": {
-        "kernelVerified": false,
-        "formalizationStatus": "extracted",
-        "semanticStatus": "not_started",
-        "declarationId": null,
-        "theoremName": null,
-        "checkedAt": null
+        "kernelVerified": true,
+        "formalizationStatus": "kernel_verified",
+        "semanticStatus": "changes_requested",
+        "declarationId": "book_gfd_ce60786f-ch15-eq036-lean",
+        "theoremName": "continuity_reused_15_30c",
+        "checkedAt": "2026-12-28T19:43:41.677Z"
       }
     },
     {
@@ -2076,12 +2085,12 @@
         "(15.43) The statement that the initial potential vorticity is f/H relies on the initial rest state and undisturbed thickness H; the supplied excerpts do not explicitly write the corresponding initial condition as a separate equation."
       ],
       "lean": {
-        "kernelVerified": false,
-        "formalizationStatus": "extracted",
-        "semanticStatus": "not_started",
-        "declarationId": null,
-        "theoremName": null,
-        "checkedAt": null
+        "kernelVerified": true,
+        "formalizationStatus": "semantic_reviewed",
+        "semanticStatus": "reviewed",
+        "declarationId": "book_gfd_ce60786f-ch15-eq049-lean",
+        "theoremName": "potential_vorticity_divided_15_43",
+        "checkedAt": "2026-12-28T19:43:47.228Z"
       }
     },
     {
