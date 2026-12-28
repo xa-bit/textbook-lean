@@ -903,6 +903,163 @@
       }
     },
     {
+      "equationNumber": "15.47",
+      "title": "Longshore Ekman transport from Coriolis–wind-stress balance",
+      "summary": "Conditional Lean derivation of (15.47): in (15.30b), set the local and advective v-acceleration to zero, leaving f u = τ/(ρ0 h), then solve for u under nonzero f, ρ0 and h.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.30b",
+        "15.47"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "v_momentum_15_30b",
+          "statement": "∂v/∂t + u ∂v/∂x + f u = τ/(ρ0 h)",
+          "explanation": "Equation (15.30b), the longshore momentum balance with wind stress at the point (t,x,y).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h30b",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30b",
+          "equations": [
+            "15.47"
+          ]
+        },
+        {
+          "key": "steady_balance_15_47",
+          "statement": "∂v/∂t + u ∂v/∂x = 0",
+          "explanation": "The source balances the Coriolis force against the longshore wind stress after neglecting local acceleration and advection.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "haccel",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.47",
+          "equations": [
+            "15.47"
+          ]
+        },
+        {
+          "key": "nonzero_f_15_47",
+          "statement": "f != 0",
+          "explanation": "f > 0 on the f-plane and is nonzero so we can solve the balance for u.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.47",
+          "equations": [
+            "15.47"
+          ]
+        },
+        {
+          "key": "nonzero_rho0_15_47",
+          "statement": "rho0 != 0",
+          "explanation": "The density scale rho0 is positive; nonzero is required for the wind-stress term.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.47",
+          "equations": [
+            "15.47"
+          ]
+        },
+        {
+          "key": "nonzero_layer_thickness_15_47",
+          "statement": "h(t,x,y) != 0",
+          "explanation": "The local layer thickness is positive; nonzero is required to divide the wind-stress term.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.47",
+          "equations": [
+            "15.47"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (15.30b) plus zero local/advective acceleration gives f u = τ/(ρ0 h); divide by f to get u = τ/(ρ0 f h).",
+        "steps": [
+          {
+            "previousExpression": "∂v/∂t + u ∂v/∂x + f u = τ/(ρ0 h) and ∂v/∂t + u ∂v/∂x = 0",
+            "resultExpression": "f u = τ/(ρ0 h), hence u = τ/(ρ0 f h)",
+            "operation": "Cancel the acceleration terms, then divide by nonzero f, ρ0 and h.",
+            "explanation": "This is the balance of Coriolis force against longshore wind stress that the source uses for (15.47).",
+            "validity": "Kernel-checked conditional algebra in Lean; the steady-balance and nonzero-denominator conditions are explicit.",
+            "assumptionKeys": [
+              "v_momentum_15_30b",
+              "steady_balance_15_47",
+              "nonzero_f_15_47",
+              "nonzero_rho0_15_47",
+              "nonzero_layer_thickness_15_47"
+            ],
+            "definitionsUsed": [
+              "gfd15_dT47",
+              "gfd15_dX47"
+            ],
+            "sourceRefs": [
+              "15.30b",
+              "15.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ekman_transport_15_47",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_dT47 (v : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun τ => v τ x y) t\nnoncomputable def gfd15_dX47 (v : ℝ → ℝ → ℝ → ℝ) (t x y : ℝ) : ℝ := deriv (fun ξ => v t ξ y) x",
+        "declarationCode": "theorem ekman_transport_15_47\n    (u v h : ℝ → ℝ → ℝ → ℝ) (f rho0 tau : ℝ) (t x y : ℝ)\n    (hf : f ≠ 0) (hrho0 : rho0 ≠ 0) (hh : h t x y ≠ 0)\n    (h30b : gfd15_dT47 v t x y + u t x y * gfd15_dX47 v t x y + f * u t x y\n      = tau / (rho0 * h t x y))\n    (haccel : gfd15_dT47 v t x y + u t x y * gfd15_dX47 v t x y = 0) :\n    u t x y = tau / (rho0 * f * h t x y) := by\n  have hfu : f * u t x y = tau / (rho0 * h t x y) := by linarith\n  field_simp [hf, hrho0, hh] at hfu ⊢\n  linarith",
+        "additionalAssumptionKeys": [
+          "nonzero_f_15_47",
+          "nonzero_rho0_15_47",
+          "nonzero_layer_thickness_15_47"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "h",
+          "f",
+          "rho0",
+          "tau",
+          "t",
+          "x",
+          "y",
+          "hf",
+          "hrho0",
+          "hh",
+          "h30b",
+          "haccel"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem ekman_transport_15_47",
+            "description": "Solve the Coriolis–wind-stress balance for u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem is conditional on (15.30b) and on the steady balance assumption that local and advective acceleration vanish. It proves the algebraic rearrangement to the Ekman-transport expression, not the validity of the balance. Nonzero f, rho0 and local h are explicit domain conditions."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.6",
       "title": "Reduced-gravity zonal momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.6): take the source equation (12.19a), refrain from varying in y, so v * ∂u/∂y vanishes; the resulting equation is (15.6).",
