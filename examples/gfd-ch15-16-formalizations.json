@@ -4,6 +4,144 @@
   "notes": "Five proof-bearing fixtures for the chapter 15–16 extraction: two conditional thermal-wind derivations and three dimensionless-number definitions. The remaining extracted formulas are not yet formalized.",
   "formalizations": [
     {
+      "equationNumber": "15.23",
+      "title": "Rearranged potential-vorticity relation after multiplying by layer thickness",
+      "summary": "Conditional Lean derivation of (15.23) at a point x: multiply (f + ∂v/∂x)/h = f/H by h(x), using the pointwise assumptions h(x) != 0, H != 0 and differentiability of v at x.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [
+        "15.10",
+        "15.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "potential_vorticity_15_10",
+          "statement": "(f + ∂v/∂x)(x)/h(x) = f/H",
+          "explanation": "Equation (15.10) is the conserved potential-vorticity relation at the point x.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h10",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.10",
+          "equations": [
+            "15.23"
+          ]
+        },
+        {
+          "key": "nonzero_layer_thickness_15_23",
+          "statement": "h(x) != 0",
+          "explanation": "The layer thickness is positive inside the light-fluid layer at the selected point; nonzero is needed to cancel the division by h(x).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.23",
+          "equations": [
+            "15.23"
+          ]
+        },
+        {
+          "key": "nonzero_initial_thickness_15_23",
+          "statement": "H != 0",
+          "explanation": "H is the positive initial layer thickness; this keeps f/H an ordinary nonzero-denominator real expression.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.23",
+          "equations": [
+            "15.23"
+          ]
+        },
+        {
+          "key": "v_differentiable_15_23",
+          "statement": "v is differentiable at x",
+          "explanation": "The displayed ∂v/∂x is represented by deriv v x; differentiability at the selected point justifies reading it as a partial derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hv",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.23",
+          "equations": [
+            "15.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiply both sides of (15.10) by h and cancel h/h = 1.",
+        "steps": [
+          {
+            "previousExpression": "(f + ∂v/∂x)/h = f/H",
+            "resultExpression": "f + ∂v/∂x = (f/H) h",
+            "operation": "Multiply both sides by h(x) and cancel the nonzero denominator h(x).",
+            "explanation": "This is the algebraic rearrangement printed as (15.23) after (15.10).",
+            "validity": "Kernel-checked conditional algebra in Lean; h(x) != 0 is an explicit mathematical hypothesis.",
+            "assumptionKeys": [
+              "potential_vorticity_15_10",
+              "nonzero_layer_thickness_15_23",
+              "nonzero_initial_thickness_15_23",
+              "v_differentiable_15_23"
+            ],
+            "definitionsUsed": [
+              "gfd15_vx23"
+            ],
+            "sourceRefs": [
+              "15.10",
+              "15.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_rearranged_15_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_vx23 (v : ℝ → ℝ) (x : ℝ) : ℝ := deriv v x",
+        "declarationCode": "theorem potential_vorticity_rearranged_15_23\n    (v h : ℝ → ℝ) (f H : ℝ) (x : ℝ)\n    (hh : h x ≠ 0) (hH : H ≠ 0) (hv : DifferentiableAt ℝ v x)\n    (h10 : (f + gfd15_vx23 v x) / h x = f / H) :\n    f + gfd15_vx23 v x = (f / H) * h x := by\n  have _ := hH\n  have _ := hv\n  have hmul := congrArg (fun y => y * h x) h10\n  rw [div_mul_cancel₀ _ hh] at hmul\n  exact hmul",
+        "additionalAssumptionKeys": [
+          "nonzero_layer_thickness_15_23",
+          "nonzero_initial_thickness_15_23",
+          "v_differentiable_15_23"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "h",
+          "f",
+          "H",
+          "x",
+          "hh",
+          "hH",
+          "hv",
+          "h10"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem potential_vorticity_rearranged_15_23",
+            "description": "Multiply (15.10) by h to obtain (15.23)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "All additional hypotheses are pointwise: h(x) != 0 (positive layer thickness), H != 0 (positive initial thickness) and differentiability of v at x. The theorem does not strengthen the source to global nonvanishing.",
+          "The algebra cancels h(x) and derives (15.23) only from the stated potential-vorticity equation (15.10); it does not prove conservation of potential vorticity."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
       "equationNumber": "15.3",
       "title": "Thermal-wind relation from geostrophic and hydrostatic balance",
       "summary": "Conditional Lean proof of (15.3): differentiating the geostrophic relation in z and using hydrostatic balance gives the thermal-wind shear.",

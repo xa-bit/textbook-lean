@@ -9,22 +9,23 @@
 ## Independent status counts
 
 - Extracted equations: 191
-- Reconstructed derivations: 7
-- Latest Lean results marked kernel-verified: 7
-- Equations semantically reviewed: 7
+- Reconstructed derivations: 8
+- Latest Lean results marked kernel-verified: 8
+- Equations semantically reviewed: 8
 - Kernel-verified results still awaiting or failing semantic review: 0
 
 These are deliberately not collapsed into one completion percentage.
 
 ## Formalization status distribution
 
-- `extracted`: 184
-- `semantic_reviewed`: 7
+- `extracted`: 183
+- `semantic_reviewed`: 8
 
 ## Derivations
 
 | Derivation | Title | Status | Steps |
 |---|---|---|---|
+| `book_gfd_ce60786f-derivation-15-23` | Rearranged potential-vorticity relation after multiplying by layer thickness | formalized | 1 |
 | `book_gfd_ce60786f-derivation-15-3` | Thermal-wind relation from geostrophic and hydrostatic balance | formalized | 1 |
 | `book_gfd_ce60786f-derivation-15-4` | Thermal-wind relation for the y direction | formalized | 1 |
 | `book_gfd_ce60786f-derivation-15-6` | Reduced-gravity zonal momentum balance after neglecting y-variation | formalized | 1 |
@@ -38,6 +39,7 @@ These are deliberately not collapsed into one completion percentage.
 | Kind | Target | Status | Attempts |
 |---|---|---|---|
 | analyze | `book_gfd_ce60786f` | succeeded | 1/3 |
+| compile | `book_gfd_ce60786f-derivation-15-23` | succeeded | 1/3 |
 | compile | `book_gfd_ce60786f-derivation-15-3` | succeeded | 1/3 |
 | compile | `book_gfd_ce60786f-derivation-15-4` | succeeded | 1/3 |
 | compile | `book_gfd_ce60786f-derivation-15-6` | succeeded | 1/3 |
@@ -47,6 +49,7 @@ These are deliberately not collapsed into one completion percentage.
 | compile | `book_gfd_ce60786f-derivation-16-3` | succeeded | 1/3 |
 | extract | `book_gfd_ce60786f` | succeeded | 1/3 |
 | finalize | `book_gfd_ce60786f` | succeeded | 1/3 |
+| generate_lean | `book_gfd_ce60786f-derivation-15-23` | succeeded | 1/3 |
 | generate_lean | `book_gfd_ce60786f-derivation-15-3` | succeeded | 1/3 |
 | generate_lean | `book_gfd_ce60786f-derivation-15-4` | succeeded | 1/3 |
 | generate_lean | `book_gfd_ce60786f-derivation-15-6` | succeeded | 1/3 |
@@ -55,6 +58,7 @@ These are deliberately not collapsed into one completion percentage.
 | generate_lean | `book_gfd_ce60786f-derivation-16-2` | succeeded | 1/3 |
 | generate_lean | `book_gfd_ce60786f-derivation-16-3` | succeeded | 1/3 |
 | ingest | `book_gfd_ce60786f` | succeeded | 1/3 |
+| semantic_audit | `book_gfd_ce60786f-derivation-15-23` | succeeded | 1/3 |
 | semantic_audit | `book_gfd_ce60786f-derivation-15-3` | succeeded | 1/3 |
 | semantic_audit | `book_gfd_ce60786f-derivation-15-4` | succeeded | 1/3 |
 | semantic_audit | `book_gfd_ce60786f-derivation-15-6` | succeeded | 1/3 |
@@ -67,4 +71,4 @@ These are deliberately not collapsed into one completion percentage.
 
 Lean kernel acceptance is evidence only for the formal statement that Lean checked. It is not evidence that the formal statement preserves the textbook's meaning. The semantic status is tracked separately and is never promoted merely because compilation succeeded.
 
-Generated at 2026-12-28T19:09:55.864Z.
+Generated at 2026-12-28T19:27:44.187Z.
