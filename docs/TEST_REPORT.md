@@ -57,7 +57,7 @@ Books.Basic build exit code: 0
 | `npm install` | Completed; 219 packages added. |
 | `npm run schemas` | `Exported 18 JSON Schemas to .../schemas/v1`. |
 | `npm run typecheck` | Passed for server and web TypeScript. |
-| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 647 kB before gzip). |
+| `npm run build` | Server compiled; Vite built the React app. Vite reported only its advisory large-chunk warning (the main web bundle is about 654 kB before gzip). |
 
 The main web build output ended with:
 
@@ -77,11 +77,11 @@ Actual result:
 
 ```text
  ✓ tests/core.test.ts (26 tests) 17ms
- ✓ tests/mini.e2e.test.ts (9 tests) 37289ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 45599ms
 
  Test Files  2 passed (2)
       Tests  35 passed (35)
-   Duration  37.72s
+   Duration  46.10s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -621,13 +621,13 @@ As a check of the stronger path-node gate, `chain-verify` accepted 0/85 chapter-
 
 ### Web chapter browser
 
-The browser UI now has a first-class chapter route, `/chapters/:chapterId`, backed by `GET /api/chapters/:chapterId` (the same `buildChapterFormulaIr` read model as `chapter-ir`). The Book page's chapter header links to it as well as retaining the chapter-filtered equation list. The page has three tabs: a searchable/filterable formula browser with source context and incoming/outgoing relation details; the complete candidate-relation list; and the whole chapter in source order as source passages interleaved with formula cards. Large lists reveal in pages of 80. This makes the chapter-scoped formula bundles and relation graph browsable without calling a model or writing the database.
+The browser UI now has a first-class chapter route, `/chapters/:chapterId`, backed by `GET /api/chapters/:chapterId` (the same `buildChapterFormulaIr` read model as `chapter-ir`). The Book page's chapter header links to it as well as retaining the chapter-filtered equation list. The page has three extraction tabs — a searchable/filterable formula browser with source context and incoming/outgoing relation details; the complete candidate-relation list; and the whole chapter in source order as source passages interleaved with formula cards — plus a **Reasoning chain** tab when a reasoning-chain artifact exists (chapter 15; see below). Large lists reveal in pages of 80. This makes the chapter-scoped formula bundles and relation graph browsable without calling a model or writing the database.
 
 A headless-Chrome smoke check against the chapter-15 page verified: 96 formula items; filter `15.30` → 6 matches; 144 relation rows after "show more"; 259 source-timeline items (96 formulas + 163 passages), with more loaded incrementally; no KaTeX errors and no browser exceptions. Screenshots: `samples/gfd-ch15-16/screenshots/chapter-15-formulas-zh.png`, `chapter-15-relations-zh.png`, and `chapter-15-source-zh.png`.
 
 The UI walkthrough also exposed a **stale-data issue in the original chapter-2 sample**: that snapshot's `chapters`/`sections` rows had been created before the level-2 chapter-heading parser fix. As a result chapter 15 had no chapter row (its `15.*` sections were attached to chapter 13), and 17 owned the old 16 group. The source parser and a regression test were already fixed; the old workspace had simply not been re-indexed. The chapter/section index was rebuilt from the corrected parser for the old workspace and its committed snapshot (22 chapters, 159 sections). Selected sections, equations, candidates, derivations, Lean declarations and verification records were not changed (old sample still has 41 equations, 55 candidate edges and 36 kernel-verified targets). Both book pages now list chapters 13, 14, 15, 16 and 17 with the correct section groups; screenshot `samples/gfd/screenshots/book-chapters-fixed-zh.png`. This old sample still marks 14–15 as outside its chapter-2/3 selection; the full chapter-15/16 content is available only in `samples/gfd-ch15-16/workspace`.
 
-Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 647 kB, 549 ms), and `lake build` (18533 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
+Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 654 kB, 565 ms), and `lake build` (18533 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
 
 ## 19. Default `npm start` workspace: combined chapters 2/3 and 15–16
 
@@ -645,6 +645,17 @@ npm run cli -- chain-apply --book-id book_gfd_ce60786f --file examples/gfd-ch16-
 The reingest produced **232 formulas** (41 from the old chapter-2/3 selection + 191 from chapters 15–16), 18 selected sections, 41 formalization fixtures, and 41 kernel-verified declarations (26 `semantic_reviewed`, 12 `kernel_verified`, 3 `formalization_pending` at the semantic gate; the rest are 189 `extracted` and 2 `empirical_or_assumed`). Before chain files were re-applied the new combined run produced 135 candidate edges (129 explicit references gained from cross-chapter citations plus 6 recorded). Re-applying the five live files added 233 edges without changing earlier proofs; the final graph is **368 candidate edges over 190 target equations**: 129 explicit, 6 recorded LLM, 233 live LLM. This matches the sum of the old 55-edge graph and 313-edge chapter-15/16 graph; no additional edges were invented by the merge. The combined workspace uses one book id (`book_gfd_ce60786f`) and a new title; `gfd:test` now points at an isolated `workspace-gfd-ch2` so it cannot silently replace the default combined workspace.
 
 Verified against the running `npm start` process at `127.0.0.1:4317`: `GET /api/books/book_gfd_ce60786f` reports the combined selection and selected sections; `GET /api/chapters/book_gfd_ce60786f-ch15` reports chapter 15 with 96 formulas, 163 passages and 144 relation candidates. A fresh headless-Chrome navigation to `/chapters/book_gfd_ce60786f-ch15` rendered 96 formula items, 0 KaTeX errors and 0 browser exceptions. The old and chapter-specific snapshots were retained unchanged except for the earlier chapter-index repair in `samples/gfd`.
+
+### Chapter 15 reasoning chain tab
+
+Chapter 15 now has a **Reasoning chain** view (`GET /api/chapters/book_gfd_ce60786f-ch15/reasoning-chain`) generated by `src/core/reasoning-chain.ts` from the applied `examples/gfd-ch15-chain-sequence.json`, the chapter formula bundle, and the latest verification records. The stored artifact is `workspace/books/book_gfd_ce60786f/chapters/chapter-15-reasoning-chain.json` (ignored workspace data; regenerate with `npm run gfd:chain15`). Every one of the 85 ordered steps carries an equation label `(15.*)`, target LaTeX, section, source lines, mode, parent equation numbers, candidate relation labels, rationale, source quotations, unresolved notes and a per-formula Lean block.
+
+- **85 steps**: 15 assumptions/starting points (roots), 67 candidate “from (15.x), (15.y) derive (15.z)” derivations, 3 open gaps (15.5, 15.6, 15.7).
+- Roots are explicitly shown as assumptions/starting points, not proved deductions. A linked step is explicitly labelled a candidate derivation because the candidate graph is not a Lean proof of its implication.
+- **2/85 target formulas are Lean kernel-verified**: 15.3 and 15.4. The other 83 nodes show their latest Lean state as not yet verified. The existing path-node gate remains 0/85 accepted, so the tab does not claim a fully Lean-proved chapter chain.
+- The UI is reachable as the first tab on the chapter page when the artifact exists; it supports all/derivation/assumption/gap/Lean-verified filters and loads 45 cards at a time. Hovering/clicking the `15.*` chips opens the corresponding equation. Evidence and open questions are collapsed as `<details>`.
+- Headless-Chrome check against the new server: 85-step summary, `假设 15.1`, `假设 15.2`, `由 15.1, 15.2 得 15.3`, `由 15.3, 15.2 得 15.4`, 45→85 cards with show more, “Lean verified only” → 2 cards, 0 KaTeX errors, 0 browser exceptions. Screenshot: `samples/gfd-ch15-16/screenshots/chapter-15-reasoning-chain-zh.png`.
+- The builder/CLI performs no model calls or database writes beyond writing the explicit JSON artifact; the server endpoint is a read-only file read.
 
 ## 20. Reproducibility notes
 

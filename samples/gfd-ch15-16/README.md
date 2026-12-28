@@ -77,8 +77,9 @@ Then open <http://127.0.0.1:4317/books>, choose this book, and press **Open chap
 - chapter 15: <http://127.0.0.1:4317/chapters/book_gfd_ce60786f-ch15>
 - chapter 16: <http://127.0.0.1:4317/chapters/book_gfd_ce60786f-ch16>
 
-Each chapter page has three tabs:
+Each chapter page has three extraction tabs; chapter 15 also has a leading **Reasoning chain** tab (an artifact produced by `npm run gfd:chain15`):
 
+1. **Reasoning chain** (chapter 15 only) — 85 source-ordered steps `(15.*)`: 15 assumptions/starting points, 67 “from … derive …” steps, and 3 open gaps (15.5–15.7). Each card shows the rendered formula, rationale, candidate relation labels, source evidence, unresolved questions, and the latest Lean status. 2/85 nodes are Lean verified (15.3 and 15.4); this is an extraction-grounded candidate chain, not a proof that every implication holds.
 1. **Formulas** — searchable/filterable source-ordered list plus a detail panel with rendered LaTeX, badges, context, variables/units, source lines and incoming/outgoing relation links.
 2. **Logical relations** — all candidate relations touching the chapter, with relation type, origin, rationale, evidence quote and source lines.
 3. **Whole chapter source** — the full source-order mix of source passages and formula cards (loads in pages of 80).
@@ -86,7 +87,8 @@ Each chapter page has three tabs:
 ![Chapter 15 formula browser](screenshots/chapter-15-formulas-zh.png)
 ![Chapter 15 logical relation browser](screenshots/chapter-15-relations-zh.png)
 ![Chapter 15 source-order timeline](screenshots/chapter-15-source-zh.png)
+![Chapter 15 reasoning chain](screenshots/chapter-15-reasoning-chain-zh.png)
 
-A headless-Chrome smoke check verified the chapter-15 page: 96 formula items, 144 relation rows after "show more", 259 source-timeline items (96 formulas + 163 passages), filter `15.30` → 6 matches, no KaTeX errors and no browser exceptions. The route uses `GET /api/chapters/:chapterId`, built from the same read model as `chapter-ir`; it performs no model calls or writes.
+A headless-Chrome smoke check verified the chapter-15 page: 96 formula items, 144 relation rows after "show more", 259 source-timeline items (96 formulas + 163 passages), filter `15.30` → 6 matches, no KaTeX errors and no browser exceptions. The reasoning-chain tab opens by default when its artifact exists: 45 cards first, 85 after "show more"; the "Lean verified only" filter returns the two verified nodes; the first cards show `假设 15.1`, `假设 15.2`, `由 15.1, 15.2 得 15.3` and `由 15.3, 15.2 得 15.4`; no KaTeX errors or browser exceptions. The route uses `GET /api/chapters/:chapterId`, built from the same read model as `chapter-ir`; it performs no model calls or writes.
 
 All extraction records remain candidates; **5/191** formulas have kernel-verified proofs, and **186/191** are explicitly unformalized.

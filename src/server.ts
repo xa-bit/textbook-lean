@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { AppConfig } from "./core/config.js";
 import { openDb } from "./core/db.js";
 import { getChapterFormulaIrById } from "./core/chapter-ir.js";
+import { loadChapterReasoningChain } from "./core/reasoning-chain.js";
 import {
   getBookDetail,
   getCoverage,
@@ -75,6 +76,15 @@ export async function startServer(config: AppConfig, options: ServerOptions = {}
       return;
     }
     response.json(detail);
+  });
+
+  app.get("/api/chapters/:chapterId/reasoning-chain", (request, response) => {
+    const chain = loadChapterReasoningChain(config.workspacePath, db, request.params.chapterId);
+    if (!chain) {
+      response.status(404).json({ error: "Reasoning chain not found for this chapter." });
+      return;
+    }
+    response.json(chain);
   });
 
   app.get("/api/chapters/:chapterId", (request, response) => {

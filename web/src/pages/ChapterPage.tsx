@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useApi, type ChapterFormulaIr, type ChapterFormulaRecord, type ChapterPassage, type ChapterRelation } from "../api";
+import { useApi, type ChapterFormulaIr, type ChapterFormulaRecord, type ChapterPassage, type ChapterReasoningChain, type ChapterRelation } from "../api";
 import { Badge, Breadcrumbs, Card, Empty, ErrorBox, Expression, Loading, MathText, PageHeader, RichText, StatCard } from "../components/ui";
 import { useI18n } from "../i18n";
 
-type ChapterTab = "formulas" | "relations" | "source";
+type ChapterTab = "chain" | "formulas" | "relations" | "source";
 
 type TimelineEntry =
   | { kind: "formula"; lineStart: number; formula: ChapterFormulaRecord }
@@ -106,11 +106,127 @@ function FormulaDetail({ formula, data, relations }: { formula: ChapterFormulaRe
   );
 }
 
+function ReasoningChainView({ data, chain }: { data: ChapterFormulaIr; chain: ChapterReasoningChain }) {
+  const { t, label } = useI18n();
+  const [filter, setFilter] = useState<"all" | "assumption" | "derivation" | "unresolved" | "lean">("all");
+  const [limit, setLimit] = useState(45);
+  const formulasByNumber = useMemo(
+    () => new Map(data.formulas.filter((formula) => formula.number).map((formula) => [formula.number as string, formula])),
+    [data.formulas],
+  );
+  const steps = chain.steps.filter((step) => (
+    filter === "all" ? true
+      : filter === "lean" ? step.lean.kernelVerified
+        : step.mode === filter
+  ));
+  const equationLink = (number: string) => {
+    const formula = formulasByNumber.get(number);
+    return formula
+      ? <Link className="equation-chip" to={`/equations/${formula.id}`}>{number}</Link>
+      : <span className="equation-chip">{number}</span>;
+  };
+
+  return (
+    <Card
+      title={t("Reasoning chain")}
+      subtitle={t("The chapter in original formula order: assumptions/starting points, “from …, derive …” steps, and gaps. Every node is labelled with its source equation number.")}
+    >
+      <div className="reasoning-summary">
+        <span>{t("{{count}} ordered steps", { count: chain.summary.steps })}</span>
+        <span>{t("{{count}} assumptions/starting points", { count: chain.summary.assumptions })}</span>
+        <span>{t("{{count}} derivations", { count: chain.summary.derivations })}</span>
+        <span>{t("{{count}} gaps", { count: chain.summary.unresolved })}</span>
+        <span>{t("{{count}} Lean verified nodes", { count: chain.summary.leanVerified })}</span>
+      </div>
+      <div className="notice">
+        <strong>{t("Candidate reasoning chain.")}</strong>{" "}
+        {t("The ordered extraction gives the parent candidates and source quotations. “Assume” means the source starts a branch there or did not declare a parent; the rationale explains it. Lean verification is reported per formula node — a linked step is not yet a proof of the logical implication.")}
+      </div>
+      <div className="filters reasoning-filters">
+        <label className="filter-field">
+          <span>{t("Show steps")}</span>
+          <select value={filter} onChange={(event) => { setFilter(event.target.value as typeof filter); setLimit(45); }}>
+            <option value="all">{t("All steps")}</option>
+            <option value="derivation">{t("Derivations")}</option>
+            <option value="assumption">{t("Assumptions")}</option>
+            <option value="unresolved">{t("Gaps")}</option>
+            <option value="lean">{t("Lean verified only")}</option>
+          </select>
+        </label>
+        <span className="muted small-note">{t("{{count}} steps match", { count: steps.length })}</span>
+      </div>
+      <div className="reasoning-chain">
+        {steps.slice(0, limit).map((step) => (
+          <article key={step.index} className={`reasoning-step ${step.mode} ${step.lean.kernelVerified ? "lean-verified" : ""}`}>
+            <div className="reasoning-step-head">
+              <span className="reasoning-index">#{step.index}</span>
+              <span className="muted small-note">§ {step.sectionNumber} · {step.sectionTitle}</span>
+              <Badge value={step.mode} />
+              {step.lean.kernelVerified && <Badge value="Lean verified" tone="good" />}
+            </div>
+            <div className="reasoning-sentence">
+              {step.mode === "assumption" && <><strong>{t("Assume")}</strong> {equationLink(step.targetEquationNumber)}</>}
+              {step.mode === "derivation" && (
+                <>
+                  <strong>{t("From")}</strong>{" "}
+                  {step.premiseEquationNumbers.map((number, index) => (
+                    <span key={number}>{index > 0 ? ", " : ""}{equationLink(number)}</span>
+                  ))}
+                  {" "}<strong>{t("derive")}</strong> {equationLink(step.targetEquationNumber)}
+                </>
+              )}
+              {step.mode === "unresolved" && <><strong>{t("Gap before")}</strong> {equationLink(step.targetEquationNumber)}</>}
+            </div>
+            <div className="formula-hero"><MathText block>{step.targetLatex}</MathText></div>
+            <p className="reasoning-rationale">{step.rationale}</p>
+            {step.relationLabels.length > 0 && (
+              <div className="badge-row">
+                {step.relationLabels.map((relation) => <Badge key={relation} value={relation} />)}
+              </div>
+            )}
+            {step.evidence.length > 0 && (
+              <details className="reasoning-evidence">
+                <summary>{t("Source evidence")}</summary>
+                <ol>
+                  {step.evidence.map((evidence, index) => (
+                    <li key={`${evidence.sourceEquationNumber}-${evidence.targetEquationNumber}-${index}`}>
+                      <div>{equationLink(evidence.sourceEquationNumber)}{" → "}{equationLink(evidence.targetEquationNumber)} · <em>{label(evidence.relation)}</em></div>
+                      <RichText text={evidence.evidenceQuote} />
+                      <div className="muted small-note">{t("Lines {{range}}", { range: evidence.evidenceLineStart === evidence.evidenceLineEnd ? String(evidence.evidenceLineStart) : `${evidence.evidenceLineStart}–${evidence.evidenceLineEnd}` })}</div>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+            {step.unresolved.length > 0 && (
+              <details className="reasoning-unresolved">
+                <summary>{t("Open questions ({{count}})", { count: step.unresolved.length })}</summary>
+                <ul>{step.unresolved.map((item) => <li key={item}>{item}</li>)}</ul>
+              </details>
+            )}
+            <div className="reasoning-step-foot">
+              <span>{t("Lean")}: {step.lean.kernelVerified ? t("verified") : t("not yet verified")}</span>
+              {step.lean.declarationId && <Link to={`/lean/${step.lean.declarationId}`}>{step.lean.theoremName ?? t("Open Lean declaration")}</Link>}
+              <Link to={`/equations/${step.targetEquationId}`}>{t("Open equation")}</Link>
+            </div>
+          </article>
+        ))}
+      </div>
+      {steps.length > limit && (
+        <button type="button" className="button chapter-show-more" onClick={() => setLimit((value) => value + 45)}>
+          {t("Show more ({{shown}} of {{total}})", { shown: limit, total: steps.length })}
+        </button>
+      )}
+    </Card>
+  );
+}
+
 export function ChapterPage() {
   const { t, label } = useI18n();
   const { chapterId } = useParams();
   const { data, loading, error } = useApi<ChapterFormulaIr>(chapterId ? `/api/chapters/${chapterId}` : null);
-  const [tab, setTab] = useState<ChapterTab>("formulas");
+  const { data: reasoningChain } = useApi<ChapterReasoningChain>(chapterId ? `/api/chapters/${chapterId}/reasoning-chain` : null);
+  const [tabOverride, setTabOverride] = useState<ChapterTab | null>(null);
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("");
   const [category, setCategory] = useState("");
@@ -173,6 +289,9 @@ export function ChapterPage() {
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Empty>{t("Chapter not found.")}</Empty>;
 
+  const chain = reasoningChain?.chapterNumber === data.chapter.number ? reasoningChain : null;
+  const tab: ChapterTab = tabOverride ?? (chain ? "chain" : "formulas");
+  const setTab = setTabOverride;
   const tabButton = (value: ChapterTab, text: string, count?: number) => (
     <button type="button" role="tab" aria-selected={tab === value} className={`chapter-tab ${tab === value ? "active" : ""}`} onClick={() => setTab(value)}>
       {text}{count !== undefined ? <span className="chapter-tab-count">{count}</span> : null}
@@ -210,10 +329,13 @@ export function ChapterPage() {
       </div>
 
       <div className="chapter-tabs" role="tablist" aria-label={t("Chapter result views")}>
+        {chain && tabButton("chain", t("Reasoning chain"), chain.summary.steps)}
         {tabButton("formulas", t("Formulas"), data.summary.formulas)}
         {tabButton("relations", t("Logical relations"), data.summary.relationCandidates)}
         {tabButton("source", t("Whole chapter source"), timeline.length)}
       </div>
+
+      {tab === "chain" && chain && <ReasoningChainView data={data} chain={chain} />}
 
       {tab === "formulas" && (
         <Card title={t("Formula browser")} subtitle={t("Search, filter, and inspect the complete source-ordered chapter formula set.")}>

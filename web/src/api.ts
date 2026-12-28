@@ -382,6 +382,54 @@ export interface ChapterFormulaIr {
   relations: ChapterRelation[];
 }
 
+export interface ReasoningChainStep {
+  index: number;
+  targetEquationId: string;
+  targetEquationNumber: string;
+  equationLabel: string;
+  targetLatex: string;
+  sectionNumber: string;
+  sectionTitle: string;
+  sourceLineStart: number;
+  sourceLineEnd: number;
+  outcome: "root" | "linked" | "unlinked";
+  mode: "assumption" | "derivation" | "unresolved";
+  premiseEquationNumbers: string[];
+  relationLabels: string[];
+  rationale: string;
+  evidence: Array<{
+    sourceEquationNumber: string;
+    targetEquationNumber: string;
+    relation: string;
+    rationale: string;
+    evidenceQuote: string;
+    evidenceLineStart: number;
+    evidenceLineEnd: number;
+  }>;
+  unresolved: string[];
+  lean: {
+    kernelVerified: boolean;
+    formalizationStatus: string;
+    semanticStatus: string;
+    declarationId: string | null;
+    theoremName: string | null;
+    checkedAt: string | null;
+  };
+}
+
+export interface ChapterReasoningChain {
+  schemaVersion: string;
+  kind: "chapter-reasoning-chain";
+  generatedAt: string;
+  bookId: string;
+  chapterNumber: string;
+  chapterTitle: string;
+  note: string;
+  provenance: { origin: string; provider: string; model: string; promptVersion: string; throughEquationNumber: string };
+  summary: { steps: number; assumptions: number; derivations: number; unresolved: number; leanVerified: number };
+  steps: ReasoningChainStep[];
+}
+
 export interface DashboardData {
   totals: Record<string, number | Record<string, number>>;
   books: BookSummary[];

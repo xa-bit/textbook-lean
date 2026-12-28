@@ -468,6 +468,28 @@ const zh = {
   "Open Lean declaration": "打开 Lean 声明",
   "Evidence quote": "证据引文",
   "Method": "方法",
+  "Reasoning chain": "推理链",
+  "The chapter in original formula order: assumptions/starting points, “from …, derive …” steps, and gaps. Every node is labelled with its source equation number.": "按原文公式顺序展示整章：假设/起点、“由…得…”步骤与缺口。每个节点都标注原文公式编号。",
+  "{{count}} ordered steps": "{{count}} 个顺序步骤",
+  "{{count}} assumptions/starting points": "{{count}} 个假设/起点",
+  "{{count}} derivations": "{{count}} 个推导步骤",
+  "{{count}} gaps": "{{count}} 个缺口",
+  "{{count}} Lean verified nodes": "{{count}} 个 Lean 已验证节点",
+  "Candidate reasoning chain.": "候选推理链。",
+  "The ordered extraction gives the parent candidates and source quotations. “Assume” means the source starts a branch there or did not declare a parent; the rationale explains it. Lean verification is reported per formula node — a linked step is not yet a proof of the logical implication.": "顺序抽取给出候选前置节点与原文引文。“假设”表示原文在这里开启新分支或没有可接受的前置节点，并给出理由。Lean 状态按公式节点报告——已连接的步骤还不等于逻辑蕴含已经证明。",
+  "Show steps": "显示步骤",
+  "All steps": "全部步骤",
+  "Gaps": "缺口",
+  "Lean verified only": "仅 Lean 已验证",
+  "{{count}} steps match": "匹配 {{count}} 个步骤",
+  "Assume": "假设",
+  "From": "由",
+  "derive": "得",
+  "Gap before": "缺少前置",
+  "Source evidence": "原文依据",
+  "Open questions ({{count}})": "待解决的问题（{{count}}）",
+  "verified": "已验证",
+  "not yet verified": "尚未验证",
 } as const;
 
 type MessageKey = keyof typeof zh;
@@ -579,6 +601,10 @@ const valueZh: Record<string, string> = {
   rule_auditor: "规则审核器",
   semantic_auditor: "语义审核器",
   source_latex: "源 LaTeX",
+  assumption: "假设/起点",
+  derivation: "推导",
+  unresolved: "待补",
+  "Lean verified": "Lean 已验证",
 };
 
 function interpolate(template: string, vars?: Vars): string {

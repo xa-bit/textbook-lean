@@ -13,6 +13,7 @@ import { applyChainProposalFile, loadChainProposalFile } from "./core/chain-prop
 import { writeChainCandidateArtifact } from "./core/chain-artifacts.js";
 import { verifyOrderedChainSequence } from "./core/chain-verification.js";
 import { buildChapterFormulaIr } from "./core/chapter-ir.js";
+import { buildChapterReasoningChain } from "./core/reasoning-chain.js";
 
 try {
   if (fs.existsSync(".env")) process.loadEnvFile?.(".env");
@@ -95,6 +96,10 @@ Commands:
   chapter-ir --book-id <book_id> --chapter 15 [--out chapter-15-formulas.json]
       Export the chapter's ordered formula records, source passages, and
       candidate citation relations as a standalone formula-information bundle.
+
+  reasoning-chain --book-id <book_id> --chapter 15 --sequence chain-sequence.json [--out reasoning-chain.json]
+      Build a source-grounded, ordered "assume / from ... derive ..." chain
+      with (15.*) labels, evidence and latest Lean status at every node.
 
   lean-check
       Inspect the pinned Lean environment and build the Books.Basic bootstrap module.
@@ -276,6 +281,27 @@ async function main(): Promise<void> {
         ...summary,
         summaryPath,
       }, null, 2));
+      return;
+    }
+    if (args.command === "reasoning-chain") {
+      const bookId = flagString(args.flags, "book-id");
+      const chapterNumber = flagString(args.flags, "chapter");
+      const sequence = flagString(args.flags, "sequence");
+      if (!bookId) throw new Error("reasoning-chain requires --book-id <book_id>.");
+      if (!chapterNumber) throw new Error("reasoning-chain requires --chapter <number>.");
+      if (!sequence) throw new Error("reasoning-chain requires --sequence <chain-sequence.json>.");
+      const sequenceFile = loadChainProposalFile(path.resolve(sequence));
+      const chain = buildChapterReasoningChain({
+        db,
+        bookId,
+        chapterNumber,
+        sequenceFile,
+        generatedAt: new Date().toISOString(),
+      });
+      const outputPath = path.resolve(flagString(args.flags, "out") ?? `chapter-${chapterNumber}-reasoning-chain.json`);
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, JSON.stringify(chain, null, 2) + "\n");
+      console.log(JSON.stringify({ out: outputPath, bookId, chapterNumber, ...chain.summary }, null, 2));
       return;
     }
     if (args.command === "chain-verify") {
