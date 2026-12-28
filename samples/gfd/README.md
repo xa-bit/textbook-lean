@@ -94,7 +94,7 @@ The `chain-verify` node-level Lean gate then accepted **28 of 28 numbered `2.*` 
 - [`workspace/books/book_gfd_ce60786f/symbols/symbols.json`](workspace/books/book_gfd_ce60786f/symbols/symbols.json) and [`assumptions/assumptions.json`](workspace/books/book_gfd_ce60786f/assumptions/assumptions.json) — registries.
 - [`lean/Books/Gfd/`](lean/Books/Gfd/) — generated Lean modules mirroring the verified files in the repository's pinned Lean project.
 - [`workspace/books/book_gfd_ce60786f/review/`](workspace/books/book_gfd_ce60786f/review/) — semantic and human review records (no human approvals).
-- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, LLM-assisted candidate paths for (2.8a) and (2.4a), and repaired array-formula examples.
+- [`screenshots/`](screenshots/) — headless-browser captures of the dashboard, equation page, derivation viewer, and Lean proof viewer, including Chinese-language, source-vs-Lean comparison with original-context preview, marked-correction, gated Lean, candidate source-link cards, LLM-assisted candidate paths for (2.8a) and (2.4a), and repaired array-formula examples. The `book-chapters-fixed-zh.png` capture records the corrected chapter/section grouping after the level-2 chapter-heading parser fix was applied to this snapshot; this old snapshot still has only its chapter-2/3 selection, while the full chapters 15–16 live in [`samples/gfd-ch15-16/`](../gfd-ch15-16/README.md).
 
 To open this snapshot in the local control center:
 
