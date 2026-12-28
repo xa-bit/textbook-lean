@@ -12,6 +12,7 @@ import { extractOrderedChainSequenceWithModel } from "./core/chain-sequence.js";
 import { applyChainProposalFile, loadChainProposalFile } from "./core/chain-proposals.js";
 import { writeChainCandidateArtifact } from "./core/chain-artifacts.js";
 import { verifyOrderedChainSequence } from "./core/chain-verification.js";
+import { buildChapterFormulaIr } from "./core/chapter-ir.js";
 
 try {
   if (fs.existsSync(".env")) process.loadEnvFile?.(".env");
@@ -90,6 +91,10 @@ Commands:
       Check each extracted target against at least one candidate root-to-target
       path whose equation nodes all have a latest kernel-verified Lean theorem.
       This is node coverage, not a proof that the edge operations are implications.
+
+  chapter-ir --book-id <book_id> --chapter 15 [--out chapter-15-formulas.json]
+      Export the chapter's ordered formula records, source passages, and
+      candidate citation relations as a standalone formula-information bundle.
 
   lean-check
       Inspect the pinned Lean environment and build the Books.Basic bootstrap module.
@@ -292,6 +297,18 @@ async function main(): Promise<void> {
         verificationLevel: report.verificationLevel,
         stepImplicationsVerified: report.stepImplicationsVerified,
       }, null, 2));
+      return;
+    }
+    if (args.command === "chapter-ir") {
+      const bookId = flagString(args.flags, "book-id");
+      const chapterNumber = flagString(args.flags, "chapter");
+      if (!bookId) throw new Error("chapter-ir requires --book-id <book_id>.");
+      if (!chapterNumber) throw new Error("chapter-ir requires --chapter <number>.");
+      const bundle = buildChapterFormulaIr(db, bookId, chapterNumber);
+      const outputPath = path.resolve(flagString(args.flags, "out") ?? `chapter-${chapterNumber}-formulas.json`);
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, JSON.stringify(bundle, null, 2) + "\n");
+      console.log(JSON.stringify({ out: outputPath, bookId, chapterNumber, ...bundle.summary }, null, 2));
       return;
     }
     if (args.command === "run") {

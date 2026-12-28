@@ -40,6 +40,7 @@ A theorem compiling in Lean does **not** make it semantically reviewed. A curate
 | Semantic rule audit, model role, and human review records | Implemented; a rule audit never counts as semantic approval |
 | Local React/KaTeX control center | Implemented; English/Chinese interface with a header language switch |
 | Curated GFD sample with 36 verified chapter-2 targets | See [the GFD sample report](samples/gfd/README.md) |
+| Whole-chapter GFD chapters 15–16 extraction pilot | 191 formulas, 304 passages, 313 candidate relations, 5 kernel-verified formalizations; see [the chapter 15–16 sample](samples/gfd-ch15-16/README.md) |
 | Portable mini-book regression tests, including a compiled-but-semantically-wrong theorem | Implemented |
 | Automatic LLM-driven first-draft formalization of arbitrary equations | **Not implemented yet**; see [Remaining work](#remaining-work) |
 | DOCX ingestion | **Not enabled**; fails with an explicit message |
@@ -295,6 +296,8 @@ The experimental `chain-apply` command validates a saved proposal file against a
 `chain-sequence --book-id <id> --chapter 2 --through 2.4` is the ordered variant. It walks numbered equations in original source order and gives each target only previously accepted nodes, plus the accepted graph so far. A target must choose an accepted parent or declare itself a new starting point; an unlinked target is recorded and excluded from later candidate lists. The GFD pilot now extends this over all 28 numbered `2.*` equations through 2.23b: 26 linked steps, two roots (2.1a and 2.19), zero unlinked steps, and 47 proposed edges; see [the supporting tests/report](docs/TEST_REPORT.md) §16–17.
 
 `chain-verify --book-id <id> --sequence chain-sequence.json --out report.json` is the experimental Lean gate. For each step it finds at least one candidate path whose equation nodes all have a latest kernel-verified Lean declaration, rejecting paths through an unverified node. The GFD report accepts all 28 numbered `2.*` steps. This checks **node coverage only** (`stepImplicationsVerified: false`); it does not prove the proposed operation or assumptions on each edge.
+
+`chapter-ir --book-id <id> --chapter 15 --out chapter-15-formulas.json` exports a standalone, source-ordered chapter bundle: all formula records, surrounding source passages, section metadata, and candidate relation links. The chapter 15–16 pilot is in [samples/gfd-ch15-16](samples/gfd-ch15-16/README.md): 191 formulas and 304 passages extracted; 313 candidate relations (115 explicit + 198 live LLM); 5 formulas kernel-verified and semantically reviewed (the two thermal-wind relations and three dimensionless definitions), with 186 still extracted and unformalized.
 
 **Important current boundary:** the system does not yet use a model to produce the *initial* derivation/formalization specification for an arbitrary equation. Initial specifications in the delivered workflow are curated or reviewed. A model can be configured for independent semantic review of an existing formal statement, and for proof repair. See [Remaining work](#remaining-work).
 

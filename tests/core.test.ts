@@ -71,6 +71,19 @@ describe("source structure", () => {
     expect(structure.bodyStartLine).toBe(3);
   });
 
+  it("recognizes level-2 Chapter headings used in the source", () => {
+    const markdown = [
+      "## Chapter 15",
+      "# Dynamics of Stratified Rotating Flows",
+      "## 15.1 Thermal wind",
+      "Text.",
+    ].join("\n");
+    const structure = parseBookStructure(markdown);
+    expect(structure.chapters).toHaveLength(1);
+    expect(structure.chapters[0]).toMatchObject({ number: "15", title: "Dynamics of Stratified Rotating Flows" });
+    expect(structure.sections[0]).toMatchObject({ number: "15.1", chapterNumber: "15" });
+  });
+
   it("keeps display equations and their lead-in follow-up in extracted context", () => {
     const lines = [
       "Lead-in paragraph.",

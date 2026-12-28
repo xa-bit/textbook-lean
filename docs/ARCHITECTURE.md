@@ -138,6 +138,8 @@ The equation read model assembles simple backward candidate paths over the combi
 
 `chain-verify` is a deliberately weaker node-level Lean gate over an ordered sequence file. It searches the candidate graph for a root-to-target path for which every equation node has a latest kernel-verified Lean declaration and accepts the target if at least one such path exists. It keeps all candidate paths and records only the chosen covered path plus theorem and verification ids. The report declares `verificationLevel: "path_nodes_kernel_verified"` and `stepImplicationsVerified: false`: it proves neither that a proposed edge operation is a valid implication nor that required assumptions agree.
 
+`chapter-ir` exports the chapter as a standalone read model: source-ordered formula records, all body/figure-caption passages, section boundaries and the candidate relation graph, without re-parsing the source. It is intended as the intermediate representation between whole-chapter extraction and future per-formula formalization. The chapter-15–16 pilot demonstrates this layer: 191 formulas and 304 passages were extracted into two bundles and 313 candidate relations were recorded; only five formulas have kernel-verified proofs so far, because the fixture work for the remaining 186 has not been done.
+
 A derivation is a target equation, source equation IDs, upstream derivation IDs, ordered steps, provenance, unresolved questions, and optional model/prompt versions. Steps carry previous/result expressions, an operation, an explanation, validity justification, definitions, source references, assumptions, provenance (`explicit`, `reconstructed`, `inferred`, `ambiguous`), and Lean helper names.
 
 Generated Lean is organized as one module per target equation:

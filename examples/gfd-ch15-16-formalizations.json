@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Chapter 15–16 whole-chapter extraction — first formalization checks",
+  "notes": "Five proof-bearing fixtures for the chapter 15–16 extraction: two conditional thermal-wind derivations and three dimensionless-number definitions. The remaining extracted formulas are not yet formalized.",
+  "formalizations": [
+    {
+      "equationNumber": "15.3",
+      "title": "Thermal-wind relation from geostrophic and hydrostatic balance",
+      "summary": "Conditional Lean proof of (15.3): differentiating the geostrophic relation in z and using hydrostatic balance gives the thermal-wind shear.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.1",
+        "15.2",
+        "15.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "geostrophic15_1",
+          "statement": "-f v = -(1/rho0) d p/dx",
+          "explanation": "The x-momentum geostrophic balance displayed as (15.1).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgeo",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.1",
+          "equations": [
+            "15.3"
+          ]
+        },
+        {
+          "key": "hydrostatic15_2",
+          "statement": "d p/dz = -rho g",
+          "explanation": "The hydrostatic balance displayed as (15.2).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hhydro",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.2",
+          "equations": [
+            "15.3"
+          ]
+        },
+        {
+          "key": "nonzero_coefficients",
+          "statement": "f != 0 and rho0 != 0",
+          "explanation": "Needed to solve (15.1) for v and divide by f and rho0. The source does not treat the equatorial f=0 case at this point.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.3",
+          "equations": [
+            "15.3"
+          ]
+        },
+        {
+          "key": "mixed_partials",
+          "statement": "p_x is differentiable in z, rho is differentiable in x, and p_xz = p_zx",
+          "explanation": "Sufficient classical smoothness to interchange the x and z derivatives. This is implicit in the textbook's differential manipulation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hmix",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.3",
+          "equations": [
+            "15.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "From (15.1) solve for v, differentiate with respect to z, use (15.2), swap mixed partials, and differentiate the resulting density expression in x.",
+        "steps": [
+          {
+            "previousExpression": "-f v = -(1/rho0) p_x and p_z = -rho g",
+            "resultExpression": "v_z = -(g/(rho0 f)) rho_x",
+            "operation": "Differentiate the geostrophic equation in z, apply the hydrostatic relation, exchange mixed partials, and rearrange.",
+            "explanation": "This is the thermal-wind relation (15.3) under the stated differentiability and nonzero-coefficient hypotheses.",
+            "validity": "Kernel-checked implication in Lean; the geostrophic and hydrostatic equations and smoothness hypotheses are explicit arguments.",
+            "assumptionKeys": [
+              "geostrophic15_1",
+              "hydrostatic15_2",
+              "nonzero_coefficients",
+              "mixed_partials"
+            ],
+            "definitionsUsed": [
+              "gfd15_pX",
+              "gfd15_pZ"
+            ],
+            "sourceRefs": [
+              "15.1",
+              "15.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "thermal_wind_15_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_pX (p : ℝ → ℝ → ℝ) (x z : ℝ) : ℝ :=\n  deriv (fun ξ => p ξ z) x\n\nnoncomputable def gfd15_pZ (p : ℝ → ℝ → ℝ) (x z : ℝ) : ℝ :=\n  deriv (fun ζ => p x ζ) z",
+        "declarationCode": "theorem thermal_wind_15_3\n    (p rho : ℝ → ℝ → ℝ) (v : ℝ → ℝ → ℝ) (f rho0 g : ℝ)\n    (hf : f ≠ 0) (hrho0 : rho0 ≠ 0)\n    (hgeo : ∀ x z, -f * v x z = -(1 / rho0) * gfd15_pX p x z)\n    (hhydro : ∀ x z, gfd15_pZ p x z = -rho x z * g)\n    (hmix : ∀ x z, deriv (fun ζ => gfd15_pX p x ζ) z = deriv (fun ξ => gfd15_pZ p ξ z) x)\n    (hpX : ∀ x z, DifferentiableAt ℝ (fun ζ => gfd15_pX p x ζ) z)\n    (hrho : ∀ x z, DifferentiableAt ℝ (fun ξ => rho ξ z) x)\n    (x z : ℝ) :\n    deriv (fun ζ => v x ζ) z = -(g / (rho0 * f)) * deriv (fun ξ => rho ξ z) x := by\n  have hv_eq : (fun ζ => v x ζ) = fun ζ => (1 / (rho0 * f)) * gfd15_pX p x ζ := by\n    funext ζ\n    have h1 : f * v x ζ = (1 / rho0) * gfd15_pX p x ζ := by\n      have h := congrArg Neg.neg (hgeo x ζ)\n      simpa using h\n    field_simp [hf, hrho0] at h1 ⊢\n    linarith\n  have hmix' : deriv (fun ζ => gfd15_pX p x ζ) z = deriv (fun ξ => -(rho ξ z * g)) x := by\n    rw [hmix x z]\n    congr 1\n    funext ξ\n    rw [hhydro ξ z]\n    ring\n  have hneg : deriv (fun ξ => -(rho ξ z * g)) x = -(g * deriv (fun ξ => rho ξ z) x) := by\n    have h1 : HasDerivAt (fun ξ => rho ξ z * g)\n        (deriv (fun ξ => rho ξ z) x * g) x :=\n      (hrho x z).hasDerivAt.mul_const g\n    have h2 : HasDerivAt (fun ξ => -(rho ξ z * g))\n        (-(deriv (fun ξ => rho ξ z) x * g)) x := h1.neg\n    simp [mul_comm]\n  calc\n    deriv (fun ζ => v x ζ) z\n        = deriv (fun ζ => (1 / (rho0 * f)) * gfd15_pX p x ζ) z := by rw [hv_eq]\n    _ = (1 / (rho0 * f)) * deriv (fun ζ => gfd15_pX p x ζ) z := by\n          rw [deriv_const_mul _ (hpX x z)]\n    _ = (1 / (rho0 * f)) * deriv (fun ξ => -(rho ξ z * g)) x := by rw [hmix']\n    _ = (1 / (rho0 * f)) * (-(g * deriv (fun ξ => rho ξ z) x)) := by rw [hneg]\n    _ = -(g / (rho0 * f)) * deriv (fun ξ => rho ξ z) x := by ring",
+        "additionalAssumptionKeys": [
+          "nonzero_coefficients",
+          "mixed_partials"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "rho",
+          "v",
+          "f",
+          "rho0",
+          "g",
+          "x",
+          "z",
+          "hf",
+          "hrho0",
+          "hgeo",
+          "hhydro",
+          "hmix",
+          "hpX",
+          "hrho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem thermal_wind_15_3",
+            "description": "Thermal-wind conditional theorem"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem is conditional on geostrophic balance (15.1), hydrostatic balance (15.2), nonzero f and rho0, and classical mixed-partial differentiability. It formalizes the derivation of (15.3), not the physical validity of the model assumptions."
+        ]
+      },
+      "provisional": true
+    },
+    {
+      "equationNumber": "15.4",
+      "title": "Thermal-wind relation for the y direction",
+      "summary": "Conditional Lean proof of (15.4): the y-direction geostrophic balance plus hydrostatic balance and mixed-partial regularity gives u_z = (g/(rho0 f)) rho_y.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.1",
+        "15.2",
+        "15.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "geostrophic_y15_4",
+          "statement": "f u = -(1/rho0) d p/dy",
+          "explanation": "The y-direction geostrophic balance parallel to (15.1).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgeo",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.4",
+          "equations": [
+            "15.4"
+          ]
+        },
+        {
+          "key": "hydrostatic15_2_y",
+          "statement": "d p/dz = -rho g",
+          "explanation": "The hydrostatic balance displayed as (15.2).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hhydro",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.2",
+          "equations": [
+            "15.4"
+          ]
+        },
+        {
+          "key": "nonzero_coefficients_y",
+          "statement": "f != 0 and rho0 != 0",
+          "explanation": "Needed to solve for u and divide by f and rho0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.4",
+          "equations": [
+            "15.4"
+          ]
+        },
+        {
+          "key": "mixed_partials_y",
+          "statement": "p_y is differentiable in z, rho is differentiable in y, and p_yz = p_zy",
+          "explanation": "Classical mixed-partial regularity implicit in the source's differentiation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hmix",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.4",
+          "equations": [
+            "15.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiate the y-direction geostrophic relation in z, substitute hydrostatic balance, swap mixed partials, and simplify.",
+        "steps": [
+          {
+            "previousExpression": "f u = -(1/rho0) p_y and p_z = -rho g",
+            "resultExpression": "u_z = (g/(rho0 f)) rho_y",
+            "operation": "Differentiate the y-direction geostrophic relation in z, apply hydrostatic balance, and exchange y/z mixed partials.",
+            "explanation": "This formalizes the y-counterpart (15.4); the y-geostrophic premise is the x-parallel of (15.1).",
+            "validity": "Kernel-checked in Lean; semantic limitations are recorded separately.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "thermal_wind_y_15_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_pY (p : ℝ → ℝ → ℝ) (y z : ℝ) : ℝ :=\n  deriv (fun η => p η z) y\n\nnoncomputable def gfd15_pZb (p : ℝ → ℝ → ℝ) (y z : ℝ) : ℝ :=\n  deriv (fun ζ => p y ζ) z",
+        "declarationCode": "theorem thermal_wind_y_15_4\n    (p rho : ℝ → ℝ → ℝ) (u : ℝ → ℝ → ℝ) (f rho0 g : ℝ)\n    (hf : f ≠ 0) (hrho0 : rho0 ≠ 0)\n    (hgeo : ∀ y z, f * u y z = -(1 / rho0) * gfd15_pY p y z)\n    (hhydro : ∀ y z, gfd15_pZb p y z = -rho y z * g)\n    (hmix : ∀ y z, deriv (fun ζ => gfd15_pY p y ζ) z = deriv (fun η => gfd15_pZb p η z) y)\n    (hpY : ∀ y z, DifferentiableAt ℝ (fun ζ => gfd15_pY p y ζ) z)\n    (hrho : ∀ y z, DifferentiableAt ℝ (fun η => rho η z) y)\n    (y z : ℝ) :\n    deriv (fun ζ => u y ζ) z = (g / (rho0 * f)) * deriv (fun η => rho η z) y := by\n  have hu_eq : (fun ζ => u y ζ) = fun ζ => (-(1 / (rho0 * f))) * gfd15_pY p y ζ := by\n    funext ζ\n    have h1 : f * u y ζ = -(1 / rho0) * gfd15_pY p y ζ := hgeo y ζ\n    field_simp [hf, hrho0] at h1 ⊢\n    linarith\n  have hmix' : deriv (fun ζ => gfd15_pY p y ζ) z = deriv (fun η => -(rho η z * g)) y := by\n    rw [hmix y z]\n    congr 1\n    funext η\n    rw [hhydro η z]\n    ring\n  have hneg : deriv (fun η => -(rho η z * g)) y = -(g * deriv (fun η => rho η z) y) := by\n    have h1 : HasDerivAt (fun η => rho η z * g)\n        (deriv (fun η => rho η z) y * g) y :=\n      (hrho y z).hasDerivAt.mul_const g\n    have h2 : HasDerivAt (fun η => -(rho η z * g))\n        (-(deriv (fun η => rho η z) y * g)) y := h1.neg\n    simp [mul_comm]\n  calc\n    deriv (fun ζ => u y ζ) z\n        = deriv (fun ζ => (-(1 / (rho0 * f))) * gfd15_pY p y ζ) z := by rw [hu_eq]\n    _ = (-(1 / (rho0 * f))) * deriv (fun ζ => gfd15_pY p y ζ) z := by\n          rw [deriv_const_mul _ (hpY y z)]\n    _ = (-(1 / (rho0 * f))) * deriv (fun η => -(rho η z * g)) y := by rw [hmix']\n    _ = (-(1 / (rho0 * f))) * (-(g * deriv (fun η => rho η z) y)) := by rw [hneg]\n    _ = (g / (rho0 * f)) * deriv (fun η => rho η z) y := by ring",
+        "additionalAssumptionKeys": [
+          "nonzero_coefficients_y",
+          "mixed_partials_y"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "rho",
+          "u",
+          "f",
+          "rho0",
+          "g",
+          "y",
+          "z",
+          "hf",
+          "hrho0",
+          "hgeo",
+          "hhydro",
+          "hmix",
+          "hpY",
+          "hrho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem thermal_wind_y_15_4",
+            "description": "Thermal-wind y-component conditional theorem"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Conditional on the y-direction geostrophic balance (parallel to (15.1), not separately numbered), hydrostatic balance (15.2), f≠0, rho0≠0, and mixed-partial differentiability."
+        ]
+      },
+      "provisional": true
+    },
+    {
+      "equationNumber": "16.1",
+      "title": "Temporal Rossby number definition",
+      "summary": "Definitional Lean check of (16.1) using the RHS written in the textbook.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "temporal_rossby_Omega_nonzero",
+          "statement": "Omega != 0",
+          "explanation": "Needed to keep the source rational expression defined; Lean's real division is total at zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hOmega",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "16.1",
+          "equations": [
+            "16.1"
+          ]
+        },
+        {
+          "key": "temporal_rossby_T_nonzero",
+          "statement": "T != 0",
+          "explanation": "Needed to keep the source rational expression defined; Lean's real division is total at zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hT",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "16.1",
+          "equations": [
+            "16.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Encode 16.1 as a named real function and check its definitional identity.",
+        "steps": [
+          {
+            "previousExpression": "Displayed definition (16.1)",
+            "resultExpression": "Lean definition and theorem temporal_rossby_16_1",
+            "operation": "Define the dimensionless grouping 16.1 and prove the identity by rfl.",
+            "explanation": "Definition (16.1).",
+            "validity": "Kernel-checked in Lean; semantic limitations are recorded separately.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "temporal_rossby_16_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_temporalRossby (Omega T : ℝ) : ℝ :=\n  1 / (Omega * T)",
+        "declarationCode": "theorem temporal_rossby_16_1 (Omega T : ℝ)\n    (hOmega : Omega ≠ 0) (hT : T ≠ 0) :\n    gfd16_temporalRossby Omega T = 1 / (Omega * T) := rfl",
+        "additionalAssumptionKeys": [
+          "temporal_rossby_Omega_nonzero",
+          "temporal_rossby_T_nonzero"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Omega",
+          "T",
+          "hOmega",
+          "hT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem temporal_rossby_16_1",
+            "description": "Definitional theorem for (16.1)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is a definitional identity conditional on nonzero denominators. It does not assert scale separation or the physical applicability of the dimensionless number."
+        ],
+        "fidelityGaps": []
+      },
+      "provisional": true
+    },
+    {
+      "equationNumber": "16.2",
+      "title": "Rossby number definition",
+      "summary": "Definitional Lean check of (16.2) using the RHS written in the textbook.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rossby_Omega_nonzero",
+          "statement": "Omega != 0",
+          "explanation": "Needed to keep the source rational expression defined; Lean's real division is total at zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hOmega",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "16.2",
+          "equations": [
+            "16.2"
+          ]
+        },
+        {
+          "key": "rossby_L_nonzero",
+          "statement": "L != 0",
+          "explanation": "Needed to keep the source rational expression defined; Lean's real division is total at zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hL",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "16.2",
+          "equations": [
+            "16.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Encode 16.2 as a named real function and check its definitional identity.",
+        "steps": [
+          {
+            "previousExpression": "Displayed definition (16.2)",
+            "resultExpression": "Lean definition and theorem rossby_number_16_2",
+            "operation": "Define the dimensionless grouping 16.2 and prove the identity by rfl.",
+            "explanation": "Definition (16.2).",
+            "validity": "Kernel-checked in Lean; semantic limitations are recorded separately.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rossby_number_16_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_rossby (U Omega L : ℝ) : ℝ :=\n  U / (Omega * L)",
+        "declarationCode": "theorem rossby_number_16_2 (U Omega L : ℝ)\n    (hOmega : Omega ≠ 0) (hL : L ≠ 0) :\n    gfd16_rossby U Omega L = U / (Omega * L) := rfl",
+        "additionalAssumptionKeys": [
+          "rossby_Omega_nonzero",
+          "rossby_L_nonzero"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "Omega",
+          "L",
+          "hOmega",
+          "hL"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rossby_number_16_2",
+            "description": "Definitional theorem for (16.2)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is a definitional identity conditional on nonzero denominators. It does not assert scale separation or the physical applicability of the dimensionless number."
+        ],
+        "fidelityGaps": []
+      },
+      "provisional": true
+    },
+    {
+      "equationNumber": "16.3",
+      "title": "Ekman number definition",
+      "summary": "Definitional Lean check of (16.3) using the RHS written in the textbook.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ekman_Omega_nonzero",
+          "statement": "Omega != 0",
+          "explanation": "Needed to keep the source rational expression defined; Lean's real division is total at zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hOmega",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "16.3",
+          "equations": [
+            "16.3"
+          ]
+        },
+        {
+          "key": "ekman_H_nonzero",
+          "statement": "H != 0",
+          "explanation": "Needed to keep the source rational expression defined; Lean's real division is total at zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "16.3",
+          "equations": [
+            "16.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Encode 16.3 as a named real function and check its definitional identity.",
+        "steps": [
+          {
+            "previousExpression": "Displayed definition (16.3)",
+            "resultExpression": "Lean definition and theorem ekman_number_16_3",
+            "operation": "Define the dimensionless grouping 16.3 and prove the identity by rfl.",
+            "explanation": "Definition (16.3).",
+            "validity": "Kernel-checked in Lean; semantic limitations are recorded separately.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ekman_number_16_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_ekman (nuE Omega H : ℝ) : ℝ :=\n  nuE / (Omega * H ^ 2)",
+        "declarationCode": "theorem ekman_number_16_3 (nuE Omega H : ℝ)\n    (hOmega : Omega ≠ 0) (hH : H ≠ 0) :\n    gfd16_ekman nuE Omega H = nuE / (Omega * H ^ 2) := rfl",
+        "additionalAssumptionKeys": [
+          "ekman_Omega_nonzero",
+          "ekman_H_nonzero"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "Omega",
+          "H",
+          "hOmega",
+          "hH"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem ekman_number_16_3",
+            "description": "Definitional theorem for (16.3)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is a definitional identity conditional on nonzero denominators. It does not assert scale separation or the physical applicability of the dimensionless number."
+        ],
+        "fidelityGaps": []
+      },
+      "provisional": true
+    }
+  ],
+  "annotations": []
+}

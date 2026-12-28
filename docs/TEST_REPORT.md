@@ -62,7 +62,7 @@ Books.Basic build exit code: 0
 The main web build output ended with:
 
 ```text
-✓ built in 520ms
+✓ built in 542ms
 ```
 
 ## 3. Automated tests
@@ -76,12 +76,12 @@ npm test
 Actual result:
 
 ```text
- ✓ tests/core.test.ts (25 tests) 16ms
- ✓ tests/mini.e2e.test.ts (9 tests) 45306ms
+ ✓ tests/core.test.ts (26 tests) 17ms
+ ✓ tests/mini.e2e.test.ts (9 tests) 43669ms
 
  Test Files  2 passed (2)
-      Tests  34 passed (34)
-   Duration  45.67s
+      Tests  35 passed (35)
+   Duration  44.12s
 ```
 
 `tests/mini.e2e.test.ts` is a real Lean end-to-end test, not a mock. It creates a temporary SQLite workspace, ingests the original mini textbook, generates seven Lean modules, invokes Lake/Lean for each, and records exact verification results. It now also writes a natural-language narrative and a source-vs-Lean comparison record for the verified (1.1) example and asserts that the verified page exposes them while the unverified (1.6) page remains gated. It covers the required cases:
@@ -370,7 +370,7 @@ Changes and results:
 - The final `npm run cli -- run --book examples/gfd-selection.json --no-cache` completed **112 successful workflow tasks, 0 failed**. All 36 latest verification records have exit code 0, `kernelVerified = true`, `cacheHit = false`, no proof placeholders, and no custom axioms. A full root `lake build` also succeeded (18523 jobs).
 - By category, the 36 in-scope targets are 18 `mathematical_derivation`, 11 `definition`, 4 `algebraic_identity`, and 3 `differential_or_integral_equation`.
 - Semantic state is kept separate: 33 targets are `semantic_review_pending` (rule audit passed; no independent reviewer configured), 3 are `changes_requested` (the pre-existing known fidelity gaps for (2.12), (2.13a), and (2.13b)), and 0 are `semantic_reviewed`. All 36 targets now also have curated bilingual natural-language accounts and source-vs-Lean comparison records (31 of each added after the initial verification run), so a verified page is no longer empty above the proof: its premises, derivation, result, conditions, source difference, and Lean prerequisite summary are visible. These explanatory records do not alter the semantic states.
-- At the final state after the full-chapter extraction and node-level Lean gate in §17, the unit suite has 25 tests (34 total with the 9 real-Lean mini e2e tests) and typecheck/build pass. The cases include unique unnumbered Lean module names, equationId-only fixture validation, explicit-reference candidate extraction, candidate-path assembly, cycle rejection, literal-evidence proposal validation, same-block evidence lookup, fenced JSON response parsing, the `models.default` fallback/override rule, validation of the recorded eight-step ordered sequence, and verified-path selection that rejects paths through an unverified node.
+- At the intermediate state after the full chapter-2 extraction and node-level Lean gate in §17, the unit suite had 25 tests (34 total with the 9 real-Lean mini e2e tests) and typecheck/build passed. The cases include unique unnumbered Lean module names, equationId-only fixture validation, explicit-reference candidate extraction, candidate-path assembly, cycle rejection, literal-evidence proposal validation, same-block evidence lookup, fenced JSON response parsing, the `models.default` fallback/override rule, validation of the recorded eight-step ordered sequence, and verified-path selection that rejects paths through an unverified node.
 
 ### Limits of these kernel checks
 
@@ -567,10 +567,64 @@ For each of the 28 sequence steps it requires at least one candidate root-to-tar
 
 This is deliberately labelled `verificationLevel: "path_nodes_kernel_verified"` and `stepImplicationsVerified: false` in the report. It proves that for each accepted target there is a candidate path whose equation nodes individually passed Lean's kernel check; it does **not** prove the proposed operation on any edge, nor that all required assumptions agree. For example, the selected node-covered path for 2.4a is 2.1a → 2.3a → 2.4a; it does not by that fact validate the omitted overbrace substitution via 2.3b, which remains a joint premise recorded in the candidate graph. Full step-implication Lean theorems are still the next, stronger layer.
 
-Final verification: `npm test` passes **34 tests** (25 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 631 kB, 520 ms), and `lake build` (18523 jobs) pass. The added unit test checks that path selection skips a path through an unverified node, returns edges in root-to-target order, returns null when the target itself is unverified, and accepts a verified zero-edge root.
+At that point `npm test` passed **34 tests** (25 unit + 9 real-Lean mini e2e); typecheck, build, and `lake build` also passed. The final metrics for the repository after §18 are in §3. The added unit test checks that path selection skips a path through an unverified node, returns edges in root-to-target order, returns null when the target itself is unverified, and accepts a verified zero-edge root.
 
-## 18. Reproducibility notes
+## 18. Whole-chapter extraction for chapters 15–16 and first formalization slice
 
+The chapter-2 sample left chapters 15 and 16 unselected. This follow-up ingests the **whole** selected chapters (all numbered sections) with the existing ingestion, catalog, passage and coverage code, then exports a chapter-scoped formula bundle and attaches a small formalization slice.
+
+### Parser prerequisite and extraction
+
+The source writes chapters 15 and 17 as level-2 headings (`## Chapter 15`, `## Chapter 17`) rather than the `# Chapter N` form assumed by the old parser. The parser now accepts both heading levels and still recognizes numbered subsections; a unit test covers the level-2 form. This fix is why chapter 15 is a real 7-section chapter rather than being folded into chapter 16.
+
+The new selection is [`examples/gfd-ch15-16-selection.json`](../examples/gfd-ch15-16-selection.json), run in a separate workspace so the chapter-2 sample is not overwritten:
+
+```bash
+npm run cli -- run --book examples/gfd-ch15-16-selection.json \
+  --workspace workspace-ch15-16
+```
+
+Extraction result: **2 chapters, 13 selected sections, 191 formulas, 304 passages**. Chapter 15 has 7 sections, 96 formulas (85 numbered, 11 unnumbered), and 163 passages. Chapter 16 has 6 sections, 95 formulas (91 numbered, 4 unnumbered), and 141 passages. The deterministic category counts are 77 `unknown`, 66 `differential_or_integral_equation`, 30 `physical_model_equation`, 8 `definition`, 8 `approximation`, and 2 `mathematical_derivation`; these are extraction hints, not formal proof claims. The source copy is not committed in the sample snapshot.
+
+`chapter-ir` now exports one standalone formula bundle per chapter from the existing database, without re-parsing the source:
+
+```bash
+npm run cli -- chapter-ir --book-id book_gfd_ce60786f --chapter 15 --workspace workspace-ch15-16 --out workspace-ch15-16/books/book_gfd_ce60786f/chapters/chapter-15-formulas.json
+npm run cli -- chapter-ir --book-id book_gfd_ce60786f --chapter 16 --workspace workspace-ch15-16 --out workspace-ch15-16/books/book_gfd_ce60786f/chapters/chapter-16-formulas.json
+```
+
+Each bundle is ordered by source position and contains the chapter and section metadata, all formula records (raw LaTeX, normalized form, surrounding text, variables/units, category, source lines, formalization/semantic status), all body/figure-caption passages, and the candidate relation graph. The relation graph stores source/target formula ids and numbers, operation label, rationale, evidence quote, method, origin, model/prompt, line range, and candidate status. This is the "formula set with logical links" layer; it does not claim every implicit link has been found.
+
+### Ordered chapter-level logical links
+
+Existing ingestion produced 115 explicit-reference candidate edges (45 in chapter 15, 70 in chapter 16) before any model call. The two chapters were then processed by the same `chain-sequence` implementation in original source order, in parallel copies of the extraction workspace:
+
+```bash
+npm run cli -- chain-sequence --book-id book_gfd_ce60786f --chapter 15 --through 15.84 --workspace /tmp/gfd-ch15-seq-ws --out examples/gfd-ch15-chain-sequence.json
+npm run cli -- chain-sequence --book-id book_gfd_ce60786f --chapter 16 --through 16.72 --workspace /tmp/gfd-ch16-seq-ws --out examples/gfd-ch16-chain-sequence.json
+```
+
+Chapter 15: **85 steps, 67 linked, 15 roots, 3 unlinked, 120 proposed edges, 118 unresolved notes**; applying it inserted 99 new edges and skipped 21 duplicates. Chapter 16: **91 steps, 83 linked, 6 roots, 2 unlinked, 140 proposed edges, 129 unresolved notes**; applying it inserted 99 new edges and skipped 41 duplicates. Combined: **176 numbered steps, 150 linked, 21 roots, 5 unlinked, 260 proposed edges; 198 inserted and 62 duplicate pairs skipped**. Final graph: **313 candidate edges**, 115 explicit references plus 198 live DeepSeek (`deepseek-v4.1-flash`) proposals. The chapter bundles now contain 144 relation candidates in chapter 15 and 169 in chapter 16 (all 313 edges have at least one endpoint in one of the two chapters).
+
+The 5 unlinked formulas are 15.5, 15.6, 15.7, 16.15, and 16.34. For 15.6/15.7 the source derives from equation (12.19), outside this two-chapter selection; for 15.5 the transition from (15.3) is not shown as a quoteable step; 16.15 uses (16.16), which is displayed after the target and was not an allowed parent; 16.34 has an omitted intermediate algebraic step. They remain unlinked rather than being forced into a parent link. Under the user's one-successful-path criterion, **171 of 176 numbered formulas are reachable** (150 linked plus 21 declared roots); **5 are not**.
+
+### Lean formalization slice and its limit
+
+Only a small proof-bearing slice was attempted in this pass. The new fixture file is [`examples/gfd-ch15-16-formalizations.json`](../examples/gfd-ch15-16-formalizations.json). The full chapter run with the fixture completes 19 workflow tasks and yields **5 kernel-verified Lean declarations**, all also `semantic_reviewed`:
+
+- (15.3) and (15.4): conditional thermal-wind derivations from the geostrophic and hydrostatic balances. The proofs explicitly require f ≠ 0, rho0 ≠ 0, differentiability of the relevant slices and mixed-partial regularity; they prove the implications, not the physical model assumptions.
+- (16.1), (16.2), (16.3): definitional identities for the temporal Rossby, Rossby and Ekman numbers. Nonzero denominator assumptions are explicit because Lean's real division is total at zero.
+
+All five latest verification records have `exitCode = 0`, `kernelVerified = true`, `theoremPresent = true`, no placeholders and no custom axioms; semantic model review passed for all five. `lake build` of the combined chapter-2/chapter-15/chapter-16 Lean project succeeds (18533 jobs). The remaining **186 of 191** formulas are still `extracted` and have no formalization proof; this is an extraction-complete, formalization-partial pilot, not an all-formula verification claim.
+
+As a check of the stronger path-node gate, `chain-verify` accepted 0/85 chapter-15 steps and 3/91 chapter-16 steps: its rule requires every node on one candidate path to have a verified declaration, and most nodes do not yet have one. The five individual formalized formulas are still genuine kernel-verified theorems; the weak node gate simply cannot traverse through the 186 unformalized formulas. Genuine step-implication Lean proofs remain future work.
+
+Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle about 631 kB, 542 ms), and `lake build` (18533 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
+
+## 19. Reproducibility notes
+
+- The chapter-15–16 extraction lives in a separate ignored working workspace and a separate committed snapshot, `samples/gfd-ch15-16/`; it does not overwrite `samples/gfd/`. The snapshot omits `source/` and keeps only the redacted `extracted/source.txt` processing view. Its selected-scope metadata is recorded in `examples/gfd-ch15-16-selection.json`.
+- The five chapter-15–16 formalization fixtures were authored for this pilot: two conditional thermal-wind derivations and three definitions of dimensionless numbers. Their 186 unformalized peers are explicitly still at `extracted`; no model output is counted as a proof unless its actual Lean compilation record says kernel-verified. The `semantic_reviewed` statuses for these five come from the configured model reviewer plus the mechanical rule audit, not a human review.
 - The GFD source is external to the repository and remains under its own terms. This report and the committed snapshot do not include the complete source book.
 - The 36 formalization specifications and the 36 bilingual natural-language accounts/source-vs-Lean comparison records in `examples/gfd-formalizations.json` are curated, human-authored fixtures, not model output. They were created without a live model; the later DeepSeek calls only supplied experimental candidate parent edges for the chain layer. The natural-language text and comparison notes are explanatory/audit aids, not additional proofs or semantic approval.
 - The true test of the repository itself is `npm test`: it is self-contained with its own original mini-book source and fixtures.

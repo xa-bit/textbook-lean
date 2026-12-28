@@ -37,7 +37,7 @@ export interface RawEquationSegment {
 
 export function parseBookStructure(content: string): ParsedStructure {
   const lines = content.split(/\r?\n/);
-  let bodyStart = lines.findIndex((line) => /^#\s+Chapter\s+\d+\b/.test(line));
+  let bodyStart = lines.findIndex((line) => /^#{1,2}\s+Chapter\s+\d+\b/.test(line));
   if (bodyStart < 0) bodyStart = 0;
 
   const chapters: ParsedChapter[] = [];
@@ -59,7 +59,7 @@ export function parseBookStructure(content: string): ParsedStructure {
     if (!trimmed) continue;
     if (parsePageMarker(trimmed) !== null) continue;
 
-    const chapterMatch = /^#\s+Chapter\s+(\d+)\b[:\-—]?\s*(.*)$/.exec(trimmed);
+    const chapterMatch = /^#{1,2}\s+Chapter\s+(\d+)\b[:\-—]?\s*(.*)$/.exec(trimmed);
     if (chapterMatch) {
       closeSection(i);
       const number = chapterMatch[1]!;
