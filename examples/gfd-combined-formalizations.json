@@ -2337,6 +2337,88 @@
       }
     },
     {
+      "equationNumber": "15.79",
+      "title": "Definition of the reciprocal gradient ratio r_{i+1/2}",
+      "summary": "Definitional Lean theorem for (15.79): define the ratio r from left and right differences of the cell values; the denominator difference is explicitly required to be nonzero.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.79"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_gradient_denominator_15_79",
+          "statement": "(c_{i+1}^n - c_i^n) != 0",
+          "explanation": "The source defines r as a ratio of gradients; this condition keeps the denominator from vanishing.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.79",
+          "equations": [
+            "15.79"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Name the three cell values cL, c, cR; the ratio in (15.79) is (c-cL)/(cR-c). The Lean theorem records this definition and its nonzero-denominator condition.",
+        "steps": [
+          {
+            "previousExpression": "three values c_{i-1}, c_i, c_{i+1} in the numerical flux construction",
+            "resultExpression": "r_{i+1/2} = (c_i - c_{i-1}) / (c_{i+1} - c_i)",
+            "operation": "Define the reciprocal gradient ratio.",
+            "explanation": "This is a definitional identity; it does not assert the TVD inequality (15.80).",
+            "validity": "Kernel-checked by rfl after the definition; the denominator condition is explicit.",
+            "assumptionKeys": [
+              "nonzero_gradient_denominator_15_79"
+            ],
+            "definitionsUsed": [
+              "gfd15_r79"
+            ],
+            "sourceRefs": [
+              "15.79"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "gradient_ratio_definition_15_79",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_r79 (cL c cR : ℝ) : ℝ := (c - cL) / (cR - c)",
+        "declarationCode": "theorem gradient_ratio_definition_15_79 (cL c cR : ℝ) (hden : cR - c ≠ 0) :\n    gfd15_r79 cL c cR = (c - cL) / (cR - c) := by\n  have _ := hden\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_gradient_denominator_15_79"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cL",
+          "c",
+          "cR",
+          "hden"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem gradient_ratio_definition_15_79",
+            "description": "Definition of the gradient ratio r"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is only the definition of the ratio; it does not prove the TVD bound (15.80) or positivity of the flux coefficient."
+        ]
+      }
+    },
+    {
       "equationNumber": "16.1",
       "title": "Temporal Rossby number definition",
       "summary": "Definitional Lean check of (16.1) using the RHS written in the textbook.",
