@@ -2309,6 +2309,147 @@
       }
     },
     {
+      "equationNumber": "15.45",
+      "title": "Post-event velocity profile from the depth profile and geostrophy",
+      "summary": "Conditional Lean proof of (15.45): differentiate h=H−A exp(−x/R), use the final geostrophic balance and R=sqrt(g'H)/f to obtain v=A sqrt(g'/H) exp(−x/R).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.44",
+        "15.11",
+        "15.45"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "geostrophic_final_15_45",
+          "statement": "−f v = −g' dh/dx",
+          "explanation": "The final state has u=0 and satisfies the geostrophic balance (15.11).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h11",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.11",
+          "equations": [
+            "15.45"
+          ]
+        },
+        {
+          "key": "postevent_depth_profile_15_44",
+          "statement": "h(x)=H−A exp(−x/R)",
+          "explanation": "The post-event depth profile (15.44).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.44",
+          "equations": [
+            "15.45"
+          ]
+        },
+        {
+          "key": "deformation_radius_15_45",
+          "statement": "R=sqrt(g'H)/f",
+          "explanation": "The deformation radius in the post-event problem.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hR",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.43",
+          "equations": [
+            "15.45"
+          ]
+        },
+        {
+          "key": "positive_constants_15_45",
+          "statement": "f ≠ 0, H > 0, g' > 0",
+          "explanation": "Needed to divide by f, R and to simplify g'/sqrt(g'H) to sqrt(g'/H).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf,hH,hg",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.45",
+          "equations": [
+            "15.45"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiate (15.44) to get h'=A/R exp(−x/R), substitute into the geostrophic balance, use R=sqrt(g'H)/f, and simplify the square root.",
+        "steps": [
+          {
+            "previousExpression": "h=H−A exp(−x/R), −f v=−g' h', R=sqrt(g'H)/f",
+            "resultExpression": "v=A sqrt(g'/H) exp(−x/R)",
+            "operation": "Differentiate h, solve for v and simplify g'/sqrt(g'H).",
+            "explanation": "This derives (15.45) from the post-event depth profile; the derivation of (15.44) itself remains conditional.",
+            "validity": "Kernel-checked derivative and algebra in Lean.",
+            "assumptionKeys": [
+              "geostrophic_final_15_45",
+              "postevent_depth_profile_15_44",
+              "deformation_radius_15_45",
+              "positive_constants_15_45"
+            ],
+            "definitionsUsed": [
+              "gfd15_h44_45"
+            ],
+            "sourceRefs": [
+              "15.44",
+              "15.45",
+              "15.11"
+            ],
+            "leanHelperNames": [
+              "postevent_depth_deriv_45"
+            ],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The uniqueness and normalization of (15.44) remain unproved."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "postevent_velocity_from_depth_15_45",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_h44_45 (H A R x : ℝ) : ℝ := H - A * Real.exp (-x / R)\n\ntheorem postevent_depth_deriv (H A R x : ℝ) (hR : R ≠ 0) :\n    deriv (fun ξ => gfd15_h44_45 H A R ξ) x = A / R * Real.exp (-x / R) := by\n  have _ := hR\n  have hlin : HasDerivAt (fun ξ : ℝ => -ξ / R) (-1 / R) x := by\n    simpa using ((hasDerivAt_id x).neg).div_const R\n  have hexp : HasDerivAt (fun ξ : ℝ => Real.exp (-ξ / R))\n      (Real.exp (-x / R) * (-1 / R)) x := hlin.exp\n  have hm := (hexp.const_mul A).const_sub H\n  have hd : HasDerivAt (fun ξ => gfd15_h44_45 H A R ξ) (A / R * Real.exp (-x / R)) x := by\n    convert hm using 1\n    · ext ξ; simp [gfd15_h44_45]\n    · ring\n  rw [hd.deriv]",
+        "declarationCode": "theorem postevent_velocity_from_depth_15_45\n    (H A R g f v x : ℝ) (hf : f ≠ 0) (hH : 0 < H) (hg : 0 < g)\n    (hR : R = Real.sqrt (g * H) / f)\n    (h11 : -f * v = -g * deriv (fun ξ => gfd15_h44_45 H A R ξ) x) :\n    v = A * Real.sqrt (g / H) * Real.exp (-x / R) := by\n  have _ := hR\n  have hsqrt_pos : 0 < Real.sqrt (g * H) := Real.sqrt_pos.2 (mul_pos hg hH)\n  have hRne : R ≠ 0 := by rw [hR]; exact div_ne_zero (ne_of_gt hsqrt_pos) hf\n  have hder := postevent_depth_deriv H A R x hRne\n  rw [hder] at h11\n  have hv : f * v = A * g / R * Real.exp (-x / R) := by\n    field_simp [hf, hRne] at h11 ⊢\n    linarith\n  have hfR : f * R = Real.sqrt (g * H) := by rw [hR]; field_simp [hf]\n  have hsq : Real.sqrt (g * H) * Real.sqrt (g * H) = g * H := Real.mul_self_sqrt (le_of_lt (mul_pos hg hH))\n  have hgoal : v = A * g * Real.exp (-x / R) / (f * R) := by\n    field_simp [hf, hRne] at hv ⊢\n    linarith\n  rw [hgoal, hfR]\n  have hsqrt_div : Real.sqrt (g / H) = g / Real.sqrt (g * H) := by\n    rw [Real.sqrt_div (le_of_lt hg)]\n    rw [Real.sqrt_mul (le_of_lt hg) H]\n    have hgSq : Real.sqrt g * Real.sqrt g = g := Real.mul_self_sqrt (le_of_lt hg)\n    have hHne : Real.sqrt H ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hH)\n    have hgHne : Real.sqrt g * Real.sqrt H ≠ 0 := mul_ne_zero (ne_of_gt (Real.sqrt_pos.2 hg)) hHne\n    field_simp [hgHne]\n    nlinarith [hgSq]\n  rw [hsqrt_div]\n  field_simp [ne_of_gt hsqrt_pos]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "H",
+          "A",
+          "R",
+          "g",
+          "f",
+          "v",
+          "x",
+          "hf",
+          "hH",
+          "hg",
+          "hR",
+          "h11"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem postevent_velocity_from_depth_15_45",
+            "description": "Velocity profile from post-event depth and geostrophy"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Conditional on the (15.44) depth profile; it proves the velocity relation (15.45) and does not prove the uniqueness or wind-impulse relation for A."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.47",
       "title": "Longshore Ekman transport from Coriolis–wind-stress balance",
       "summary": "Conditional Lean derivation of (15.47): in (15.30b), set the local and advective v-acceleration to zero, leaving f u = τ/(ρ0 h), then solve for u under nonzero f, ρ0 and h.",
