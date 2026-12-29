@@ -2044,6 +2044,100 @@
       }
     },
     {
+      "equationNumber": "2.31",
+      "title": "Closed-form energy decay of the backward Euler inertial scheme",
+      "summary": "Lean proof of (2.31): if the grid sequences satisfy the backward Euler inertial step u^{n+1}=(u^n+fΔt v^n)/(1+f²Δt²), v^{n+1}=(v^n−fΔt u^n)/(1+f²Δt²) with u^0=u0, v^0=v0 and 1+f²Δt²≠0, then by induction u_n²+v_n²=(1/(1+f²Δt²))^n (u0²+v0²) for every n — the backward Euler scheme damps the norm by exactly 1/(1+f²Δt²) per step.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.30a",
+        "2.30b",
+        "2.31"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_backward_denominator_2_31",
+          "statement": "1 + f^2*dt^2 != 0",
+          "explanation": "The backward Euler update divides by 1+f²Δt².",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.31",
+          "equations": [
+            "2.31"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Per-step energy identity: the cross terms cancel exactly, giving the factor 1/(1+f²Δt²); then induction with a reciprocal-step helper lemma.",
+        "steps": [
+          {
+            "previousExpression": "the backward Euler inertial step of (2.30a/b)",
+            "resultExpression": "u_n²+v_n²=(1/(1+f²Δt²))^n (u0²+v0²)",
+            "operation": "Induction on n with a reciprocal-step helper lemma.",
+            "explanation": "Genuine inductive proof; no approximation involved.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_backward_denominator_2_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.30a",
+              "2.30b",
+              "2.31"
+            ],
+            "leanHelperNames": [
+              "pow_recip_step"
+            ],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The continuous limit Δt→0 of the damping factor is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "backward_euler_inertial_energy_decay_2_31",
+        "imports": [],
+        "definitionsCode": "theorem pow_recip_step {d S : ℝ} (hd : d ≠ 0) (k : ℕ) :\n    (1 / d) ^ k * S / d = (1 / d) ^ (k + 1) * S := by\n  rw [pow_succ, mul_right_comm, mul_div_assoc, div_eq_mul_inv]\n  ring",
+        "declarationCode": "theorem backward_euler_inertial_energy_decay_2_31\n    (f dt u0 v0 : ℝ) (un vn : ℕ → ℝ)\n    (hstep : ∀ n : ℕ, un (n + 1) = (un n + dt * f * vn n) / (1 + f ^ 2 * dt ^ 2)\n      ∧ vn (n + 1) = (vn n - dt * f * un n) / (1 + f ^ 2 * dt ^ 2))\n    (hinit : un 0 = u0 ∧ vn 0 = v0)\n    (hden : 1 + f ^ 2 * dt ^ 2 ≠ 0) (n : ℕ) :\n    un n ^ 2 + vn n ^ 2\n      = (1 / (1 + f ^ 2 * dt ^ 2)) ^ n * (u0 ^ 2 + v0 ^ 2) := by\n  induction n with\n  | zero => simp [hinit]\n  | succ k ih =>\n    obtain ⟨hu, hv⟩ := hstep k\n    have hgrowth : un (k + 1) ^ 2 + vn (k + 1) ^ 2\n        = (un k ^ 2 + vn k ^ 2) / (1 + f ^ 2 * dt ^ 2) := by\n      have hcross : (un k + dt * f * vn k) ^ 2 + (vn k - dt * f * un k) ^ 2\n          = (1 + f ^ 2 * dt ^ 2) * (un k ^ 2 + vn k ^ 2) := by ring\n      rw [hu, hv, div_pow, div_pow, ← add_div, hcross]\n      field_simp [hden]\n    rw [hgrowth, ih]\n    exact pow_recip_step hden k",
+        "additionalAssumptionKeys": [
+          "nonzero_backward_denominator_2_31"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0",
+          "un",
+          "vn",
+          "hstep",
+          "hinit",
+          "hden",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem backward_euler_inertial_energy_decay_2_31",
+            "description": "Backward Euler inertial energy decay"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact inductive identity conditional on the nonzero denominator; the Δt→0 limit is not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "2.36",
       "title": "Closed-form growth of the backward Euler test scheme",
       "summary": "Lean proof of (2.36): if u^{n+1}=u^n/(1−γΔt) with u^0=u0 and 1−γΔt≠0, then by induction u^n=(1/(1−γΔt))^n u0 for every n.",
