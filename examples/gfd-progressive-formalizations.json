@@ -1976,6 +1976,160 @@
       }
     },
     {
+      "equationNumber": "2.29",
+      "title": "Closed-form energy growth of the forward Euler inertial scheme",
+      "summary": "Lean proof of (2.29): if the grid sequences satisfy the forward Euler inertial step u^{n+1}=u^n+fΔt v^n, v^{n+1}=v^n−fΔt u^n with initial values u^0=u0, v^0=v0, then by induction u_n²+v_n²=(1+f²Δt²)^n (u0²+v0²) for every n — the scheme amplifies the norm by exactly (1+f²Δt²) per step.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of (2.29): if the grid sequences satisfy the forward Euler inertial step u^{n+1}=u^n+fΔt v^n, v^{n+1}=v^n−fΔt u^n with initial values u^0=u0, v^0=v0, then by induction u_n²+v_n²=(1+f²Δt²)^n (u0²+v0²) for every n — the scheme amplifies the norm by exactly (1+f²Δt²) per step.",
+        "steps": [
+          {
+            "previousExpression": "the one-step scheme acting on the grid sequences",
+            "resultExpression": "the closed-form growth formula (2.29)",
+            "operation": "Induction on the time index n.",
+            "explanation": "Genuine inductive proof of the displayed closed form; no approximation is involved.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The continuous limit Δt→0 of the growth factor is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_euler_energy_growth_2_29",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem forward_euler_energy_growth_2_29\n    (f dt u0 v0 : ℝ) (un vn : ℕ → ℝ)\n    (hstep : ∀ n : ℕ, un (n + 1) = un n + dt * f * vn n ∧ vn (n + 1) = vn n - dt * f * un n)\n    (hinit : un 0 = u0 ∧ vn 0 = v0) (n : ℕ) :\n    un n ^ 2 + vn n ^ 2\n      = (1 + f ^ 2 * dt ^ 2) ^ n * (u0 ^ 2 + v0 ^ 2) := by\n  induction n with\n  | zero => simp [hinit]\n  | succ k ih =>\n    obtain ⟨hu, hv⟩ := hstep k\n    have hgrowth : un (k + 1) ^ 2 + vn (k + 1) ^ 2\n        = (1 + f ^ 2 * dt ^ 2) * (un k ^ 2 + vn k ^ 2) := by\n      rw [hu, hv]; ring\n    rw [hgrowth, ih, pow_succ]\n    ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0",
+          "un",
+          "vn",
+          "hstep",
+          "hinit",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_euler_energy_growth_2_29",
+            "description": "Closed-form energy growth of the forward Euler inertial scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The one-step cross-term cancellation is exact algebra; the continuous-limit interpretation (Δt→0) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.36",
+      "title": "Closed-form growth of the backward Euler test scheme",
+      "summary": "Lean proof of (2.36): if u^{n+1}=u^n/(1−γΔt) with u^0=u0 and 1−γΔt≠0, then by induction u^n=(1/(1−γΔt))^n u0 for every n.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_backward_denominator_2_36",
+          "statement": "1 - gamma*dt != 0",
+          "explanation": "The backward Euler update divides by 1−γΔt; the source's scheme requires a nonzero denominator.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.36",
+          "equations": [
+            "2.36"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (2.36): if u^{n+1}=u^n/(1−γΔt) with u^0=u0 and 1−γΔt≠0, then by induction u^n=(1/(1−γΔt))^n u0 for every n.",
+        "steps": [
+          {
+            "previousExpression": "the one-step scheme acting on the grid sequences",
+            "resultExpression": "the closed-form growth formula (2.36)",
+            "operation": "Induction on the time index n.",
+            "explanation": "Genuine inductive proof of the displayed closed form; no approximation is involved.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_backward_denominator_2_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The continuous limit Δt→0 of the growth factor is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "backward_euler_growth_2_36",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem backward_euler_growth_2_36\n    (gamma dt u0 : ℝ) (un : ℕ → ℝ)\n    (hstep : ∀ n : ℕ, un (n + 1) = un n / (1 - gamma * dt))\n    (hinit : un 0 = u0) (hden : 1 - gamma * dt ≠ 0) (n : ℕ) :\n    un n = (1 / (1 - gamma * dt)) ^ n * u0 := by\n  induction n with\n  | zero => simp [hinit]\n  | succ k ih =>\n    rw [hstep k, ih, pow_succ]\n    field_simp",
+        "additionalAssumptionKeys": [
+          "nonzero_backward_denominator_2_36"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gamma",
+          "dt",
+          "u0",
+          "un",
+          "hstep",
+          "hinit",
+          "hden",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem backward_euler_growth_2_36",
+            "description": "Closed-form growth of the backward Euler test scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact inductive identity conditional on the nonzero denominator; the limit Δt→0 of (2.37) is not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "2.7",
       "title": "Definition of the rotating-frame velocity transformation",
       "summary": "Definitional Lean theorem for (2.7): U=u−Ωy and V=v+Ωx, the velocities seen in the frame rotating at rate Ω.",
