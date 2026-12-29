@@ -2931,6 +2931,75 @@
       }
     },
     {
+      "equationNumber": "15.55",
+      "title": "Definition of the moving-mesh equidistribution update expression",
+      "summary": "Definitional Lean theorem for (15.55): the new mesh position is the old/predicted position plus Δt α times the difference of both metric-gradient products.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Introduce the predicted position xpred, neighbour positions xL,xR, metric gradients gL,gR and time/regularization parameters, then record the update expression (15.55).",
+        "steps": [
+          {
+            "previousExpression": "predicted mesh position xpred, neighbour positions xL,xR, metric gradients gL,gR, Δt, α",
+            "resultExpression": "gfd15_x55 xpred xL x xR gL gR dt alpha = xpred + dt*alpha*(gR*(xR−x) − gL*(x−xL))",
+            "operation": "Define the moving-mesh update expression.",
+            "explanation": "Definitional identity; the source's trailing '=0' is not asserted here, and convergence or equidistribution is not proved.",
+            "validity": "Kernel-checked by rfl after the definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_x55"
+            ],
+            "sourceRefs": [
+              "15.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source's trailing '=0' and the precise meaning of the predicted position are not resolved by this definition."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_mesh_update_expression_15_55",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_x55 (xpred xL x xR gL gR dt alpha : ℝ) : ℝ :=\n  xpred + dt * alpha * (gR * (xR - x) - gL * (x - xL))",
+        "declarationCode": "theorem moving_mesh_update_expression_15_55\n    (xpred xL x xR gL gR dt alpha : ℝ) :\n    gfd15_x55 xpred xL x xR gL gR dt alpha\n      = xpred + dt * alpha * (gR * (xR - x) - gL * (x - xL)) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xpred",
+          "xL",
+          "x",
+          "xR",
+          "gL",
+          "gR",
+          "dt",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_mesh_update_expression_15_55",
+            "description": "Moving-mesh update expression"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Only the displayed update expression is recorded. The trailing '=0' in the source is not asserted, and no convergence/monotonicity is proved."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.57",
       "title": "Definition of the pseudo-time grid-relocation coefficient α",
       "summary": "Definitional Lean theorem for (15.57): define α = L/(T F), with nonzero time-scale T and gradient-scale F to keep the source quotient on its ordinary domain.",
