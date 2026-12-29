@@ -954,6 +954,166 @@
       }
     },
     {
+      "equationNumber": "15.13",
+      "title": "Velocity profile from the final geostrophic balance and the (15.12) depth profile",
+      "summary": "Conditional Lean proof of (15.13): differentiate the explicit (15.12) depth profile, substitute into the final geostrophic balance (15.11), and use R=sqrt(g'H)/f (15.14) to obtain v = -sqrt(g'H) exp((x-d)/R).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.11",
+        "15.12",
+        "15.14",
+        "15.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "geostrophic_final_15_11",
+          "statement": "-f v = -g' dh/dx",
+          "explanation": "Equation (15.11), the final-state geostrophic balance at x.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h11",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.11",
+          "equations": [
+            "15.13"
+          ]
+        },
+        {
+          "key": "depth_profile_15_12",
+          "statement": "h(x) = H(1 - exp((x-d)/R))",
+          "explanation": "Equation (15.12), the adjusted depth profile; the Lean theorem uses gfd15_h12 and its proven derivative.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.12",
+          "equations": [
+            "15.13"
+          ]
+        },
+        {
+          "key": "deformation_radius_15_14",
+          "statement": "R = sqrt(g'H)/f",
+          "explanation": "Equation (15.14), the deformation-radius definition.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hR",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.14",
+          "equations": [
+            "15.13"
+          ]
+        },
+        {
+          "key": "nonzero_f_15_13",
+          "statement": "f != 0",
+          "explanation": "The geostrophic balance is solved for v by dividing by f.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.13",
+          "equations": [
+            "15.13"
+          ]
+        },
+        {
+          "key": "positive_reduced_gravity_layer_15_13",
+          "statement": "g' H > 0",
+          "explanation": "The square root sqrt(g'H) is positive, so it can be cancelled from g'H/sqrt(g'H).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.13",
+          "equations": [
+            "15.13"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiate h=H(1-exp((x-d)/R)); substitute into the final geostrophic balance; use R=sqrt(g'H)/f and cancel sqrt(g'H).",
+        "steps": [
+          {
+            "previousExpression": "-f v = -g' h' and h = H(1-exp((x-d)/R)), R=sqrt(g'H)/f",
+            "resultExpression": "v = -sqrt(g'H) exp((x-d)/R)",
+            "operation": "Substitute the derivative of the depth profile into (15.11), solve for v, and use the definition of R.",
+            "explanation": "The derivative of the depth profile is supplied by the support module Books.Gfd.Chapter15.Analysis.Exponential. The theorem is conditional on the profile (15.12) being the adopted solution.",
+            "validity": "Kernel-checked conditional implication in Lean from (15.11), the (15.12) profile and (15.14).",
+            "assumptionKeys": [
+              "geostrophic_final_15_11",
+              "depth_profile_15_12",
+              "deformation_radius_15_14",
+              "nonzero_f_15_13",
+              "positive_reduced_gravity_layer_15_13"
+            ],
+            "definitionsUsed": [
+              "gfd15_h12"
+            ],
+            "sourceRefs": [
+              "15.11",
+              "15.12",
+              "15.14",
+              "15.13"
+            ],
+            "leanHelperNames": [
+              "depth_profile_deriv"
+            ],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation presumes (15.12) rather than proving it from the ODE; uniqueness/boundedness remains a separate proof obligation."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "velocity_profile_from_geostrophic_15_13",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_h12 (H d R x : ℝ) : ℝ :=\n  -H * (Real.exp ((x - d) / R) - 1)\n\ntheorem depth_profile_zero_at_front (H d R : ℝ) :\n    gfd15_h12 H d R d = 0 := by\n  simp [gfd15_h12]\n\ntheorem depth_profile_deriv (H d R x : ℝ) (hR : R ≠ 0) :\n    deriv (fun ξ => gfd15_h12 H d R ξ) x\n      = -H * Real.exp ((x - d) / R) * (1 / R) := by\n  have _ := hR\n  have hbase : HasDerivAt (fun ξ : ℝ => (ξ - d) / R) (1 / R) x := by\n    simpa using ((hasDerivAt_id x).sub_const d).div_const R\n  have hexp : HasDerivAt (fun ξ : ℝ => Real.exp ((ξ - d) / R))\n      (Real.exp ((x - d) / R) * (1 / R)) x := hbase.exp\n  have hgm : HasDerivAt (fun ξ : ℝ => Real.exp ((ξ - d) / R) - 1)\n      (Real.exp ((x - d) / R) * (1 / R)) x :=\n    hexp.sub_const 1\n  have hm := hgm.const_mul (-H)\n  have hm' : HasDerivAt (fun ξ => gfd15_h12 H d R ξ)\n      (-H * (Real.exp ((x - d) / R) * (1 / R))) x := by\n    simpa [gfd15_h12] using hm\n  rw [hm'.deriv]\n  ring\n",
+        "declarationCode": "theorem velocity_profile_from_geostrophic_15_13\n    (H d R f g v : ℝ) (x : ℝ) (hf : f ≠ 0) (hgH : 0 < g * H)\n    (hR : R = Real.sqrt (g * H) / f)\n    (h11 : -f * v = -g * deriv (fun ξ => gfd15_h12 H d R ξ) x) :\n    v = -Real.sqrt (g * H) * Real.exp ((x - d) / R) := by\n  have hsqrt_pos : 0 < Real.sqrt (g * H) := Real.sqrt_pos.2 hgH\n  have hRne : R ≠ 0 := by\n    rw [hR]\n    exact div_ne_zero (ne_of_gt hsqrt_pos) hf\n  have hder := depth_profile_deriv H d R x hRne\n  rw [hder] at h11\n  have hv : f * v = -g * H * Real.exp ((x - d) / R) / R := by\n    field_simp [hf, hRne] at h11 ⊢\n    linarith\n  have hfR : f * R = Real.sqrt (g * H) := by\n    rw [hR]\n    field_simp [hf]\n  have hsq : Real.sqrt (g * H) * Real.sqrt (g * H) = g * H := Real.mul_self_sqrt (le_of_lt hgH)\n  have hgoal : v = -g * H * Real.exp ((x - d) / R) / (f * R) := by\n    field_simp [hf, hRne] at hv ⊢\n    linarith\n  rw [hgoal, hfR]\n  field_simp [ne_of_gt hsqrt_pos]\n  nlinarith [hsq]",
+        "additionalAssumptionKeys": [
+          "nonzero_f_15_13",
+          "positive_reduced_gravity_layer_15_13"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "H",
+          "d",
+          "R",
+          "f",
+          "g",
+          "v",
+          "x",
+          "hf",
+          "hgH",
+          "hR",
+          "h11"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem velocity_profile_from_geostrophic_15_13",
+            "description": "Velocity profile from (15.11), (15.12), (15.14)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is conditional on the depth profile (15.12); it proves the velocity relation (15.13), not the derivation of (15.12) or uniqueness of the ODE solution. The positive g'H condition keeps the square root positive for cancellation."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.14",
       "title": "Definition of the deformation radius R",
       "summary": "Definitional Lean theorem for (15.14): R = sqrt(g'H)/f, with explicit H>0, g'≥0 and f≠0 domain conditions for the square root and quotient.",
