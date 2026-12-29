@@ -3804,6 +3804,136 @@
       }
     },
     {
+      "equationNumber": "15.83",
+      "title": "Uniform limiter bounds sufficient for the 15.80 TVD inequality",
+      "summary": "Lean proof for (15.83): for 0<C<1 and nonnegative limiter quantities φ_L and q=Φ_R/r, the sufficient bounds φ_L≤2/(1−C) and q≤2/C imply 0≤C+C(1−C)/2(q−φ_L)≤1, which is the rewritten (15.80) condition.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.80",
+        "15.83"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "C_between_zero_and_one_15_83",
+          "statement": "0 < C < 1",
+          "explanation": "The Courant number is strictly between zero and one.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hC0,hC1",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.83",
+          "equations": [
+            "15.83"
+          ]
+        },
+        {
+          "key": "nonnegative_limiter_15_83",
+          "statement": "0 ≤ φ_L and 0 ≤ q",
+          "explanation": "Limiter weights are nonnegative in the TVD construction; q=Φ_R/r.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hphi0,hq0",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.83",
+          "equations": [
+            "15.83"
+          ]
+        },
+        {
+          "key": "uniform_left_bound_15_83",
+          "statement": "φ_L ≤ 2/(1−C)",
+          "explanation": "The first sufficient uniform limiter bound from (15.83).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hphi",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.83",
+          "equations": [
+            "15.83"
+          ]
+        },
+        {
+          "key": "uniform_right_bound_15_83",
+          "statement": "q ≤ 2/C",
+          "explanation": "The second sufficient uniform limiter bound from (15.83).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hq",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.83",
+          "equations": [
+            "15.83"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Let K=C(1−C)/2≥0. The lower value q≥0 and φ_L≤2/(1−C) give K(q−φ_L)≥−K·2/(1−C)=−C; the upper q≤2/C and φ_L≥0 give K(q−φ_L)≤K·2/C=1−C.",
+        "steps": [
+          {
+            "previousExpression": "φ_L≤2/(1−C), q≤2/C, φ_L,q≥0, 0<C<1",
+            "resultExpression": "0≤C+C(1−C)/2(q−φ_L)≤1",
+            "operation": "Bound Kq and −Kφ_L separately.",
+            "explanation": "This proves that the uniform bounds (15.83) imply the coefficient condition (15.80); no numerical scheme is assumed.",
+            "validity": "Kernel-checked inequalities in Lean.",
+            "assumptionKeys": [
+              "C_between_zero_and_one_15_83",
+              "nonnegative_limiter_15_83",
+              "uniform_left_bound_15_83",
+              "uniform_right_bound_15_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.80",
+              "15.83"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "uniform_limiter_bounds_sufficient_15_83",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem uniform_limiter_bounds_sufficient_15_83 (C phiL q : ℝ)\n    (hC0 : 0 < C) (hC1 : C < 1)\n    (hphi0 : 0 ≤ phiL) (hq0 : 0 ≤ q)\n    (hphi : phiL ≤ 2 / (1 - C)) (hq : q ≤ 2 / C) :\n    0 ≤ C + C * (1 - C) / 2 * (q - phiL) ∧\n      C + C * (1 - C) / 2 * (q - phiL) ≤ 1 := by\n  have hc : 0 ≤ C * (1 - C) / 2 := by nlinarith\n  constructor\n  · have hlow : C + C * (1 - C) / 2 * (0 - phiL) ≤\n        C + C * (1 - C) / 2 * (q - phiL) := by\n      have := mul_le_mul_of_nonneg_left hq0 hc\n      nlinarith\n    have hm := mul_le_mul_of_nonneg_left hphi hc\n    have hv : C * (1 - C) / 2 * (2 / (1 - C)) = C := by\n      field_simp [hC1.ne']\n    rw [hv] at hm\n    nlinarith\n  · have hup : C + C * (1 - C) / 2 * (q - phiL) ≤\n        C + C * (1 - C) / 2 * q := by\n      have hz : 0 ≤ C * (1 - C) / 2 * phiL := mul_nonneg hc hphi0\n      nlinarith\n    have hm := mul_le_mul_of_nonneg_left hq hc\n    have hv : C * (1 - C) / 2 * (2 / C) = 1 - C := by\n      field_simp [hC0.ne']\n    rw [hv] at hm\n    nlinarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "phiL",
+          "q",
+          "hC0",
+          "hC1",
+          "hphi0",
+          "hq0",
+          "hphi",
+          "hq"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem uniform_limiter_bounds_sufficient_15_83",
+            "description": "Uniform limiter bounds imply (15.80)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "q denotes Φ_{i+1/2}/r_{i+1/2}; nonnegativity of the limiter quantities is an explicit condition. This proves sufficiency of the 15.83 bounds for the 15.80 coefficient inequality, not full TVD monotonicity of the time update."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.84",
       "title": "Final C-independent sufficient bounds for the limiter",
       "summary": "Lean proof of (15.84): from the uniform bounds Φ≤2/(1−C) and Φ/r≤2/C required for every C∈(0,1), choose worst-case Courant numbers to deduce Φ≤2 and Φ/r≤2.",
