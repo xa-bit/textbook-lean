@@ -1039,6 +1039,173 @@
       }
     },
     {
+      "equationNumber": "15.10",
+      "title": "Definition of the final potential-vorticity balance",
+      "summary": "Definitional Lean predicate for (15.10): (f+∂v/∂x)/h=f/H.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_depth_15_10",
+          "statement": "h != 0",
+          "explanation": "The potential-vorticity balance divides by the local depth h.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.10",
+          "equations": [
+            "15.10"
+          ]
+        },
+        {
+          "key": "nonzero_initial_depth_15_10",
+          "statement": "H != 0",
+          "explanation": "The right-hand side divides by the undisturbed depth H.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.10",
+          "equations": [
+            "15.10"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.10): (f+∂v/∂x)/h=f/H.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients named in the definition",
+            "resultExpression": "gfd15_eq10 holds iff the displayed (15.10) equation holds",
+            "operation": "Define the equation predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [
+              "nonzero_depth_15_10",
+              "nonzero_initial_depth_15_10"
+            ],
+            "definitionsUsed": [
+              "gfd15_eq10"
+            ],
+            "sourceRefs": [
+              "15.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from the primitive equations."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "final_pv_balance_definition_15_10",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq10 (f dvdx h H : ℝ) : Prop := (f + dvdx) / h = f / H",
+        "declarationCode": "theorem final_pv_balance_definition_15_10\n    (f dvdx h H : ℝ) (hh : h ≠ 0) (hH : H ≠ 0) :\n    gfd15_eq10 f dvdx h H ↔ (f + dvdx) / h = f / H := by\n  have _ := hh\n  have _ := hH\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_depth_15_10",
+          "nonzero_initial_depth_15_10"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dvdx",
+          "h",
+          "H",
+          "hh",
+          "hH"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem final_pv_balance_definition_15_10",
+            "description": "Definition of the final potential-vorticity balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance (f+v_x)/h=f/H with nonzero h,H; it does not derive it from conservation of potential vorticity."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.11",
+      "title": "Definition of the final geostrophic balance",
+      "summary": "Definitional Lean predicate for (15.11): -f v = -g' dh/dx.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.11): -f v = -g' dh/dx.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients named in the definition",
+            "resultExpression": "gfd15_eq11 holds iff the displayed (15.11) equation holds",
+            "operation": "Define the equation predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq11"
+            ],
+            "sourceRefs": [
+              "15.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from the primitive equations."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "final_geostrophic_balance_definition_15_11",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq11 (f v gp dhdx : ℝ) : Prop := -f * v = -gp * dhdx",
+        "declarationCode": "theorem final_geostrophic_balance_definition_15_11\n    (f v gp dhdx : ℝ) :\n    gfd15_eq11 f v gp dhdx ↔ -f * v = -gp * dhdx := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "v",
+          "gp",
+          "dhdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem final_geostrophic_balance_definition_15_11",
+            "description": "Definition of the final geostrophic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the final geostrophic balance with gp=g' and dhdx=dh/dx; it does not derive the balance from the momentum equations."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.13",
       "title": "Velocity profile from the final geostrophic balance and the (15.12) depth profile",
       "summary": "Conditional Lean proof of (15.13): differentiate the explicit (15.12) depth profile, substitute into the final geostrophic balance (15.11), and use R=sqrt(g'H)/f (15.14) to obtain v = -sqrt(g'H) exp((x-d)/R).",
@@ -5290,6 +5457,69 @@
       }
     },
     {
+      "equationNumber": "15.8",
+      "title": "Definition of the depth-integrated continuity equation",
+      "summary": "Definitional Lean predicate for (15.8): h_t + (hu)_x = 0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.8): h_t + (hu)_x = 0.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients named in the definition",
+            "resultExpression": "gfd15_eq8 holds iff the displayed (15.8) equation holds",
+            "operation": "Define the equation predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq8"
+            ],
+            "sourceRefs": [
+              "15.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from the primitive equations."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "continuity_balance_definition_15_8",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq8 (ht hux : ℝ) : Prop := ht + hux = 0",
+        "declarationCode": "theorem continuity_balance_definition_15_8 (ht hux : ℝ) :\n    gfd15_eq8 ht hux ↔ ht + hux = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ht",
+          "hux"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem continuity_balance_definition_15_8",
+            "description": "Definition of the depth-integrated continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the continuity balance with ht=∂h/∂t and hux=∂(hu)/∂x. The derivation and regularity conditions are not proved."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.80",
       "title": "Rewriting the upwind coefficient bounds as the TVD expression of (15.80)",
       "summary": "Algebraic Lean theorem for (15.80): using r=(c_i−c_{i-1})/(c_{i+1}−c_i), the coefficient a from (15.78) equals C + C(1−C)/2 (Φ_R/r − Φ_L). Thus the condition 0≤a≤1 is exactly the displayed 15.80 expression in [0,1].",
@@ -5808,6 +6038,91 @@
         "physicalModelAssumption": false,
         "limitations": [
           "Q is the ratio Φ(r)/r. The theorem derives the final sufficient bounds from the assumption that the earlier uniform bounds (15.83) hold for every C∈(0,1). It does not prove that a particular limiter function satisfies (15.83)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.9",
+      "title": "Definition of potential vorticity q",
+      "summary": "Definitional Lean predicate for (15.9): q=(f+∂v/∂x)/h.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_depth_15_9",
+          "statement": "h != 0",
+          "explanation": "The potential-vorticity definition divides by the layer depth.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.9",
+          "equations": [
+            "15.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.9): q=(f+∂v/∂x)/h.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients named in the definition",
+            "resultExpression": "gfd15_eq9 holds iff the displayed (15.9) equation holds",
+            "operation": "Define the equation predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [
+              "nonzero_depth_15_9"
+            ],
+            "definitionsUsed": [
+              "gfd15_eq9"
+            ],
+            "sourceRefs": [
+              "15.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from the primitive equations."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_definition_15_9",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq9 (f dvdx h q : ℝ) : Prop := q = (f + dvdx) / h",
+        "declarationCode": "theorem potential_vorticity_definition_15_9\n    (f dvdx h q : ℝ) (hh : h ≠ 0) :\n    gfd15_eq9 f dvdx h q ↔ q = (f + dvdx) / h := by\n  have _ := hh\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_depth_15_9"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dvdx",
+          "h",
+          "q",
+          "hh"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem potential_vorticity_definition_15_9",
+            "description": "Definition of potential vorticity q"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines q=(f+v_x)/h with h≠0; it does not prove conservation or the physical interpretation of q."
         ]
       }
     },
