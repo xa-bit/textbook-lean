@@ -3278,6 +3278,73 @@
       }
     },
     {
+      "equationNumber": "15.76",
+      "title": "Expanded two-sided limited update",
+      "summary": "Definitional Lean theorem recording the expanded update expression of (15.76) in the variables C, Φ_L, Φ_R and cL,ci,cR.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.76"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Define the explicit expanded update from (15.76).",
+        "steps": [
+          {
+            "previousExpression": "C, Φ_L, Φ_R, c_{i-1}, c_i, c_{i+1}",
+            "resultExpression": "gfd15_c76 C phiL phiR cL ci cR = ci - C(ci + phiR(1-C)/2(cR-ci)) + C(cL + phiL(1-C)/2(ci-cL))",
+            "operation": "Record the expanded update formula.",
+            "explanation": "Definitional identity for the expanded expression; it does not prove its equivalence to the flux form (15.74) or TVD.",
+            "validity": "Kernel-checked by rfl after the definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_c76"
+            ],
+            "sourceRefs": [
+              "15.76"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equivalence of this expanded expression with the flux form (15.74)/(15.75) is not proved here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "expanded_two_sided_update_15_76",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_c76 (C phiL phiR cL ci cR : ℝ) : ℝ :=\n  ci - C * (ci + phiR * (1 - C) / 2 * (cR - ci))\n    + C * (cL + phiL * (1 - C) / 2 * (ci - cL))",
+        "declarationCode": "theorem expanded_two_sided_update_15_76\n    (C phiL phiR cL ci cR : ℝ) :\n    gfd15_c76 C phiL phiR cL ci cR\n      = ci - C * (ci + phiR * (1 - C) / 2 * (cR - ci))\n        + C * (cL + phiL * (1 - C) / 2 * (ci - cL)) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "phiL",
+          "phiR",
+          "cL",
+          "ci",
+          "cR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem expanded_two_sided_update_15_76",
+            "description": "Expanded update expression"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only records the expanded expression (15.76). It does not prove its equivalence with (15.74)/(15.75), nor TVD or consistency."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.77",
       "title": "Definition of the one-sided upwind update",
       "summary": "Definitional Lean theorem for (15.77): the new cell value is the old value minus the left weight times the left gradient.",
