@@ -5035,6 +5035,70 @@
       }
     },
     {
+      "equationNumber": "15.61",
+      "title": "Definition of the advection–diffusion equation",
+      "summary": "Definitional Lean predicate for (15.61): c_t+(uc)_x=∂_x(A c_x), with the diffusion term represented by a scalar diff.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.61"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.61): c_t+(uc)_x=∂_x(A c_x), with the diffusion term represented by a scalar diff.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients listed in the definition",
+            "resultExpression": "the displayed equation (15.61) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation or coordinate transformation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq61"
+            ],
+            "sourceRefs": [
+              "15.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation/coordinate transformation and regularity of the flux are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_definition_15_61",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq61 (ct ucx diff : ℝ) : Prop := ct + ucx = diff",
+        "declarationCode": "theorem advection_diffusion_definition_15_61 (ct ucx diff : ℝ) :\n    gfd15_eq61 ct ucx diff ↔ ct + ucx = diff := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "ucx",
+          "diff"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem advection_diffusion_definition_15_61",
+            "description": "Definition of the advection–diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance with ct=∂c/∂t, ucx=∂(uc)/∂x, and diff standing for ∂_x(A∂c/∂x). It does not prove the PDE's derivation or well-posedness."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.62",
       "title": "Inverse moving-coordinate derivative relations",
       "summary": "Definitional Lean theorem for (15.62): with ξ=ξ(x,t), ∂ξ/∂t=−(∂x/∂t)/(∂x/∂ξ) and ∂ξ/∂x=1/(∂x/∂ξ).",
@@ -5115,6 +5179,137 @@
         "physicalModelAssumption": false,
         "limitations": [
           "Only the inverse-coordinate algebraic formulas are recorded with xξ≠0. The multivariable inverse-function chain rule is not proved."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.63",
+      "title": "Definition of the moving-coordinate advection–diffusion equation",
+      "summary": "Definitional Lean predicate for (15.63): x_ξ c_t − x_t c_ξ + (uc)_ξ = ∂_ξ(A (x_ξ)^{-1} c_ξ), with scalar abbreviations for the derivatives.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.63"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.63): x_ξ c_t − x_t c_ξ + (uc)_ξ = ∂_ξ(A (x_ξ)^{-1} c_ξ), with scalar abbreviations for the derivatives.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients listed in the definition",
+            "resultExpression": "the displayed equation (15.63) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation or coordinate transformation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq63"
+            ],
+            "sourceRefs": [
+              "15.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation/coordinate transformation and regularity of the flux are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_coordinate_advection_diffusion_definition_15_63",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq63 (xξ ct xt cξ fluxξ diff : ℝ) : Prop :=\n  xξ * ct - xt * cξ + fluxξ = diff",
+        "declarationCode": "theorem moving_coordinate_advection_diffusion_definition_15_63\n    (xξ ct xt cξ fluxξ diff : ℝ) :\n    gfd15_eq63 xξ ct xt cξ fluxξ diff ↔\n      xξ * ct - xt * cξ + fluxξ = diff := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xξ",
+          "ct",
+          "xt",
+          "cξ",
+          "fluxξ",
+          "diff"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_coordinate_advection_diffusion_definition_15_63",
+            "description": "Definition of the moving-coordinate advection–diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the transformed balance using scalar abbreviations xξ=∂x/∂ξ, xt=∂x/∂t, ct=∂c/∂t, cξ=∂c/∂ξ, fluxξ=∂(uc)/∂ξ, and diff=∂_ξ(A(x_ξ)^{-1}c_ξ). It does not prove the coordinate transformation."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.64",
+      "title": "Definition of the conservative moving-coordinate advection–diffusion form",
+      "summary": "Definitional Lean predicate for (15.64): ∂_t((∂x/∂ξ)c)+∂_ξ((u−∂x/∂t)c)=RHS, with scalar abbreviations.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.64"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.64): ∂_t((∂x/∂ξ)c)+∂_ξ((u−∂x/∂t)c)=RHS, with scalar abbreviations.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients listed in the definition",
+            "resultExpression": "the displayed equation (15.64) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation or coordinate transformation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq64"
+            ],
+            "sourceRefs": [
+              "15.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation/coordinate transformation and regularity of the flux are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_coordinate_conservation_definition_15_64",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq64 (mass_t fluxξ diff : ℝ) : Prop := mass_t + fluxξ = diff",
+        "declarationCode": "theorem moving_coordinate_conservation_definition_15_64 (mass_t fluxξ diff : ℝ) :\n    gfd15_eq64 mass_t fluxξ diff ↔ mass_t + fluxξ = diff := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "mass_t",
+          "fluxξ",
+          "diff"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_coordinate_conservation_definition_15_64",
+            "description": "Definition of the conservative moving-coordinate advection–diffusion form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the conservative balance with scalar fields mass_t=∂_t((∂x/∂ξ)c), fluxξ=∂_ξ((u−∂x/∂t)c), and diff=∂_ξ(A(x_ξ)^{-1}c_ξ). It does not prove equivalence with (15.63) or the transformation."
         ]
       }
     },
