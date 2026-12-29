@@ -3674,6 +3674,91 @@
       }
     },
     {
+      "equationNumber": "15.60",
+      "title": "Definition of the effective gradient w",
+      "summary": "Definitional Lean theorem for (15.60): w=∂f/∂x+β F/L, with L nonzero.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.60"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_scale_length_15_60",
+          "statement": "L != 0",
+          "explanation": "The expression βF/L requires a nonzero length scale.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hL",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.60",
+          "equations": [
+            "15.60"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Introduce the local gradient, β, F and L and define w by the displayed effective-gradient formula.",
+        "steps": [
+          {
+            "previousExpression": "local gradient ∂f/∂x, β, F, length L",
+            "resultExpression": "gfd15_w60 dfdx beta F L = dfdx + beta*F/L",
+            "operation": "Define the effective gradient w.",
+            "explanation": "Definitional identity; the source's application to the barotropic/baroclinic balance is not proved here.",
+            "validity": "Kernel-checked by rfl after the definition; L≠0 is explicit.",
+            "assumptionKeys": [
+              "nonzero_scale_length_15_60"
+            ],
+            "definitionsUsed": [
+              "gfd15_w60"
+            ],
+            "sourceRefs": [
+              "15.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The physical origin of the βF/L correction is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "effective_gradient_definition_15_60",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_w60 (dfdx beta F L : ℝ) : ℝ := dfdx + beta * F / L",
+        "declarationCode": "theorem effective_gradient_definition_15_60 (dfdx beta F L : ℝ) (hL : L ≠ 0) :\n    gfd15_w60 dfdx beta F L = dfdx + beta * F / L := by\n  have _ := hL\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_scale_length_15_60"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dfdx",
+          "beta",
+          "F",
+          "L",
+          "hL"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem effective_gradient_definition_15_60",
+            "description": "Effective gradient w"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines w=∂f/∂x+βF/L with L≠0; no derivation from the barotropic/baroclinic balances is included."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.7",
       "title": "Reduced-gravity meridional momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.7): specialize (12.19b) to y-independent v and h; both ∂v/∂y and ∂h/∂y vanish, leaving (15.7).",
