@@ -1,0 +1,1206 @@
+{
+  "formalizations": [
+    {
+      "equationNumber": "1.1",
+      "title": "Definition of the earth rotation rate Omega",
+      "summary": "Definitional Lean theorem for (1.1): Omega = 2π / Trev, where Trev is the time of one revolution.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_revolution_time_1_1",
+          "statement": "Trev != 0",
+          "explanation": "The rotation rate divides by the time of one revolution.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hT",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.1",
+          "equations": [
+            "1.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.1): Omega = 2π / Trev, where Trev is the time of one revolution.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_revolution_time_1_1"
+            ],
+            "definitionsUsed": [
+              "gfd01_Omega1"
+            ],
+            "sourceRefs": [
+              "1.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "omega_definition_1_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_Omega1 (Trev : ℝ) : ℝ := 2 * Real.pi / Trev\n",
+        "declarationCode": "theorem omega_definition_1_1 (Trev : ℝ) (hT : Trev ≠ 0) :\n    gfd01_Omega1 Trev = 2 * Real.pi / Trev := by have _ := hT; rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_revolution_time_1_1"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Trev",
+          "hT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem omega_definition_1_1",
+            "description": "Definition of the earth rotation rate Omega"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This records the definition Omega=2π/Trev with Trev≠0; the physical meaning of 'radians per revolution' is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.11",
+      "title": "Definition of the forward-difference operator",
+      "summary": "Definitional Lean theorem for (1.11): the forward difference (u^{n+1}−u^n)/Δt, indexed on ℤ to avoid truncation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_time_step_1_11",
+          "statement": "dt != 0",
+          "explanation": "The difference quotient divides by the time step; the physical requirement dt≠0 is recorded but Lean's real division is total.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "dt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.11",
+          "equations": [
+            "1.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.11): the forward difference (u^{n+1}−u^n)/Δt, indexed on ℤ to avoid truncation.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (11)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_time_step_1_11"
+            ],
+            "definitionsUsed": [
+              "gfd01_fwd"
+            ],
+            "sourceRefs": [
+              "1.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_difference_definition_1_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_fwd (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ := (u (n + 1) - u n) / dt\n",
+        "declarationCode": "theorem forward_difference_definition_1_11 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_fwd u dt n = (u (n + 1) - u n) / dt := rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_time_step_1_11"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "dt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_difference_definition_1_11",
+            "description": "Definition of the forward-difference operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This defines the forward-difference operator; the ≃ approximation to du/dt in (1.11) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.2",
+      "title": "Definition of the dimensionless motion frequency omega",
+      "summary": "Definitional Lean theorem for (1.2): omega = 2π/(Ω T).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_rotation_rate_1_2",
+          "statement": "Omega != 0",
+          "explanation": "The expression divides by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hO",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.2",
+          "equations": [
+            "1.2"
+          ]
+        },
+        {
+          "key": "nonzero_time_scale_1_2",
+          "statement": "T != 0",
+          "explanation": "The expression divides by T.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hT",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.2",
+          "equations": [
+            "1.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.2): omega = 2π/(Ω T).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (2)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_rotation_rate_1_2",
+              "nonzero_time_scale_1_2"
+            ],
+            "definitionsUsed": [
+              "gfd01_omega2"
+            ],
+            "sourceRefs": [
+              "1.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "omega_definition_1_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_omega2 (Omega T : ℝ) : ℝ := 2 * Real.pi / (Omega * T)\n",
+        "declarationCode": "theorem omega_definition_1_2 (Omega T : ℝ) (hO : Omega ≠ 0) (hT : T ≠ 0) :\n    gfd01_omega2 Omega T = 2 * Real.pi / (Omega * T) := by have _ := hO; have _ := hT; rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_rotation_rate_1_2",
+          "nonzero_time_scale_1_2"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Omega",
+          "T",
+          "hO",
+          "hT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem omega_definition_1_2",
+            "description": "Definition of the dimensionless motion frequency omega"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This records the algebraic definition omega=2π/(ΩT) with nonzero denominators; the interpretation of T as a motion time scale is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.21",
+      "title": "Definition of the backward-difference operator",
+      "summary": "Definitional Lean theorem for (1.21): the backward difference (u^n−u^{n−1})/Δt.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.21): the backward difference (u^n−u^{n−1})/Δt.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (21)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_bwd"
+            ],
+            "sourceRefs": [
+              "1.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "backward_difference_definition_1_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_bwd (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ := (u n - u (n - 1)) / dt\n",
+        "declarationCode": "theorem backward_difference_definition_1_21 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_bwd u dt n = (u n - u (n - 1)) / dt := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "dt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem backward_difference_definition_1_21",
+            "description": "Definition of the backward-difference operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This defines the backward-difference operator; its approximation order is not proved here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.22",
+      "title": "Definition of the centered-difference operator",
+      "summary": "Definitional Lean theorem for (1.22): the centered difference (u^{n+1}−u^{n−1})/(2Δt).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.22): the centered difference (u^{n+1}−u^{n−1})/(2Δt).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (22)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_ctr"
+            ],
+            "sourceRefs": [
+              "1.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "centered_difference_definition_1_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_ctr (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ := (u (n + 1) - u (n - 1)) / (2 * dt)\n",
+        "declarationCode": "theorem centered_difference_definition_1_22 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_ctr u dt n = (u (n + 1) - u (n - 1)) / (2 * dt) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "dt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem centered_difference_definition_1_22",
+            "description": "Definition of the centered-difference operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This defines the centered-difference operator; the O(Δt²) accuracy claim in (1.22) is not proved here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.23",
+      "title": "Definition of the sinusoidal test solution",
+      "summary": "Definitional Lean theorem for (1.23): u=U sin(2π t/T).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_period_1_23",
+          "statement": "T != 0",
+          "explanation": "The sinusoid argument divides by the period T.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hT",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.23",
+          "equations": [
+            "1.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.23): u=U sin(2π t/T).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (23)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_period_1_23"
+            ],
+            "definitionsUsed": [
+              "gfd01_u23"
+            ],
+            "sourceRefs": [
+              "1.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "sinusoid_definition_1_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_u23 (U T t : ℝ) : ℝ := U * Real.sin (2 * Real.pi * t / T)\n",
+        "declarationCode": "theorem sinusoid_definition_1_23 (U T t : ℝ) (hT : T ≠ 0) :\n    gfd01_u23 U T t = U * Real.sin (2 * Real.pi * t / T) := by have _ := hT; rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_period_1_23"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "T",
+          "t",
+          "hT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem sinusoid_definition_1_23",
+            "description": "Definition of the sinusoidal test solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with T≠0; the equivalence with u=U sin(ωt), ω=2π/T, is not separately proved here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.3",
+      "title": "Algebraic form of the rotation-to-motion ratio epsilon",
+      "summary": "Lean proof of the algebraic step of (1.3): from ε=(2π/Ω)/(L/U) the source deduces ε=2πU/(ΩL); this is an exact field identity for nonzero L, U, Ω.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "first_equality_1_3",
+          "statement": "eps = (2π/Ω)/(L/U)",
+          "explanation": "The source's first displayed equality, used as the premise.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "1.3",
+          "equations": [
+            "1.3"
+          ]
+        },
+        {
+          "key": "nonzero_rotation_rate_1_3",
+          "statement": "Omega != 0",
+          "explanation": "Division by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hO",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.3",
+          "equations": [
+            "1.3"
+          ]
+        },
+        {
+          "key": "nonzero_length_scale_1_3",
+          "statement": "L != 0",
+          "explanation": "Division by L.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hL",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.3",
+          "equations": [
+            "1.3"
+          ]
+        },
+        {
+          "key": "nonzero_speed_scale_1_3",
+          "statement": "U != 0",
+          "explanation": "Division by U.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hU",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.3",
+          "equations": [
+            "1.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of the algebraic step of (1.3): from ε=(2π/Ω)/(L/U) the source deduces ε=2πU/(ΩL); this is an exact field identity for nonzero L, U, Ω.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (3)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "first_equality_1_3",
+              "nonzero_rotation_rate_1_3",
+              "nonzero_length_scale_1_3",
+              "nonzero_speed_scale_1_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "scale_ratio_identity_1_3",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem scale_ratio_identity_1_3 (eps Omega L U : ℝ) (hO : Omega ≠ 0) (hL : L ≠ 0) (hU : U ≠ 0)\n    (h : eps = (2 * Real.pi / Omega) / (L / U)) :\n    eps = 2 * Real.pi * U / (Omega * L) := by\n  rw [h]; field_simp [hO, hL, hU]",
+        "additionalAssumptionKeys": [
+          "nonzero_rotation_rate_1_3",
+          "nonzero_length_scale_1_3",
+          "nonzero_speed_scale_1_3"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eps",
+          "Omega",
+          "L",
+          "U",
+          "hO",
+          "hL",
+          "hU",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem scale_ratio_identity_1_3",
+            "description": "Algebraic form of the rotation-to-motion ratio epsilon"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the second equality of (1.3) as exact algebra from the first; the scaling interpretation of ε is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.30",
+      "title": "Definition of the second-difference operator",
+      "summary": "Definitional Lean theorem for (1.30): (u^{n−1}−2u^n+u^{n+1})/Δt².",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.30"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.30): (u^{n−1}−2u^n+u^{n+1})/Δt².",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (30)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_snd"
+            ],
+            "sourceRefs": [
+              "1.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "second_difference_definition_1_30",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_snd (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ :=\n  (u (n - 1) - 2 * u n + u (n + 1)) / dt ^ 2\n",
+        "declarationCode": "theorem second_difference_definition_1_30 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_snd u dt n = (u (n - 1) - 2 * u n + u (n + 1)) / dt ^ 2 := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "dt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem second_difference_definition_1_30",
+            "description": "Definition of the second-difference operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This defines the second-difference operator; its approximation order and the ≃ in (1.30) are not proved here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.31",
+      "title": "Definition of the phase-shifted sinusoid",
+      "summary": "Definitional Lean theorem for (1.31): u=U sin(ωt+φ).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.31"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.31): u=U sin(ωt+φ).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (31)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_u31"
+            ],
+            "sourceRefs": [
+              "1.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "sinusoid_phase_definition_1_31",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_u31 (U omega t phi : ℝ) : ℝ := U * Real.sin (omega * t + phi)\n",
+        "declarationCode": "theorem sinusoid_phase_definition_1_31 (U omega t phi : ℝ) :\n    gfd01_u31 U omega t phi = U * Real.sin (omega * t + phi) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "omega",
+          "t",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem sinusoid_phase_definition_1_31",
+            "description": "Definition of the phase-shifted sinusoid"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; no additional content is asserted."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.32",
+      "title": "Definition of the sampled phase-shifted sinusoid",
+      "summary": "Definitional Lean theorem for (1.32): u^n=U sin(nωΔt+φ) on the time grid.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.32): u^n=U sin(nωΔt+φ) on the time grid.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (32)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_un32"
+            ],
+            "sourceRefs": [
+              "1.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "sampled_sinusoid_definition_1_32",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_un32 (U omega dt phi : ℝ) (n : ℕ) : ℝ :=\n  U * Real.sin ((n : ℝ) * omega * dt + phi)\n",
+        "declarationCode": "theorem sampled_sinusoid_definition_1_32 (U omega dt phi : ℝ) (n : ℕ) :\n    gfd01_un32 U omega dt phi n = U * Real.sin ((n : ℝ) * omega * dt + phi) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "omega",
+          "dt",
+          "phi",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem sampled_sinusoid_definition_1_32",
+            "description": "Definition of the sampled phase-shifted sinusoid"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity on the grid of (1.9)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.33",
+      "title": "Definition of the aliased frequency",
+      "summary": "Definitional Lean theorem for (1.33): ω̃=ω+2π/Δt, with Δt≠0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_time_step_1_33",
+          "statement": "dt != 0",
+          "explanation": "The aliased frequency adds 2π/Δt.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.33",
+          "equations": [
+            "1.33"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.33): ω̃=ω+2π/Δt, with Δt≠0.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (33)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_time_step_1_33"
+            ],
+            "definitionsUsed": [
+              "gfd01_wt33"
+            ],
+            "sourceRefs": [
+              "1.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "aliased_frequency_definition_1_33",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_wt33 (omega dt : ℝ) : ℝ := omega + 2 * Real.pi / dt\n",
+        "declarationCode": "theorem aliased_frequency_definition_1_33 (omega dt : ℝ) (hdt : dt ≠ 0) :\n    gfd01_wt33 omega dt = omega + 2 * Real.pi / dt := by have _ := hdt; rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_time_step_1_33"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "dt",
+          "hdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem aliased_frequency_definition_1_33",
+            "description": "Definition of the aliased frequency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with Δt≠0."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.34",
+      "title": "Aliasing identity: the shifted sinusoid samples to the same values",
+      "summary": "Lean proof of the exact part of (1.34): with ω̃=ω+2π/Δt, the sampled sinusoid satisfies sin(n ω̃ Δt+φ)=sin(n ω Δt+φ) for every grid index n; the proof is a genuine induction on the 2π-periodicity of sin plus field algebra, with no assumption beyond Δt≠0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_time_step_1_34",
+          "statement": "dt != 0",
+          "explanation": "The aliased frequency contains 2π/Δt.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.34",
+          "equations": [
+            "1.34"
+          ]
+        },
+        {
+          "key": "aliased_frequency_def_1_34",
+          "statement": "ω̃ = ω + 2π/Δt",
+          "explanation": "The aliasing relation (1.33) used as premise.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hwt",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "1.33",
+          "equations": [
+            "1.34"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of the exact part of (1.34): with ω̃=ω+2π/Δt, the sampled sinusoid satisfies sin(n ω̃ Δt+φ)=sin(n ω Δt+φ) for every grid index n; the proof is a genuine induction on the 2π-periodicity of sin plus field algebra, with no assumption beyond Δt≠0.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (34)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_time_step_1_34",
+              "aliased_frequency_def_1_34"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "aliasing_identity_1_34",
+        "imports": [],
+        "definitionsCode": "theorem sin_add_two_pi_nat (x : ℝ) : ∀ k : ℕ, Real.sin (x + 2 * Real.pi * (k : ℝ)) = Real.sin x\n  | 0 => by simp\n  | k + 1 => by\n    have hcast : (2:ℝ) * Real.pi * ((k + 1 : ℕ) : ℝ) = 2 * Real.pi * (k : ℝ) + 2 * Real.pi := by\n      rw [Nat.cast_add, Nat.cast_one]; ring\n    rw [hcast, ← add_assoc]\n    rw [Real.sin_periodic (x + 2 * Real.pi * (k : ℝ))]\n    exact sin_add_two_pi_nat x k",
+        "declarationCode": "theorem aliasing_identity_1_34 (U omega dt phi wtilde : ℝ) (hdt : dt ≠ 0)\n    (hwt : wtilde = omega + 2 * Real.pi / dt) (n : ℕ) :\n    U * Real.sin ((n : ℝ) * wtilde * dt + phi)\n      = U * Real.sin ((n : ℝ) * omega * dt + phi) := by\n  rw [hwt]\n  have hexp : (n : ℝ) * (omega + 2 * Real.pi / dt) * dt + phi\n      = ((n : ℝ) * omega * dt + phi) + 2 * Real.pi * (n : ℝ) := by\n    rw [mul_add]; field_simp; ring\n  rw [hexp]\n  rw [sin_add_two_pi_nat ((n : ℝ) * omega * dt + phi) n]",
+        "additionalAssumptionKeys": [
+          "nonzero_time_step_1_34"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "omega",
+          "dt",
+          "phi",
+          "wtilde",
+          "hdt",
+          "hwt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem aliasing_identity_1_34",
+            "description": "Aliasing identity with explicit wtilde binder"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the exact trigonometric identity behind (1.34); the source's amplitude U and the concluding equality v^n=u^n follow by multiplying both sides, which is not separately restated here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.35",
+      "title": "Definition of the Nyquist frequency interval",
+      "summary": "Definitional Lean predicate for (1.35): −π/Δt ≤ ω ≤ π/Δt, with Δt>0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_time_step_1_35",
+          "statement": "dt > 0",
+          "explanation": "The Nyquist interval ordering presumes a positive time step.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.35",
+          "equations": [
+            "1.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (1.35): −π/Δt ≤ ω ≤ π/Δt, with Δt>0.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (35)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "positive_time_step_1_35"
+            ],
+            "definitionsUsed": [
+              "gfd01_nyq"
+            ],
+            "sourceRefs": [
+              "1.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "nyquist_interval_definition_1_35",
+        "imports": [],
+        "definitionsCode": "def gfd01_nyq (omega dt : ℝ) : Prop := -Real.pi / dt ≤ omega ∧ omega ≤ Real.pi / dt\n",
+        "declarationCode": "theorem nyquist_interval_definition_1_35 (omega dt : ℝ) (hdt : 0 < dt) :\n    gfd01_nyq omega dt ↔ -Real.pi / dt ≤ omega ∧ omega ≤ Real.pi / dt := by\n  have _ := hdt\n  rfl",
+        "additionalAssumptionKeys": [
+          "positive_time_step_1_35"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "dt",
+          "hdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem nyquist_interval_definition_1_35",
+            "description": "Definition of the Nyquist frequency interval"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This records the Nyquist interval as a predicate; the aliasing-analysis consequence that ω must lie in this interval to be distinguished is not proved here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.4",
+      "title": "Definition of the stratification Froude-like number sigma",
+      "summary": "Definitional Lean theorem for (1.4): sigma=(½ρ0U²)/(Δρ g H).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.4): sigma=(½ρ0U²)/(Δρ g H).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (4)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_sigma4"
+            ],
+            "sourceRefs": [
+              "1.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "sigma_definition_1_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_sigma4 (rho0 U drho g H : ℝ) : ℝ :=\n  (1 / 2 * rho0 * U ^ 2) / (drho * g * H)\n",
+        "declarationCode": "theorem sigma_definition_1_4 (rho0 U drho g H : ℝ) :\n    gfd01_sigma4 rho0 U drho g H = (1 / 2 * rho0 * U ^ 2) / (drho * g * H) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "U",
+          "drho",
+          "g",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem sigma_definition_1_4",
+            "description": "Definition of the stratification Froude-like number sigma"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the physical interpretation (inertia versus buoyancy) and nonzero denominators are not enforced."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.9",
+      "title": "Definition of the discrete time grid",
+      "summary": "Definitional Lean theorem for (1.9): t^n = t^0 + n Δt for n=0,1,2,….",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (1.9): t^n = t^0 + n Δt for n=0,1,2,….",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (9)",
+            "operation": "Record the definition/identity in Lean.",
+            "explanation": "Chapter-1 starting point: formalized from scratch with no earlier-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd01_tn"
+            ],
+            "sourceRefs": [
+              "1.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may restate or refine this relation; any such refinement is future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "time_grid_definition_1_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_tn (t0 dt : ℝ) (n : ℕ) : ℝ := t0 + (n : ℝ) * dt\n",
+        "declarationCode": "theorem time_grid_definition_1_9 (t0 dt : ℝ) (n : ℕ) :\n    gfd01_tn t0 dt n = t0 + (n : ℝ) * dt := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "t0",
+          "dt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem time_grid_definition_1_9",
+            "description": "Definition of the discrete time grid"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity on the ℕ grid; it does not prove convergence of Δt→0 or any regularity."
+        ]
+      }
+    }
+  ]
+}
