@@ -2344,6 +2344,105 @@
       }
     },
     {
+      "equationNumber": "15.42",
+      "title": "Impulse relation at the end of the event",
+      "summary": "Lean theorem for (15.42): using the initial condition v=0 and initial position X, rewrite the endpoint impulse relation (15.40) as v+fx−fX=I.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.40",
+        "15.42"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "initial_velocity_zero_15_42",
+          "statement": "v_initial = 0",
+          "explanation": "At the beginning of the event the alongshore velocity starts from rest.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "embedded in h40",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.42",
+          "equations": [
+            "15.42"
+          ]
+        },
+        {
+          "key": "endpoint_impulse_15_40",
+          "statement": "(v + f*x) − (0 + f*X) = I",
+          "explanation": "The endpoint form of (15.40) with zero initial velocity and initial position X.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h40",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.40",
+          "equations": [
+            "15.42"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substitute v_initial=0 into (15.40) and simplify the initial value of v+fx to fX.",
+        "steps": [
+          {
+            "previousExpression": "(v + f*x) − (0 + f*X) = I",
+            "resultExpression": "v + f*x − f*X = I",
+            "operation": "Simplify the zero initial velocity term.",
+            "explanation": "This is the algebraic step from the endpoint impulse relation (15.40) to (15.42).",
+            "validity": "Kernel-checked algebra in Lean.",
+            "assumptionKeys": [
+              "initial_velocity_zero_15_42",
+              "endpoint_impulse_15_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.40",
+              "15.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The justification of zero initial alongshore velocity and the wind-impulse approximation are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "impulse_relation_15_42",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem impulse_relation_15_42\n    (v x X f I : ℝ)\n    (h40 : (v + f * x) - (0 + f * X) = I) :\n    v + f * x - f * X = I := by\n  simpa using h40",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "x",
+          "X",
+          "f",
+          "I",
+          "h40"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem impulse_relation_15_42",
+            "description": "Impulse relation with zero initial velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only rewrites the endpoint relation (15.40) with zero initial velocity; it does not prove that the initial alongshore velocity vanishes or justify the impulse approximation for I."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.43",
       "title": "Divided form of the rearranged potential-vorticity relation",
       "summary": "Conditional Lean derivation of (15.43): divide (15.23) by h(x), using the same pointwise nonzero-thickness and regularity assumptions.",
