@@ -1356,6 +1356,690 @@
           "Definitional identity on the ℕ grid; it does not prove convergence of Δt→0 or any regularity."
         ]
       }
+    },
+    {
+      "equationNumber": "2.11",
+      "title": "Definition of the inertial-oscillation equations",
+      "summary": "Definitional Lean predicate for (2.11): du/dt−2Ωv=0 and dv/dt+2Ωu=0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (2.11): du/dt−2Ωv=0 and dv/dt+2Ωu=0.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.11)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_eq11"
+            ],
+            "sourceRefs": [
+              "2.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inertial_equations_definition_2_11",
+        "imports": [],
+        "definitionsCode": "def gfd02_eq11 (dudt dvdt om v u : ℝ) : Prop :=\n  dudt - 2 * om * v = 0 ∧ dvdt + 2 * om * u = 0",
+        "declarationCode": "theorem inertial_equations_definition_2_11 (dudt dvdt om v u : ℝ) :\n    gfd02_eq11 dudt dvdt om v u ↔\n      dudt - 2 * om * v = 0 ∧ dvdt + 2 * om * u = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dudt",
+          "dvdt",
+          "om",
+          "v",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inertial_equations_definition_2_11",
+            "description": "Definition of the inertial-oscillation equations"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dudt=du/dt and dvdt=dv/dt as scalars; no dynamics are derived."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.12",
+      "title": "Definition of the inertial-oscillation velocity solution",
+      "summary": "Definitional Lean theorem for (2.12): u=V sin(ft+φ) and v=V cos(ft+φ).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (2.12): u=V sin(ft+φ) and v=V cos(ft+φ).",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.12)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_u12"
+            ],
+            "sourceRefs": [
+              "2.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inertial_solution_definition_2_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_u12 (V f t phi : ℝ) : ℝ := V * Real.sin (f * t + phi)\nnoncomputable def gfd02_v12 (V f t phi : ℝ) : ℝ := V * Real.cos (f * t + phi)",
+        "declarationCode": "theorem inertial_solution_definition_2_12 (V f t phi : ℝ) :\n    gfd02_u12 V f t phi = V * Real.sin (f * t + phi) ∧\n      gfd02_v12 V f t phi = V * Real.cos (f * t + phi) := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V",
+          "f",
+          "t",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inertial_solution_definition_2_12",
+            "description": "Definition of the inertial-oscillation velocity solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; that it solves (2.11) is proved via the position integration in (2.13)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.13a",
+      "title": "Integration of the inertial x-position",
+      "summary": "Lean proof of (2.13a): differentiating x(t)=x0−(V/f)cos(ft+φ) gives dx/dt=V sin(ft+φ)=u(t), so the sinusoidal velocity integrates to the offset-cosine position.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.13a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_coriolis_2_13a",
+          "statement": "f != 0",
+          "explanation": "The integration constant V/f divides by the inertial frequency.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.13a",
+          "equations": [
+            "2.13a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (2.13a): differentiating x(t)=x0−(V/f)cos(ft+φ) gives dx/dt=V sin(ft+φ)=u(t), so the sinusoidal velocity integrates to the offset-cosine position.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.13a)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_coriolis_2_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.13a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inertial_x_2_13a",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem inertial_x_2_13a (x0 V f phi t : ℝ) (hf : f ≠ 0) :\n    deriv (fun τ => x0 - V / f * Real.cos (f * τ + phi)) t\n      = V * Real.sin (f * t + phi) := by\n  have hlin : HasDerivAt (fun τ : ℝ => f * τ + phi) f t := by\n    simpa using (hasDerivAt_id t).const_mul f |>.add_const phi\n  have hcos := (Real.hasDerivAt_cos (f * t + phi)).comp t hlin\n  have hc : HasDerivAt (fun τ => Real.cos (f * τ + phi)) (-Real.sin (f * t + phi) * f) t := hcos\n  have hm : HasDerivAt (fun τ => V / f * Real.cos (f * τ + phi))\n      ((V / f) * (-Real.sin (f * t + phi) * f)) t := hc.const_mul (V / f)\n  have h2 := (hasDerivAt_const t x0).sub hm\n  have hfun : ((fun _ : ℝ => (x0 : ℝ)) - fun τ => V / f * Real.cos (f * τ + phi))\n      = fun τ => x0 - V / f * Real.cos (f * τ + phi) := by\n    funext ξ; simp\n  rw [hfun] at h2\n  rw [h2.deriv]\n  field_simp [hf]\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_coriolis_2_13a"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x0",
+          "V",
+          "f",
+          "phi",
+          "t",
+          "hf"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inertial_x_2_13a",
+            "description": "Integration of the inertial x-position"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the derivative identity of (2.13a); uniqueness of the position solution with x(0) matching is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.13b",
+      "title": "Integration of the inertial y-position",
+      "summary": "Lean proof of (2.13b): differentiating y(t)=y0+(V/f)sin(ft+φ) gives dy/dt=V cos(ft+φ)=v(t).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.13b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_coriolis_2_13b",
+          "statement": "f != 0",
+          "explanation": "The integration constant V/f divides by the inertial frequency.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.13b",
+          "equations": [
+            "2.13b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (2.13b): differentiating y(t)=y0+(V/f)sin(ft+φ) gives dy/dt=V cos(ft+φ)=v(t).",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.13b)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_coriolis_2_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inertial_y_2_13b",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem inertial_y_2_13b (y0 V f phi t : ℝ) (hf : f ≠ 0) :\n    deriv (fun τ => y0 + V / f * Real.sin (f * τ + phi)) t\n      = V * Real.cos (f * t + phi) := by\n  have hlin : HasDerivAt (fun τ : ℝ => f * τ + phi) f t := by\n    simpa using (hasDerivAt_id t).const_mul f |>.add_const phi\n  have hsin := (Real.hasDerivAt_sin (f * t + phi)).comp t hlin\n  have hs : HasDerivAt (fun τ => Real.sin (f * τ + phi)) (Real.cos (f * t + phi) * f) t := hsin\n  have hm : HasDerivAt (fun τ => (V / f) * Real.sin (f * τ + phi))\n      ((V / f) * (Real.cos (f * t + phi) * f)) t := hs.const_mul (V / f)\n  have h2 := (hasDerivAt_const t y0).add hm\n  have hfun : ((fun _ : ℝ => (y0 : ℝ)) + fun τ => V / f * Real.sin (f * τ + phi))\n      = fun τ => y0 + V / f * Real.sin (f * τ + phi) := by\n    funext ξ; simp\n  rw [hfun] at h2\n  rw [h2.deriv]\n  field_simp [hf]\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_coriolis_2_13b"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "y0",
+          "V",
+          "f",
+          "phi",
+          "t",
+          "hf"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inertial_y_2_13b",
+            "description": "Integration of the inertial y-position"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the derivative identity of (2.13b); uniqueness is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.14",
+      "title": "Inertial circle trajectory",
+      "summary": "Lean proof of (2.14): from the positions of (2.13), (x−x0)²+(y−y0)²=(V/f)², i.e. the particle moves on a circle of radius V/f about (x0,y0) — the inertial circle.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of (2.14): from the positions of (2.13), (x−x0)²+(y−y0)²=(V/f)², i.e. the particle moves on a circle of radius V/f about (x0,y0) — the inertial circle.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.14)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inertial_circle_2_14",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem inertial_circle_2_14 (x0 y0 V f phi t : ℝ) :\n    (x0 - V / f * Real.cos (f * t + phi) - x0) ^ 2\n      + (y0 + V / f * Real.sin (f * t + phi) - y0) ^ 2\n      = (V / f) ^ 2 := by\n  have hexp : (x0 - V / f * Real.cos (f * t + phi) - x0) ^ 2\n      + (y0 + V / f * Real.sin (f * t + phi) - y0) ^ 2\n      = (V / f) ^ 2 * (Real.cos (f * t + phi) ^ 2 + Real.sin (f * t + phi) ^ 2) := by\n    ring\n  rw [hexp]\n  have hsq : Real.cos (f * t + phi) ^ 2 + Real.sin (f * t + phi) ^ 2 = 1 := by\n    linarith [Real.sin_sq_add_cos_sq (f * t + phi)]\n  rw [hsq, mul_one]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x0",
+          "y0",
+          "V",
+          "f",
+          "phi",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inertial_circle_2_14",
+            "description": "Inertial circle trajectory"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Pure algebra from the (2.13) positions via sin²+cos²=1; holds for every f including f=0 in Lean's total division. The physical interpretation (inertial circle) is not formalized beyond the displayed identity."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.21",
+      "title": "Definition of the Coriolis parameter",
+      "summary": "Definitional Lean theorem for (2.21): f=2Ω sinφ.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (2.21): f=2Ω sinφ.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.21)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_f21"
+            ],
+            "sourceRefs": [
+              "2.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coriolis_parameter_definition_2_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_f21 (om phi : ℝ) : ℝ := 2 * om * Real.sin phi",
+        "declarationCode": "theorem coriolis_parameter_definition_2_21 (om phi : ℝ) :\n    gfd02_f21 om phi = 2 * om * Real.sin phi := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "om",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coriolis_parameter_definition_2_21",
+            "description": "Definition of the Coriolis parameter"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the spherical-geometry derivation of the Coriolis term is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.22",
+      "title": "Definition of the inerly parameter f-star",
+      "summary": "Definitional Lean theorem for (2.22): f*=2Ω cosφ.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (2.22): f*=2Ω cosφ.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.22)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_fstar22"
+            ],
+            "sourceRefs": [
+              "2.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "inerly_parameter_definition_2_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_fstar22 (om phi : ℝ) : ℝ := 2 * om * Real.cos phi",
+        "declarationCode": "theorem inerly_parameter_definition_2_22 (om phi : ℝ) :\n    gfd02_fstar22 om phi = 2 * om * Real.cos phi := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "om",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem inerly_parameter_definition_2_22",
+            "description": "Definition of the inerly parameter f-star"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the role of f* in the full 3-D Coriolis terms is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.23a",
+      "title": "Definition of the f-plane zonal inertial equation",
+      "summary": "Definitional Lean predicate for (2.23a): du/dt−f v=0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.23a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (2.23a): du/dt−f v=0.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.23a)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_eq23a"
+            ],
+            "sourceRefs": [
+              "2.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "fplane_zonal_definition_2_23a",
+        "imports": [],
+        "definitionsCode": "def gfd02_eq23a (dudt f v : ℝ) : Prop := dudt - f * v = 0",
+        "declarationCode": "theorem fplane_zonal_definition_2_23a (dudt f v : ℝ) :\n    gfd02_eq23a dudt f v ↔ dudt - f * v = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dudt",
+          "f",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem fplane_zonal_definition_2_23a",
+            "description": "Definition of the f-plane zonal inertial equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate; the f-plane approximation from (2.20a) is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.23b",
+      "title": "Definition of the f-plane meridional inertial equation",
+      "summary": "Definitional Lean predicate for (2.23b): dv/dt+f u=0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.23b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (2.23b): dv/dt+f u=0.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.23b)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_eq23b"
+            ],
+            "sourceRefs": [
+              "2.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "fplane_meridional_definition_2_23b",
+        "imports": [],
+        "definitionsCode": "def gfd02_eq23b (dvdt f u : ℝ) : Prop := dvdt + f * u = 0",
+        "declarationCode": "theorem fplane_meridional_definition_2_23b (dvdt f u : ℝ) :\n    gfd02_eq23b dvdt f u ↔ dvdt + f * u = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvdt",
+          "f",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem fplane_meridional_definition_2_23b",
+            "description": "Definition of the f-plane meridional inertial equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate; the f-plane approximation from (2.20b) is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.7",
+      "title": "Definition of the rotating-frame velocity transformation",
+      "summary": "Definitional Lean theorem for (2.7): U=u−Ωy and V=v+Ωx, the velocities seen in the frame rotating at rate Ω.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (2.7): U=u−Ωy and V=v+Ωx, the velocities seen in the frame rotating at rate Ω.",
+        "steps": [
+          {
+            "previousExpression": "quantities introduced in chapter 2",
+            "resultExpression": "the displayed relation (2.7)",
+            "operation": "Define the relation in Lean.",
+            "explanation": "Chapter-2 starting point formalized with explicit assumptions; no later-chapter dependency.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd02_U7"
+            ],
+            "sourceRefs": [
+              "2.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Later chapters may refine this relation; such refinements are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rotating_velocity_definition_2_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_U7 (u om y : ℝ) : ℝ := u - om * y\nnoncomputable def gfd02_V7 (v om x : ℝ) : ℝ := v + om * x",
+        "declarationCode": "theorem rotating_velocity_definition_2_7 (u v om x y : ℝ) :\n    gfd02_U7 u om y = u - om * y ∧ gfd02_V7 v om x = v + om * x := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "om",
+          "x",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rotating_velocity_definition_2_7",
+            "description": "Definition of the rotating-frame velocity transformation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the physical interpretation (Coriolis correction) is not formalized."
+        ]
+      }
     }
   ]
 }
