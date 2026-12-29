@@ -543,6 +543,96 @@
       }
     },
     {
+      "equationNumber": "1.26",
+      "title": "Exactness of the 4/3−1/3 interpolation combination on quartics",
+      "summary": "Lean proof of the polynomial-exactness content of (1.26): the combination (4/3)(u^{n+1}−u^{n−1})/(2Δt)−(1/3)(u^{n+2}−u^{n−2})/(4Δt) equals u′(t) exactly for every quartic u(τ)=aτ⁴+bτ³+cτ²+dτ+e and every Δt≠0, which is what makes the scheme fourth-order accurate.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.24",
+        "1.25",
+        "1.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_time_step_1_26",
+          "statement": "dt != 0",
+          "explanation": "The difference quotients divide by the time step.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.26",
+          "equations": [
+            "1.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expand the four shifted powers, divide, and collect; all Δt-dependent terms cancel, leaving u′(t).",
+        "steps": [
+          {
+            "previousExpression": "u(τ)=aτ⁴+bτ³+cτ²+dτ+e and the displayed (4/3,−1/3) combination",
+            "resultExpression": "combination = 4at³+3bt²+2ct+d = u′(t)",
+            "operation": "Expand, divide by the Δt factors, and cancel by ring algebra.",
+            "explanation": "This proves the scheme is exact on quartics, which is the algebraic content behind the fourth-order claim of (1.26); the ≃ statement for arbitrary functions needs the general remainder bound.",
+            "validity": "Kernel-checked by field_simp and ring.",
+            "assumptionKeys": [
+              "nonzero_time_step_1_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.24",
+              "1.25",
+              "1.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation of the coefficients from the linear system (1.25) and the general-function error bound are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "interpolation_combination_exact_quartic_1_26",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem interpolation_combination_exact_quartic_1_26\n    (a b c d e t dt : ℝ) (hdt : dt ≠ 0) :\n    (4 / 3) * ((a * (t + dt) ^ 4 + b * (t + dt) ^ 3 + c * (t + dt) ^ 2 + d * (t + dt) + e\n        - (a * (t - dt) ^ 4 + b * (t - dt) ^ 3 + c * (t - dt) ^ 2 + d * (t - dt) + e)) / (2 * dt))\n      - (1 / 3) * ((a * (t + 2 * dt) ^ 4 + b * (t + 2 * dt) ^ 3 + c * (t + 2 * dt) ^ 2\n          + d * (t + 2 * dt) + e\n        - (a * (t - 2 * dt) ^ 4 + b * (t - 2 * dt) ^ 3 + c * (t - 2 * dt) ^ 2\n          + d * (t - 2 * dt) + e)) / (4 * dt))\n      = 4 * a * t ^ 3 + 3 * b * t ^ 2 + 2 * c * t + d := by\n  field_simp\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_time_step_1_26"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "t",
+          "dt",
+          "hdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem interpolation_combination_exact_quartic_1_26",
+            "description": "Quartic exactness of the 4/3−1/3 combination"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact on quartics, which establishes the fourth-order character on polynomials; the source's ≃ for arbitrary functions and the coefficient derivation from (1.25) are not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "1.3",
       "title": "Algebraic form of the rotation-to-motion ratio epsilon",
       "summary": "Lean proof of the algebraic step of (1.3): from ε=(2π/Ω)/(L/U) the source deduces ε=2πU/(ΩL); this is an exact field identity for nonzero L, U, Ω.",
