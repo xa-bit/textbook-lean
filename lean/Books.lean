@@ -52,6 +52,7 @@ import Books.Gfd.Chapter15.Eq_15_6
 import Books.Gfd.Chapter15.Eq_15_7
 import Books.Gfd.Chapter15.Eq_15_70
 import Books.Gfd.Chapter15.Eq_15_71
+import Books.Gfd.Chapter15.Eq_15_72
 import Books.Gfd.Chapter15.Eq_15_75
 import Books.Gfd.Chapter15.Eq_15_79
 import Books.Gfd.Chapter16.Eq_16_1

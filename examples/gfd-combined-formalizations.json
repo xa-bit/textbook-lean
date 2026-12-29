@@ -3007,6 +3007,70 @@
       }
     },
     {
+      "equationNumber": "15.72",
+      "title": "Definition of the two-sided upwind update",
+      "summary": "Definitional Lean theorem for (15.72): the new cell value is the old value minus the left flux difference plus the right flux difference, with weights a and b.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.72"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Introduce cL,c,cR as the three old cell values and a,b as the interface weights; define the update exactly as (15.72).",
+        "steps": [
+          {
+            "previousExpression": "old values cL,c,cR; weights a,b",
+            "resultExpression": "gfd15_c72 c cL cR a b = c - a(c-cL) + b(cR-c)",
+            "operation": "Define the two-sided upwind update.",
+            "explanation": "Definitional identity; it does not assert positivity or TVD bounds.",
+            "validity": "Kernel-checked by rfl after the definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_c72"
+            ],
+            "sourceRefs": [
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "upwind_update_definition_15_72",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_c72 (c cL cR a b : ℝ) : ℝ := c - a * (c - cL) + b * (cR - c)",
+        "declarationCode": "theorem upwind_update_definition_15_72 (c cL cR a b : ℝ) :\n    gfd15_c72 c cL cR a b = c - a * (c - cL) + b * (cR - c) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cL",
+          "cR",
+          "a",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem upwind_update_definition_15_72",
+            "description": "Definition of the two-sided upwind update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is only the definition of the update formula; it does not prove the coefficient constraints (15.73) or any TVD property."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.75",
       "title": "Definition of the limited weighted interface flux",
       "summary": "Definitional Lean theorem for (15.75): the limited interface flux is qL + Φ(qH−qL).",
