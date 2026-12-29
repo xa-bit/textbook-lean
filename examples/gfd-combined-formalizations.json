@@ -2042,6 +2042,109 @@
       }
     },
     {
+      "equationNumber": "15.39",
+      "title": "Material derivative of v+fx along a trajectory",
+      "summary": "Conditional Lean theorem for (15.39): along a trajectory with differentiable x,v and d/dt(v+fx)=τ/(ρ0h) given by (15.30b) in material form, the derivative of v+fx is τ/(ρ0h).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.30b",
+        "15.39"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "trajectory_differentiable_15_39",
+          "statement": "x and v are differentiable functions of t at the point t",
+          "explanation": "Needed for the linearity rule for derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hx,hv",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.39",
+          "equations": [
+            "15.39"
+          ]
+        },
+        {
+          "key": "material_momentum_15_39",
+          "statement": "deriv v t + f * deriv x t = τ/(ρ0 h)",
+          "explanation": "The along-trajectory form of (15.30b) with u=dx/dt after combining v_t+u v_x into dv/dt.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h39",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.30b",
+          "equations": [
+            "15.39"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Apply the sum and constant-multiple derivative rules to v(t)+f x(t); substitute the along-trajectory momentum balance.",
+        "steps": [
+          {
+            "previousExpression": "deriv v t + f * deriv x t = τ/(ρ0 h)",
+            "resultExpression": "deriv (fun s => v s + f*x s) t = τ/(ρ0 h)",
+            "operation": "Differentiate v+fx and apply the given along-trajectory balance.",
+            "explanation": "This records the chain-rule/material-derivative step behind (15.39), not the separate vertical integration or wind-impulse approximation.",
+            "validity": "Kernel-checked derivative rule in Lean from differentiability and the material balance.",
+            "assumptionKeys": [
+              "trajectory_differentiable_15_39",
+              "material_momentum_15_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.30b",
+              "15.39"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The chain rule converting v_t+u v_x into a derivative along a chosen trajectory and the vertical structure are not fully formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "total_momentum_derivative_15_39",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem total_momentum_derivative_15_39\n    (x v : ℝ → ℝ) (f rho0 h τ : ℝ) (t : ℝ)\n    (hx : DifferentiableAt ℝ x t) (hv : DifferentiableAt ℝ v t)\n    (h39 : deriv v t + f * deriv x t = τ / (rho0 * h)) :\n    deriv (fun s => v s + f * x s) t = τ / (rho0 * h) := by\n  have h1 : deriv (fun s => v s + f * x s) t = deriv v t + f * deriv x t := by\n    have h := (hv.hasDerivAt.add (hx.hasDerivAt.const_mul f)).deriv\n    convert h using 1\n  rw [h1, h39]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "v",
+          "f",
+          "rho0",
+          "h",
+          "τ",
+          "t",
+          "hx",
+          "hv",
+          "h39"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem total_momentum_derivative_15_39",
+            "description": "Derivative of v+fx along a trajectory"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the derivative identity conditional on the along-trajectory balance deriv v + f deriv x = τ/(ρ0h), the material/chain-rule form of (15.30b). It does not derive that balance, the trajectory equation dx/dt=u, or the vertical integration in full."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.4",
       "title": "Thermal-wind relation for the y direction",
       "summary": "Conditional Lean proof of (15.4): the y-direction geostrophic balance plus hydrostatic balance and mixed-partial regularity gives u_z = (g/(rho0 f)) rho_y.",
