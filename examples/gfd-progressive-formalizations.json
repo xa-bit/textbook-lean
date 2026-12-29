@@ -2138,6 +2138,99 @@
       }
     },
     {
+      "equationNumber": "2.33",
+      "title": "Closed-form energy ratio of the semi-implicit inertial scheme",
+      "summary": "Lean proof of (2.33): if the grid sequences satisfy the solved semi-implicit (α-weighted) inertial step u^{n+1}=(u^n(1−Δt²f²α(1−α))+Δtf v^n)/(1+α²Δt²f²), v^{n+1}=(v^n(1−Δt²f²α(1−α))−Δtf u^n)/(1+α²Δt²f²) with u^0=u0, v^0=v0 and 1+α²Δt²f²≠0, then by induction u_n²+v_n²=[(1+(1−α)²Δt²f²)/(1+α²Δt²f²)]^n (u0²+v0²) for every n.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.32a",
+        "2.32b",
+        "2.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_semi_implicit_denominator_2_33",
+          "statement": "1 + alpha^2*dt^2*f^2 != 0",
+          "explanation": "The solved semi-implicit update divides by 1+α²Δt²f².",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "2.33",
+          "equations": [
+            "2.33"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Per-step energy identity: (uc+av)²+(vc−au)²=(u²+v²)(1+(1−α)²a²)(1+a²α²) where c=1−a²α(1−α), a=Δtf; after dividing by (1+a²α²)² the per-step factor is the ratio of (2.33); induction closes.",
+        "steps": [
+          {
+            "previousExpression": "the solved semi-implicit step acting on the grid sequences",
+            "resultExpression": "u_n²+v_n²=[(1+(1−α)²Δt²f²)/(1+α²Δt²f²)]^n(u0²+v0²)",
+            "operation": "Induction on n with a ratio-step helper equality.",
+            "explanation": "Genuine inductive proof; the per-step cross terms cancel exactly, so the scheme amplifies the norm by the displayed ratio per step.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_semi_implicit_denominator_2_33"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.32a",
+              "2.32b",
+              "2.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The stability discussion (α=1/2 giving a modulus of exactly one) is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "semi_implicit_energy_ratio_2_33",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem semi_implicit_energy_ratio_2_33\n    (alpha f dt u0 v0 : ℝ) (un vn : ℕ → ℝ)\n    (hstep : ∀ n : ℕ,\n      un (n + 1) = (un n * (1 - dt ^ 2 * f ^ 2 * alpha * (1 - alpha)) + dt * f * vn n)\n        / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2)\n      ∧ vn (n + 1) = (vn n * (1 - dt ^ 2 * f ^ 2 * alpha * (1 - alpha)) - dt * f * un n)\n        / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2))\n    (hinit : un 0 = u0 ∧ vn 0 = v0)\n    (hden : 1 + alpha ^ 2 * dt ^ 2 * f ^ 2 ≠ 0) (n : ℕ) :\n    un n ^ 2 + vn n ^ 2\n      = ((1 + (1 - alpha) ^ 2 * dt ^ 2 * f ^ 2) / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2)) ^ n\n        * (u0 ^ 2 + v0 ^ 2) := by\n  induction n with\n  | zero => simp [hinit]\n  | succ k ih =>\n    obtain ⟨hu, hv⟩ := hstep k\n    have hcross : (un k * (1 - dt ^ 2 * f ^ 2 * alpha * (1 - alpha)) + dt * f * vn k) ^ 2\n        + (vn k * (1 - dt ^ 2 * f ^ 2 * alpha * (1 - alpha)) - dt * f * un k) ^ 2\n      = (1 + (1 - alpha) ^ 2 * dt ^ 2 * f ^ 2) * (1 + alpha ^ 2 * dt ^ 2 * f ^ 2)\n        * (un k ^ 2 + vn k ^ 2) := by ring\n    have hgrowth : un (k + 1) ^ 2 + vn (k + 1) ^ 2\n        = ((1 + (1 - alpha) ^ 2 * dt ^ 2 * f ^ 2) / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2))\n          * (un k ^ 2 + vn k ^ 2) := by\n      rw [hu, hv, div_pow, div_pow, ← add_div, hcross]\n      field_simp [hden]\n    have hratio : (1 + (1 - alpha) ^ 2 * dt ^ 2 * f ^ 2) / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2)\n        * ((1 + (1 - alpha) ^ 2 * dt ^ 2 * f ^ 2) / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2)) ^ k\n      = ((1 + (1 - alpha) ^ 2 * dt ^ 2 * f ^ 2) / (1 + alpha ^ 2 * dt ^ 2 * f ^ 2)) ^ (k + 1) := by\n      rw [pow_succ]\n      exact mul_comm _ _\n    rw [hgrowth, ih, ← mul_assoc, hratio]",
+        "additionalAssumptionKeys": [
+          "nonzero_semi_implicit_denominator_2_33"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "alpha",
+          "f",
+          "dt",
+          "u0",
+          "v0",
+          "un",
+          "vn",
+          "hstep",
+          "hinit",
+          "hden",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem semi_implicit_energy_ratio_2_33",
+            "description": "Semi-implicit inertial energy ratio"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact inductive identity conditional on the nonzero denominator; the stability threshold discussion is not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "2.36",
       "title": "Closed-form growth of the backward Euler test scheme",
       "summary": "Lean proof of (2.36): if u^{n+1}=u^n/(1−γΔt) with u^0=u0 and 1−γΔt≠0, then by induction u^n=(1/(1−γΔt))^n u0 for every n.",
