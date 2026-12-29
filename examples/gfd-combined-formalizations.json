@@ -2068,6 +2068,94 @@
       }
     },
     {
+      "equationNumber": "15.30b",
+      "title": "Definition of the forced alongshore momentum balance",
+      "summary": "Definitional Lean predicate for (15.30b): v_t + u v_x + f u = τ/(ρ0 h).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.30b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_layer_depth_15_30b",
+          "statement": "h != 0",
+          "explanation": "The wind-stress term divides by the layer depth.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.30b",
+          "equations": [
+            "15.30b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.30b): v_t + u v_x + f u = τ/(ρ0 h).",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients appearing in the formula",
+            "resultExpression": "the displayed equation (15.30b) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [
+              "nonzero_layer_depth_15_30b"
+            ],
+            "definitionsUsed": [
+              "gfd15_eq30b"
+            ],
+            "sourceRefs": [
+              "15.30b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from earlier chapter results."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forced_alongshore_momentum_definition_15_30b",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq30b (vt uvx f u rho0 h tau : ℝ) : Prop := vt + uvx + f * u = tau / (rho0 * h)",
+        "declarationCode": "theorem forced_alongshore_momentum_definition_15_30b\n    (vt uvx f u rho0 h tau : ℝ) (hh : h ≠ 0) :\n    gfd15_eq30b vt uvx f u rho0 h tau ↔\n      vt + uvx + f * u = tau / (rho0 * h) := by\n  have _ := hh\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_layer_depth_15_30b"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "uvx",
+          "f",
+          "u",
+          "rho0",
+          "h",
+          "tau",
+          "hh"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forced_alongshore_momentum_definition_15_30b",
+            "description": "Definition of the forced alongshore momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance with scalar derivative symbols vt=∂v/∂t and uvx=u∂v/∂x; the depth h≠0 condition is explicit and no derivation is claimed."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.30c",
       "title": "Coastal-upwelling continuity equation from the reduced-gravity model (12.19c)",
       "summary": "Conditional Lean derivation of (15.30c): specialize the source continuity equation (12.19c) to the no-longshore-variation setting, so the ∂(hv)/∂y flux vanishes; the result is the same continuity equation already displayed as (15.8).",
@@ -2171,6 +2259,223 @@
           "The theorem is conditional on (12.19c) and the no-longshore-variation condition ∂(hv)/∂y=0. It is a specialization to the same continuity equation as (15.8), not proof of the full coastal-upwelling model or of its solvability."
         ],
         "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "15.31",
+      "title": "Definition of the linearized cross-shelf momentum balance",
+      "summary": "Definitional Lean predicate for (15.31): u_t − f v = g' a_x.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.31"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.31): u_t − f v = g' a_x.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients appearing in the formula",
+            "resultExpression": "the displayed equation (15.31) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq31"
+            ],
+            "sourceRefs": [
+              "15.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from earlier chapter results."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "linearized_cross_shelf_balance_definition_15_31",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq31 (ut f v gp ax : ℝ) : Prop := ut - f * v = gp * ax",
+        "declarationCode": "theorem linearized_cross_shelf_balance_definition_15_31\n    (ut f v gp ax : ℝ) :\n    gfd15_eq31 ut f v gp ax ↔ ut - f * v = gp * ax := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "f",
+          "v",
+          "gp",
+          "ax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem linearized_cross_shelf_balance_definition_15_31",
+            "description": "Definition of the linearized cross-shelf momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the linearized momentum balance with scalar derivative symbols ut=∂u/∂t and ax=∂a/∂x; it does not derive the linearization."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.32",
+      "title": "Definition of the linearized alongshore momentum balance",
+      "summary": "Definitional Lean predicate for (15.32): v_t + f u = τ/(ρ0 H).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_undisturbed_depth_15_32",
+          "statement": "H != 0",
+          "explanation": "The wind-stress term divides by the undisturbed depth H.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.32",
+          "equations": [
+            "15.32"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.32): v_t + f u = τ/(ρ0 H).",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients appearing in the formula",
+            "resultExpression": "the displayed equation (15.32) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [
+              "nonzero_undisturbed_depth_15_32"
+            ],
+            "definitionsUsed": [
+              "gfd15_eq32"
+            ],
+            "sourceRefs": [
+              "15.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from earlier chapter results."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "linearized_alongshore_momentum_definition_15_32",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq32 (vt f u rho0 H tau : ℝ) : Prop := vt + f * u = tau / (rho0 * H)",
+        "declarationCode": "theorem linearized_alongshore_momentum_definition_15_32\n    (vt f u rho0 H tau : ℝ) (hH : H ≠ 0) :\n    gfd15_eq32 vt f u rho0 H tau ↔ vt + f * u = tau / (rho0 * H) := by\n  have _ := hH\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_undisturbed_depth_15_32"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "f",
+          "u",
+          "rho0",
+          "H",
+          "tau",
+          "hH"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem linearized_alongshore_momentum_definition_15_32",
+            "description": "Definition of the linearized alongshore momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the linearized alongshore momentum balance with vt=∂v/∂t and H≠0; it does not prove the approximation from (15.30b)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.33",
+      "title": "Definition of the linearized depth continuity equation",
+      "summary": "Definitional Lean predicate for (15.33): −a_t + H u_x = 0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.33): −a_t + H u_x = 0.",
+        "steps": [
+          {
+            "previousExpression": "the scalar derivative ingredients appearing in the formula",
+            "resultExpression": "the displayed equation (15.33) holds",
+            "operation": "Define the balance predicate.",
+            "explanation": "Definitional identity; no dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq33"
+            ],
+            "sourceRefs": [
+              "15.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is a definitional formalization of the equation, not a derivation from earlier chapter results."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "linearized_continuity_definition_15_33",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq33 (at_real H ux : ℝ) : Prop := -at_real + H * ux = 0",
+        "declarationCode": "theorem linearized_continuity_definition_15_33 (at_real H ux : ℝ) :\n    gfd15_eq33 at_real H ux ↔ -at_real + H * ux = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "at_real",
+          "H",
+          "ux"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem linearized_continuity_definition_15_33",
+            "description": "Definition of the linearized depth continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the linearized continuity balance with at=∂a/∂t and ux=∂u/∂x; it does not prove the linearization."
+        ]
       }
     },
     {
