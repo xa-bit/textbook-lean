@@ -954,6 +954,91 @@
       }
     },
     {
+      "equationNumber": "15.1",
+      "title": "Definition of the alongshore momentum balance",
+      "summary": "Definitional Lean predicate for (15.1): −f v = −(1/ρ0) ∂p/∂x.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_reference_density_15_1",
+          "statement": "rho0 != 0",
+          "explanation": "The pressure-gradient term divides by the reference density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.1",
+          "equations": [
+            "15.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Record the horizontal momentum balance (15.1) as a predicate on the Coriolis parameter f, velocity v, reference density ρ0 and pressure gradient px=∂p/∂x.",
+        "steps": [
+          {
+            "previousExpression": "Coriolis parameter f, alongshore velocity v, reference density ρ0, pressure gradient px",
+            "resultExpression": "gfd15_eq1 f v rho0 px ↔ -f*v = -(1/rho0)*px",
+            "operation": "Define the momentum-balance predicate (15.1).",
+            "explanation": "Definitional identity; the physical derivation from the momentum equation is not formalized.",
+            "validity": "Kernel-checked by rfl after the predicate definition; rho0≠0 is explicit.",
+            "assumptionKeys": [
+              "nonzero_reference_density_15_1"
+            ],
+            "definitionsUsed": [
+              "gfd15_eq1"
+            ],
+            "sourceRefs": [
+              "15.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The underlying rotating shallow-water model and the sign conventions are not derived here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alongshore_balance_definition_15_1",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq1 (f v rho0 px : ℝ) : Prop := -f * v = -((1 / rho0) * px)",
+        "declarationCode": "theorem alongshore_balance_definition_15_1\n    (f v rho0 px : ℝ) (hrho : rho0 ≠ 0) :\n    gfd15_eq1 f v rho0 px ↔ -f * v = -((1 / rho0) * px) := by\n  have _ := hrho\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_reference_density_15_1"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "v",
+          "rho0",
+          "px",
+          "hrho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem alongshore_balance_definition_15_1",
+            "description": "Alongshore momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance equation with rho0≠0; it does not derive it from the primitive equations or prove its domain of validity."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.13",
       "title": "Velocity profile from the final geostrophic balance and the (15.12) depth profile",
       "summary": "Conditional Lean proof of (15.13): differentiate the explicit (15.12) depth profile, substitute into the final geostrophic balance (15.11), and use R=sqrt(g'H)/f (15.14) to obtain v = -sqrt(g'H) exp((x-d)/R).",
@@ -1225,6 +1310,70 @@
         "physicalModelAssumption": false,
         "limitations": [
           "This is only the definition R=sqrt(g'H)/f with explicit nonnegative-radicand/nonzero-denominator conditions. It does not prove the geostrophic adjustment solution or that d=R."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.2",
+      "title": "Definition of the hydrostatic balance",
+      "summary": "Definitional Lean predicate for (15.2): ∂p/∂z = −ρg.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Record the vertical hydrostatic balance (15.2) as a predicate on pz=∂p/∂z, density ρ and gravity g.",
+        "steps": [
+          {
+            "previousExpression": "vertical pressure gradient pz=∂p/∂z, density ρ, gravity g",
+            "resultExpression": "gfd15_eq2 pz rho g ↔ pz = -rho*g",
+            "operation": "Define the hydrostatic-balance predicate (15.2).",
+            "explanation": "Definitional identity; the actual hydrostatic approximation is not derived here.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq2"
+            ],
+            "sourceRefs": [
+              "15.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The physical justification of the hydrostatic approximation is not formalized."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "hydrostatic_balance_definition_15_2",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq2 (pz rho g : ℝ) : Prop := pz = -rho * g",
+        "declarationCode": "theorem hydrostatic_balance_definition_15_2\n    (pz rho g : ℝ) :\n    gfd15_eq2 pz rho g ↔ pz = -rho * g := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pz",
+          "rho",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem hydrostatic_balance_definition_15_2",
+            "description": "Hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the hydrostatic balance equation; it does not justify the hydrostatic approximation or its range of validity."
         ]
       }
     },
