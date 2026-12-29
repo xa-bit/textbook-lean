@@ -1974,6 +1974,74 @@
       }
     },
     {
+      "equationNumber": "15.38",
+      "title": "Definition of the Ekman-transport velocity components",
+      "summary": "Definitional Lean theorem for (15.38): u_EK=τ0/(ρ0 f H) sin(ωt) and v_EK=0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Define the two velocity components appearing in the forced Ekman layer leading-order solution.",
+        "steps": [
+          {
+            "previousExpression": "wind stress amplitude τ0, density ρ0, Coriolis parameter f, depth H, forcing frequency ω and time t",
+            "resultExpression": "gfd15_uEK38 ... = τ0/(ρ0 f H) sin(ωt), gfd15_vEK38 ... = 0",
+            "operation": "Record the two components of (15.38).",
+            "explanation": "Definitional identity; no averaging derivation or mean-flow limit is proved here.",
+            "validity": "Kernel-checked by rfl after the definitions.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_uEK38",
+              "gfd15_vEK38"
+            ],
+            "sourceRefs": [
+              "15.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The averaging derivation yielding (15.38), including its validity conditions, remains unformalized."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ekman_transport_velocities_15_38",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_uEK38 (tau0 rho0 f H omega t : ℝ) : ℝ :=\n  tau0 / (rho0 * f * H) * Real.sin (omega * t)\n\nnoncomputable def gfd15_vEK38 (tau0 rho0 f H omega t : ℝ) : ℝ := 0",
+        "declarationCode": "theorem ekman_transport_velocities_15_38\n    (tau0 rho0 f H omega t : ℝ) :\n    gfd15_uEK38 tau0 rho0 f H omega t\n        = tau0 / (rho0 * f * H) * Real.sin (omega * t) ∧\n      gfd15_vEK38 tau0 rho0 f H omega t = 0 := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "tau0",
+          "rho0",
+          "f",
+          "H",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem ekman_transport_velocities_15_38",
+            "description": "Ekman transport velocity components"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Only the component formulas are recorded; the derivation by averaging the forced solution and the requirement that the relevant parameters be nonzero are not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.4",
       "title": "Thermal-wind relation for the y direction",
       "summary": "Conditional Lean proof of (15.4): the y-direction geostrophic balance plus hydrostatic balance and mixed-partial regularity gives u_z = (g/(rho0 f)) rho_y.",
