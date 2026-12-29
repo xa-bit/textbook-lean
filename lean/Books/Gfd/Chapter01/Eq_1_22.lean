@@ -20,3 +20,9 @@ noncomputable def gfd01_ctr (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ := (u (
 
 theorem centered_difference_definition_1_22 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :
     gfd01_ctr u dt n = (u (n + 1) - u (n - 1)) / (2 * dt) := rfl
+
+theorem centered_difference_exact_quadratic_1_22 (a b c t dt : ℝ) (hdt : dt ≠ 0) :
+    (a * (t + dt) ^ 2 + b * (t + dt) + c - (a * (t - dt) ^ 2 + b * (t - dt) + c)) / (2 * dt)
+      = 2 * a * t + b := by
+  field_simp
+  ring

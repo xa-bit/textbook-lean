@@ -21,3 +21,10 @@ noncomputable def gfd01_snd (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ :=
 
 theorem second_difference_definition_1_30 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :
     gfd01_snd u dt n = (u (n - 1) - 2 * u n + u (n + 1)) / dt ^ 2 := rfl
+
+theorem second_difference_exact_quadratic_1_30 (a b c t dt : ℝ) (hdt : dt ≠ 0) :
+    (a * (t - dt) ^ 2 + b * (t - dt) + c - 2 * (a * t ^ 2 + b * t + c)
+        + (a * (t + dt) ^ 2 + b * (t + dt) + c)) / dt ^ 2
+      = 2 * a := by
+  field_simp
+  ring

@@ -166,6 +166,71 @@
       }
     },
     {
+      "equationNumber": "1.12",
+      "title": "Taylor expansion of a cubic: exact remainder structure",
+      "summary": "Lean proof of the polynomial case of (1.12): for u(τ)=aτ³+bτ²+cτ+d, the Taylor identity u(t+Δt)=u(t)+Δt u'(t)+(Δt²/2)u''(t)+aΔt³ holds exactly, exhibiting the source's remainder term as the leading truncation term.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Expand (t+Δt)³ and (t+Δt)² and collect terms; the identity is exact for the cubic.",
+        "steps": [
+          {
+            "previousExpression": "u(τ)=aτ³+bτ²+cτ+d",
+            "resultExpression": "u(t+Δt)=u(t)+Δt(3at²+2bt+c)+(Δt²/2)(6at+2b)+aΔt³",
+            "operation": "Expand and collect by ring algebra.",
+            "explanation": "For a general C³ function the step needs Taylor's theorem; the cubic case already exhibits the exact remainder structure of (1.12).",
+            "validity": "Kernel-checked by ring.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The general-function Taylor theorem with an explicit remainder bound is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "taylor_cubic_exact_1_12",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem taylor_cubic_exact_1_12 (a b c d t dt : ℝ) :\n    a * (t + dt) ^ 3 + b * (t + dt) ^ 2 + c * (t + dt) + d\n      = (a * t ^ 3 + b * t ^ 2 + c * t + d)\n        + dt * (3 * a * t ^ 2 + 2 * b * t + c)\n        + dt ^ 2 / 2 * (6 * a * t + 2 * b)\n        + a * dt ^ 3 := by\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "t",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem taylor_cubic_exact_1_12",
+            "description": "Cubic Taylor identity with exact remainder"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proved for cubics, where the identity is exact; the general C³ Taylor theorem and a bound on the remainder for arbitrary functions are not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "1.2",
       "title": "Definition of the dimensionless motion frequency omega",
       "summary": "Definitional Lean theorem for (1.2): omega = 2π/(Ω T).",
@@ -370,7 +435,7 @@
         "theoremName": "centered_difference_definition_1_22",
         "imports": [],
         "definitionsCode": "noncomputable def gfd01_ctr (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ := (u (n + 1) - u (n - 1)) / (2 * dt)\n",
-        "declarationCode": "theorem centered_difference_definition_1_22 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_ctr u dt n = (u (n + 1) - u (n - 1)) / (2 * dt) := rfl",
+        "declarationCode": "theorem centered_difference_definition_1_22 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_ctr u dt n = (u (n + 1) - u (n - 1)) / (2 * dt) := rfl\n\ntheorem centered_difference_exact_quadratic_1_22 (a b c t dt : ℝ) (hdt : dt ≠ 0) :\n    (a * (t + dt) ^ 2 + b * (t + dt) + c - (a * (t - dt) ^ 2 + b * (t - dt) + c)) / (2 * dt)\n      = 2 * a * t + b := by\n  field_simp\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -389,7 +454,7 @@
         "requiresExactNotApproximate": true,
         "physicalModelAssumption": false,
         "limitations": [
-          "This defines the centered-difference operator; the O(Δt²) accuracy claim in (1.22) is not proved here."
+          "This defines the centered-difference operator; the O(Δt²) accuracy claim in (1.22) is not proved here. This fixture also proves the exactness claim behind the O(Δt²) statement of (1.22): for a quadratic u=aτ²+bτ+c the centered difference equals u'(t)=2at+b exactly, for every Δt≠0."
         ]
       }
     },
@@ -651,7 +716,7 @@
         "theoremName": "second_difference_definition_1_30",
         "imports": [],
         "definitionsCode": "noncomputable def gfd01_snd (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) : ℝ :=\n  (u (n - 1) - 2 * u n + u (n + 1)) / dt ^ 2\n",
-        "declarationCode": "theorem second_difference_definition_1_30 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_snd u dt n = (u (n - 1) - 2 * u n + u (n + 1)) / dt ^ 2 := rfl",
+        "declarationCode": "theorem second_difference_definition_1_30 (u : ℤ → ℝ) (dt : ℝ) (n : ℤ) :\n    gfd01_snd u dt n = (u (n - 1) - 2 * u n + u (n + 1)) / dt ^ 2 := rfl\n\ntheorem second_difference_exact_quadratic_1_30 (a b c t dt : ℝ) (hdt : dt ≠ 0) :\n    (a * (t - dt) ^ 2 + b * (t - dt) + c - 2 * (a * t ^ 2 + b * t + c)\n        + (a * (t + dt) ^ 2 + b * (t + dt) + c)) / dt ^ 2\n      = 2 * a := by\n  field_simp\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -670,7 +735,7 @@
         "requiresExactNotApproximate": true,
         "physicalModelAssumption": false,
         "limitations": [
-          "This defines the second-difference operator; its approximation order and the ≃ in (1.30) are not proved here."
+          "This defines the second-difference operator; its approximation order and the ≃ in (1.30) are not proved here. This fixture also proves the exactness claim behind (1.30): for a quadratic u=aτ²+bτ+c the second difference equals u''(t)=2a exactly, for every Δt≠0."
         ]
       }
     },
