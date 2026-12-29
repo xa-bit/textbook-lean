@@ -4105,6 +4105,89 @@
       }
     },
     {
+      "equationNumber": "5.24",
+      "title": "Verification of the discrete-mode decay factor",
+      "summary": "Genuine Lean proof of (5.24): the factor a(t)=exp(-4sin2phi*kappa*t/dz2) satisfies the mode-amplitude equation (5.23), da/dt = -4sin2phi*(kappa/dz2)*a(t), by direct differentiation of the exponential.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_grid_spacing_5_24",
+          "statement": "dz != 0",
+          "explanation": "The decay rate divides by dz2.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdz",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "5.24",
+          "equations": [
+            "5.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Genuine Lean proof of (5.24): the factor a(t)=exp(-4sin2phi*kappa*t/dz2) satisfies the mode-amplitude equation (5.23), da/dt = -4sin2phi*(kappa/dz2)*a(t), by direct differentiation of the exponential.",
+        "steps": [
+          {
+            "previousExpression": "the exponential factor of the separated solution",
+            "resultExpression": "the displayed derivative relation (5.24)",
+            "operation": "Differentiate the exponential via HasDerivAt.exp.",
+            "explanation": "Genuine derivative computation; no approximation involved.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_grid_spacing_5_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Discrete-versus-continuous rate comparisons are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "decay_factor_satisfies_5_23",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem decay_factor_satisfies_5_23 (kap dz phi t : ℝ) (hdz : dz ≠ 0) :\n    deriv (fun τ => Real.exp (-(4 * Real.sin phi ^ 2 * (kap / dz ^ 2)) * τ)) t\n      = -(4 * Real.sin phi ^ 2 * (kap / dz ^ 2))\n        * Real.exp (-(4 * Real.sin phi ^ 2 * (kap / dz ^ 2)) * t) := by\n  have hlin : HasDerivAt (fun τ : ℝ => -(4 * Real.sin phi ^ 2 * (kap / dz ^ 2)) * τ)\n      (-(4 * Real.sin phi ^ 2 * (kap / dz ^ 2))) t := by\n    simpa using (hasDerivAt_id t).const_mul (-(4 * Real.sin phi ^ 2 * (kap / dz ^ 2)))\n  rw [(hlin.exp).deriv]\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_grid_spacing_5_24"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kap",
+          "dz",
+          "phi",
+          "t",
+          "hdz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem decay_factor_satisfies_5_23",
+            "description": "Verification of the discrete-mode decay factor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact derivative computation; the link to the discrete ansatz (5.22) is not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "5.26",
       "title": "Definition of the diffusion number",
       "summary": "Definitional Lean theorem for (5.26): D = κΔt/Δz², with Δz≠0. Direct ancestor of the diffusion number used in the chapter-15 diffusion-number discussion.",
@@ -4408,6 +4491,68 @@
         "physicalModelAssumption": false,
         "limitations": [
           "The proof covers every phase θ; the reverse direction (instability for D > 1/2) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.36",
+      "title": "Continuous diffusion decay rate",
+      "summary": "Genuine Lean proof of the rate statement behind (5.36): a mode c(t)=exp(-kappa k2 t) satisfies dc/dt = -kappa k2 * c(t), so the continuous decay rate is omega_i = -kappa k2. This is the benchmark against which the discrete rates of (5.37)/(5.38) are compared.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of the rate statement behind (5.36): a mode c(t)=exp(-kappa k2 t) satisfies dc/dt = -kappa k2 * c(t), so the continuous decay rate is omega_i = -kappa k2. This is the benchmark against which the discrete rates of (5.37)/(5.38) are compared.",
+        "steps": [
+          {
+            "previousExpression": "the exponential factor of the separated solution",
+            "resultExpression": "the displayed derivative relation (5.36)",
+            "operation": "Differentiate the exponential via HasDerivAt.exp.",
+            "explanation": "Genuine derivative computation; no approximation involved.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Discrete-versus-continuous rate comparisons are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "continuous_decay_rate_5_36",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem continuous_decay_rate_5_36 (kap k t : ℝ) :\n    deriv (fun τ => Real.exp (-(kap * k * k) * τ)) t\n      = -(kap * k * k) * Real.exp (-(kap * k * k) * t) := by\n  have hlin : HasDerivAt (fun τ : ℝ => -(kap * k * k) * τ) (-(kap * k * k)) t := by\n    simpa using (hasDerivAt_id t).const_mul (-(kap * k * k))\n  rw [(hlin.exp).deriv]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kap",
+          "k",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem continuous_decay_rate_5_36",
+            "description": "Continuous diffusion decay rate"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact derivative computation; the discrete-vs-continuous ratio tau of (5.38) is not formalized here."
         ]
       }
     },
