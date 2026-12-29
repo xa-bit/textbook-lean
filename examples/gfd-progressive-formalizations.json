@@ -2381,6 +2381,710 @@
           "Definitional identity; the physical interpretation (Coriolis correction) is not formalized."
         ]
       }
+    },
+    {
+      "equationNumber": "3.19",
+      "title": "Definition of the incompressibility constraint",
+      "summary": "Definitional Lean predicate for (3.19): ∂u/∂x+∂v/∂y+∂w/∂z = 0 under the Boussinesq approximation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.19): ∂u/∂x+∂v/∂y+∂w/∂z = 0 under the Boussinesq approximation.",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.19)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd03_eq19"
+            ],
+            "sourceRefs": [
+              "3.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "incompressibility_definition_3_19",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq19 (ux vy wz : ℝ) : Prop := ux + vy + wz = 0",
+        "declarationCode": "theorem incompressibility_definition_3_19 (ux vy wz : ℝ) :\n    gfd03_eq19 ux vy wz ↔ ux + vy + wz = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem incompressibility_definition_3_19",
+            "description": "Definition of the incompressibility constraint"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with ux=∂u/∂x etc.; the derivation from (3.1) under the Boussinesq density split (3.18) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.21",
+      "title": "Definition of the Boussinesq x-momentum primitive equation",
+      "summary": "Definitional Lean predicate for (3.21): du/dt + f*w − f v = −(1/ρ0)∂p/∂x + ν∇²u, with ρ0≠0. This equation is the direct ancestor of the chapter-15 alongshore balances (15.1, 15.30b).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_reference_density_3_21",
+          "statement": "rho0 != 0",
+          "explanation": "The pressure-gradient term divides by the reference density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.21",
+          "equations": [
+            "3.21"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.21): du/dt + f*w − f v = −(1/ρ0)∂p/∂x + ν∇²u, with ρ0≠0. This equation is the direct ancestor of the chapter-15 alongshore balances (15.1, 15.30b).",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.21)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_reference_density_3_21"
+            ],
+            "definitionsUsed": [
+              "gfd03_eq21"
+            ],
+            "sourceRefs": [
+              "3.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "x_momentum_primitive_definition_3_21",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq21 (dudt fstar w f v rho0 px nu lapu : ℝ) : Prop :=\n  dudt + fstar * w - f * v = -(1 / rho0) * px + nu * lapu",
+        "declarationCode": "theorem x_momentum_primitive_definition_3_21\n    (dudt fstar w f v rho0 px nu lapu : ℝ) (hrho : rho0 ≠ 0) :\n    gfd03_eq21 dudt fstar w f v rho0 px nu lapu ↔\n      dudt + fstar * w - f * v = -(1 / rho0) * px + nu * lapu := by\n  have _ := hrho\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_reference_density_3_21"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dudt",
+          "fstar",
+          "w",
+          "f",
+          "v",
+          "rho0",
+          "px",
+          "nu",
+          "lapu",
+          "hrho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem x_momentum_primitive_definition_3_21",
+            "description": "Definition of the Boussinesq x-momentum primitive equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dudt=du/dt, px=∂p/∂x, lapu=∇²u carried as scalars; the derivation from (3.2) via the Boussinesq and turbulent-closure approximations is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.22",
+      "title": "Definition of the Boussinesq y-momentum primitive equation",
+      "summary": "Definitional Lean predicate for (3.22): dv/dt + f u = −(1/ρ0)∂p/∂y + ν∇²v, with ρ0≠0. Direct ancestor of the chapter-15 alongshore momentum balances.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_reference_density_3_22",
+          "statement": "rho0 != 0",
+          "explanation": "The pressure-gradient term divides by the reference density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.22",
+          "equations": [
+            "3.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.22): dv/dt + f u = −(1/ρ0)∂p/∂y + ν∇²v, with ρ0≠0. Direct ancestor of the chapter-15 alongshore momentum balances.",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.22)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_reference_density_3_22"
+            ],
+            "definitionsUsed": [
+              "gfd03_eq22"
+            ],
+            "sourceRefs": [
+              "3.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "y_momentum_primitive_definition_3_22",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq22 (dvdt f u rho0 py nu lapv : ℝ) : Prop :=\n  dvdt + f * u = -(1 / rho0) * py + nu * lapv",
+        "declarationCode": "theorem y_momentum_primitive_definition_3_22\n    (dvdt f u rho0 py nu lapv : ℝ) (hrho : rho0 ≠ 0) :\n    gfd03_eq22 dvdt f u rho0 py nu lapv ↔\n      dvdt + f * u = -(1 / rho0) * py + nu * lapv := by\n  have _ := hrho\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_reference_density_3_22"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvdt",
+          "f",
+          "u",
+          "rho0",
+          "py",
+          "nu",
+          "lapv",
+          "hrho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem y_momentum_primitive_definition_3_22",
+            "description": "Definition of the Boussinesq y-momentum primitive equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dvdt=dv/dt, py=∂p/∂y, lapv=∇²v carried as scalars."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.23",
+      "title": "Definition of the hydrostatic pressure splitting",
+      "summary": "Definitional Lean predicate for (3.23): the pressure decomposes as p = p0 + p′ with the hydrostatic background p0(z) = P0 − ρ0 g z. This background state is the direct ancestor of the hydrostatic balance used by the chapter-15 chain.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.23): the pressure decomposes as p = p0 + p′ with the hydrostatic background p0(z) = P0 − ρ0 g z. This background state is the direct ancestor of the hydrostatic balance used by the chapter-15 chain.",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.23)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd03_eq23"
+            ],
+            "sourceRefs": [
+              "3.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pressure_splitting_definition_3_23",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq23 (p p0 pp P0 rho0 g z : ℝ) : Prop :=\n  p = p0 + pp ∧ p0 = P0 - rho0 * g * z",
+        "declarationCode": "theorem pressure_splitting_definition_3_23 (p p0 pp P0 rho0 g z : ℝ) :\n    gfd03_eq23 p p0 pp P0 rho0 g z ↔ p = p0 + pp ∧ p0 = P0 - rho0 * g * z := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "p0",
+          "pp",
+          "P0",
+          "rho0",
+          "g",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pressure_splitting_definition_3_23",
+            "description": "Definition of the hydrostatic pressure splitting"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate; the vertical momentum balance from which this background state follows is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.24",
+      "title": "Definition of the Boussinesq z-momentum primitive equation",
+      "summary": "Definitional Lean predicate for (3.24): dw/dt − f*w = −(1/ρ0)∂p′/∂z − ρ′g/ρ0 + ν∇²w, with ρ0≠0. Direct ancestor of the hydrostatic balance (15.2).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_reference_density_3_24",
+          "statement": "rho0 != 0",
+          "explanation": "Both the pressure and buoyancy terms divide by the reference density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.24",
+          "equations": [
+            "3.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.24): dw/dt − f*w = −(1/ρ0)∂p′/∂z − ρ′g/ρ0 + ν∇²w, with ρ0≠0. Direct ancestor of the hydrostatic balance (15.2).",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.24)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_reference_density_3_24"
+            ],
+            "definitionsUsed": [
+              "gfd03_eq24"
+            ],
+            "sourceRefs": [
+              "3.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "z_momentum_primitive_definition_3_24",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq24 (dwdt fstar u rho0 dpz rhop g nu lapw : ℝ) : Prop :=\n  dwdt - fstar * u = -(1 / rho0) * dpz - rhop * g / rho0 + nu * lapw",
+        "declarationCode": "theorem z_momentum_primitive_definition_3_24\n    (dwdt fstar u rho0 dpz rhop g nu lapw : ℝ) (hrho : rho0 ≠ 0) :\n    gfd03_eq24 dwdt fstar u rho0 dpz rhop g nu lapw ↔\n      dwdt - fstar * u = -(1 / rho0) * dpz - rhop * g / rho0 + nu * lapw := by\n  have _ := hrho\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_reference_density_3_24"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dwdt",
+          "fstar",
+          "u",
+          "rho0",
+          "dpz",
+          "rhop",
+          "g",
+          "nu",
+          "lapw",
+          "hrho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem z_momentum_primitive_definition_3_24",
+            "description": "Definition of the Boussinesq z-momentum primitive equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dwdt=dw/dt, dpz=∂p′/∂z, rhop=ρ′, lapw=∇²w carried as scalars."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.32",
+      "title": "Definition of the 1-D advection–diffusion flux",
+      "summary": "Definitional Lean predicate for (3.32): q = uT − κT ∂T/∂x. This is the direct ancestor of the moving-mesh flux q-hat of (15.67).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.32): q = uT − κT ∂T/∂x. This is the direct ancestor of the moving-mesh flux q-hat of (15.67).",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.32)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd03_eq32"
+            ],
+            "sourceRefs": [
+              "3.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_flux_definition_3_32",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq32 (q u T kappa Tx : ℝ) : Prop :=\n  q = u * T - kappa * Tx",
+        "declarationCode": "theorem advection_diffusion_flux_definition_3_32 (q u T kappa Tx : ℝ) :\n    gfd03_eq32 q u T kappa Tx ↔ q = u * T - kappa * Tx := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "q",
+          "u",
+          "T",
+          "kappa",
+          "Tx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem advection_diffusion_flux_definition_3_32",
+            "description": "Definition of the 1-D advection–diffusion flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with Tx=∂T/∂x carried as a scalar; the derivation from (3.31) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.34",
+      "title": "Definition of the finite-volume cell average",
+      "summary": "Definitional Lean predicate for (3.34): T̄ᵢ = (1/Δxᵢ)∫T dx, with Δxᵢ≠0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_cell_width_3_34",
+          "statement": "dx != 0",
+          "explanation": "The cell average divides by the cell width.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.34",
+          "equations": [
+            "3.34"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.34): T̄ᵢ = (1/Δxᵢ)∫T dx, with Δxᵢ≠0.",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.34)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_cell_width_3_34"
+            ],
+            "definitionsUsed": [
+              "gfd03_eq34"
+            ],
+            "sourceRefs": [
+              "3.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cell_average_definition_3_34",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq34 (Tbar dx intT : ℝ) : Prop := Tbar = intT / dx",
+        "declarationCode": "theorem cell_average_definition_3_34 (Tbar dx intT : ℝ) (hdx : dx ≠ 0) :\n    gfd03_eq34 Tbar dx intT ↔ Tbar = intT / dx := by\n  have _ := hdx\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_cell_width_3_34"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Tbar",
+          "dx",
+          "intT",
+          "hdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem cell_average_definition_3_34",
+            "description": "Definition of the finite-volume cell average"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with intT=∫T dx carried as a scalar; the integral over the cell is not evaluated here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.35",
+      "title": "Definition of the finite-volume tracer balance",
+      "summary": "Definitional Lean predicate for (3.35): dT̄ᵢ/dt + (q_{i+1/2}−q_{i−1/2})/Δxᵢ = 0, with Δxᵢ≠0. Direct ancestor of the chapter-15 moving-cell balance (15.69) and flux-form update (15.74).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_cell_width_3_35",
+          "statement": "dx != 0",
+          "explanation": "The flux difference divides by the cell width.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "3.35",
+          "equations": [
+            "3.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.35): dT̄ᵢ/dt + (q_{i+1/2}−q_{i−1/2})/Δxᵢ = 0, with Δxᵢ≠0. Direct ancestor of the chapter-15 moving-cell balance (15.69) and flux-form update (15.74).",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.35)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_cell_width_3_35"
+            ],
+            "definitionsUsed": [
+              "gfd03_eq35"
+            ],
+            "sourceRefs": [
+              "3.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "finite_volume_balance_definition_3_35",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq35 (dTbardt qR qL dx : ℝ) : Prop := dTbardt + (qR - qL) / dx = 0",
+        "declarationCode": "theorem finite_volume_balance_definition_3_35 (dTbardt qR qL dx : ℝ) (hdx : dx ≠ 0) :\n    gfd03_eq35 dTbardt qR qL dx ↔ dTbardt + (qR - qL) / dx = 0 := by\n  have _ := hdx\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_cell_width_3_35"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dTbardt",
+          "qR",
+          "qL",
+          "dx",
+          "hdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem finite_volume_balance_definition_3_35",
+            "description": "Definition of the finite-volume tracer balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dTbardt=dT̄ᵢ/dt and qR,qL the interface fluxes carried as scalars."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.5",
+      "title": "Definition of the material derivative operator",
+      "summary": "Definitional Lean predicate for (3.5): for a scalar field T with partial derivatives tT=∂T/∂t, xT=∂T/∂x, yT=∂T/∂y, zT=∂T/∂z and velocity components u,v,w, the material derivative is dT/dt = ∂T/∂t + u∂T/∂x + v∂T/∂y + w∂T/∂z.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.5): for a scalar field T with partial derivatives tT=∂T/∂t, xT=∂T/∂x, yT=∂T/∂y, zT=∂T/∂z and velocity components u,v,w, the material derivative is dT/dt = ∂T/∂t + u∂T/∂x + v∂T/∂y + w∂T/∂z.",
+        "steps": [
+          {
+            "previousExpression": "the partial derivatives / fields named in the definition",
+            "resultExpression": "the displayed relation (3.5)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Chapter-3 starting point formalized with explicit assumptions; this node is a direct ancestor of the chapter-15 chain.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd03_eq5"
+            ],
+            "sourceRefs": [
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from the primitive momentum equations are future work."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "material_derivative_definition_3_5",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq5 (dTdt tT xT yT zT u v w : ℝ) : Prop :=\n  dTdt = tT + u * xT + v * yT + w * zT",
+        "declarationCode": "theorem material_derivative_definition_3_5\n    (dTdt tT xT yT zT u v w : ℝ) :\n    gfd03_eq5 dTdt tT xT yT zT u v w ↔ dTdt = tT + u * xT + v * yT + w * zT := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dTdt",
+          "tT",
+          "xT",
+          "yT",
+          "zT",
+          "u",
+          "v",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem material_derivative_definition_3_5",
+            "description": "Definition of the material derivative operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This records the operator definition with the partials carried as scalars; the chain-rule derivation from a moving trajectory is not formalized here."
+        ]
+      }
     }
   ]
 }
