@@ -3331,6 +3331,70 @@
       }
     },
     {
+      "equationNumber": "15.53",
+      "title": "Definition of the continuous equidistribution balance condition",
+      "summary": "Definitional Lean predicate for (15.53): with g(ξ)=|∂f/∂x| and X(ξ)=x(ξ,t), d/dξ(g(ξ) X'(ξ))=0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.53"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Represent the metric derivative |∂f/∂x| along the grid by g and the grid map by X, then define the balance condition (15.53) as a derivative equality.",
+        "steps": [
+          {
+            "previousExpression": "g(ξ)=|∂f/∂x| evaluated on the grid and X(ξ)=x(ξ,t)",
+            "resultExpression": "gfd15_balance53 g X ξ ↔ deriv (fun η => g η * deriv X η) ξ = 0",
+            "operation": "Define the continuous equidistribution balance predicate.",
+            "explanation": "Definitional equivalence; it does not prove existence or regularity of a grid satisfying it.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_balance53"
+            ],
+            "sourceRefs": [
+              "15.53"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivative here uses univariate ξ; the actual partial derivatives are represented by g and X rather than formalized as a two-variable chain rule."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "continuous_equidistribution_balance_definition_15_53",
+        "imports": [],
+        "definitionsCode": "def gfd15_balance53 (g X : ℝ → ℝ) (ξ : ℝ) : Prop :=\n  deriv (fun η => g η * deriv X η) ξ = 0",
+        "declarationCode": "theorem continuous_equidistribution_balance_definition_15_53\n    (g X : ℝ → ℝ) (ξ : ℝ) :\n    gfd15_balance53 g X ξ ↔\n      deriv (fun η => g η * deriv X η) ξ = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "g",
+          "X",
+          "ξ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem continuous_equidistribution_balance_definition_15_53",
+            "description": "Continuous equidistribution balance condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance condition using univariate g(ξ)=|∂f/∂x| and X(ξ)=x(ξ,t). It does not prove the multivariable chain rule, existence, or regularity of a solution."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.54",
       "title": "Definition of the discrete midpoint equidistribution balance",
       "summary": "Definitional Lean predicate for (15.54): the weighted left and right mesh intervals balance with metric gradients gR and gL.",
