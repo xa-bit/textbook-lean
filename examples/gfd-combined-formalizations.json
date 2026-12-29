@@ -2241,6 +2241,163 @@
       }
     },
     {
+      "equationNumber": "15.5",
+      "title": "Margules relation from an explicitly declared finite-difference discretization",
+      "summary": "Conditional Lean proof of (15.5). We explicitly assume the source's discretization of (15.3) in terms of finite differences Δv, Δz, Δρ, Δx, and turn it into the Margules interface-slope relation. The discretization is a modelling/approximation assumption, not a consequence of (15.3) alone.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "15.3",
+        "15.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "explicit_finite_difference_15_5",
+          "statement": "(v1-v2)/Δz = -g/(ρ0 f) · (ρ2-ρ1)/Δx",
+          "explanation": "This is the explicit finite-difference discretization of thermal wind (15.3) that the source announces with 'Relation (15.3) can be discretized into'. It is an additional approximation hypothesis; it is not derived here from the continuous equation.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdiscrete",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.3",
+          "equations": [
+            "15.5"
+          ]
+        },
+        {
+          "key": "nonzero_f_15_5",
+          "statement": "f != 0",
+          "explanation": "f is in the denominator of the thermal-wind coefficient.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.5",
+          "equations": [
+            "15.5"
+          ]
+        },
+        {
+          "key": "nonzero_rho0_15_5",
+          "statement": "rho0 != 0",
+          "explanation": "rho0 is in the denominator of the thermal-wind coefficient.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.5",
+          "equations": [
+            "15.5"
+          ]
+        },
+        {
+          "key": "nonzero_dz_15_5",
+          "statement": "Δz != 0",
+          "explanation": "Nonzero layer thickness difference lets us multiply the finite-difference quotient by Δz.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdz",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.5",
+          "equations": [
+            "15.5"
+          ]
+        },
+        {
+          "key": "nonzero_dx_15_5",
+          "statement": "Δx != 0",
+          "explanation": "Nonzero horizontal separation lets us form the interface slope Δz/Δx.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.5",
+          "equations": [
+            "15.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "With Δv=v1−v2 and Δρ=ρ2−ρ1 and the explicitly assumed finite-difference approximation of (15.3), multiply (Δv)/Δz = −g/(ρ0 f)·(Δρ)/Δx by Δz to obtain the Margules relation.",
+        "steps": [
+          {
+            "previousExpression": "(v1-v2)/Δz = -g/(ρ0 f)·(ρ2-rho1)/Δx",
+            "resultExpression": "v1-v2 = -g/(rho0 f)·(rho2-rho1)·(Δz/Δx)",
+            "operation": "Multiply both sides by Δz and rearrange the finite-difference quotients.",
+            "explanation": "The source calls this a discretization, not an exact identity. The finite-difference preview assumption is explicit and is the only approximation step.",
+            "validity": "Kernel-checked conditional algebra in Lean from the explicit discretization premise.",
+            "assumptionKeys": [
+              "explicit_finite_difference_15_5",
+              "nonzero_f_15_5",
+              "nonzero_rho0_15_5",
+              "nonzero_dz_15_5",
+              "nonzero_dx_15_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.3",
+              "15.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The equivalence between a finite difference and the continuous derivative is not proved; an explicit discrete model is assumed."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "margules_relation_15_5",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem margules_relation_15_5\n    (v1 v2 rho1 rho2 dz dx f rho0 g : ℝ)\n    (hf : f ≠ 0) (hrho0 : rho0 ≠ 0) (hdz : dz ≠ 0) (hdx : dx ≠ 0)\n    (hdiscrete : (v1 - v2) / dz = -g / (rho0 * f) * ((rho2 - rho1) / dx)) :\n    v1 - v2 = -g / (rho0 * f) * (rho2 - rho1) * (dz / dx) := by\n  have h := congrArg (fun y => y * dz) hdiscrete\n  rw [div_mul_cancel₀ _ hdz] at h\n  field_simp [hf, hrho0, hdx, hdz] at h ⊢\n  linarith",
+        "additionalAssumptionKeys": [
+          "nonzero_f_15_5",
+          "nonzero_rho0_15_5",
+          "nonzero_dz_15_5",
+          "nonzero_dx_15_5"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v1",
+          "v2",
+          "rho1",
+          "rho2",
+          "dz",
+          "dx",
+          "f",
+          "rho0",
+          "g",
+          "hf",
+          "hrho0",
+          "hdz",
+          "hdx",
+          "hdiscrete"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem margules_relation_15_5",
+            "description": "Discrete Margules relation from an explicit approximation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The finite-difference discretization hdiscrete is an explicit approximation assumption. The theorem proves the algebraic Margules form from that discrete premise; it does not prove that the discrete approximation is consistent with the continuous thermal-wind equation."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.57",
       "title": "Definition of the pseudo-time grid-relocation coefficient α",
       "summary": "Definitional Lean theorem for (15.57): define α = L/(T F), with nonzero time-scale T and gradient-scale F to keep the source quotient on its ordinary domain.",
