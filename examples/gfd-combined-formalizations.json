@@ -2691,6 +2691,89 @@
       }
     },
     {
+      "equationNumber": "15.48",
+      "title": "Definition of the Ekman displacement x_EK",
+      "summary": "Definitional Lean theorem for (15.48): the Ekman displacement is x_EK=I/f.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.48"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_coriolis_15_48",
+          "statement": "f != 0",
+          "explanation": "The expression I/f requires a nonzero Coriolis parameter.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hf",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.48",
+          "equations": [
+            "15.48"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Define the Ekman displacement x_EK from the wind impulse I and Coriolis parameter f.",
+        "steps": [
+          {
+            "previousExpression": "wind impulse I, Coriolis parameter f",
+            "resultExpression": "gfd15_xEK48 I f = I / f",
+            "operation": "Record the Ekman-displacement relation (15.48).",
+            "explanation": "Definitional identity for the expression; it does not separately prove the impulse balance or the decomposition x_EK=x+R.",
+            "validity": "Kernel-checked by rfl after the definition; f≠0 is explicit.",
+            "assumptionKeys": [
+              "nonzero_coriolis_15_48"
+            ],
+            "definitionsUsed": [
+              "gfd15_xEK48"
+            ],
+            "sourceRefs": [
+              "15.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from the impulse balance is not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ekman_displacement_15_48",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_xEK48 (I f : ℝ) : ℝ := I / f",
+        "declarationCode": "theorem ekman_displacement_15_48 (I f : ℝ) (hf : f ≠ 0) :\n    gfd15_xEK48 I f = I / f := by\n  have _ := hf\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_coriolis_15_48"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "I",
+          "f",
+          "hf"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem ekman_displacement_15_48",
+            "description": "Ekman displacement relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This records only x_EK=I/f with f≠0; it does not prove the impulse balance or the relation x=x_EK+R."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.5",
       "title": "Margules relation from an explicitly declared finite-difference discretization",
       "summary": "Conditional Lean proof of (15.5). We explicitly assume the source's discretization of (15.3) in terms of finite differences Δv, Δz, Δρ, Δx, and turn it into the Margules interface-slope relation. The discretization is a modelling/approximation assumption, not a consequence of (15.3) alone.",
