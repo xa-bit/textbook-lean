@@ -631,7 +631,7 @@ A headless-Chrome smoke check against the chapter-15 page verified: 96 formula i
 
 The UI walkthrough also exposed a **stale-data issue in the original chapter-2 sample**: that snapshot's `chapters`/`sections` rows had been created before the level-2 chapter-heading parser fix. As a result chapter 15 had no chapter row (its `15.*` sections were attached to chapter 13), and 17 owned the old 16 group. The source parser and a regression test were already fixed; the old workspace had simply not been re-indexed. The chapter/section index was rebuilt from the corrected parser for the old workspace and its committed snapshot (22 chapters, 159 sections). Selected sections, equations, candidates, derivations, Lean declarations and verification records were not changed (old sample still has 41 equations, 55 candidate edges and 36 kernel-verified targets). Both book pages now list chapters 13, 14, 15, 16 and 17 with the correct section groups; screenshot `samples/gfd/screenshots/book-chapters-fixed-zh.png`. This old sample still marks 14–15 as outside its chapter-2/3 selection; the full chapter-15/16 content is available only in `samples/gfd-ch15-16/workspace`.
 
-Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle 654.39 kB, 500 ms), and `lake build` (18645 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
+Final verification: `npm test` **35 passed** (26 unit + 9 real-Lean mini e2e); `npm run typecheck`, `npm run build` (main bundle 654.39 kB, 500 ms), and `lake build` (18649 jobs) pass. The added unit test is the level-2 `Chapter` heading regression.
 
 ## 19. Default `npm start` workspace: combined chapters 2/3 and 15–16
 
