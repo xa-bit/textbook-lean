@@ -3699,6 +3699,101 @@
       }
     },
     {
+      "equationNumber": "15.84",
+      "title": "Final C-independent sufficient bounds for the limiter",
+      "summary": "Lean proof of (15.84): from the uniform bounds Φ≤2/(1−C) and Φ/r≤2/C required for every C∈(0,1), choose worst-case Courant numbers to deduce Φ≤2 and Φ/r≤2.",
+      "category": "mathematical_theorem",
+      "sourceEquationNumbers": [
+        "15.83",
+        "15.84"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_phi_bound_15_83",
+          "statement": "∀ C, 0 < C < 1 → Φ ≤ 2/(1−C)",
+          "explanation": "The first uniform bound from (15.83).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h81",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.83",
+          "equations": [
+            "15.84"
+          ]
+        },
+        {
+          "key": "uniform_ratio_bound_15_83",
+          "statement": "∀ C, 0 < C < 1 → Φ/r ≤ 2/C",
+          "explanation": "The second uniform bound from (15.83); Q denotes Φ(ri)/r.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h82",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.83",
+          "equations": [
+            "15.84"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "If Φ>2, take C=(1−2/Φ)/2 in the first uniform bound to contradict it; if Q=Φ/r>2, take C=(1+2/Q)/2 in the second uniform bound.",
+        "steps": [
+          {
+            "previousExpression": "Φ≤2/(1−C) and Q≤2/C for all C∈(0,1)",
+            "resultExpression": "Φ≤2 and Q≤2",
+            "operation": "Choose C values approaching the worst endpoints and derive a contradiction from Φ>2 or Q>2.",
+            "explanation": "This proves the final C-independent sufficient conditions as a closure consequence of the uniform bounds (15.83).",
+            "validity": "Kernel-checked inequalities in Lean.",
+            "assumptionKeys": [
+              "uniform_phi_bound_15_83",
+              "uniform_ratio_bound_15_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.83",
+              "15.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "final_tvd_limiter_bounds_15_84",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem final_tvd_limiter_bounds_15_84 (phi Q : ℝ)\n    (h81 : ∀ C, 0 < C → C < 1 → phi ≤ 2 / (1 - C))\n    (h82 : ∀ C, 0 < C → C < 1 → Q ≤ 2 / C) :\n    phi ≤ 2 ∧ Q ≤ 2 := by\n  constructor\n  · by_contra h\n    have hphi : 2 < phi := lt_of_not_ge h\n    have hpos : 0 < phi := by linarith\n    let C := (1 - 2 / phi) / 2\n    have hC0 : 0 < C := by\n      dsimp [C]\n      have h2 : 2 / phi < 1 := (div_lt_one hpos).2 hphi\n      linarith\n    have hC1 : C < 1 := by\n      dsimp [C]\n      have hx : 0 < 2 / phi := by positivity\n      linarith\n    have hb := h81 C hC0 hC1\n    have hden : 1 - C = (phi + 2) / (2 * phi) := by\n      dsimp [C]; field_simp [hpos.ne']; ring\n    rw [hden] at hb\n    field_simp [hpos.ne'] at hb\n    nlinarith\n  · by_contra h\n    have hQ : 2 < Q := lt_of_not_ge h\n    have hpos : 0 < Q := by linarith\n    let C := (1 + 2 / Q) / 2\n    have hC0 : 0 < C := by\n      dsimp [C]; field_simp [hpos.ne']; nlinarith\n    have hC1 : C < 1 := by\n      dsimp [C]; field_simp [hpos.ne']; nlinarith\n    have hb := h82 C hC0 hC1\n    have hden : C = (Q + 2) / (2 * Q) := by\n      dsimp [C]; field_simp [hpos.ne']\n    rw [hden] at hb\n    field_simp [hpos.ne'] at hb\n    nlinarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "phi",
+          "Q",
+          "h81",
+          "h82"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem final_tvd_limiter_bounds_15_84",
+            "description": "C-independent limiter bounds"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Q is the ratio Φ(r)/r. The theorem derives the final sufficient bounds from the assumption that the earlier uniform bounds (15.83) hold for every C∈(0,1). It does not prove that a particular limiter function satisfies (15.83)."
+        ]
+      }
+    },
+    {
       "equationNumber": "16.1",
       "title": "Temporal Rossby number definition",
       "summary": "Definitional Lean check of (16.1) using the RHS written in the textbook.",
