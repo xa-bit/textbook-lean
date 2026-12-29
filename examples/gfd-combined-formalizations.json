@@ -3759,6 +3759,90 @@
       }
     },
     {
+      "equationNumber": "15.62",
+      "title": "Inverse moving-coordinate derivative relations",
+      "summary": "Definitional Lean theorem for (15.62): with ξ=ξ(x,t), ∂ξ/∂t=−(∂x/∂t)/(∂x/∂ξ) and ∂ξ/∂x=1/(∂x/∂ξ).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.62"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_coordinate_jacobian_15_62",
+          "statement": "∂x/∂ξ != 0",
+          "explanation": "The inverse-coordinate formulas divide by the coordinate Jacobian ∂x/∂ξ.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hxi",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.62",
+          "equations": [
+            "15.62"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Take x_t and x_ξ as real partial derivatives and record the two inverse-coordinate formulas of (15.62).",
+        "steps": [
+          {
+            "previousExpression": "∂x/∂t=xt and ∂x/∂ξ=xξ with xξ≠0",
+            "resultExpression": "gfd15_xit62 xt xξ = -xt/xξ; gfd15_xix62 xt xξ = 1/xξ",
+            "operation": "Define the two inverse partial derivatives by the displayed formulas.",
+            "explanation": "Definitional identities; the multivariable inverse-function chain rule from which they arise is not formalized here.",
+            "validity": "Kernel-checked by rfl after the definitions with xξ≠0.",
+            "assumptionKeys": [
+              "nonzero_coordinate_jacobian_15_62"
+            ],
+            "definitionsUsed": [
+              "gfd15_xit62",
+              "gfd15_xix62"
+            ],
+            "sourceRefs": [
+              "15.62"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The actual multivariable inverse-function chain rule is not formalized; only the displayed real-variable formulas are recorded."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_coordinate_inverse_derivatives_15_62",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_xit62 (xt xξ : ℝ) : ℝ := -xt / xξ\nnoncomputable def gfd15_xix62 (xξ : ℝ) : ℝ := 1 / xξ",
+        "declarationCode": "theorem moving_coordinate_inverse_derivatives_15_62 (xt xξ : ℝ) (hxi : xξ ≠ 0) :\n    gfd15_xit62 xt xξ = -xt / xξ ∧\n      gfd15_xix62 xξ = 1 / xξ := by\n  have _ := hxi\n  constructor <;> rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_coordinate_jacobian_15_62"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xt",
+          "xξ",
+          "hxi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_coordinate_inverse_derivatives_15_62",
+            "description": "Inverse moving-coordinate derivative formulas"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Only the inverse-coordinate algebraic formulas are recorded with xξ≠0. The multivariable inverse-function chain rule is not proved."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.7",
       "title": "Reduced-gravity meridional momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.7): specialize (12.19b) to y-independent v and h; both ∂v/∂y and ∂h/∂y vanish, leaving (15.7).",
