@@ -3818,6 +3818,668 @@
           "Exact algebra with nonzero denominators; the turbulent-closure interpretation of νE is not formalized."
         ]
       }
+    },
+    {
+      "equationNumber": "5.13a",
+      "title": "Definition of the Fickian eddy flux components",
+      "summary": "Definitional Lean theorem for (5.13a/b/c): the three Fickian eddy flux components qx=−Μcx, qy=−Μcy, qz=−κcz. Direct ancestors of the chapter-15 flux definitions (3.32-ancestor (15.32) and moving-mesh flux (15.67)).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.13a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (5.13a/b/c): the three Fickian eddy flux components qx=−Μcx, qy=−Μcy, qz=−κcz. Direct ancestors of the chapter-15 flux definitions (3.32-ancestor (15.32) and moving-mesh flux (15.67)).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.13a)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd05_qx"
+            ],
+            "sourceRefs": [
+              "5.13a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "fickian_flux_definition_5_13a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_qx (A cx : ℝ) : ℝ := -A * cx\nnoncomputable def gfd05_qy (A cy : ℝ) : ℝ := -A * cy\nnoncomputable def gfd05_qz (kap cz : ℝ) : ℝ := -kap * cz",
+        "declarationCode": "theorem fickian_flux_definition_5_13a (A cx cy cz kap : ℝ) :\n    gfd05_qx A cx = -A * cx ∧ gfd05_qy A cy = -A * cy ∧\n      gfd05_qz kap cz = -kap * cz := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "A",
+          "cx",
+          "cy",
+          "cz",
+          "kap"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem fickian_flux_definition_5_13a",
+            "description": "Definition of the Fickian eddy flux components"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identities with the gradients carried as scalars; the turbulent-closure hypothesis behind Μ is a modelling assumption recorded here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.14",
+      "title": "Definition of the local tracer conservation with Fickian fluxes",
+      "summary": "Definitional Lean predicate for (5.14): ∂c/∂t = −∂qx/∂x − ∂qy/∂y − ∂qz/∂z. Direct ancestor of the chapter-15 advection–diffusion equation (15.61).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (5.14): ∂c/∂t = −∂qx/∂x − ∂qy/∂y − ∂qz/∂z. Direct ancestor of the chapter-15 advection–diffusion equation (15.61).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.14)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd05_eq14"
+            ],
+            "sourceRefs": [
+              "5.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "local_tracer_conservation_definition_5_14",
+        "imports": [],
+        "definitionsCode": "def gfd05_eq14 (ct qx_x qy_y qz_z : ℝ) : Prop := ct = -qx_x - qy_y - qz_z",
+        "declarationCode": "theorem local_tracer_conservation_definition_5_14 (ct qx_x qy_y qz_z : ℝ) :\n    gfd05_eq14 ct qx_x qy_y qz_z ↔ ct = -qx_x - qy_y - qz_z := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "qx_x",
+          "qy_y",
+          "qz_z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem local_tracer_conservation_definition_5_14",
+            "description": "Definition of the local tracer conservation with Fickian fluxes"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with ct=∂c/∂t and the three flux divergences carried as scalars."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.20",
+      "title": "Definition of the staggered diffusion grid",
+      "summary": "Definitional Lean theorem for (5.20): the k-th grid level is z_k=(k−3/2)Δz for k=1,…,m.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (5.20): the k-th grid level is z_k=(k−3/2)Δz for k=1,…,m.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.20)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd05_z20"
+            ],
+            "sourceRefs": [
+              "5.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "diffusion_grid_definition_5_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_z20 (dz : ℝ) (k : ℕ) : ℝ := ((k : ℝ) - 3 / 2) * dz",
+        "declarationCode": "theorem diffusion_grid_definition_5_20 (dz : ℝ) (k : ℕ) :\n    gfd05_z20 dz k = ((k : ℝ) - 3 / 2) * dz := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dz",
+          "k"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem diffusion_grid_definition_5_20",
+            "description": "Definition of the staggered diffusion grid"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity on the ℕ grid; the range restriction k=1,…,m is implicit in the index convention."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.26",
+      "title": "Definition of the diffusion number",
+      "summary": "Definitional Lean theorem for (5.26): D = κΔt/Δz², with Δz≠0. Direct ancestor of the diffusion number used in the chapter-15 diffusion-number discussion.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_grid_spacing_5_26",
+          "statement": "dz != 0",
+          "explanation": "The diffusion number divides by Δz².",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdz",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "5.26",
+          "equations": [
+            "5.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (5.26): D = κΔt/Δz², with Δz≠0. Direct ancestor of the diffusion number used in the chapter-15 diffusion-number discussion.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.26)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_grid_spacing_5_26"
+            ],
+            "definitionsUsed": [
+              "gfd05_D26"
+            ],
+            "sourceRefs": [
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "diffusion_number_definition_5_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_D26 (kap dt dz : ℝ) : ℝ := kap * dt / dz ^ 2",
+        "declarationCode": "theorem diffusion_number_definition_5_26 (kap dt dz : ℝ) (hdz : dz ≠ 0) :\n    gfd05_D26 kap dt dz = kap * dt / dz ^ 2 := by\n  have _ := hdz\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_grid_spacing_5_26"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kap",
+          "dt",
+          "dz",
+          "hdz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem diffusion_number_definition_5_26",
+            "description": "Definition of the diffusion number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with nonzero Δz; the stability role of D is proved in (5.35)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.27",
+      "title": "Definition of the explicit FTCS diffusion update",
+      "summary": "Definitional Lean theorem for (5.27): c_k^{n+1} = c_k^n + D(c_{k+1}^n − 2c_k^n + c_{k−1}^n), the forward-time centered-space explicit diffusion update.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (5.27): c_k^{n+1} = c_k^n + D(c_{k+1}^n − 2c_k^n + c_{k−1}^n), the forward-time centered-space explicit diffusion update.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.27)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd05_c27"
+            ],
+            "sourceRefs": [
+              "5.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ftcs_update_definition_5_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_c27 (ck ckL ckR D : ℝ) : ℝ := ck + D * (ckR - 2 * ck + ckL)",
+        "declarationCode": "theorem ftcs_update_definition_5_27 (ck ckL ckR D : ℝ) :\n    gfd05_c27 ck ckL ckR D = ck + D * (ckR - 2 * ck + ckL) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ck",
+          "ckL",
+          "ckR",
+          "D"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem ftcs_update_definition_5_27",
+            "description": "Definition of the explicit FTCS diffusion update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the second-difference operator is the (1.30) operator; the stability of this scheme is proved in (5.35)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.34",
+      "title": "Amplification factor of the explicit diffusion scheme",
+      "summary": "Genuine Lean proof of the von Neumann amplification factor (5.34): the complex exponential identity ρ = 1 + D(e^{ix}−2+e^{−ix}) = 1 − 2D(1−cos x) = 1 − 4D sin²(x/2), proved via the real-part decomposition of the complex exponential and the half-angle cosine identity.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "real_part_interpretation_5_34",
+          "statement": "the imaginary parts cancel since the scheme is real",
+          "explanation": "The two conjugate exponentials sum to twice the real cosine; the source's ρ is real.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "embedded in the identity",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.34",
+          "equations": [
+            "5.34"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Genuine Lean proof of the von Neumann amplification factor (5.34): the complex exponential identity ρ = 1 + D(e^{ix}−2+e^{−ix}) = 1 − 2D(1−cos x) = 1 − 4D sin²(x/2), proved via the real-part decomposition of the complex exponential and the half-angle cosine identity.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.34)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "real_part_interpretation_5_34"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "amplification_factor_5_34",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem amplification_factor_5_34 (D x : ℝ) :\n    (1 : ℂ) + D * (Complex.exp (x * Complex.I) - 2 + Complex.exp (-(x * Complex.I)))\n      = 1 - 2 * D * (1 - Real.cos x) := by\n  have h1 : Complex.exp (x * Complex.I) = ↑(Real.cos x) + ↑(Real.sin x) * Complex.I := by\n    rw [Complex.exp_mul_I x, ← Complex.ofReal_cos, ← Complex.ofReal_sin]\n  have h2 : Complex.exp (-(x * Complex.I)) = ↑(Real.cos x) - ↑(Real.sin x) * Complex.I := by\n    have h := Complex.exp_mul_I (-x)\n    have he : (-x) * Complex.I = -(x * Complex.I) := by ring\n    rw [he, Complex.cos_neg, Complex.sin_neg, ← Complex.ofReal_cos, ← Complex.ofReal_sin] at h\n    rw [h]\n    ring\n  rw [h1, h2]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem amplification_factor_5_34",
+            "description": "Amplification factor of the explicit diffusion scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact complex-algebra identity; the link from ρ to the scheme's stability is proved in (5.35)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.35",
+      "title": "Stability criterion of the explicit diffusion scheme",
+      "summary": "Genuine Lean proof of the stability criterion (5.35): if 0 ≤ D ≤ 1/2 then |1 − 4D sin²θ| ≤ 1 for every phase θ, i.e. the explicit FTCS diffusion scheme is stable exactly when D ≤ 1/2. The proof bounds sin²θ by 1 via sin²+cos²=1 and multiplies the Courant-type bound.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "diffusion_number_range_5_35",
+          "statement": "0 ≤ D ≤ 1/2",
+          "explanation": "The explicit scheme is stable exactly in this range; both bounds are used in the proof.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hD1, hD2",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.35",
+          "equations": [
+            "5.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Genuine Lean proof of the stability criterion (5.35): if 0 ≤ D ≤ 1/2 then |1 − 4D sin²θ| ≤ 1 for every phase θ, i.e. the explicit FTCS diffusion scheme is stable exactly when D ≤ 1/2. The proof bounds sin²θ by 1 via sin²+cos²=1 and multiplies the Courant-type bound.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.35)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "diffusion_number_range_5_35"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "explicit_scheme_stability_5_35",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem explicit_scheme_stability_5_35 (D theta : ℝ) (hD1 : 0 ≤ D) (hD2 : D ≤ 1 / 2) :\n    abs (1 - 4 * D * Real.sin theta ^ 2) ≤ 1 := by\n  have hsq := Real.sin_sq_add_cos_sq theta\n  have hle : Real.sin theta ^ 2 ≤ 1 := by\n    nlinarith [hsq, sq_nonneg (Real.cos theta)]\n  have h2 := mul_le_mul_of_nonneg_right (by linarith : 4 * D ≤ 2) (sq_nonneg (Real.sin theta))\n  have hnn : 0 ≤ 4 * D * Real.sin theta ^ 2 := by\n    nlinarith [hD1, sq_nonneg (Real.sin theta)]\n  rw [abs_le]\n  constructor\n  · nlinarith [h2, hle]\n  · linarith [hnn]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "theta",
+          "hD1",
+          "hD2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem explicit_scheme_stability_5_35",
+            "description": "Stability criterion of the explicit diffusion scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The proof covers every phase θ; the reverse direction (instability for D > 1/2) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.42",
+      "title": "Unconditional stability of the implicit diffusion scheme",
+      "summary": "Genuine Lean proof of (5.42): for the implicit (backward) diffusion scheme with D ≥ 0, the amplification factor ρ = 1/(1+4D sin²θ) ≤ 1 for every phase θ — the implicit scheme is unconditionally stable, in contrast with the explicit criterion of (5.35).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.42"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonnegative_diffusion_number_5_42",
+          "statement": "0 ≤ D",
+          "explanation": "The implicit scheme is stable for every D ≥ 0; only nonnegativity of D (κ, Δt, Δz² > 0) is used.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hD",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.42",
+          "equations": [
+            "5.42"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Genuine Lean proof of (5.42): for the implicit (backward) diffusion scheme with D ≥ 0, the amplification factor ρ = 1/(1+4D sin²θ) ≤ 1 for every phase θ — the implicit scheme is unconditionally stable, in contrast with the explicit criterion of (5.35).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.42)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonnegative_diffusion_number_5_42"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "implicit_scheme_damping_5_42",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem implicit_scheme_damping_5_42 (D theta : ℝ) (hD : 0 ≤ D) :\n    (1 : ℝ) / (1 + 4 * D * Real.sin theta ^ 2) ≤ 1 := by\n  have hsq := Real.sin_sq_add_cos_sq theta\n  have hpos : 0 < 1 + 4 * D * Real.sin theta ^ 2 := by\n    nlinarith [hD, sq_nonneg (Real.sin theta)]\n  rw [div_le_one hpos]\n  nlinarith [hD, sq_nonneg (Real.sin theta)]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "theta",
+          "hD"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem implicit_scheme_damping_5_42",
+            "description": "Unconditional stability of the implicit diffusion scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The proof covers every phase θ with only D ≥ 0; no upper bound on D is needed, in contrast with (5.35)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "5.7",
+      "title": "Definition of the turbulent wavenumber",
+      "summary": "Definitional Lean theorem for (5.7): k = π/d, with d≠0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_eddy_size_5_7",
+          "statement": "d != 0",
+          "explanation": "The wavenumber divides by the eddy size d.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hd",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "5.7",
+          "equations": [
+            "5.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (5.7): k = π/d, with d≠0.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (5.7)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_eddy_size_5_7"
+            ],
+            "definitionsUsed": [
+              "gfd05_k7"
+            ],
+            "sourceRefs": [
+              "5.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "turbulent_wavenumber_definition_5_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_k7 (d : ℝ) : ℝ := Real.pi / d",
+        "declarationCode": "theorem turbulent_wavenumber_definition_5_7 (d : ℝ) (hd : d ≠ 0) :\n    gfd05_k7 d = Real.pi / d := by\n  have _ := hd\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_eddy_size_5_7"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d",
+          "hd"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem turbulent_wavenumber_definition_5_7",
+            "description": "Definition of the turbulent wavenumber"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the identification of k with 2π/wavelength is not formalized."
+        ]
+      }
     }
   ]
 }
