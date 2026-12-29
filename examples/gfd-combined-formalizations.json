@@ -5314,6 +5314,138 @@
       }
     },
     {
+      "equationNumber": "15.65",
+      "title": "Definition of the local integral conservation balance",
+      "summary": "Definitional Lean predicate for (15.65): ∫_{xa(t)}^{xb(t)} c_t dx + q_b − q_a = 0, with q=uc−A c_x.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.65): ∫_{xa(t)}^{xb(t)} c_t dx + q_b − q_a = 0, with q=uc−A c_x.",
+        "steps": [
+          {
+            "previousExpression": "the scalar integral/gradient/velocity ingredients listed in the definition",
+            "resultExpression": "the displayed equation (15.65) holds",
+            "operation": "Define the conservation balance predicate.",
+            "explanation": "Definitional identity; no integral theorem, moving-boundary rule, or dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq65"
+            ],
+            "sourceRefs": [
+              "15.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from earlier equations and the required regularity/integrability hypotheses are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "integral_conservation_definition_15_65",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq65 (int_ct qa qb : ℝ) : Prop := int_ct + qb - qa = 0",
+        "declarationCode": "theorem integral_conservation_definition_15_65 (int_ct qa qb : ℝ) :\n    gfd15_eq65 int_ct qa qb ↔ int_ct + qb - qa = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "int_ct",
+          "qa",
+          "qb"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem integral_conservation_definition_15_65",
+            "description": "Definition of the local integral conservation balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance with int_ct=∫_{xa}^{xb} c_t dx and qa,qb being the boundary values of q=uc−A c_x. It does not prove the integral balance from the PDE."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.66",
+      "title": "Definition of the moving-boundary integral balance",
+      "summary": "Definitional Lean predicate for (15.66): d/dt∫c dx + c(xa,t) xa_t − c(xb,t) xb_t + q_b − q_a =0, with scalar abbreviations.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.66"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.66): d/dt∫c dx + c(xa,t) xa_t − c(xb,t) xb_t + q_b − q_a =0, with scalar abbreviations.",
+        "steps": [
+          {
+            "previousExpression": "the scalar integral/gradient/velocity ingredients listed in the definition",
+            "resultExpression": "the displayed equation (15.66) holds",
+            "operation": "Define the conservation balance predicate.",
+            "explanation": "Definitional identity; no integral theorem, moving-boundary rule, or dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq66"
+            ],
+            "sourceRefs": [
+              "15.66"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from earlier equations and the required regularity/integrability hypotheses are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_boundary_integral_balance_definition_15_66",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq66 (int_t ca xat cb xbt qa qb : ℝ) : Prop :=\n  int_t + ca * xat - cb * xbt + qb - qa = 0",
+        "declarationCode": "theorem moving_boundary_integral_balance_definition_15_66\n    (int_t ca xat cb xbt qa qb : ℝ) :\n    gfd15_eq66 int_t ca xat cb xbt qa qb ↔\n      int_t + ca * xat - cb * xbt + qb - qa = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "int_t",
+          "ca",
+          "xat",
+          "cb",
+          "xbt",
+          "qa",
+          "qb"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_boundary_integral_balance_definition_15_66",
+            "description": "Definition of the moving-boundary integral balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the moving-boundary balance with int_t=d/dt∫ c dx, ca=c(xa,t), cb=c(xb,t), xat=xa'(t), xbt=xb'(t), and qa,qb boundary fluxes. It does not prove the Leibniz/transport theorem step."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.67",
       "title": "Definition of the moving-mesh flux q-hat",
       "summary": "Definitional Lean theorem for (15.67): q-hat=(u−x_t)c−A c_x.",
@@ -5376,6 +5508,70 @@
         "physicalModelAssumption": false,
         "limitations": [
           "This only defines q-hat=(u−x_t)c−A c_x; the coordinate transformation from (15.61) is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.68",
+      "title": "Definition of the moving-boundary balance with relative flux",
+      "summary": "Definitional Lean predicate for (15.68): d/dt∫c dx + qhat_b − qhat_a =0, with qhat the moving-mesh flux (15.67).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.68"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (15.68): d/dt∫c dx + qhat_b − qhat_a =0, with qhat the moving-mesh flux (15.67).",
+        "steps": [
+          {
+            "previousExpression": "the scalar integral/gradient/velocity ingredients listed in the definition",
+            "resultExpression": "the displayed equation (15.68) holds",
+            "operation": "Define the conservation balance predicate.",
+            "explanation": "Definitional identity; no integral theorem, moving-boundary rule, or dynamic derivation is asserted.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_eq68"
+            ],
+            "sourceRefs": [
+              "15.68"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from earlier equations and the required regularity/integrability hypotheses are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_boundary_hat_flux_balance_definition_15_68",
+        "imports": [],
+        "definitionsCode": "def gfd15_eq68 (int_t qhata qhatb : ℝ) : Prop := int_t + qhatb - qhata = 0",
+        "declarationCode": "theorem moving_boundary_hat_flux_balance_definition_15_68\n    (int_t qhata qhatb : ℝ) :\n    gfd15_eq68 int_t qhata qhatb ↔ int_t + qhatb - qhata = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "int_t",
+          "qhata",
+          "qhatb"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_boundary_hat_flux_balance_definition_15_68",
+            "description": "Definition of the moving-boundary balance with relative flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the balance with int_t=d/dt∫ c dx and qhat_a,qhat_b the moving-mesh fluxes of (15.67). It does not prove equivalence to (15.66) or the flux transformation."
         ]
       }
     },
