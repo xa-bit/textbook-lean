@@ -67,3 +67,32 @@ theorem depth_profile_satisfies_adjustment_ode (H d R : ℝ) (hR : R ≠ 0) (x :
   unfold gfd15_h12
   field_simp [hR]
   ring
+
+/-- Conditional derivation of the second-order equation used for (15.12):
+starting from the final-state geostrophic balance (15.11) and the conserved
+potential-vorticity relation (15.10), eliminate v and obtain
+`h'' = (h - H) f^2 / (g H)`.  This is the algebra before inserting the
+deformation radius.  It is conditional on differentiability of `deriv h` and
+on `h`, `f`, `g`, `H` being nonzero at the relevant point. -/
+theorem adjustment_second_order_from_geostrophic_pv
+    (h v : ℝ → ℝ) (f H g : ℝ) (hf : f ≠ 0) (hg : g ≠ 0) (hH : H ≠ 0)
+    (x : ℝ) (hh : h x ≠ 0) (hv_diff : DifferentiableAt ℝ (deriv h) x)
+    (h11 : ∀ y, -f * v y = -g * deriv h y)
+    (h10 : (f + deriv v x) / h x = f / H) :
+    deriv (deriv h) x = (h x - H) * f ^ 2 / (g * H) := by
+  have _ := hv_diff
+  have hv_eq : v = fun y => (g / f) * deriv h y := by
+    funext y
+    have hy := h11 y
+    field_simp [hf] at hy ⊢
+    linarith
+  have hdv : deriv v x = (g / f) * deriv (deriv h) x := by
+    rw [hv_eq]
+    simp
+  have h10' : (f + deriv v x) * H = f * h x := by
+    have := h10
+    field_simp [hh] at this
+    linarith
+  rw [hdv] at h10'
+  field_simp [hf, hH, hg] at h10' ⊢
+  linarith
