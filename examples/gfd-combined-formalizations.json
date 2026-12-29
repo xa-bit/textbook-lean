@@ -3030,6 +3030,71 @@
       }
     },
     {
+      "equationNumber": "15.58",
+      "title": "Definition of the moving-mesh equidistribution update",
+      "summary": "Definitional Lean theorem for (15.58): the mesh position is updated by Δt α times the difference of adjacent absolute gradient increments.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.58"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Introduce the current position x and neighbouring function values; define the new position by (15.58).",
+        "steps": [
+          {
+            "previousExpression": "mesh position x, gradients |f_{i+1}−f_i| and |f_i−f_{i−1}|, parameters Δt, α",
+            "resultExpression": "gfd15_x58 x fL f fR dt alpha = x + dt*alpha*(|fR−f|−|f−fL|)",
+            "operation": "Define the moving-mesh update formula.",
+            "explanation": "Definitional identity; it does not prove monotonicity of a mesh or convergence.",
+            "validity": "Kernel-checked by rfl after the definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_x58"
+            ],
+            "sourceRefs": [
+              "15.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_mesh_update_definition_15_58",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_x58 (x fL f fR dt alpha : ℝ) : ℝ :=\n  x + dt * alpha * (|fR - f| - |f - fL|)",
+        "declarationCode": "theorem moving_mesh_update_definition_15_58\n    (x fL f fR dt alpha : ℝ) :\n    gfd15_x58 x fL f fR dt alpha\n      = x + dt * alpha * (|fR - f| - |f - fL|) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "fL",
+          "f",
+          "fR",
+          "dt",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_mesh_update_definition_15_58",
+            "description": "Moving-mesh update formula"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is only the update definition (15.58); no equidistribution, monotonicity, or convergence property is proved."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.6",
       "title": "Reduced-gravity zonal momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.6): take the source equation (12.19a), refrain from varying in y, so v * ∂u/∂y vanishes; the resulting equation is (15.6).",
