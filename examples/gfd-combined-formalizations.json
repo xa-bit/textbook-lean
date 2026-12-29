@@ -2479,6 +2479,342 @@
       }
     },
     {
+      "equationNumber": "15.34",
+      "title": "Definition of the forced cross-shelf velocity u",
+      "summary": "Definitional Lean theorem for (15.34): u=fτ0/(ρ0 H(f²−ω²))[1−exp(−x/Rω)]sinωt.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_forced_frequency_denominator_15_34",
+          "statement": "rho0*H*(f^2−ω^2) != 0",
+          "explanation": "The forced response divides by ρ0H(f²−ω²).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.34",
+          "equations": [
+            "15.34"
+          ]
+        },
+        {
+          "key": "nonzero_frequency_radius_15_34",
+          "statement": "Rω != 0",
+          "explanation": "The exponential uses x/Rω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hR",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.34",
+          "equations": [
+            "15.34"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (15.34): u=fτ0/(ρ0 H(f²−ω²))[1−exp(−x/Rω)]sinωt.",
+        "steps": [
+          {
+            "previousExpression": "the scalar quantities appearing in the displayed formula",
+            "resultExpression": "the displayed (15.34) profile",
+            "operation": "Record the forced-solution formula.",
+            "explanation": "Definitional identity; no proof that it solves the forcing problem is included.",
+            "validity": "Kernel-checked by rfl after the definition with denominator conditions.",
+            "assumptionKeys": [
+              "nonzero_forced_frequency_denominator_15_34",
+              "nonzero_frequency_radius_15_34"
+            ],
+            "definitionsUsed": [
+              "gfd15_u34"
+            ],
+            "sourceRefs": [
+              "15.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from the forced linearized Euler equations and the meaning of Rω are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forced_cross_shelf_velocity_definition_15_34",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_u34 (f tau0 rho0 H omega R x t : ℝ) : ℝ :=\n  f * tau0 / (rho0 * H * (f ^ 2 - omega ^ 2)) *\n    (1 - Real.exp (-x / R)) * Real.sin (omega * t)",
+        "declarationCode": "theorem forced_cross_shelf_velocity_definition_15_34\n    (f tau0 rho0 H omega R x t : ℝ)\n    (hden : rho0 * H * (f ^ 2 - omega ^ 2) ≠ 0) (hR : R ≠ 0) :\n    gfd15_u34 f tau0 rho0 H omega R x t\n      = f * tau0 / (rho0 * H * (f ^ 2 - omega ^ 2)) *\n          (1 - Real.exp (-x / R)) * Real.sin (omega * t) := by\n  have _ := hden\n  have _ := hR\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_forced_frequency_denominator_15_34",
+          "nonzero_frequency_radius_15_34"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "tau0",
+          "rho0",
+          "H",
+          "omega",
+          "R",
+          "x",
+          "t",
+          "hden",
+          "hR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forced_cross_shelf_velocity_definition_15_34",
+            "description": "Definition of the forced cross-shelf velocity u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only records the displayed formula (15.34) with denominator conditions; it does not prove that it solves the forced system."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.35",
+      "title": "Definition of the forced alongshore velocity v",
+      "summary": "Definitional Lean theorem for (15.35): v=ωτ0/(ρ0 H(f²−ω²))[1−(f²/ω²)exp(−x/Rω)]cosωt.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_forced_frequency_denominator_15_35",
+          "statement": "rho0*H*(f^2−ω^2) != 0",
+          "explanation": "The forced response divides by ρ0H(f²−ω²).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.35",
+          "equations": [
+            "15.35"
+          ]
+        },
+        {
+          "key": "nonzero_frequency_15_35",
+          "statement": "omega != 0",
+          "explanation": "The expression contains f²/ω².",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "homega",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.35",
+          "equations": [
+            "15.35"
+          ]
+        },
+        {
+          "key": "nonzero_frequency_radius_15_35",
+          "statement": "Rω != 0",
+          "explanation": "The exponential uses x/Rω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hR",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.35",
+          "equations": [
+            "15.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (15.35): v=ωτ0/(ρ0 H(f²−ω²))[1−(f²/ω²)exp(−x/Rω)]cosωt.",
+        "steps": [
+          {
+            "previousExpression": "the scalar quantities appearing in the displayed formula",
+            "resultExpression": "the displayed (15.35) profile",
+            "operation": "Record the forced-solution formula.",
+            "explanation": "Definitional identity; no proof that it solves the forcing problem is included.",
+            "validity": "Kernel-checked by rfl after the definition with denominator conditions.",
+            "assumptionKeys": [
+              "nonzero_forced_frequency_denominator_15_35",
+              "nonzero_frequency_15_35",
+              "nonzero_frequency_radius_15_35"
+            ],
+            "definitionsUsed": [
+              "gfd15_v35"
+            ],
+            "sourceRefs": [
+              "15.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from the forced linearized Euler equations and the meaning of Rω are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forced_alongshore_velocity_definition_15_35",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_v35 (f tau0 rho0 H omega R x t : ℝ) : ℝ :=\n  omega * tau0 / (rho0 * H * (f ^ 2 - omega ^ 2)) *\n    (1 - f ^ 2 / omega ^ 2 * Real.exp (-x / R)) *\n      Real.cos (omega * t)",
+        "declarationCode": "theorem forced_alongshore_velocity_definition_15_35\n    (f tau0 rho0 H omega R x t : ℝ)\n    (hden : rho0 * H * (f ^ 2 - omega ^ 2) ≠ 0)\n    (homega : omega ≠ 0) (hR : R ≠ 0) :\n    gfd15_v35 f tau0 rho0 H omega R x t\n      = omega * tau0 / (rho0 * H * (f ^ 2 - omega ^ 2)) *\n          (1 - f ^ 2 / omega ^ 2 * Real.exp (-x / R)) *\n            Real.cos (omega * t) := by\n  have _ := hden\n  have _ := homega\n  have _ := hR\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_forced_frequency_denominator_15_35",
+          "nonzero_frequency_15_35",
+          "nonzero_frequency_radius_15_35"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "tau0",
+          "rho0",
+          "H",
+          "omega",
+          "R",
+          "x",
+          "t",
+          "hden",
+          "homega",
+          "hR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forced_alongshore_velocity_definition_15_35",
+            "description": "Definition of the forced alongshore velocity v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only records the displayed formula (15.35) with denominator conditions; it does not prove that it solves the forced system."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.36",
+      "title": "Definition of the forced interface displacement a",
+      "summary": "Definitional Lean theorem for (15.36): a=−fRωτ0/(ρ0g'Hω)exp(−x/Rω)cosωt.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_forced_displacement_denominator_15_36",
+          "statement": "rho0*g'*H*ω != 0",
+          "explanation": "The displacement divides by ρ0g'Hω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hden",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.36",
+          "equations": [
+            "15.36"
+          ]
+        },
+        {
+          "key": "nonzero_frequency_radius_15_36",
+          "statement": "Rω != 0",
+          "explanation": "The exponential uses x/Rω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hR",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.36",
+          "equations": [
+            "15.36"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (15.36): a=−fRωτ0/(ρ0g'Hω)exp(−x/Rω)cosωt.",
+        "steps": [
+          {
+            "previousExpression": "the scalar quantities appearing in the displayed formula",
+            "resultExpression": "the displayed (15.36) profile",
+            "operation": "Record the forced-solution formula.",
+            "explanation": "Definitional identity; no proof that it solves the forcing problem is included.",
+            "validity": "Kernel-checked by rfl after the definition with denominator conditions.",
+            "assumptionKeys": [
+              "nonzero_forced_displacement_denominator_15_36",
+              "nonzero_frequency_radius_15_36"
+            ],
+            "definitionsUsed": [
+              "gfd15_a36"
+            ],
+            "sourceRefs": [
+              "15.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from the forced linearized Euler equations and the meaning of Rω are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forced_interface_displacement_definition_15_36",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_a36 (f R tau0 rho0 gp H omega x t : ℝ) : ℝ :=\n  -f * R * tau0 / (rho0 * gp * H * omega) *\n    Real.exp (-x / R) * Real.cos (omega * t)",
+        "declarationCode": "theorem forced_interface_displacement_definition_15_36\n    (f R tau0 rho0 gp H omega x t : ℝ)\n    (hden : rho0 * gp * H * omega ≠ 0) (hR : R ≠ 0) :\n    gfd15_a36 f R tau0 rho0 gp H omega x t\n      = -f * R * tau0 / (rho0 * gp * H * omega) *\n          Real.exp (-x / R) * Real.cos (omega * t) := by\n  have _ := hden\n  have _ := hR\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_forced_displacement_denominator_15_36",
+          "nonzero_frequency_radius_15_36"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "R",
+          "tau0",
+          "rho0",
+          "gp",
+          "H",
+          "omega",
+          "x",
+          "t",
+          "hden",
+          "hR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forced_interface_displacement_definition_15_36",
+            "description": "Definition of the forced interface displacement a"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only records the displayed formula (15.36) with denominator conditions; it does not prove that it solves the forced system."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.37",
       "title": "Definition of the frequency-dependent deformation radius R_omega",
       "summary": "Definitional Lean theorem for (15.37): R_omega = sqrt(g'H/(f^2-omega^2)), with explicit H>0, g'≥0 and f^2>omega^2 domain conditions.",
