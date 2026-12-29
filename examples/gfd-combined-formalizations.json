@@ -3507,6 +3507,198 @@
       }
     },
     {
+      "equationNumber": "15.81",
+      "title": "Worst-case bound on the left limiter coefficient",
+      "summary": "Conditional Lean proof of (15.81): with 0<C<1, set the right ratio to zero in the lower TVD condition of (15.80); solving the linear inequality gives Φ_{i-1/2} ≤ 2/(1-C).",
+      "category": "lemma_or_proposition",
+      "sourceEquationNumbers": [
+        "15.80",
+        "15.81"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "C_between_zero_and_one_15_81",
+          "statement": "0 < C < 1",
+          "explanation": "The Courant number is in (0,1) in the TVD construction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hC0,hC1",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.81",
+          "equations": [
+            "15.81"
+          ]
+        },
+        {
+          "key": "worst_case_tvd_lower_15_81",
+          "statement": "0 ≤ C + C(1-C)/2 · (0 - Φ_{i-1/2})",
+          "explanation": "The lower bound of (15.80) in the worst case Φ_{i+1/2}=0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hTVD",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.80",
+          "equations": [
+            "15.81"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Put the right ratio to zero in the lower half of (15.80), multiply by 2(1−C) and divide by C to obtain the displayed bound.",
+        "steps": [
+          {
+            "previousExpression": "0 ≤ C + C(1-C)/2 (0 - Φ_{i-1/2})",
+            "resultExpression": "Φ_{i-1/2} ≤ 2/(1-C)",
+            "operation": "Solve the linear inequality for Φ_{i-1/2}.",
+            "explanation": "This is the source's worst-case analysis for the right coefficient zero.",
+            "validity": "Kernel-checked conditional algebra in Lean.",
+            "assumptionKeys": [
+              "C_between_zero_and_one_15_81",
+              "worst_case_tvd_lower_15_81"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.80",
+              "15.81"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "tvd_lower_coefficient_bound_15_81",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem tvd_lower_coefficient_bound_15_81 (C phiL : ℝ)\n    (hC0 : 0 < C) (hC1 : C < 1)\n    (hTVD : 0 ≤ C + C * (1 - C) / 2 * (0 - phiL)) :\n    phiL ≤ 2 / (1 - C) := by\n  field_simp [hC1.ne', hC0.ne'] at hTVD ⊢\n  nlinarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "phiL",
+          "hC0",
+          "hC1",
+          "hTVD"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem tvd_lower_coefficient_bound_15_81",
+            "description": "Worst-case bound on Φ_{i-1/2}"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the sufficient worst-case bound, conditional on 0<C<1 and on the lower TVD inequality (15.80) holding when Φ_{i+1/2}=0. It does not claim a given limiter achieves the bound."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.82",
+      "title": "Worst-case bound on the right limiter ratio",
+      "summary": "Conditional Lean proof of (15.82): with 0<C<1, set the left limiter to zero in the upper TVD inequality of (15.80); solving gives Φ_{i+1/2}/r_{i+1/2} ≤ 2/C.",
+      "category": "lemma_or_proposition",
+      "sourceEquationNumbers": [
+        "15.80",
+        "15.82"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "C_between_zero_and_one_15_82",
+          "statement": "0 < C < 1",
+          "explanation": "The Courant number is in (0,1) in the TVD construction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hC0,hC1",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.82",
+          "equations": [
+            "15.82"
+          ]
+        },
+        {
+          "key": "worst_case_tvd_upper_15_82",
+          "statement": "C + C(1-C)/2 · Q ≤ 1, where Q = Φ_{i+1/2}/r_{i+1/2}",
+          "explanation": "The upper bound of (15.80) in the worst case Φ_{i-1/2}=0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hTVD",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.80",
+          "equations": [
+            "15.82"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Put the left limiter to zero in the upper half of (15.80), use a constant Q for Φ_{i+1/2}/r_{i+1/2}, multiply out and solve for Q.",
+        "steps": [
+          {
+            "previousExpression": "C + C(1-C)/2 · Q ≤ 1",
+            "resultExpression": "Q ≤ 2/C",
+            "operation": "Solve the linear inequality for Q.",
+            "explanation": "This is the source's worst-case analysis when the left coefficient is zero.",
+            "validity": "Kernel-checked conditional algebra in Lean.",
+            "assumptionKeys": [
+              "C_between_zero_and_one_15_82",
+              "worst_case_tvd_upper_15_82"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.80",
+              "15.82"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "tvd_upper_coefficient_bound_15_82",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem tvd_upper_coefficient_bound_15_82 (C Q : ℝ)\n    (hC0 : 0 < C) (hC1 : C < 1)\n    (hTVD : C + C * (1 - C) / 2 * Q ≤ 1) :\n    Q ≤ 2 / C := by\n  field_simp [hC0.ne', hC1.ne'] at hTVD ⊢\n  nlinarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "Q",
+          "hC0",
+          "hC1",
+          "hTVD"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem tvd_upper_coefficient_bound_15_82",
+            "description": "Worst-case bound on Φ/r"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves the sufficient worst-case bound for Q=Φ_{i+1/2}/r_{i+1/2}, conditional on 0<C<1 and the upper TVD inequality (15.80) holding when Φ_{i-1/2}=0. It does not claim a given limiter achieves it."
+        ]
+      }
+    },
+    {
       "equationNumber": "16.1",
       "title": "Temporal Rossby number definition",
       "summary": "Definitional Lean check of (16.1) using the RHS written in the textbook.",
