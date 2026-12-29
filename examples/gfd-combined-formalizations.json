@@ -3164,6 +3164,74 @@
       }
     },
     {
+      "equationNumber": "15.59",
+      "title": "Definition of the weighted moving-mesh equidistribution update",
+      "summary": "Definitional Lean theorem for (15.59): the mesh update uses weighted adjacent coordinate differences.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.59"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Introduce centre/neighbour positions and weights, then record the weighted moving-mesh update expression.",
+        "steps": [
+          {
+            "previousExpression": "mesh positions xL,x,xR, interface weights wL,wR, Δt, α",
+            "resultExpression": "gfd15_x59 x xL xR wL wR dt alpha = x + dt*alpha*(wR*(xR−x) − wL*(x−xL))",
+            "operation": "Define the weighted update expression.",
+            "explanation": "Definitional identity; the source's trailing '=0' is not asserted here and no equidistribution theorem is proved.",
+            "validity": "Kernel-checked by rfl after the definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_x59"
+            ],
+            "sourceRefs": [
+              "15.59"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source's trailing '=0' and convergence properties are not asserted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "weighted_moving_mesh_update_expression_15_59",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_x59 (x xL xR wL wR dt alpha : ℝ) : ℝ :=\n  x + dt * alpha * (wR * (xR - x) - wL * (x - xL))",
+        "declarationCode": "theorem weighted_moving_mesh_update_expression_15_59\n    (x xL xR wL wR dt alpha : ℝ) :\n    gfd15_x59 x xL xR wL wR dt alpha\n      = x + dt * alpha * (wR * (xR - x) - wL * (x - xL)) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "xL",
+          "xR",
+          "wL",
+          "wR",
+          "dt",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem weighted_moving_mesh_update_expression_15_59",
+            "description": "Weighted moving-mesh update expression"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Only the weighted update expression is recorded. The source's trailing '=0' is not asserted and no convergence/monotonicity theorem is proved."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.6",
       "title": "Reduced-gravity zonal momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.6): take the source equation (12.19a), refrain from varying in y, so v * ∂u/∂y vanishes; the resulting equation is (15.6).",
