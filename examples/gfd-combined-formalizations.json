@@ -3071,6 +3071,151 @@
       }
     },
     {
+      "equationNumber": "15.73",
+      "title": "Definition of the nonnegative coefficient constraints for the upwind update",
+      "summary": "Definitional Lean predicate for (15.73): the left and right upwind weights are nonnegative and sum to at most one.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.73"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Package the three inequalities 0≤a, 0≤b and a+b≤1 as a predicate on a,b.",
+        "steps": [
+          {
+            "previousExpression": "a,b are the upwind coefficients",
+            "resultExpression": "gfd15_coeff_ok a b ↔ 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ 1",
+            "operation": "Define the coefficient constraints.",
+            "explanation": "Definitional identity; it does not prove that a numerical scheme satisfies the constraints.",
+            "validity": "Kernel-checked by rfl after the predicate definition.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd15_coeff_ok"
+            ],
+            "sourceRefs": [
+              "15.73"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coefficient_constraints_definition_15_73",
+        "imports": [],
+        "definitionsCode": "def gfd15_coeff_ok (a b : ℝ) : Prop := 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ 1",
+        "declarationCode": "theorem coefficient_constraints_definition_15_73 (a b : ℝ) :\n    gfd15_coeff_ok a b ↔ 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ 1 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coefficient_constraints_definition_15_73",
+            "description": "Definition of the upwind coefficient constraints"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the coefficient constraints; it does not prove TVD or that a given scheme chooses such coefficients."
+        ]
+      }
+    },
+    {
+      "equationNumber": "15.74",
+      "title": "Definition of the flux-form finite-volume update",
+      "summary": "Definitional Lean theorem for (15.74): c_new = c − (Δt/Δx)(q_right−q_left).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.74"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_cell_width_15_74",
+          "statement": "dx != 0",
+          "explanation": "The ratio Δt/Δx requires a nonzero cell width in the ordinary real-number interpretation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.74",
+          "equations": [
+            "15.74"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Define the updated cell average from the old value and the difference of right and left interface fluxes.",
+        "steps": [
+          {
+            "previousExpression": "old c, interface fluxes qL and qR, time step dt and cell width dx",
+            "resultExpression": "gfd15_c74 c qL qR dt dx = c - (dt/dx)(qR-qL)",
+            "operation": "Define the flux-form update.",
+            "explanation": "Definitional identity; it does not prove conservation or stability.",
+            "validity": "Kernel-checked by rfl after the definition; dx≠0 is explicit.",
+            "assumptionKeys": [
+              "nonzero_cell_width_15_74"
+            ],
+            "definitionsUsed": [
+              "gfd15_c74"
+            ],
+            "sourceRefs": [
+              "15.74"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "flux_update_definition_15_74",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_c74 (c qL qR dt dx : ℝ) : ℝ := c - (dt / dx) * (qR - qL)",
+        "declarationCode": "theorem flux_update_definition_15_74 (c qL qR dt dx : ℝ) (hdx : dx ≠ 0) :\n    gfd15_c74 c qL qR dt dx = c - (dt / dx) * (qR - qL) := by\n  have _ := hdx\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_cell_width_15_74"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qL",
+          "qR",
+          "dt",
+          "dx",
+          "hdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem flux_update_definition_15_74",
+            "description": "Definition of the flux-form update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This only defines the flux-form update with a nonzero cell width. It does not prove conservation or TVD."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.75",
       "title": "Definition of the limited weighted interface flux",
       "summary": "Definitional Lean theorem for (15.75): the limited interface flux is qL + Φ(qH−qL).",
