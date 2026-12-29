@@ -1206,6 +1206,112 @@
       }
     },
     {
+      "equationNumber": "15.12",
+      "title": "Explicit adjusted-depth profile satisfies the second-order adjustment ODE",
+      "summary": "Lean proof that the explicit profile h=H(1−exp((x−d)/R)) satisfies h''=(h−H)/R² and h(d)=0. This is a conditional verification of the candidate solution, not a proof of uniqueness or of its derivation from (15.10)/(15.11).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.10",
+        "15.11",
+        "15.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_deformation_radius_15_12",
+          "statement": "R != 0",
+          "explanation": "The exponential argument (x−d)/R and the derivatives require a nonzero deformation radius.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hR",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.12",
+          "equations": [
+            "15.12"
+          ]
+        },
+        {
+          "key": "candidate_profile_15_12",
+          "statement": "h(x)=H(1−exp((x−d)/R))",
+          "explanation": "This is the explicit profile (15.12) whose derivatives are verified; the Lean file uses the algebraically equivalent -H(exp((x−d)/R)−1).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "gfd15_h12_12",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.12",
+          "equations": [
+            "15.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiate the explicit profile twice and algebraically show h''=(h−H)/R²; also h(d)=0.",
+        "steps": [
+          {
+            "previousExpression": "h(x)=H(1−exp((x−d)/R))",
+            "resultExpression": "h''(x)=(h(x)−H)/R²",
+            "operation": "Compute first and second derivatives and simplify.",
+            "explanation": "This validates the candidate ODE solution. The second-order equation itself and the exclusion of the growing exponential mode still need separate derivation.",
+            "validity": "Kernel-checked by Lean deriv rules and field_simp.",
+            "assumptionKeys": [
+              "nonzero_deformation_radius_15_12",
+              "candidate_profile_15_12"
+            ],
+            "definitionsUsed": [
+              "gfd15_h12_12"
+            ],
+            "sourceRefs": [
+              "15.12"
+            ],
+            "leanHelperNames": [
+              "depth_profile_deriv_12",
+              "depth_profile_second_deriv_12"
+            ],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The uniqueness of the bounded solution and the selection of the decaying exponential are not proved here.",
+          "The derivation of h''=(h−H)/R² from the final PV/geostrophic relations is only available separately as adjustment_second_order_from_geostrophic_pv."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "depth_profile_satisfies_adjustment_ode_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_h12_12 (H d R x : ℝ) : ℝ :=\n  -H * (Real.exp ((x - d) / R) - 1)\n\ntheorem depth_profile_zero_at_front_12 (H d R : ℝ) :\n    gfd15_h12_12 H d R d = 0 := by\n  simp [gfd15_h12_12]\n\ntheorem depth_profile_deriv_12 (H d R x : ℝ) (hR : R ≠ 0) :\n    deriv (fun ξ => gfd15_h12_12 H d R ξ) x\n      = -H * Real.exp ((x - d) / R) * (1 / R) := by\n  have _ := hR\n  have hbase : HasDerivAt (fun ξ : ℝ => (ξ - d) / R) (1 / R) x := by\n    simpa using ((hasDerivAt_id x).sub_const d).div_const R\n  have hexp : HasDerivAt (fun ξ : ℝ => Real.exp ((ξ - d) / R))\n      (Real.exp ((x - d) / R) * (1 / R)) x := hbase.exp\n  have hgm : HasDerivAt (fun ξ : ℝ => Real.exp ((ξ - d) / R) - 1)\n      (Real.exp ((x - d) / R) * (1 / R)) x :=\n    hexp.sub_const 1\n  have hm := hgm.const_mul (-H)\n  have hm' : HasDerivAt (fun ξ => gfd15_h12_12 H d R ξ)\n      (-H * (Real.exp ((x - d) / R) * (1 / R))) x := by\n    simpa [gfd15_h12_12] using hm\n  rw [hm'.deriv]\n  ring\n\ntheorem depth_profile_second_deriv_12 (H d R x : ℝ) (hR : R ≠ 0) :\n    deriv (fun ξ => deriv (fun ζ => gfd15_h12_12 H d R ζ) ξ) x\n      = -H * Real.exp ((x - d) / R) * (1 / R) ^ 2 := by\n  have hfun : (fun ξ => deriv (fun ζ => gfd15_h12_12 H d R ζ) ξ)\n      = fun ξ => -H * Real.exp ((ξ - d) / R) * (1 / R) := by\n    funext y\n    rw [depth_profile_deriv_12 H d R y hR]\n  rw [hfun]\n  have hbase : HasDerivAt (fun ξ : ℝ => (ξ - d) / R) (1 / R) x := by\n    simpa using ((hasDerivAt_id x).sub_const d).div_const R\n  have hexp : HasDerivAt (fun ξ : ℝ => Real.exp ((ξ - d) / R))\n      (Real.exp ((x - d) / R) * (1 / R)) x := hbase.exp\n  have hm0 := (hexp.const_mul (-H)).const_mul (1 / R)\n  have hm : HasDerivAt (fun ξ => -H * Real.exp ((ξ - d) / R) * (1 / R))\n      (-H * (Real.exp ((x - d) / R) * (1 / R)) * (1 / R)) x := by\n    convert hm0 using 1\n    · ext ξ; ring\n    · ring\n  rw [hm.deriv]\n  ring",
+        "declarationCode": "theorem depth_profile_satisfies_adjustment_ode_12 (H d R : ℝ) (hR : R ≠ 0) (x : ℝ) :\n    deriv (fun ξ => deriv (fun ζ => gfd15_h12_12 H d R ζ) ξ) x\n      = (gfd15_h12_12 H d R x - H) / R ^ 2 := by\n  rw [depth_profile_second_deriv_12 H d R x hR]\n  unfold gfd15_h12_12\n  field_simp [hR]\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_deformation_radius_15_12"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "H",
+          "d",
+          "R",
+          "x",
+          "hR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem depth_profile_satisfies_adjustment_ode_12",
+            "description": "Explicit depth profile satisfies the adjustment ODE"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This verifies the candidate formula satisfies the adjustment ODE and the front condition h(d)=0. It does not prove uniqueness of the ODE solution, its derivation from (15.10)/(15.11), or the boundary condition at minus infinity."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.13",
       "title": "Velocity profile from the final geostrophic balance and the (15.12) depth profile",
       "summary": "Conditional Lean proof of (15.13): differentiate the explicit (15.12) depth profile, substitute into the final geostrophic balance (15.11), and use R=sqrt(g'H)/f (15.14) to obtain v = -sqrt(g'H) exp((x-d)/R).",
