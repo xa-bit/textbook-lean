@@ -3507,6 +3507,111 @@
       }
     },
     {
+      "equationNumber": "15.80",
+      "title": "Rewriting the upwind coefficient bounds as the TVD expression of (15.80)",
+      "summary": "Algebraic Lean theorem for (15.80): using r=(c_i−c_{i-1})/(c_{i+1}−c_i), the coefficient a from (15.78) equals C + C(1−C)/2 (Φ_R/r − Φ_L). Thus the condition 0≤a≤1 is exactly the displayed 15.80 expression in [0,1].",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.78",
+        "15.79",
+        "15.80"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_left_gradient_15_80",
+          "statement": "c_i − c_{i-1} ≠ 0",
+          "explanation": "Denominator in the coefficient ratio; necessary to form r.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgrad",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.78",
+          "equations": [
+            "15.80"
+          ]
+        },
+        {
+          "key": "nonzero_right_gradient_15_80",
+          "statement": "c_{i+1} − c_i ≠ 0",
+          "explanation": "Denominator of r_{i+1/2}=(c_i−c_{i-1})/(c_{i+1}−c_i).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgradR",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.79",
+          "equations": [
+            "15.80"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substitute (15.79) into the last term of (15.78), simplify the quotient of a quotient, and factor C to obtain (15.80).",
+        "steps": [
+          {
+            "previousExpression": "a = C[1 − Φ_L(1−C)/2 + Φ_R(1−C)/2 · (c_{i+1}−c_i)/(c_i−c_{i-1})] and r=(c_i−c_{i-1})/(c_{i+1}−c_i)",
+            "resultExpression": "a = C + C(1−C)/2 · (Φ_R/r − Φ_L)",
+            "operation": "Rewrite the gradient quotient as 1/r and factor C.",
+            "explanation": "This is the algebraic step producing the bracketed expression in (15.80); the TVD implication itself still relies on the source's monotonicity argument and the bounds on a.",
+            "validity": "Kernel-checked algebraic equality in Lean.",
+            "assumptionKeys": [
+              "nonzero_left_gradient_15_80",
+              "nonzero_right_gradient_15_80"
+            ],
+            "definitionsUsed": [
+              "gfd15_a80coeff"
+            ],
+            "sourceRefs": [
+              "15.78",
+              "15.79",
+              "15.80"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This proves the algebraic rewriting of a, not the full TVD theorem that a coefficient in [0,1] guarantees total-variation diminishing."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "a78_equals_tvd_expression_15_80",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_a80coeff (C phiL phiR cL ci cR : ℝ) : ℝ :=\n  C * (1 - phiL * (1 - C) / 2 + phiR * (1 - C) / 2 * ((cR - ci) / (ci - cL)))",
+        "declarationCode": "theorem a78_equals_tvd_expression_15_80\n    (C phiL phiR cL ci cR : ℝ)\n    (hgrad : ci - cL ≠ 0) (hgradR : cR - ci ≠ 0) :\n    gfd15_a80coeff C phiL phiR cL ci cR\n      = C + C * (1 - C) / 2 *\n          (phiR / ((ci - cL) / (cR - ci)) - phiL) := by\n  have _ := hgradR\n  unfold gfd15_a80coeff\n  field_simp [hgrad, hgradR]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "phiL",
+          "phiR",
+          "cL",
+          "ci",
+          "cR",
+          "hgrad",
+          "hgradR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem a78_equals_tvd_expression_15_80",
+            "description": "Algebraic form of (15.80)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This proves only the algebraic rewriting of the coefficient in terms of the gradient ratio r. It does not prove that 0≤a≤1 is sufficient for TVD or that the limiter bounds suffice for it."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.81",
       "title": "Worst-case bound on the left limiter coefficient",
       "summary": "Conditional Lean proof of (15.81): with 0<C<1, set the right ratio to zero in the lower TVD condition of (15.80); solving the linear inequality gives Φ_{i-1/2} ≤ 2/(1-C).",
