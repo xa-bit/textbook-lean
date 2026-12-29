@@ -4164,6 +4164,108 @@
       }
     },
     {
+      "equationNumber": "15.69",
+      "title": "Definition of the moving-cell finite-volume conservation balance",
+      "summary": "Lean theorem for (15.69): the time derivative of cell mass (x_{i+1/2}−x_{i−1/2}) c_i equals the inflow minus outflow of q-hat.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "15.69"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "moving_cell_balance_15_69",
+          "statement": "d/dt[(x_{i+1/2}−x_{i−1/2})c_i] + qhat_R − qhat_L = 0",
+          "explanation": "The moving-cell conservation balance (15.69), written with qhat_R and qhat_L for the two interface fluxes.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h69",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "15.69",
+          "equations": [
+            "15.69"
+          ]
+        },
+        {
+          "key": "differentiable_cell_data_15_69",
+          "statement": "Δx and c are differentiable functions of t at t",
+          "explanation": "Needed to interpret the time derivative of the cell mass.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hx,hc",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.69",
+          "equations": [
+            "15.69"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Set Δx=x_{i+1/2}−x_{i−1/2} and rearrange (15.69) to move the net outgoing flux to the right-hand side.",
+        "steps": [
+          {
+            "previousExpression": "d/dt[(x_R−x_L)c] + q_R − q_L = 0",
+            "resultExpression": "d/dt[(x_R−x_L)c] = −(q_R − q_L) = q_L − q_R",
+            "operation": "Move the interface-flux difference to the right side.",
+            "explanation": "This is the finite-volume conservation balance in moving-cell form; no discretization error bound is asserted.",
+            "validity": "Kernel-checked algebra from the displayed balance and differentiability hypotheses.",
+            "assumptionKeys": [
+              "moving_cell_balance_15_69",
+              "differentiable_cell_data_15_69"
+            ],
+            "definitionsUsed": [
+              "gfd15_cellmass69"
+            ],
+            "sourceRefs": [
+              "15.69"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivation from the continuous balance (15.68) and the definition/regularity of q-hat at each interface are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moving_cell_conservation_balance_15_69",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_cellmass69 (xR xL c : ℝ → ℝ) (t : ℝ) : ℝ :=\n  (xR t - xL t) * c t",
+        "declarationCode": "theorem moving_cell_conservation_balance_15_69\n    (xR xL c qL qR : ℝ → ℝ) (t : ℝ)\n    (hx : DifferentiableAt ℝ (fun s => xR s - xL s) t)\n    (hc : DifferentiableAt ℝ c t)\n    (h69 : deriv (fun s => (xR s - xL s) * c s) t + qR t - qL t = 0) :\n    deriv (fun s => (xR s - xL s) * c s) t = qL t - qR t := by\n  linarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xR",
+          "xL",
+          "c",
+          "qL",
+          "qR",
+          "t",
+          "hx",
+          "hc",
+          "h69"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moving_cell_conservation_balance_15_69",
+            "description": "Moving-cell conservation balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This rearranges the moving-cell balance (15.69) and does not derive it from (15.68), nor does it prove convergence or a discretization error bound."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.7",
       "title": "Reduced-gravity meridional momentum balance after neglecting y-variation",
       "summary": "Conditional Lean derivation of (15.7): specialize (12.19b) to y-independent v and h; both ∂v/∂y and ∂h/∂y vanish, leaving (15.7).",
