@@ -2783,6 +2783,69 @@
       }
     },
     {
+      "equationNumber": "3.31",
+      "title": "Definition of the local tracer conservation balance",
+      "summary": "Definitional Lean predicate for (3.31): ∂T/∂t + ∂q/∂x = 0, the pointwise balance behind the finite-volume balances of chapter 15.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.31"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.31): ∂T/∂t + ∂q/∂x = 0, the pointwise balance behind the finite-volume balances of chapter 15.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (3.31)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd03_eq31"
+            ],
+            "sourceRefs": [
+              "3.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "local_conservation_definition_3_31",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq31 (dTdt dqdx : ℝ) : Prop := dTdt + dqdx = 0",
+        "declarationCode": "theorem local_conservation_definition_3_31 (dTdt dqdx : ℝ) :\n    gfd03_eq31 dTdt dqdx ↔ dTdt + dqdx = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dTdt",
+          "dqdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem local_conservation_definition_3_31",
+            "description": "Definition of the local tracer conservation balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dTdt=∂T/∂t and dqdx=∂q/∂x carried as scalars; the derivation from the 3-D balance (3.30) is not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "3.32",
       "title": "Definition of the 1-D advection–diffusion flux",
       "summary": "Definitional Lean predicate for (3.32): q = uT − κT ∂T/∂x. This is the direct ancestor of the moving-mesh flux q-hat of (15.67).",
@@ -2845,6 +2908,71 @@
         "physicalModelAssumption": false,
         "limitations": [
           "Definitional predicate with Tx=∂T/∂x carried as a scalar; the derivation from (3.31) is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "3.33",
+      "title": "Definition of the integrated finite-volume tracer balance",
+      "summary": "Definitional Lean predicate for (3.33): d/dt∫T dx + q_{i+1/2}−q_{i−1/2} = 0, the undivided form of (3.35) and direct ancestor of the chapter-15 balances (15.68)/(15.69).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (3.33): d/dt∫T dx + q_{i+1/2}−q_{i−1/2} = 0, the undivided form of (3.35) and direct ancestor of the chapter-15 balances (15.68)/(15.69).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (3.33)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd03_eq33"
+            ],
+            "sourceRefs": [
+              "3.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "integrated_balance_definition_3_33",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq33 (dint dt qR qL : ℝ) : Prop := dint + qR - qL = 0",
+        "declarationCode": "theorem integrated_balance_definition_3_33 (dint dt qR qL : ℝ) :\n    gfd03_eq33 dint dt qR qL ↔ dint + qR - qL = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dint",
+          "dt",
+          "qR",
+          "qL"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem integrated_balance_definition_3_33",
+            "description": "Definition of the integrated finite-volume tracer balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with dint=d/dt∫T dx carried as a scalar; the Leibniz step from (3.31) is not formalized here."
         ]
       }
     },
@@ -3083,6 +3211,611 @@
         "physicalModelAssumption": false,
         "limitations": [
           "This records the operator definition with the partials carried as scalars; the chain-rule derivation from a moving trajectory is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "4.19",
+      "title": "Definition of the Boussinesq hydrostatic balance",
+      "summary": "Definitional Lean predicate for (4.19): 0 = −(1/ρ0)∂p/∂z − gρ/ρ0, with ρ0≠0 — the Boussinesq hydrostatic balance, direct ancestor of the hydrostatic balance (15.2). The fixture additionally proves the corollary pz = −ρg (the (15.2) form) from this balance in a genuine one-step derivation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "4.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_reference_density_4_19",
+          "statement": "rho0 != 0",
+          "explanation": "Both terms divide by the reference density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.19",
+          "equations": [
+            "4.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (4.19): 0 = −(1/ρ0)∂p/∂z − gρ/ρ0, with ρ0≠0 — the Boussinesq hydrostatic balance, direct ancestor of the hydrostatic balance (15.2). The fixture additionally proves the corollary pz = −ρg (the (15.2) form) from this balance in a genuine one-step derivation.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (4.19)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_reference_density_4_19"
+            ],
+            "definitionsUsed": [
+              "gfd04_eq19"
+            ],
+            "sourceRefs": [
+              "4.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "hydrostatic_boussinesq_definition_4_19",
+        "imports": [],
+        "definitionsCode": "def gfd04_eq19 (pz rho g rho0 : ℝ) : Prop :=\n  0 = -(1 / rho0) * pz - g * rho / rho0",
+        "declarationCode": "theorem hydrostatic_boussinesq_definition_4_19 (pz rho g rho0 : ℝ) (hrho0 : rho0 ≠ 0) :\n    gfd04_eq19 pz rho g rho0 ↔ 0 = -(1 / rho0) * pz - g * rho / rho0 := by\n  have _ := hrho0\n  rfl\n\ntheorem hydrostatic_balance_from_4_19 (rho0 rho g pz : ℝ) (hrho0 : rho0 ≠ 0)\n    (h19 : 0 = -(1 / rho0) * pz - g * rho / rho0) :\n    pz = -rho * g := by\n  field_simp [hrho0] at h19\n  linarith",
+        "additionalAssumptionKeys": [
+          "nonzero_reference_density_4_19"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pz",
+          "rho",
+          "g",
+          "rho0",
+          "hrho0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem hydrostatic_boussinesq_definition_4_19",
+            "description": "Definition of the Boussinesq hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with pz=∂p/∂z carried as a scalar. The embedded corollary proves pz=−ρg from the balance; the underlying vertical momentum equation derivation is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "4.20",
+      "title": "Definition of the homogeneous-fluid hydrostatic balance",
+      "summary": "Definitional Lean predicate for (4.20): 0 = −(1/ρ0)∂p/∂z, the purely hydrostatic balance for a homogeneous fluid, with ρ0≠0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "4.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_reference_density_4_20",
+          "statement": "rho0 != 0",
+          "explanation": "The pressure-gradient term divides by the reference density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho0",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.20",
+          "equations": [
+            "4.20"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (4.20): 0 = −(1/ρ0)∂p/∂z, the purely hydrostatic balance for a homogeneous fluid, with ρ0≠0.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (4.20)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_reference_density_4_20"
+            ],
+            "definitionsUsed": [
+              "gfd04_eq20"
+            ],
+            "sourceRefs": [
+              "4.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pure_hydrostatic_definition_4_20",
+        "imports": [],
+        "definitionsCode": "def gfd04_eq20 (pz rho0 : ℝ) : Prop := 0 = -(1 / rho0) * pz",
+        "declarationCode": "theorem pure_hydrostatic_definition_4_20 (pz rho0 : ℝ) (hrho0 : rho0 ≠ 0) :\n    gfd04_eq20 pz rho0 ↔ 0 = -(1 / rho0) * pz := by\n  have _ := hrho0\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_reference_density_4_20"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pz",
+          "rho0",
+          "hrho0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pure_hydrostatic_definition_4_20",
+            "description": "Definition of the homogeneous-fluid hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with pz=∂p/∂z carried as a scalar; the homogeneous-fluid hypothesis behind it is a modelling assumption recorded here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "4.23",
+      "title": "Definition of the temporal Rossby number",
+      "summary": "Definitional Lean theorem for (4.23): Ro_T = 1/(ΩT), with Ω≠0 and T≠0. Direct ancestor of the temporal Rossby number (16.1).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "4.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_rotation_rate_4_23",
+          "statement": "Omega != 0",
+          "explanation": "The expression divides by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hO",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.23",
+          "equations": [
+            "4.23"
+          ]
+        },
+        {
+          "key": "nonzero_time_scale_4_23",
+          "statement": "T != 0",
+          "explanation": "The expression divides by T.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hT",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.23",
+          "equations": [
+            "4.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (4.23): Ro_T = 1/(ΩT), with Ω≠0 and T≠0. Direct ancestor of the temporal Rossby number (16.1).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (4.23)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_rotation_rate_4_23",
+              "nonzero_time_scale_4_23"
+            ],
+            "definitionsUsed": [
+              "gfd04_RoT"
+            ],
+            "sourceRefs": [
+              "4.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "temporal_rossby_number_definition_4_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd04_RoT (Omega T : ℝ) : ℝ := 1 / (Omega * T)",
+        "declarationCode": "theorem temporal_rossby_number_definition_4_23 (Omega T : ℝ) (hO : Omega ≠ 0) (hT : T ≠ 0) :\n    gfd04_RoT Omega T = 1 / (Omega * T) := by\n  have _ := hO\n  have _ := hT\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_rotation_rate_4_23",
+          "nonzero_time_scale_4_23"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Omega",
+          "T",
+          "hO",
+          "hT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem temporal_rossby_number_definition_4_23",
+            "description": "Definition of the temporal Rossby number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with nonzero denominators; scale-separation interpretation is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "4.24",
+      "title": "Definition of the Rossby number",
+      "summary": "Definitional Lean theorem for (4.24): Ro = U/(ΩL), with Ω≠0 and L≠0. Direct ancestor of the Rossby number (16.2).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "4.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_rotation_rate_4_24",
+          "statement": "Omega != 0",
+          "explanation": "The expression divides by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hO",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.24",
+          "equations": [
+            "4.24"
+          ]
+        },
+        {
+          "key": "nonzero_length_scale_4_24",
+          "statement": "L != 0",
+          "explanation": "The expression divides by L.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hL",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.24",
+          "equations": [
+            "4.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (4.24): Ro = U/(ΩL), with Ω≠0 and L≠0. Direct ancestor of the Rossby number (16.2).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (4.24)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_rotation_rate_4_24",
+              "nonzero_length_scale_4_24"
+            ],
+            "definitionsUsed": [
+              "gfd04_Ro"
+            ],
+            "sourceRefs": [
+              "4.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rossby_number_definition_4_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd04_Ro (U Omega L : ℝ) : ℝ := U / (Omega * L)",
+        "declarationCode": "theorem rossby_number_definition_4_24 (U Omega L : ℝ) (hO : Omega ≠ 0) (hL : L ≠ 0) :\n    gfd04_Ro U Omega L = U / (Omega * L) := by\n  have _ := hO\n  have _ := hL\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_rotation_rate_4_24",
+          "nonzero_length_scale_4_24"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "Omega",
+          "L",
+          "hO",
+          "hL"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rossby_number_definition_4_24",
+            "description": "Definition of the Rossby number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with nonzero denominators."
+        ]
+      }
+    },
+    {
+      "equationNumber": "4.25",
+      "title": "Definition of the Ekman number",
+      "summary": "Definitional Lean theorem for (4.25): Ek = νE/(ΩH²), with Ω≠0 and H≠0. Direct ancestor of the Ekman number (16.3).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "4.25"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_rotation_rate_4_25",
+          "statement": "Omega != 0",
+          "explanation": "The expression divides by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hO",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.25",
+          "equations": [
+            "4.25"
+          ]
+        },
+        {
+          "key": "nonzero_depth_scale_4_25",
+          "statement": "H != 0",
+          "explanation": "The expression divides by H².",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.25",
+          "equations": [
+            "4.25"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (4.25): Ek = νE/(ΩH²), with Ω≠0 and H≠0. Direct ancestor of the Ekman number (16.3).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (4.25)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_rotation_rate_4_25",
+              "nonzero_depth_scale_4_25"
+            ],
+            "definitionsUsed": [
+              "gfd04_Ek"
+            ],
+            "sourceRefs": [
+              "4.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ekman_number_definition_4_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd04_Ek (nuE Omega H : ℝ) : ℝ := nuE / (Omega * H ^ 2)",
+        "declarationCode": "theorem ekman_number_definition_4_25 (nuE Omega H : ℝ) (hO : Omega ≠ 0) (hH : H ≠ 0) :\n    gfd04_Ek nuE Omega H = nuE / (Omega * H ^ 2) := by\n  have _ := hO\n  have _ := hH\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_rotation_rate_4_25",
+          "nonzero_depth_scale_4_25"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "Omega",
+          "H",
+          "hO",
+          "hH"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem ekman_number_definition_4_25",
+            "description": "Definition of the Ekman number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with nonzero denominators."
+        ]
+      }
+    },
+    {
+      "equationNumber": "4.26",
+      "title": "Reynolds number from Rossby and Ekman numbers",
+      "summary": "Genuine Lean proof of the algebraic identity in (4.26): Re = UL/νE equals (Ro/Ek)·(L/H)², an exact field identity for Ω, L, H, νE nonzero. This links the three dimensionless numbers purely algebraically.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "4.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_rotation_rate_4_26",
+          "statement": "Omega != 0",
+          "explanation": "Division by Ω in Ro and Ek.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hO",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.26",
+          "equations": [
+            "4.26"
+          ]
+        },
+        {
+          "key": "nonzero_length_scale_4_26",
+          "statement": "L != 0",
+          "explanation": "Division by L in Ro and by H² in the aspect-ratio factor.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hL",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.26",
+          "equations": [
+            "4.26"
+          ]
+        },
+        {
+          "key": "nonzero_depth_scale_4_26",
+          "statement": "H != 0",
+          "explanation": "Division by H in the aspect-ratio factor.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hH",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.26",
+          "equations": [
+            "4.26"
+          ]
+        },
+        {
+          "key": "nonzero_viscosity_4_26",
+          "statement": "nuE != 0",
+          "explanation": "Division by νE in Ek and in Re.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hnu",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.26",
+          "equations": [
+            "4.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Genuine Lean proof of the algebraic identity in (4.26): Re = UL/νE equals (Ro/Ek)·(L/H)², an exact field identity for Ω, L, H, νE nonzero. This links the three dimensionless numbers purely algebraically.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition",
+            "resultExpression": "the displayed relation (4.26)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_rotation_rate_4_26",
+              "nonzero_length_scale_4_26",
+              "nonzero_depth_scale_4_26",
+              "nonzero_viscosity_4_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "reynolds_from_rossby_ekman_4_26",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem reynolds_from_rossby_ekman_4_26 (U L nuE Omega H : ℝ)\n    (hO : Omega ≠ 0) (hL : L ≠ 0) (hH : H ≠ 0) (hnu : nuE ≠ 0) :\n    U * L / nuE\n      = (U / (Omega * L)) / (nuE / (Omega * H ^ 2)) * (L / H) ^ 2 := by\n  field_simp [hO, hL, hH, hnu]",
+        "additionalAssumptionKeys": [
+          "nonzero_rotation_rate_4_26",
+          "nonzero_length_scale_4_26",
+          "nonzero_depth_scale_4_26",
+          "nonzero_viscosity_4_26"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "L",
+          "nuE",
+          "Omega",
+          "H",
+          "hO",
+          "hL",
+          "hH",
+          "hnu"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem reynolds_from_rossby_ekman_4_26",
+            "description": "Reynolds number from Rossby and Ekman numbers"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Exact algebra with nonzero denominators; the turbulent-closure interpretation of νE is not formalized."
         ]
       }
     }
