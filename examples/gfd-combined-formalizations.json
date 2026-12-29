@@ -3340,6 +3340,91 @@
       }
     },
     {
+      "equationNumber": "15.78",
+      "title": "Definition of the limited interface coefficient a_{i-1/2}",
+      "summary": "Definitional Lean theorem for (15.78): the interface coefficient is C times one plus the limiter corrections involving Φ and the ratio of adjacent gradients.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "15.78"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_left_gradient_15_78",
+          "statement": "(c_i - c_{i-1}) != 0",
+          "explanation": "The coefficient formula divides by the left cell difference; nonzero keeps the quotient defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hgrad",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "15.78",
+          "equations": [
+            "15.78"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Introduce C, Φ_L, Φ_R, the three cell values and define the coefficient a_{i-1/2} by the displayed formula.",
+        "steps": [
+          {
+            "previousExpression": "C, Φ_L, Φ_R, c_{i-1}, c_i, c_{i+1}",
+            "resultExpression": "gfd15_a78 C phiL phiR cL ci cR = C * (1 - phiL*(1-C)/2 + phiR*(1-C)/2*((cR-ci)/(ci-cL)))",
+            "operation": "Define the limited interface coefficient a_{i-1/2}.",
+            "explanation": "Definitional identity; it does not prove 0≤a≤1 or TVD.",
+            "validity": "Kernel-checked by rfl after the definition with the nonzero denominator assumption.",
+            "assumptionKeys": [
+              "nonzero_left_gradient_15_78"
+            ],
+            "definitionsUsed": [
+              "gfd15_a78"
+            ],
+            "sourceRefs": [
+              "15.78"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "limited_interface_coefficient_definition_15_78",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_a78 (C phiL phiR cL ci cR : ℝ) : ℝ :=\n  C * (1 - phiL * (1 - C) / 2 + phiR * (1 - C) / 2 * ((cR - ci) / (ci - cL)))",
+        "declarationCode": "theorem limited_interface_coefficient_definition_15_78\n    (C phiL phiR cL ci cR : ℝ) (hgrad : ci - cL ≠ 0) :\n    gfd15_a78 C phiL phiR cL ci cR\n      = C * (1 - phiL * (1 - C) / 2\n        + phiR * (1 - C) / 2 * ((cR - ci) / (ci - cL))) := by\n  have _ := hgrad\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_left_gradient_15_78"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "phiL",
+          "phiR",
+          "cL",
+          "ci",
+          "cR",
+          "hgrad"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem limited_interface_coefficient_definition_15_78",
+            "description": "Definition of the interface coefficient a_{i-1/2}"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This is only a definition of the coefficient formula; it does not prove the coefficient bounds, Harten's TVD conditions, or stability."
+        ]
+      }
+    },
+    {
       "equationNumber": "15.79",
       "title": "Definition of the reciprocal gradient ratio r_{i+1/2}",
       "summary": "Definitional Lean theorem for (15.79): define the ratio r from left and right differences of the cell values; the denominator difference is explicitly required to be nonzero.",
