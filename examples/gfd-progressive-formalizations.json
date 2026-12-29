@@ -3951,6 +3951,97 @@
       }
     },
     {
+      "equationNumber": "5.19",
+      "title": "Verification of the continuous diffusion solution",
+      "summary": "Genuine Lean proof of (5.19): the profile c(z,t)=C0+C1cos(jπz/h)exp(−j²π²κt/h²) satisfies the diffusion equation (5.16), i.e. ∂c/∂t = κ∂²c/∂z², by explicit time and double-z differentiation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.16",
+        "5.18",
+        "5.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_depth_5_19",
+          "statement": "h != 0",
+          "explanation": "The vertical wavenumber jπ/h divides by the domain depth h.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hh",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "5.19",
+          "equations": [
+            "5.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiate c in t (the exponential contributes the factor −β with β=j²π²κ/h²) and twice in z (each cosine derivative contributes ±jπ/h); both derivatives equal −β·C1cos(jπz/h)e^{−βt}, so the PDE holds.",
+        "steps": [
+          {
+            "previousExpression": "the profile of (5.19)",
+            "resultExpression": "∂c/∂t = κ∂²c/∂z²",
+            "operation": "Compute ∂c/∂t and ∂²c/∂z² with HasDerivAt chain rules and equate.",
+            "explanation": "Genuine verification that the separated solution satisfies the diffusion equation; uniqueness and the boundary conditions (5.17) are separate obligations.",
+            "validity": "Kernel-checked derivative computations in Lean.",
+            "assumptionKeys": [
+              "nonzero_depth_5_19"
+            ],
+            "definitionsUsed": [
+              "gfd05_c19"
+            ],
+            "sourceRefs": [
+              "5.16",
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The initial-condition match (5.18) and uniqueness of the solution are not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "diffusion_solution_satisfies_5_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_c19 (C0 C1 kap h j z t : ℝ) : ℝ :=\n  C0 + C1 * Real.cos (j * Real.pi * z / h) * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)",
+        "declarationCode": "theorem diffusion_solution_satisfies_5_16 (C0 C1 kap h j t z : ℝ) (hh : h ≠ 0) :\n    deriv (fun τ => gfd05_c19 C0 C1 kap h j z τ) t\n      = kap * deriv (fun ξ => deriv (fun ζ => gfd05_c19 C0 C1 kap h j ζ t) ξ) z := by\n  have hlin : ∀ y, HasDerivAt (fun ζ : ℝ => j * Real.pi * ζ / h) (j * Real.pi / h) y := by\n    intro y\n    simpa using ((hasDerivAt_id y).const_mul (j * Real.pi)).div_const h\n  have hsin : ∀ y, HasDerivAt (fun ζ : ℝ => Real.sin (j * Real.pi * ζ / h))\n      (Real.cos (j * Real.pi * y / h) * (j * Real.pi / h)) y := by\n    intro y; exact (hlin y).sin\n  have hcos : ∀ y, HasDerivAt (fun ζ : ℝ => Real.cos (j * Real.pi * ζ / h))\n      (-Real.sin (j * Real.pi * y / h) * (j * Real.pi / h)) y := by\n    intro y; exact (hlin y).cos\n  -- time derivative\n  have hlinT : HasDerivAt (fun τ : ℝ => -(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * τ)\n      (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2)) t := by\n    simpa using (hasDerivAt_id t).const_mul (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2))\n  have hexpT : HasDerivAt (fun τ : ℝ => Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * τ))\n      (Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n        * (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2))) t := hlinT.exp\n  have hmT := hexpT.const_mul (C1 * Real.cos (j * Real.pi * z / h))\n  have h2T := (hasDerivAt_const t C0).add hmT\n  have hfunT : ((fun _ : ℝ => (C0 : ℝ)) + fun τ => C1 * Real.cos (j * Real.pi * z / h)\n      * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * τ))\n      = fun τ => C0 + C1 * Real.cos (j * Real.pi * z / h)\n        * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * τ) := by\n    funext ξ; simp\n  rw [hfunT] at h2T\n  -- z derivatives (pointwise, for every y)\n  -- assemble\n  have hs : (fun τ => gfd05_c19 C0 C1 kap h j z τ)\n      = fun τ => C0 + C1 * Real.cos (j * Real.pi * z / h)\n        * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * τ) := by\n    funext τ; simp [gfd05_c19]\n  have hs2 : (fun ζ => gfd05_c19 C0 C1 kap h j ζ t)\n      = fun ζ => C0 + C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n        * Real.cos (j * Real.pi * ζ / h) := by\n    funext ζ\n    simp only [gfd05_c19]\n    ring\n  have h2Z : ∀ y, HasDerivAt (fun ζ => C0 + C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n      * Real.cos (j * Real.pi * ζ / h))\n      (0 + C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n        * (-Real.sin (j * Real.pi * y / h) * (j * Real.pi / h))) y := by\n    intro y\n    have hmZ := (hcos y).const_mul (C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t))\n    have h2 := (hasDerivAt_const y C0).add hmZ\n    have hfunZ : ((fun _ : ℝ => (C0 : ℝ)) + fun ζ => C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n        * Real.cos (j * Real.pi * ζ / h))\n      = fun ζ => C0 + C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n        * Real.cos (j * Real.pi * ζ / h) := by\n      funext ξ; simp\n    rw [hfunZ] at h2\n    exact h2\n  have hshape2 : (fun ξ => deriv (fun ζ => C0 + C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t)\n      * Real.cos (j * Real.pi * ζ / h)) ξ)\n      = fun ξ => (C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t))\n        * (-(j * Real.pi / h) * Real.sin (j * Real.pi * ξ / h)) := by\n    funext ξ\n    rw [(h2Z ξ).deriv]\n    ring\n  have hm2 := (hsin z).const_mul (-(j * Real.pi / h))\n  have hm3 := hm2.const_mul (C1 * Real.exp (-(j ^ 2 * Real.pi ^ 2 * kap / h ^ 2) * t))\n  rw [hs, h2T.deriv, hs2, hshape2, hm3.deriv]\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_depth_5_19"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C0",
+          "C1",
+          "kap",
+          "h",
+          "j",
+          "t",
+          "z",
+          "hh"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem diffusion_solution_satisfies_5_16",
+            "description": "Verification of the diffusion solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Verifies the candidate profile satisfies the diffusion equation; the initial condition (5.18), the boundary conditions (5.17), and uniqueness are not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "5.20",
       "title": "Definition of the staggered diffusion grid",
       "summary": "Definitional Lean theorem for (5.20): the k-th grid level is z_k=(k−3/2)Δz for k=1,…,m.",
