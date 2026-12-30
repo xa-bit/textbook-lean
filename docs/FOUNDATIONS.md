@@ -180,7 +180,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 ## 自动生成的节点清单(按章)
 
-### 第 1 章(渐进工作区(第 1–6 章),27 个节点)
+### 第 1 章(渐进工作区(第 1–6 章),30 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -197,7 +197,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.22) | `centered_difference_definition_1_22` | kernel-verified(语义:需修改) | (1.22) |
 | (1.23) | `sinusoid_definition_1_23` | kernel-verified(语义:需修改) | (1.23) |
 | (1.24) | `fourth_order_stencil_definition_1_24` | kernel-verified(语义:需修改) | (1.24) |
+| (1.25) | `finite_difference_expansion_1_25` | kernel-verified(语义:需修改) | (1.25) |
 | (1.26) | `interpolation_combination_exact_quartic_1_26` | kernel-verified(语义:需修改) | (1.24), (1.25), (1.26) |
+| (1.27) | `truncation_error_1_27` | kernel-verified(语义:需修改) | (1.25), (1.27) |
 | (1.28) | `general_stencil_definition_1_28` | kernel-verified(语义:需修改) | (1.28) |
 | (1.3) | `scale_ratio_identity_1_3` | kernel+语义通过(语义通过) | (1.3) |
 | (1.30) | `second_difference_definition_1_30` | kernel-verified(语义:需修改) | (1.30) |
@@ -208,6 +210,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.35) | `nyquist_interval_definition_1_35` | kernel+语义通过(语义通过) | (1.35) |
 | (1.4) | `sigma_definition_1_4` | kernel-verified(语义:需修改) | (1.4) |
 | (1.5) | `scaling_relations_definition_1_5` | kernel-verified(语义:需修改) | (1.5) |
+| (1.6) | `scale_length_elimination_1_6` | kernel-verified(语义:需修改) | (1.5), (1.6) |
 | (1.7) | `time_derivative_scale_definition_1_7` | kernel-verified(语义:需修改) | (1.7) |
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
@@ -409,10 +412,16 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(默认工作区(第 15–16 章及第 2/3 章节样本),8 个节点)
+### 第  章(渐进工作区(第 1–6 章),14 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
+| () | `zero_order_coefficient_condition_1_25` | unknown | — |
+| () | `first_derivative_coefficient_condition_1_25` | unknown | — |
+| () | `second_derivative_coefficient_condition_1_25` | unknown | — |
+| () | `third_derivative_coefficient_condition_1_25` | unknown | — |
+| () | `fourth_derivative_coefficient_condition_1_25` | unknown | — |
+| () | `fourth_order_coefficient_solution_1_25` | unknown | (1.25) |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -430,7 +439,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.2) | (1.2) |
 | (1.3) | (1.3) |
 | (1.4) | (1.4) |
-| (1.5) | (1.5) |
+| (1.5) | (1.5), (1.6) |
+| (1.6) | (1.6) |
 | (1.7) | (1.7) |
 | (1.8) | (1.8) |
 | (1.9) | (1.9) |
@@ -452,8 +462,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.22) | (1.22) |
 | (1.23) | (1.23) |
 | (1.24) | (1.24), (1.26) |
-| (1.25) | (1.26) |
+| (1.25) | (1.25), (1.26), (1.27), () |
 | (1.26) | (1.26) |
+| (1.27) | (1.27) |
 | (1.28) | (1.28) |
 | (1.30) | (1.30) |
 | (1.31) | (1.31) |
@@ -627,6 +638,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.2) | `nonzero_time_scale_1_2` | 数学条件 | 形式化引入 | T != 0 |
 | (1.23) | `nonzero_period_1_23` | 数学条件 | 形式化引入 | T != 0 |
 | (1.26) | `nonzero_time_step_1_26` | 数学条件 | 形式化引入 | dt != 0 |
+| (1.27) | `nonzero_dt_1_27` | 数学条件 | 形式化引入 | Δt ≠ 0 |
 | (1.3) | `first_equality_1_3` | 原文前提 | 原文 | eps = (2π/Ω)/(L/U) |
 | (1.3) | `nonzero_rotation_rate_1_3` | 数学条件 | 形式化引入 | Omega != 0 |
 | (1.3) | `nonzero_length_scale_1_3` | 数学条件 | 形式化引入 | L != 0 |
@@ -672,6 +684,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (6.29) | `nonzero_grid_spacing_6_29` | 数学条件 | 形式化引入 | dx != 0 |
 | (6.29) | `courant_number_6_29` | 原文前提 | 原文 | C = u Δt / Δx  (6.22) |
 | (6.29) | `exact_dispersion_relation_6_29` | 原文前提 | 原文 | ω = u kx |
+| () | `nonzero_dt_1_25` | 数学条件 | 形式化引入 | Δt ≠ 0 |
 | (15.1) | `nonzero_reference_density_15_1` | 数学条件 | 形式化引入 | rho0 != 0 |
 | (15.10) | `nonzero_depth_15_10` | 数学条件 | 形式化引入 | h != 0 |
 | (15.10) | `nonzero_initial_depth_15_10` | 数学条件 | 形式化引入 | H != 0 |
