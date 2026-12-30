@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.7 (chapter 3)
 Target equation: (3.19)
-Source equations used: (3.19)
+Source equations used: (3.19), (3.1)
 Formalization provenance: curated_fixture
 Theorem: incompressibility_definition_3_19
 Imports: Mathlib
@@ -21,3 +21,15 @@ def gfd03_eq19 (ux vy wz : ℝ) : Prop := ux + vy + wz = 0
 theorem incompressibility_definition_3_19 (ux vy wz : ℝ) :
     gfd03_eq19 ux vy wz ↔ ux + vy + wz = 0 := by
   rfl
+
+theorem boussinesq_consequence_3_19
+    (w0 s2 dL div_u rho0 rho_p : ℝ)
+    (hident : w0 + s2 + dL = 0)
+    (hw0 : w0 = rho0 * div_u)
+    (hs2 : s2 = rho_p * div_u)
+    (happrox : div_u = 0) :
+    dL = 0 := by
+  rw [happrox] at hw0 hs2
+  have hzero : w0 = 0 := by rw [hw0]; ring
+  have hszero : s2 = 0 := by rw [hs2]; ring
+  linarith [hident, hzero, hszero]

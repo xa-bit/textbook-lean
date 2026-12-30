@@ -23,7 +23,12 @@ $$\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{
 
 **说明**:流体质量既不凭空产生也不消失;三个方向通量的净不平衡恰好等于密度的时间变化率。书中(§3.1,行 2471)将其作为第一性原理直接陈述——"A necessary statement in fluid mechanics is that mass be conserved"——详细推导外引 Sturm (2001);达·芬奇给出过一维简化形式,三维微分形式归于欧拉;球面曲率项按全书约定略去。
 
-**Lean 状态**:(3.1) 本身未形式化(诚实记录:其严格推导需要活动体积、雷诺输运定理与散度定理,超出当前标量一元微分基础设施)。(3.19) 已有定义性谓词 `incompressibility_definition_3_19`(kernel-verified)。计划中的真推导:由 (3.1) 的谓词与摄动恒等式 ρ0∇·u = −[ρ′∇·u + Dρ′/Dt](纯代数、精确成立)+ 显式标注的量级假设 |ρ′|≪ρ0,给出 (3.19) 的采用。
+**Lean 状态**(已按"精确摄动恒等式"方案形式化):
+
+- (3.1) 本体:`mass_conservation_definition_3_1` — 第一性原理谓词(kernel-verified;第一性原理采纳,语义 changes_requested);
+- **精确摄动恒等式**:`continuity_expansion_identity_3_1`(kernel-verified)— 由 (3.1) 与乘积法则纯代数推出 w0+s2+dL=0(w0=ρ0·div_u,s2=ρ′·div_u,dL=Dρ′/Dt),零近似;
+- (3.19) 本体:`incompressibility_definition_3_19` + **`boussinesq_consequence_3_19`**(kernel-verified)— 采用显式公设 div_u=0(kind: approximation)后,精确恒等式给出 Dρ′/Dt = 0,即密度摄动随物质守恒;
+- (3.1) 本身的雷诺输运/散度定理推导仍未形式化(如实保留)。
 
 ### A2. 动量平衡(牛顿第二定律,单位体积)→ (3.2)–(3.4)
 
@@ -173,12 +178,12 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.22) | `centered_difference_definition_1_22` | kernel-verified(语义:需修改) | (1.22) |
 | (1.23) | `sinusoid_definition_1_23` | kernel-verified(语义:需修改) | (1.23) |
 | (1.26) | `interpolation_combination_exact_quartic_1_26` | kernel-verified(语义:需修改) | (1.24), (1.25), (1.26) |
-| (1.3) | `scale_ratio_identity_1_3` | kernel-verified(语义:需修改) | (1.3) |
+| (1.3) | `scale_ratio_identity_1_3` | kernel+语义通过(语义通过) | (1.3) |
 | (1.30) | `second_difference_definition_1_30` | kernel-verified(语义:需修改) | (1.30) |
 | (1.31) | `sinusoid_phase_definition_1_31` | kernel-verified(语义:需修改) | (1.31) |
 | (1.32) | `sampled_sinusoid_definition_1_32` | kernel-verified(语义:需修改) | (1.32) |
 | (1.33) | `aliased_frequency_definition_1_33` | kernel-verified(语义:需修改) | (1.33) |
-| (1.34) | `aliasing_identity_1_34` | kernel-verified(语义:需修改) | (1.34) |
+| (1.34) | `aliasing_identity_1_34` | kernel+语义通过(语义通过) | (1.34) |
 | (1.35) | `nyquist_interval_definition_1_35` | kernel+语义通过(语义通过) | (1.35) |
 | (1.4) | `sigma_definition_1_4` | kernel-verified(语义:需修改) | (1.4) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
@@ -230,11 +235,12 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.8b) | `second_deriv_y_2_8b` | kernel+语义通过(语义通过) | (2.8b) |
 | (2.9) | `k2_accel_inversion_2_9` | kernel+语义通过(语义通过) | (2.9) |
 
-### 第 3 章(渐进工作区(第 1–6 章),11 个节点)
+### 第 3 章(渐进工作区(第 1–6 章),12 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19) |
+| (3.1) | `mass_conservation_definition_3_1` | kernel-verified(语义:需修改) | (3.1) |
+| (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19), (3.1) |
 | (3.21) | `x_momentum_primitive_definition_3_21` | kernel+语义通过(语义通过) | (3.21) |
 | (3.22) | `y_momentum_primitive_definition_3_22` | kernel+语义通过(语义通过) | (3.22) |
 | (3.23) | `pressure_splitting_definition_3_23` | kernel+语义通过(语义通过) | (3.23) |
@@ -403,6 +409,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.6) | (2.6) |
 | (2.7) | (2.7), (2.7) |
 | (2.9) | (2.9) |
+| (3.1) | (3.1), (3.19) |
 | (3.5) | (3.5) |
 | (5.7) | (5.7) |
 | (1.11) | (1.11) |
@@ -592,6 +599,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.31) | `nonzero_backward_denominator_2_31` | 数学条件 | 形式化引入 | 1 + f^2*dt^2 != 0 |
 | (2.33) | `nonzero_semi_implicit_denominator_2_33` | 数学条件 | 形式化引入 | 1 + alpha^2*dt^2*f^2 != 0 |
 | (2.36) | `nonzero_backward_denominator_2_36` | 数学条件 | 形式化引入 | 1 - gamma*dt != 0 |
+| (3.1) | `mass_conservation_principle_3_1` | 第一性原理 | 原文 | 质量守恒作为第一性原理直接采用 (mass conservation adopted directly as a first principle, §3.1) |
+| (3.19) | `boussinesq_volume_conservation_3_19` | 建模近似 | 原文 | 采用体积守恒近似 div_u = 0(即 (3.19) 本身,由 \|rho'\| << rho0 的 Boussinesq 量级论证支持) |
+| (3.19) | `source_premise_identity_3_1` | 原文前提 | 形式化引入 | 使用 (3.1) 的精确摄动展开恒等式 w0 + s2 + dL = 0 |
 | (3.21) | `nonzero_reference_density_3_21` | 数学条件 | 形式化引入 | rho0 != 0 |
 | (3.22) | `nonzero_reference_density_3_22` | 数学条件 | 形式化引入 | rho0 != 0 |
 | (3.24) | `nonzero_reference_density_3_24` | 数学条件 | 形式化引入 | rho0 != 0 |

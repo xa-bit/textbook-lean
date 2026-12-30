@@ -1,0 +1,11 @@
+import { openDb } from "../src/core/db.js";
+import { getSpecRows } from "../src/core/lean-codegen.js";
+const db = openDb("workspace-prog");
+const specs = getSpecRows(db, "book_gfd_ce60786f");
+console.log("specs:", specs.length);
+const byNum = specs.filter((s) => s.equation.source.equationNumber).map((s) => s.equation.source.equationNumber);
+console.log("has 3.1:", byNum.includes("3.1"));
+const s19 = specs.find((s) => s.equation.source.equationNumber === "3.19");
+console.log("3.19 imports:", s19?.importEquationNumbers);
+const s31 = specs.find((s) => s.equation.source.equationNumber === "3.1");
+console.log("3.1 spec found:", Boolean(s31), s31?.theoremName);

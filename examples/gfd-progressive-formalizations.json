@@ -2383,18 +2383,149 @@
       }
     },
     {
+      "equationNumber": "3.1",
+      "title": "Mass conservation (first principle) and its Boussinesq expansion identity",
+      "summary": "First-principle Lean predicate for (3.1): the density time-derivative plus the three total flux divergences vanish. The fixture also proves the exact perturbation expansion identity (the book's line-2678 regrouping): with the flux divergences split into a rho0-weighted velocity divergence and perturbation flux divergences (product rule), mass conservation is equivalent to w0 + s2 + dL = 0 where w0 = rho0*div_u, s2 = rho'*div_u and dL = Drho'/Dt. Pure algebra; the Boussinesq asymptotic assumption enters only the interpretation recorded in the (3.19) node.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "mass_conservation_principle_3_1",
+          "statement": "质量守恒作为第一性原理直接采用 (mass conservation adopted directly as a first principle, §3.1)",
+          "explanation": "The book states mass conservation as a necessary first principle and defers the detailed derivation to Sturm (2001). The Lean predicate adopts it as the premise of the chapter-3-to-15 lineage.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h31",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.1",
+          "equations": [
+            "3.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Define the mass-conservation predicate; prove the exact expansion identity regrouping it into the rho0-weighted divergence plus perturbation terms.",
+        "steps": [
+          {
+            "previousExpression": "mass conservation (3.1) with rho = rho0 + rho'",
+            "resultExpression": "w0 + s2 + dL = 0 with w0 = rho0*div_u, s2 = rho'*div_u, dL = Drho'/Dt",
+            "operation": "Regroup by the product rule (exact algebra).",
+            "explanation": "This is the book's line-2678 expansion; the asymptotic assumption |rho'| << rho0 is NOT used here — it belongs to the interpretation node (3.19).",
+            "validity": "Kernel-checked linear algebra in Lean.",
+            "assumptionKeys": [
+              "mass_conservation_principle_3_1"
+            ],
+            "definitionsUsed": [
+              "gfd03_eq1"
+            ],
+            "sourceRefs": [
+              "3.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The Reynolds-transport/divergence-theorem derivation of (3.1) itself remains outside the current infrastructure (the book also defers it to Sturm 2001)."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "mass_conservation_definition_3_1",
+        "imports": [],
+        "definitionsCode": "/-!\n(3.1) Mass conservation — the book's first principle, stated directly (§3.1).\nThe predicate carries the density time-derivative and the three total flux\ndivergences as scalars.  The expansion identity below is the book's line-2678\nregrouping: it is exact algebra (product rule + constant rho0), with no\napproximation; the Boussinesq \"≪\" only enters the interpretation recorded in\nEq_3_19.\n-/\n\nset_option autoImplicit false\n\ndef gfd03_eq1 (drho_dt fx fy fz : ℝ) : Prop := drho_dt + fx + fy + fz = 0",
+        "declarationCode": "theorem mass_conservation_definition_3_1 (drho_dt fx fy fz : ℝ) :\n    gfd03_eq1 drho_dt fx fy fz ↔ drho_dt + fx + fy + fz = 0 := by rfl\n\n/-- Exact perturbation identity behind the Boussinesq reduction: with the\nflux divergences split into a rho0-weighted velocity divergence and the\nperturbation flux divergences (product rule), and dL denoting the material\nderivative Dρ′/Dt, mass conservation (3.1) is equivalent to\n`w0 + s2 + dL = 0` where w0 = ρ0·div_u and s2 = ρ′·div_u.  No approximation\nis used; the \"≪\" assumption only justifies neglecting s2 and dL later. -/\ntheorem continuity_expansion_identity_3_1\n    (drho_dt fx fy fz w0 s2 dL drhp fp rho0 rho_p div_u : ℝ)\n    (h31 : gfd03_eq1 drho_dt fx fy fz)\n    (hsum1 : fx + fy + fz = w0 + fp)\n    (hw0 : w0 = rho0 * div_u)\n    (hs2 : s2 = rho_p * div_u)\n    (h4 : drho_dt = drhp)\n    (h5 : fp = (dL - drhp) + s2) :\n    w0 + s2 + dL = 0 := by\n  have h31' : drho_dt + fx + fy + fz = 0 := h31\n  linarith [hsum1, h4, h5, h31']",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "drho_dt",
+          "fx",
+          "fy",
+          "fz",
+          "w0",
+          "s2",
+          "dL",
+          "drhp",
+          "fp",
+          "rho0",
+          "rho_p",
+          "div_u",
+          "h31",
+          "hsum1",
+          "hw0",
+          "hs2",
+          "h4",
+          "h5"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem mass_conservation_definition_3_1",
+            "description": "Mass conservation predicate"
+          },
+          {
+            "pattern": "theorem continuity_expansion_identity_3_1",
+            "description": "Exact perturbation expansion identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The predicate adopts mass conservation as a first principle (the book does the same). The expansion identity is exact algebra; the Boussinesq interpretation (neglecting s2 and dL) is recorded in the (3.19) node, not proved here."
+        ]
+      }
+    },
+    {
       "equationNumber": "3.19",
       "title": "Definition of the incompressibility constraint",
       "summary": "Definitional Lean predicate for (3.19): ∂u/∂x+∂v/∂y+∂w/∂z = 0 under the Boussinesq approximation.",
       "category": "definition",
       "sourceEquationNumbers": [
-        "3.19"
+        "3.19",
+        "3.1"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "boussinesq_volume_conservation_3_19",
+          "statement": "采用体积守恒近似 div_u = 0(即 (3.19) 本身,由 |rho'| << rho0 的 Boussinesq 量级论证支持)",
+          "explanation": "The book adopts (3.19) as the model equation under the Boussinesq approximation; in Lean it is a declared modelling postulate, not a derived theorem.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "happrox",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.19",
+          "equations": [
+            "3.19"
+          ]
+        },
+        {
+          "key": "source_premise_identity_3_1",
+          "statement": "使用 (3.1) 的精确摄动展开恒等式 w0 + s2 + dL = 0",
+          "explanation": "The exact perturbation identity proved in Eq_3_1 (imported module); no approximation involved.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hident",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "3.1",
+          "equations": [
+            "3.1",
+            "3.19"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean predicate for (3.19): ∂u/∂x+∂v/∂y+∂w/∂z = 0 under the Boussinesq approximation.",
+        "summary": "Definition of the incompressibility constraint, plus the Boussinesq consequence: adopting div_u = 0 in the exact perturbation identity of (3.1) yields material conservation of the density perturbation, Drho'/Dt = 0.",
         "steps": [
           {
             "previousExpression": "the partial derivatives / fields named in the definition",
@@ -2412,6 +2543,25 @@
             "leanHelperNames": [],
             "provenance": "explicit",
             "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "the exact perturbation identity w0 + s2 + dL = 0 of (3.1)",
+            "resultExpression": "dL = Drho'/Dt = 0",
+            "operation": "Adopt the volume-conservation postulate div_u = 0 and conclude.",
+            "explanation": "Genuine consequence of the adopted approximation: the density perturbation is materially conserved.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "boussinesq_volume_conservation_3_19",
+              "source_premise_identity_3_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.19",
+              "3.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
@@ -2423,8 +2573,11 @@
         "theoremName": "incompressibility_definition_3_19",
         "imports": [],
         "definitionsCode": "def gfd03_eq19 (ux vy wz : ℝ) : Prop := ux + vy + wz = 0",
-        "declarationCode": "theorem incompressibility_definition_3_19 (ux vy wz : ℝ) :\n    gfd03_eq19 ux vy wz ↔ ux + vy + wz = 0 := by\n  rfl",
-        "additionalAssumptionKeys": []
+        "declarationCode": "theorem incompressibility_definition_3_19 (ux vy wz : ℝ) :\n    gfd03_eq19 ux vy wz ↔ ux + vy + wz = 0 := by\n  rfl\n\ntheorem boussinesq_consequence_3_19\n    (w0 s2 dL div_u rho0 rho_p : ℝ)\n    (hident : w0 + s2 + dL = 0)\n    (hw0 : w0 = rho0 * div_u)\n    (hs2 : s2 = rho_p * div_u)\n    (happrox : div_u = 0) :\n    dL = 0 := by\n  rw [happrox] at hw0 hs2\n  have hzero : w0 = 0 := by rw [hw0]; ring\n  have hszero : s2 = 0 := by rw [hs2]; ring\n  linarith [hident, hzero, hszero]",
+        "additionalAssumptionKeys": [],
+        "sourceEquationNumbers": [
+          "3.19"
+        ]
       },
       "semantic": {
         "expectedParameters": [
