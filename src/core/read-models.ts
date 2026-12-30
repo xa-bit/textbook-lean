@@ -521,6 +521,98 @@ export function getDerivationChainPaths(db: TextbookDb, bookId: string, targetEq
   return assembleDerivationChainPaths(loadDerivationChainLinks(db, bookId), targetEquationId);
 }
 
+export function getBaseDerivation(db: TextbookDb, equationId: string) {
+  const nodes: Array<Record<string, unknown>> = [];
+  const visited = new Set<string>();
+  const visiting = new Set<string>();
+  const visit = (id: string, depth: number) => {
+    if (visited.has(id) || visiting.has(id)) return;
+    visiting.add(id);
+    const eq = getEquationById(db, id);
+    if (!eq) {
+      visiting.delete(id);
+      return;
+    }
+    const row = db.get<Record<string, unknown>>(
+      `SELECT * FROM derivations WHERE target_equation_id = ?`,
+      id,
+    );
+    const sourceIds: string[] = row
+      ? (JSON.parse(String(row.source_equation_ids_json)) as string[]).filter((item) => item !== id)
+      : [];
+    for (const sourceId of sourceIds) visit(sourceId, depth + 1);
+    visiting.delete(id);
+    visited.add(id);
+    const assumptions = getAssumptionsForEquation(db, id).map((a) => ({
+      id: a.id,
+      statement: a.statement,
+      kind: a.kind,
+      explicitInSource: a.explicitInSource,
+      introducedDuringFormalization: a.introducedDuringFormalization,
+      necessaryForTheorem: a.necessaryForTheorem,
+      leanRepresentation: a.leanRepresentation,
+    }));
+    let kernelVerified: boolean | null = null;
+    let theoremName: string | null = null;
+    if (eq.leanDeclarationId) {
+      const last = db.get<Record<string, unknown>>(
+        `SELECT kernel_verified FROM verification_results WHERE declaration_id = ? ORDER BY checked_at DESC LIMIT 1`,
+        eq.leanDeclarationId,
+      );
+      if (last) kernelVerified = Boolean(last.kernel_verified);
+      const declaration = db.get<Record<string, unknown>>(
+        `SELECT name FROM lean_declarations WHERE id = ?`,
+        eq.leanDeclarationId,
+      );
+      if (declaration) theoremName = String(declaration.name);
+    }
+    const steps = row
+      ? db.all<Record<string, unknown>>(
+        `SELECT * FROM derivation_steps WHERE derivation_id = ? ORDER BY ordinal`,
+        String(row.id),
+      ).map(mapStepRow).map((step) => ({
+        ordinal: step.ordinal,
+        operation: step.operation,
+        explanation: step.explanation,
+        validity: step.validity,
+        previousExpression: step.previousExpression,
+        resultExpression: step.resultExpression,
+      }))
+      : [];
+    nodes.push({
+      equationId: id,
+      equationNumber: eq.source.equationNumber,
+      raw: eq.raw,
+      derivationId: row ? String(row.id) : null,
+      derivationTitle: row ? String(row.title) : null,
+      derivationSummary: row ? String(row.summary) : null,
+      theoremName,
+      formalizationStatus: eq.formalizationStatus,
+      semanticStatus: eq.semanticStatus,
+      kernelVerified,
+      isBase: sourceIds.length === 0,
+      depth,
+      assumptions,
+      sourceEquationIds: sourceIds,
+      sourceEquationNumbers: sourceIds
+        .map((sourceId) => getEquationById(db, sourceId)?.source.equationNumber ?? null)
+        .filter((value): value is string => Boolean(value)),
+      steps,
+    });
+  };
+  visit(equationId, 0);
+  const verified = nodes.filter((node) => node.kernelVerified === true).length;
+  return {
+    nodes,
+    total: nodes.length,
+    kernelVerifiedCount: verified,
+    complete: nodes.length > 0 && nodes.every((node) => node.kernelVerified === true),
+    roots: nodes
+      .filter((node) => node.isBase === true)
+      .map((node) => ({ equationId: node.equationId, equationNumber: node.equationNumber })),
+  };
+}
+
 export function getEquationDetail(db: TextbookDb, equationId: string) {
   const equation = getEquationById(db, equationId);
   if (!equation) return undefined;
@@ -608,6 +700,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
     derivationGraph,
     derivationChainCandidates: getDerivationChainCandidatesForEquation(db, equationId),
     derivationChainPaths: getDerivationChainPaths(db, equation.bookId, equationId),
+    baseDerivation: getBaseDerivation(db, equationId),
     lean: lean ?? null,
     narrative,
     comparison,

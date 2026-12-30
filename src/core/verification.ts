@@ -225,6 +225,13 @@ export class LeanVerifier {
           expectedMathlibRevision: this.config.lean.mathlibRevision,
         };
         this.insertResult(result);
+        this.db.run(
+          `UPDATE equations SET formalization_status = ?, not_formalized_reason = ?
+           WHERE lean_declaration_id = ?`,
+          result.kernelVerified ? "kernel_verified" : "verification_failed",
+          result.kernelVerified ? null : result.failureReason,
+          declaration.id,
+        );
         this.db.event("info", "lean_verification_cache_hit", `Reused verified Lean result for ${declaration.name}`, {
           bookId: declaration.bookId,
           targetId: declaration.id,

@@ -270,7 +270,7 @@ export function EquationPage() {
               return (
                 <p className="base-verdict warn">
                   ⚠ {t("Downgraded: relies on explicitly declared approximation/discretization assumptions.")}
-                  {" "}{approximations.map((a) => a.key).join(", ")}
+                  {" "}{approximations.map((a) => a.id.replace(/^.*-assumption-/, "")).join(", ")}
                 </p>
               );
             }
@@ -279,6 +279,51 @@ export function EquationPage() {
             }
             return <p className="base-verdict">{t("Not yet formalized.")}</p>;
           })()}
+        </Card>
+        <Card
+          title={t("Complete derivation from the base")}
+          subtitle={t("Every step from the base premises to this equation, in dependency order; each step is a Lean theorem with its latest verification result.")}
+        >
+          {(data.baseDerivation?.nodes.length ?? 0) === 0 ? (
+            <Empty>{t("No derivation path was recorded for this equation.")}</Empty>
+          ) : (
+            <>
+              <p className="base-derived-summary">{t("{{verified}} of {{total}} steps are Lean kernel verified.", { verified: data.baseDerivation!.kernelVerifiedCount, total: data.baseDerivation!.total })}</p>
+              <ol className="base-derived-list">
+                {data.baseDerivation!.nodes.map((node) => (
+                  <li className={`base-derived-node${node.isBase ? " is-base" : ""}`} key={node.equationId}>
+                    <div className="base-derived-head">
+                      <Link to={`/equations/${node.equationId}`} className="base-derived-link">
+                        {node.equationNumber ? `(${node.equationNumber})` : node.equationId}
+                      </Link>
+                      {node.isBase && <Badge value="base" tone="info" />}
+                      <Badge value={node.kernelVerified === true ? "kernel_verified" : node.kernelVerified === false ? "verification_failed" : "not run"} />
+                      {node.theoremName && <code className="small-code">{node.theoremName}</code>}
+                    </div>
+                    <div className="base-derived-raw"><MathText>{node.raw}</MathText></div>
+                    {node.isBase ? (
+                      <div className="muted small-note">{t("Base: no earlier equation is required; the premises are the assumptions listed below.")}</div>
+                    ) : (
+                      <div className="muted small-note">{t("Derived from")} {node.sourceEquationNumbers.map((number) => `(${number})`).join(", ")}</div>
+                    )}
+                    {node.steps.length > 0 && (
+                      <div className="muted small-note">{node.steps.map((step) => step.operation).join(" → ")}</div>
+                    )}
+                    {node.assumptions.length > 0 && (
+                      <details className="base-derived-assumptions">
+                        <summary>{t("Assumptions ({{count}})", { count: node.assumptions.length })}</summary>
+                        <ul>
+                          {node.assumptions.map((assumption) => (
+                            <li key={assumption.id}><Badge value={assumption.kind} /> {assumption.statement}{assumption.introducedDuringFormalization ? ` ${t("(introduced during formalization)")}` : ""}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
         </Card>
 
       </div>

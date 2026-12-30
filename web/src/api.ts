@@ -272,6 +272,33 @@ export interface DerivationChainPath {
   edges: DerivationChainCandidateLink[];
 }
 
+export interface BaseDerivationNode {
+  equationId: string;
+  equationNumber: string | null;
+  raw: string;
+  derivationId: string | null;
+  derivationTitle: string | null;
+  derivationSummary: string | null;
+  theoremName: string | null;
+  formalizationStatus: string;
+  semanticStatus: string;
+  kernelVerified: boolean | null;
+  isBase: boolean;
+  depth: number;
+  assumptions: Array<{ id: string; statement: string; kind: string; explicitInSource: boolean; introducedDuringFormalization: boolean; necessaryForTheorem: boolean; leanRepresentation: string | null }>;
+  sourceEquationIds: string[];
+  sourceEquationNumbers: string[];
+  steps: Array<{ ordinal: number; operation: string; explanation: string; validity: string; previousExpression: string; resultExpression: string }>;
+}
+
+export interface BaseDerivation {
+  nodes: BaseDerivationNode[];
+  total: number;
+  kernelVerifiedCount: number;
+  complete: boolean;
+  roots: Array<{ equationId: string; equationNumber: string | null }>;
+}
+
 export interface EquationDetail {
   equation: Equation;
   book: BookSummary | null;
@@ -283,6 +310,7 @@ export interface EquationDetail {
   derivationGraph: Array<{ id: string; title: string; status: string; targetEquationId: string; relation: string }>;
   derivationChainCandidates: DerivationChainCandidates;
   derivationChainPaths: DerivationChainPath[];
+  baseDerivation?: BaseDerivation;
   lean: {
     declaration: LeanDeclaration;
     latestVerification: VerificationResult | null;
