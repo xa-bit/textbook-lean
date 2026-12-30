@@ -8,7 +8,7 @@ Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introdu
 Section: 5.2 (chapter 5)
 Target equation: (5.13a)
 Source equations used: (5.13a)
-Formalization provenance: curated_fixture
+Formalization provenance: model_generated
 Theorem: fickian_flux_definition_5_13a
 Imports: Mathlib
 Mathematical review is separate from Lean kernel acceptance.
@@ -20,9 +20,13 @@ noncomputable def gfd05_qx (A cx : ℝ) : ℝ := -A * cx
 noncomputable def gfd05_qy (A cy : ℝ) : ℝ := -A * cy
 noncomputable def gfd05_qz (kap cz : ℝ) : ℝ := -kap * cz
 
+import Mathlib
+
+noncomputable def gfd05_qx (A cx : ℝ) : ℝ := -A * cx
+noncomputable def gfd05_qy (A cy : ℝ) : ℝ := -A * cy
+noncomputable def gfd05_qz (kap cz : ℝ) : ℝ := -kap * cz
+
 theorem fickian_flux_definition_5_13a (A cx cy cz kap : ℝ) :
     gfd05_qx A cx = -A * cx ∧ gfd05_qy A cy = -A * cy ∧
       gfd05_qz kap cz = -kap * cz := by
-  constructor
-  · rfl
-  constructor <;> rfl
+  refine ⟨rfl, rfl, rfl⟩

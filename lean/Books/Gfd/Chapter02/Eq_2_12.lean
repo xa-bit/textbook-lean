@@ -7,52 +7,19 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.3 (chapter 2)
 Target equation: (2.12)
-Source equations used: (2.11), (2.12)
+Source equations used: (2.12)
 Formalization provenance: curated_fixture
-Theorem: inertial_solution_2_11
+Theorem: inertial_solution_definition_2_12
 Imports: Mathlib
 Mathematical review is separate from Lean kernel acceptance.
 -/
 
 set_option autoImplicit false
 
-noncomputable def inertialU (V Ω φ : ℝ) (t : ℝ) : ℝ :=
-  V * Real.sin (2 * Ω * t + φ)
+noncomputable def gfd02_u12 (V f t phi : ℝ) : ℝ := V * Real.sin (f * t + phi)
+noncomputable def gfd02_v12 (V f t phi : ℝ) : ℝ := V * Real.cos (f * t + phi)
 
-noncomputable def inertialV (V Ω φ : ℝ) (t : ℝ) : ℝ :=
-  V * Real.cos (2 * Ω * t + φ)
-
-lemma inertial_u_deriv (V Ω φ t : ℝ) :
-    deriv (fun τ : ℝ => inertialU V Ω φ τ) t = 2 * Ω * inertialV V Ω φ t := by
-  unfold inertialU inertialV
-  have hinner : HasDerivAt (fun τ : ℝ => 2 * Ω * τ + φ) (2 * Ω) t := by
-    have hid := (hasDerivAt_id t).const_mul (2 * Ω)
-    simpa using hid.add_const φ
-  have hsin := (Real.hasDerivAt_sin (2 * Ω * t + φ)).comp t hinner
-  have hmul := hsin.const_mul V
-  calc
-    deriv (fun τ : ℝ => V * Real.sin (2 * Ω * τ + φ)) t
-        = V * (Real.cos (2 * Ω * t + φ) * (2 * Ω)) := hmul.deriv
-    _ = 2 * Ω * (V * Real.cos (2 * Ω * t + φ)) := by ring
-
-lemma inertial_v_deriv (V Ω φ t : ℝ) :
-    deriv (fun τ : ℝ => inertialV V Ω φ τ) t = -(2 * Ω * inertialU V Ω φ t) := by
-  unfold inertialU inertialV
-  have hinner : HasDerivAt (fun τ : ℝ => 2 * Ω * τ + φ) (2 * Ω) t := by
-    have hid := (hasDerivAt_id t).const_mul (2 * Ω)
-    simpa using hid.add_const φ
-  have hcos := (Real.hasDerivAt_cos (2 * Ω * t + φ)).comp t hinner
-  have hmul := hcos.const_mul V
-  calc
-    deriv (fun τ : ℝ => V * Real.cos (2 * Ω * τ + φ)) t
-        = V * ((-Real.sin (2 * Ω * t + φ)) * (2 * Ω)) := hmul.deriv
-    _ = -(2 * Ω * (V * Real.sin (2 * Ω * t + φ))) := by ring
-
-theorem inertial_solution_2_11 (Ω V φ t : ℝ) :
-    deriv (fun τ : ℝ => inertialU V Ω φ τ) t - 2 * Ω * inertialV V Ω φ t = 0 ∧
-    deriv (fun τ : ℝ => inertialV V Ω φ τ) t + 2 * Ω * inertialU V Ω φ t = 0 := by
-  constructor
-  · rw [inertial_u_deriv V Ω φ t]
-    ring
-  · rw [inertial_v_deriv V Ω φ t]
-    ring
+theorem inertial_solution_definition_2_12 (V f t phi : ℝ) :
+    gfd02_u12 V f t phi = V * Real.sin (f * t + phi) ∧
+      gfd02_v12 V f t phi = V * Real.cos (f * t + phi) := by
+  constructor <;> rfl

@@ -161,6 +161,7 @@ export interface Derivation {
   summary: string;
   status: string;
   sourceEquationIds: string[];
+  sourceEquations?: Array<{ id: string; equationNumber: string | null; raw: string; formalizationStatus: string; semanticStatus: string }>;
   dependsOnDerivationIds: string[];
   stepIds: string[];
   provenance: string;

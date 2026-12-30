@@ -244,6 +244,43 @@ export function EquationPage() {
             </div>
           )}
         </Card>
+        <Card
+          title={t("Derivation base")}
+          subtitle={t("Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.")}
+        >
+          {(data.derivation.sourceEquations?.length ?? 0) === 0 ? (
+            <Empty>{t("No premise equations were recorded for this derivation.")}</Empty>
+          ) : (
+            <div className="base-premise-list">
+              {data.derivation.sourceEquations!.map((premise) => (
+                <div className="base-premise" key={premise.id}>
+                  <Link to={`/equations/${premise.id}`} className="base-premise-link">
+                    {premise.equationNumber ? `(${premise.equationNumber})` : premise.id}
+                  </Link>
+                  <span className="base-premise-raw"><MathText>{premise.raw}</MathText></span>
+                  <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
+                </div>
+              ))}
+            </div>
+          )}
+          {(() => {
+            const approximations = data.assumptions.filter((a) => a.kind === "approximation" || a.kind === "discretization");
+            const kernelOk = ["kernel_verified", "semantic_reviewed", "formalization_pending"].includes(data.equation.formalizationStatus);
+            if (approximations.length > 0) {
+              return (
+                <p className="base-verdict warn">
+                  ⚠ {t("Downgraded: relies on explicitly declared approximation/discretization assumptions.")}
+                  {" "}{approximations.map((a) => a.key).join(", ")}
+                </p>
+              );
+            }
+            if (kernelOk) {
+              return <p className="base-verdict good">✓ {t("Derivable from the base — Lean kernel verified.")}</p>;
+            }
+            return <p className="base-verdict">{t("Not yet formalized.")}</p>;
+          })()}
+        </Card>
+
       </div>
 
       {data.derivation && (

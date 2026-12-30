@@ -234,6 +234,17 @@ export function getDerivationById(db: TextbookDb, derivationId: string) {
   const row = db.get<Record<string, unknown>>(`SELECT * FROM derivations WHERE id = ?`, derivationId);
   if (!row) return undefined;
   const derivation = mapDerivationRow(row);
+  const sourceEquations = derivation.sourceEquationIds.flatMap((id) => {
+    const eq = getEquationById(db, id);
+    if (!eq) return [];
+    return [{
+      id: eq.id,
+      equationNumber: eq.source.equationNumber,
+      raw: eq.raw,
+      formalizationStatus: eq.formalizationStatus,
+      semanticStatus: eq.semanticStatus,
+    }];
+  });
   const steps = db.all<Record<string, unknown>>(
     `SELECT * FROM derivation_steps WHERE derivation_id = ? ORDER BY ordinal`,
     derivationId,
@@ -252,6 +263,7 @@ export function getDerivationById(db: TextbookDb, derivationId: string) {
   return {
     ...derivation,
     steps,
+    sourceEquations,
     target: target ? equationSummary(target) : null,
     upstream,
     leanDeclarationId: target?.leanDeclarationId ?? null,

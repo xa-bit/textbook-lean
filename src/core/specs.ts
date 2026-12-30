@@ -38,7 +38,7 @@ const AssumptionFixtureSchema = z.object({
   statement: z.string().min(1),
   explanation: z.string().default(""),
   explicitInSource: z.boolean(),
-  kind: z.enum(["mathematical", "physical", "empirical", "computational", "definitional", "approximation", "discretization", "source-premise"]),
+  kind: z.enum(["mathematical", "physical", "empirical", "computational", "definitional", "approximation", "discretization", "source-premise", "first-principle"]),
   necessaryForTheorem: z.boolean().default(true),
   leanRepresentation: z.string().nullable().default(null),
   introducedDuringFormalization: z.boolean().default(false),

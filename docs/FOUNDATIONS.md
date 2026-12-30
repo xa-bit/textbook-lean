@@ -158,6 +158,19 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 ---
 
+## §G 降级与不可形式化清单(统一浏览的理由)
+
+以下条目无法完全 Lean 化,已按降级策略处理;网页"基底"页与下方自动生成表同步列出。
+
+| 条目 | 书中出处 | 降级方式与理由 | 一级结论(已证) |
+|---|---|---|---|
+| (3.1) 的雷诺输运/散度定理推导 | §3.1(外引 Sturm 2001) | 书中亦不推导;采纳 (3.1) 为第一性原理前提谓词 | 摄动恒等式 w0+s2+dL=0(continuity_expansion_identity_3_1,已证) |
+| (3.19) 体积守恒的量级论证 \|ρ′\|≪ρ0 | 行 2675–2687 | "≪" 不可直接形式化;改为显式公设 div_u=0(kind: approximation) | boussinesq_consequence_3_19:Dρ′/Dt=0(已证) |
+| (5.16)–(5.19) 解的唯一性 | §5.4 | 需热方程唯一性理论(能量法),超出当前基础设施;降级为仅验证候选解满足 PDE | diffusion_solution_satisfies_5_16(已证) |
+| (7.60)–(7.66) 共轭梯度收敛性 | §7.9 | 需线性代数谱理论;降级为算法定义节点(7.57/7.63/7.65 可后续形式化) | 未做 |
+| 第 15 章 TVD 充分性(系数∈[0,1]⟹TVD) | (15.80)–(15.84) | 完整扫描论证复杂;已证最坏情形界与充分性半程 | 15.81/15.82/15.83/15.84(已证) |
+| (2.9)/(2.10) 旋转系科氏项推导 | §2.3 | 刚体运动学形式化量大;采纳结果 (2.20) 为前提 | 未做(结果可采纳) |
+
 ## §F 自动生成部分
 
 依赖它的节点清单由 fixture 账本程序化聚合;若手工编辑会被下次生成覆盖。
@@ -747,5 +760,13 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.14) | `V_nonnegative_wlog` | 原文前提 | 原文 | The amplitude V may be chosen nonnegative without loss of generality. |
 | (2.14) | `f_nonzero` | 数学条件 | 形式化引入 | f = 2Ω is nonzero (equivalently Ω ≠ 0). |
 | (2.14) | `initial_position_constants` | 定义性 | 原文 | x_0 and y_0 are constants of integration determined by the particle's initial coordinates. |
+
+## 降级与近似依赖节点(统一浏览)
+
+| 公式 | Lean 定理 | 降级理由(显式声明的近似/离散化假设) |
+|---|---|---|
+| (3.19) | `incompressibility_definition_3_19` | 采用体积守恒近似 div_u = 0(即 (3.19) 本身,由 ||rho'|| << rho0 的 Boussinesq 量级论证支持)(boussinesq_volume_conservation_3_19) |
+| (15.41) | `wind_impulse_approximation_15_41` | I = (1/(rho0*H)) ∫_event τ dt is the source's ≃ approximation(impulse_approximation_15_41) |
+| (15.5) | `margules_relation_15_5` | (v1-v2)/Δz = -g/(ρ0 f) · (ρ2-ρ1)/Δx(explicit_finite_difference_15_5) |
 
 <!-- AUTO:END -->

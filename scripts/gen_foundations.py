@@ -135,6 +135,19 @@ def build_auto(nodes):
     out.append(reverse_index(nodes))
     out.append("## 全部假设账本(按节点)\n")
     out.append(assumption_table(nodes))
+    out.append("## 降级与近似依赖节点(统一浏览)\n")
+    downgraded = [n for n in nodes if any(a.get("kind") in ("approximation", "discretization") for a in n["assumptions"])]
+    if not downgraded:
+        out.append("_无_\n")
+    else:
+        lines = ["| 公式 | Lean 定理 | 降级理由(显式声明的近似/离散化假设) |", "|---|---|---|"]
+        for n in downgraded:
+            reasons = "; ".join(
+                f"{a.get('statement','')}({a.get('key','')})"
+                for a in n["assumptions"] if a.get("kind") in ("approximation", "discretization")
+            )
+            lines.append(f"| ({n['num']}) | `{n['theorem']}` | {reasons.replace('|', chr(124)+chr(124))} |")
+        out.append("\n".join(lines) + "\n")
     out.append("<!-- AUTO:END -->")
     return "\n".join(out) + "\n"
 
