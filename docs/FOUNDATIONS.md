@@ -147,7 +147,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | 显式/隐式/半隐式时间步 | (2.44)–(2.47) | 定义未形式化;**能量行为已证**:2.29(前向欧拉放大)、2.31(后向欧拉衰减)、2.33(半隐式比值)三条归纳真证明 |
 | FTCS 显式扩散 + von Neumann 分析 | (5.27)、(5.34)、(5.35) | 更新定义 (5.27) 已验证;**5.34(放大因子)、5.35(D≤1/2 稳定性)真证明** |
 | 隐式扩散 | (5.41)、(5.42) | **5.42(无条件稳定)真证明** |
-| 蛙跳/迎风平流 | (6.21)、(6.33)、(6.27) | 6.33 已验证;6.27 频散恒等式未形式化(原型未完成) |
+| 蛙跳/迎风平流 | (6.21)、(6.33)、(6.27)、(6.29) | 6.33 已验证;**6.27 数值色散关系真证明**(实频形式);**6.29 精确色散恒等式 + 行波验证真证明** |
 | TVD 限幅器 | (15.73)–(15.75) | 定义性节点已验证;TVD 充分性证明未完成 |
 | (3.1)→(15.5) 的有限差分离散化 | §15.1 | `margules_relation_15_5`(kernel-verified;**用户批准的显式离散化近似**,语义 changes_requested) |
 
@@ -294,7 +294,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (5.42) | `implicit_scheme_damping_5_42` | kernel-verified(语义:需修改) | (5.42) |
 | (5.7) | `turbulent_wavenumber_definition_5_7` | kernel-verified(语义:需修改) | (5.7) |
 
-### 第 6 章(渐进工作区(第 1–6 章),5 个节点)
+### 第 6 章(渐进工作区(第 1–6 章),7 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -302,6 +302,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (6.11) | `translation_solution_satisfies_6_10` | kernel-verified(语义:需修改) | (6.11) |
 | (6.13) | `centered_flux_definition_6_13` | kernel+语义通过(语义通过) | (6.13) |
 | (6.22) | `courant_number_definition_6_22` | kernel+语义通过(语义通过) | (6.22) |
+| (6.27) | `leapfrog_dispersion_6_27` | kernel-verified(语义:需修改) | (6.21), (6.27) |
+| (6.29) | `exact_dispersion_discrete_6_29` | kernel+语义通过(语义通过) | (6.22), (6.29) |
 | (6.33) | `upwind_update_definition_6_33` | kernel+语义通过(语义通过) | (6.33) |
 
 ### 第 15 章(默认工作区(第 15–16 章及第 2/3 章节样本),80 个节点)
@@ -504,7 +506,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (6.10) | (6.10) |
 | (6.11) | (6.11) |
 | (6.13) | (6.13) |
-| (6.22) | (6.22) |
+| (6.21) | (6.27) |
+| (6.22) | (6.22), (6.29) |
+| (6.27) | (6.27) |
+| (6.29) | (6.29) |
 | (6.33) | (6.33) |
 | (15.10) | (15.10), (15.12), (15.23) |
 | (15.11) | (15.11), (15.12), (15.13), (15.45) |
@@ -641,6 +646,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (5.42) | `nonnegative_diffusion_number_5_42` | 原文前提 | 原文 | 0 ≤ D |
 | (5.7) | `nonzero_eddy_size_5_7` | 数学条件 | 形式化引入 | d != 0 |
 | (6.22) | `nonzero_grid_spacing_6_22` | 数学条件 | 形式化引入 | dx != 0 |
+| (6.27) | `complex_dispersion_relation_6_27` | 原文前提 | 原文 | 对 (6.21) 的蛙跳差分方程代入 Fourier 模态 exp(i(kx x − ω̃ Δt)) 得到复数色散关系 exp(−iω̃Δt) − exp(iω̃Δt) = −C(exp(ikxΔx) − exp(−ikxΔx)) |
+| (6.29) | `nonzero_grid_spacing_6_29` | 数学条件 | 形式化引入 | dx != 0 |
+| (6.29) | `courant_number_6_29` | 原文前提 | 原文 | C = u Δt / Δx  (6.22) |
+| (6.29) | `exact_dispersion_relation_6_29` | 原文前提 | 原文 | ω = u kx |
 | (15.1) | `nonzero_reference_density_15_1` | 数学条件 | 形式化引入 | rho0 != 0 |
 | (15.10) | `nonzero_depth_15_10` | 数学条件 | 形式化引入 | h != 0 |
 | (15.10) | `nonzero_initial_depth_15_10` | 数学条件 | 形式化引入 | H != 0 |

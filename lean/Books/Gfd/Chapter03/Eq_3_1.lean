@@ -68,15 +68,20 @@ theorem perturbation_div_bound_3_1 (rho0 rho_p div_u dL epsilon : ℝ)
     rw [abs_le]
     exact ⟨by linarith [hn1, hn2], by linarith [le_abs_self (rho_p * div_u), le_abs_self dL]⟩
   have hmul : abs (rho_p * div_u) = abs rho_p * abs div_u := abs_mul _ _
-  have hstep : rho0 * abs div_u = abs (rho_p * div_u + dL) := by
-    rw [← h1, h2, abs_neg]
   have hkey : rho0 * abs div_u ≤ epsilon * rho0 * abs div_u + abs dL := by
+    have hbase : rho0 * abs div_u = abs (rho_p * div_u + dL) := by
+      calc
+        rho0 * abs div_u = abs (rho0 * div_u) := h1.symm
+        _ = abs (-(rho_p * div_u + dL)) := by rw [h2]
+        _ = abs (rho_p * div_u + dL) := by rw [abs_neg]
     calc
-      rho0 * abs div_u = abs (rho_p * div_u + dL) := hstep
+      rho0 * abs div_u = abs (rho_p * div_u + dL) := hbase
       _ ≤ abs (rho_p * div_u) + abs dL := htri
       _ = abs rho_p * abs div_u + abs dL := by rw [hmul]
       _ ≤ epsilon * rho0 * abs div_u + abs dL := by
-        linarith [mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)]
+        have hmul' : abs rho_p * abs div_u ≤ epsilon * rho0 * abs div_u :=
+          mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)
+        linarith
   have hsum : epsilon * rho0 * abs div_u + (rho0 * (1 - epsilon)) * abs div_u
       = rho0 * abs div_u := by ring
   have h5 : (rho0 * (1 - epsilon)) * abs div_u ≤ abs dL := by

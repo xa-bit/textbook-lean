@@ -5152,6 +5152,229 @@
       }
     },
     {
+      "equationNumber": "6.27",
+      "title": "Numerical dispersion relation: sin(ω̃Δt) = C sin(kx Δx)",
+      "summary": "Lean proof of the leapfrog numerical dispersion relation (6.27): starting from the complex relation obtained by substituting the Fourier mode into the leapfrog difference equation (6.21) — exp(−iω̃Δt) − exp(iω̃Δt) = −C(exp(ikxΔx) − exp(−ikxΔx)) — expand both exponentials with Euler's formula and equate imaginary parts to obtain sin(ω̃Δt) = C sin(kx Δx).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.21",
+        "6.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_dispersion_relation_6_27",
+          "statement": "对 (6.21) 的蛙跳差分方程代入 Fourier 模态 exp(i(kx x − ω̃ Δt)) 得到复数色散关系 exp(−iω̃Δt) − exp(iω̃Δt) = −C(exp(ikxΔx) − exp(−ikxΔx))",
+          "explanation": "The complex relation is the substitution into the leapfrog difference equation (6.21); the Lean theorem takes it as an explicit hypothesis and extracts the real sine dispersion relation by Euler's formula and imaginary parts.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hcomplex",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.27",
+          "equations": [
+            "6.27"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of the leapfrog numerical dispersion relation (6.27): expand the complex exponentials of the substitution relation with Euler's formula, take imaginary parts, and cancel the common factor 2.",
+        "steps": [
+          {
+            "previousExpression": "complex dispersion relation from substituting the Fourier mode into (6.21)",
+            "resultExpression": "sin(ω̃Δt) = C sin(kxΔx)",
+            "operation": "Expand both complex exponentials (Euler), equate imaginary parts, cancel a factor 2.",
+            "explanation": "Real dispersion relation (6.27).",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "complex_dispersion_relation_6_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.27",
+              "6.21"
+            ],
+            "leanHelperNames": [
+              "complex_exp_cos_sin"
+            ],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The substitution into the difference equation (6.21) itself is recorded as the explicit complex hypothesis, not derived here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_dispersion_6_27",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem complex_exp_cos_sin (y : ℝ) :\n    Complex.exp (y * Complex.I) = ↑(Real.cos y) + ↑(Real.sin y) * Complex.I := by\n  rw [Complex.exp_mul_I y, ← Complex.ofReal_cos, ← Complex.ofReal_sin]\nset_option maxHeartbeats 1000000 in\ntheorem leapfrog_dispersion_6_27 (C kx dx omega_t : ℝ)\n    (hcomplex : Complex.exp (-(omega_t * dx) * Complex.I) - Complex.exp ((omega_t * dx) * Complex.I)\n      = -(C) * (Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I))) :\n    Real.sin (omega_t * dx) = C * Real.sin (kx * dx) := by\n  have h1 : Complex.exp (-(omega_t * dx) * Complex.I) - Complex.exp ((omega_t * dx) * Complex.I)\n      = (-2 * Real.sin (omega_t * dx)) * Complex.I := by\n    rw [← Complex.ofReal_mul, ← Complex.ofReal_neg,\n      complex_exp_cos_sin (-(omega_t * dx)), complex_exp_cos_sin (omega_t * dx),\n      Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]\n    ring\n  have h2 : Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I)\n      = (2 * Real.sin (kx * dx)) * Complex.I := by\n    rw [← Complex.ofReal_mul, complex_exp_cos_sin (kx * dx), ← Complex.ofReal_neg,\n      complex_exp_cos_sin (-(kx * dx)), Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]\n    ring\n  rw [h1, h2] at hcomplex\n  have hI : (Complex.I : ℂ) ≠ 0 := by simp\n  have h2' : (-2 * Real.sin (omega_t * dx)) * Complex.I\n      = (-(C * 2 * Real.sin (kx * dx))) * Complex.I := by rw [hcomplex]; ring\n  have him : Complex.im ((-2 * Real.sin (omega_t * dx)) * Complex.I)\n      = Complex.im (-(C * 2 * Real.sin (kx * dx)) * Complex.I) := by rw [h2']\n  simp [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, ← Complex.ofReal_mul, Complex.sin_ofReal_re] at him\n  linarith [him]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "kx",
+          "dx",
+          "omega_t",
+          "hcomplex"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem leapfrog_dispersion_6_27",
+            "description": "Numerical dispersion relation (6.27)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proves the sine form of the dispersion relation from the complex relation; the substitution into the leapfrog difference equation (6.21) is taken as the explicit hypothesis."
+        ]
+      }
+    },
+    {
+      "equationNumber": "6.29",
+      "title": "Exact dispersion relation in discrete parameters: ωΔt = C kx Δx",
+      "summary": "Lean proof of (6.29): with the Courant number C = uΔt/Δx (6.22) and the exact dispersion ω = u kx, the discrete-parameter form is ωΔt = C kx Δx (pure algebra). The fixture additionally verifies that the sinusoidal plane wave sin(kx x − u kx t) with the exact advection frequency u kx satisfies the advection equation, i.e. that ω = u kx is the exact dispersion relation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.22",
+        "6.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_grid_spacing_6_29",
+          "statement": "dx != 0",
+          "explanation": "The Courant number divides by the grid spacing.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "6.29",
+          "equations": [
+            "6.29"
+          ]
+        },
+        {
+          "key": "courant_number_6_29",
+          "statement": "C = u Δt / Δx  (6.22)",
+          "explanation": "The Courant number definition from (6.22) used in (6.29).",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hC",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.29",
+          "equations": [
+            "6.22"
+          ]
+        },
+        {
+          "key": "exact_dispersion_relation_6_29",
+          "statement": "ω = u kx",
+          "explanation": "The exact advection dispersion relation that is rewritten in discrete parameters.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "homega",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.29",
+          "equations": [
+            "6.29"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (6.29) from C = uΔt/Δx and ω = u kx, plus verification that sin(kx x − u kx t) solves the advection equation with frequency u kx.",
+        "steps": [
+          {
+            "previousExpression": "C = uΔt/Δx (6.22) and ω = u kx",
+            "resultExpression": "ωΔt = C kx Δx",
+            "operation": "Substitute and clear the nonzero Δx.",
+            "explanation": "(6.29) in discrete parameters.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_grid_spacing_6_29",
+              "courant_number_6_29",
+              "exact_dispersion_relation_6_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.29",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "sin(kx x − u kx t)",
+            "resultExpression": "∂t sin(...) + u ∂x sin(...) = 0",
+            "operation": "Chain rule in t and x, ring.",
+            "explanation": "Verifies that the exact dispersion ω = u kx corresponds to a traveling wave solution.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The comparison with the discrete root and the origin of the π/Δt spurious mode are discussed in the text but not formalized here."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "exact_dispersion_discrete_6_29",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem exact_dispersion_discrete_6_29 (u kx dt dx C omega : ℝ) (hdx : dx ≠ 0)\n    (hC : C = u * dt / dx) (homega : omega = u * kx) :\n    omega * dt = C * kx * dx := by\n  subst homega\n  rw [hC]\n  field_simp\n\ntheorem plane_wave_dispersion_6_29 (u k t x : ℝ) :\n    deriv (fun τ : ℝ => Real.sin (k * x - u * k * τ)) t\n      + u * deriv (fun ξ : ℝ => Real.sin (k * ξ - u * k * t)) x = 0 ∧\n    deriv (fun τ : ℝ => Real.sin (k * x - u * k * τ)) t\n      = Real.cos (k * x - u * k * t) * (-(u * k)) := by\n  have hlinT : HasDerivAt (fun τ : ℝ => k * x - u * k * τ) (-(u * k)) t := by\n    have hdiff : DifferentiableAt ℝ (fun τ : ℝ => k * x - u * k * τ) t := by fun_prop\n    have hd : deriv (fun τ : ℝ => k * x - u * k * τ) t = -(u * k) := by simp\n    have h1 := hdiff.hasDerivAt\n    rw [hd] at h1\n    exact h1\n  have hlinX : HasDerivAt (fun ξ : ℝ => k * ξ - u * k * t) k x := by\n    simpa using ((hasDerivAt_id x).const_mul k).sub_const (u * k * t)\n  have hsinT : HasDerivAt (fun τ : ℝ => Real.sin (k * x - u * k * τ))\n      (Real.cos (k * x - u * k * t) * (-(u * k))) t := hlinT.sin\n  have hsinX : HasDerivAt (fun ξ : ℝ => Real.sin (k * ξ - u * k * t))\n      (Real.cos (k * x - u * k * t) * k) x := hlinX.sin\n  rw [hsinT.deriv, hsinX.deriv]\n  constructor <;> ring",
+        "additionalAssumptionKeys": [
+          "nonzero_grid_spacing_6_29"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "kx",
+          "dt",
+          "dx",
+          "C",
+          "omega",
+          "hdx",
+          "hC",
+          "homega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem exact_dispersion_discrete_6_29",
+            "description": "Exact dispersion relation in discrete parameters (6.29)"
+          },
+          {
+            "pattern": "theorem plane_wave_dispersion_6_29",
+            "description": "Traveling-wave verification of the exact dispersion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The algebraic identity and the traveling-wave check are proved; comparison to the numerical root (6.27) and the spurious mode discussion are not formalized here."
+        ]
+      }
+    },
+    {
       "equationNumber": "6.33",
       "title": "Definition of the upwind update",
       "summary": "Definitional Lean theorem for (6.33): the upwind update c_i^{n+1} = c_i^n − C(c_i^n − c_{i−1}^n). Direct ancestor of the chapter-15 upwind updates (15.72), (15.77) and the TVD analysis built on them.",
