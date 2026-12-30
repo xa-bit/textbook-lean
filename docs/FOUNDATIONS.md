@@ -180,7 +180,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 ## 自动生成的节点清单(按章)
 
-### 第 1 章(渐进工作区(第 1–6 章),30 个节点)
+### 第 1 章(渐进工作区(第 1–6 章),35 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -188,11 +188,15 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.10) | `derivative_as_limit_1_10` | kernel+语义通过(语义通过) | (1.10) |
 | (1.11) | `forward_difference_definition_1_11` | kernel-verified(语义:需修改) | (1.11) |
 | (1.12) | `taylor_cubic_exact_1_12` | kernel-verified(语义:需修改) | (1.12) |
+| (1.13) | `forward_difference_error_1_13` | kernel-verified(语义:需修改) | (1.13) |
 | (1.14) | `time_step_smallness_definition_1_14` | kernel-verified(语义:需修改) | (1.14) |
+| (1.15) | `forward_difference_error_1_15` | kernel-verified(语义:需修改) | (1.15) |
 | (1.16) | `grid_spacing_smallness_definition_1_16` | kernel-verified(语义:需修改) | (1.16) |
 | (1.17) | `grid_points_definition_1_17` | kernel+语义通过(语义通过) | (1.17) |
 | (1.18) | `time_steps_definition_1_18` | kernel+语义通过(语义通过) | (1.18) |
+| (1.19) | `taylor_expansion_1_19` | kernel+语义通过(语义通过) | (1.19) |
 | (1.2) | `omega_definition_1_2` | kernel+语义通过(语义通过) | (1.2) |
+| (1.20) | `taylor_expansion_1_20` | kernel+语义通过(语义通过) | (1.20) |
 | (1.21) | `backward_difference_definition_1_21` | kernel-verified(语义:需修改) | (1.21) |
 | (1.22) | `centered_difference_definition_1_22` | kernel-verified(语义:需修改) | (1.22) |
 | (1.23) | `sinusoid_definition_1_23` | kernel-verified(语义:需修改) | (1.23) |
@@ -201,6 +205,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.26) | `interpolation_combination_exact_quartic_1_26` | kernel-verified(语义:需修改) | (1.24), (1.25), (1.26) |
 | (1.27) | `truncation_error_1_27` | kernel-verified(语义:需修改) | (1.25), (1.27) |
 | (1.28) | `general_stencil_definition_1_28` | kernel-verified(语义:需修改) | (1.28) |
+| (1.29) | `taylor_general_q_1_29` | kernel+语义通过(语义通过) | (1.29) |
 | (1.3) | `scale_ratio_identity_1_3` | kernel+语义通过(语义通过) | (1.3) |
 | (1.30) | `second_difference_definition_1_30` | kernel-verified(语义:需修改) | (1.30) |
 | (1.31) | `sinusoid_phase_definition_1_31` | kernel-verified(语义:需修改) | (1.31) |
@@ -412,7 +417,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),14 个节点)
+### 第  章(渐进工作区(第 1–6 章),15 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -422,6 +427,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `third_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `fourth_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `fourth_order_coefficient_solution_1_25` | unknown | (1.25) |
+| () | `atmosphere_velocity_scale_example` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -454,10 +460,14 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.10) | (1.10) |
 | (1.11) | (1.11) |
 | (1.12) | (1.12) |
+| (1.13) | (1.13) |
 | (1.14) | (1.14) |
+| (1.15) | (1.15) |
 | (1.16) | (1.16) |
 | (1.17) | (1.17) |
 | (1.18) | (1.18) |
+| (1.19) | (1.19) |
+| (1.20) | (1.20) |
 | (1.21) | (1.21) |
 | (1.22) | (1.22) |
 | (1.23) | (1.23) |
@@ -466,6 +476,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.26) | (1.26) |
 | (1.27) | (1.27) |
 | (1.28) | (1.28) |
+| (1.29) | (1.29) |
 | (1.30) | (1.30) |
 | (1.31) | (1.31) |
 | (1.32) | (1.32) |

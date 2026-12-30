@@ -78,8 +78,7 @@ theorem perturbation_div_bound_3_1 (rho0 rho_p div_u dL epsilon : ℝ)
       _ ≤ abs (rho_p * div_u) + abs dL := htri
       _ = abs rho_p * abs div_u + abs dL := by rw [hmul]
       _ ≤ epsilon * rho0 * abs div_u + abs dL := by
-        have hle := mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)
-        linarith
+        linarith [mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)]
   have hsum : epsilon * rho0 * abs div_u + (rho0 * (1 - epsilon)) * abs div_u
       = rho0 * abs div_u := by ring
   have h5 : (rho0 * (1 - epsilon)) * abs div_u ≤ abs dL := by

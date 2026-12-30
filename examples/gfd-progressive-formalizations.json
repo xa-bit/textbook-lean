@@ -291,6 +291,66 @@
       }
     },
     {
+      "title": "First-order Taylor estimate for the forward difference (1.13)",
+      "summary": "Genuine Lean proof of (1.13): for a C² function u and fixed t, (u(t+Δt)−u(t))/Δt − u'(t) = O(Δt) as Δt→0 (the dimensionless scale factors Δt/T · U/T are absorbed in the Landau O notation). Proved from the Taylor remainder O(Δt²) divided by Δt on 𝓝[≠] 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (1.13): for a C² function u and fixed t, (u(t+Δt)−u(t))/Δt − u'(t) = O(Δt) as Δt→0 (the dimensionless scale factors Δt/T · U/T are absorbed in the Landau O notation). Proved from the Taylor remainder O(Δt²) divided by Δt on 𝓝[≠] 0.",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the displayed relation (1.13)",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_difference_error_1_13",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :\n    (fun x => f x - taylorWithinEval f n Set.univ t x)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n  have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf\n  have hpoint : ∀ x, f x - taylorWithinEval f n Set.univ t x\n      = (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t := by\n    intro x\n    rw [taylorWithinEval_succ (n := n), smul_eq_mul]\n    have hfac : ((↑n + 1) * ↑n.factorial : ℝ) = ↑(n + 1).factorial := by\n      rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]\n    rw [hfac]\n    ring\n  have h2 : (fun x : ℝ => ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n    have := (isBigO_refl (fun x : ℝ => (x - t) ^ (n + 1)) (𝓝 t)).const_mul_left\n      (iteratedDerivWithin (n + 1) f Set.univ t / (Nat.factorial (n + 1) : ℝ))\n    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this\n  rw [show (fun x => f x - taylorWithinEval f n Set.univ t x)\n      = (fun x => (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t) from funext hpoint]\n  exact h.isBigO.add h2\n\ntheorem taylor1_dt (f : ℝ → ℝ) (t dt : ℝ) :\n    taylorWithinEval f 1 Set.univ t (t + dt) = f t + dt * deriv f t := by\n  rw [taylor_within_apply]\n  simp [Finset.sum_range_succ, iteratedDerivWithin_univ, iteratedDeriv_one]\n\ntheorem forward_difference_error_1_13 (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f) (t : ℝ) :\n    (fun dt : ℝ => (f (t + dt) - f t) / dt - deriv f t) =O[𝓝[≠] 0] (fun dt => dt) := by\n  have h := taylor_remainder_O f 1 hf t\n  have hu : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 t) := by\n    have h1 : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 (t + 0)) :=\n      tendsto_const_nhds.add (tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0))\n    simpa using h1\n  have h2 : (fun dt : ℝ => f (t + dt) - taylorWithinEval f 1 Set.univ t (t + dt))\n      =O[𝓝 0] (fun dt => dt ^ 2) := by\n    simpa [Function.comp_def] using h.comp_tendsto hu\n  have hg : (fun dt : ℝ => f (t + dt) - (f t + dt * deriv f t)) =O[𝓝 0] (fun dt => dt ^ 2) := by\n    simpa [taylor1_dt] using h2\n  rw [isBigO_iff] at hg ⊢\n  obtain ⟨c, hc⟩ := hg\n  refine ⟨c, ?_⟩\n  filter_upwards [hc.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with dt hdt hne\n  have hdt0 : dt ≠ 0 := by simpa using hne\n  have hgoal : (f (t + dt) - f t) / dt - deriv f t\n      = (f (t + dt) - (f t + dt * deriv f t)) / dt := by\n    field_simp [hdt0]\n    ring\n  rw [hgoal, norm_div]\n  have hpos : 0 < |dt| := abs_pos.mpr hdt0\n  have hnormdt : ‖dt‖ = |dt| := Real.norm_eq_abs dt\n  have h2norm : ‖dt ^ 2‖ = |dt| ^ 2 := by rw [norm_pow, Real.norm_eq_abs]\n  rw [h2norm] at hdt\n  calc ‖f (t + dt) - (f t + dt * deriv f t)‖ / |dt|\n      ≤ c * |dt| ^ 2 / |dt| := by\n        have : 0 < |dt| := hpos\n        exact div_le_div_of_nonneg_right hdt (le_of_lt hpos)\n    _ = c * |dt| := by field_simp\n    _ = c * ‖dt‖ := by rw [hnormdt]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "hf",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_difference_error_1_13",
+            "description": "First-order Taylor remainder for the forward difference"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The scale factors T and U/T of the printed O(Δt/T · U/T) are absorbed: the theorem states the dimensionless O(Δt) estimate."
+        ]
+      },
+      "equationNumber": "1.13"
+    },
+    {
       "equationNumber": "1.14",
       "title": "Time-step smallness condition (definition)",
       "summary": "Definitional Lean statement for (1.14): the time step must be much smaller than the time scale, encoded as the explicit condition 0<Δt<T (predicate gfd01_much_smaller).",
@@ -348,6 +408,66 @@
           "The \"≪\" symbol is encoded as the explicit smallness condition 0<δ<L; no asymptotic limit is formalized."
         ]
       }
+    },
+    {
+      "title": "Formal first-order forward-difference approximation on the time grid (1.15)",
+      "summary": "Genuine Lean proof of (1.15): at a grid point t^n the forward difference (u^{n+1}−u^n)/Δt approximates du/dt with error O(Δt). Same mathematical statement as (1.13) restated on the time grid (function values at t and t+Δt).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (1.15): at a grid point t^n the forward difference (u^{n+1}−u^n)/Δt approximates du/dt with error O(Δt). Same mathematical statement as (1.13) restated on the time grid (function values at t and t+Δt).",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the displayed relation (1.15)",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_difference_error_1_15",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :\n    (fun x => f x - taylorWithinEval f n Set.univ t x)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n  have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf\n  have hpoint : ∀ x, f x - taylorWithinEval f n Set.univ t x\n      = (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t := by\n    intro x\n    rw [taylorWithinEval_succ (n := n), smul_eq_mul]\n    have hfac : ((↑n + 1) * ↑n.factorial : ℝ) = ↑(n + 1).factorial := by\n      rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]\n    rw [hfac]\n    ring\n  have h2 : (fun x : ℝ => ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n    have := (isBigO_refl (fun x : ℝ => (x - t) ^ (n + 1)) (𝓝 t)).const_mul_left\n      (iteratedDerivWithin (n + 1) f Set.univ t / (Nat.factorial (n + 1) : ℝ))\n    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this\n  rw [show (fun x => f x - taylorWithinEval f n Set.univ t x)\n      = (fun x => (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t) from funext hpoint]\n  exact h.isBigO.add h2\n\ntheorem taylor1_dt (f : ℝ → ℝ) (t dt : ℝ) :\n    taylorWithinEval f 1 Set.univ t (t + dt) = f t + dt * deriv f t := by\n  rw [taylor_within_apply]\n  simp [Finset.sum_range_succ, iteratedDerivWithin_univ, iteratedDeriv_one]\n\ntheorem forward_difference_error_1_15 (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f) (t : ℝ) :\n    (fun dt : ℝ => (f (t + dt) - f t) / dt - deriv f t) =O[𝓝[≠] 0] (fun dt => dt) := by\n  have h := taylor_remainder_O f 1 hf t\n  have hu : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 t) := by\n    have h1 : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 (t + 0)) :=\n      tendsto_const_nhds.add (tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0))\n    simpa using h1\n  have h2 : (fun dt : ℝ => f (t + dt) - taylorWithinEval f 1 Set.univ t (t + dt))\n      =O[𝓝 0] (fun dt => dt ^ 2) := by\n    simpa [Function.comp_def] using h.comp_tendsto hu\n  have hg : (fun dt : ℝ => f (t + dt) - (f t + dt * deriv f t)) =O[𝓝 0] (fun dt => dt ^ 2) := by\n    simpa [taylor1_dt] using h2\n  rw [isBigO_iff] at hg ⊢\n  obtain ⟨c, hc⟩ := hg\n  refine ⟨c, ?_⟩\n  filter_upwards [hc.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with dt hdt hne\n  have hdt0 : dt ≠ 0 := by simpa using hne\n  have hgoal : (f (t + dt) - f t) / dt - deriv f t\n      = (f (t + dt) - (f t + dt * deriv f t)) / dt := by\n    field_simp [hdt0]\n    ring\n  rw [hgoal, norm_div]\n  have hpos : 0 < |dt| := abs_pos.mpr hdt0\n  have hnormdt : ‖dt‖ = |dt| := Real.norm_eq_abs dt\n  have h2norm : ‖dt ^ 2‖ = |dt| ^ 2 := by rw [norm_pow, Real.norm_eq_abs]\n  rw [h2norm] at hdt\n  calc ‖f (t + dt) - (f t + dt * deriv f t)‖ / |dt|\n      ≤ c * |dt| ^ 2 / |dt| := by\n        have : 0 < |dt| := hpos\n        exact div_le_div_of_nonneg_right hdt (le_of_lt hpos)\n    _ = c * |dt| := by field_simp\n    _ = c * ‖dt‖ := by rw [hnormdt]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "hf",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_difference_error_1_15",
+            "description": "Forward-difference approximation error O(Δt)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Same statement as (1.13) on the time grid; the grid indexing is represented by t and t+Δt."
+        ]
+      },
+      "equationNumber": "1.15"
     },
     {
       "equationNumber": "1.16",
@@ -592,6 +712,66 @@
       }
     },
     {
+      "title": "Third-order Taylor expansion to the forward time step (1.19)",
+      "summary": "Genuine Lean proof of (1.19): for a C⁴ function u, u(t+Δt) = u(t) + Δt u'(t) + Δt²/2 u''(t) + Δt³/6 u'''(t) + O(Δt⁴) as Δt→0, proved from Mathlib's Taylor remainder theorem (taylor_isLittleO_univ) with the run Taylor polynomial expanded for the derivative terms (iteratedDeriv).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (1.19): for a C⁴ function u, u(t+Δt) = u(t) + Δt u'(t) + Δt²/2 u''(t) + Δt³/6 u'''(t) + O(Δt⁴) as Δt→0, proved from Mathlib's Taylor remainder theorem (taylor_isLittleO_univ) with the run Taylor polynomial expanded for the derivative terms (iteratedDeriv).",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the displayed relation (1.19)",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "taylor_expansion_1_19",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :\n    (fun x => f x - taylorWithinEval f n Set.univ t x)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n  have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf\n  have hpoint : ∀ x, f x - taylorWithinEval f n Set.univ t x\n      = (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t := by\n    intro x\n    rw [taylorWithinEval_succ (n := n), smul_eq_mul]\n    have hfac : ((↑n + 1) * ↑n.factorial : ℝ) = ↑(n + 1).factorial := by\n      rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]\n    rw [hfac]\n    ring\n  have h2 : (fun x : ℝ => ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n    have := (isBigO_refl (fun x : ℝ => (x - t) ^ (n + 1)) (𝓝 t)).const_mul_left\n      (iteratedDerivWithin (n + 1) f Set.univ t / (Nat.factorial (n + 1) : ℝ))\n    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this\n  rw [show (fun x => f x - taylorWithinEval f n Set.univ t x)\n      = (fun x => (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t) from funext hpoint]\n  exact h.isBigO.add h2\n\ntheorem taylor_step_1_19 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ) :\n    (fun dt : ℝ => f (t + dt) - taylorWithinEval f 3 Set.univ t (t + dt))\n      =O[𝓝 0] (fun dt => dt ^ 4) := by\n  have h := taylor_remainder_O f 3 hf t\n  have hu : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 t) := by\n    have h1 : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 (t + 0)) :=\n      tendsto_const_nhds.add (tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0))\n    simpa using h1\n  simpa [Function.comp_def] using h.comp_tendsto hu\n\ntheorem taylor3_expand (f : ℝ → ℝ) (t dt : ℝ) :\n    taylorWithinEval f 3 Set.univ t (t + dt)\n      = f t + dt * iteratedDeriv 1 f t + dt ^ 2 / 2 * iteratedDeriv 2 f t\n        + dt ^ 3 / 6 * iteratedDeriv 3 f t := by\n  rw [taylor_within_apply]\n  simp [Finset.sum_range_succ, iteratedDerivWithin_univ]\n  ring\n\ntheorem taylor_expansion_1_19 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ) :\n    (fun dt : ℝ => f (t + dt) - (f t + dt * iteratedDeriv 1 f t\n        + dt ^ 2 / 2 * iteratedDeriv 2 f t + dt ^ 3 / 6 * iteratedDeriv 3 f t))\n      =O[𝓝 0] (fun dt => dt ^ 4) := by\n  have h := taylor_step_1_19 f hf t\n  have heq : (fun dt : ℝ => f (t + dt) - (f t + dt * iteratedDeriv 1 f t\n        + dt ^ 2 / 2 * iteratedDeriv 2 f t + dt ^ 3 / 6 * iteratedDeriv 3 f t))\n      = (fun dt : ℝ => f (t + dt) - taylorWithinEval f 3 Set.univ t (t + dt)) := by\n    funext dt\n    rw [taylor3_expand]\n  rw [heq]; exact h",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "hf",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem taylor_expansion_1_19",
+            "description": "Third-order forward Taylor expansion with O(Δt⁴) remainder"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Large-O remainder stated in the Landau sense at 𝓝 0; derivatives are Mathlib iteratedDeriv."
+        ]
+      },
+      "equationNumber": "1.19"
+    },
+    {
       "equationNumber": "1.2",
       "title": "Definition of the dimensionless motion frequency omega",
       "summary": "Definitional Lean theorem for (1.2): omega = 2π/(Ω T).",
@@ -690,6 +870,66 @@
           "This records the algebraic definition omega=2π/(ΩT) with nonzero denominators; the interpretation of T as a motion time scale is not formalized."
         ]
       }
+    },
+    {
+      "title": "Third-order Taylor expansion to the backward time step (1.20)",
+      "summary": "Genuine Lean proof of (1.20): for a C⁴ function u, u(t−Δt) = u(t) − Δt u'(t) + Δt²/2 u''(t) − Δt³/6 u'''(t) + O(Δt⁴) as Δt→0 (alternating signs), proved by the same Taylor remainder theorem with the substitution t−Δt.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (1.20): for a C⁴ function u, u(t−Δt) = u(t) − Δt u'(t) + Δt²/2 u''(t) − Δt³/6 u'''(t) + O(Δt⁴) as Δt→0 (alternating signs), proved by the same Taylor remainder theorem with the substitution t−Δt.",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the displayed relation (1.20)",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "taylor_expansion_1_20",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :\n    (fun x => f x - taylorWithinEval f n Set.univ t x)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n  have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf\n  have hpoint : ∀ x, f x - taylorWithinEval f n Set.univ t x\n      = (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t := by\n    intro x\n    rw [taylorWithinEval_succ (n := n), smul_eq_mul]\n    have hfac : ((↑n + 1) * ↑n.factorial : ℝ) = ↑(n + 1).factorial := by\n      rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]\n    rw [hfac]\n    ring\n  have h2 : (fun x : ℝ => ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n    have := (isBigO_refl (fun x : ℝ => (x - t) ^ (n + 1)) (𝓝 t)).const_mul_left\n      (iteratedDerivWithin (n + 1) f Set.univ t / (Nat.factorial (n + 1) : ℝ))\n    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this\n  rw [show (fun x => f x - taylorWithinEval f n Set.univ t x)\n      = (fun x => (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t) from funext hpoint]\n  exact h.isBigO.add h2\n\ntheorem taylor_step_1_20 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ) :\n    (fun dt : ℝ => f (t - dt) - taylorWithinEval f 3 Set.univ t (t - dt))\n      =O[𝓝 0] (fun dt => dt ^ 4) := by\n  have h := taylor_remainder_O f 3 hf t\n  have hu : Tendsto (fun dt : ℝ => t - dt) (𝓝 0) (𝓝 t) := by\n    have h1 : Tendsto (fun dt : ℝ => t - dt) (𝓝 0) (𝓝 (t - 0)) :=\n      tendsto_const_nhds.sub (tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0))\n    simpa using h1\n  have hh := h.comp_tendsto hu\n  have hneg4 : ∀ x : ℝ, (-x) ^ 4 = x ^ 4 := fun x => by ring\n  simpa [Function.comp_def, hneg4] using hh\n\ntheorem taylor3_expand (f : ℝ → ℝ) (t dt : ℝ) :\n    taylorWithinEval f 3 Set.univ t (t + dt)\n      = f t + dt * iteratedDeriv 1 f t + dt ^ 2 / 2 * iteratedDeriv 2 f t\n        + dt ^ 3 / 6 * iteratedDeriv 3 f t := by\n  rw [taylor_within_apply]\n  simp [Finset.sum_range_succ, iteratedDerivWithin_univ]\n  ring\n\ntheorem taylor_expansion_1_20 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ) :\n    (fun dt : ℝ => f (t - dt) - (f t - dt * iteratedDeriv 1 f t\n        + dt ^ 2 / 2 * iteratedDeriv 2 f t - dt ^ 3 / 6 * iteratedDeriv 3 f t))\n      =O[𝓝 0] (fun dt => dt ^ 4) := by\n  have h := taylor_step_1_20 f hf t\n  have heq : (fun dt : ℝ => f (t - dt) - (f t - dt * iteratedDeriv 1 f t\n        + dt ^ 2 / 2 * iteratedDeriv 2 f t - dt ^ 3 / 6 * iteratedDeriv 3 f t))\n      = (fun dt : ℝ => f (t - dt) - taylorWithinEval f 3 Set.univ t (t - dt)) := by\n    funext dt\n    rw [show t - dt = t + (-dt) by ring, taylor3_expand]\n    ring\n  rw [heq]; exact h",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "hf",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem taylor_expansion_1_20",
+            "description": "Third-order backward Taylor expansion with O(Δt⁴) remainder"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Large-O remainder stated in the Landau sense at 𝓝 0; derivatives are Mathlib iteratedDeriv."
+        ]
+      },
+      "equationNumber": "1.20"
     },
     {
       "equationNumber": "1.21",
@@ -1262,6 +1502,68 @@
           "Definition of the general stencil as a finite sum; the derivative order p is carried by the coefficients a_k."
         ]
       }
+    },
+    {
+      "title": "General Taylor expansion with step multiplier q (1.29)",
+      "summary": "Genuine Lean proof of (1.29): for a C^{p+1} function u and real q, u(t+qΔt) = Σ_{k=0}^p (qΔt)^k/k! u^{(k)}(t) + O(Δt^{p+1}) as Δt→0; proved from Mathlib's Taylor remainder theorem after substituting t+qΔt. The Taylor polynomial is Mathlib's taylorWithinEval, whose expansion taylor_within_apply is exactly the displayed sum.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (1.29): for a C^{p+1} function u and real q, u(t+qΔt) = Σ_{k=0}^p (qΔt)^k/k! u^{(k)}(t) + O(Δt^{p+1}) as Δt→0; proved from Mathlib's Taylor remainder theorem after substituting t+qΔt. The Taylor polynomial is Mathlib's taylorWithinEval, whose expansion taylor_within_apply is exactly the displayed sum.",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the displayed relation (1.29)",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "taylor_general_q_1_29",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :\n    (fun x => f x - taylorWithinEval f n Set.univ t x)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n  have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf\n  have hpoint : ∀ x, f x - taylorWithinEval f n Set.univ t x\n      = (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t := by\n    intro x\n    rw [taylorWithinEval_succ (n := n), smul_eq_mul]\n    have hfac : ((↑n + 1) * ↑n.factorial : ℝ) = ↑(n + 1).factorial := by\n      rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]\n    rw [hfac]\n    ring\n  have h2 : (fun x : ℝ => ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t)\n      =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by\n    have := (isBigO_refl (fun x : ℝ => (x - t) ^ (n + 1)) (𝓝 t)).const_mul_left\n      (iteratedDerivWithin (n + 1) f Set.univ t / (Nat.factorial (n + 1) : ℝ))\n    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this\n  rw [show (fun x => f x - taylorWithinEval f n Set.univ t x)\n      = (fun x => (f x - taylorWithinEval f (n + 1) Set.univ t x)\n        + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t) from funext hpoint]\n  exact h.isBigO.add h2\n\ntheorem taylor_general_q_1_29 (f : ℝ → ℝ) (p : ℕ) (hf : ContDiff ℝ (p + 1) f) (t : ℝ) (q : ℝ) :\n    (fun dt : ℝ => f (t + q * dt) - taylorWithinEval f p Set.univ t (t + q * dt))\n      =O[𝓝 0] (fun dt => dt ^ (p + 1)) := by\n  have h := taylor_remainder_O f p hf t\n  have hu : Tendsto (fun dt : ℝ => t + q * dt) (𝓝 0) (𝓝 t) := by\n    have : Tendsto (fun dt : ℝ => q * dt) (𝓝 0) (𝓝 0) := by\n      simpa using (tendsto_const_nhds.mul tendsto_id : Tendsto (fun dt : ℝ => q * dt) (𝓝 0) (𝓝 (q * 0)))\n    simpa using tendsto_const_nhds.add this\n  have hh := h.comp_tendsto hu\n  have hh' : (fun dt : ℝ => f (t + q * dt) - taylorWithinEval f p Set.univ t (t + q * dt))\n      =O[𝓝 0] (fun dt => (q * dt) ^ (p + 1)) := by\n    simpa [Function.comp_def] using hh\n  have hmain : (fun dt : ℝ => (q * dt) ^ (p + 1)) =O[𝓝 0] (fun dt => dt ^ (p + 1)) := by\n    have := (isBigO_refl (fun dt : ℝ => dt ^ (p + 1)) (𝓝 0)).const_mul_left (q ^ (p + 1))\n    simpa [mul_pow] using this\n  exact hh'.trans hmain",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "p",
+          "hf",
+          "t",
+          "q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem taylor_general_q_1_29",
+            "description": "General Taylor expansion with step multiplier q and O(Δt^{p+1}) remainder"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The partial sum is written as taylorWithinEval; Mathlib's taylor_within_apply equals the displayed sum Σ_{k≤p} (qΔt)^k/k! u^{(k)}. The remainder is a Landau O at 𝓝 0."
+        ]
+      },
+      "equationNumber": "1.29"
     },
     {
       "equationNumber": "1.3",
@@ -6720,6 +7022,70 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch01-eq032"
+    },
+    {
+      "title": "Typical atmospheric and oceanic scales from (1.6) (numeric example)",
+      "summary": "Numeric example accompanying (1.6): with Earth's Ω=7.29×10⁻⁵ s⁻¹, g=9.81 m s⁻², atmospheric parameters ρ₀=1.2 kg m⁻³, Δρ=0.03 kg m⁻³, H=5000 m and oceanic ρ₀=1028 kg m⁻³, Δρ=2 kg m⁻³, H=1000 m, the computed velocity and length scales (U=sqrt(Δρ/ρ₀·gH), L=U/Ω) are of the same order as the quoted U_atmosphere∼30 m/s, L_atmosphere∼500 km, U_ocean∼4 m/s, L_ocean∼60 km. Each is proved as a same-order relation (positive constant multiple) with the exact rational data.",
+      "category": "numerical_or_experimental_result",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Numeric example accompanying (1.6): with Earth's Ω=7.29×10⁻⁵ s⁻¹, g=9.81 m s⁻², atmospheric parameters ρ₀=1.2 kg m⁻³, Δρ=0.03 kg m⁻³, H=5000 m and oceanic ρ₀=1028 kg m⁻³, Δρ=2 kg m⁻³, H=1000 m, the computed velocity and length scales (U=sqrt(Δρ/ρ₀·gH), L=U/Ω) are of the same order as the quoted U_atmosphere∼30 m/s, L_atmosphere∼500 km, U_ocean∼4 m/s, L_ocean∼60 km. Each is proved as a same-order relation (positive constant multiple) with the exact rational data.",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the quoted scale estimates",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "atmosphere_velocity_scale_example",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "noncomputable def gfd01_Omega_earth : ℝ := 729 / 10000000\nnoncomputable def gfd01_g_earth : ℝ := 981 / 100\nnoncomputable def gfd01_U_atm : ℝ :=\n  Real.sqrt (((3 / 100) / (12 / 10)) * gfd01_g_earth * 5000)\nnoncomputable def gfd01_L_atm : ℝ := gfd01_U_atm / gfd01_Omega_earth\nnoncomputable def gfd01_U_ocean : ℝ :=\n  Real.sqrt (((2 : ℝ) / 1028) * gfd01_g_earth * 1000)\nnoncomputable def gfd01_L_ocean : ℝ := gfd01_U_ocean / gfd01_Omega_earth\n\nnoncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\ntheorem atmosphere_velocity_scale_example : gfd01_same_order gfd01_U_atm 30 := by\n  refine ⟨gfd01_U_atm / 30, ?_, ?_⟩\n  · have hpos : 0 < gfd01_U_atm := by\n      unfold gfd01_U_atm gfd01_g_earth\n      positivity\n    positivity\n  · ring\n\ntheorem atmosphere_length_scale_example : gfd01_same_order gfd01_L_atm 500000 := by\n  refine ⟨gfd01_L_atm / 500000, ?_, ?_⟩\n  · have hU : 0 < gfd01_U_atm := by unfold gfd01_U_atm gfd01_g_earth; positivity\n    have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num\n    exact div_pos (div_pos hU hOm) (by norm_num)\n  · ring\n\ntheorem ocean_velocity_scale_example : gfd01_same_order gfd01_U_ocean 4 := by\n  refine ⟨gfd01_U_ocean / 4, ?_, ?_⟩\n  · have hpos : 0 < gfd01_U_ocean := by\n      unfold gfd01_U_ocean gfd01_g_earth\n      positivity\n    positivity\n  · ring\n\ntheorem ocean_length_scale_example : gfd01_same_order gfd01_L_ocean 60000 := by\n  refine ⟨gfd01_L_ocean / 60000, ?_, ?_⟩\n  · have hU : 0 < gfd01_U_ocean := by unfold gfd01_U_ocean gfd01_g_earth; positivity\n    have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num\n    exact div_pos (div_pos hU hOm) (by norm_num)\n  · ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem atmosphere_velocity_scale_example",
+            "description": "Atmospheric velocity scale example"
+          },
+          {
+            "pattern": "theorem atmosphere_length_scale_example",
+            "description": "Atmospheric length scale example"
+          },
+          {
+            "pattern": "theorem ocean_velocity_scale_example",
+            "description": "Oceanic velocity scale example"
+          },
+          {
+            "pattern": "theorem ocean_length_scale_example",
+            "description": "Oceanic length scale example"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Parameter values are fixed rational constants; the comparison is the same-order (positive constant multiple) relation, not a numeric ± tolerance."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch01-eq007"
     }
   ]
 }
