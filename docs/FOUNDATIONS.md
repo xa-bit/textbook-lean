@@ -302,7 +302,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (6.11) | `translation_solution_satisfies_6_10` | kernel-verified(语义:需修改) | (6.11) |
 | (6.13) | `centered_flux_definition_6_13` | kernel+语义通过(语义通过) | (6.13) |
 | (6.22) | `courant_number_definition_6_22` | kernel+语义通过(语义通过) | (6.22) |
-| (6.27) | `leapfrog_dispersion_6_27` | kernel-verified(语义:需修改) | (6.21), (6.27) |
+| (6.27) | `leapfrog_dispersion_complex_6_27` | kernel+语义通过(语义通过) | (6.21), (6.27) |
 | (6.29) | `exact_dispersion_discrete_6_29` | kernel+语义通过(语义通过) | (6.22), (6.29) |
 | (6.33) | `upwind_update_definition_6_33` | kernel+语义通过(语义通过) | (6.33) |
 

@@ -47,6 +47,8 @@ theorem continuity_expansion_identity_3_1
     (h4 : drho_dt = drhp)
     (h5 : fp = (dL - drhp) + s2) :
     w0 + s2 + dL = 0 := by
+  have _ := hw0
+  have _ := hs2
   have h31' : drho_dt + fx + fy + fz = 0 := h31
   linarith [hsum1, h4, h5, h31']
 
@@ -68,20 +70,16 @@ theorem perturbation_div_bound_3_1 (rho0 rho_p div_u dL epsilon : ℝ)
     rw [abs_le]
     exact ⟨by linarith [hn1, hn2], by linarith [le_abs_self (rho_p * div_u), le_abs_self dL]⟩
   have hmul : abs (rho_p * div_u) = abs rho_p * abs div_u := abs_mul _ _
+  have hbase : rho0 * abs div_u = abs (rho_p * div_u + dL) := by
+    rw [← h1, h2, abs_neg]
+  have hle : rho0 * abs div_u ≤ abs (rho_p * div_u) + abs dL := by
+    rw [hbase]
+    exact htri
+  have hmul' : abs rho_p * abs div_u ≤ (epsilon * rho0) * abs div_u :=
+    mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)
+  rw [hmul] at hle
   have hkey : rho0 * abs div_u ≤ epsilon * rho0 * abs div_u + abs dL := by
-    have hbase : rho0 * abs div_u = abs (rho_p * div_u + dL) := by
-      calc
-        rho0 * abs div_u = abs (rho0 * div_u) := h1.symm
-        _ = abs (-(rho_p * div_u + dL)) := by rw [h2]
-        _ = abs (rho_p * div_u + dL) := by rw [abs_neg]
-    calc
-      rho0 * abs div_u = abs (rho_p * div_u + dL) := hbase
-      _ ≤ abs (rho_p * div_u) + abs dL := htri
-      _ = abs rho_p * abs div_u + abs dL := by rw [hmul]
-      _ ≤ epsilon * rho0 * abs div_u + abs dL := by
-        have hmul' : abs rho_p * abs div_u ≤ epsilon * rho0 * abs div_u :=
-          mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)
-        linarith
+    linarith
   have hsum : epsilon * rho0 * abs div_u + (rho0 * (1 - epsilon)) * abs div_u
       = rho0 * abs div_u := by ring
   have h5 : (rho0 * (1 - epsilon)) * abs div_u ≤ abs dL := by

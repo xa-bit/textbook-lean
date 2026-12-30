@@ -5153,8 +5153,8 @@
     },
     {
       "equationNumber": "6.27",
-      "title": "Numerical dispersion relation: sin(ω̃Δt) = C sin(kx Δx)",
-      "summary": "Lean proof of the leapfrog numerical dispersion relation (6.27): starting from the complex relation obtained by substituting the Fourier mode into the leapfrog difference equation (6.21) — exp(−iω̃Δt) − exp(iω̃Δt) = −C(exp(ikxΔx) − exp(−ikxΔx)) — expand both exponentials with Euler's formula and equate imaginary parts to obtain sin(ω̃Δt) = C sin(kx Δx).",
+      "title": "Numerical dispersion relation: sin(ω̃Δt) = C sin(kx Δx) (complex-frequency form)",
+      "summary": "Lean proof of the leapfrog numerical dispersion relation (6.27): starting from the complex relation obtained by substituting the Fourier mode into the leapfrog difference equation (6.21) — exp(−iω̃Δt) − exp(iω̃Δt) = −C(exp(ikxΔx) − exp(−ikxΔx)) — expand both exponentials with Euler's formula and equate imaginary parts to obtain sin(ω̃Δt) = C sin(kx Δx). The fixture additionally proves the complex-frequency version over z : ℂ: from the same exponential relation, Complex.sin z = C · Complex.sin (kx Δx).",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
         "6.21",
@@ -5200,6 +5200,23 @@
             ],
             "provenance": "reconstructed",
             "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "complex exponential relation with z : ℂ",
+            "resultExpression": "Complex.sin z = C · Complex.sin (kx Δx)",
+            "operation": "Unfold Complex.sin = (e^{-iz}−e^{iz})·i/2 and cancel −2i.",
+            "explanation": "Complex-frequency form covering the textbook's tilde-omega that may be complex.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "complex_dispersion_relation_6_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
@@ -5208,10 +5225,10 @@
         "unresolved": false
       },
       "lean": {
-        "theoremName": "leapfrog_dispersion_6_27",
+        "theoremName": "leapfrog_dispersion_complex_6_27",
         "imports": [],
         "definitionsCode": "",
-        "declarationCode": "theorem complex_exp_cos_sin (y : ℝ) :\n    Complex.exp (y * Complex.I) = ↑(Real.cos y) + ↑(Real.sin y) * Complex.I := by\n  rw [Complex.exp_mul_I y, ← Complex.ofReal_cos, ← Complex.ofReal_sin]\nset_option maxHeartbeats 1000000 in\ntheorem leapfrog_dispersion_6_27 (C kx dx omega_t : ℝ)\n    (hcomplex : Complex.exp (-(omega_t * dx) * Complex.I) - Complex.exp ((omega_t * dx) * Complex.I)\n      = -(C) * (Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I))) :\n    Real.sin (omega_t * dx) = C * Real.sin (kx * dx) := by\n  have h1 : Complex.exp (-(omega_t * dx) * Complex.I) - Complex.exp ((omega_t * dx) * Complex.I)\n      = (-2 * Real.sin (omega_t * dx)) * Complex.I := by\n    rw [← Complex.ofReal_mul, ← Complex.ofReal_neg,\n      complex_exp_cos_sin (-(omega_t * dx)), complex_exp_cos_sin (omega_t * dx),\n      Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]\n    ring\n  have h2 : Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I)\n      = (2 * Real.sin (kx * dx)) * Complex.I := by\n    rw [← Complex.ofReal_mul, complex_exp_cos_sin (kx * dx), ← Complex.ofReal_neg,\n      complex_exp_cos_sin (-(kx * dx)), Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]\n    ring\n  rw [h1, h2] at hcomplex\n  have hI : (Complex.I : ℂ) ≠ 0 := by simp\n  have h2' : (-2 * Real.sin (omega_t * dx)) * Complex.I\n      = (-(C * 2 * Real.sin (kx * dx))) * Complex.I := by rw [hcomplex]; ring\n  have him : Complex.im ((-2 * Real.sin (omega_t * dx)) * Complex.I)\n      = Complex.im (-(C * 2 * Real.sin (kx * dx)) * Complex.I) := by rw [h2']\n  simp [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, ← Complex.ofReal_mul, Complex.sin_ofReal_re] at him\n  linarith [him]",
+        "declarationCode": "theorem complex_exp_cos_sin (y : ℝ) :\n    Complex.exp (y * Complex.I) = ↑(Real.cos y) + ↑(Real.sin y) * Complex.I := by\n  rw [Complex.exp_mul_I y, ← Complex.ofReal_cos, ← Complex.ofReal_sin]\nset_option maxHeartbeats 1000000 in\ntheorem leapfrog_dispersion_6_27 (C kx dx omega_t : ℝ)\n    (hcomplex : Complex.exp (-(omega_t * dx) * Complex.I) - Complex.exp ((omega_t * dx) * Complex.I)\n      = -(C) * (Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I))) :\n    Real.sin (omega_t * dx) = C * Real.sin (kx * dx) := by\n  have h1 : Complex.exp (-(omega_t * dx) * Complex.I) - Complex.exp ((omega_t * dx) * Complex.I)\n      = (-2 * Real.sin (omega_t * dx)) * Complex.I := by\n    rw [← Complex.ofReal_mul, ← Complex.ofReal_neg,\n      complex_exp_cos_sin (-(omega_t * dx)), complex_exp_cos_sin (omega_t * dx),\n      Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]\n    ring\n  have h2 : Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I)\n      = (2 * Real.sin (kx * dx)) * Complex.I := by\n    rw [← Complex.ofReal_mul, complex_exp_cos_sin (kx * dx), ← Complex.ofReal_neg,\n      complex_exp_cos_sin (-(kx * dx)), Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]\n    ring\n  rw [h1, h2] at hcomplex\n  have hI : (Complex.I : ℂ) ≠ 0 := by simp\n  have h2' : (-2 * Real.sin (omega_t * dx)) * Complex.I\n      = (-(C * 2 * Real.sin (kx * dx))) * Complex.I := by rw [hcomplex]; ring\n  have him : Complex.im ((-2 * Real.sin (omega_t * dx)) * Complex.I)\n      = Complex.im (-(C * 2 * Real.sin (kx * dx)) * Complex.I) := by rw [h2']\n  simp [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, ← Complex.ofReal_mul, Complex.sin_ofReal_re] at him\n  linarith [him]\n\ntheorem leapfrog_dispersion_complex_6_27 (C kx dx : ℝ) (z : ℂ)\n    (h : Complex.exp (-z * Complex.I) - Complex.exp (z * Complex.I)\n      = -(C : ℂ) * (Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I))) :\n    Complex.sin z = (C : ℂ) * Complex.sin (kx * dx) := by\n  have hz : Complex.exp (-z * Complex.I) - Complex.exp (z * Complex.I)\n      = (-2 * Complex.I) * Complex.sin z := by\n    rw [Complex.sin]; ring_nf; rw [Complex.I_sq]; ring\n  have ha : Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I)\n      = (2 * Complex.I) * Complex.sin (kx * dx) := by\n    rw [Complex.sin]; ring_nf; rw [Complex.I_sq]; ring\n  rw [hz, ha] at h\n  have h2 : Complex.sin z = (C : ℂ) * Complex.sin (kx * dx) := by\n    have hc := congrArg (fun t : ℂ => t / (-2 * Complex.I)) h\n    have hI : (-2 * Complex.I : ℂ) ≠ 0 := by simp\n    field_simp [hI] at hc\n    ring_nf at hc ⊢\n    exact hc\n  exact h2",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -5219,20 +5236,24 @@
           "C",
           "kx",
           "dx",
-          "omega_t",
-          "hcomplex"
+          "z",
+          "h"
         ],
         "expectedPatterns": [
           {
+            "pattern": "theorem leapfrog_dispersion_complex_6_27",
+            "description": "Complex-frequency numerical dispersion relation (6.27)"
+          },
+          {
             "pattern": "theorem leapfrog_dispersion_6_27",
-            "description": "Numerical dispersion relation (6.27)"
+            "description": "Real-frequency corollary of the numerical dispersion relation"
           }
         ],
         "quantifierMode": "universal_over_parameters",
         "requiresExactNotApproximate": true,
         "physicalModelAssumption": false,
         "limitations": [
-          "Proves the sine form of the dispersion relation from the complex relation; the substitution into the leapfrog difference equation (6.21) is taken as the explicit hypothesis."
+          "The sine dispersion relation is proved both for real omega_t (Euler's formula, imaginary parts) and for arbitrary complex z (via Complex.sin defined by exponentials); the substitution into the leapfrog difference equation (6.21) is taken as the explicit hypothesis."
         ]
       }
     },

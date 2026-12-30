@@ -9,7 +9,7 @@ Section: 6.4 (chapter 6)
 Target equation: (6.27)
 Source equations used: (6.21), (6.27)
 Formalization provenance: curated_fixture
-Theorem: leapfrog_dispersion_6_27
+Theorem: leapfrog_dispersion_complex_6_27
 Imports: Mathlib
 Mathematical review is separate from Lean kernel acceptance.
 -/
@@ -44,3 +44,22 @@ theorem leapfrog_dispersion_6_27 (C kx dx omega_t : ℝ)
       = Complex.im (-(C * 2 * Real.sin (kx * dx)) * Complex.I) := by rw [h2']
   simp [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, ← Complex.ofReal_mul, Complex.sin_ofReal_re] at him
   linarith [him]
+
+theorem leapfrog_dispersion_complex_6_27 (C kx dx : ℝ) (z : ℂ)
+    (h : Complex.exp (-z * Complex.I) - Complex.exp (z * Complex.I)
+      = -(C : ℂ) * (Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I))) :
+    Complex.sin z = (C : ℂ) * Complex.sin (kx * dx) := by
+  have hz : Complex.exp (-z * Complex.I) - Complex.exp (z * Complex.I)
+      = (-2 * Complex.I) * Complex.sin z := by
+    rw [Complex.sin]; ring_nf; rw [Complex.I_sq]; ring
+  have ha : Complex.exp ((kx * dx) * Complex.I) - Complex.exp (-(kx * dx) * Complex.I)
+      = (2 * Complex.I) * Complex.sin (kx * dx) := by
+    rw [Complex.sin]; ring_nf; rw [Complex.I_sq]; ring
+  rw [hz, ha] at h
+  have h2 : Complex.sin z = (C : ℂ) * Complex.sin (kx * dx) := by
+    have hc := congrArg (fun t : ℂ => t / (-2 * Complex.I)) h
+    have hI : (-2 * Complex.I : ℂ) ≠ 0 := by simp
+    field_simp [hI] at hc
+    ring_nf at hc ⊢
+    exact hc
+  exact h2
