@@ -8,6 +8,7 @@ import { EquationPage } from "./pages/EquationPage";
 import { DerivationPage } from "./pages/DerivationPage";
 import { LeanPage } from "./pages/LeanPage";
 import { AssumptionsPage } from "./pages/AssumptionsPage";
+import { FoundationPage } from "./pages/FoundationPage";
 import { SymbolsPage } from "./pages/SymbolsPage";
 import { useI18n } from "./i18n";
 
@@ -32,8 +33,9 @@ export function App() {
             <NavLink to="/" end className={navClass}>{t("Dashboard")}</NavLink>
             <NavLink to="/books" className={navClass}>{t("Books")}</NavLink>
             <NavLink to="/equations" className={navClass}>{t("Equations")}</NavLink>
-            <NavLink to="/assumptions" className={navClass}>{t("Assumptions")}</NavLink>
-            <NavLink to="/symbols" className={navClass}>{t("Symbols")}</NavLink>
+          <NavLink to="/assumptions" className={navClass}>{t("Assumptions")}</NavLink>
+          <NavLink to="/foundation" className={navClass}>{t("Foundations")}</NavLink>
+          <NavLink to="/symbols" className={navClass}>{t("Symbols")}</NavLink>
           </nav>
           <div className="language-switch" role="group" aria-label={t("Choose language")}>
             <button
@@ -68,6 +70,7 @@ export function App() {
           <Route path="/derivations/:derivationId" element={<DerivationPage />} />
           <Route path="/lean/:declarationId" element={<LeanPage />} />
           <Route path="/assumptions" element={<AssumptionsPage />} />
+          <Route path="/foundation" element={<FoundationPage />} />
           <Route path="/symbols" element={<SymbolsPage />} />
           <Route
             path="*"

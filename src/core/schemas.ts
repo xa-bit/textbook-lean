@@ -211,7 +211,7 @@ export const AssumptionSchema = z.object({
   explanation: z.string(),
   sourceLocation: SourceRef,
   explicitInSource: z.boolean(),
-  kind: z.enum(["mathematical", "physical", "empirical", "computational", "definitional"]),
+  kind: z.enum(["mathematical", "physical", "empirical", "computational", "definitional", "approximation", "discretization", "source-premise"]),
   equationIds: z.array(Id),
   necessaryForTheorem: z.boolean(),
   leanRepresentation: z.string().nullable(),

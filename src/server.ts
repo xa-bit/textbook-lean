@@ -60,6 +60,22 @@ export async function startServer(config: AppConfig, options: ServerOptions = {}
     });
   });
 
+  app.get("/api/foundations", (_request, response) => {
+    const candidates = [
+      path.resolve(process.cwd(), "docs", "FOUNDATIONS.md"),
+      path.resolve(process.cwd(), "..", "docs", "FOUNDATIONS.md"),
+    ];
+    const file = candidates.find((candidate) => fs.existsSync(candidate));
+    if (!file) {
+      response
+        .status(404)
+        .json({ error: "FOUNDATIONS.md not found. Regenerate it with: npm run gfd:foundations" });
+      return;
+    }
+    const markdown = fs.readFileSync(file, "utf8");
+    response.json({ markdown, updatedAt: fs.statSync(file).mtime.toISOString() });
+  });
+
   app.get("/api/dashboard", (_request, response) => {
     response.json(getDashboard(db));
   });
