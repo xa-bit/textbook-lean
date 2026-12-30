@@ -83,6 +83,66 @@
       }
     },
     {
+      "equationNumber": "1.10",
+      "title": "Definition of the derivative as a difference-quotient limit",
+      "summary": "Lean proof of (1.10): for a real function u and point t, HasDerivAt u d t is equivalent to the convergence of the difference quotient (u(t+Δt)−u(t))/Δt to d as Δt→0 through nonzero steps. This is Mathlib's hasDerivAt_iff_tendsto_slope_zero rewritten with the textbook's quotient.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Prove the difference-quotient limit characterization of the derivative by rewriting Mathlib's slope-zero form.",
+        "steps": [
+          {
+            "previousExpression": "u differentiable at t with derivative d",
+            "resultExpression": "lim_{Δt→0, Δt≠0} (u(t+Δt)−u(t))/Δt = d",
+            "operation": "Rewrite hasDerivAt_iff_tendsto_slope_zero; convert t⁻¹ • (u(t+t)−u(t)) into the textbook quotient.",
+            "explanation": "(1.10) is the definition of the derivative used throughout chapter 1; Δt is restricted to nonzero values.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "derivative_as_limit_1_10",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\n",
+        "declarationCode": "theorem derivative_as_limit_1_10 (u : ℝ → ℝ) (t d : ℝ) :\n    HasDerivAt u d t ↔ Filter.Tendsto (fun Δt : ℝ => (u (t + Δt) - u t) / Δt) (𝓝[≠] 0) (𝓝 d) := by\n  rw [hasDerivAt_iff_tendsto_slope_zero]\n  simp [div_eq_inv_mul]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "t",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem derivative_as_limit_1_10",
+            "description": "Difference-quotient limit definition of the derivative"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "States the equivalence between HasDerivAt and the textbook limit; differentiability of u is not asserted."
+        ]
+      }
+    },
+    {
       "equationNumber": "1.11",
       "title": "Definition of the forward-difference operator",
       "summary": "Definitional Lean theorem for (1.11): the forward difference (u^{n+1}−u^n)/Δt, indexed on ℤ to avoid truncation.",
@@ -227,6 +287,187 @@
         "physicalModelAssumption": false,
         "limitations": [
           "Proved for cubics, where the identity is exact; the general C³ Taylor theorem and a bound on the remainder for arbitrary functions are not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.17",
+      "title": "Number of grid points in a three-dimensional domain (definition)",
+      "summary": "Definitional Lean theorem for (1.17): M = (H/Δz)(S/Δx²), the number of grid points in a domain of height H and surface S, with explicit Δz≠0 and Δx≠0 side conditions.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_dz_1_17",
+          "statement": "Δz != 0",
+          "explanation": "The vertical grid spacing divides H; Lean records the side condition explicitly.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdz",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.17",
+          "equations": [
+            "1.17"
+          ]
+        },
+        {
+          "key": "nonzero_dx_1_17",
+          "statement": "Δx != 0",
+          "explanation": "The horizontal grid spacing divides the surface S squared; Lean records the side condition explicitly.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.17",
+          "equations": [
+            "1.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Define the grid-point count M(H,Δz,S,Δx)=(H/Δz)(S/Δx²); the theorem is definitional.",
+        "steps": [
+          {
+            "previousExpression": "domain height H, surface S, grid spacing Δz, Δx",
+            "resultExpression": "M = (H/Δz)(S/Δx²)",
+            "operation": "Define gfd01_grid_points and unfold.",
+            "explanation": "(1.17) defines the number of grid points.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_dz_1_17",
+              "nonzero_dx_1_17"
+            ],
+            "definitionsUsed": [
+              "gfd01_grid_points"
+            ],
+            "sourceRefs": [
+              "1.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "grid_points_definition_1_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_grid_points (H dz S dx : ℝ) : ℝ := (H / dz) * (S / dx ^ 2)",
+        "declarationCode": "theorem grid_points_definition_1_17 (H dz S dx : ℝ) (hdz : dz ≠ 0) (hdx : dx ≠ 0) :\n    gfd01_grid_points H dz S dx = (H / dz) * (S / dx ^ 2) := rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_dz_1_17",
+          "nonzero_dx_1_17"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "H",
+          "dz",
+          "S",
+          "dx",
+          "hdz",
+          "hdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem grid_points_definition_1_17",
+            "description": "Definition of the grid-point count"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The definition is formal for a box of height H and surface S partitioned into cells of size Δx and Δz; the count is a real-valued formula, not an integer ceiling."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.18",
+      "title": "Number of time steps in a simulation (definition)",
+      "summary": "Definitional Lean theorem for (1.18): N = P/Δt, the number of time steps needed to cover a time period P with time step Δt (with Δt≠0).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_dt_1_18",
+          "statement": "Δt != 0",
+          "explanation": "The time step divides the period; Lean records the side condition explicitly.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "1.18",
+          "equations": [
+            "1.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Define the number of time steps N(P,Δt)=P/Δt; the theorem is definitional.",
+        "steps": [
+          {
+            "previousExpression": "period P and time step Δt",
+            "resultExpression": "N = P/Δt",
+            "operation": "Define gfd01_time_steps and unfold.",
+            "explanation": "(1.18) defines the number of time steps.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_dt_1_18"
+            ],
+            "definitionsUsed": [
+              "gfd01_time_steps"
+            ],
+            "sourceRefs": [
+              "1.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "time_steps_definition_1_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_time_steps (P dt : ℝ) : ℝ := P / dt",
+        "declarationCode": "theorem time_steps_definition_1_18 (P dt : ℝ) (hdt : dt ≠ 0) :\n    gfd01_time_steps P dt = P / dt := rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_dt_1_18"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "P",
+          "dt",
+          "hdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem time_steps_definition_1_18",
+            "description": "Definition of the number of time steps"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Real-valued formula for the step count; integer ceiling convention is not formalized."
         ]
       }
     },

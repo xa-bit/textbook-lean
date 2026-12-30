@@ -180,13 +180,16 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 ## 自动生成的节点清单(按章)
 
-### 第 1 章(渐进工作区(第 1–6 章),17 个节点)
+### 第 1 章(渐进工作区(第 1–6 章),20 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
 | (1.1) | `omega_definition_1_1` | kernel-verified(语义:需修改) | (1.1) |
+| (1.10) | `derivative_as_limit_1_10` | kernel+语义通过(语义通过) | (1.10) |
 | (1.11) | `forward_difference_definition_1_11` | kernel-verified(语义:需修改) | (1.11) |
 | (1.12) | `taylor_cubic_exact_1_12` | kernel-verified(语义:需修改) | (1.12) |
+| (1.17) | `grid_points_definition_1_17` | kernel+语义通过(语义通过) | (1.17) |
+| (1.18) | `time_steps_definition_1_18` | kernel+语义通过(语义通过) | (1.18) |
 | (1.2) | `omega_definition_1_2` | kernel+语义通过(语义通过) | (1.2) |
 | (1.21) | `backward_difference_definition_1_21` | kernel-verified(语义:需修改) | (1.21) |
 | (1.22) | `centered_difference_definition_1_22` | kernel-verified(语义:需修改) | (1.22) |
@@ -281,7 +284,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (5.13a) | `fickian_flux_definition_5_13a` | kernel-verified(语义:需修改) | (5.13a) |
+| (5.13a) | `fickian_flux_definition_5_13a` | kernel+语义通过(语义通过) | (5.13a) |
 | (5.14) | `local_tracer_conservation_definition_5_14` | kernel-verified(语义:需修改) | (5.14) |
 | (5.19) | `diffusion_solution_satisfies_5_16` | kernel-verified(语义:需修改) | (5.16), (5.18), (5.19) |
 | (5.20) | `diffusion_grid_definition_5_20` | kernel-verified(语义:需修改) | (5.20) |
@@ -428,8 +431,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.1) | (3.1), (3.19) |
 | (3.5) | (3.5) |
 | (5.7) | (5.7) |
+| (1.10) | (1.10) |
 | (1.11) | (1.11) |
 | (1.12) | (1.12) |
+| (1.17) | (1.17) |
+| (1.18) | (1.18) |
 | (1.21) | (1.21) |
 | (1.22) | (1.22) |
 | (1.23) | (1.23) |
@@ -601,6 +607,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 |---|---|---|---|---|
 | (1.1) | `nonzero_revolution_time_1_1` | 数学条件 | 形式化引入 | Trev != 0 |
 | (1.11) | `nonzero_time_step_1_11` | 数学条件 | 形式化引入 | dt != 0 |
+| (1.17) | `nonzero_dz_1_17` | 数学条件 | 形式化引入 | Δz != 0 |
+| (1.17) | `nonzero_dx_1_17` | 数学条件 | 形式化引入 | Δx != 0 |
+| (1.18) | `nonzero_dt_1_18` | 数学条件 | 形式化引入 | Δt != 0 |
 | (1.2) | `nonzero_rotation_rate_1_2` | 数学条件 | 形式化引入 | Omega != 0 |
 | (1.2) | `nonzero_time_scale_1_2` | 数学条件 | 形式化引入 | T != 0 |
 | (1.23) | `nonzero_period_1_23` | 数学条件 | 形式化引入 | T != 0 |

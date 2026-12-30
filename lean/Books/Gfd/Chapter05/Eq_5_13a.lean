@@ -25,4 +25,4 @@ theorem fickian_flux_definition_5_13a (A cx cy cz kap : ℝ) :
       gfd05_qz kap cz = -kap * cz := by
   constructor
   · rfl
-  constructor <;> rfl
+  · constructor <;> rfl
