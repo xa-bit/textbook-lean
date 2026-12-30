@@ -220,7 +220,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
-### 第 2 章(渐进工作区(第 1–6 章),56 个节点)
+### 第 2 章(渐进工作区(第 1–6 章),65 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -230,8 +230,17 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.13a) | `inertial_x_2_13a` | kernel-verified(语义:需修改) | (2.13a) |
 | (2.13b) | `inertial_y_2_13b` | kernel-verified(语义:需修改) | (2.13b) |
 | (2.14) | `inertial_circle_2_14` | kernel-verified(语义:需修改) | (2.14) |
+| (2.15) | `pendulum_paraboloid_definition_2_15` | kernel-verified(语义:需修改) | (2.15) |
+| (2.16) | `pendulum_equations_2_16` | kernel-verified(语义:需修改) | (2.16) |
+| (2.17a) | `pendulum_solution_x_2_17a` | kernel-verified(语义:需修改) | (2.17a) |
+| (2.17b) | `pendulum_solution_y_2_17b` | kernel-verified(语义:需修改) | (2.17b) |
+| (2.18) | `circular_orbit_2_18` | kernel-verified(语义:需修改) | (2.18) |
+| (2.19) | `Omega_tilted_definition_2_19` | kernel+语义通过(语义通过) | (2.19) |
 | (2.1a) | `rotating_basis_i_2_1a` | kernel+语义通过(语义通过) | (2.1a) |
 | (2.1b) | `rotating_basis_j_2_1b` | kernel+语义通过(语义通过) | (2.1b) |
+| (2.20a) | `coriolis_x_component_2_20a` | kernel+语义通过(语义通过) | (2.20a) |
+| (2.20b) | `coriolis_y_component_2_20b` | kernel+语义通过(语义通过) | (2.20b) |
+| (2.20c) | `coriolis_z_component_2_20c` | kernel+语义通过(语义通过) | (2.20c) |
 | (2.21) | `coriolis_parameter_definition_2_21` | kernel+语义通过(语义通过) | (2.21) |
 | (2.22) | `inerly_parameter_definition_2_22` | kernel+语义通过(语义通过) | (2.22) |
 | (2.23a) | `fplane_zonal_definition_2_23a` | kernel+语义通过(语义通过) | (2.23a) |
@@ -431,7 +440,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),21 个节点)
+### 第  章(渐进工作区(第 1–6 章),22 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -448,6 +457,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `Omega_vector_definition_2_19` | unknown | — |
 | () | `velocity_vector_transform_2_7` | unknown | — |
 | () | `rotating_derivative_operator_definition` | unknown | — |
+| () | `coriolis_vector_definition_2_20` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -519,7 +529,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.11) | (2.11), (2.11), (2.12) |
 | (2.12) | (2.12), (2.12), (2.13a), (2.13b) |
 | (2.14) | (2.14), (2.14) |
-| (2.19) | (2.19) |
+| (2.15) | (2.15) |
+| (2.16) | (2.16) |
+| (2.18) | (2.18) |
+| (2.19) | (2.19), (2.19) |
 | (2.1a) | (2.1a), (2.1a), (2.3a) |
 | (2.1b) | (2.1b), (2.1b), (2.3a) |
 | (2.21) | (2.21), (2.21) |
@@ -642,9 +655,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (15.84) | (15.84) |
 | (2.13a) | (2.13a), (2.13a), (2.14) |
 | (2.13b) | (2.13b), (2.13b), (2.14) |
-| (2.20a) | (2.20a) |
-| (2.20b) | (2.20b) |
-| (2.20c) | (2.20c) |
+| (2.17a) | (2.17a) |
+| (2.17b) | (2.17b) |
+| (2.20a) | (2.20a), (2.20a) |
+| (2.20b) | (2.20b), (2.20b) |
+| (2.20c) | (2.20c), (2.20c) |
 | (2.23a) | (2.23a), (2.23a) |
 | (2.23b) | (2.23b), (2.23b) |
 | (2.30a) | (2.31) |
@@ -680,6 +695,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.35) | `positive_time_step_1_35` | 数学条件 | 形式化引入 | dt > 0 |
 | (2.13a) | `nonzero_coriolis_2_13a` | 原文前提 | 原文 | f != 0 |
 | (2.13b) | `nonzero_coriolis_2_13b` | 原文前提 | 原文 | f != 0 |
+| (2.16) | `nonzero_g_2_16` | 数学条件 | 形式化引入 | g ≠ 0 |
+| (2.17a) | `nonzero_Omega_2_17a` | 数学条件 | 形式化引入 | Ω ≠ 0 |
+| (2.17b) | `nonzero_Omega_2_17b` | 数学条件 | 形式化引入 | Ω ≠ 0 |
+| (2.18) | `nonzero_Omega_2_18` | 数学条件 | 形式化引入 | Ω ≠ 0 |
 | (2.31) | `nonzero_backward_denominator_2_31` | 数学条件 | 形式化引入 | 1 + f^2*dt^2 != 0 |
 | (2.33) | `nonzero_semi_implicit_denominator_2_33` | 数学条件 | 形式化引入 | 1 + alpha^2*dt^2*f^2 != 0 |
 | (2.36) | `nonzero_backward_denominator_2_36` | 数学条件 | 形式化引入 | 1 - gamma*dt != 0 |

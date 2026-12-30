@@ -2982,6 +2982,432 @@
       }
     },
     {
+      "title": "Paraboloid surface elevation Z (definition)",
+      "summary": "Definitional Lean statement for (2.15): the elevation of the paraboloid surface is Z = Ω²/(2g)(X² + Y²).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.15): the elevation of the paraboloid surface is Z = Ω²/(2g)(X² + Y²).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.15)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pendulum_paraboloid_definition_2_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_Z15 (Ω g X Y : ℝ) : ℝ := Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2)",
+        "declarationCode": "noncomputable def gfd02_Z15 (Ω g X Y : ℝ) : ℝ := Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2)\n\ntheorem pendulum_paraboloid_definition_2_15 (Ω g X Y : ℝ) :\n    gfd02_Z15 Ω g X Y = Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "g",
+          "X",
+          "Y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pendulum_paraboloid_definition_2_15",
+            "description": "Paraboloid surface elevation Z (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Z is defined as gfd02_Z15 Ω g X Y; the equation is definitional."
+        ]
+      },
+      "equationNumber": "2.15"
+    },
+    {
+      "title": "Pendulum-like equations on the paraboloid (2.16)",
+      "summary": "Lean proof of (2.16): for Z = Ω²/(2g)(X² + Y²), the gravitational restoring force gives −g ∂Z/∂X = −Ω²X and −g ∂Z/∂Y = −Ω²Y (with g≠0); i.e. d²X/dt² = −Ω²X and d²Y/dt² = −Ω²Y.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_g_2_16",
+          "statement": "g ≠ 0",
+          "explanation": "The formula Z has g in the denominator.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hg",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (2.16): for Z = Ω²/(2g)(X² + Y²), the gravitational restoring force gives −g ∂Z/∂X = −Ω²X and −g ∂Z/∂Y = −Ω²Y (with g≠0); i.e. d²X/dt² = −Ω²X and d²Y/dt² = −Ω²Y.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.16)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pendulum_equations_2_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_Z15 (Ω g X Y : ℝ) : ℝ := Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2)",
+        "declarationCode": "noncomputable def gfd02_Z15 (Ω g X Y : ℝ) : ℝ := Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2)\n\ntheorem pendulum_equations_2_16 (Ω g X Y : ℝ) (hg : g ≠ 0) :\n    -g * deriv (fun x => gfd02_Z15 Ω g x Y) X = -Ω ^ 2 * X ∧\n      -g * deriv (fun y => gfd02_Z15 Ω g X y) Y = -Ω ^ 2 * Y := by\n  constructor\n  · have h : deriv (fun x => gfd02_Z15 Ω g x Y) X = Ω ^ 2 * X / g := by\n      unfold gfd02_Z15\n      have hp : HasDerivAt (fun x : ℝ => Ω ^ 2 / (2 * g) * (x ^ 2 + Y ^ 2))\n          (Ω ^ 2 / (2 * g) * (2 * X)) X := by\n        have h1 : HasDerivAt (fun x : ℝ => x ^ 2 + Y ^ 2) (2 * X) X := by\n          have := (hasDerivAt_id X).pow 2\n          simpa using this.add_const (Y ^ 2)\n        exact h1.const_mul (Ω ^ 2 / (2 * g))\n      rw [hp.deriv]\n      field_simp\n    rw [h]; field_simp\n  · have h : deriv (fun y => gfd02_Z15 Ω g X y) Y = Ω ^ 2 * Y / g := by\n      unfold gfd02_Z15\n      have hp : HasDerivAt (fun y : ℝ => Ω ^ 2 / (2 * g) * (X ^ 2 + y ^ 2))\n          (Ω ^ 2 / (2 * g) * (2 * Y)) Y := by\n        have h1 : HasDerivAt (fun y : ℝ => X ^ 2 + y ^ 2) (2 * Y) Y := by\n          have := (hasDerivAt_id Y).pow 2\n          simpa using this.const_add (X ^ 2)\n        exact h1.const_mul (Ω ^ 2 / (2 * g))\n      rw [hp.deriv]\n      field_simp\n    rw [h]; field_simp",
+        "additionalAssumptionKeys": [
+          "nonzero_g_2_16"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "g",
+          "X",
+          "Y",
+          "hg"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pendulum_equations_2_16",
+            "description": "Pendulum-like equations on the paraboloid (2.16)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The derivatives are ordinary derivatives of the X- and Y-dependent paraboloid functions (the other coordinate held fixed); the second time derivative identification d²X/dt²=−Ω²X is the equation of motion."
+        ]
+      },
+      "equationNumber": "2.16"
+    },
+    {
+      "title": "Pendulum solution X with initial conditions (2.17a)",
+      "summary": "Lean proof of (2.17a): X(t) = X0 cos Ωt + (U0/Ω) sin Ωt satisfies d²X/dt² = −Ω²X (the x-equation of (2.16)); proved by differentiating twice with HasDerivAt.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.17a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_Omega_2_17a",
+          "statement": "Ω ≠ 0",
+          "explanation": "The solution divides by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hΩ",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (2.17a): X(t) = X0 cos Ωt + (U0/Ω) sin Ωt satisfies d²X/dt² = −Ω²X (the x-equation of (2.16)); proved by differentiating twice with HasDerivAt.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.17a)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.17a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pendulum_solution_x_2_17a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_X17 (X0 U0 Ω t : ℝ) : ℝ :=\n  X0 * Real.cos (Ω * t) + U0 / Ω * Real.sin (Ω * t)",
+        "declarationCode": "noncomputable def gfd02_X17 (X0 U0 Ω t : ℝ) : ℝ :=\n  X0 * Real.cos (Ω * t) + U0 / Ω * Real.sin (Ω * t)\n\ntheorem pendulum_solution_x_2_17a (X0 U0 Ω t : ℝ) (hΩ : Ω ≠ 0) :\n    deriv (deriv (gfd02_X17 X0 U0 Ω)) t = -Ω ^ 2 * gfd02_X17 X0 U0 Ω t := by\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have h1 : HasDerivAt (gfd02_X17 X0 U0 Ω)\n      (-X0 * Ω * Real.sin (Ω * t) + U0 * Real.cos (Ω * t)) t := by\n    unfold gfd02_X17\n    have h := (hcos.const_mul X0).add (hsin.const_mul (U0 / Ω))\n    convert h using 1\n    field_simp\n  have hder : deriv (gfd02_X17 X0 U0 Ω)\n      = fun τ => -X0 * Ω * Real.sin (Ω * τ) + U0 * Real.cos (Ω * τ) := by\n    funext τ\n    have hlin' : HasDerivAt (fun σ : ℝ => Ω * σ) Ω τ := by\n      simpa using (hasDerivAt_id τ).const_mul Ω\n    have hcos' : HasDerivAt (fun σ : ℝ => Real.cos (Ω * σ)) (-(Ω * Real.sin (Ω * τ))) τ := by\n      have h := hlin'.cos\n      convert h using 1; ring\n    have hsin' : HasDerivAt (fun σ : ℝ => Real.sin (Ω * σ)) (Ω * Real.cos (Ω * τ)) τ := by\n      have h := hlin'.sin\n      convert h using 1; ring\n    have hh : HasDerivAt (gfd02_X17 X0 U0 Ω)\n        (-X0 * Ω * Real.sin (Ω * τ) + U0 * Real.cos (Ω * τ)) τ := by\n      unfold gfd02_X17\n      have h := (hcos'.const_mul X0).add (hsin'.const_mul (U0 / Ω))\n      convert h using 1\n      field_simp\n    exact hh.deriv\n  rw [hder]\n  have h2 : HasDerivAt (fun τ : ℝ => -X0 * Ω * Real.sin (Ω * τ) + U0 * Real.cos (Ω * τ))\n      (-X0 * Ω ^ 2 * Real.cos (Ω * t) - U0 * Ω * Real.sin (Ω * t)) t := by\n    have h := (hsin.const_mul (-X0 * Ω)).add (hcos.const_mul U0)\n    convert h using 1\n    ring\n  rw [h2.deriv]\n  unfold gfd02_X17\n  field_simp [hΩ]\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_Omega_2_17a"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X0",
+          "U0",
+          "Ω",
+          "t",
+          "hΩ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pendulum_solution_x_2_17a",
+            "description": "Pendulum solution X with initial conditions (2.17a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem verifies the differential equation but not the initial conditions (X(0)=X0, X'(0)=U0) explicitly."
+        ]
+      },
+      "equationNumber": "2.17a"
+    },
+    {
+      "title": "Pendulum solution Y with initial conditions (2.17b)",
+      "summary": "Lean proof of (2.17b): Y(t) = (V0/Ω) sin Ωt satisfies d²Y/dt² = −Ω²Y (the y-equation of (2.16)); proved by differentiating twice. (Initial condition Y(0)=0 is automatic.)",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.17b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_Omega_2_17b",
+          "statement": "Ω ≠ 0",
+          "explanation": "The solution divides by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hΩ",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of (2.17b): Y(t) = (V0/Ω) sin Ωt satisfies d²Y/dt² = −Ω²Y (the y-equation of (2.16)); proved by differentiating twice. (Initial condition Y(0)=0 is automatic.)",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.17b)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.17b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pendulum_solution_y_2_17b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_Y17 (V0 Ω t : ℝ) : ℝ :=\n  V0 / Ω * Real.sin (Ω * t)",
+        "declarationCode": "noncomputable def gfd02_Y17 (V0 Ω t : ℝ) : ℝ :=\n  V0 / Ω * Real.sin (Ω * t)\n\ntheorem pendulum_solution_y_2_17b (V0 Ω t : ℝ) (hΩ : Ω ≠ 0) :\n    deriv (deriv (gfd02_Y17 V0 Ω)) t = -Ω ^ 2 * gfd02_Y17 V0 Ω t := by\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have h1 : HasDerivAt (gfd02_Y17 V0 Ω) (V0 * Real.cos (Ω * t)) t := by\n    unfold gfd02_Y17\n    have h := hsin.const_mul (V0 / Ω)\n    convert h using 1\n    field_simp\n  have hder : deriv (gfd02_Y17 V0 Ω) = fun τ => V0 * Real.cos (Ω * τ) := by\n    funext τ\n    have hlin' : HasDerivAt (fun σ : ℝ => Ω * σ) Ω τ := by\n      simpa using (hasDerivAt_id τ).const_mul Ω\n    have hsin' : HasDerivAt (fun σ : ℝ => Real.sin (Ω * σ)) (Ω * Real.cos (Ω * τ)) τ := by\n      have h := hlin'.sin\n      convert h using 1; ring\n    have hh : HasDerivAt (gfd02_Y17 V0 Ω) (V0 * Real.cos (Ω * τ)) τ := by\n      unfold gfd02_Y17\n      have h := hsin'.const_mul (V0 / Ω)\n      convert h using 1\n      field_simp\n    exact hh.deriv\n  rw [hder]\n  have h2 : HasDerivAt (fun τ : ℝ => V0 * Real.cos (Ω * τ)) (-V0 * Ω * Real.sin (Ω * t)) t := by\n    have h := hcos.const_mul V0\n    convert h using 1\n    ring\n  rw [h2.deriv]\n  unfold gfd02_Y17\n  field_simp [hΩ]",
+        "additionalAssumptionKeys": [
+          "nonzero_Omega_2_17b"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V0",
+          "Ω",
+          "t",
+          "hΩ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pendulum_solution_y_2_17b",
+            "description": "Pendulum solution Y with initial conditions (2.17b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Verifies the differential equation; initial conditions are not separately stated."
+        ]
+      },
+      "equationNumber": "2.17b"
+    },
+    {
+      "title": "Circular-orbit special solutions (2.18)",
+      "summary": "Lean proof of the (2.18) special solutions: if U0=0 and V0=±ΩX0, then the (2.17) solution has constant squared distance from the center, (X(t))² + (Y(t))² = X0². Both signs of V0 are proved.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_Omega_2_18",
+          "statement": "Ω ≠ 0",
+          "explanation": "The condition V0=±ΩX0 and the solution divide by Ω.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hΩ",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Lean proof of the (2.18) special solutions: if U0=0 and V0=±ΩX0, then the (2.17) solution has constant squared distance from the center, (X(t))² + (Y(t))² = X0². Both signs of V0 are proved.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.18)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "circular_orbit_2_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_X17 (X0 U0 Ω t : ℝ) : ℝ :=\n  X0 * Real.cos (Ω * t) + U0 / Ω * Real.sin (Ω * t)\n\nnoncomputable def gfd02_Y17 (V0 Ω t : ℝ) : ℝ :=\n  V0 / Ω * Real.sin (Ω * t)",
+        "declarationCode": "noncomputable def gfd02_X17 (X0 U0 Ω t : ℝ) : ℝ :=\n  X0 * Real.cos (Ω * t) + U0 / Ω * Real.sin (Ω * t)\n\nnoncomputable def gfd02_Y17 (V0 Ω t : ℝ) : ℝ :=\n  V0 / Ω * Real.sin (Ω * t)\n\ntheorem circular_orbit_2_18 (X0 Ω t : ℝ) (hΩ : Ω ≠ 0) :\n    (gfd02_X17 X0 0 Ω t) ^ 2 + (gfd02_Y17 (Ω * X0) Ω t) ^ 2 = X0 ^ 2 ∧\n      (gfd02_X17 X0 0 Ω t) ^ 2 + (gfd02_Y17 (-(Ω * X0)) Ω t) ^ 2 = X0 ^ 2 := by\n  constructor\n  · unfold gfd02_X17 gfd02_Y17\n    field_simp\n    ring_nf\n    linear_combination X0 ^ 2 * Ω ^ 2 * Real.sin_sq_add_cos_sq (Ω * t)\n  · unfold gfd02_X17 gfd02_Y17\n    field_simp\n    ring_nf\n    linear_combination X0 ^ 2 * Ω ^ 2 * Real.sin_sq_add_cos_sq (Ω * t)",
+        "additionalAssumptionKeys": [
+          "nonzero_Omega_2_18"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X0",
+          "Ω",
+          "t",
+          "hΩ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem circular_orbit_2_18",
+            "description": "Circular-orbit special solutions (2.18)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem proves the constant-radius identity (X²+Y²=X0²) implied by (2.18); constant angular rate is not separately stated."
+        ]
+      },
+      "equationNumber": "2.18"
+    },
+    {
+      "title": "Rotation vector in the local east–north–up frame (2.19)",
+      "summary": "Definitional Lean statement for (2.19): in the local Cartesian frame (east i, north j, up k) the rotation vector is Ω = Ω cos φ j + Ω sin φ k, i.e. the triple (0, Ω cos φ, Ω sin φ).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.19): in the local Cartesian frame (east i, north j, up k) the rotation vector is Ω = Ω cos φ j + Ω sin φ k, i.e. the triple (0, Ω cos φ, Ω sin φ).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.19)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "Omega_tilted_definition_2_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)",
+        "declarationCode": "noncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\ntheorem Omega_tilted_definition_2_19 (Ω φ : ℝ) :\n    gfd02_Omega19 Ω φ = (Ω * Real.cos φ) • (0, 1, 0) + (Ω * Real.sin φ) • (0, 0, 1) := by\n  ext <;> simp [gfd02_Omega19]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem Omega_tilted_definition_2_19",
+            "description": "Rotation vector in the local east–north–up frame (2.19)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "3-vectors are ℝ×ℝ×ℝ triples in the (i,j,k) order."
+        ]
+      },
+      "equationNumber": "2.19"
+    },
+    {
       "equationNumber": "2.1a",
       "title": "Rotating unit vector i in the inertial basis (2.1a)",
       "summary": "Lean proof of (2.1a): the rotating unit vector i equals cos(Ωt)·I + sin(Ωt)·J. Vectors are represented as pairs (ℝ×ℝ) of inertial-basis components, so the identity is proved componentwise.",
@@ -3098,6 +3524,201 @@
           "Vectors are represented as ℝ×ℝ component pairs in the inertial basis."
         ]
       }
+    },
+    {
+      "title": "x-component of the Coriolis combination (2.20a)",
+      "summary": "Lean proof of (2.20a): the x-component of (du/dt) + 2Ω×u for Ω = (0,Ωcosφ,Ωsinφ) is du + 2Ω cos φ w − 2Ω sin φ v.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.20a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of (2.20a): the x-component of (du/dt) + 2Ω×u for Ω = (0,Ωcosφ,Ωsinφ) is du + 2Ω cos φ w − 2Ω sin φ v.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.20a)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.20a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coriolis_x_component_2_20a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)\n\ntheorem coriolis_x_component_2_20a (Ω φ du dv dw u v w : ℝ) :\n    (gfd02_coriolis_expr du dv dw Ω φ u v w).1\n      = du + 2 * Ω * Real.cos φ * w - 2 * Ω * Real.sin φ * v := by\n  simp [gfd02_coriolis_expr, gfd02_cross3, gfd02_Omega19]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "du",
+          "dv",
+          "dw",
+          "u",
+          "v",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coriolis_x_component_2_20a",
+            "description": "x-component of the Coriolis combination (2.20a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The cross product is the explicit triple formula gfd02_cross3."
+        ]
+      },
+      "equationNumber": "2.20a"
+    },
+    {
+      "title": "y-component of the Coriolis combination (2.20b)",
+      "summary": "Lean proof of (2.20b): the y-component of (du/dt) + 2Ω×u is dv + 2Ω sin φ u.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.20b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of (2.20b): the y-component of (du/dt) + 2Ω×u is dv + 2Ω sin φ u.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.20b)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.20b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coriolis_y_component_2_20b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)\n\ntheorem coriolis_y_component_2_20b (Ω φ du dv dw u v w : ℝ) :\n    (gfd02_coriolis_expr du dv dw Ω φ u v w).2.1\n      = dv + 2 * Ω * Real.sin φ * u := by\n  simp [gfd02_coriolis_expr, gfd02_cross3, gfd02_Omega19]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "du",
+          "dv",
+          "dw",
+          "u",
+          "v",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coriolis_y_component_2_20b",
+            "description": "y-component of the Coriolis combination (2.20b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The cross product is the explicit triple formula gfd02_cross3."
+        ]
+      },
+      "equationNumber": "2.20b"
+    },
+    {
+      "title": "z-component of the Coriolis combination (2.20c)",
+      "summary": "Lean proof of (2.20c): the z-component of (du/dt) + 2Ω×u is dw − 2Ω cos φ u.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.20c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of (2.20c): the z-component of (du/dt) + 2Ω×u is dw − 2Ω cos φ u.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation (2.20c)",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coriolis_z_component_2_20c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)\n\ntheorem coriolis_z_component_2_20c (Ω φ du dv dw u v w : ℝ) :\n    (gfd02_coriolis_expr du dv dw Ω φ u v w).2.2\n      = dw - 2 * Ω * Real.cos φ * u := by\n  simp [gfd02_coriolis_expr, gfd02_cross3, gfd02_Omega19]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "φ",
+          "du",
+          "dv",
+          "dw",
+          "u",
+          "v",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coriolis_z_component_2_20c",
+            "description": "z-component of the Coriolis combination (2.20c)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The cross product is the explicit triple formula gfd02_cross3."
+        ]
+      },
+      "equationNumber": "2.20c"
     },
     {
       "equationNumber": "2.21",
@@ -8307,6 +8928,67 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch02-eq022"
+    },
+    {
+      "title": "Rotation-acceleration combination d u/dt + 2Ω×u (definition)",
+      "summary": "Definitional Lean statement for the Coriolis combination: gfd02_coriolis_expr du dv dw Ω φ u v w = (du,dv,dw) + 2 Ω×u with Ω=(0,Ωcosφ,Ωsinφ) and u=(u,v,w).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the Coriolis combination: gfd02_coriolis_expr du dv dw Ω φ u v w = (du,dv,dw) + 2 Ω×u with Ω=(0,Ωcosφ,Ωsinφ) and u=(u,v,w).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics / pendulum model",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the identity/definition in Lean.",
+            "explanation": "Chapter-2 rotating-frame dynamics.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "coriolis_vector_definition_2_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=\n  (0, Ω * Real.cos φ, Ω * Real.sin φ)\n\nnoncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=\n  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)\n\ntheorem coriolis_vector_definition_2_20 (du dv dw Ω φ u v w : ℝ) :\n    gfd02_coriolis_expr du dv dw Ω φ u v w\n      = (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "du",
+          "dv",
+          "dw",
+          "Ω",
+          "φ",
+          "u",
+          "v",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem coriolis_vector_definition_2_20",
+            "description": "Rotation-acceleration combination d u/dt + 2Ω×u (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The vector derivative du/dt is represented by its components (du,dv,dw)."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq034"
     }
   ]
 }
