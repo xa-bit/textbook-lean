@@ -5512,6 +5512,66 @@
       }
     },
     {
+      "title": "Approximate implicit value by the predictor (2.49)",
+      "summary": "Definitional Lean statement for (2.49): the approximated implicit Q value Q^{n+1} ≃ Q(t^{n+1},u*) is represented by gfd02_Qstar_49 Q tn1 us = Q tn1 us (evaluation at the predicted u*).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.49"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.49): the approximated implicit Q value Q^{n+1} ≃ Q(t^{n+1},u*) is represented by gfd02_Qstar_49 Q tn1 us = Q tn1 us (evaluation at the predicted u*).",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.49)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "predictor_Q_approximation_2_49",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_Qstar_49 (Q : ℝ → ℝ → ℝ) (tn1 us : ℝ) : ℝ := Q tn1 us",
+        "declarationCode": "theorem predictor_Q_approximation_2_49 (Q : ℝ → ℝ → ℝ) (tn1 us : ℝ) :\n    gfd02_Qstar_49 Q tn1 us = Q tn1 us := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "tn1",
+          "us"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem predictor_Q_approximation_2_49",
+            "description": "Approximate implicit value by the predictor (2.49)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The ≃ approximation is represented by evaluation at the predictor u* (a definition, not an error estimate)."
+        ]
+      },
+      "equationNumber": "2.49"
+    },
+    {
       "equationNumber": "2.4a",
       "title": "Time derivative of the x coordinate (2.4a)",
       "summary": "Lean proof of (2.4a): if X and Y are differentiable at t with derivatives dX, dY, then d/dt [X cos Ωt + Y sin Ωt] = dX cos Ωt + dY sin Ωt − ΩX sin Ωt + ΩY cos Ωt (the last two terms equal Ωy).",
@@ -5946,6 +6006,379 @@
           "Definitional expression; the half-step values t^{n+1/2},u^{n+1/2} are passed as parameters tmid, umid."
         ]
       }
+    },
+    {
+      "title": "Runge–Kutta first stage a (2.52a)",
+      "summary": "Definitional Lean statement for (2.52a): the first RK stage u_a^{n+1/2} = u^n + (Δt/2)Q(t^n,u^n) as gfd02_rk4_stage_a_52 Q dt tn un.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.52a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.52a): the first RK stage u_a^{n+1/2} = u^n + (Δt/2)Q(t^n,u^n) as gfd02_rk4_stage_a_52 Q dt tn un.",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.52a)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.52a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rk4_stage_a_2_52a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_rk4_stage_a_52 (Q : ℝ → ℝ → ℝ) (dt tn un : ℝ) : ℝ :=\n  un + dt / 2 * Q tn un",
+        "declarationCode": "theorem rk4_stage_a_2_52a (Q : ℝ → ℝ → ℝ) (dt tn un : ℝ) :\n    gfd02_rk4_stage_a_52 Q dt tn un = un + dt / 2 * Q tn un := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "tn",
+          "un"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rk4_stage_a_2_52a",
+            "description": "Runge–Kutta first stage a (2.52a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Stage value is a real scalar definition."
+        ]
+      },
+      "equationNumber": "2.52a"
+    },
+    {
+      "title": "Runge–Kutta second stage b (2.52b)",
+      "summary": "Definitional Lean statement for (2.52b): the second RK stage u_b^{n+1/2} = u^n + (Δt/2)Q(t^{n+1/2},u_a^{n+1/2}) as gfd02_rk4_stage_b_52 Q dt tm un ua (tm=t^{n+1/2}, ua=u_a value).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.52b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.52b): the second RK stage u_b^{n+1/2} = u^n + (Δt/2)Q(t^{n+1/2},u_a^{n+1/2}) as gfd02_rk4_stage_b_52 Q dt tm un ua (tm=t^{n+1/2}, ua=u_a value).",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.52b)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.52b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rk4_stage_b_2_52b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_rk4_stage_b_52 (Q : ℝ → ℝ → ℝ) (dt tm un ua : ℝ) : ℝ :=\n  un + dt / 2 * Q tm ua",
+        "declarationCode": "theorem rk4_stage_b_2_52b (Q : ℝ → ℝ → ℝ) (dt tm un ua : ℝ) :\n    gfd02_rk4_stage_b_52 Q dt tm un ua = un + dt / 2 * Q tm ua := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "tm",
+          "un",
+          "ua"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rk4_stage_b_2_52b",
+            "description": "Runge–Kutta second stage b (2.52b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The midpoint time and the stage-a value are passed as parameters."
+        ]
+      },
+      "equationNumber": "2.52b"
+    },
+    {
+      "title": "Runge–Kutta star predictor (2.52c)",
+      "summary": "Definitional Lean statement for (2.52c): u* = u^n + Δt Q(t^{n+1/2},u_b^{n+1/2}) as gfd02_rk4_star_52 Q dt tm un ub.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.52c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.52c): u* = u^n + Δt Q(t^{n+1/2},u_b^{n+1/2}) as gfd02_rk4_star_52 Q dt tm un ub.",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.52c)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.52c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rk4_star_2_52c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_rk4_star_52 (Q : ℝ → ℝ → ℝ) (dt tm un ub : ℝ) : ℝ :=\n  un + dt * Q tm ub",
+        "declarationCode": "theorem rk4_star_2_52c (Q : ℝ → ℝ → ℝ) (dt tm un ub : ℝ) :\n    gfd02_rk4_star_52 Q dt tm un ub = un + dt * Q tm ub := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "tm",
+          "un",
+          "ub"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rk4_star_2_52c",
+            "description": "Runge–Kutta star predictor (2.52c)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The midpoint time and the stage-b value are passed as parameters."
+        ]
+      },
+      "equationNumber": "2.52c"
+    },
+    {
+      "title": "Runge–Kutta fourth-order update (2.52d)",
+      "summary": "Definitional Lean statement for the full (2.52d): u^{n+1} = u^n + Δt(1/6 Q(t^n,u^n) + 2/6 Q(t^{n+1/2},u_a^{n+1/2}) + 2/6 Q(t^{n+1/2},u_b^{n+1/2}) + 1/6 Q(t^{n+1},u*)) as gfd02_rk4_update_52.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.52d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the full (2.52d): u^{n+1} = u^n + Δt(1/6 Q(t^n,u^n) + 2/6 Q(t^{n+1/2},u_a^{n+1/2}) + 2/6 Q(t^{n+1/2},u_b^{n+1/2}) + 1/6 Q(t^{n+1},u*)) as gfd02_rk4_update_52.",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.52d)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.52d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rk4_update_2_52d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_rk4_update_52 (Q : ℝ → ℝ → ℝ) (dt t0 tm t1 u0 ua ub usur : ℝ) : ℝ :=\n  u0 + dt * ((1 / 6) * Q t0 u0 + (2 / 6) * Q tm ua + (2 / 6) * Q tm ub + (1 / 6) * Q t1 usur)",
+        "declarationCode": "theorem rk4_update_2_52d (Q : ℝ → ℝ → ℝ) (dt t0 tm t1 u0 ua ub usur : ℝ) :\n    gfd02_rk4_update_52 Q dt t0 tm t1 u0 ua ub usur\n      = u0 + dt * ((1 / 6) * Q t0 u0 + (2 / 6) * Q tm ua + (2 / 6) * Q tm ub\n          + (1 / 6) * Q t1 usur) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "t0",
+          "tm",
+          "t1",
+          "u0",
+          "ua",
+          "ub",
+          "usur"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rk4_update_2_52d",
+            "description": "Runge–Kutta fourth-order update (2.52d)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional expression combining the stages of (2.52a-c)."
+        ]
+      },
+      "equationNumber": "2.52d"
+    },
+    {
+      "title": "Leapfrog scheme (2.53)",
+      "summary": "Definitional Lean statement for (2.53): the leapfrog scheme u^{n+1} = u^{n−1} + 2Δt Q(t^n,u^n), reindexed as u^{n+2} = u^n + 2Δt Q(t^{n+1},u^{n+1}) to avoid natural-number subtraction; predicate gfd02_leapfrog_53 Q dt t u.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.53"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.53): the leapfrog scheme u^{n+1} = u^{n−1} + 2Δt Q(t^n,u^n), reindexed as u^{n+2} = u^n + 2Δt Q(t^{n+1},u^{n+1}) to avoid natural-number subtraction; predicate gfd02_leapfrog_53 Q dt t u.",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.53)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.53"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_scheme_definition_2_53",
+        "imports": [],
+        "definitionsCode": "def gfd02_leapfrog_53 (Q : ℝ → ℝ → ℝ) (dt : ℝ) (t u : ℕ → ℝ) : Prop :=\n  ∀ n, u (n + 2) = u n + 2 * dt * Q (t (n + 1)) (u (n + 1))",
+        "declarationCode": "theorem leapfrog_scheme_definition_2_53 (Q : ℝ → ℝ → ℝ) (dt : ℝ) (t u : ℕ → ℝ) :\n    gfd02_leapfrog_53 Q dt t u\n      ↔ ∀ n, u (n + 2) = u n + 2 * dt * Q (t (n + 1)) (u (n + 1)) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "t",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem leapfrog_scheme_definition_2_53",
+            "description": "Leapfrog scheme (2.53)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Reindexed by one step (n↦n+1) so the indices stay in ℕ; the scheme is otherwise identical."
+        ]
+      },
+      "equationNumber": "2.53"
+    },
+    {
+      "title": "Adams–Bashforth second-order scheme (2.54)",
+      "summary": "Definitional Lean statement for (2.54): u^{n+1} = u^n + Δt(3Q^n − Q^{n−1})/2, reindexed as u^{n+2} = u^{n+1} + Δt(3Q(t^{n+1},u^{n+1}) − Q(t^n,u^n))/2; predicate gfd02_adams_bashforth_54 Q dt t u.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.54"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.54): u^{n+1} = u^n + Δt(3Q^n − Q^{n−1})/2, reindexed as u^{n+2} = u^{n+1} + Δt(3Q(t^{n+1},u^{n+1}) − Q(t^n,u^n))/2; predicate gfd02_adams_bashforth_54 Q dt t u.",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation (2.54)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "adams_bashforth_definition_2_54",
+        "imports": [],
+        "definitionsCode": "def gfd02_adams_bashforth_54 (Q : ℝ → ℝ → ℝ) (dt : ℝ) (t u : ℕ → ℝ) : Prop :=\n  ∀ n, u (n + 2) = u (n + 1)\n    + dt * (3 * Q (t (n + 1)) (u (n + 1)) - Q (t n) (u n)) / 2",
+        "declarationCode": "theorem adams_bashforth_definition_2_54 (Q : ℝ → ℝ → ℝ) (dt : ℝ) (t u : ℕ → ℝ) :\n    gfd02_adams_bashforth_54 Q dt t u\n      ↔ ∀ n, u (n + 2) = u (n + 1)\n        + dt * (3 * Q (t (n + 1)) (u (n + 1)) - Q (t n) (u n)) / 2 := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "t",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem adams_bashforth_definition_2_54",
+            "description": "Adams–Bashforth second-order scheme (2.54)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Reindexed by one step (n↦n+1) to avoid natural-number subtraction."
+        ]
+      },
+      "equationNumber": "2.54"
     },
     {
       "equationNumber": "2.6",
@@ -10250,6 +10683,179 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch02-eq042"
+    },
+    {
+      "title": "Oscillatory solution u component (unnumbered)",
+      "summary": "Definitional Lean statement for the unnumbered u solution u^n = V sin(f~ t^n + φ): gfd02_u59 V ft phi tn = V sin(ft·tn + φ).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the unnumbered u solution u^n = V sin(f~ t^n + φ): gfd02_u59 V ft phi tn = V sin(ft·tn + φ).",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "oscillatory_solution_u_59",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_u59 (V ft phi tn : ℝ) : ℝ := V * Real.sin (ft * tn + phi)",
+        "declarationCode": "theorem oscillatory_solution_u_59 (V ft phi tn : ℝ) :\n    gfd02_u59 V ft phi tn = V * Real.sin (ft * tn + phi) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V",
+          "ft",
+          "phi",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem oscillatory_solution_u_59",
+            "description": "Oscillatory solution u component (unnumbered)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "ft is the modified frequency f~ of (2.34); the definition is scalar."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq059"
+    },
+    {
+      "title": "Oscillatory solution v component (unnumbered)",
+      "summary": "Definitional Lean statement for the unnumbered v solution v^n = V cos(f~ t^n + φ): gfd02_v60 V ft phi tn = V cos(ft·tn + φ).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the unnumbered v solution v^n = V cos(f~ t^n + φ): gfd02_v60 V ft phi tn = V cos(ft·tn + φ).",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "oscillatory_solution_v_60",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_v60 (V ft phi tn : ℝ) : ℝ := V * Real.cos (ft * tn + phi)",
+        "declarationCode": "theorem oscillatory_solution_v_60 (V ft phi tn : ℝ) :\n    gfd02_v60 V ft phi tn = V * Real.cos (ft * tn + phi) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V",
+          "ft",
+          "phi",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem oscillatory_solution_v_60",
+            "description": "Oscillatory solution v component (unnumbered)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "ft is the modified frequency f~ of (2.34); the definition is scalar."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq060"
+    },
+    {
+      "title": "Runge–Kutta update, first half of the displayed line (2.52d first half)",
+      "summary": "Definitional Lean statement for the first half of (2.52d): the partial sum u^n + Δt(1/6 Q(t^n,u^n) + 2/6 Q(t^{n+1/2},u_a^{n+1/2})) as gfd02_rk4_first_half_084.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the first half of (2.52d): the partial sum u^n + Δt(1/6 Q(t^n,u^n) + 2/6 Q(t^{n+1/2},u_a^{n+1/2})) as gfd02_rk4_first_half_084.",
+        "steps": [
+          {
+            "previousExpression": "the general ODE du/dt=Q(t,u) and its one-step discretizations",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 higher-order time-stepping schemes.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rk4_update_first_half_084",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_rk4_first_half_084 (Q : ℝ → ℝ → ℝ) (dt t0 tm u0 ua : ℝ) : ℝ :=\n  u0 + dt * ((1 / 6) * Q t0 u0 + (2 / 6) * Q tm ua)",
+        "declarationCode": "theorem rk4_update_first_half_084 (Q : ℝ → ℝ → ℝ) (dt t0 tm u0 ua : ℝ) :\n    gfd02_rk4_first_half_084 Q dt t0 tm u0 ua\n      = u0 + dt * ((1 / 6) * Q t0 u0 + (2 / 6) * Q tm ua) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "dt",
+          "t0",
+          "tm",
+          "u0",
+          "ua"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rk4_update_first_half_084",
+            "description": "Runge–Kutta update, first half of the displayed line (2.52d first half)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This node records the first line of the split display (2.52d); the second half is the 2.52d node."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq084"
     }
   ]
 }

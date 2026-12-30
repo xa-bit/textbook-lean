@@ -220,7 +220,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
-### 第 2 章(渐进工作区(第 1–6 章),84 个节点)
+### 第 2 章(渐进工作区(第 1–6 章),91 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -268,6 +268,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.46) | `general_trapezoid_definition_2_46` | kernel-verified(语义:需修改) | (2.46) |
 | (2.47) | `general_theta_scheme_definition_2_47` | kernel-verified(语义:需修改) | (2.47) |
 | (2.48) | `integral_form_2_48` | kernel+语义通过(语义通过) | (2.48) |
+| (2.49) | `predictor_Q_approximation_2_49` | kernel-verified(语义:需修改) | (2.49) |
 | (2.4a) | `rotating_x_derivative_2_4a` | kernel+语义通过(语义通过) | (2.4a) |
 | (2.4b) | `rotating_y_derivative_2_4b` | kernel+语义通过(语义通过) | (2.4b) |
 | (2.5) | `relative_velocity_component_definition_2_5` | kernel-verified(语义:需修改) | (2.5) |
@@ -275,6 +276,12 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.50b) | `midpoint_corrector_2_50b` | kernel-verified(语义:需修改) | (2.50b) |
 | (2.51a) | `midpoint_half_step_2_51a` | kernel-verified(语义:需修改) | (2.51a) |
 | (2.51b) | `midpoint_update_2_51b` | kernel+语义通过(语义通过) | (2.51b) |
+| (2.52a) | `rk4_stage_a_2_52a` | kernel-verified(语义:需修改) | (2.52a) |
+| (2.52b) | `rk4_stage_b_2_52b` | kernel+语义通过(语义通过) | (2.52b) |
+| (2.52c) | `rk4_star_2_52c` | kernel-verified(语义:需修改) | (2.52c) |
+| (2.52d) | `rk4_update_2_52d` | kernel-verified(语义:需修改) | (2.52d) |
+| (2.53) | `leapfrog_scheme_definition_2_53` | kernel+语义通过(语义通过) | (2.53) |
+| (2.54) | `adams_bashforth_definition_2_54` | kernel-verified(语义:需修改) | (2.54) |
 | (2.6) | `absolute_velocity_components_2_6` | kernel+语义通过(语义通过) | (2.6) |
 | (2.7) | `rotating_velocity_definition_2_7` | kernel+语义通过(语义通过) | (2.7) |
 | (2.8a) | `second_derivative_x_2_8a` | kernel+语义通过(语义通过) | (2.8a) |
@@ -459,7 +466,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),23 个节点)
+### 第  章(渐进工作区(第 1–6 章),26 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -478,6 +485,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `rotating_derivative_operator_definition` | unknown | — |
 | () | `coriolis_vector_definition_2_20` | unknown | — |
 | () | `forward_euler_scheme_definition_2_23` | unknown | — |
+| () | `oscillatory_solution_u_59` | unknown | — |
+| () | `oscillatory_solution_v_60` | unknown | — |
+| () | `rk4_update_first_half_084` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -574,8 +584,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.46) | (2.46) |
 | (2.47) | (2.47) |
 | (2.48) | (2.48) |
+| (2.49) | (2.49) |
 | (2.4a) | (2.4a), (2.4a) |
 | (2.4b) | (2.4b), (2.4b) |
+| (2.53) | (2.53) |
+| (2.54) | (2.54) |
 | (2.8a) | (2.8a), (2.8a) |
 | (2.8b) | (2.8b), (2.8b) |
 | (3.19) | (3.19) |
@@ -701,6 +714,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.50b) | (2.50b) |
 | (2.51a) | (2.51a) |
 | (2.51b) | (2.51b) |
+| (2.52a) | (2.52a) |
+| (2.52b) | (2.52b) |
+| (2.52c) | (2.52c) |
+| (2.52d) | (2.52d) |
 | (5.13a) | (5.13a) |
 | (15.30a) | (15.30a) |
 | (15.30b) | (15.30b), (15.39), (15.47) |
