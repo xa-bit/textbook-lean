@@ -2551,6 +2551,73 @@
       }
     },
     {
+      "title": "Vector form of the acceleration transformation (2.10)",
+      "summary": "Lean proof of (2.10): A = a + 2Ω×u + Ω×(Ω×r) for Ω=(0,0,Ω). Expanding the triple-product cross products gives (a−2Ωv−Ω²x, b+2Ωu−Ω²y, c), matching the component relations (2.9).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of (2.10): A = a + 2Ω×u + Ω×(Ω×r) for Ω=(0,0,Ω). Expanding the triple-product cross products gives (a−2Ωv−Ω²x, b+2Ωu−Ω²y, c), matching the component relations (2.9).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation (2.10)",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "absolute_acceleration_vector_2_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)\n\ntheorem absolute_acceleration_vector_2_10 (Ω a b c u v w x y z : ℝ) :\n    (a, b, c) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega3 Ω) (u, v, w)\n        + gfd02_cross3 (gfd02_Omega3 Ω) (gfd02_cross3 (gfd02_Omega3 Ω) (x, y, z))\n      = (a - 2 * Ω * v - Ω ^ 2 * x, b + 2 * Ω * u - Ω ^ 2 * y, c) := by\n  simp [gfd02_cross3, gfd02_Omega3]\n  constructor <;> ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "a",
+          "b",
+          "c",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_acceleration_vector_2_10",
+            "description": "Vector form of the acceleration transformation (2.10)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The cross product is defined explicitly as a triple formula (gfd02_cross3); Ω is along the third axis: Ω=(0,0,Ω)."
+        ]
+      },
+      "equationNumber": "2.10"
+    },
+    {
       "equationNumber": "2.11",
       "title": "Definition of the inertial-oscillation equations",
       "summary": "Definitional Lean predicate for (2.11): du/dt−2Ωv=0 and dv/dt+2Ωu=0.",
@@ -4183,6 +4250,208 @@
           "Definitional identity; the physical interpretation (Coriolis correction) is not formalized."
         ]
       }
+    },
+    {
+      "title": "Second time derivative of the x coordinate (2.8a)",
+      "summary": "Genuine Lean proof of (2.8a): for twice differentiable X,Y, d²/dt²[X cos Ωt + Y sin Ωt] = (X'' cos Ωt + Y'' sin Ωt) + 2Ω(−X' sin Ωt + Y' cos Ωt) − Ω²(X cos Ωt + Y sin Ωt). Proved from the chain rule (2.4a) followed by a second differentiation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.8a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (2.8a): for twice differentiable X,Y, d²/dt²[X cos Ωt + Y sin Ωt] = (X'' cos Ωt + Y'' sin Ωt) + 2Ω(−X' sin Ωt + Y' cos Ωt) − Ω²(X cos Ωt + Y sin Ωt). Proved from the chain rule (2.4a) followed by a second differentiation.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation (2.8a)",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.8a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "second_derivative_x_2_8a",
+        "imports": [],
+        "definitionsCode": "theorem rotating_x_derivative_2_4a (X Y : ℝ → ℝ) (Ω t dX dY : ℝ)\n    (hX : HasDerivAt X dX t) (hY : HasDerivAt Y dY t) :\n    HasDerivAt (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))\n      (dX * Real.cos (Ω * t) + dY * Real.sin (Ω * t)\n        - Ω * X t * Real.sin (Ω * t) + Ω * Y t * Real.cos (Ω * t)) t := by\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have h1 := hX.mul hcos\n  have h2 := hY.mul hsin\n  convert h1.add h2 using 1\n  ring",
+        "declarationCode": "theorem rotating_x_derivative_2_4a (X Y : ℝ → ℝ) (Ω t dX dY : ℝ)\n    (hX : HasDerivAt X dX t) (hY : HasDerivAt Y dY t) :\n    HasDerivAt (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))\n      (dX * Real.cos (Ω * t) + dY * Real.sin (Ω * t)\n        - Ω * X t * Real.sin (Ω * t) + Ω * Y t * Real.cos (Ω * t)) t := by\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have h1 := hX.mul hcos\n  have h2 := hY.mul hsin\n  convert h1.add h2 using 1\n  ring\n\ntheorem second_derivative_x_2_8a (X Y : ℝ → ℝ) (hX : Differentiable ℝ X)\n    (hXd : Differentiable ℝ (deriv X)) (hY : Differentiable ℝ Y)\n    (hYd : Differentiable ℝ (deriv Y)) (Ω t : ℝ) :\n    deriv (deriv (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))) t\n      = (deriv (deriv X) t * Real.cos (Ω * t) + deriv (deriv Y) t * Real.sin (Ω * t))\n        + 2 * Ω * (-(deriv X t) * Real.sin (Ω * t) + deriv Y t * Real.cos (Ω * t))\n        - Ω ^ 2 * (X t * Real.cos (Ω * t) + Y t * Real.sin (Ω * t)) := by\n  have hXAt : ∀ τ, HasDerivAt X (deriv X τ) τ := fun τ => (hX τ).hasDerivAt\n  have hXAtd : ∀ τ, HasDerivAt (deriv X) (deriv (deriv X) τ) τ := fun τ => (hXd τ).hasDerivAt\n  have hYAt : ∀ τ, HasDerivAt Y (deriv Y τ) τ := fun τ => (hY τ).hasDerivAt\n  have hYAtd : ∀ τ, HasDerivAt (deriv Y) (deriv (deriv Y) τ) τ := fun τ => (hYd τ).hasDerivAt\n  have h1 : deriv (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))\n      = fun τ => deriv X τ * Real.cos (Ω * τ) + deriv Y τ * Real.sin (Ω * τ)\n          - Ω * X τ * Real.sin (Ω * τ) + Ω * Y τ * Real.cos (Ω * τ) := by\n    funext τ\n    exact (rotating_x_derivative_2_4a X Y Ω τ (deriv X τ) (deriv Y τ) (hXAt τ) (hYAt τ)).deriv\n  rw [h1]\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have hA := (hXAtd t).mul hcos\n  have hB := (hYAtd t).mul hsin\n  have hC := (hXAt t).mul hsin\n  have hD := (hYAt t).mul hcos\n  have hcomb := ((hA.add hB).sub (hC.const_mul Ω)).add (hD.const_mul Ω)\n  simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply] at hcomb\n  have hfun : (fun τ => deriv X τ * Real.cos (Ω * τ) + deriv Y τ * Real.sin (Ω * τ)\n        - Ω * X τ * Real.sin (Ω * τ) + Ω * Y τ * Real.cos (Ω * τ))\n      = ((((deriv X * fun τ => Real.cos (Ω * τ)) + deriv Y * fun τ => Real.sin (Ω * τ)) - fun y =>\n        Ω * (X y * Real.sin (Ω * y))) +\n      fun y => Ω * (Y y * Real.cos (Ω * y))) := by\n    funext τ\n    simp [mul_comm, mul_left_comm, mul_assoc]\n  rw [hfun, hcomb.deriv]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "hX",
+          "hXd",
+          "hY",
+          "hYd",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem second_derivative_x_2_8a",
+            "description": "Second time derivative of the x coordinate (2.8a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires Differentiable X and deriv X (and Y) — i.e. C² in the classical sense; the theorem uses deriv and deriv (deriv ·)."
+        ]
+      },
+      "equationNumber": "2.8a"
+    },
+    {
+      "title": "Second time derivative of the y coordinate (2.8b)",
+      "summary": "Genuine Lean proof of (2.8b): d²/dt²[−X sin Ωt + Y cos Ωt] = (−X'' sin Ωt + Y'' cos Ωt) − 2Ω(X' cos Ωt + Y' sin Ωt) − Ω²(−X sin Ωt + Y cos Ωt), obtained from (2.8a) by substituting (X,Y)→(Y,−X).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.8b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (2.8b): d²/dt²[−X sin Ωt + Y cos Ωt] = (−X'' sin Ωt + Y'' cos Ωt) − 2Ω(X' cos Ωt + Y' sin Ωt) − Ω²(−X sin Ωt + Y cos Ωt), obtained from (2.8a) by substituting (X,Y)→(Y,−X).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation (2.8b)",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.8b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "second_derivative_y_2_8b",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem rotating_x_derivative_2_4a (X Y : ℝ → ℝ) (Ω t dX dY : ℝ)\n    (hX : HasDerivAt X dX t) (hY : HasDerivAt Y dY t) :\n    HasDerivAt (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))\n      (dX * Real.cos (Ω * t) + dY * Real.sin (Ω * t)\n        - Ω * X t * Real.sin (Ω * t) + Ω * Y t * Real.cos (Ω * t)) t := by\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have h1 := hX.mul hcos\n  have h2 := hY.mul hsin\n  convert h1.add h2 using 1\n  ring\n\ntheorem second_derivative_x_2_8a (X Y : ℝ → ℝ) (hX : Differentiable ℝ X)\n    (hXd : Differentiable ℝ (deriv X)) (hY : Differentiable ℝ Y)\n    (hYd : Differentiable ℝ (deriv Y)) (Ω t : ℝ) :\n    deriv (deriv (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))) t\n      = (deriv (deriv X) t * Real.cos (Ω * t) + deriv (deriv Y) t * Real.sin (Ω * t))\n        + 2 * Ω * (-(deriv X t) * Real.sin (Ω * t) + deriv Y t * Real.cos (Ω * t))\n        - Ω ^ 2 * (X t * Real.cos (Ω * t) + Y t * Real.sin (Ω * t)) := by\n  have hXAt : ∀ τ, HasDerivAt X (deriv X τ) τ := fun τ => (hX τ).hasDerivAt\n  have hXAtd : ∀ τ, HasDerivAt (deriv X) (deriv (deriv X) τ) τ := fun τ => (hXd τ).hasDerivAt\n  have hYAt : ∀ τ, HasDerivAt Y (deriv Y τ) τ := fun τ => (hY τ).hasDerivAt\n  have hYAtd : ∀ τ, HasDerivAt (deriv Y) (deriv (deriv Y) τ) τ := fun τ => (hYd τ).hasDerivAt\n  have h1 : deriv (fun τ => X τ * Real.cos (Ω * τ) + Y τ * Real.sin (Ω * τ))\n      = fun τ => deriv X τ * Real.cos (Ω * τ) + deriv Y τ * Real.sin (Ω * τ)\n          - Ω * X τ * Real.sin (Ω * τ) + Ω * Y τ * Real.cos (Ω * τ) := by\n    funext τ\n    exact (rotating_x_derivative_2_4a X Y Ω τ (deriv X τ) (deriv Y τ) (hXAt τ) (hYAt τ)).deriv\n  rw [h1]\n  have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by\n    simpa using (hasDerivAt_id t).const_mul Ω\n  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by\n    have h := hlin.cos\n    convert h using 1\n    ring\n  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by\n    have h := hlin.sin\n    convert h using 1\n    ring\n  have hA := (hXAtd t).mul hcos\n  have hB := (hYAtd t).mul hsin\n  have hC := (hXAt t).mul hsin\n  have hD := (hYAt t).mul hcos\n  have hcomb := ((hA.add hB).sub (hC.const_mul Ω)).add (hD.const_mul Ω)\n  simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply] at hcomb\n  have hfun : (fun τ => deriv X τ * Real.cos (Ω * τ) + deriv Y τ * Real.sin (Ω * τ)\n        - Ω * X τ * Real.sin (Ω * τ) + Ω * Y τ * Real.cos (Ω * τ))\n      = ((((deriv X * fun τ => Real.cos (Ω * τ)) + deriv Y * fun τ => Real.sin (Ω * τ)) - fun y =>\n        Ω * (X y * Real.sin (Ω * y))) +\n      fun y => Ω * (Y y * Real.cos (Ω * y))) := by\n    funext τ\n    simp [mul_comm, mul_left_comm, mul_assoc]\n  rw [hfun, hcomb.deriv]\n  ring\n\ntheorem second_derivative_y_2_8b (X Y : ℝ → ℝ) (hX : Differentiable ℝ X)\n    (hXd : Differentiable ℝ (deriv X)) (hY : Differentiable ℝ Y)\n    (hYd : Differentiable ℝ (deriv Y)) (Ω t : ℝ) :\n    deriv (deriv (fun τ => -X τ * Real.sin (Ω * τ) + Y τ * Real.cos (Ω * τ))) t\n      = (-(deriv (deriv X) t) * Real.sin (Ω * t) + deriv (deriv Y) t * Real.cos (Ω * t))\n        - 2 * Ω * (deriv X t * Real.cos (Ω * t) + deriv Y t * Real.sin (Ω * t))\n        - Ω ^ 2 * (-(X t) * Real.sin (Ω * t) + Y t * Real.cos (Ω * t)) := by\n  have hnegd : Differentiable ℝ (fun τ => -X τ) := hX.neg\n  have hnegd' : Differentiable ℝ (deriv (fun τ => -X τ)) := by\n    have hh : deriv (fun τ : ℝ => -X τ) = fun τ => -deriv X τ := deriv.neg'\n    rw [hh]\n    exact hXd.neg\n  have h := second_derivative_x_2_8a (fun τ => Y τ) (fun τ => -X τ) hY hYd hnegd hnegd' Ω t\n  have hfun : (fun τ => -X τ * Real.sin (Ω * τ) + Y τ * Real.cos (Ω * τ))\n      = (fun τ => (fun τ => Y τ) τ * Real.cos (Ω * τ) + (fun τ => -X τ) τ * Real.sin (Ω * τ)) := by\n    funext τ; ring\n  rw [hfun]\n  rw [h]\n  have h1 : deriv (fun τ : ℝ => Y τ) = deriv Y := by rfl\n  have h2 : deriv (fun τ : ℝ => -X τ) = fun τ => -deriv X τ := deriv.neg'\n  have h3 : deriv (fun τ : ℝ => -deriv X τ) = fun τ => -deriv (deriv X) τ := deriv.neg'\n  simp only [h1, h2, h3]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "hX",
+          "hXd",
+          "hY",
+          "hYd",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem second_derivative_y_2_8b",
+            "description": "Second time derivative of the y coordinate (2.8b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires Differentiable X and deriv X (and Y) — i.e. C² in the classical sense."
+        ]
+      },
+      "equationNumber": "2.8b"
+    },
+    {
+      "title": "Absolute acceleration from the relative acceleration (2.9)",
+      "summary": "Genuine Lean proof of (2.9): using U = u − Ωy and V = v + Ωx from (2.7) in the condensed relations a = A + 2ΩV − Ω²x, b = B − 2ΩU − Ω²y gives A = a − 2Ωv − Ω²x and B = b + 2Ωu − Ω²y.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (2.9): using U = u − Ωy and V = v + Ωx from (2.7) in the condensed relations a = A + 2ΩV − Ω²x, b = B − 2ΩU − Ω²y gives A = a − 2Ωv − Ω²x and B = b + 2Ωu − Ω²y.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation (2.9)",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "absolute_acceleration_from_relative_2_9",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem absolute_acceleration_from_relative_2_9 (a b A B Ω u v U V x y : ℝ)\n    (hU : U = u - Ω * y) (hV : V = v + Ω * x)\n    (ha : a = A + 2 * Ω * V - Ω ^ 2 * x)\n    (hb : b = B - 2 * Ω * U - Ω ^ 2 * y) :\n    A = a - 2 * Ω * v - Ω ^ 2 * x ∧ B = b + 2 * Ω * u - Ω ^ 2 * y := by\n  subst hU; subst hV\n  constructor <;> nlinarith [ha, hb]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "b",
+          "A",
+          "B",
+          "Ω",
+          "u",
+          "v",
+          "U",
+          "V",
+          "x",
+          "y",
+          "hU",
+          "hV",
+          "ha",
+          "hb"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_acceleration_from_relative_2_9",
+            "description": "Absolute acceleration from the relative acceleration (2.9)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Conditional on the two velocity-transformation identities and the two condensed acceleration relations as hypotheses."
+        ]
+      },
+      "equationNumber": "2.9"
     },
     {
       "equationNumber": "3.1",
@@ -7262,6 +7531,70 @@
       }
     },
     {
+      "title": "Typical atmospheric and oceanic scales from (1.6) (numeric example)",
+      "summary": "Numeric example accompanying (1.6): with Earth's Ω=7.29×10⁻⁵ s⁻¹, g=9.81 m s⁻², atmospheric parameters ρ₀=1.2 kg m⁻³, Δρ=0.03 kg m⁻³, H=5000 m and oceanic ρ₀=1028 kg m⁻³, Δρ=2 kg m⁻³, H=1000 m, the computed velocity and length scales (U=sqrt(Δρ/ρ₀·gH), L=U/Ω) are of the same order as the quoted U_atmosphere∼30 m/s, L_atmosphere∼500 km, U_ocean∼4 m/s, L_ocean∼60 km. Each is proved as a same-order relation (positive constant multiple) with the exact rational data.",
+      "category": "numerical_or_experimental_result",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Numeric example accompanying (1.6): with Earth's Ω=7.29×10⁻⁵ s⁻¹, g=9.81 m s⁻², atmospheric parameters ρ₀=1.2 kg m⁻³, Δρ=0.03 kg m⁻³, H=5000 m and oceanic ρ₀=1028 kg m⁻³, Δρ=2 kg m⁻³, H=1000 m, the computed velocity and length scales (U=sqrt(Δρ/ρ₀·gH), L=U/Ω) are of the same order as the quoted U_atmosphere∼30 m/s, L_atmosphere∼500 km, U_ocean∼4 m/s, L_ocean∼60 km. Each is proved as a same-order relation (positive constant multiple) with the exact rational data.",
+        "steps": [
+          {
+            "previousExpression": "a sufficiently smooth function u",
+            "resultExpression": "the quoted scale estimates",
+            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
+            "explanation": "Chapter-1 Taylor-expansion node.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "atmosphere_velocity_scale_example",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
+        "declarationCode": "noncomputable def gfd01_Omega_earth : ℝ := 729 / 10000000\nnoncomputable def gfd01_g_earth : ℝ := 981 / 100\nnoncomputable def gfd01_U_atm : ℝ :=\n  Real.sqrt (((3 / 100) / (12 / 10)) * gfd01_g_earth * 5000)\nnoncomputable def gfd01_L_atm : ℝ := gfd01_U_atm / gfd01_Omega_earth\nnoncomputable def gfd01_U_ocean : ℝ :=\n  Real.sqrt (((2 : ℝ) / 1028) * gfd01_g_earth * 1000)\nnoncomputable def gfd01_L_ocean : ℝ := gfd01_U_ocean / gfd01_Omega_earth\n\nnoncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\ntheorem atmosphere_velocity_scale_example : gfd01_same_order gfd01_U_atm 30 := by\n  refine ⟨gfd01_U_atm / 30, ?_, ?_⟩\n  · have hpos : 0 < gfd01_U_atm := by\n      unfold gfd01_U_atm gfd01_g_earth\n      positivity\n    positivity\n  · ring\n\ntheorem atmosphere_length_scale_example : gfd01_same_order gfd01_L_atm 500000 := by\n  refine ⟨gfd01_L_atm / 500000, ?_, ?_⟩\n  · have hU : 0 < gfd01_U_atm := by unfold gfd01_U_atm gfd01_g_earth; positivity\n    have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num\n    exact div_pos (div_pos hU hOm) (by norm_num)\n  · ring\n\ntheorem ocean_velocity_scale_example : gfd01_same_order gfd01_U_ocean 4 := by\n  refine ⟨gfd01_U_ocean / 4, ?_, ?_⟩\n  · have hpos : 0 < gfd01_U_ocean := by\n      unfold gfd01_U_ocean gfd01_g_earth\n      positivity\n    positivity\n  · ring\n\ntheorem ocean_length_scale_example : gfd01_same_order gfd01_L_ocean 60000 := by\n  refine ⟨gfd01_L_ocean / 60000, ?_, ?_⟩\n  · have hU : 0 < gfd01_U_ocean := by unfold gfd01_U_ocean gfd01_g_earth; positivity\n    have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num\n    exact div_pos (div_pos hU hOm) (by norm_num)\n  · ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem atmosphere_velocity_scale_example",
+            "description": "Atmospheric velocity scale example"
+          },
+          {
+            "pattern": "theorem atmosphere_length_scale_example",
+            "description": "Atmospheric length scale example"
+          },
+          {
+            "pattern": "theorem ocean_velocity_scale_example",
+            "description": "Oceanic velocity scale example"
+          },
+          {
+            "pattern": "theorem ocean_length_scale_example",
+            "description": "Oceanic length scale example"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Parameter values are fixed rational constants; the comparison is the same-order (positive constant multiple) relation, not a numeric ± tolerance."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch01-eq007"
+    },
+    {
       "title": "Coefficient of u^n must vanish: first condition of (1.25) (definition)",
       "summary": "Definitional Lean statement for the coefficient condition Coefficient of u^n must vanish of the five-point stencil expansion (1.25). The predicate records the condition explicitly; the necessity argument (vanishing of the corresponding Taylor coefficient) is not formalized here.",
       "category": "definition",
@@ -7633,21 +7966,21 @@
       "equationId": "book_gfd_ce60786f-ch01-eq032"
     },
     {
-      "title": "Typical atmospheric and oceanic scales from (1.6) (numeric example)",
-      "summary": "Numeric example accompanying (1.6): with Earth's Ω=7.29×10⁻⁵ s⁻¹, g=9.81 m s⁻², atmospheric parameters ρ₀=1.2 kg m⁻³, Δρ=0.03 kg m⁻³, H=5000 m and oceanic ρ₀=1028 kg m⁻³, Δρ=2 kg m⁻³, H=1000 m, the computed velocity and length scales (U=sqrt(Δρ/ρ₀·gH), L=U/Ω) are of the same order as the quoted U_atmosphere∼30 m/s, L_atmosphere∼500 km, U_ocean∼4 m/s, L_ocean∼60 km. Each is proved as a same-order relation (positive constant multiple) with the exact rational data.",
-      "category": "numerical_or_experimental_result",
+      "title": "Relative acceleration components (definition)",
+      "summary": "Definitional Lean statement for the unnumbered acceleration equation: the relative acceleration components are a = d²x/dt² and b = d²y/dt² (defined as gfd02_a15 x t = deriv (deriv x) t etc.).",
+      "category": "definition",
       "sourceEquationNumbers": [],
       "dependsOn": [],
       "symbols": [],
       "assumptions": [],
       "derivation": {
-        "summary": "Numeric example accompanying (1.6): with Earth's Ω=7.29×10⁻⁵ s⁻¹, g=9.81 m s⁻², atmospheric parameters ρ₀=1.2 kg m⁻³, Δρ=0.03 kg m⁻³, H=5000 m and oceanic ρ₀=1028 kg m⁻³, Δρ=2 kg m⁻³, H=1000 m, the computed velocity and length scales (U=sqrt(Δρ/ρ₀·gH), L=U/Ω) are of the same order as the quoted U_atmosphere∼30 m/s, L_atmosphere∼500 km, U_ocean∼4 m/s, L_ocean∼60 km. Each is proved as a same-order relation (positive constant multiple) with the exact rational data.",
+        "summary": "Definitional Lean statement for the unnumbered acceleration equation: the relative acceleration components are a = d²x/dt² and b = d²y/dt² (defined as gfd02_a15 x t = deriv (deriv x) t etc.).",
         "steps": [
           {
-            "previousExpression": "a sufficiently smooth function u",
-            "resultExpression": "the quoted scale estimates",
-            "operation": "Prove the Taylor/remainder or numeric relation in Lean.",
-            "explanation": "Chapter-1 Taylor-expansion node.",
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
             "validity": "Kernel-checked in Lean.",
             "assumptionKeys": [],
             "definitionsUsed": [],
@@ -7661,40 +7994,319 @@
         "unresolved": false
       },
       "lean": {
-        "theoremName": "atmosphere_velocity_scale_example",
+        "theoremName": "relative_acceleration_component_definition_2_8",
         "imports": [],
-        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\nopen Asymptotics",
-        "declarationCode": "noncomputable def gfd01_Omega_earth : ℝ := 729 / 10000000\nnoncomputable def gfd01_g_earth : ℝ := 981 / 100\nnoncomputable def gfd01_U_atm : ℝ :=\n  Real.sqrt (((3 / 100) / (12 / 10)) * gfd01_g_earth * 5000)\nnoncomputable def gfd01_L_atm : ℝ := gfd01_U_atm / gfd01_Omega_earth\nnoncomputable def gfd01_U_ocean : ℝ :=\n  Real.sqrt (((2 : ℝ) / 1028) * gfd01_g_earth * 1000)\nnoncomputable def gfd01_L_ocean : ℝ := gfd01_U_ocean / gfd01_Omega_earth\n\nnoncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\ntheorem atmosphere_velocity_scale_example : gfd01_same_order gfd01_U_atm 30 := by\n  refine ⟨gfd01_U_atm / 30, ?_, ?_⟩\n  · have hpos : 0 < gfd01_U_atm := by\n      unfold gfd01_U_atm gfd01_g_earth\n      positivity\n    positivity\n  · ring\n\ntheorem atmosphere_length_scale_example : gfd01_same_order gfd01_L_atm 500000 := by\n  refine ⟨gfd01_L_atm / 500000, ?_, ?_⟩\n  · have hU : 0 < gfd01_U_atm := by unfold gfd01_U_atm gfd01_g_earth; positivity\n    have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num\n    exact div_pos (div_pos hU hOm) (by norm_num)\n  · ring\n\ntheorem ocean_velocity_scale_example : gfd01_same_order gfd01_U_ocean 4 := by\n  refine ⟨gfd01_U_ocean / 4, ?_, ?_⟩\n  · have hpos : 0 < gfd01_U_ocean := by\n      unfold gfd01_U_ocean gfd01_g_earth\n      positivity\n    positivity\n  · ring\n\ntheorem ocean_length_scale_example : gfd01_same_order gfd01_L_ocean 60000 := by\n  refine ⟨gfd01_L_ocean / 60000, ?_, ?_⟩\n  · have hU : 0 < gfd01_U_ocean := by unfold gfd01_U_ocean gfd01_g_earth; positivity\n    have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num\n    exact div_pos (div_pos hU hOm) (by norm_num)\n  · ring",
+        "definitionsCode": "noncomputable def gfd02_a15 (x : ℝ → ℝ) (t : ℝ) : ℝ := deriv (deriv x) t\n\nnoncomputable def gfd02_b15 (y : ℝ → ℝ) (t : ℝ) : ℝ := deriv (deriv y) t",
+        "declarationCode": "noncomputable def gfd02_a15 (x : ℝ → ℝ) (t : ℝ) : ℝ := deriv (deriv x) t\n\nnoncomputable def gfd02_b15 (y : ℝ → ℝ) (t : ℝ) : ℝ := deriv (deriv y) t\n\ntheorem relative_acceleration_component_definition_2_8 (x y : ℝ → ℝ) (t : ℝ) :\n    gfd02_a15 x t = deriv (deriv x) t ∧ gfd02_b15 y t = deriv (deriv y) t := by\n  constructor <;> rfl",
         "additionalAssumptionKeys": []
       },
       "semantic": {
-        "expectedParameters": [],
+        "expectedParameters": [
+          "x",
+          "y",
+          "t"
+        ],
         "expectedPatterns": [
           {
-            "pattern": "theorem atmosphere_velocity_scale_example",
-            "description": "Atmospheric velocity scale example"
-          },
-          {
-            "pattern": "theorem atmosphere_length_scale_example",
-            "description": "Atmospheric length scale example"
-          },
-          {
-            "pattern": "theorem ocean_velocity_scale_example",
-            "description": "Oceanic velocity scale example"
-          },
-          {
-            "pattern": "theorem ocean_length_scale_example",
-            "description": "Oceanic length scale example"
+            "pattern": "theorem relative_acceleration_component_definition_2_8",
+            "description": "Relative acceleration components (definition)"
           }
         ],
         "quantifierMode": "universal_over_parameters",
         "requiresExactNotApproximate": true,
         "physicalModelAssumption": false,
         "limitations": [
-          "Parameter values are fixed rational constants; the comparison is the same-order (positive constant multiple) relation, not a numeric ± tolerance."
+          "Only the scalar components are defined; the vector identity a = d²x/dt² i + d²y/dt² j is read componentwise."
         ]
       },
-      "equationId": "book_gfd_ce60786f-ch01-eq007"
+      "equationId": "book_gfd_ce60786f-ch02-eq015"
+    },
+    {
+      "title": "Absolute acceleration components in the rotating basis (definition)",
+      "summary": "Definitional Lean statement for the unnumbered A equation: the absolute acceleration in the rotating basis has components A = X'' cos Ωt + Y'' sin Ωt, B = −X'' sin Ωt + Y'' cos Ωt (rotating the inertial components by (2.1)).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the unnumbered A equation: the absolute acceleration in the rotating basis has components A = X'' cos Ωt + Y'' sin Ωt, B = −X'' sin Ωt + Y'' cos Ωt (rotating the inertial components by (2.1)).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "absolute_acceleration_components_definition_2_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_A16 (X2 Y2 Ω t : ℝ) : ℝ :=\n  X2 * Real.cos (Ω * t) + Y2 * Real.sin (Ω * t)\n\nnoncomputable def gfd02_B16 (X2 Y2 Ω t : ℝ) : ℝ :=\n  -X2 * Real.sin (Ω * t) + Y2 * Real.cos (Ω * t)",
+        "declarationCode": "noncomputable def gfd02_A16 (X2 Y2 Ω t : ℝ) : ℝ :=\n  X2 * Real.cos (Ω * t) + Y2 * Real.sin (Ω * t)\n\nnoncomputable def gfd02_B16 (X2 Y2 Ω t : ℝ) : ℝ :=\n  -X2 * Real.sin (Ω * t) + Y2 * Real.cos (Ω * t)\n\ntheorem absolute_acceleration_components_definition_2_8 (X2 Y2 Ω t : ℝ) :\n    gfd02_A16 X2 Y2 Ω t = X2 * Real.cos (Ω * t) + Y2 * Real.sin (Ω * t) ∧\n      gfd02_B16 X2 Y2 Ω t = -X2 * Real.sin (Ω * t) + Y2 * Real.cos (Ω * t) := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X2",
+          "Y2",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_acceleration_components_definition_2_8",
+            "description": "Absolute acceleration components in the rotating basis (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "X2,Y2 denote the second time derivatives d²X/dt², d²Y/dt² as real parameters; scalar components only."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq016"
+    },
+    {
+      "title": "Condensed relative acceleration components (definition)",
+      "summary": "Definitional Lean statement for the condensed acceleration relations: a = A + 2ΩV − Ω²x, b = B − 2ΩU − Ω²y (defined as gfd02_a17 A Ω V x, gfd02_b17 B Ω U y).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the condensed acceleration relations: a = A + 2ΩV − Ω²x, b = B − 2ΩU − Ω²y (defined as gfd02_a17 A Ω V x, gfd02_b17 B Ω U y).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "condensed_relative_acceleration_definition_2_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_a17 (A Ω V x : ℝ) : ℝ := A + 2 * Ω * V - Ω ^ 2 * x\n\nnoncomputable def gfd02_b17 (B Ω U y : ℝ) : ℝ := B - 2 * Ω * U - Ω ^ 2 * y",
+        "declarationCode": "noncomputable def gfd02_a17 (A Ω V x : ℝ) : ℝ := A + 2 * Ω * V - Ω ^ 2 * x\n\nnoncomputable def gfd02_b17 (B Ω U y : ℝ) : ℝ := B - 2 * Ω * U - Ω ^ 2 * y\n\ntheorem condensed_relative_acceleration_definition_2_8 (A Ω V x B U y : ℝ) :\n    gfd02_a17 A Ω V x = A + 2 * Ω * V - Ω ^ 2 * x ∧\n      gfd02_b17 B Ω U y = B - 2 * Ω * U - Ω ^ 2 * y := by\n  constructor <;> rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "A",
+          "Ω",
+          "V",
+          "x",
+          "B",
+          "U",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem condensed_relative_acceleration_definition_2_8",
+            "description": "Condensed relative acceleration components (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The condensed forms are recorded as definitions; their derivation from (2.8) by rewriting U,V,x,y is the content of (2.8) plus (2.7)."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq017"
+    },
+    {
+      "title": "Rotation vector Ω = Ωk (definition)",
+      "summary": "Definitional Lean statement for the rotation vector: with k = (0,0,1) and Ω3 = (0,0,Ω), Ω = Ω k. Vectors are triples of reals.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the rotation vector: with k = (0,0,1) and Ω3 = (0,0,Ω), Ω = Ω k. Vectors are triples of reals.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "Omega_vector_definition_2_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)\n\nnoncomputable def gfd02_k3 : ℝ × ℝ × ℝ := (0, 0, 1)",
+        "declarationCode": "noncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)\n\nnoncomputable def gfd02_k3 : ℝ × ℝ × ℝ := (0, 0, 1)\n\ntheorem Omega_vector_definition_2_19 (Ω : ℝ) :\n    gfd02_Omega3 Ω = Ω • gfd02_k3 := by\n  ext <;> simp [gfd02_Omega3, gfd02_k3]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem Omega_vector_definition_2_19",
+            "description": "Rotation vector Ω = Ωk (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "3-vectors are triples ℝ×ℝ×ℝ."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq019"
+    },
+    {
+      "title": "Vector velocity transformation U = u + Ω × r (2.7 vector form)",
+      "summary": "Lean proof of the vector form of the velocity transformation: with Ω = (0,0,Ω), u = (u,v,w), r = (x,y,z), the cross product gives u + Ω × r = (u−Ωy, v+Ωx, w), which is the component transformation (2.7).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Lean proof of the vector form of the velocity transformation: with Ω = (0,0,Ω), u = (u,v,w), r = (x,y,z), the cross product gives u + Ω × r = (u−Ωy, v+Ωx, w), which is the component transformation (2.7).",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "velocity_vector_transform_2_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)\n\ntheorem velocity_vector_transform_2_7 (Ω u v w x y z : ℝ) :\n    (u, v, w) + gfd02_cross3 (gfd02_Omega3 Ω) (x, y, z)\n      = (u - Ω * y, v + Ω * x, w) := by\n  simp [gfd02_cross3, gfd02_Omega3]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ω",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem velocity_vector_transform_2_7",
+            "description": "Vector velocity transformation U = u + Ω × r (2.7 vector form)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The cross product is defined explicitly as a triple formula (gfd02_cross3); 3-vectors are triples of reals."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq020"
+    },
+    {
+      "title": "Rotating-frame derivative operator (definition)",
+      "summary": "Definitional Lean statement for the operator d/dt + Ω×: for a triple-valued function v of time, gfd02_total_deriv v Ω t = deriv v t + Ω × v t. This is the operator that converts an inertial time derivative into rotating-frame form.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the operator d/dt + Ω×: for a triple-valued function v of time, gfd02_total_deriv v Ω t = deriv v t + Ω × v t. This is the operator that converts an inertial time derivative into rotating-frame form.",
+        "steps": [
+          {
+            "previousExpression": "the rotating-frame kinematics (2.1)-(2.9)",
+            "resultExpression": "the displayed relation",
+            "operation": "Prove the chart identity in Lean.",
+            "explanation": "Chapter-2 rotating-frame kinematics / vector formulation.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rotating_derivative_operator_definition",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)\n\nnoncomputable def gfd02_total_deriv (v : ℝ → ℝ × ℝ × ℝ) (Ω t : ℝ) : ℝ × ℝ × ℝ :=\n  deriv v t + gfd02_cross3 (gfd02_Omega3 Ω) (v t)",
+        "declarationCode": "noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=\n  (p.2.1 * q.2.2 - p.2.2 * q.2.1,\n   p.2.2 * q.1 - p.1 * q.2.2,\n   p.1 * q.2.1 - p.2.1 * q.1)\n\nnoncomputable def gfd02_Omega3 (Ω : ℝ) : ℝ × ℝ × ℝ := (0, 0, Ω)\n\nnoncomputable def gfd02_total_deriv (v : ℝ → ℝ × ℝ × ℝ) (Ω t : ℝ) : ℝ × ℝ × ℝ :=\n  deriv v t + gfd02_cross3 (gfd02_Omega3 Ω) (v t)\n\ntheorem rotating_derivative_operator_definition (v : ℝ → ℝ × ℝ × ℝ) (Ω t : ℝ) :\n    gfd02_total_deriv v Ω t = deriv v t + gfd02_cross3 (gfd02_Omega3 Ω) (v t) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "Ω",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem rotating_derivative_operator_definition",
+            "description": "Rotating-frame derivative operator (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Defines the operator; the claim that it equals the inertial derivative of a vector is the content of (2.7)/(2.10) and is not restated here."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq022"
     }
   ]
 }

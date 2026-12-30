@@ -220,10 +220,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
-### 第 2 章(渐进工作区(第 1–6 章),52 个节点)
+### 第 2 章(渐进工作区(第 1–6 章),56 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
+| (2.10) | `absolute_acceleration_vector_2_10` | kernel+语义通过(语义通过) | (2.10) |
 | (2.11) | `inertial_equations_definition_2_11` | kernel+语义通过(语义通过) | (2.11) |
 | (2.12) | `inertial_solution_definition_2_12` | kernel+语义通过(语义通过) | (2.12) |
 | (2.13a) | `inertial_x_2_13a` | kernel-verified(语义:需修改) | (2.13a) |
@@ -248,6 +249,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.5) | `relative_velocity_component_definition_2_5` | kernel-verified(语义:需修改) | (2.5) |
 | (2.6) | `absolute_velocity_components_2_6` | kernel+语义通过(语义通过) | (2.6) |
 | (2.7) | `rotating_velocity_definition_2_7` | kernel+语义通过(语义通过) | (2.7) |
+| (2.8a) | `second_derivative_x_2_8a` | kernel+语义通过(语义通过) | (2.8a) |
+| (2.8b) | `second_derivative_y_2_8b` | kernel+语义通过(语义通过) | (2.8b) |
+| (2.9) | `absolute_acceleration_from_relative_2_9` | kernel+语义通过(语义通过) | (2.9) |
 | (2.10) | `absolute_acceleration_2_10` | kernel-verified(语义:需修改) | (2.10) |
 | (2.11) | `velocity_system_2_11` | kernel-verified(语义:需修改) | (2.11) |
 | (2.12) | `inertial_solution_2_11` | kernel-verified(语义:需修改) | (2.11), (2.12) |
@@ -427,17 +431,23 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),15 个节点)
+### 第  章(渐进工作区(第 1–6 章),21 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
+| () | `atmosphere_velocity_scale_example` | unknown | — |
 | () | `zero_order_coefficient_condition_1_25` | unknown | — |
 | () | `first_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `second_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `third_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `fourth_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `fourth_order_coefficient_solution_1_25` | unknown | (1.25) |
-| () | `atmosphere_velocity_scale_example` | unknown | — |
+| () | `relative_acceleration_component_definition_2_8` | unknown | — |
+| () | `absolute_acceleration_components_definition_2_8` | unknown | — |
+| () | `condensed_relative_acceleration_definition_2_8` | unknown | — |
+| () | `Omega_vector_definition_2_19` | unknown | — |
+| () | `velocity_vector_transform_2_7` | unknown | — |
+| () | `rotating_derivative_operator_definition` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -463,7 +473,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.5) | (2.5), (2.5) |
 | (2.6) | (2.6), (2.6) |
 | (2.7) | (2.7), (2.7) |
-| (2.9) | (2.9) |
+| (2.9) | (2.9), (2.9) |
 | (3.1) | (3.1), (3.19) |
 | (3.5) | (3.5) |
 | (5.7) | (5.7) |
@@ -505,7 +515,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.1) | (16.1) |
 | (16.2) | (16.2) |
 | (16.3) | (16.3) |
-| (2.10) | (2.10) |
+| (2.10) | (2.10), (2.10) |
 | (2.11) | (2.11), (2.11), (2.12) |
 | (2.12) | (2.12), (2.12), (2.13a), (2.13b) |
 | (2.14) | (2.14), (2.14) |
@@ -524,8 +534,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.3b) | (2.3b), (2.3a), (2.3b) |
 | (2.4a) | (2.4a), (2.4a) |
 | (2.4b) | (2.4b), (2.4b) |
-| (2.8a) | (2.8a) |
-| (2.8b) | (2.8b) |
+| (2.8a) | (2.8a), (2.8a) |
+| (2.8b) | (2.8b), (2.8b) |
 | (3.19) | (3.19) |
 | (3.21) | (3.21) |
 | (3.22) | (3.22) |
