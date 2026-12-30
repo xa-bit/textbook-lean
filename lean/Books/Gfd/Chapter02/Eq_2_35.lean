@@ -24,5 +24,5 @@ theorem scalar_implicit_scheme_2_35 (gamma dt u0 : ℝ) (h : 1 - gamma * dt ≠ 
     (gfd02_scalar_seq gamma dt u0 (n + 1) - gfd02_scalar_seq gamma dt u0 n) / dt
       = gamma * gfd02_scalar_seq gamma dt u0 (n + 1) := by
   simp only [gfd02_scalar_seq]
-  field_simp [h, hdt]
+  field_simp
   ring

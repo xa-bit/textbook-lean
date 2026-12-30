@@ -23,33 +23,37 @@ theorem pendulum_solution_y_2_17b (V0 Ω t : ℝ) (hΩ : Ω ≠ 0) :
     deriv (deriv (gfd02_Y17 V0 Ω)) t = -Ω ^ 2 * gfd02_Y17 V0 Ω t := by
   have hlin : HasDerivAt (fun τ : ℝ => Ω * τ) Ω t := by
     simpa using (hasDerivAt_id t).const_mul Ω
-  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ))
-      (-(Ω * Real.sin (Ω * t))) t := by
+  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (Ω * τ)) (Ω * Real.cos (Ω * t)) t := by
+    have h := hlin.sin
+    convert h using 1
+    ring
+  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (Ω * τ)) (-(Ω * Real.sin (Ω * t))) t := by
     have h := hlin.cos
     convert h using 1
     ring
-  have hder : deriv (gfd02_Y17 V0 Ω) =
-      fun τ => V0 * Real.cos (Ω * τ) := by
+  have h1 : HasDerivAt (gfd02_Y17 V0 Ω) (V0 * Real.cos (Ω * t)) t := by
+    unfold gfd02_Y17
+    have h := hsin.const_mul (V0 / Ω)
+    convert h using 1
+    field_simp
+  have hder : deriv (gfd02_Y17 V0 Ω) = fun τ => V0 * Real.cos (Ω * τ) := by
     funext τ
     have hlin' : HasDerivAt (fun σ : ℝ => Ω * σ) Ω τ := by
       simpa using (hasDerivAt_id τ).const_mul Ω
-    have hsin' : HasDerivAt (fun σ : ℝ => Real.sin (Ω * σ))
-        (Ω * Real.cos (Ω * τ)) τ := by
+    have hsin' : HasDerivAt (fun σ : ℝ => Real.sin (Ω * σ)) (Ω * Real.cos (Ω * τ)) τ := by
       have h := hlin'.sin
-      convert h using 1
-      ring
+      convert h using 1; ring
     have hh : HasDerivAt (gfd02_Y17 V0 Ω) (V0 * Real.cos (Ω * τ)) τ := by
       unfold gfd02_Y17
       have h := hsin'.const_mul (V0 / Ω)
       convert h using 1
-      field_simp [hΩ] <;> ring
+      field_simp
     exact hh.deriv
   rw [hder]
-  have h2 : HasDerivAt (fun τ : ℝ => V0 * Real.cos (Ω * τ))
-      (-V0 * Ω * Real.sin (Ω * t)) t := by
+  have h2 : HasDerivAt (fun τ : ℝ => V0 * Real.cos (Ω * τ)) (-V0 * Ω * Real.sin (Ω * t)) t := by
     have h := hcos.const_mul V0
     convert h using 1
     ring
   rw [h2.deriv]
   unfold gfd02_Y17
-  field_simp [hΩ] <;> ring
+  field_simp [hΩ]

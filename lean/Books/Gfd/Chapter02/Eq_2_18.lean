@@ -8,7 +8,7 @@ Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introdu
 Section: 2.4 (chapter 2)
 Target equation: (2.18)
 Source equations used: (2.18)
-Formalization provenance: model_generated
+Formalization provenance: curated_fixture
 Theorem: circular_orbit_2_18
 Imports: Mathlib
 Mathematical review is separate from Lean kernel acceptance.
