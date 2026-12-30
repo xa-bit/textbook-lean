@@ -3975,6 +3975,252 @@
       }
     },
     {
+      "title": "Forward Euler update of the u component (2.24a)",
+      "summary": "Definitional Lean statement for (2.24a): the forward-Euler inertial scheme updates u^{n+1} = u^n + fΔt v^n; the recursion gfd02_euler_seq is defined by this step on ℝ×ℝ pairs, so the identity is by rfl.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.24a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.24a): the forward-Euler inertial scheme updates u^{n+1} = u^n + fΔt v^n; the recursion gfd02_euler_seq is defined by this step on ℝ×ℝ pairs, so the identity is by rfl.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.24a)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.24a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_euler_update_u_2_24a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_fwd_step (f dt : ℝ) (s : ℝ × ℝ) : ℝ × ℝ :=\n  (s.1 + f * dt * s.2, s.2 - f * dt * s.1)\n\nnoncomputable def gfd02_euler_seq (f dt u0 v0 : ℝ) : ℕ → ℝ × ℝ\n  | 0 => (u0, v0)\n  | n + 1 => gfd02_fwd_step f dt (gfd02_euler_seq f dt u0 v0 n)",
+        "declarationCode": "theorem forward_euler_update_u_2_24a (f dt u0 v0 : ℝ) (n : ℕ) :\n    (gfd02_euler_seq f dt u0 v0 (n + 1)).1\n      = (gfd02_euler_seq f dt u0 v0 n).1\n        + f * dt * (gfd02_euler_seq f dt u0 v0 n).2 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_euler_update_u_2_24a",
+            "description": "Forward Euler update of the u component (2.24a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Time index n is a natural number; the state is the pair (u,v)."
+        ]
+      },
+      "equationNumber": "2.24a"
+    },
+    {
+      "title": "Forward Euler update of the v component (2.24b)",
+      "summary": "Definitional Lean statement for (2.24b): the forward-Euler inertial scheme updates v^{n+1} = v^n − fΔt u^n (same recursion gfd02_euler_seq).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.24b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.24b): the forward-Euler inertial scheme updates v^{n+1} = v^n − fΔt u^n (same recursion gfd02_euler_seq).",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.24b)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.24b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_euler_update_v_2_24b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_fwd_step (f dt : ℝ) (s : ℝ × ℝ) : ℝ × ℝ :=\n  (s.1 + f * dt * s.2, s.2 - f * dt * s.1)\n\nnoncomputable def gfd02_euler_seq (f dt u0 v0 : ℝ) : ℕ → ℝ × ℝ\n  | 0 => (u0, v0)\n  | n + 1 => gfd02_fwd_step f dt (gfd02_euler_seq f dt u0 v0 n)",
+        "declarationCode": "theorem forward_euler_update_v_2_24b (f dt u0 v0 : ℝ) (n : ℕ) :\n    (gfd02_euler_seq f dt u0 v0 (n + 1)).2\n      = (gfd02_euler_seq f dt u0 v0 n).2\n        - f * dt * (gfd02_euler_seq f dt u0 v0 n).1 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_euler_update_v_2_24b",
+            "description": "Forward Euler update of the v component (2.24b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Time index n is a natural number; the state is the pair (u,v)."
+        ]
+      },
+      "equationNumber": "2.24b"
+    },
+    {
+      "title": "First forward-Euler step of u (2.25)",
+      "summary": "Definitional Lean statement for (2.25): the n=0 instance u¹ = u⁰ + fΔt v⁰, obtained by unfolding the sequence definition.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.25"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.25): the n=0 instance u¹ = u⁰ + fΔt v⁰, obtained by unfolding the sequence definition.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.25)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_euler_first_step_u_2_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_fwd_step (f dt : ℝ) (s : ℝ × ℝ) : ℝ × ℝ :=\n  (s.1 + f * dt * s.2, s.2 - f * dt * s.1)\n\nnoncomputable def gfd02_euler_seq (f dt u0 v0 : ℝ) : ℕ → ℝ × ℝ\n  | 0 => (u0, v0)\n  | n + 1 => gfd02_fwd_step f dt (gfd02_euler_seq f dt u0 v0 n)",
+        "declarationCode": "theorem forward_euler_first_step_u_2_25 (f dt u0 v0 : ℝ) :\n    (gfd02_euler_seq f dt u0 v0 1).1 = u0 + f * dt * v0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_euler_first_step_u_2_25",
+            "description": "First forward-Euler step of u (2.25)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Initial time index 0; definitional unfolding."
+        ]
+      },
+      "equationNumber": "2.25"
+    },
+    {
+      "title": "First forward-Euler step of v (2.26)",
+      "summary": "Definitional Lean statement for (2.26): v¹ = v⁰ − fΔt u⁰, the n=0 instance of the forward-Euler scheme.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.26): v¹ = v⁰ − fΔt u⁰, the n=0 instance of the forward-Euler scheme.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.26)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_euler_first_step_v_2_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_fwd_step (f dt : ℝ) (s : ℝ × ℝ) : ℝ × ℝ :=\n  (s.1 + f * dt * s.2, s.2 - f * dt * s.1)\n\nnoncomputable def gfd02_euler_seq (f dt u0 v0 : ℝ) : ℕ → ℝ × ℝ\n  | 0 => (u0, v0)\n  | n + 1 => gfd02_fwd_step f dt (gfd02_euler_seq f dt u0 v0 n)",
+        "declarationCode": "theorem forward_euler_first_step_v_2_26 (f dt u0 v0 : ℝ) :\n    (gfd02_euler_seq f dt u0 v0 1).2 = v0 - f * dt * u0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_euler_first_step_v_2_26",
+            "description": "First forward-Euler step of v (2.26)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Initial time index 0; definitional unfolding."
+        ]
+      },
+      "equationNumber": "2.26"
+    },
+    {
       "equationNumber": "2.29",
       "title": "Closed-form energy growth of the forward Euler inertial scheme",
       "summary": "Lean proof of (2.29): if the grid sequences satisfy the forward Euler inertial step u^{n+1}=u^n+fΔt v^n, v^{n+1}=v^n−fΔt u^n with initial values u^0=u0, v^0=v0, then by induction u_n²+v_n²=(1+f²Δt²)^n (u0²+v0²) for every n — the scheme amplifies the norm by exactly (1+f²Δt²) per step.",
@@ -4161,6 +4407,130 @@
       }
     },
     {
+      "title": "Backward Euler u relation (2.30a)",
+      "summary": "Definitional Lean statement for (2.30a): the backward-Euler inertial scheme relation (u^{n+1}−u^n)/Δt − f v^{n+1} = 0 as predicate gfd02_bwd_u_relation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.30a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.30a): the backward-Euler inertial scheme relation (u^{n+1}−u^n)/Δt − f v^{n+1} = 0 as predicate gfd02_bwd_u_relation.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.30a)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.30a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "backward_euler_u_relation_definition_2_30a",
+        "imports": [],
+        "definitionsCode": "def gfd02_bwd_u_relation (f dt un un1 vn1 : ℝ) : Prop :=\n  (un1 - un) / dt - f * vn1 = 0",
+        "declarationCode": "def gfd02_bwd_u_relation (f dt un un1 vn1 : ℝ) : Prop :=\n  (un1 - un) / dt - f * vn1 = 0\n\ntheorem backward_euler_u_relation_definition_2_30a (f dt un un1 vn1 : ℝ) :\n    gfd02_bwd_u_relation f dt un un1 vn1 ↔ (un1 - un) / dt - f * vn1 = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "un",
+          "un1",
+          "vn1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem backward_euler_u_relation_definition_2_30a",
+            "description": "Backward Euler u relation (2.30a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The relation is recorded as a predicate; solving it for u^{n+1},v^{n+1} is the content of the energy analysis (2.31)."
+        ]
+      },
+      "equationNumber": "2.30a"
+    },
+    {
+      "title": "Backward Euler v relation (2.30b)",
+      "summary": "Definitional Lean statement for (2.30b): the backward-Euler inertial scheme relation (v^{n+1}−v^n)/Δt + f u^{n+1} = 0 as predicate gfd02_bwd_v_relation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.30b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.30b): the backward-Euler inertial scheme relation (v^{n+1}−v^n)/Δt + f u^{n+1} = 0 as predicate gfd02_bwd_v_relation.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.30b)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.30b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "backward_euler_v_relation_definition_2_30b",
+        "imports": [],
+        "definitionsCode": "def gfd02_bwd_v_relation (f dt vn vn1 un1 : ℝ) : Prop :=\n  (vn1 - vn) / dt + f * un1 = 0",
+        "declarationCode": "def gfd02_bwd_v_relation (f dt vn vn1 un1 : ℝ) : Prop :=\n  (vn1 - vn) / dt + f * un1 = 0\n\ntheorem backward_euler_v_relation_definition_2_30b (f dt vn vn1 un1 : ℝ) :\n    gfd02_bwd_v_relation f dt vn vn1 un1 ↔ (vn1 - vn) / dt + f * un1 = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "vn",
+          "vn1",
+          "un1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem backward_euler_v_relation_definition_2_30b",
+            "description": "Backward Euler v relation (2.30b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The relation is recorded as a predicate."
+        ]
+      },
+      "equationNumber": "2.30b"
+    },
+    {
       "equationNumber": "2.31",
       "title": "Closed-form energy decay of the backward Euler inertial scheme",
       "summary": "Lean proof of (2.31): if the grid sequences satisfy the backward Euler inertial step u^{n+1}=(u^n+fΔt v^n)/(1+f²Δt²), v^{n+1}=(v^n−fΔt u^n)/(1+f²Δt²) with u^0=u0, v^0=v0 and 1+f²Δt²≠0, then by induction u_n²+v_n²=(1/(1+f²Δt²))^n (u0²+v0²) for every n — the backward Euler scheme damps the norm by exactly 1/(1+f²Δt²) per step.",
@@ -4255,6 +4625,134 @@
       }
     },
     {
+      "title": "Semi-implicit alpha-scheme u relation (2.32a)",
+      "summary": "Definitional Lean statement for (2.32a): (u^{n+1}−u^n)/Δt − f[(1−α)v^n + α v^{n+1}] = 0 as predicate gfd02_alpha_u_relation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.32a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.32a): (u^{n+1}−u^n)/Δt − f[(1−α)v^n + α v^{n+1}] = 0 as predicate gfd02_alpha_u_relation.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.32a)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.32a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alpha_scheme_u_relation_definition_2_32a",
+        "imports": [],
+        "definitionsCode": "def gfd02_alpha_u_relation (f alpha dt un un1 vn vn1 : ℝ) : Prop :=\n  (un1 - un) / dt - f * ((1 - alpha) * vn + alpha * vn1) = 0",
+        "declarationCode": "def gfd02_alpha_u_relation (f alpha dt un un1 vn vn1 : ℝ) : Prop :=\n  (un1 - un) / dt - f * ((1 - alpha) * vn + alpha * vn1) = 0\n\ntheorem alpha_scheme_u_relation_definition_2_32a (f alpha dt un un1 vn vn1 : ℝ) :\n    gfd02_alpha_u_relation f alpha dt un un1 vn vn1\n      ↔ (un1 - un) / dt - f * ((1 - alpha) * vn + alpha * vn1) = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "alpha",
+          "dt",
+          "un",
+          "un1",
+          "vn",
+          "vn1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem alpha_scheme_u_relation_definition_2_32a",
+            "description": "Semi-implicit alpha-scheme u relation (2.32a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The relation is recorded as a predicate; α is a real parameter in [0,1] in the text (no range assumption is needed for the definition)."
+        ]
+      },
+      "equationNumber": "2.32a"
+    },
+    {
+      "title": "Semi-implicit alpha-scheme v relation (2.32b)",
+      "summary": "Definitional Lean statement for (2.32b): (v^{n+1}−v^n)/Δt + f[(1−α)u^n + α u^{n+1}] = 0 as predicate gfd02_alpha_v_relation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.32b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.32b): (v^{n+1}−v^n)/Δt + f[(1−α)u^n + α u^{n+1}] = 0 as predicate gfd02_alpha_v_relation.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.32b)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.32b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alpha_scheme_v_relation_definition_2_32b",
+        "imports": [],
+        "definitionsCode": "def gfd02_alpha_v_relation (f alpha dt un un1 vn vn1 : ℝ) : Prop :=\n  (vn1 - vn) / dt + f * ((1 - alpha) * un + alpha * un1) = 0",
+        "declarationCode": "def gfd02_alpha_v_relation (f alpha dt un un1 vn vn1 : ℝ) : Prop :=\n  (vn1 - vn) / dt + f * ((1 - alpha) * un + alpha * un1) = 0\n\ntheorem alpha_scheme_v_relation_definition_2_32b (f alpha dt un un1 vn vn1 : ℝ) :\n    gfd02_alpha_v_relation f alpha dt un un1 vn vn1\n      ↔ (vn1 - vn) / dt + f * ((1 - alpha) * un + alpha * un1) = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "alpha",
+          "dt",
+          "un",
+          "un1",
+          "vn",
+          "vn1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem alpha_scheme_v_relation_definition_2_32b",
+            "description": "Semi-implicit alpha-scheme v relation (2.32b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The relation is recorded as a predicate."
+        ]
+      },
+      "equationNumber": "2.32b"
+    },
+    {
       "equationNumber": "2.33",
       "title": "Closed-form energy ratio of the semi-implicit inertial scheme",
       "summary": "Lean proof of (2.33): if the grid sequences satisfy the solved semi-implicit (α-weighted) inertial step u^{n+1}=(u^n(1−Δt²f²α(1−α))+Δtf v^n)/(1+α²Δt²f²), v^{n+1}=(v^n(1−Δt²f²α(1−α))−Δtf u^n)/(1+α²Δt²f²) with u^0=u0, v^0=v0 and 1+α²Δt²f²≠0, then by induction u_n²+v_n²=[(1+(1−α)²Δt²f²)/(1+α²Δt²f²)]^n (u0²+v0²) for every n.",
@@ -4346,6 +4844,97 @@
           "Exact inductive identity conditional on the nonzero denominator; the stability threshold discussion is not formalized here."
         ]
       }
+    },
+    {
+      "title": "Scalar implicit (backward) Euler difference scheme (2.35)",
+      "summary": "Genuine Lean proof of (2.35): for the model equation ∂u/∂t = γu discretized as (u^{n+1}−u^n)/Δt = γu^{n+1}; the sequence u^{n+1}=u^n/(1−γΔt) satisfies this scheme, proved by field algebra.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_1_minus_gamma_dt_2_35",
+          "statement": "1 − γΔt ≠ 0",
+          "explanation": "The geometric sequence divides by (1−γΔt).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "h",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "",
+          "equations": []
+        },
+        {
+          "key": "nonzero_dt_2_35",
+          "statement": "Δt ≠ 0",
+          "explanation": "The difference quotient divides by Δt.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Genuine Lean proof of (2.35): for the model equation ∂u/∂t = γu discretized as (u^{n+1}−u^n)/Δt = γu^{n+1}; the sequence u^{n+1}=u^n/(1−γΔt) satisfies this scheme, proved by field algebra.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation (2.35)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "scalar_implicit_scheme_2_35",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_scalar_seq (gamma dt u0 : ℝ) : ℕ → ℝ\n  | 0 => u0\n  | n + 1 => gfd02_scalar_seq gamma dt u0 n / (1 - gamma * dt)",
+        "declarationCode": "noncomputable def gfd02_scalar_seq (gamma dt u0 : ℝ) : ℕ → ℝ\n  | 0 => u0\n  | n + 1 => gfd02_scalar_seq gamma dt u0 n / (1 - gamma * dt)\n\ntheorem scalar_implicit_scheme_2_35 (gamma dt u0 : ℝ) (h : 1 - gamma * dt ≠ 0) (hdt : dt ≠ 0) (n : ℕ) :\n    (gfd02_scalar_seq gamma dt u0 (n + 1) - gfd02_scalar_seq gamma dt u0 n) / dt\n      = gamma * gfd02_scalar_seq gamma dt u0 (n + 1) := by\n  simp only [gfd02_scalar_seq]\n  field_simp\n  ring",
+        "additionalAssumptionKeys": [
+          "nonzero_1_minus_gamma_dt_2_35",
+          "nonzero_dt_2_35"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gamma",
+          "dt",
+          "u0",
+          "h",
+          "hdt",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem scalar_implicit_scheme_2_35",
+            "description": "Scalar implicit (backward) Euler difference scheme (2.35)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The ODE ∂u/∂t=γu is not itself solved continuously here; the theorem verifies the discrete scheme for the geometric sequence u^{n+1}=u^n/(1−γΔt)."
+        ]
+      },
+      "equationNumber": "2.35"
     },
     {
       "equationNumber": "2.36",
@@ -8731,7 +9320,7 @@
         "theoremName": "condensed_relative_acceleration_definition_2_8",
         "imports": [],
         "definitionsCode": "noncomputable def gfd02_a17 (A Ω V x : ℝ) : ℝ := A + 2 * Ω * V - Ω ^ 2 * x\n\nnoncomputable def gfd02_b17 (B Ω U y : ℝ) : ℝ := B - 2 * Ω * U - Ω ^ 2 * y",
-        "declarationCode": "noncomputable def gfd02_a17 (A Ω V x : ℝ) : ℝ := A + 2 * Ω * V - Ω ^ 2 * x\n\nnoncomputable def gfd02_b17 (B Ω U y : ℝ) : ℝ := B - 2 * Ω * U - Ω ^ 2 * y\n\ntheorem condensed_relative_acceleration_definition_2_8 (A Ω V x B U y : ℝ) :\n    gfd02_a17 A Ω V x = A + 2 * Ω * V - Ω ^ 2 * x ∧\n      gfd02_b17 B Ω U y = B - 2 * Ω * U - Ω ^ 2 * y := by\n  constructor <;> rfl",
+        "declarationCode": "theorem condensed_relative_acceleration_definition_2_8 (A Ω V x B U y : ℝ) :\n    gfd02_a17 A Ω V x = A + 2 * Ω * V - Ω ^ 2 * x ∧\n      gfd02_b17 B Ω U y = B - 2 * Ω * U - Ω ^ 2 * y := by\n  constructor <;> rfl\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -8989,6 +9578,65 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch02-eq034"
+    },
+    {
+      "title": "Forward-Euler discretization of the inertial equations (definition)",
+      "summary": "Definitional Lean statement for the forward-Euler discretization of (2.23): gfd02_forward_euler_relation f dt un un1 vn vn1 is the pair of equations (u^{n+1}−u^n)/Δt − f v^n = 0 and (v^{n+1}−v^n)/Δt + f u^n = 0.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the forward-Euler discretization of (2.23): gfd02_forward_euler_relation f dt un un1 vn vn1 is the pair of equations (u^{n+1}−u^n)/Δt − f v^n = 0 and (v^{n+1}−v^n)/Δt + f u^n = 0.",
+        "steps": [
+          {
+            "previousExpression": "the inertial/frictionless linear equation (2.23) and its time-stepping discretization",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 time-stepping analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "forward_euler_scheme_definition_2_23",
+        "imports": [],
+        "definitionsCode": "def gfd02_forward_euler_relation (f dt un un1 vn vn1 : ℝ) : Prop :=\n  (un1 - un) / dt - f * vn = 0 ∧ (vn1 - vn) / dt + f * un = 0",
+        "declarationCode": "def gfd02_forward_euler_relation (f dt un un1 vn vn1 : ℝ) : Prop :=\n  (un1 - un) / dt - f * vn = 0 ∧ (vn1 - vn) / dt + f * un = 0\n\ntheorem forward_euler_scheme_definition_2_23 (f dt un un1 vn vn1 : ℝ) :\n    gfd02_forward_euler_relation f dt un un1 vn vn1\n      ↔ ((un1 - un) / dt - f * vn = 0 ∧ (vn1 - vn) / dt + f * un = 0) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "un",
+          "un1",
+          "vn",
+          "vn1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem forward_euler_scheme_definition_2_23",
+            "description": "Forward-Euler discretization of the inertial equations (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Records the correspondence “ODE → forward Euler scheme” as a definition; the scheme update itself is (2.24a/b)."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq042"
     }
   ]
 }

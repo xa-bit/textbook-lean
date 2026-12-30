@@ -24,23 +24,25 @@ theorem pendulum_equations_2_16 (Ω g X Y : ℝ) (hg : g ≠ 0) :
   constructor
   · have h : deriv (fun x => gfd02_Z15 Ω g x Y) X = Ω ^ 2 * X / g := by
       unfold gfd02_Z15
-      have h1 : HasDerivAt (fun x : ℝ => x ^ 2 + Y ^ 2) (2 * X) X := by
-        have hp := (hasDerivAt_id X).pow 2
-        simpa using hp.add_const (Y ^ 2)
       have hp : HasDerivAt (fun x : ℝ => Ω ^ 2 / (2 * g) * (x ^ 2 + Y ^ 2))
-          (Ω ^ 2 / (2 * g) * (2 * X)) X := h1.const_mul (Ω ^ 2 / (2 * g))
+          (Ω ^ 2 / (2 * g) * (2 * X)) X := by
+        have h1 : HasDerivAt (fun x : ℝ => x ^ 2 + Y ^ 2) (2 * X) X := by
+          have := (hasDerivAt_id X).pow 2
+          simpa using this.add_const (Y ^ 2)
+        exact h1.const_mul (Ω ^ 2 / (2 * g))
       rw [hp.deriv]
-      field_simp [hg]
+      field_simp
     rw [h]
-    field_simp [hg]
+    field_simp
   · have h : deriv (fun y => gfd02_Z15 Ω g X y) Y = Ω ^ 2 * Y / g := by
       unfold gfd02_Z15
-      have h1 : HasDerivAt (fun y : ℝ => X ^ 2 + y ^ 2) (2 * Y) Y := by
-        have hp := (hasDerivAt_id Y).pow 2
-        simpa [add_comm] using hp.const_add (X ^ 2)
       have hp : HasDerivAt (fun y : ℝ => Ω ^ 2 / (2 * g) * (X ^ 2 + y ^ 2))
-          (Ω ^ 2 / (2 * g) * (2 * Y)) Y := h1.const_mul (Ω ^ 2 / (2 * g))
+          (Ω ^ 2 / (2 * g) * (2 * Y)) Y := by
+        have h1 : HasDerivAt (fun y : ℝ => X ^ 2 + y ^ 2) (2 * Y) Y := by
+          have := (hasDerivAt_id Y).pow 2
+          simpa using this.const_add (X ^ 2)
+        exact h1.const_mul (Ω ^ 2 / (2 * g))
       rw [hp.deriv]
-      field_simp [hg]
+      field_simp
     rw [h]
-    field_simp [hg]
+    field_simp

@@ -8,7 +8,7 @@ Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introdu
 Section: 2.5 (chapter 2)
 Target equation: (unnumbered)
 Source equations used: none
-Formalization provenance: model_generated
+Formalization provenance: curated_fixture
 Theorem: coriolis_vector_definition_2_20
 Imports: Mathlib
 Mathematical review is separate from Lean kernel acceptance.

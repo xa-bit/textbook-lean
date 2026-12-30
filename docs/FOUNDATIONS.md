@@ -220,7 +220,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
-### 第 2 章(渐进工作区(第 1–6 章),65 个节点)
+### 第 2 章(渐进工作区(第 1–6 章),74 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -245,11 +245,20 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.22) | `inerly_parameter_definition_2_22` | kernel+语义通过(语义通过) | (2.22) |
 | (2.23a) | `fplane_zonal_definition_2_23a` | kernel+语义通过(语义通过) | (2.23a) |
 | (2.23b) | `fplane_meridional_definition_2_23b` | kernel-verified(语义:需修改) | (2.23b) |
+| (2.24a) | `forward_euler_update_u_2_24a` | kernel+语义通过(语义通过) | (2.24a) |
+| (2.24b) | `forward_euler_update_v_2_24b` | kernel+语义通过(语义通过) | (2.24b) |
+| (2.25) | `forward_euler_first_step_u_2_25` | kernel+语义通过(语义通过) | (2.25) |
+| (2.26) | `forward_euler_first_step_v_2_26` | kernel+语义通过(语义通过) | (2.26) |
 | (2.29) | `forward_euler_energy_growth_2_29` | kernel+语义通过(语义通过) | (2.29) |
 | (2.2a) | `inertial_basis_I_2_2a` | kernel+语义通过(语义通过) | (2.2a) |
 | (2.2b) | `inertial_basis_J_2_2b` | kernel+语义通过(语义通过) | (2.2b) |
+| (2.30a) | `backward_euler_u_relation_definition_2_30a` | kernel-verified(语义:需修改) | (2.30a) |
+| (2.30b) | `backward_euler_v_relation_definition_2_30b` | kernel-verified(语义:需修改) | (2.30b) |
 | (2.31) | `backward_euler_inertial_energy_decay_2_31` | kernel+语义通过(语义通过) | (2.30a), (2.30b), (2.31) |
+| (2.32a) | `alpha_scheme_u_relation_definition_2_32a` | kernel-verified(语义:需修改) | (2.32a) |
+| (2.32b) | `alpha_scheme_v_relation_definition_2_32b` | kernel-verified(语义:需修改) | (2.32b) |
 | (2.33) | `semi_implicit_energy_ratio_2_33` | kernel-verified(语义:需修改) | (2.32a), (2.32b), (2.33) |
+| (2.35) | `scalar_implicit_scheme_2_35` | kernel-verified(语义:需修改) | (2.35) |
 | (2.36) | `backward_euler_growth_2_36` | kernel-verified(语义:需修改) | (2.36) |
 | (2.3a) | `rotating_position_definition_2_3a` | kernel+语义通过(语义通过) | (2.3a) |
 | (2.3b) | `rotating_position_definition_2_3b` | kernel+语义通过(语义通过) | (2.3b) |
@@ -294,7 +303,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (3.1) | `mass_conservation_definition_3_1` | kernel-verified(语义:需修改) | (3.1) |
+| (3.1) | `mass_conservation_definition_3_1` | 验证失败 | (3.1) |
 | (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19), (3.1) |
 | (3.21) | `x_momentum_primitive_definition_3_21` | kernel+语义通过(语义通过) | (3.21) |
 | (3.22) | `y_momentum_primitive_definition_3_22` | kernel+语义通过(语义通过) | (3.22) |
@@ -440,7 +449,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),22 个节点)
+### 第  章(渐进工作区(第 1–6 章),23 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -458,6 +467,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `velocity_vector_transform_2_7` | unknown | — |
 | () | `rotating_derivative_operator_definition` | unknown | — |
 | () | `coriolis_vector_definition_2_20` | unknown | — |
+| () | `forward_euler_scheme_definition_2_23` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -537,11 +547,14 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.1b) | (2.1b), (2.1b), (2.3a) |
 | (2.21) | (2.21), (2.21) |
 | (2.22) | (2.22), (2.22) |
+| (2.25) | (2.25) |
+| (2.26) | (2.26) |
 | (2.29) | (2.29) |
 | (2.2a) | (2.2a), (2.2a) |
 | (2.2b) | (2.2b), (2.2b) |
 | (2.31) | (2.31) |
 | (2.33) | (2.33) |
+| (2.35) | (2.35) |
 | (2.36) | (2.36) |
 | (2.3a) | (2.3a), (2.3a) |
 | (2.3b) | (2.3b), (2.3a), (2.3b) |
@@ -662,10 +675,12 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.20c) | (2.20c), (2.20c) |
 | (2.23a) | (2.23a), (2.23a) |
 | (2.23b) | (2.23b), (2.23b) |
-| (2.30a) | (2.31) |
-| (2.30b) | (2.31) |
-| (2.32a) | (2.33) |
-| (2.32b) | (2.33) |
+| (2.24a) | (2.24a) |
+| (2.24b) | (2.24b) |
+| (2.30a) | (2.30a), (2.31) |
+| (2.30b) | (2.30b), (2.31) |
+| (2.32a) | (2.32a), (2.33) |
+| (2.32b) | (2.32b), (2.33) |
 | (5.13a) | (5.13a) |
 | (15.30a) | (15.30a) |
 | (15.30b) | (15.30b), (15.39), (15.47) |
@@ -701,6 +716,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.18) | `nonzero_Omega_2_18` | 数学条件 | 形式化引入 | Ω ≠ 0 |
 | (2.31) | `nonzero_backward_denominator_2_31` | 数学条件 | 形式化引入 | 1 + f^2*dt^2 != 0 |
 | (2.33) | `nonzero_semi_implicit_denominator_2_33` | 数学条件 | 形式化引入 | 1 + alpha^2*dt^2*f^2 != 0 |
+| (2.35) | `nonzero_1_minus_gamma_dt_2_35` | 数学条件 | 形式化引入 | 1 − γΔt ≠ 0 |
+| (2.35) | `nonzero_dt_2_35` | 数学条件 | 形式化引入 | Δt ≠ 0 |
 | (2.36) | `nonzero_backward_denominator_2_36` | 数学条件 | 形式化引入 | 1 - gamma*dt != 0 |
 | (3.1) | `mass_conservation_principle_3_1` | 第一性原理 | 原文 | 质量守恒作为第一性原理直接采用 (mass conservation adopted directly as a first principle, §3.1) |
 | (3.19) | `boussinesq_volume_conservation_3_19` | 建模近似 | 原文 | 采用体积守恒近似 div_u = 0(即 (3.19) 本身,由 \|rho'\| << rho0 的 Boussinesq 量级论证支持) |
