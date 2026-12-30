@@ -291,6 +291,126 @@
       }
     },
     {
+      "equationNumber": "1.14",
+      "title": "Time-step smallness condition (definition)",
+      "summary": "Definitional Lean statement for (1.14): the time step must be much smaller than the time scale, encoded as the explicit condition 0<Δt<T (predicate gfd01_much_smaller).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (1.14): the time step must be much smaller than the time scale, encoded as the explicit condition 0<Δt<T (predicate gfd01_much_smaller).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.14)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "time_step_smallness_definition_1_14",
+        "imports": [],
+        "definitionsCode": "def gfd01_much_smaller (δ L : ℝ) : Prop := 0 < δ ∧ δ < L",
+        "declarationCode": "theorem time_step_smallness_definition_1_14 (dt T : ℝ) :\n    gfd01_much_smaller dt T ↔ 0 < dt ∧ dt < T := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dt",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem time_step_smallness_definition_1_14",
+            "description": "Time-step smallness condition (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The \"≪\" symbol is encoded as the explicit smallness condition 0<δ<L; no asymptotic limit is formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.16",
+      "title": "Grid-spacing smallness conditions (definition)",
+      "summary": "Definitional Lean statement for (1.16): Δx ≪ L and Δz ≪ H, encoded as 0<Δx<L and 0<Δz<H via the gfd01_much_smaller predicate.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (1.16): Δx ≪ L and Δz ≪ H, encoded as 0<Δx<L and 0<Δz<H via the gfd01_much_smaller predicate.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.16)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "grid_spacing_smallness_definition_1_16",
+        "imports": [],
+        "definitionsCode": "def gfd01_much_smaller (δ L : ℝ) : Prop := 0 < δ ∧ δ < L",
+        "declarationCode": "theorem grid_spacing_smallness_definition_1_16 (dx dz L H : ℝ) :\n    (gfd01_much_smaller dx L ∧ gfd01_much_smaller dz H) ↔\n      (0 < dx ∧ dx < L ∧ 0 < dz ∧ dz < H) := by\n  constructor\n  · rintro ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩; exact ⟨h1,h2,h3,h4⟩\n  · rintro ⟨h1,h2,h3,h4⟩; exact ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dx",
+          "dz",
+          "L",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem grid_spacing_smallness_definition_1_16",
+            "description": "Grid-spacing smallness conditions (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The \"≪\" symbol is encoded as the explicit smallness condition 0<δ<L; no asymptotic limit is formalized."
+        ]
+      }
+    },
+    {
       "equationNumber": "1.17",
       "title": "Number of grid points in a three-dimensional domain (definition)",
       "summary": "Definitional Lean theorem for (1.17): M = (H/Δz)(S/Δx²), the number of grid points in a domain of height H and surface S, with explicit Δz≠0 and Δx≠0 side conditions.",
@@ -784,6 +904,70 @@
       }
     },
     {
+      "equationNumber": "1.24",
+      "title": "General five-point stencil for the first derivative (definition)",
+      "summary": "Definitional Lean statement for (1.24): du/dt at t^n approximated by a five-point (fourth-order) stencil Σ a_k u^{n+k}, k=−2..2, on a ℤ-indexed grid.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (1.24): du/dt at t^n approximated by a five-point (fourth-order) stencil Σ a_k u^{n+k}, k=−2..2, on a ℤ-indexed grid.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.24)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "fourth_order_stencil_definition_1_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_stencil5 (u : ℤ → ℝ) (n : ℤ) (a_m2 a_m1 a0 a1 a2 : ℝ) : ℝ :=\n  a_m2 * u (n - 2) + a_m1 * u (n - 1) + a0 * u n + a1 * u (n + 1) + a2 * u (n + 2)",
+        "declarationCode": "theorem fourth_order_stencil_definition_1_24 (u : ℤ → ℝ) (n : ℤ) (a_m2 a_m1 a0 a1 a2 : ℝ) :\n    gfd01_stencil5 u n a_m2 a_m1 a0 a1 a2\n      = a_m2 * u (n - 2) + a_m1 * u (n - 1) + a0 * u n + a1 * u (n + 1) + a2 * u (n + 2) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "n",
+          "a_m2",
+          "a_m1",
+          "a0",
+          "a1",
+          "a2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem fourth_order_stencil_definition_1_24",
+            "description": "General five-point stencil for the first derivative (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definition of the five-point stencil; the order condition (the ≃ approximation) is studied through the coefficient equations of (1.25)."
+        ]
+      }
+    },
+    {
       "equationNumber": "1.26",
       "title": "Exactness of the 4/3−1/3 interpolation combination on quartics",
       "summary": "Lean proof of the polynomial-exactness content of (1.26): the combination (4/3)(u^{n+1}−u^{n−1})/(2Δt)−(1/3)(u^{n+2}−u^{n−2})/(4Δt) equals u′(t) exactly for every quartic u(τ)=aτ⁴+bτ³+cτ²+dτ+e and every Δt≠0, which is what makes the scheme fourth-order accurate.",
@@ -870,6 +1054,67 @@
         "physicalModelAssumption": false,
         "limitations": [
           "Exact on quartics, which establishes the fourth-order character on polynomials; the source's ≃ for arbitrary functions and the coefficient derivation from (1.25) are not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.28",
+      "title": "General finite-difference stencil for the p-th derivative (definition)",
+      "summary": "Definitional Lean statement for (1.28): Σ_{k=−m}^{m} a_k u^{n+k}, the general centered finite-difference stencil on the ℤ-indexed grid.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (1.28): Σ_{k=−m}^{m} a_k u^{n+k}, the general centered finite-difference stencil on the ℤ-indexed grid.",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.28)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "general_stencil_definition_1_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_stencil (u : ℤ → ℝ) (n m : ℤ) (a : ℤ → ℝ) : ℝ :=\n  ∑ k ∈ Finset.Icc (-m) m, a k * u (n + k)",
+        "declarationCode": "theorem general_stencil_definition_1_28 (u : ℤ → ℝ) (n m : ℤ) (a : ℤ → ℝ) :\n    gfd01_stencil u n m a = ∑ k ∈ Finset.Icc (-m) m, a k * u (n + k) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "n",
+          "m",
+          "a"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem general_stencil_definition_1_28",
+            "description": "General finite-difference stencil for the p-th derivative (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definition of the general stencil as a finite sum; the derivative order p is carried by the coefficients a_k."
         ]
       }
     },
@@ -1531,6 +1776,195 @@
         "physicalModelAssumption": false,
         "limitations": [
           "Definitional identity; the physical interpretation (inertia versus buoyancy) and nonzero denominators are not enforced."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.5",
+      "title": "Simultaneous rotation–stratification scaling relations (definition)",
+      "summary": "Definitional Lean statement for (1.5): with both rotation and stratification important (ε~1, σ~1), L is of the order U/Ω and U of the order sqrt(Δρ/ρ0 · gH). The order-of-magnitude relation ∼ is encoded as \"same order\", i.e. a positive constant multiple (gfd01_same_order).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (1.5): with both rotation and stratification important (ε~1, σ~1), L is of the order U/Ω and U of the order sqrt(Δρ/ρ0 · gH). The order-of-magnitude relation ∼ is encoded as \"same order\", i.e. a positive constant multiple (gfd01_same_order).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.5)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "scaling_relations_definition_1_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\ndef gfd01_scaling_1_5 (L U Ω Δρ ρ0 g H : ℝ) : Prop :=\n  gfd01_same_order L (U / Ω) ∧ gfd01_same_order U (Real.sqrt (Δρ / ρ0 * g * H))",
+        "declarationCode": "theorem scaling_relations_definition_1_5 (L U Ω Δρ ρ0 g H : ℝ) :\n    gfd01_scaling_1_5 L U Ω Δρ ρ0 g H ↔\n      gfd01_same_order L (U / Ω) ∧ gfd01_same_order U (Real.sqrt (Δρ / ρ0 * g * H)) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "L",
+          "U",
+          "Ω",
+          "Δρ",
+          "rho0",
+          "g",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem scaling_relations_definition_1_5",
+            "description": "Simultaneous rotation–stratification scaling relations (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The asymptotic symbol ∼ is encoded as \"equal up to a positive constant\" (same order); the literal limit/asymptotic statement is not formalized."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.7",
+      "title": "Order of magnitude of a time derivative (definition)",
+      "summary": "Definitional Lean statement for (1.7): if u changes by U over a time scale T, du/dt is of the order U/T (same-order predicate: positive constant multiple).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "1.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (1.7): if u changes by U over a time scale T, du/dt is of the order U/T (same-order predicate: positive constant multiple).",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.7)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "time_derivative_scale_definition_1_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\ndef gfd01_derivative_scale_1_7 (du U T : ℝ) : Prop :=\n  gfd01_same_order du (U / T)",
+        "declarationCode": "theorem time_derivative_scale_definition_1_7 (du U T : ℝ) :\n    gfd01_derivative_scale_1_7 du U T ↔ gfd01_same_order du (U / T) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "du",
+          "U",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem time_derivative_scale_definition_1_7",
+            "description": "Order of magnitude of a time derivative (definition)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The order-of-magnitude symbol ∼ is encoded as \"same order\" (positive constant multiple)."
+        ]
+      }
+    },
+    {
+      "equationNumber": "1.8",
+      "title": "Scaling of the second time derivative",
+      "summary": "Genuine Lean proof of (1.8): if du/dt = k·(U/T) with k>0 (the scale relation of 1.7) and d²u/dt² = (du/dt)/T, then d²u/dt² is of the same order as U/T².",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "1.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (1.8): if du/dt = k·(U/T) with k>0 (the scale relation of 1.7) and d²u/dt² = (du/dt)/T, then d²u/dt² is of the same order as U/T².",
+        "steps": [
+          {
+            "previousExpression": "the quantities defined earlier in chapter 1",
+            "resultExpression": "the displayed relation (1.8)",
+            "operation": "Record the relation in Lean.",
+            "explanation": "Chapter-1 scaling/difference-operator node; formalized from scratch.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "1.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "second_derivative_scaling_1_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\n",
+        "declarationCode": "theorem second_derivative_scaling_1_8 (du d2u U T k : ℝ) (hk : 0 < k)\n    (h1 : du = k * (U / T)) (h2 : d2u = du / T) :\n    gfd01_same_order d2u (U / T ^ 2) := by\n  refine ⟨k, hk, ?_⟩\n  rw [h2, h1]; field_simp",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "du",
+          "d2u",
+          "U",
+          "T",
+          "k",
+          "hk",
+          "h1",
+          "h2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem second_derivative_scaling_1_8",
+            "description": "Scaling of the second time derivative"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Conditional on the same-order premise for du/dt from (1.7) and a representative time scale T for the derivative."
         ]
       }
     },

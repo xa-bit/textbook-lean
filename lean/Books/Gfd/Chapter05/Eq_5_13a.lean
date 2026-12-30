@@ -23,6 +23,4 @@ noncomputable def gfd05_qz (kap cz : ℝ) : ℝ := -kap * cz
 theorem fickian_flux_definition_5_13a (A cx cy cz kap : ℝ) :
     gfd05_qx A cx = -A * cx ∧ gfd05_qy A cy = -A * cy ∧
       gfd05_qz kap cz = -kap * cz := by
-  constructor
-  · rfl
-  · constructor <;> rfl
+  exact ⟨rfl, rfl, rfl⟩

@@ -180,7 +180,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 ## 自动生成的节点清单(按章)
 
-### 第 1 章(渐进工作区(第 1–6 章),20 个节点)
+### 第 1 章(渐进工作区(第 1–6 章),27 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -188,13 +188,17 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.10) | `derivative_as_limit_1_10` | kernel+语义通过(语义通过) | (1.10) |
 | (1.11) | `forward_difference_definition_1_11` | kernel-verified(语义:需修改) | (1.11) |
 | (1.12) | `taylor_cubic_exact_1_12` | kernel-verified(语义:需修改) | (1.12) |
+| (1.14) | `time_step_smallness_definition_1_14` | kernel-verified(语义:需修改) | (1.14) |
+| (1.16) | `grid_spacing_smallness_definition_1_16` | kernel-verified(语义:需修改) | (1.16) |
 | (1.17) | `grid_points_definition_1_17` | kernel+语义通过(语义通过) | (1.17) |
 | (1.18) | `time_steps_definition_1_18` | kernel+语义通过(语义通过) | (1.18) |
 | (1.2) | `omega_definition_1_2` | kernel+语义通过(语义通过) | (1.2) |
 | (1.21) | `backward_difference_definition_1_21` | kernel-verified(语义:需修改) | (1.21) |
 | (1.22) | `centered_difference_definition_1_22` | kernel-verified(语义:需修改) | (1.22) |
 | (1.23) | `sinusoid_definition_1_23` | kernel-verified(语义:需修改) | (1.23) |
+| (1.24) | `fourth_order_stencil_definition_1_24` | kernel-verified(语义:需修改) | (1.24) |
 | (1.26) | `interpolation_combination_exact_quartic_1_26` | kernel-verified(语义:需修改) | (1.24), (1.25), (1.26) |
+| (1.28) | `general_stencil_definition_1_28` | kernel-verified(语义:需修改) | (1.28) |
 | (1.3) | `scale_ratio_identity_1_3` | kernel+语义通过(语义通过) | (1.3) |
 | (1.30) | `second_difference_definition_1_30` | kernel-verified(语义:需修改) | (1.30) |
 | (1.31) | `sinusoid_phase_definition_1_31` | kernel-verified(语义:需修改) | (1.31) |
@@ -203,6 +207,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.34) | `aliasing_identity_1_34` | kernel+语义通过(语义通过) | (1.34) |
 | (1.35) | `nyquist_interval_definition_1_35` | kernel+语义通过(语义通过) | (1.35) |
 | (1.4) | `sigma_definition_1_4` | kernel-verified(语义:需修改) | (1.4) |
+| (1.5) | `scaling_relations_definition_1_5` | kernel-verified(语义:需修改) | (1.5) |
+| (1.7) | `time_derivative_scale_definition_1_7` | kernel-verified(语义:需修改) | (1.7) |
+| (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
 ### 第 2 章(渐进工作区(第 1–6 章),42 个节点)
@@ -284,7 +291,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (5.13a) | `fickian_flux_definition_5_13a` | kernel+语义通过(语义通过) | (5.13a) |
+| (5.13a) | `fickian_flux_definition_5_13a` | kernel-verified(语义:需修改) | (5.13a) |
 | (5.14) | `local_tracer_conservation_definition_5_14` | kernel-verified(语义:需修改) | (5.14) |
 | (5.19) | `diffusion_solution_satisfies_5_16` | kernel-verified(语义:需修改) | (5.16), (5.18), (5.19) |
 | (5.20) | `diffusion_grid_definition_5_20` | kernel-verified(语义:需修改) | (5.20) |
@@ -423,6 +430,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.2) | (1.2) |
 | (1.3) | (1.3) |
 | (1.4) | (1.4) |
+| (1.5) | (1.5) |
+| (1.7) | (1.7) |
+| (1.8) | (1.8) |
 | (1.9) | (1.9) |
 | (2.5) | (2.5) |
 | (2.6) | (2.6) |
@@ -434,14 +444,17 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.10) | (1.10) |
 | (1.11) | (1.11) |
 | (1.12) | (1.12) |
+| (1.14) | (1.14) |
+| (1.16) | (1.16) |
 | (1.17) | (1.17) |
 | (1.18) | (1.18) |
 | (1.21) | (1.21) |
 | (1.22) | (1.22) |
 | (1.23) | (1.23) |
-| (1.24) | (1.26) |
+| (1.24) | (1.24), (1.26) |
 | (1.25) | (1.26) |
 | (1.26) | (1.26) |
+| (1.28) | (1.28) |
 | (1.30) | (1.30) |
 | (1.31) | (1.31) |
 | (1.32) | (1.32) |
