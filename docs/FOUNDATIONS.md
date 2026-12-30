@@ -303,7 +303,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (3.1) | `mass_conservation_definition_3_1` | 验证失败 | (3.1) |
+| (3.1) | `mass_conservation_definition_3_1` | kernel-verified(语义:需修改) | (3.1) |
 | (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19), (3.1) |
 | (3.21) | `x_momentum_primitive_definition_3_21` | kernel+语义通过(语义通过) | (3.21) |
 | (3.22) | `y_momentum_primitive_definition_3_22` | kernel+语义通过(语义通过) | (3.22) |
