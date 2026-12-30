@@ -2385,7 +2385,7 @@
     {
       "equationNumber": "3.1",
       "title": "Mass conservation (first principle) and its Boussinesq expansion identity",
-      "summary": "First-principle Lean predicate for (3.1): the density time-derivative plus the three total flux divergences vanish. The fixture also proves the exact perturbation expansion identity (the book's line-2678 regrouping): with the flux divergences split into a rho0-weighted velocity divergence and perturbation flux divergences (product rule), mass conservation is equivalent to w0 + s2 + dL = 0 where w0 = rho0*div_u, s2 = rho'*div_u and dL = Drho'/Dt. Pure algebra; the Boussinesq asymptotic assumption enters only the interpretation recorded in the (3.19) node.",
+      "summary": "First-principle Lean predicate for (3.1): the density time-derivative plus the three total flux divergences vanish. The fixture also proves the exact perturbation expansion identity (the book's line-2678 regrouping): with the flux divergences split into a rho0-weighted velocity divergence and perturbation flux divergences (product rule), mass conservation is equivalent to w0 + s2 + dL = 0 where w0 = rho0*div_u, s2 = rho'*div_u and dL = Drho'/Dt. Pure algebra; the Boussinesq asymptotic assumption enters only the interpretation recorded in the (3.19) node. The fixture also proves the quantitative small-perturbation bound: under |rho'| <= epsilon*rho0 with epsilon < 1, |div_u| <= |Drho'/Dt|/(rho0*(1-epsilon)).",
       "category": "definition",
       "sourceEquationNumbers": [
         "3.1"
@@ -2440,7 +2440,7 @@
         "theoremName": "mass_conservation_definition_3_1",
         "imports": [],
         "definitionsCode": "/-!\n(3.1) Mass conservation — the book's first principle, stated directly (§3.1).\nThe predicate carries the density time-derivative and the three total flux\ndivergences as scalars.  The expansion identity below is the book's line-2678\nregrouping: it is exact algebra (product rule + constant rho0), with no\napproximation; the Boussinesq \"≪\" only enters the interpretation recorded in\nEq_3_19.\n-/\n\nset_option autoImplicit false\n\ndef gfd03_eq1 (drho_dt fx fy fz : ℝ) : Prop := drho_dt + fx + fy + fz = 0",
-        "declarationCode": "theorem mass_conservation_definition_3_1 (drho_dt fx fy fz : ℝ) :\n    gfd03_eq1 drho_dt fx fy fz ↔ drho_dt + fx + fy + fz = 0 := by rfl\n\n/-- Exact perturbation identity behind the Boussinesq reduction: with the\nflux divergences split into a rho0-weighted velocity divergence and the\nperturbation flux divergences (product rule), and dL denoting the material\nderivative Dρ′/Dt, mass conservation (3.1) is equivalent to\n`w0 + s2 + dL = 0` where w0 = ρ0·div_u and s2 = ρ′·div_u.  No approximation\nis used; the \"≪\" assumption only justifies neglecting s2 and dL later. -/\ntheorem continuity_expansion_identity_3_1\n    (drho_dt fx fy fz w0 s2 dL drhp fp rho0 rho_p div_u : ℝ)\n    (h31 : gfd03_eq1 drho_dt fx fy fz)\n    (hsum1 : fx + fy + fz = w0 + fp)\n    (hw0 : w0 = rho0 * div_u)\n    (hs2 : s2 = rho_p * div_u)\n    (h4 : drho_dt = drhp)\n    (h5 : fp = (dL - drhp) + s2) :\n    w0 + s2 + dL = 0 := by\n  have h31' : drho_dt + fx + fy + fz = 0 := h31\n  linarith [hsum1, h4, h5, h31']",
+        "declarationCode": "theorem mass_conservation_definition_3_1 (drho_dt fx fy fz : ℝ) :\n    gfd03_eq1 drho_dt fx fy fz ↔ drho_dt + fx + fy + fz = 0 := by rfl\n\n/-- Exact perturbation identity behind the Boussinesq reduction: with the\nflux divergences split into a rho0-weighted velocity divergence and the\nperturbation flux divergences (product rule), and dL denoting the material\nderivative Dρ′/Dt, mass conservation (3.1) is equivalent to\n`w0 + s2 + dL = 0` where w0 = ρ0·div_u and s2 = ρ′·div_u.  No approximation\nis used; the \"≪\" assumption only justifies neglecting s2 and dL later. -/\ntheorem continuity_expansion_identity_3_1\n    (drho_dt fx fy fz w0 s2 dL drhp fp rho0 rho_p div_u : ℝ)\n    (h31 : gfd03_eq1 drho_dt fx fy fz)\n    (hsum1 : fx + fy + fz = w0 + fp)\n    (hw0 : w0 = rho0 * div_u)\n    (hs2 : s2 = rho_p * div_u)\n    (h4 : drho_dt = drhp)\n    (h5 : fp = (dL - drhp) + s2) :\n    w0 + s2 + dL = 0 := by\n  have h31' : drho_dt + fx + fy + fz = 0 := h31\n  linarith [hsum1, h4, h5, h31']\n\ntheorem perturbation_div_bound_3_1 (rho0 rho_p div_u dL epsilon : ℝ)\n    (hrho0 : 0 < rho0) (heps0 : 0 ≤ epsilon) (heps1 : epsilon < 1)\n    (hsmall : abs rho_p ≤ epsilon * rho0)\n    (hident : rho0 * div_u + rho_p * div_u + dL = 0) :\n    abs div_u ≤ abs dL / (rho0 * (1 - epsilon)) := by\n  have h1 : abs (rho0 * div_u) = rho0 * abs div_u := by\n    rw [abs_mul, abs_of_pos hrho0]\n  have h2 : rho0 * div_u = -(rho_p * div_u + dL) := by linarith\n  have hn1 : -(rho_p * div_u) ≤ abs (rho_p * div_u) := by\n    have h := le_abs_self (-(rho_p * div_u))\n    rwa [abs_neg] at h\n  have hn2 : -dL ≤ abs dL := by\n    have h := le_abs_self (-dL)\n    rwa [abs_neg] at h\n  have htri : abs (rho_p * div_u + dL) ≤ abs (rho_p * div_u) + abs dL := by\n    rw [abs_le]\n    exact ⟨by linarith [hn1, hn2], by linarith [le_abs_self (rho_p * div_u), le_abs_self dL]⟩\n  have hmul : abs (rho_p * div_u) = abs rho_p * abs div_u := abs_mul _ _\n  have hkey : rho0 * abs div_u ≤ epsilon * rho0 * abs div_u + abs dL := by\n    rw [← h1, h2, abs_neg, htri, hmul]\n    exact linarith [mul_le_mul_of_nonneg_right hsmall (abs_nonneg div_u)]\n  have hsum : epsilon * rho0 * abs div_u + (rho0 * (1 - epsilon)) * abs div_u\n      = rho0 * abs div_u := by ring\n  have h5 : (rho0 * (1 - epsilon)) * abs div_u ≤ abs dL := by\n    linarith [hkey, hsum]\n  have hpos : 0 < rho0 * (1 - epsilon) := mul_pos hrho0 (by linarith)\n  rw [le_div_iff₀ hpos, mul_comm]\n  exact h5",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -2472,13 +2472,18 @@
           {
             "pattern": "theorem continuity_expansion_identity_3_1",
             "description": "Exact perturbation expansion identity"
+          },
+          {
+            "pattern": "theorem perturbation_div_bound_3_1",
+            "description": "Quantitative small-perturbation bound on div_u"
           }
         ],
         "quantifierMode": "universal_over_parameters",
         "requiresExactNotApproximate": true,
         "physicalModelAssumption": false,
         "limitations": [
-          "The predicate adopts mass conservation as a first principle (the book does the same). The expansion identity is exact algebra; the Boussinesq interpretation (neglecting s2 and dL) is recorded in the (3.19) node, not proved here."
+          "The predicate adopts mass conservation as a first principle (the book does the same). The expansion identity is exact algebra; the Boussinesq interpretation (neglecting s2 and dL) is recorded in the (3.19) node, not proved here.",
+          "The epsilon-bound theorem is conditional on the explicit smallness hypothesis |rho'| <= epsilon*rho0 with epsilon < 1; it quantifies how far div_u can deviate from zero, not that it is exactly zero."
         ]
       }
     },

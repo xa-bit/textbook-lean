@@ -28,6 +28,7 @@ $$\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{
 - (3.1) 本体:`mass_conservation_definition_3_1` — 第一性原理谓词(kernel-verified;第一性原理采纳,语义 changes_requested);
 - **精确摄动恒等式**:`continuity_expansion_identity_3_1`(kernel-verified)— 由 (3.1) 与乘积法则纯代数推出 w0+s2+dL=0(w0=ρ0·div_u,s2=ρ′·div_u,dL=Dρ′/Dt),零近似;
 - (3.19) 本体:`incompressibility_definition_3_19` + **`boussinesq_consequence_3_19`**(kernel-verified)— 采用显式公设 div_u=0(kind: approximation)后,精确恒等式给出 Dρ′/Dt = 0,即密度摄动随物质守恒;
+- **ε-定量界**:`perturbation_div_bound_3_1`(kernel-verified)— 在显式小参数假设 |ρ′| ≤ ε·ρ0(ε < 1)下,|∇·u| ≤ |Dρ′/Dt|/(ρ0·(1−ε)) — "≪" 的严格化形态:不写 ≪,而写带 ε 的显式不等式假设与显式误差界;
 - (3.1) 本身的雷诺输运/散度定理推导仍未形式化(如实保留)。
 
 ### A2. 动量平衡(牛顿第二定律,单位体积)→ (3.2)–(3.4)
@@ -320,11 +321,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (15.19) | `final_potential_energy_definition_15_19` | kernel-verified(语义:需修改) | (15.19) |
 | (15.2) | `hydrostatic_balance_definition_15_2` | kernel-verified(语义:需修改) | (15.2) |
 | (15.22) | `total_energy_definition_15_22` | kernel-verified(语义:需修改) | (15.22) |
-| (15.23) | `potential_vorticity_rearranged_15_23` | kernel+语义通过(语义通过) | (15.10), (15.23) |
+| (15.23) | `potential_vorticity_rearranged_15_23` | kernel-verified(语义:需修改) | (15.10), (15.23) |
 | (15.26) | `stationarity_delta_h_definition_15_26` | kernel+语义通过(语义通过) | (15.26) |
 | (15.27) | `stationarity_delta_u_definition_15_27` | kernel+语义通过(语义通过) | (15.27) |
 | (15.28) | `stationarity_delta_v_definition_15_28` | kernel-verified(语义:需修改) | (15.28) |
-| (15.29) | `stationarity_lambda_15_29` | kernel-verified(语义:需修改) | (15.23), (15.29) |
+| (15.29) | `stationarity_lambda_15_29` | kernel+语义通过(语义通过) | (15.23), (15.29) |
 | (15.3) | `thermal_wind_15_3` | kernel+语义通过(语义通过) | (15.1), (15.2), (15.3) |
 | (15.30a) | `zonal_momentum_reused_15_30a` | kernel+语义通过(语义通过) | (15.30a) |
 | (15.30b) | `forced_alongshore_momentum_definition_15_30b` | kernel-verified(语义:需修改) | (15.30b) |
@@ -342,7 +343,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (15.40) | `impulse_endpoint_definition_15_40` | kernel-verified(语义:需修改) | (15.40) |
 | (15.41) | `wind_impulse_approximation_15_41` | kernel-verified(语义:需修改) | (15.41) |
 | (15.42) | `impulse_relation_15_42` | kernel-verified(语义:需修改) | (15.40), (15.42) |
-| (15.43) | `potential_vorticity_divided_15_43` | kernel+语义通过(语义通过) | (15.23), (15.43) |
+| (15.43) | `potential_vorticity_divided_15_43` | kernel-verified(语义:需修改) | (15.23), (15.43) |
 | (15.44) | `post_event_depth_profile_15_44` | kernel-verified(语义:需修改) | (15.44) |
 | (15.45) | `postevent_velocity_from_depth_15_45` | kernel-verified(语义:需修改) | (15.44), (15.11), (15.45) |
 | (15.46) | `displacement_relation_15_46` | kernel+语义通过(语义通过) | (15.46) |
