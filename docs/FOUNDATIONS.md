@@ -220,7 +220,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
-### 第 2 章(渐进工作区(第 1–6 章),42 个节点)
+### 第 2 章(渐进工作区(第 1–6 章),52 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -229,14 +229,24 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.13a) | `inertial_x_2_13a` | kernel-verified(语义:需修改) | (2.13a) |
 | (2.13b) | `inertial_y_2_13b` | kernel-verified(语义:需修改) | (2.13b) |
 | (2.14) | `inertial_circle_2_14` | kernel-verified(语义:需修改) | (2.14) |
+| (2.1a) | `rotating_basis_i_2_1a` | kernel+语义通过(语义通过) | (2.1a) |
+| (2.1b) | `rotating_basis_j_2_1b` | kernel+语义通过(语义通过) | (2.1b) |
 | (2.21) | `coriolis_parameter_definition_2_21` | kernel+语义通过(语义通过) | (2.21) |
 | (2.22) | `inerly_parameter_definition_2_22` | kernel+语义通过(语义通过) | (2.22) |
 | (2.23a) | `fplane_zonal_definition_2_23a` | kernel+语义通过(语义通过) | (2.23a) |
 | (2.23b) | `fplane_meridional_definition_2_23b` | kernel-verified(语义:需修改) | (2.23b) |
 | (2.29) | `forward_euler_energy_growth_2_29` | kernel+语义通过(语义通过) | (2.29) |
+| (2.2a) | `inertial_basis_I_2_2a` | kernel+语义通过(语义通过) | (2.2a) |
+| (2.2b) | `inertial_basis_J_2_2b` | kernel+语义通过(语义通过) | (2.2b) |
 | (2.31) | `backward_euler_inertial_energy_decay_2_31` | kernel+语义通过(语义通过) | (2.30a), (2.30b), (2.31) |
 | (2.33) | `semi_implicit_energy_ratio_2_33` | kernel-verified(语义:需修改) | (2.32a), (2.32b), (2.33) |
 | (2.36) | `backward_euler_growth_2_36` | kernel-verified(语义:需修改) | (2.36) |
+| (2.3a) | `rotating_position_definition_2_3a` | kernel+语义通过(语义通过) | (2.3a) |
+| (2.3b) | `rotating_position_definition_2_3b` | kernel+语义通过(语义通过) | (2.3b) |
+| (2.4a) | `rotating_x_derivative_2_4a` | kernel+语义通过(语义通过) | (2.4a) |
+| (2.4b) | `rotating_y_derivative_2_4b` | kernel+语义通过(语义通过) | (2.4b) |
+| (2.5) | `relative_velocity_component_definition_2_5` | kernel-verified(语义:需修改) | (2.5) |
+| (2.6) | `absolute_velocity_components_2_6` | kernel+语义通过(语义通过) | (2.6) |
 | (2.7) | `rotating_velocity_definition_2_7` | kernel+语义通过(语义通过) | (2.7) |
 | (2.10) | `absolute_acceleration_2_10` | kernel-verified(语义:需修改) | (2.10) |
 | (2.11) | `velocity_system_2_11` | kernel-verified(语义:需修改) | (2.11) |
@@ -299,7 +309,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (5.13a) | `fickian_flux_definition_5_13a` | kernel-verified(语义:需修改) | (5.13a) |
+| (5.13a) | `fickian_flux_definition_5_13a` | kernel+语义通过(语义通过) | (5.13a) |
 | (5.14) | `local_tracer_conservation_definition_5_14` | kernel-verified(语义:需修改) | (5.14) |
 | (5.19) | `diffusion_solution_satisfies_5_16` | kernel-verified(语义:需修改) | (5.16), (5.18), (5.19) |
 | (5.20) | `diffusion_grid_definition_5_20` | kernel-verified(语义:需修改) | (5.20) |
@@ -450,8 +460,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.7) | (1.7) |
 | (1.8) | (1.8) |
 | (1.9) | (1.9) |
-| (2.5) | (2.5) |
-| (2.6) | (2.6) |
+| (2.5) | (2.5), (2.5) |
+| (2.6) | (2.6), (2.6) |
 | (2.7) | (2.7), (2.7) |
 | (2.9) | (2.9) |
 | (3.1) | (3.1), (3.19) |
@@ -500,20 +510,20 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.12) | (2.12), (2.12), (2.13a), (2.13b) |
 | (2.14) | (2.14), (2.14) |
 | (2.19) | (2.19) |
-| (2.1a) | (2.1a), (2.3a) |
-| (2.1b) | (2.1b), (2.3a) |
+| (2.1a) | (2.1a), (2.1a), (2.3a) |
+| (2.1b) | (2.1b), (2.1b), (2.3a) |
 | (2.21) | (2.21), (2.21) |
 | (2.22) | (2.22), (2.22) |
 | (2.29) | (2.29) |
-| (2.2a) | (2.2a) |
-| (2.2b) | (2.2b) |
+| (2.2a) | (2.2a), (2.2a) |
+| (2.2b) | (2.2b), (2.2b) |
 | (2.31) | (2.31) |
 | (2.33) | (2.33) |
 | (2.36) | (2.36) |
-| (2.3a) | (2.3a) |
-| (2.3b) | (2.3a), (2.3b) |
-| (2.4a) | (2.4a) |
-| (2.4b) | (2.4b) |
+| (2.3a) | (2.3a), (2.3a) |
+| (2.3b) | (2.3b), (2.3a), (2.3b) |
+| (2.4a) | (2.4a), (2.4a) |
+| (2.4b) | (2.4b), (2.4b) |
 | (2.8a) | (2.8a) |
 | (2.8b) | (2.8b) |
 | (3.19) | (3.19) |
