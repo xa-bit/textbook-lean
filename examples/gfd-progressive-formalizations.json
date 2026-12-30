@@ -4716,6 +4716,346 @@
           "Definitional identity; the identification of k with 2π/wavelength is not formalized."
         ]
       }
+    },
+    {
+      "equationNumber": "6.10",
+      "title": "Definition of the pure advection equation",
+      "summary": "Definitional Lean predicate for (6.10): ∂c/∂t + u∂c/∂x = 0, the one-dimensional advection equation studied in chapter 6 and used as the model problem for the chapter-15 advection schemes.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean predicate for (6.10): ∂c/∂t + u∂c/∂x = 0, the one-dimensional advection equation studied in chapter 6 and used as the model problem for the chapter-15 advection schemes.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (6.10)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd06_eq10"
+            ],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pure_advection_definition_6_10",
+        "imports": [],
+        "definitionsCode": "def gfd06_eq10 (ct cx u : ℝ) : Prop := ct + u * cx = 0",
+        "declarationCode": "theorem pure_advection_definition_6_10 (ct cx u : ℝ) :\n    gfd06_eq10 ct cx u ↔ ct + u * cx = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "cx",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem pure_advection_definition_6_10",
+            "description": "Definition of the pure advection equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional predicate with ct=∂c/∂t and cx=∂c/∂x carried as scalars."
+        ]
+      }
+    },
+    {
+      "equationNumber": "6.11",
+      "title": "Verification of the translation solution of the advection equation",
+      "summary": "Genuine Lean proof of (6.11): the translated profile c(x,t)=c0(x−ut) satisfies the advection equation (6.10), i.e. ∂c/∂t + u∂c/∂x = 0, by the chain rule applied to the differentiable initial profile c0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (6.11): the translated profile c(x,t)=c0(x−ut) satisfies the advection equation (6.10), i.e. ∂c/∂t + u∂c/∂x = 0, by the chain rule applied to the differentiable initial profile c0.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (6.11)",
+            "operation": "Prove the relation in Lean.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "translation_solution_satisfies_6_10",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem translation_solution_satisfies_6_10 (c0 : ℝ → ℝ) (u t x : ℝ)\n    (hc : DifferentiableAt ℝ c0 (x - u * t)) :\n    deriv (fun τ => c0 (x - u * τ)) t + u * deriv (fun ξ => c0 (ξ - u * t)) x = 0 := by\n  have hlinT : HasDerivAt (fun τ : ℝ => x - u * τ) (-u) t := by\n    have hdiff : DifferentiableAt ℝ (fun τ : ℝ => x - u * τ) t := by fun_prop\n    have hd : deriv (fun τ : ℝ => x - u * τ) t = -u := by simp\n    have h1 := hdiff.hasDerivAt\n    rw [hd] at h1\n    exact h1\n  have hlinX : HasDerivAt (fun ξ : ℝ => ξ - u * t) 1 x := by\n    simpa using ((hasDerivAt_id x).const_mul 1).sub_const (u * t)\n  have hcT := hc.hasDerivAt.comp t hlinT\n  have hcX := hc.hasDerivAt.comp x hlinX\n  have hgoalT : deriv (fun τ => c0 (x - u * τ)) t = deriv c0 (x - u * t) * (-u) := hcT.deriv\n  have hgoalX : deriv (fun ξ => c0 (ξ - u * t)) x = deriv c0 (x - u * t) * 1 := hcX.deriv\n  rw [hgoalT, hgoalX]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c0",
+          "u",
+          "t",
+          "x",
+          "hc"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem translation_solution_satisfies_6_10",
+            "description": "Verification of the translation solution of the advection equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Proves the candidate translation solution satisfies the PDE; uniqueness and the initial-condition match are separate obligations not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "6.13",
+      "title": "Definition of the centered interface flux",
+      "summary": "Definitional Lean theorem for (6.13): the centered interface flux q = u(c̄_i + c̄_{i−1})/2. Direct ancestor of the centered and limited fluxes used in the chapter-15 schemes (15.32, 15.75).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (6.13): the centered interface flux q = u(c̄_i + c̄_{i−1})/2. Direct ancestor of the centered and limited fluxes used in the chapter-15 schemes (15.32, 15.75).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (6.13)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd06_q13"
+            ],
+            "sourceRefs": [
+              "6.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "centered_flux_definition_6_13",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_q13 (u ci cim1 : ℝ) : ℝ := u * ((ci + cim1) / 2)",
+        "declarationCode": "theorem centered_flux_definition_6_13 (u ci cim1 : ℝ) :\n    gfd06_q13 u ci cim1 = u * ((ci + cim1) / 2) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ci",
+          "cim1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem centered_flux_definition_6_13",
+            "description": "Definition of the centered interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the centered scheme's non-monotonicity discussed in chapter 15 is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "6.22",
+      "title": "Definition of the Courant number",
+      "summary": "Definitional Lean theorem for (6.22): C = uΔt/Δx, with Δx≠0. The Courant number C is the central stability parameter reused throughout the chapter-15 TVD analysis (15.73–15.84).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_grid_spacing_6_22",
+          "statement": "dx != 0",
+          "explanation": "The Courant number divides by the grid spacing.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdx",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "6.22",
+          "equations": [
+            "6.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (6.22): C = uΔt/Δx, with Δx≠0. The Courant number C is the central stability parameter reused throughout the chapter-15 TVD analysis (15.73–15.84).",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (6.22)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [
+              "nonzero_grid_spacing_6_22"
+            ],
+            "definitionsUsed": [
+              "gfd06_C22"
+            ],
+            "sourceRefs": [
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "courant_number_definition_6_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_C22 (u dt dx : ℝ) : ℝ := u * dt / dx",
+        "declarationCode": "theorem courant_number_definition_6_22 (u dt dx : ℝ) (hdx : dx ≠ 0) :\n    gfd06_C22 u dt dx = u * dt / dx := by\n  have _ := hdx\n  rfl",
+        "additionalAssumptionKeys": [
+          "nonzero_grid_spacing_6_22"
+        ]
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "dt",
+          "dx",
+          "hdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem courant_number_definition_6_22",
+            "description": "Definition of the Courant number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity with nonzero Δx; the CFL stability interpretation is not formalized here."
+        ]
+      }
+    },
+    {
+      "equationNumber": "6.33",
+      "title": "Definition of the upwind update",
+      "summary": "Definitional Lean theorem for (6.33): the upwind update c_i^{n+1} = c_i^n − C(c_i^n − c_{i−1}^n). Direct ancestor of the chapter-15 upwind updates (15.72), (15.77) and the TVD analysis built on them.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean theorem for (6.33): the upwind update c_i^{n+1} = c_i^n − C(c_i^n − c_{i−1}^n). Direct ancestor of the chapter-15 upwind updates (15.72), (15.77) and the TVD analysis built on them.",
+        "steps": [
+          {
+            "previousExpression": "the quantities named in the definition or premise",
+            "resultExpression": "the displayed relation (6.33)",
+            "operation": "Define the relation as a Lean predicate.",
+            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [
+              "gfd06_c33"
+            ],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivations from earlier equations are future work where noted."
+        ],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "upwind_update_definition_6_33",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_c33 (ci cim1 C : ℝ) : ℝ := ci - C * (ci - cim1)",
+        "declarationCode": "theorem upwind_update_definition_6_33 (ci cim1 C : ℝ) :\n    gfd06_c33 ci cim1 C = ci - C * (ci - cim1) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ci",
+          "cim1",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem upwind_update_definition_6_33",
+            "description": "Definition of the upwind update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional identity; the upwind scheme's TVD property and its diffusion error are not formalized here."
+        ]
+      }
     }
   ]
 }
