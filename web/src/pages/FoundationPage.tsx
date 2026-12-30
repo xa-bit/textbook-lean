@@ -1,35 +1,40 @@
 import { useApi } from "../api";
-import { Card, ErrorBox, Loading, PageHeader } from "../components/ui";
+import { Card, ErrorBox, Loading, PageHeader, RichText } from "../components/ui";
 import { useI18n } from "../i18n";
 import type { ReactNode } from "react";
 
 type FoundationsPayload = { markdown: string; updatedAt: string };
 
-function inline(text: string): ReactNode[] {
-  const parts: ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|`[^`]+`)/g;
-  let last = 0;
-  let match: RegExpExecArray | null;
-  let key = 0;
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > last) parts.push(text.slice(last, match.index));
-    const token = match[0];
-    if (token.startsWith("**")) parts.push(<strong key={key}>{token.slice(2, -2)}</strong>);
-    else parts.push(<code key={key}>{token.slice(1, -1)}</code>);
-    last = match.index + token.length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
-}
-
 function MarkdownBody({ markdown }: { markdown: string }) {
   const lines = markdown.split("\n");
   const blocks: ReactNode[] = [];
+  const paragraph: string[] = [];
   let i = 0;
   let key = 0;
+  const flushParagraph = () => {
+    if (paragraph.length) {
+      blocks.push(
+        <p key={key++}>
+          <RichText text={paragraph.join(" ")} />
+        </p>,
+      );
+      paragraph.length = 0;
+    }
+  };
   while (i < lines.length) {
     const line = lines[i];
+    if (line.startsWith("$$")) {
+      flushParagraph();
+      blocks.push(
+        <div key={key++} className="md-math">
+          <RichText text={line.trim()} />
+        </div>,
+      );
+      i += 1;
+      continue;
+    }
     if (line.startsWith("|")) {
+      flushParagraph();
       const tableLines: string[] = [];
       while (i < lines.length && lines[i].startsWith("|")) {
         tableLines.push(lines[i]);
@@ -49,7 +54,9 @@ function MarkdownBody({ markdown }: { markdown: string }) {
           <thead>
             <tr>
               {head.map((cell, idx) => (
-                <th key={idx}>{inline(cell)}</th>
+                <th key={idx}>
+                  <RichText text={cell} />
+                </th>
               ))}
             </tr>
           </thead>
@@ -57,7 +64,9 @@ function MarkdownBody({ markdown }: { markdown: string }) {
             {body.map((row, rIdx) => (
               <tr key={rIdx}>
                 {row.map((cell, cIdx) => (
-                  <td key={cIdx}>{inline(cell)}</td>
+                  <td key={cIdx}>
+                    <RichText text={cell} />
+                  </td>
                 ))}
               </tr>
             ))}
@@ -67,52 +76,48 @@ function MarkdownBody({ markdown }: { markdown: string }) {
       continue;
     }
     if (line.startsWith("### ")) {
-      blocks.push(<h3 key={key++}>{inline(line.slice(4))}</h3>);
+      flushParagraph();
+      blocks.push(<h3 key={key++}>{line.slice(4)}</h3>);
       i += 1;
       continue;
     }
     if (line.startsWith("## ")) {
-      blocks.push(<h2 key={key++}>{inline(line.slice(3))}</h2>);
+      flushParagraph();
+      blocks.push(<h2 key={key++}>{line.slice(3)}</h2>);
       i += 1;
       continue;
     }
     if (line.startsWith("# ")) {
-      blocks.push(<h1 key={key++}>{inline(line.slice(2))}</h1>);
+      flushParagraph();
+      blocks.push(<h1 key={key++}>{line.slice(2)}</h1>);
       i += 1;
       continue;
     }
     if (line.startsWith("---")) {
+      flushParagraph();
       blocks.push(<hr key={key++} />);
       i += 1;
       continue;
     }
     if (line.startsWith("- ")) {
+      flushParagraph();
       blocks.push(
         <p key={key++} className="md-list">
-          {inline(line.slice(2))}
+          <RichText text={line.slice(2)} />
         </p>,
       );
       i += 1;
       continue;
     }
     if (line.trim() === "") {
+      flushParagraph();
       i += 1;
       continue;
     }
-    const paragraph: string[] = [];
-    while (
-      i < lines.length &&
-      lines[i].trim() !== "" &&
-      !lines[i].startsWith("#") &&
-      !lines[i].startsWith("|") &&
-      !lines[i].startsWith("- ") &&
-      !lines[i].startsWith("---")
-    ) {
-      paragraph.push(lines[i]);
-      i += 1;
-    }
-    blocks.push(<p key={key++}>{inline(paragraph.join(" "))}</p>);
+    paragraph.push(line);
+    i += 1;
   }
+  flushParagraph();
   return <div className="markdown-body">{blocks}</div>;
 }
 

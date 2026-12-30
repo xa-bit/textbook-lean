@@ -1,10 +1,10 @@
 # FOUNDATIONS — 全书公式的推导基底清单
 
-本文档回答一个问题:**书中的公式是在怎样的基底上推导得到的,每一条基底被哪些 Lean 节点使用、状态如何。**
+本文档回答一个问题:**书中的公式是在怎样的基底上推导得到的,每一条基底被哪些 Lean 节点使用、状态如何。** 每条基底先给出公式,再给自然语言说明。
 
 内容分两层:
 
-1. **手工维护的叙述部分(§A–§E)**:按五个层级归纳全书的前提与假设,每条给出自然语言陈述、书中出处、依赖它的 Lean 节点与状态。
+1. **手工维护的叙述部分(§A–§E)**:按五个层级归纳全书的前提与假设。
 2. **自动生成的清单(§F 之后,`<!-- AUTO -->` 标记内)**:由 `scripts/gen_foundations.py` 从两份 fixture 账本与两个工作区数据库生成——当前共 184 个 Lean 节点、176 个 kernel-verified。重新生成:`npm run gfd:foundations`。
 
 阅读状态词汇:**kernel-verified** = Lean 核心通过;**语义通过/需修改** = 独立语义审核结果;**未形式化** = 仅有原文提取,无 Lean 节点。
@@ -15,39 +15,57 @@
 
 ### A1. 质量守恒 → (3.1) 连续性方程
 
-自然语言陈述:流体质量既不凭空产生也不消失;三个空间方向上通量收敛与发散的净不平衡,恰好等于该处密度的时间变化率。书中(§3.1,第 2471 行)将其作为第一性原理直接陈述,详细推导外引 Sturm (2001);达·芬奇给出过一维简化形式,三维微分形式归于欧拉。
+$$\frac{\partial \rho}{\partial t}+\frac{\partial}{\partial x}(\rho u)+\frac{\partial}{\partial y}(\rho v)+\frac{\partial}{\partial z}(\rho w)=0 \qquad (3.1)$$
 
-书中出处:(3.1);二维形式 (6.71);Boussinesq 后代 (3.19)。
+Boussinesq 后代(体积守恒形式):
 
-Lean 状态:**(3.1) 本身未形式化**(诚实记录:其严格推导需要活动体积、雷诺输运定理与散度定理,超出当前标量一元微分基础设施)。已有后代节点:(3.19) 不可压缩约束(`incompressibility_definition_3_19`,kernel-verified)、(3.35)/(6.12) 有限体积收支。计划中的真推导:从 (3.1) 的谓词 + Boussinesq 摄动假设 (3.18) 代数推出 (3.19)。
+$$\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}=0 \qquad (3.19)$$
+
+**说明**:流体质量既不凭空产生也不消失;三个方向通量的净不平衡恰好等于密度的时间变化率。书中(§3.1,行 2471)将其作为第一性原理直接陈述——"A necessary statement in fluid mechanics is that mass be conserved"——详细推导外引 Sturm (2001);达·芬奇给出过一维简化形式,三维微分形式归于欧拉;球面曲率项按全书约定略去。
+
+**Lean 状态**:(3.1) 本身未形式化(诚实记录:其严格推导需要活动体积、雷诺输运定理与散度定理,超出当前标量一元微分基础设施)。(3.19) 已有定义性谓词 `incompressibility_definition_3_19`(kernel-verified)。计划中的真推导:由 (3.1) 的谓词与摄动恒等式 ρ0∇·u = −[ρ′∇·u + Dρ′/Dt](纯代数、精确成立)+ 显式标注的量级假设 |ρ′|≪ρ0,给出 (3.19) 的采用。
 
 ### A2. 动量平衡(牛顿第二定律,单位体积)→ (3.2)–(3.4)
 
-自然语言陈述:单位体积流体的加速度等于所受合力(压强梯度、黏性应力、重力、旋转系科氏与离心项)。旋转系科氏/离心项由第 2 章 (2.20) 的旋转坐标变换给出。
+$$\rho\left(\frac{du}{dt}+f_*w-fv\right)=-\frac{\partial p}{\partial x}+\frac{\partial\tau^{xx}}{\partial x}+\frac{\partial\tau^{xy}}{\partial y}+\frac{\partial\tau^{xz}}{\partial z} \qquad (3.2)$$
 
-书中出处:(2.20) → (3.2)–(3.4)。
+$$y:\ \rho\left(\frac{dv}{dt}+fu\right)=-\frac{\partial p}{\partial y}+\cdots \qquad (3.3)\qquad z:\ \rho\left(\frac{dw}{dt}-f_*u\right)=-\frac{\partial p}{\partial z}-\rho g+\cdots \qquad (3.4)$$
 
-Lean 状态:Boussinesq 形式 (3.21)、(3.22)、(3.24) 已作为定义性谓词 kernel-verified(`x/y/z_momentum_primitive_definition_3_21/22/24`);完整应力形式的 (3.2)–(3.4) 未形式化。第 15 章的 (15.1)、(15.30b) 直接溯源于 (3.21)/(3.22)。
+Boussinesq 形式(已形式化的谓词):
+
+$$\frac{du}{dt}+f_*w-fv=-\frac{1}{\rho_0}\frac{\partial p}{\partial x}+\nu\nabla^2u \qquad (3.21)$$
+
+$$\frac{dv}{dt}+fu=-\frac{1}{\rho_0}\frac{\partial p}{\partial y}+\nu\nabla^2v \qquad (3.22)\qquad \frac{dw}{dt}-f_*u=-\frac{1}{\rho_0}\frac{\partial p'}{\partial z}-\frac{\rho' g}{\rho_0}+\nu\nabla^2w \qquad (3.24)$$
+
+**说明**:单位体积流体的加速度等于所受合力(压强梯度、黏性应力、重力、旋转系科氏与离心项)。旋转系科氏/离心项由第 2 章 (2.20) 的旋转坐标变换给出。
+
+**Lean 状态**:(3.21)/(3.22)/(3.24) 已作为定义性谓词 kernel-verified(`x/y/z_momentum_primitive_definition_3_21/22/24`);完整应力形式的 (3.2)–(3.4) 未形式化。第 15 章的 (15.1)、(15.30b) 直接溯源于 (3.21)/(3.22)。
 
 ### A3. 热力学第一定律 → (3.10)–(3.12)
 
-自然语言陈述:单位质量内能的变化等于加热与做功之差;结合状态方程与不可压缩近似得到温度收支 (3.12)。
+$$\frac{de}{dt}=Q-W \qquad (3.10)$$
 
-书中出处:(3.10)–(3.12)。
+$$\rho C_v\frac{dT}{dt}+p\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}\right)=k_T\nabla^2T \qquad (3.12)$$
 
-Lean 状态:未形式化(第 15 章链条不依赖它,优先级较低)。
+**说明**:单位质量内能的变化等于加热与做功之差;结合状态方程与不可压缩近似得到温度收支 (3.12)。
+
+**Lean 状态**:未形式化(第 15 章链条不依赖它,优先级较低)。
 
 ### A4. 状态方程 → (3.6)–(3.8)
 
-自然语言陈述:海水密度是温度、盐度的经验函数 (3.6);干空气服从理想气体律 (3.7);湿空气修正 (3.8)。
+$$\rho=\rho_0\left[1-\alpha(T-T_0)+\beta(S-S_0)\right] \quad (3.6)\qquad \rho=\frac{p}{RT} \quad (3.7)\qquad \rho=\frac{p}{RT(1+0.608q)} \quad (3.8)$$
 
-Lean 状态:未形式化。
+**说明**:海水密度是温度、盐度的经验线性函数 (3.6);干空气服从理想气体律 (3.7);湿空气做修正 (3.8)。
+
+**Lean 状态**:未形式化。
 
 ### A5. 水汽/盐度守恒 → (3.16)–(3.17)
 
-自然语言陈述:盐度与湿度随物质面输运并被分子扩散扩散。
+$$\frac{dS}{dt}=\kappa_S\nabla^2S \quad (3.16)\qquad \frac{dq}{dt}=\kappa_q\nabla^2q \quad (3.17)$$
 
-Lean 状态:未形式化。
+**说明**:盐度与湿度随物质面输运并被分子扩散扩散。
+
+**Lean 状态**:未形式化。
 
 ---
 
@@ -55,43 +73,67 @@ Lean 状态:未形式化。
 
 ### B1. 湍流封闭:涡黏度/涡扩散率
 
-自然语言陈述:雷诺应力与小尺度通量被参数化为大尺度量的函数——动量用涡黏度 νE 或 𝒜,示踪剂用涡扩散率 κT、κ——这是**经验封闭假设**,不是推导结论。它出现在 (3.21)–(3.24) 的 ν∇²u 项、(3.32) 的 q=uT−κT T_x、以及第 15 章 (15.61) 的 𝒜 项中。
+$$\tau^{xx}=\mu\left(\frac{\partial u}{\partial x}+\frac{\partial u}{\partial x}\right),\quad \tau^{xy}=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right),\ \dots \qquad (3.20)$$
 
-Lean 状态:未作为独立假设节点形式化;(3.21)/(3.22)/(3.24)/(3.32) 的谓词把封闭后的形式当作定义记录。第 4 章 (4.8) 给出 𝒜 的尺度估计,未形式化。
+$$q_x=-\mathcal{A}\frac{\partial c}{\partial x},\qquad q_y=-\mathcal{A}\frac{\partial c}{\partial y},\qquad q_z=-\kappa\frac{\partial c}{\partial z} \qquad (5.13)$$
+
+**说明**:雷诺应力与小尺度通量被参数化为大尺度量的函数——动量用涡黏度 νE 或 𝒜,示踪剂用涡扩散率 κT、κ。这是**经验封闭假设**,不是推导结论。
+
+**Lean 状态**:未作为独立假设节点形式化;(3.21)/(3.22)/(3.24)/(3.32) 的谓词把封闭后的形式当作定义记录。第 4 章 (4.8) 给出 𝒜 的尺度估计,未形式化。
 
 ### B2. Boussinesq 近似
 
-自然语言陈述:密度写为 ρ = ρ0 + ρ′(x,y,z,t) 且 |ρ′|≪ρ0 (3.18);动量方程中 ρ 仅在浮力项保留,其余取 ρ0;连续性方程化为散度为零 (3.19)。
+$$\rho=\rho_0+\rho'(x,y,z,t),\qquad |\rho'|\ll\rho_0 \qquad (3.18)$$
 
-Lean 状态:(3.19) 为 kernel-verified 谓词;(3.1)+(3.18) ⟹ (3.19) 的化简推导待做。
+**说明**:密度偏离参考值的部分远小于参考值,质量守恒化为体积守恒;隐藏代价是声波被消除。
+
+**Lean 状态**:(3.19) 为 kernel-verified 谓词;(3.1)+(3.18) ⟹ (3.19) 的化简推导待做(以摄动恒等式 + 显式量级假设的形式,见 A1)。
 
 ### B3. 静压压力分解
 
-自然语言陈述:p = p0(z) + p′(x,y,z,t),其中背景场 p0(z) = P0 − ρ0 g z (3.23) 满足纯静力平衡。
+$$p=p_0+p',\qquad p_0(z)=P_0-\rho_0gz \qquad (3.23)$$
 
-Lean 状态:`pressure_splitting_definition_3_23` kernel-verified(语义通过);第 4 章 (4.19) 的 Boussinesq 静力平衡(kernel-verified,语义通过)内嵌了真推导 `hydrostatic_balance_from_4_19`:从 (4.19) 一步推出 pz = −ρg,即 (15.2) 的形式。
+$$0=-\frac{1}{\rho_0}\frac{\partial p}{\partial z}-\frac{g\rho}{\rho_0} \qquad (4.19)\ \Longrightarrow\ \frac{\partial p}{\partial z}=-\rho g \quad \big((15.2)\text{ 形式,已证}\big)$$
+
+**说明**:压力分解为静压背景场与小扰动;背景场满足纯静力平衡。
+
+**Lean 状态**:`pressure_splitting_definition_3_23` 与 (4.19) 的谓词均 kernel-verified;`hydrostatic_balance_from_4_19` 是真推导——从 (4.19) 一步推出 pz=−ρg,即 (15.2) 的形式。
 
 ### B4. 边界条件 (4.28)–(4.37)
 
-自然语言陈述:底边界无滑动/地形跟随 (4.28)、自由表面运动学 (4.30)/(4.31) 与压力连续 (4.32)/(4.33)、风应力 (4.34)/(4.35)、热通量 (4.36)、盐度 (4.37)。
+$$w=u\frac{\partial b}{\partial x}+v\frac{\partial b}{\partial y}\ \text{at the bottom} \qquad (4.28)$$
 
-Lean 状态:全部未形式化(第 15 章链条隐式使用了刚盖/无应力等特例,未显式记录)。
+$$w=\frac{\partial\eta}{\partial t}+u\frac{\partial\eta}{\partial x}+v\frac{\partial\eta}{\partial y}\ \text{at}\ z=\eta \qquad (4.31)$$
+
+$$p_{\mathrm{sea}}(z=0)=p_{\mathrm{atm}}+\rho_0g\eta \qquad (4.33)\qquad \rho_0\nu_E\left.\frac{\partial u}{\partial z}\right|_{\mathrm{surface}}=\tau^x \qquad (4.34)$$
+
+**说明**:底边界地形跟随 (4.28)、自由表面运动学 (4.30)/(4.31) 与压力连续 (4.32)/(4.33)、风应力 (4.34)/(4.35)、热通量 (4.36)、盐度 (4.37)。
+
+**Lean 状态**:全部未形式化(第 15 章链条隐式使用了刚盖/无应力等特例,未显式记录)。
 
 ---
 
 ## §C 各章理想化(问题设定层面的假设)
 
+$$f=2\Omega\sin\varphi \quad (2.21)\qquad \frac{\partial u}{\partial z}=\frac{\partial v}{\partial z}=0 \quad (7.6)\qquad p_{z}=-\rho g \quad (7.4)$$
+
+$$p=\rho_0g\eta \quad (7.18)\qquad q_z=-\kappa\frac{\partial c}{\partial z}=0\ \text{at}\ z=0,h \quad (5.17)$$
+
 | 理想化 | 出处 | 使用它的链条 | Lean 状态 |
 |---|---|---|---|
-| f-平面(f = 常数,忽略 f*) | (7.6) | 第 15 章全程;第 2 章 (2.23) | 未显式形式化 |
+| f-平面(f = 常数,忽略 f*) | (7.6);f 由 (2.21) 给出 | 第 15 章全程;第 2 章 (2.23) | (2.21) 定义已验证;近似本身未显式形式化 |
 | 静力近似(z-动量退化) | (7.4)、(4.20) | (15.2) | (4.19)/(4.20) 谓词已验证;(4.19) 含 pz=−ρg 真推导 |
-| 1.5 层约化重力(上层 active、下层 inert) | §15.3 设定 | (15.6)–(15.9)、(15.30) | (15.30a/c) 的 f 平面特化已验证;设定本身未形式化 |
+| 1.5 层约化重力(上层 active、下层 inert) | §15.3 设定;(7.18) | (15.6)–(15.9)、(15.30) | (15.30a/c) 的 f 平面特化已验证;设定本身未形式化 |
 | 半无限域/周期边界 | (5.17)、(5.18) | 第 5 章扩散解 | 未形式化 |
 | 忽略球面曲率项 | §3.1 末 | 全书 | 未形式化 |
 
 ---
 
 ## §D 离散化假设(数值章节的建模决定)
+
+$$\frac{d\bar{c}_i}{dt}+\frac{q_{i+1/2}-q_{i-1/2}}{\Delta x}=0 \quad (6.12)\qquad \tilde{c}_k^{n+1}=\tilde{c}_k^n+\mathrm{D}\left(\tilde{c}_{k+1}^n-2\tilde{c}_k^n+\tilde{c}_{k-1}^n\right) \quad (5.27)$$
+
+$$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^n\right) \quad (6.33)\qquad \tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^n\right)-\cdots \quad (6.42)$$
 
 | 离散化 | 出处 | Lean 节点与状态 |
 |---|---|---|
@@ -107,14 +149,13 @@ Lean 状态:全部未形式化(第 15 章链条隐式使用了刚盖/无应力�
 
 ## §E Lean 形式化引入的数学条件
 
-自然语言陈述:Lean 的实数除法处处有定义,故原文省略的非零分母条件(f≠0、ρ0≠0、Δx≠0、h≠0 等)以及偏导可微性假设,在 Lean 中必须显式列出。这类记录共 104 条(全账本见下方自动生成表),全部标注 `introducedDuringFormalization: true`,绝不进入结论的实质内容。
+自然语言陈述:Lean 的实数除法处处有定义,故原文省略的非零分母条件(f≠0、ρ0≠0、Δx≠0、h≠0 等)以及偏导可微性假设,在 Lean 中必须显式列出。这类记录共 {math_count} 条(全账本见下方自动生成表),全部标注 `introducedDuringFormalization: true`,绝不进入结论的实质内容。
 
 ---
 
 ## §F 自动生成部分
 
 依赖它的节点清单由 fixture 账本程序化聚合;若手工编辑会被下次生成覆盖。
-
 
 <!-- AUTO:BEGIN (generated by scripts/gen_foundations.py — do not edit by hand) -->
 
