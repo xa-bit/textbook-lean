@@ -982,3 +982,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - From linearity (`L.map_smul`, `map_add`) and `hL1`, prove hconst: `L (fun _ => c) = c`, and hup/hvp: the fluctuation `u − L u` / `v − L v` has mean zero.
 - Expand pointwise `u*v = (Lu*Lv) + Lu*(v−Lv) + (u−Lu)*Lv + (u−Lu)*(v−Lv)`, apply L, cancel the two mixed terms via hup/hvp, and get `L (u*v) = Lu*Lv + L ((u−Lu)*(v−Lv))` (4.2).
 - Old gfd04_eq2 wrapper removed; expectedParameters now L/hL1/u/v; assumption leanRepresentation L. run+resume: 360 kernel-verified.
+
+
+## 60. Scale-inequality derivations 4.15 and 4.18
+
+- 4.15: from h13 (0<H<L) and h14 (W ≤ (H/L)U) with hU : 0<U; shows H/L<1, multiplies by U, and linarith gives W<U (gfd04_eq15).
+- 4.18: from h17 (both horizontal-viscosity inequalities at velocity scale U) and h15 (W<U), with hU, hW≥0, hO:Omega>0; multiplies both 4.17 inequalities by W/U ≥0 and uses Omega*W < Omega*U for the third clause.
+- Note: the defs gfd04_eq15/gfd04_eq18 had to be kept in definitionsCode because the new theorem conclusions and 4.18's h15 still refer to them; a first compile failed (missing identifiers, then a proof-repair changed-definitions error), restoring the defs fixed it.
+- run+resume: 360 kernel-verified; expectedParameters and assumption leanRepresentation updated (hU/h13/h14/hW/hO/h17/h15).

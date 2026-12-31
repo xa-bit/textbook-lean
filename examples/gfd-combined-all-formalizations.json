@@ -24488,7 +24488,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hU",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.15",
           "equations": [
@@ -24502,7 +24502,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h14",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.15",
           "equations": [
@@ -24593,15 +24593,23 @@
       },
       "lean": {
         "theoremName": "vertical_velocity_much_smaller_4_15",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq15 (W U : ℝ) : Prop :=\n  W < U",
-        "declarationCode": "theorem vertical_velocity_much_smaller_4_15 (W U : ℝ) :\n    gfd04_eq15 W U ↔ W < U := by\n  rfl",
+        "imports": [
+          "4.13",
+          "4.14"
+        ],
+        "definitionsCode": "def gfd04_eq15 (W U : ℝ) : Prop :=\n  W < U\n",
+        "declarationCode": "theorem vertical_velocity_much_smaller_4_15\n    (W U H L : ℝ) (hU : 0 < U)\n    (h13 : gfd04_eq13 H L) (h14 : gfd04_eq14 W H L U) :\n    gfd04_eq15 W U := by\n  have hH : 0 < H := h13.1\n  have hHL : H < L := h13.2\n  have hL : 0 < L := lt_trans hH hHL\n  have h14' : W ≤ (H / L) * U := h14\n  have hratio : H / L < 1 := (div_lt_one hL).mpr hHL\n  have hmul : (H / L) * U < 1 * U := mul_lt_mul_of_pos_right hratio hU\n  norm_num at hmul\n  change W < U\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "W",
-          "U"
+          "U",
+          "H",
+          "L",
+          "hU",
+          "h13",
+          "h14"
         ],
         "expectedPatterns": [
           {
@@ -25142,7 +25150,7 @@
           "explicitInSource": false,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hO",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.18",
           "equations": [
@@ -25209,9 +25217,12 @@
       },
       "lean": {
         "theoremName": "vertical_momentum_consistency_4_18",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq18 (A W L nuE H Omega U : ℝ) : Prop :=\n  A * W / L ^ 2 ≤ Omega * W ∧ nuE * W / H ^ 2 ≤ Omega * W ∧ Omega * W < Omega * U",
-        "declarationCode": "theorem vertical_momentum_consistency_4_18 (A W L nuE H Omega U : ℝ) :\n    gfd04_eq18 A W L nuE H Omega U ↔\n      A * W / L ^ 2 ≤ Omega * W ∧ nuE * W / H ^ 2 ≤ Omega * W ∧ Omega * W < Omega * U := by\n  rfl",
+        "imports": [
+          "4.15",
+          "4.17"
+        ],
+        "definitionsCode": "def gfd04_eq18 (A W L nuE H Omega U : ℝ) : Prop :=\n  A * W / L ^ 2 ≤ Omega * W ∧ nuE * W / H ^ 2 ≤ Omega * W ∧ Omega * W < Omega * U\n",
+        "declarationCode": "theorem vertical_momentum_consistency_4_18\n    (A W L nuE H Omega U : ℝ)\n    (hU : 0 < U) (hW : 0 ≤ W) (hO : 0 < Omega)\n    (h17 : gfd04_eq17 A U L nuE H Omega) (h15 : gfd04_eq15 W U) :\n    gfd04_eq18 A W L nuE H Omega U := by\n  have h17a : A * U / L ^ 2 ≤ Omega * U := h17.1\n  have h17b : nuE * U / H ^ 2 ≤ Omega * U := h17.2\n  have h15' : W < U := h15\n  have hWu : W / U < 1 := (div_lt_one hU).mpr h15'\n  have ha : A * W / L ^ 2 ≤ Omega * W := by\n    have hmul := mul_le_mul_of_nonneg_right h17a (div_nonneg hW (le_of_lt hU))\n    have e1 : (A * U / L ^ 2) * (W / U) = A * W / L ^ 2 := by field_simp\n    have e2 : (Omega * U) * (W / U) = Omega * W := by field_simp\n    rw [e1, e2] at hmul\n    exact hmul\n  have hb : nuE * W / H ^ 2 ≤ Omega * W := by\n    have hmul := mul_le_mul_of_nonneg_right h17b (div_nonneg hW (le_of_lt hU))\n    have e1 : (nuE * U / H ^ 2) * (W / U) = nuE * W / H ^ 2 := by field_simp\n    have e2 : (Omega * U) * (W / U) = Omega * W := by field_simp\n    rw [e1, e2] at hmul\n    exact hmul\n  have hc : Omega * W < Omega * U := mul_lt_mul_of_pos_left h15' hO\n  exact ⟨ha, hb, hc⟩",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -25222,7 +25233,12 @@
           "nuE",
           "H",
           "Omega",
-          "U"
+          "U",
+          "hU",
+          "hW",
+          "hO",
+          "h17",
+          "h15"
         ],
         "expectedPatterns": [
           {
