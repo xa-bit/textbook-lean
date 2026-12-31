@@ -39,6 +39,7 @@ function BaseDerivationBlock({
 }) {
   const { t } = useI18n();
   const approximations = assumptions.filter((a) => a.kind === "approximation" || a.kind === "discretization");
+  const requiredAssumptions = assumptions.filter((a) => a.necessaryForTheorem);
   const nodes = baseDerivation?.nodes ?? [];
   const targetEquationId = derivation?.targetEquationId ?? null;
   const premiseNodes = nodes.filter((node) => node.equationId !== targetEquationId);
@@ -61,6 +62,21 @@ function BaseDerivationBlock({
               <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
             </div>
           ))}
+        </div>
+      )}
+      {requiredAssumptions.length > 0 && (
+        <div className="base-required-assumptions">
+          <div className="base-required-title">{t("Required hypotheses (data-range restrictions)")}</div>
+          <ul className="base-required-list">
+            {requiredAssumptions.map((assumption) => (
+              <li key={assumption.id}>
+                <Badge value={assumption.kind} />
+                <AssumptionStatement value={assumption.statement} />
+                {assumption.leanRepresentation && <code className="small-code">{assumption.leanRepresentation}</code>}
+              </li>
+            ))}
+          </ul>
+          <p className="muted small-note">{t("The verdict is conditional on these hypotheses; without them the Lean theorem cannot be applied.")}</p>
         </div>
       )}
       {approximations.length > 0 ? (

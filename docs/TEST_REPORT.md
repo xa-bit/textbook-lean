@@ -1114,3 +1114,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Proof steps: `Complex.exp_mul_I` for exp(±iθ); sum = 2cosθ; `Real.sin_sq_eq_half_sub` gives sin²(θ/2)=(1−cosθ)/2; hence the bracket = −4sin²(θ/2); `rw [hsym] at hsub` gives the quadratic rho² = 1 − 8D sin²(θ/2) rho; `field_simp [hrho]` + `linear_combination hquad` gives 5.45.
 - The Fourier substitution (5.44 → quadratic) is the premise hsub (recorded as assumption leapfrog_fourier_substitution_5_45); hrho is the nonzero-amplification hypothesis (nonzero_leapfrog_amplification_5_45).
 - After run+resume: 5.45 is kernel_verified and semantic_reviewed/reviewed. Totals: 1592 equations, 361 kernel-verified (240 kernel_verified + 121 semantic_reviewed), chapter 5 13/69, chapter 4 76/76; full lake build passes (19173 jobs). README counts updated 360→361, ch5 12/69→13/69.
+
+
+## 76. 4.54 data-range hypotheses made visible in the Derivation-base block
+
+- Problem: the 4.54 Lean theorem has hypotheses `hm : 0 < m`, `hdt : dt ≠ 0`, `ha : a ≠ 0`, `h48 : gfd04_eq48 u uN a m`; divide steps need all of them. The "Derivation base" block only rendered approximation/discretization assumptions (two ids as a warning), so the mathematical range restrictions were visible only in the separate Assumptions card.
+- UI: ComparisonPanel's BaseDerivationBlock now renders all necessary assumptions (kind badge + statement + leanRepresentation) under "Required hypotheses (data-range restrictions)" with a note that the verdict is conditional on them; EN/ZH strings added, CSS added.
+- Data (4.54 assumptions, both fixture files): split the previous merged `nonzero_separation_4_54` into `order_positive_4_54` (m>0 → hm), `time_step_nonzero_4_54` (Δt≠0 → hdt), `amplitude_nonzero_4_54` (a≠0 → ha); the approximation assumption now states the 4.48 ansatz and maps to h48; `third_evaluation_at_4dt_4_54` is marked non-necessary (uN is total) and points at uN. Derivation step assumptionKeys updated.
+- Also note: the 4.54 Lean module imports only 4.48 and instantiates h48 at 4dt,2dt,dt; 4.49 is a derivation-metadata node, not a Lean lemma used by this proof.
+- After npm run build + restart 4317 + run + resume: 361 verified total; 4.54 and 5.45 kernel-verified (4.54 semantic changes_requested, 5.45 reviewed). Full lake build previously 19173 jobs.

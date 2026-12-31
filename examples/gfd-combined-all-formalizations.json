@@ -30705,8 +30705,8 @@
           "explanation": "The numerator uses tilde u_{4 Delta t} together with tilde u_{2 Delta t}.",
           "explicitInSource": true,
           "kind": "discretization",
-          "necessaryForTheorem": true,
-          "leanRepresentation": "hdt",
+          "necessaryForTheorem": false,
+          "leanRepresentation": "uN",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.54",
           "equations": [
@@ -30715,7 +30715,7 @@
         },
         {
           "key": "asymptotic_resolution_regime_4_54",
-          "statement": "The estimate is used in a regime where the leading power-law error dominates to sufficient accuracy.",
+          "statement": "The leading error follows the power-law ansatz of (4.48): ε_u(s) = ũ_s − u = a s^m for every step s (gfd04_eq48 u uN a m).",
           "explanation": "The target is an estimate of the truncation order made under a leading-order error model rather than an exact identity for arbitrary resolution.",
           "explicitInSource": true,
           "kind": "approximation",
@@ -30728,13 +30728,41 @@
           ]
         },
         {
-          "key": "nonzero_separation_4_54",
-          "statement": "Delta t > 0, m is real, a != 0, and 2^m - 1 != 0, so the displayed differences are nonzero.",
-          "explanation": "These conditions allow cancellation in the difference ratio and make both the quotient and its logarithm well-defined.",
+          "key": "order_positive_4_54",
+          "statement": "The truncation order is a positive integer: m > 0.",
+          "explanation": "Used to show 2^m ≥ 2, hence 2^m − 1 ≠ 0.",
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
           "leanRepresentation": "hm",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.54",
+          "equations": [
+            "4.54"
+          ]
+        },
+        {
+          "key": "time_step_nonzero_4_54",
+          "statement": "The time step is nonzero: Δt ≠ 0.",
+          "explanation": "Used so Δt^m ≠ 0 and the displayed differences are nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hdt",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "4.54",
+          "equations": [
+            "4.54"
+          ]
+        },
+        {
+          "key": "amplitude_nonzero_4_54",
+          "statement": "The leading-error coefficient is nonzero: a ≠ 0.",
+          "explanation": "Used so the numerator and denominator of the difference ratio are nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "ha",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.54",
           "equations": [
@@ -30802,7 +30830,9 @@
             "explanation": "The common coefficient, time-step power, and factor (2^m - 1) cancel, leaving 2^m.",
             "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_separation_4_54"
+              "order_positive_4_54",
+              "time_step_nonzero_4_54",
+              "amplitude_nonzero_4_54"
             ],
             "definitionsUsed": [],
             "sourceRefs": [

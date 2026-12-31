@@ -36,6 +36,8 @@ const zh = {
   "Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.": "本结论所依赖的前提方程及其 Lean 状态;结论行说明该方程是否可由基底推出。",
   "No premise equations were recorded for this derivation.": "该推导未记录前提方程。",
   "Downgraded: relies on explicitly declared approximation/discretization assumptions.": "降级:依赖显式声明的近似/离散化假设。",
+  "Required hypotheses (data-range restrictions)": "必要假设（含数据范围限制）",
+  "The verdict is conditional on these hypotheses; without them the Lean theorem cannot be applied.": "该结论以上述假设为前提；不满足这些假设时，Lean 定理不能应用。",
   "Derivable from the base — Lean kernel verified.": "可由基底推出——Lean 内核已验证。",
   "Complete derivation from the base": "从基底开始的完全推导",
   "Every step from the base premises to this equation, in dependency order; each step is a Lean theorem with its latest verification result.": "从基底前提到该公式的每一步，按依赖顺序排列；每一步都是一个 Lean 定理（附最新验证结果）。",
