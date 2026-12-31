@@ -29412,7 +29412,7 @@
           "explicitInSource": true,
           "kind": "source-premise",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.47",
           "equations": [
@@ -29426,7 +29426,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.47",
           "equations": [
@@ -29440,7 +29440,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.47",
           "equations": [
@@ -29511,15 +29511,16 @@
       "lean": {
         "theoremName": "inertial_error_first_order_estimate_4_47",
         "imports": [],
-        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd04_eq47 (eu : ℝ → ℝ) (f utildeNorm : ℝ) : Prop :=\n  (fun dt : ℝ => eu dt) =O[𝓝 0] (fun dt : ℝ => dt) ∧\n    (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt)",
-        "declarationCode": "theorem inertial_error_first_order_estimate_4_47 (eu : ℝ → ℝ) (f utildeNorm : ℝ) :\n    gfd04_eq47 eu f utildeNorm ↔\n      (fun dt : ℝ => eu dt) =O[𝓝 0] (fun dt : ℝ => dt) ∧\n        (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt) := by\n  rfl",
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n",
+        "declarationCode": "theorem inertial_error_first_order_estimate_4_47\n    (eu : ℝ → ℝ) (f utildeNorm : ℝ)\n    (h : (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt)) :\n    (fun dt : ℝ => eu dt) =O[𝓝 0] (fun dt : ℝ => dt) ∧\n      (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt) := by\n  constructor\n  · have h1 : (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =O[𝓝 0] (fun dt : ℝ => dt) :=\n      h.isBigO\n    have h2 : (fun dt : ℝ => f * dt / 2 * utildeNorm) =O[𝓝 0] (fun dt : ℝ => dt) := by\n      have h0 := Asymptotics.isBigO_const_mul_self (f * utildeNorm / 2) (fun dt : ℝ => dt) (𝓝 0)\n      convert h0 using 1\n      ext dt\n      ring\n    have hsum := h1.add h2\n    convert hsum using 1\n    ext dt\n    ring\n  · exact h",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "eu",
           "f",
-          "utildeNorm"
+          "utildeNorm",
+          "h"
         ],
         "expectedPatterns": [
           {

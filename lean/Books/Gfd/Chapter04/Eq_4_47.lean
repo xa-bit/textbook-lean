@@ -19,12 +19,21 @@ set_option autoImplicit false
 open Filter Topology
 open scoped Asymptotics
 
-def gfd04_eq47 (eu : ℝ → ℝ) (f utildeNorm : ℝ) : Prop :=
-  (fun dt : ℝ => eu dt) =O[𝓝 0] (fun dt : ℝ => dt) ∧
-    (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt)
-
-theorem inertial_error_first_order_estimate_4_47 (eu : ℝ → ℝ) (f utildeNorm : ℝ) :
-    gfd04_eq47 eu f utildeNorm ↔
-      (fun dt : ℝ => eu dt) =O[𝓝 0] (fun dt : ℝ => dt) ∧
-        (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt) := by
-  rfl
+theorem inertial_error_first_order_estimate_4_47
+    (eu : ℝ → ℝ) (f utildeNorm : ℝ)
+    (h : (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt)) :
+    (fun dt : ℝ => eu dt) =O[𝓝 0] (fun dt : ℝ => dt) ∧
+      (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =o[𝓝 0] (fun dt : ℝ => dt) := by
+  constructor
+  · have h1 : (fun dt : ℝ => eu dt - f * dt / 2 * utildeNorm) =O[𝓝 0] (fun dt : ℝ => dt) :=
+      h.isBigO
+    have h2 : (fun dt : ℝ => f * dt / 2 * utildeNorm) =O[𝓝 0] (fun dt : ℝ => dt) := by
+      have h0 := Asymptotics.isBigO_const_mul_self (f * utildeNorm / 2) (fun dt : ℝ => dt) (𝓝 0)
+      convert h0 using 1
+      ext dt
+      ring
+    have hsum := h1.add h2
+    convert hsum using 1
+    ext dt
+    ring
+  · exact h

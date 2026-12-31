@@ -953,3 +953,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.46: replaced the propositional wrapper with `noncomputable def discretization_error (u : ℝ) (uN : ℝ → ℝ) (s : ℝ) : ℝ := uN s - u` and a definitional theorem `discretization_error u uN s = uN s - u` (rfl). The error is now a function of the step size s.
 - 4.48: imports 4.46 and its theorem statement is `gfd04_eq48 u uN a m ↔ ∀ s, discretization_error u uN s = a * s^m`; the gfd04_eq48 definition (∀ s, uN s - u = a*s^m) is unchanged so all 4.49–4.54 proofs still elaborate. expectedParameters for 4.46 are now u/uN/s and assumption leanRepresentation is discretization_error; 4.48's ansatz assumption points at gfd04_eq48.
 - run+resume: 360 kernel-verified (4.46, 4.48, 4.49 all verified).
+
+
+## 56. 4.47 asymptotic error estimate derived from little-o remainder
+
+- Takes the little-o remainder `h : (fun dt => eu dt - f*dt/2*utildeNorm) =o[𝓝 0] (fun dt => dt)` as hypothesis and proves the conjunction (big-O of the error, little-o remainder).
+- Proof: h.isBigO gives big-O of the remainder; `Asymptotics.isBigO_const_mul_self` gives big-O of the linear term; `h1.add h2` and a ring rewrite give the big-O of eu.
+- Old gfd04_eq47 definitional wrapper removed; expectedParameters now eu/f/utildeNorm/h and assumption leanRepresentation h. run+resume: 360 kernel-verified.
