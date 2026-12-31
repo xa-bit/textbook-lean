@@ -791,3 +791,8 @@ Ten chapter-3 nodes are kernel-verified (five also pass semantic review): the fu
 ## 36. Chapter-3 thermodynamics and transport batch (eq013, eq014, 3.11–3.18)
 
 Ten more chapter-3 nodes are kernel-verified (five also pass semantic review): the Laplacian definition ∇²=∂²x+∂²y+∂²z (eq013), the work term W=p d𝔳/dt (eq014), the thermodynamic temperature equation (3.11) in both displayed forms, its divergence form (3.12), potential temperature θ=T(ρ0/ρ)^{R/C_v} (3.13) and the three-line potential-temperature equation (3.14), the adiabatic condition dθ/dt=0 (3.15), salinity and moisture diffusion (3.16, 3.17), and the density perturbation with an explicit smallness parameter ε (3.18: ρ=ρ0+ρ′ ∧ 0<ε<1 ∧ |ρ′|≤ερ0). All definitional predicates. Chapter 3 is 32/48; progressive total 186; 305 nodes / 272 kernel-verified with the default workspace.
+
+
+## 37. Chapter-3 stress tensor, Boussinesq continuity and transport forms (eq023, eq025, eq026, 3.20, eq032, 3.25–3.29)
+
+Ten more chapter-3 nodes are kernel-verified (five also pass semantic review): the expanded Boussinesq continuity equation (eq023), the viscous stress components τ^{xx},τ^{xy},τ^{xz} (eq025), τ^{yy},τ^{yz} (eq026) and τ^{zz} (3.20), the reduced heat equation ρC_v dT/dt=k_T∇²T (eq032), thermal diffusivity (3.25), density diffusion (3.26), the advection–diffusion equation (3.27), its conservative flux form (3.28) and the divergence-theorem balance (3.29) with scalar integral values. All definitional predicates. Chapter 3 is 42/48; progressive total 196; 315 nodes / 278 kernel-verified with the default workspace. Six chapter-3 nodes remain: 3.30, eq044, 3.36, 3.37, eq047, 3.38.
