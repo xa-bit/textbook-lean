@@ -248,11 +248,11 @@ export function EquationPage() {
           title={t("Derivation base")}
           subtitle={t("Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.")}
         >
-          {(data.derivation.sourceEquations?.length ?? 0) === 0 ? (
+          {(data.derivation?.sourceEquations?.length ?? 0) === 0 ? (
             <Empty>{t("No premise equations were recorded for this derivation.")}</Empty>
           ) : (
             <div className="base-premise-list">
-              {data.derivation.sourceEquations!.map((premise) => (
+              {data.derivation!.sourceEquations!.map((premise) => (
                 <div className="base-premise" key={premise.id}>
                   <Link to={`/equations/${premise.id}`} className="base-premise-link">
                     {premise.equationNumber ? `(${premise.equationNumber})` : premise.id}

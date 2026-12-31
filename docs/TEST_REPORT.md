@@ -806,3 +806,12 @@ Six more chapter-3 nodes are kernel-verified (two also pass semantic review): th
 ## 39. Chapter-15 traceability chain: five missing chain nodes formalized, chain now 85/85
 
 Five chapter-15 chain gaps in the default workspace were formalized (all kernel-verified): (15.20) ΔPE = PE_i−PE_f = ¼ g′H²R and (15.21) ΔKE = KE_f−KE_i = (1/12) g′H²R (definitional predicates over the energy quantities), (15.25) the variational stationarity δF=0 for any variation of h,u,v,λ as an abstract variation-functional predicate gfd15_eq25, and (15.49)/(15.51) the uniform grid-variation statements |f_{i+1}−f_i|∼C and |∂f/∂ξ|∼C encoded through a same-order relation gfd15_same_order (∃k>0, value = k·C). After re-running `npm run gfd:chain15`, the chapter-15 reasoning chain is **85/85 Lean kernel-verified** (summary leanVerified=85, zero unverified steps). Default workspace: 232 equations, 124 kernel-verified declarations (all formalized ones). Ledger: 326 nodes / 287 kernel-verified. README chain text updated to 85/85 and the five filled nodes named.
+
+
+## 40. Fix EquationPage crash for equations without a derivation record (book-page chapter-3 "打不开")
+
+Symptom reproduced via CDP on /books/book_gfd_ce60786f: clicking (3.1) navigated to /equations/book_gfd_ce60786f-ch03-eq001 and rendered a blank page with console exception `TypeError: Cannot read properties of null (reading 'sourceEquations')`.
+
+Root cause: `web/src/pages/EquationPage.tsx` "Derivation base" card read `data.derivation.sourceEquations` without guarding `derivation`. The API returns `derivation: null` for equations with no derivation record (108 of the 232 equations in the served default workspace, i.e. every extracted-only equation). Fix: optional-chain `data.derivation?.sourceEquations?.length ?? 0` and assert inside the non-empty branch (`data.derivation!.sourceEquations!`). Rebuilt with `npm run build`, restarted the 4317 server, re-ran the CDP click-through: (3.1) page renders with no console exceptions.
+
+Display note (not a bug): the chapter-3 section list on the book page says "不在所选范围" for 3.2, 3.4–3.9 because the 4317 server reads the default `./workspace` built from examples/gfd-combined-selection.json (sections 2.1,2.3,2.5,3.1,3.3 + chapters 15–16). Its 5 chapter-3 equations are extracted-only (kernelVerified 0, coverage ledger says notFormalized). The full 48/48 chapter-3 coverage is in the separate workspace-prog DB (not served by 4317).
