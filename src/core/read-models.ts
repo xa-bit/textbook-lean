@@ -988,6 +988,12 @@ export function getBookDetail(db: TextbookDb, bookId: string) {
     title: String(row.title),
     ordinal: Number(row.ordinal),
   }));
+  const sectionEquationCounts = new Map<string, number>(
+    db.all<Record<string, unknown>>(
+      `SELECT section_id, COUNT(*) AS count FROM equations WHERE book_id = ? GROUP BY section_id`,
+      bookId,
+    ).map((row) => [String(row.section_id), Number(row.count)]),
+  );
   const sections = db.all<Record<string, unknown>>(
     `SELECT * FROM sections WHERE book_id = ? ORDER BY line_start`,
     bookId,
@@ -1000,6 +1006,7 @@ export function getBookDetail(db: TextbookDb, bookId: string) {
     lineStart: Number(row.line_start),
     lineEnd: Number(row.line_end),
     selected: Boolean(row.selected),
+    equationCount: sectionEquationCounts.get(String(row.id)) ?? 0,
   }));
   const coverage = db.all<Record<string, unknown>>(
     `SELECT * FROM coverage_ledger WHERE book_id = ? ORDER BY selected_section IS NULL, selected_section`,
@@ -1024,8 +1031,26 @@ export function getBookDetail(db: TextbookDb, bookId: string) {
     `SELECT * FROM workflow_tasks WHERE book_id = ? ORDER BY id`,
     bookId,
   ).map(mapTaskRow);
+  const chapterStats = new Map<string, {
+    sections: number;
+    totalEquations: number;
+    kernelVerified: number;
+    semanticReviewed: number;
+    notFormalized: number;
+  }>();
+  for (const chapter of chapters) {
+    const chapterCoverage = coverage.filter((row) => row.chapterId === chapter.id && row.selectedSection !== null);
+    chapterStats.set(chapter.id, {
+      sections: sections.filter((section) => section.chapterId === chapter.id).length,
+      totalEquations: chapterCoverage.reduce((sum, row) => sum + row.totalEquations, 0),
+      kernelVerified: chapterCoverage.reduce((sum, row) => sum + row.kernelVerified, 0),
+      semanticReviewed: chapterCoverage.reduce((sum, row) => sum + row.semanticReviewed, 0),
+      notFormalized: chapterCoverage.reduce((sum, row) => sum + row.notFormalized, 0),
+    });
+  }
   const sectionsByChapter = chapters.map((chapter) => ({
     ...chapter,
+    stats: chapterStats.get(chapter.id)!,
     sections: sections.filter((section) => section.chapterId === chapter.id),
   }));
   const events = db.all<Record<string, unknown>>(

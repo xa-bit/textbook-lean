@@ -815,3 +815,14 @@ Symptom reproduced via CDP on /books/book_gfd_ce60786f: clicking (3.1) navigated
 Root cause: `web/src/pages/EquationPage.tsx` "Derivation base" card read `data.derivation.sourceEquations` without guarding `derivation`. The API returns `derivation: null` for equations with no derivation record (108 of the 232 equations in the served default workspace, i.e. every extracted-only equation). Fix: optional-chain `data.derivation?.sourceEquations?.length ?? 0` and assert inside the non-empty branch (`data.derivation!.sourceEquations!`). Rebuilt with `npm run build`, restarted the 4317 server, re-ran the CDP click-through: (3.1) page renders with no console exceptions.
 
 Display note (not a bug): the chapter-3 section list on the book page says "不在所选范围" for 3.2, 3.4–3.9 because the 4317 server reads the default `./workspace` built from examples/gfd-combined-selection.json (sections 2.1,2.3,2.5,3.1,3.3 + chapters 15–16). Its 5 chapter-3 equations are extracted-only (kernelVerified 0, coverage ledger says notFormalized). The full 48/48 chapter-3 coverage is in the separate workspace-prog DB (not served by 4317).
+
+
+## 41. Book page: clean title, per-chapter stats, all-section placeholder selection
+
+Three changes following user feedback:
+
+1. The book title is now the plain source title (`Introduction to Geophysical Fluid Dynamics`); the “— selected sections from chapters 2/3 plus whole chapters 15–16” suffix was removed from `books.title` in both workspaces and from all `examples/gfd-*-selection.json` files.
+2. The default workspace selection is no longer a fixed list (sections 2.1/2.3/2.5/3.1/3.3 + chapters 15–16). `books.selection_json` is NULL and all 159 sections have `selected=1`: every chapter/section is an in-scope placeholder, and the coverage ledger was rebuilt for all 159 sections + book row (160 rows). The coverage book row is no longer partial. A section with 0 equations is shown as “空白占位” (placeholder) instead of “不在所选范围”; once equations/specs are generated it appears automatically through the same query.
+3. `getBookDetail` now returns `equationCount` per section and per-chapter `stats` (sections, totalEquations, kernelVerified, semanticReviewed, notFormalized); the Book page shows a per-chapter aggregate line (e.g. “9 小节 · 5 公式 · 0 内核已验证 · 5 未形式化”) and section state “已抽取 · N” or “空白占位”. Added i18n keys, and fixed a missing `Not yet formalized.` key that made `npm run typecheck` fail. `npm run typecheck` and `npm run build` pass; CDP check of /books/book_gfd_ce60786f shows the clean title, 22 chapter aggregates and placeholder sections without exceptions.
+
+Note: chapters 1–3 full coverage (177/177) remains in the separate workspace-prog DB; the default workspace still has only the equations it had extracted before (232 formulas, 124 kernel-verified). The placeholder selection makes the page open to all chapters, but the ch1–3 progressive generation is not joined into the default workspace.

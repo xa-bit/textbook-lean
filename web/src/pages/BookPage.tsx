@@ -6,7 +6,8 @@ import { useI18n } from "../i18n";
 interface BookDetail extends BookSummary {
   chapters: Array<{
     id: string; number: string; title: string; ordinal: number;
-    sections: Array<{ id: string; number: string; title: string; selected: boolean; lineStart: number; lineEnd: number }>;
+    stats: { sections: number; totalEquations: number; kernelVerified: number; semanticReviewed: number; notFormalized: number };
+    sections: Array<{ id: string; number: string; title: string; selected: boolean; lineStart: number; lineEnd: number; equationCount: number }>;
   }>;
   coverage: Array<{
     id: string; selectedSection: string | null; totalEquations: number; extractedEquations: number;
@@ -45,9 +46,11 @@ export function BookPage() {
           <dt>{t("Coverage flag")}</dt><dd>{coverageBook?.partialCoverage || data.selection ? <Badge value="partial selected coverage" tone="warn" /> : <Badge value="all sections selected" />}</dd>
           <dt>{t("Formalization fixtures")}</dt><dd>{data.formalizationsPath ? <code>{data.formalizationsPath}</code> : t("No curated fixture file recorded")}</dd>
         </dl>
-        <div className="notice">
-          {t("Partial selections are intentional test scopes. Unselected sections are catalogued structurally but not extracted, and the coverage ledger says so.")}
-        </div>
+        {data.selection && (
+          <div className="notice">
+            {t("Partial selections are intentional test scopes. Unselected sections are catalogued structurally but not extracted, and the coverage ledger says so.")}
+          </div>
+        )}
       </Card>
 
       <Card title={t("Chapters and sections")} subtitle={t("Section links open the equation browser filtered to that section.")}>
@@ -62,6 +65,16 @@ export function BookPage() {
                     <Link to={`/equations?chapterId=${chapter.id}`}>{t("Browse equations")}</Link>
                   </div>
                 </div>
+                <div className="chapter-stats muted small-note">
+                  {chapter.stats.totalEquations === 0
+                    ? t("Placeholder — no equations generated yet ({{sections}} sections).", { sections: chapter.stats.sections })
+                    : t("{{sections}} sections · {{equations}} equations · {{kv}} kernel-verified · {{nf}} not formalized", {
+                      sections: chapter.stats.sections,
+                      equations: chapter.stats.totalEquations,
+                      kv: chapter.stats.kernelVerified,
+                      nf: chapter.stats.notFormalized,
+                    })}
+                </div>
                 {chapter.sections.length === 0 ? <div className="muted">{t("No numbered sections.")}</div> : (
                   <div className="section-grid">
                     {chapter.sections.map((section) => (
@@ -72,7 +85,11 @@ export function BookPage() {
                       >
                         <span className="section-num">{section.number}</span>
                         <span className="section-title">{section.title}</span>
-                        <span className="section-state">{section.selected ? t("extracted") : t("not in selected scope")}</span>
+                        <span className="section-state">
+                          {section.equationCount > 0
+                            ? `${t("extracted")} · ${section.equationCount}`
+                            : section.selected ? t("placeholder") : t("not in selected scope")}
+                        </span>
                       </Link>
                     ))}
                   </div>
