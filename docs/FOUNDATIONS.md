@@ -343,7 +343,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.17) | `moisture_diffusion_definition_3_17` | kernel+语义通过(语义通过) | (3.17) |
 | (3.18) | `density_perturbation_definition_3_18` | kernel-verified(语义:需修改) | (3.18) |
 | (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19), (3.1) |
-| (3.2) | `x_momentum_definition_3_2` | kernel+语义通过(语义通过) | (3.2) |
+| (3.2) | `x_momentum_definition_3_2` | kernel+语义通过(语义通过) | (3.2), (2.20a) |
 | (3.20) | `stress_tensor_zz_definition_3_20` | kernel+语义通过(语义通过) | (3.20) |
 | (3.21) | `x_momentum_primitive_definition_3_21` | kernel+语义通过(语义通过) | (3.21) |
 | (3.22) | `y_momentum_primitive_definition_3_22` | kernel+语义通过(语义通过) | (3.22) |
@@ -371,7 +371,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.8) | `moist_ideal_gas_definition_3_8` | kernel-verified(语义:需修改) | (3.8) |
 | (3.9) | `specific_humidity_definition_3_9` | kernel-verified(语义:需修改) | (3.9) |
 
-### 第 4 章(渐进工作区(第 1–6 章),6 个节点)
+### 第 4 章(渐进工作区(第 1–6 章),60 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -381,6 +381,60 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (4.24) | `rossby_number_definition_4_24` | kernel+语义通过(语义通过) | (4.24) |
 | (4.25) | `ekman_number_definition_4_25` | kernel+语义通过(语义通过) | (4.25) |
 | (4.26) | `reynolds_from_rossby_ekman_4_26` | kernel+语义通过(语义通过) | (4.26) |
+| (4.1) | `reynolds_decomposition_definition_4_1` | 未形式化 | (4.1) |
+| (4.2) | `reynolds_average_product_identity_4_2` | 未形式化 | (4.2) |
+| (4.3) | `reynolds_averaged_x_momentum_4_3` | 未形式化 | (4.3) |
+| (4.4) | `reynolds_averaged_x_momentum_expanded_4_4` | 未形式化 | (4.4) |
+| (4.5) | `reynolds_averaged_y_momentum_4_5` | 未形式化 | (4.5) |
+| (4.6) | `reynolds_averaged_z_momentum_4_6` | 未形式化 | (4.6) |
+| (4.7a) | `eddy_viscosity_x_momentum_4_7a` | 未形式化 | (4.7a) |
+| (4.7b) | `eddy_viscosity_y_momentum_4_7b` | 未形式化 | (4.7b) |
+| (4.7c) | `eddy_viscosity_z_momentum_4_7c` | 未形式化 | (4.7c) |
+| (4.8) | `density_budget_rhs_4_8` | 未形式化 | (4.8) |
+| (4.9) | `incompressible_continuity_4_9` | 未形式化 | (4.9) |
+| (4.10) | `smagorinsky_eddy_coefficient_4_10` | 未形式化 | (4.10) |
+| (4.11) | `timescale_dominates_rotation_4_11` | 未形式化 | (4.11) |
+| (4.12) | `velocity_gradient_scale_rotation_4_12` | 未形式化 | (4.12) |
+| (4.13) | `shallow_aspect_ratio_4_13` | 未形式化 | (4.13) |
+| (4.14) | `vertical_velocity_scale_4_14` | 未形式化 | (4.14) |
+| (4.15) | `vertical_velocity_much_smaller_4_15` | 未形式化 | (4.15) |
+| (4.16) | `pressure_scale_from_geostrophy_4_16` | 未形式化 | (4.16) |
+| (4.17) | `horizontal_momentum_consistency_4_17` | 未形式化 | (4.17) |
+| (4.18) | `vertical_momentum_consistency_4_18` | 未形式化 | (4.18) |
+| (4.21c) | `recapitulated_momentum_equations_4_21c` | 未形式化 | (4.21c) |
+| (4.21d) | `recapitulated_continuity_4_21d` | 未形式化 | (4.21d) |
+| (4.21e) | `recapitulated_density_equation_4_21e` | 未形式化 | (4.21e) |
+| (4.22a) | `x_momentum_flux_rhs_4_22a` | 未形式化 | (4.22a) |
+| (4.22b) | `y_momentum_flux_rhs_4_22b` | 未形式化 | (4.22b) |
+| (4.22c) | `density_flux_rhs_4_22c` | 未形式化 | (4.22c) |
+| (4.27) | `richardson_number_definition_4_27` | 未形式化 | (4.27) |
+| (4.28) | `bottom_kinematic_condition_4_28` | 未形式化 | (4.28) |
+| (4.29) | `bottom_material_condition_4_29` | 未形式化 | (4.29) |
+| (4.30) | `free_surface_material_condition_4_30` | 未形式化 | (4.30) |
+| (4.31) | `free_surface_kinematic_condition_4_31` | 未形式化 | (4.31) |
+| (4.32) | `air_sea_pressure_continuity_4_32` | 未形式化 | (4.32) |
+| (4.33) | `sea_surface_pressure_elevation_4_33` | 未形式化 | (4.33) |
+| (4.34) | `surface_wind_stress_boundary_4_34` | 未形式化 | (4.34) |
+| (4.35) | `bulk_wind_stress_drag_4_35` | 未形式化 | (4.35) |
+| (4.36) | `surface_heat_flux_boundary_4_36` | 未形式化 | (4.36) |
+| (4.37) | `density_temperature_salinity_flux_relation_4_37` | 未形式化 | (4.37) |
+| (4.38) | `boundary_point_temperature_4_38` | 未形式化 | (4.38) |
+| (4.39) | `boundary_derivative_approximation_4_39` | 未形式化 | (4.39) |
+| (4.40) | `boundary_flux_gradient_relation_4_40` | 未形式化 | (4.40) |
+| (4.41) | `boundary_half_point_average_4_41` | 未形式化 | (4.41) |
+| (4.42) | `boundary_heat_flux_balance_4_42` | 未形式化 | (4.42) |
+| (4.43) | `solved_boundary_node_temperature_4_43` | 未形式化 | (4.43) |
+| (4.44) | `interior_derivative_approximation_4_44` | 未形式化 | (4.44) |
+| (4.45) | `fourth_order_derivative_stencil_4_45` | 未形式化 | (4.45) |
+| (4.46) | `discretization_error_definition_4_46` | 未形式化 | (4.46) |
+| (4.47) | `inertial_error_first_order_estimate_4_47` | 未形式化 | (4.47) |
+| (4.48) | `leading_error_ansatz_4_48` | 未形式化 | (4.48) |
+| (4.49) | `two_step_error_differences_4_49` | 未形式化 | (4.49) |
+| (4.50) | `error_coefficient_estimate_4_50` | 未形式化 | (4.50) |
+| (4.51) | `discretization_error_estimate_4_51` | 未形式化 | (4.51) |
+| (4.52) | `richardson_extrapolated_solution_4_52` | 未形式化 | (4.52) |
+| (4.53) | `richardson_extrapolation_remainder_4_53` | 未形式化 | (4.53) |
+| (4.54) | `convergence_order_estimate_4_54` | 未形式化 | (4.54) |
 
 ### 第 5 章(渐进工作区(第 1–6 章),12 个节点)
 
@@ -509,7 +563,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),39 个节点)
+### 第  章(渐进工作区(第 1–6 章),55 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -544,6 +598,22 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `heat_equation_definition_032` | unknown | — |
 | () | `finite_volume_balance_definition_044` | unknown | — |
 | () | `finite_volume_cell_updates_definition_047` | unknown | — |
+| () | `reynolds_stress_flux_terms_005` | unknown | — |
+| () | `density_budget_lhs_011` | unknown | — |
+| () | `aspect_ratio_scale_terms_018` | unknown | — |
+| () | `horizontal_momentum_scale_terms_021` | unknown | — |
+| () | `vertical_momentum_scale_terms_024` | unknown | — |
+| () | `vertical_pressure_scale_relation_025` | unknown | — |
+| () | `x_momentum_flux_lhs_032` | unknown | — |
+| () | `y_momentum_flux_lhs_034` | unknown | — |
+| () | `density_flux_lhs_036` | unknown | — |
+| () | `dimensionless_horizontal_ratios_038` | unknown | — |
+| () | `dimensionless_ratios_039` | unknown | — |
+| () | `pressure_buoyancy_scale_terms_044` | unknown | — |
+| () | `richardson_number_normalization_chain_045` | unknown | — |
+| () | `inertial_oscillation_error_equation_u_066` | unknown | — |
+| () | `inertial_oscillation_error_equation_v_067` | unknown | — |
+| () | `error_coefficient_negative_076` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -579,6 +649,14 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.7) | (3.7) |
 | (3.8) | (3.8) |
 | (3.9) | (3.9) |
+| (4.1) | (4.1) |
+| (4.2) | (4.2) |
+| (4.3) | (4.3) |
+| (4.4) | (4.4) |
+| (4.5) | (4.5) |
+| (4.6) | (4.6) |
+| (4.8) | (4.8) |
+| (4.9) | (4.9) |
 | (5.7) | (5.7) |
 | (1.10) | (1.10) |
 | (1.11) | (1.11) |
@@ -689,12 +767,52 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.36) | (3.36) |
 | (3.37) | (3.37) |
 | (3.38) | (3.38) |
+| (4.10) | (4.10) |
+| (4.11) | (4.11) |
+| (4.12) | (4.12) |
+| (4.13) | (4.13) |
+| (4.14) | (4.14) |
+| (4.15) | (4.15) |
+| (4.16) | (4.16) |
+| (4.17) | (4.17) |
+| (4.18) | (4.18) |
 | (4.19) | (4.19) |
 | (4.20) | (4.20) |
 | (4.23) | (4.23) |
 | (4.24) | (4.24) |
 | (4.25) | (4.25) |
 | (4.26) | (4.26) |
+| (4.27) | (4.27) |
+| (4.28) | (4.28) |
+| (4.29) | (4.29) |
+| (4.30) | (4.30) |
+| (4.31) | (4.31) |
+| (4.32) | (4.32) |
+| (4.33) | (4.33) |
+| (4.34) | (4.34) |
+| (4.35) | (4.35) |
+| (4.36) | (4.36) |
+| (4.37) | (4.37) |
+| (4.38) | (4.38) |
+| (4.39) | (4.39) |
+| (4.40) | (4.40) |
+| (4.41) | (4.41) |
+| (4.42) | (4.42) |
+| (4.43) | (4.43) |
+| (4.44) | (4.44) |
+| (4.45) | (4.45) |
+| (4.46) | (4.46) |
+| (4.47) | (4.47) |
+| (4.48) | (4.48) |
+| (4.49) | (4.49) |
+| (4.50) | (4.50) |
+| (4.51) | (4.51) |
+| (4.52) | (4.52) |
+| (4.53) | (4.53) |
+| (4.54) | (4.54) |
+| (4.7a) | (4.7a) |
+| (4.7b) | (4.7b) |
+| (4.7c) | (4.7c) |
 | (5.14) | (5.14) |
 | (5.16) | (5.19) |
 | (5.18) | (5.19) |
@@ -792,7 +910,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.13b) | (2.13b), (2.13b), (2.14) |
 | (2.17a) | (2.17a) |
 | (2.17b) | (2.17b) |
-| (2.20a) | (2.20a), (2.20a) |
+| (2.20a) | (2.20a), (3.2), (2.20a) |
 | (2.20b) | (2.20b), (2.20b) |
 | (2.20c) | (2.20c), (2.20c) |
 | (2.23a) | (2.23a), (2.23a) |
@@ -815,6 +933,12 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.52b) | (2.52b) |
 | (2.52c) | (2.52c) |
 | (2.52d) | (2.52d) |
+| (4.21c) | (4.21c) |
+| (4.21d) | (4.21d) |
+| (4.21e) | (4.21e) |
+| (4.22a) | (4.22a) |
+| (4.22b) | (4.22b) |
+| (4.22c) | (4.22c) |
 | (5.13a) | (5.13a) |
 | (15.30a) | (15.30a) |
 | (15.30b) | (15.30b), (15.39), (15.47) |
