@@ -997,3 +997,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Kept the gfd04_eq12 predicate def and imported 4.11 (gfd04_eq11).
 - With hU,hL,hO > 0, h11 : 1/Omega ≤ T, and hT : T = L/U: multiply h11 by U, use (L/U)U=L, multiply by Omega>0 to get U ≤ Omega*L, then divide by L>0 via div_le_iff₀ to obtain U/L ≤ Omega.
 - expectedParameters updated (U,L,T,Omega,hU,hL,hO,h11,hT); assumptions hT/hU. run+resume: 360 kernel-verified.
+
+
+## 62. 4.19 hydrostatic Boussinesq balance derived from the 4.7c vertical momentum equation
+
+- 4.19 now imports 4.7c (gfd04_eq7c) and takes h7c, plus hsmall : (wt+uwx+vwy+wwz−fstar*u=0) and hvisc : ax+ay+az=0 (neglected vertical acceleration/advection/Coriolis and viscous terms). With hsmall substituted into h7c, linarith [h7, hvisc] gives gfd04_eq19.
+- Kept the gfd04_eq19 predicate def. Removed the now-unused extra lemma hydrostatic_balance_from_4_19 from the fixture (nothing referenced it). Updated 4.20's proof to use the gfd04_eq19 definitional content directly instead of the old 4.19 equivalence theorem.
+- expectedParameters and assumption leanRepresentation updated (h7c/hsmall/hvisc/fstar/rho0). run+resume: 360 kernel-verified.

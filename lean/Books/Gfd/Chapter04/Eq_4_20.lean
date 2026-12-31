@@ -22,7 +22,7 @@ theorem pure_hydrostatic_definition_4_20
     (pz rho g rho0 : ℝ) (hrho0 : rho0 ≠ 0)
     (h19 : gfd04_eq19 pz rho g rho0) (hrho : rho = 0) :
     0 = -(1 / rho0) * pz := by
-  have h := (hydrostatic_boussinesq_definition_4_19 pz rho g rho0 hrho0).mp h19
+  have h : 0 = -(1 / rho0) * pz - g * rho / rho0 := h19
   rw [hrho] at h
   field_simp [hrho0] at h ⊢
   linarith

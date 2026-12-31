@@ -9957,7 +9957,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": "hrho0",
+          "leanRepresentation": "rho0",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.19",
           "equations": [
@@ -9971,7 +9971,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hsmall",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.19",
           "equations": [
@@ -9985,7 +9985,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "fstar",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.19",
           "equations": [
@@ -9999,7 +9999,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "rho0",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.19",
           "equations": [
@@ -10013,7 +10013,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hsmall",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.19",
           "equations": [
@@ -10180,9 +10180,11 @@
       },
       "lean": {
         "theoremName": "hydrostatic_boussinesq_definition_4_19",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq19 (pz rho g rho0 : ℝ) : Prop :=\n  0 = -(1 / rho0) * pz - g * rho / rho0",
-        "declarationCode": "theorem hydrostatic_boussinesq_definition_4_19 (pz rho g rho0 : ℝ) (hrho0 : rho0 ≠ 0) :\n    gfd04_eq19 pz rho g rho0 ↔ 0 = -(1 / rho0) * pz - g * rho / rho0 := by\n  have _ := hrho0\n  rfl\n\ntheorem hydrostatic_balance_from_4_19 (rho0 rho g pz : ℝ) (hrho0 : rho0 ≠ 0)\n    (h19 : 0 = -(1 / rho0) * pz - g * rho / rho0) :\n    pz = -rho * g := by\n  field_simp [hrho0] at h19\n  linarith",
+        "imports": [
+          "4.7c"
+        ],
+        "definitionsCode": "def gfd04_eq19 (pz rho g rho0 : ℝ) : Prop :=\n  0 = -(1 / rho0) * pz - g * rho / rho0\n",
+        "declarationCode": "theorem hydrostatic_boussinesq_definition_4_19\n    (pz rho g rho0 wt uwx vwy wwz fstar u ax ay az : ℝ)\n    (h7c : gfd04_eq7c wt uwx vwy wwz fstar u pz g rho rho0 ax ay az)\n    (hsmall : wt + uwx + vwy + wwz - fstar * u = 0)\n    (hvisc : ax + ay + az = 0) :\n    gfd04_eq19 pz rho g rho0 := by\n  have h7 : wt + uwx + vwy + wwz - fstar * u =\n      -(1 / rho0) * pz - g * rho / rho0 + ax + ay + az := h7c\n  rw [hsmall] at h7\n  show 0 = -(1 / rho0) * pz - g * rho / rho0\n  linarith [h7, hvisc]",
         "additionalAssumptionKeys": [
           "nonzero_reference_density_4_19"
         ]
@@ -10193,7 +10195,18 @@
           "rho",
           "g",
           "rho0",
-          "hrho0"
+          "wt",
+          "uwx",
+          "vwy",
+          "wwz",
+          "fstar",
+          "u",
+          "ax",
+          "ay",
+          "az",
+          "h7c",
+          "hsmall",
+          "hvisc"
         ],
         "expectedPatterns": [
           {
@@ -10282,7 +10295,7 @@
           "4.19"
         ],
         "definitionsCode": "",
-        "declarationCode": "theorem pure_hydrostatic_definition_4_20\n    (pz rho g rho0 : ℝ) (hrho0 : rho0 ≠ 0)\n    (h19 : gfd04_eq19 pz rho g rho0) (hrho : rho = 0) :\n    0 = -(1 / rho0) * pz := by\n  have h := (hydrostatic_boussinesq_definition_4_19 pz rho g rho0 hrho0).mp h19\n  rw [hrho] at h\n  field_simp [hrho0] at h ⊢\n  linarith",
+        "declarationCode": "theorem pure_hydrostatic_definition_4_20\n    (pz rho g rho0 : ℝ) (hrho0 : rho0 ≠ 0)\n    (h19 : gfd04_eq19 pz rho g rho0) (hrho : rho = 0) :\n    0 = -(1 / rho0) * pz := by\n  have h : 0 = -(1 / rho0) * pz - g * rho / rho0 := h19\n  rw [hrho] at h\n  field_simp [hrho0] at h ⊢\n  linarith",
         "additionalAssumptionKeys": [
           "nonzero_reference_density_4_20"
         ]
