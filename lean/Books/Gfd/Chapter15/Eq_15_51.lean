@@ -16,10 +16,10 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd15_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
+def gfd15_same_order_51 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
 
-def gfd15_eq51 (df C : ℝ) : Prop := gfd15_same_order |df| C
+def gfd15_eq51 (df C : ℝ) : Prop := gfd15_same_order_51 |df| C
 
 theorem coordinate_gradient_uniformity_definition_15_51 (df C : ℝ) :
-    gfd15_eq51 df C ↔ gfd15_same_order |df| C := by
+    gfd15_eq51 df C ↔ gfd15_same_order_51 |df| C := by
   rfl

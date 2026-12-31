@@ -16,11 +16,11 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd15_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
+def gfd15_same_order_49 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
 
 def gfd15_eq49 (f : ℕ → ℝ) (C : ℝ) : Prop :=
-  ∀ i : ℕ, gfd15_same_order |f (i + 1) - f i| C
+  ∀ i : ℕ, gfd15_same_order_49 |f (i + 1) - f i| C
 
 theorem grid_variation_uniformity_definition_15_49 (f : ℕ → ℝ) (C : ℝ) :
-    gfd15_eq49 f C ↔ ∀ i : ℕ, gfd15_same_order |f (i + 1) - f i| C := by
+    gfd15_eq49 f C ↔ ∀ i : ℕ, gfd15_same_order_49 |f (i + 1) - f i| C := by
   rfl
