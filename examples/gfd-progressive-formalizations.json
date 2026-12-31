@@ -14770,7 +14770,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hU",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.4",
           "equations": [
@@ -14784,7 +14784,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hV",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.4",
           "equations": [
@@ -14798,7 +14798,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hW",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.4",
           "equations": [
@@ -14812,7 +14812,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h3",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.4",
           "equations": [
@@ -14888,28 +14888,37 @@
       },
       "lean": {
         "theoremName": "reynolds_averaged_x_momentum_expanded_4_4",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq4 (ubt uubarx uvbary uwbarz fstar wbar f vbar pbarx lapu upupx upvpy upwpz rho0 nu : ℝ) : Prop :=\n  ubt + uubarx + uvbary + uwbarz + fstar * wbar - f * vbar =\n    -(1 / rho0) * pbarx + nu * lapu - upupx - upvpy - upwpz",
-        "declarationCode": "theorem reynolds_averaged_x_momentum_expanded_4_4 (ubt uubarx uvbary uwbarz fstar wbar f vbar pbarx lapu upupx upvpy upwpz rho0 nu : ℝ) :\n    gfd04_eq4 ubt uubarx uvbary uwbarz fstar wbar f vbar pbarx lapu upupx upvpy upwpz rho0 nu ↔\n      ubt + uubarx + uvbary + uwbarz + fstar * wbar - f * vbar =\n        -(1 / rho0) * pbarx + nu * lapu - upupx - upvpy - upwpz := by\n  rfl",
+        "imports": [
+          "4.3"
+        ],
+        "definitionsCode": "def gfd04_eq4 (ubt uubarx uvbary uwbarz fstar wbar f vbar pbarx lapu upupx upvpy upwpz rho0 nu : ℝ) : Prop :=\n  ubt + uubarx + uvbary + uwbarz + fstar * wbar - f * vbar =\n    -(1 / rho0) * pbarx + nu * lapu - upupx - upvpy - upwpz\n",
+        "declarationCode": "theorem reynolds_averaged_x_momentum_expanded_4_4\n    (ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu\n     uubarx uvbary uwbarz upupx upvpy upwpz : ℝ)\n    (h3 : gfd04_eq3 ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu)\n    (hU : uux = uubarx + upupx)\n    (hV : vuy = uvbary + upvpy)\n    (hW : wuz = uwbarz + upwpz) :\n    gfd04_eq4 ubt uubarx uvbary uwbarz fstar wbar f vbar pbarx lapu upupx upvpy upwpz rho0 nu := by\n  have h3' : ubt + uux + vuy + wuz + fstar * wbar - f * vbar =\n      -(1 / rho0) * pbarx + nu * lapu := h3\n  show ubt + uubarx + uvbary + uwbarz + fstar * wbar - f * vbar =\n      -(1 / rho0) * pbarx + nu * lapu - upupx - upvpy - upwpz\n  linarith [h3', hU, hV, hW]",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "ubt",
-          "uubarx",
-          "uvbary",
-          "uwbarz",
+          "uux",
+          "vuy",
+          "wuz",
           "fstar",
           "wbar",
           "f",
           "vbar",
           "pbarx",
           "lapu",
+          "rho0",
+          "nu",
+          "uubarx",
+          "uvbary",
+          "uwbarz",
           "upupx",
           "upvpy",
           "upwpz",
-          "rho0",
-          "nu"
+          "h3",
+          "hU",
+          "hV",
+          "hW"
         ],
         "expectedPatterns": [
           {

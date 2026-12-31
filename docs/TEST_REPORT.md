@@ -1032,3 +1032,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 
 - After 4.32 changed from an equivalence to a derivation theorem, 4.33's proof still called `(air_sea_pressure_continuity_4_32 ...).mp hsurf`, so the whole-book lake build failed on Eq_4_33 although per-equation compile/list had reported 360 verified.
 - Fixed 4.33: `have hs : patm = p eta := hsurf` (gfd04_eq32 is definitionally patm = p eta). Re-ran ingest+compile+resume (360 kernel-verified) and the full `lake build` now succeeds (19171 jobs).
+
+
+## 66. 4.4 expanded Reynolds-averaged x-momentum equation derived from 4.3
+
+- 4.4 imports 4.3 (gfd04_eq3) and takes the three fluctuation-product splittings as hypotheses: uux = uubarx + upupx, vuy = uvbary + upvpy, wuz = uwbarz + upwpz (the Reynolds-average product identity 4.2 gives these).
+- From h3 and the three equalities, linarith derives the 4.4 form: RHS gets −upupx − upvpy − upwpz.
+- Kept gfd04_eq4 def; expectedParameters updated to the expanded signature + h3/hU/hV/hW; assumption leanRepresentation maps to those tokens.
+- run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
