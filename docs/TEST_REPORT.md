@@ -885,3 +885,14 @@ UI fixes from the same message:
 - In the Lean formalization pane the "Lean verification passed, but no curated comparison summary has been recorded." placeholder is gone (verified equations show only the kernel-verified badge).
 - The Natural-language exposition section now shows the latest semantic review's change requests when semanticStatus = changes_requested (heading "语义审核对本栏内容提出了修改") so the requested changes are visible inside that section.
 - Verified via headless Chrome on 4.50; `npm run typecheck`, `npm run build`, `npm test`, `lake build` (19171 jobs) pass.
+
+
+## 47. §4.6.1 kinematic boundary conditions re-modeled (4.28, 4.29, 4.31)
+
+Continuing the hypothesis→proof direction on chapter 4:
+
+- 4.28: theorem now takes the "no penetration" condition `h_no_penetration : (-bx)*u + (-b_y)*v + 1*w = 0` (normal (-b_x,-b_y,1) dotted with (u,v,w)) and derives `w = u*bx + v*b_y` by linarith; no definitional wrapper.
+- 4.29: takes `h_no_penetration` and `hbt : bt = 0` (∂b/∂t), imports the 4.28 module, invokes `bottom_kinematic_condition_4_28`, and derives the material-surface condition `w - (bt + u*bx + v*b_y) = 0`.
+- 4.31: takes `h30 : gfd04_eq30 w (etat + u*etax + v*etay)` (the 4.30 predicate, imported), extracts its meaning via the 4.30 equivalence and derives `w = etat + u*etax + v*etay`.
+- expectedParameters and assumption leanRepresentation fields updated to the new hypothesis names (h_no_penetration, hbt, h30, ...). 4.30 remains the material-surface predicate for now.
+- run + resume: 360 kernel-verified unchanged; 4.28/4.29/4.31 still kernel_verified (semantic status is recomputed by the model audit).

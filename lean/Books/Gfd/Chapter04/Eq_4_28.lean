@@ -16,10 +16,9 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq28 (w u bx v b_y : ℝ) : Prop :=
-  w = u * bx + v * b_y
 
-theorem bottom_kinematic_condition_4_28 (w u bx v b_y : ℝ) :
-    gfd04_eq28 w u bx v b_y ↔
-      w = u * bx + v * b_y := by
-  rfl
+theorem bottom_kinematic_condition_4_28
+    (u v w bx b_y : ℝ)
+    (h_no_penetration : (-bx) * u + (-b_y) * v + 1 * w = 0) :
+    w = u * bx + v * b_y := by
+  linarith

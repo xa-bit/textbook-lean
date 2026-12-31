@@ -26551,7 +26551,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "b_y",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.28",
           "equations": [
@@ -26565,7 +26565,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h_no_penetration",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.28",
           "equations": [
@@ -26579,7 +26579,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h_no_penetration",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.28",
           "equations": [
@@ -26633,17 +26633,18 @@
       "lean": {
         "theoremName": "bottom_kinematic_condition_4_28",
         "imports": [],
-        "definitionsCode": "def gfd04_eq28 (w u bx v b_y : ℝ) : Prop :=\n  w = u * bx + v * b_y",
-        "declarationCode": "theorem bottom_kinematic_condition_4_28 (w u bx v b_y : ℝ) :\n    gfd04_eq28 w u bx v b_y ↔\n      w = u * bx + v * b_y := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem bottom_kinematic_condition_4_28\n    (u v w bx b_y : ℝ)\n    (h_no_penetration : (-bx) * u + (-b_y) * v + 1 * w = 0) :\n    w = u * bx + v * b_y := by\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "w",
           "u",
-          "bx",
           "v",
-          "b_y"
+          "w",
+          "bx",
+          "b_y",
+          "h_no_penetration"
         ],
         "expectedPatterns": [
           {
@@ -26678,7 +26679,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h_no_penetration",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.29",
           "equations": [
@@ -26692,7 +26693,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "b_y",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.29",
           "equations": [
@@ -26706,7 +26707,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hbt",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.29",
           "equations": [
@@ -26720,7 +26721,7 @@
           "explicitInSource": true,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "w",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.29",
           "equations": [
@@ -26734,7 +26735,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "u",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.29",
           "equations": [
@@ -26802,15 +26803,23 @@
       },
       "lean": {
         "theoremName": "bottom_material_condition_4_29",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq29 (dzdt dbdt : ℝ) : Prop :=\n  dzdt - dbdt = 0",
-        "declarationCode": "theorem bottom_material_condition_4_29 (dzdt dbdt : ℝ) :\n    gfd04_eq29 dzdt dbdt ↔\n      dzdt - dbdt = 0 := by\n  rfl",
+        "imports": [
+          "4.28"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem bottom_material_condition_4_29\n    (u v w bx b_y bt : ℝ)\n    (h_no_penetration : (-bx) * u + (-b_y) * v + 1 * w = 0)\n    (hbt : bt = 0) :\n    w - (bt + u * bx + v * b_y) = 0 := by\n  have h28 := bottom_kinematic_condition_4_28 u v w bx b_y h_no_penetration\n  rw [hbt]\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "dzdt",
-          "dbdt"
+          "u",
+          "v",
+          "w",
+          "bx",
+          "b_y",
+          "bt",
+          "h_no_penetration",
+          "hbt"
         ],
         "expectedPatterns": [
           {
@@ -26967,7 +26976,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h30",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.31",
           "equations": [
@@ -26981,7 +26990,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "etat",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.31",
           "equations": [
@@ -26995,7 +27004,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h30",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.31",
           "equations": [
@@ -27009,7 +27018,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h30",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.31",
           "equations": [
@@ -27065,9 +27074,11 @@
       },
       "lean": {
         "theoremName": "free_surface_kinematic_condition_4_31",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq31 (w etat u etax v etay : ℝ) : Prop :=\n  w = etat + u * etax + v * etay",
-        "declarationCode": "theorem free_surface_kinematic_condition_4_31 (w etat u etax v etay : ℝ) :\n    gfd04_eq31 w etat u etax v etay ↔\n      w = etat + u * etax + v * etay := by\n  rfl",
+        "imports": [
+          "4.30"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem free_surface_kinematic_condition_4_31\n    (w etat u etax v etay : ℝ)\n    (h30 : gfd04_eq30 w (etat + u * etax + v * etay)) :\n    w = etat + u * etax + v * etay := by\n  have h := (free_surface_material_condition_4_30 w (etat + u * etax + v * etay)).mp h30\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -27077,7 +27088,8 @@
           "u",
           "etax",
           "v",
-          "etay"
+          "etay",
+          "h30"
         ],
         "expectedPatterns": [
           {
