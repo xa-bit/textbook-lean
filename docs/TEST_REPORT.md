@@ -960,3 +960,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Takes the little-o remainder `h : (fun dt => eu dt - f*dt/2*utildeNorm) =o[𝓝 0] (fun dt => dt)` as hypothesis and proves the conjunction (big-O of the error, little-o remainder).
 - Proof: h.isBigO gives big-O of the remainder; `Asymptotics.isBigO_const_mul_self` gives big-O of the linear term; `h1.add h2` and a ring rewrite give the big-O of eu.
 - Old gfd04_eq47 definitional wrapper removed; expectedParameters now eu/f/utildeNorm/h and assumption leanRepresentation h. run+resume: 360 kernel-verified.
+
+
+## 57. Recapitulation equations 4.21d and 4.21e derived
+
+- 4.21d: imports 4.9 and reuses the 4.9 theorem as the recapitulated continuity equation (no rfl wrapper); statement `gfd04_eq9 ux vy wz ↔ ux + vy + wz = 0` proved by exact.
+- 4.21e: Flux-form density balance hypothesis `hflux : rdt + (u*rdx + r*ux) + (v*rdy + r*vy) + (w*rdz + r*wz) = ax + ay + az` plus continuity `hcont : ux + vy + wz = 0`; `linear_combination hflux - r * hcont` derives the advective form `rdt + u*rdx + v*rdy + w*rdz = ax + ay + az`.
+- expectedParameters/assumption leanRepresentation updated (hflux, hcont). run+resume: 360 kernel-verified.

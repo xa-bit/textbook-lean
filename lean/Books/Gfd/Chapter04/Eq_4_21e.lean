@@ -16,10 +16,10 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq21e (rdt u rdx v rdy w rdz ax ay az : ℝ) : Prop :=
-  rdt + u * rdx + v * rdy + w * rdz = ax + ay + az
 
-theorem recapitulated_density_equation_4_21e (rdt u rdx v rdy w rdz ax ay az : ℝ) :
-    gfd04_eq21e rdt u rdx v rdy w rdz ax ay az ↔
-      rdt + u * rdx + v * rdy + w * rdz = ax + ay + az := by
-  rfl
+theorem recapitulated_density_equation_4_21e
+    (rdt r rdx rdy rdz u v w ux vy wz ax ay az : ℝ)
+    (hflux : rdt + (u * rdx + r * ux) + (v * rdy + r * vy) + (w * rdz + r * wz) = ax + ay + az)
+    (hcont : ux + vy + wz = 0) :
+    rdt + u * rdx + v * rdy + w * rdz = ax + ay + az := by
+  linear_combination hflux - r * hcont

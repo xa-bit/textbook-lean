@@ -25372,9 +25372,11 @@
       },
       "lean": {
         "theoremName": "recapitulated_continuity_4_21d",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq21d (ux vy wz : ℝ) : Prop :=\n  ux + vy + wz = 0",
-        "declarationCode": "theorem recapitulated_continuity_4_21d (ux vy wz : ℝ) :\n    gfd04_eq21d ux vy wz ↔ ux + vy + wz = 0 := by\n  rfl",
+        "imports": [
+          "4.9"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem recapitulated_continuity_4_21d (ux vy wz : ℝ) :\n    gfd04_eq9 ux vy wz ↔ ux + vy + wz = 0 := by\n  exact incompressible_continuity_4_9 ux vy wz",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -25417,7 +25419,7 @@
           "explicitInSource": false,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hflux",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.21e",
           "equations": [
@@ -25431,7 +25433,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hflux",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.21e",
           "equations": [
@@ -25445,7 +25447,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hflux",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.21e",
           "equations": [
@@ -25459,7 +25461,7 @@
           "explicitInSource": true,
           "kind": "source-premise",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hcont",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.21e",
           "equations": [
@@ -25534,22 +25536,28 @@
       "lean": {
         "theoremName": "recapitulated_density_equation_4_21e",
         "imports": [],
-        "definitionsCode": "def gfd04_eq21e (rdt u rdx v rdy w rdz ax ay az : ℝ) : Prop :=\n  rdt + u * rdx + v * rdy + w * rdz = ax + ay + az",
-        "declarationCode": "theorem recapitulated_density_equation_4_21e (rdt u rdx v rdy w rdz ax ay az : ℝ) :\n    gfd04_eq21e rdt u rdx v rdy w rdz ax ay az ↔\n      rdt + u * rdx + v * rdy + w * rdz = ax + ay + az := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem recapitulated_density_equation_4_21e\n    (rdt r rdx rdy rdz u v w ux vy wz ax ay az : ℝ)\n    (hflux : rdt + (u * rdx + r * ux) + (v * rdy + r * vy) + (w * rdz + r * wz) = ax + ay + az)\n    (hcont : ux + vy + wz = 0) :\n    rdt + u * rdx + v * rdy + w * rdz = ax + ay + az := by\n  linear_combination hflux - r * hcont",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "rdt",
-          "u",
+          "r",
           "rdx",
-          "v",
           "rdy",
-          "w",
           "rdz",
+          "u",
+          "v",
+          "w",
+          "ux",
+          "vy",
+          "wz",
           "ax",
           "ay",
-          "az"
+          "az",
+          "hflux",
+          "hcont"
         ],
         "expectedPatterns": [
           {
