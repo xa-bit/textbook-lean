@@ -326,7 +326,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.8b) | `second_deriv_y_2_8b` | kernel+语义通过(语义通过) | (2.8b) |
 | (2.9) | `k2_accel_inversion_2_9` | kernel+语义通过(语义通过) | (2.9) |
 
-### 第 3 章(渐进工作区(第 1–6 章),34 个节点)
+### 第 3 章(渐进工作区(第 1–6 章),38 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -353,11 +353,15 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.28) | `conservative_transport_definition_3_28` | kernel-verified(语义:需修改) | (3.28) |
 | (3.29) | `divergence_theorem_definition_3_29` | kernel-verified(语义:需修改) | (3.29) |
 | (3.3) | `y_momentum_definition_3_3` | kernel+语义通过(语义通过) | (3.3) |
+| (3.30) | `integrated_conservation_definition_3_30` | kernel+语义通过(语义通过) | (3.30) |
 | (3.31) | `local_conservation_definition_3_31` | kernel+语义通过(语义通过) | (3.31) |
 | (3.32) | `advection_diffusion_flux_definition_3_32` | kernel-verified(语义:需修改) | (3.32) |
 | (3.33) | `integrated_balance_definition_3_33` | kernel-verified(语义:需修改) | (3.33) |
 | (3.34) | `cell_average_definition_3_34` | kernel-verified(语义:需修改) | (3.34) |
 | (3.35) | `finite_volume_balance_definition_3_35` | kernel+语义通过(语义通过) | (3.35) |
+| (3.36) | `time_averaged_flux_definition_3_36` | kernel-verified(语义:需修改) | (3.36) |
+| (3.37) | `finite_volume_discrete_balance_definition_3_37` | kernel-verified(语义:需修改) | (3.37) |
+| (3.38) | `domain_integral_balance_definition_3_38` | kernel-verified(语义:需修改) | (3.38) |
 | (3.4) | `z_momentum_definition_3_4` | kernel+语义通过(语义通过) | (3.4) |
 | (3.5) | `material_derivative_definition_3_5` | kernel-verified(语义:需修改) | (3.5) |
 | (3.6) | `equation_of_state_linear_definition_3_6` | kernel-verified(语义:需修改) | (3.6) |
@@ -498,7 +502,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),37 个节点)
+### 第  章(渐进工作区(第 1–6 章),39 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -531,6 +535,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `stress_tensor_xx_xy_xz_definition_025` | unknown | — |
 | () | `stress_tensor_yy_yz_definition_026` | unknown | — |
 | () | `heat_equation_definition_032` | unknown | — |
+| () | `finite_volume_balance_definition_044` | unknown | — |
+| () | `finite_volume_cell_updates_definition_047` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -667,11 +673,15 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.27) | (3.27) |
 | (3.28) | (3.28) |
 | (3.29) | (3.29) |
+| (3.30) | (3.30) |
 | (3.31) | (3.31) |
 | (3.32) | (3.32) |
 | (3.33) | (3.33) |
 | (3.34) | (3.34) |
 | (3.35) | (3.35) |
+| (3.36) | (3.36) |
+| (3.37) | (3.37) |
+| (3.38) | (3.38) |
 | (4.19) | (4.19) |
 | (4.20) | (4.20) |
 | (4.23) | (4.23) |

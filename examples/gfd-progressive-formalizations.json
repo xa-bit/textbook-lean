@@ -8944,6 +8944,65 @@
       "equationNumber": "3.3"
     },
     {
+      "title": "Integrated tracer conservation (3.30)",
+      "summary": "Definitional Lean statement for (3.30): d/dt∫_V T dV + ∫_S q·n dS = 0, with the two integral values represented by scalars dintTdt and flux.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.30"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.30): d/dt∫_V T dV + ∫_S q·n dS = 0, with the two integral values represented by scalars dintTdt and flux.",
+        "steps": [
+          {
+            "previousExpression": "the integrated conservation law and the finite-volume discretization",
+            "resultExpression": "the displayed relation (3.30)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 finite-volume tracer balance.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "integrated_conservation_definition_3_30",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq30 (dintTdt flux : ℝ) : Prop := dintTdt + flux = 0",
+        "declarationCode": "theorem integrated_conservation_definition_3_30 (dintTdt flux : ℝ) :\n    gfd03_eq30 dintTdt flux ↔ dintTdt + flux = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dintTdt",
+          "flux"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem integrated_conservation_definition_3_30",
+            "description": "Integrated tracer conservation (3.30)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The volume and surface integrals are scalar parameters; the divergence theorem is (3.29)."
+        ]
+      },
+      "equationNumber": "3.30"
+    },
+    {
       "equationNumber": "3.31",
       "title": "Definition of the local tracer conservation balance",
       "summary": "Definitional Lean predicate for (3.31): ∂T/∂t + ∂q/∂x = 0, the pointwise balance behind the finite-volume balances of chapter 15.",
@@ -9305,6 +9364,187 @@
           "Definitional predicate with dTbardt=dT̄ᵢ/dt and qR,qL the interface fluxes carried as scalars."
         ]
       }
+    },
+    {
+      "title": "Time-averaged flux definition (3.36)",
+      "summary": "Definitional Lean statement for (3.36): q̂ = (1/Δt_n)∫_{t^n}^{t^{n+1}} q dt, i.e. qhat = qint/Δtn.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.36): q̂ = (1/Δt_n)∫_{t^n}^{t^{n+1}} q dt, i.e. qhat = qint/Δtn.",
+        "steps": [
+          {
+            "previousExpression": "the integrated conservation law and the finite-volume discretization",
+            "resultExpression": "the displayed relation (3.36)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 finite-volume tracer balance.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "time_averaged_flux_definition_3_36",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq36 (qhat qint dtn : ℝ) : Prop := qhat = qint / dtn",
+        "declarationCode": "theorem time_averaged_flux_definition_3_36 (qhat qint dtn : ℝ) :\n    gfd03_eq36 qhat qint dtn ↔ qhat = qint / dtn := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "qhat",
+          "qint",
+          "dtn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem time_averaged_flux_definition_3_36",
+            "description": "Time-averaged flux definition (3.36)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The integral is the scalar qint."
+        ]
+      },
+      "equationNumber": "3.36"
+    },
+    {
+      "title": "Finite-volume balance with time-averaged fluxes (3.37)",
+      "summary": "Definitional Lean statement for (3.37): (T̄_i^{n+1}−T̄_i^n)/Δt_n + (q̂_{i+1/2}−q̂_{i−1/2})/Δx_i = 0, with the difference quotient as scalar dTbar.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.37): (T̄_i^{n+1}−T̄_i^n)/Δt_n + (q̂_{i+1/2}−q̂_{i−1/2})/Δx_i = 0, with the difference quotient as scalar dTbar.",
+        "steps": [
+          {
+            "previousExpression": "the integrated conservation law and the finite-volume discretization",
+            "resultExpression": "the displayed relation (3.37)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 finite-volume tracer balance.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "finite_volume_discrete_balance_definition_3_37",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq37 (dTbar qhatplus qhatminus dx : ℝ) : Prop :=\n  dTbar + (qhatplus - qhatminus) / dx = 0",
+        "declarationCode": "theorem finite_volume_discrete_balance_definition_3_37 (dTbar qhatplus qhatminus dx : ℝ) :\n    gfd03_eq37 dTbar qhatplus qhatminus dx ↔\n      dTbar + (qhatplus - qhatminus) / dx = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dTbar",
+          "qhatplus",
+          "qhatminus",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem finite_volume_discrete_balance_definition_3_37",
+            "description": "Finite-volume balance with time-averaged fluxes (3.37)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The difference quotient is the scalar dTbar."
+        ]
+      },
+      "equationNumber": "3.37"
+    },
+    {
+      "title": "Domain-integrated tracer balance (3.38)",
+      "summary": "Definitional Lean statement for (3.38): d/dt∫_{x_{1/2}}^{x_{m+1/2}} T dx = q_{1/2} − q_{m+1/2}.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.38): d/dt∫_{x_{1/2}}^{x_{m+1/2}} T dx = q_{1/2} − q_{m+1/2}.",
+        "steps": [
+          {
+            "previousExpression": "the integrated conservation law and the finite-volume discretization",
+            "resultExpression": "the displayed relation (3.38)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 finite-volume tracer balance.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "domain_integral_balance_definition_3_38",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq38 (dintdt qL qR : ℝ) : Prop := dintdt = qL - qR",
+        "declarationCode": "theorem domain_integral_balance_definition_3_38 (dintdt qL qR : ℝ) :\n    gfd03_eq38 dintdt qL qR ↔ dintdt = qL - qR := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dintdt",
+          "qL",
+          "qR"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem domain_integral_balance_definition_3_38",
+            "description": "Domain-integrated tracer balance (3.38)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The integral is the scalar parameter dintdt."
+        ]
+      },
+      "equationNumber": "3.38"
     },
     {
       "title": "z-momentum equation (3.4)",
@@ -13479,6 +13719,141 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch03-eq032"
+    },
+    {
+      "title": "Time-integrated finite-volume tracer balance (unnumbered eq044)",
+      "summary": "Definitional Lean statement for eq044: T̄_i^{n+1} − T̄_i^n + (∫q_{i+1/2}dt − ∫q_{i−1/2}dt)/Δx_i = 0, with the two time integrals as scalar parameters intqplus, intqminus.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for eq044: T̄_i^{n+1} − T̄_i^n + (∫q_{i+1/2}dt − ∫q_{i−1/2}dt)/Δx_i = 0, with the two time integrals as scalar parameters intqplus, intqminus.",
+        "steps": [
+          {
+            "previousExpression": "the integrated conservation law and the finite-volume discretization",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 finite-volume tracer balance.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "finite_volume_balance_definition_044",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq044 (Tbnext Tbprev intqplus intqminus dx : ℝ) : Prop :=\n  Tbnext - Tbprev + (intqplus - intqminus) / dx = 0",
+        "declarationCode": "theorem finite_volume_balance_definition_044 (Tbnext Tbprev intqplus intqminus dx : ℝ) :\n    gfd03_eq044 Tbnext Tbprev intqplus intqminus dx ↔\n      Tbnext - Tbprev + (intqplus - intqminus) / dx = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Tbnext",
+          "Tbprev",
+          "intqplus",
+          "intqminus",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem finite_volume_balance_definition_044",
+            "description": "Time-integrated finite-volume tracer balance (unnumbered eq044)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The two time integrals are scalar parameters."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch03-eq044"
+    },
+    {
+      "title": "Finite-volume cell updates for the five boundary/interior cells (unnumbered eq047)",
+      "summary": "Definitional Lean statement for the five-line equation eq047: Δx_k T̄_k^{n+1} = Δx_k T̄_k^n + Δt_n q̂_{k−1/2} − Δt_n q̂_{k+1/2} for the cells 1, i−1, i, i+1 and m (with shared interface fluxes q4=q̂_{i−1/2}, q5=q̂_{i+1/2} reused as in the text).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the five-line equation eq047: Δx_k T̄_k^{n+1} = Δx_k T̄_k^n + Δt_n q̂_{k−1/2} − Δt_n q̂_{k+1/2} for the cells 1, i−1, i, i+1 and m (with shared interface fluxes q4=q̂_{i−1/2}, q5=q̂_{i+1/2} reused as in the text).",
+        "steps": [
+          {
+            "previousExpression": "the integrated conservation law and the finite-volume discretization",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 finite-volume tracer balance.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "finite_volume_cell_updates_definition_047",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq047\n    (dx1 T1n1 T1n dxm1 Tm1n1 Tm1n dxi Tin1 Tin dxi1 Ti1n1 Ti1n dxm Tmn1 Tmn\n      q1 q2 q3 q4 q5 q6 q7 q8 dtn : ℝ) : Prop :=\n  dx1 * T1n1 = dx1 * T1n + dtn * q1 - dtn * q2 ∧\n    dxm1 * Tm1n1 = dxm1 * Tm1n + dtn * q3 - dtn * q4 ∧\n      dxi * Tin1 = dxi * Tin + dtn * q4 - dtn * q5 ∧\n        dxi1 * Ti1n1 = dxi1 * Ti1n + dtn * q5 - dtn * q6 ∧\n          dxm * Tmn1 = dxm * Tmn + dtn * q7 - dtn * q8",
+        "declarationCode": "theorem finite_volume_cell_updates_definition_047\n    (dx1 T1n1 T1n dxm1 Tm1n1 Tm1n dxi Tin1 Tin dxi1 Ti1n1 Ti1n dxm Tmn1 Tmn\n      q1 q2 q3 q4 q5 q6 q7 q8 dtn : ℝ) :\n    gfd03_eq047 dx1 T1n1 T1n dxm1 Tm1n1 Tm1n dxi Tin1 Tin dxi1 Ti1n1 Ti1n dxm Tmn1 Tmn\n        q1 q2 q3 q4 q5 q6 q7 q8 dtn ↔\n      dx1 * T1n1 = dx1 * T1n + dtn * q1 - dtn * q2 ∧\n        dxm1 * Tm1n1 = dxm1 * Tm1n + dtn * q3 - dtn * q4 ∧\n          dxi * Tin1 = dxi * Tin + dtn * q4 - dtn * q5 ∧\n            dxi1 * Ti1n1 = dxi1 * Ti1n + dtn * q5 - dtn * q6 ∧\n              dxm * Tmn1 = dxm * Tmn + dtn * q7 - dtn * q8 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dx1",
+          "T1n1",
+          "T1n",
+          "dxm1",
+          "Tm1n1",
+          "Tm1n",
+          "dxi",
+          "Tin1",
+          "Tin",
+          "dxi1",
+          "Ti1n1",
+          "Ti1n",
+          "dxm",
+          "Tmn1",
+          "Tmn",
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "q5",
+          "q6",
+          "q7",
+          "q8",
+          "dtn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem finite_volume_cell_updates_definition_047",
+            "description": "Finite-volume cell updates for the five boundary/interior cells (unnumbered eq047)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The five cell equations are a conjunction of definitional predicates; interface fluxes q4 and q5 are shared between the adjacent cell lines as in the displayed equation."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch03-eq047"
     }
   ]
 }

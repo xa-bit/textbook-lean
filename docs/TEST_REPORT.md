@@ -796,3 +796,8 @@ Ten more chapter-3 nodes are kernel-verified (five also pass semantic review): t
 ## 37. Chapter-3 stress tensor, Boussinesq continuity and transport forms (eq023, eq025, eq026, 3.20, eq032, 3.25–3.29)
 
 Ten more chapter-3 nodes are kernel-verified (five also pass semantic review): the expanded Boussinesq continuity equation (eq023), the viscous stress components τ^{xx},τ^{xy},τ^{xz} (eq025), τ^{yy},τ^{yz} (eq026) and τ^{zz} (3.20), the reduced heat equation ρC_v dT/dt=k_T∇²T (eq032), thermal diffusivity (3.25), density diffusion (3.26), the advection–diffusion equation (3.27), its conservative flux form (3.28) and the divergence-theorem balance (3.29) with scalar integral values. All definitional predicates. Chapter 3 is 42/48; progressive total 196; 315 nodes / 278 kernel-verified with the default workspace. Six chapter-3 nodes remain: 3.30, eq044, 3.36, 3.37, eq047, 3.38.
+
+
+## 38. Chapter 3 complete: finite-volume closure nodes (3.30, eq044, 3.36, 3.37, eq047, 3.38)
+
+Six more chapter-3 nodes are kernel-verified (two also pass semantic review): the integrated conservation law d/dt∫T dV + ∫q·n dS = 0 (3.30), the time-integrated finite-volume balance (eq044), the time-averaged flux q̂=(1/Δt_n)∫q dt (3.36), the discrete balance (3.37), the five-line cell update array (eq047, a conjunction for cells 1, i−1, i, i+1, m with shared interface fluxes) and the domain-integrated balance (3.38). With these, **chapters 1–3 are fully covered: 42/42 + 87/87 + 48/48 = 177/177 equations have kernel-verified Lean nodes**. Progressive total 202; ledger 321 nodes / 282 kernel-verified with the default workspace.
