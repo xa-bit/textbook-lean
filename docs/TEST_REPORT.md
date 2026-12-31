@@ -1080,3 +1080,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - `constructor <;> linarith` yields both inequalities of gfd04_eq17.
 - Kept gfd04_eq17 def; expectedParameters extended (Dh/Dv/C/hDh/hDv/hC/hbh/hbv); assumption leanRepresentation sets hbh/hDh/hC/hDv.
 - run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
+
+
+## 72. 4.3 Reynolds-averaged x-momentum derived from the expanded 4.4 form + product-splitting identities
+
+- 4.3 takes the expanded 4.4 equation as a raw premise h44 and the Reynolds-product splitting equalities hU : uux = uubarx + upupx, hV : vuy = uvbary + upvpy, hW : wuz = uwbarz + upwpz; linarith derives the 4.3 equality.
+- Avoided a circular import (4.4 already imports 4.3): h44 is stated directly rather than via gfd04_eq4's type. Kept gfd04_eq3 def.
+- expectedParameters extended (uubarx/uvbary/uwbarz/upupx/upvpy/upwpz/h44/hU/hV/hW); assumptions leanRepresentation mapped to h44/hU/hV.
+- run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).

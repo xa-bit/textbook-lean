@@ -20,8 +20,15 @@ def gfd04_eq3 (ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu : ℝ) : Pro
   ubt + uux + vuy + wuz + fstar * wbar - f * vbar =
     -(1 / rho0) * pbarx + nu * lapu
 
-theorem reynolds_averaged_x_momentum_4_3 (ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu : ℝ) :
-    gfd04_eq3 ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu ↔
-      ubt + uux + vuy + wuz + fstar * wbar - f * vbar =
-        -(1 / rho0) * pbarx + nu * lapu := by
-  rfl
+theorem reynolds_averaged_x_momentum_4_3
+    (ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu
+     uubarx uvbary uwbarz upupx upvpy upwpz : ℝ)
+    (h44 : ubt + uubarx + uvbary + uwbarz + fstar * wbar - f * vbar =
+      -(1 / rho0) * pbarx + nu * lapu - upupx - upvpy - upwpz)
+    (hU : uux = uubarx + upupx)
+    (hV : vuy = uvbary + upvpy)
+    (hW : wuz = uwbarz + upwpz) :
+    gfd04_eq3 ubt uux vuy wuz fstar wbar f vbar pbarx lapu rho0 nu := by
+  show ubt + uux + vuy + wuz + fstar * wbar - f * vbar =
+    -(1 / rho0) * pbarx + nu * lapu
+  linarith [h44, hU, hV, hW]
