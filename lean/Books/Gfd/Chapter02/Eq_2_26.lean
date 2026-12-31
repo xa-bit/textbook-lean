@@ -16,13 +16,13 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd02_fwd_step (f dt : ℝ) (s : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def gfd02_fwd_step_r25 (f dt : ℝ) (s : ℝ × ℝ) : ℝ × ℝ :=
   (s.1 + f * dt * s.2, s.2 - f * dt * s.1)
 
-noncomputable def gfd02_euler_seq (f dt u0 v0 : ℝ) : ℕ → ℝ × ℝ
+noncomputable def gfd02_euler_seq_r25 (f dt u0 v0 : ℝ) : ℕ → ℝ × ℝ
   | 0 => (u0, v0)
-  | n + 1 => gfd02_fwd_step f dt (gfd02_euler_seq f dt u0 v0 n)
+  | n + 1 => gfd02_fwd_step_r25 f dt (gfd02_euler_seq_r25 f dt u0 v0 n)
 
 theorem forward_euler_first_step_v_2_26 (f dt u0 v0 : ℝ) :
-    (gfd02_euler_seq f dt u0 v0 1).2 = v0 - f * dt * u0 := by
+    (gfd02_euler_seq_r25 f dt u0 v0 1).2 = v0 - f * dt * u0 := by
   rfl

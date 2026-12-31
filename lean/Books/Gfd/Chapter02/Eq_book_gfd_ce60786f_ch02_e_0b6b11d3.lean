@@ -19,14 +19,14 @@ set_option autoImplicit false
 open Filter Topology
 open scoped Asymptotics
 
-noncomputable def gfd02_ftilde_34 (f dt : ℝ) : ℝ :=
+noncomputable def gfd02_ftilde_34_r26 (f dt : ℝ) : ℝ :=
   (1 / dt) * Real.arctan (f * dt / (1 - f ^ 2 * dt ^ 2 / 4))
 
 def gfd02_ftilde_asymptotic_062 (f : ℝ) : Prop :=
-  (fun dt : ℝ => gfd02_ftilde_34 f dt - f * (1 - f ^ 2 * dt ^ 2 / 12))
+  (fun dt : ℝ => gfd02_ftilde_34_r26 f dt - f * (1 - f ^ 2 * dt ^ 2 / 12))
     =o[𝓝 0] (fun dt : ℝ => dt ^ 2)
 
 theorem effective_frequency_asymptotic_062 (f : ℝ) :
     gfd02_ftilde_asymptotic_062 f
-      ↔ (fun dt : ℝ => gfd02_ftilde_34 f dt - f * (1 - f ^ 2 * dt ^ 2 / 12))
+      ↔ (fun dt : ℝ => gfd02_ftilde_34_r26 f dt - f * (1 - f ^ 2 * dt ^ 2 / 12))
         =o[𝓝 0] (fun dt : ℝ => dt ^ 2) := Iff.rfl

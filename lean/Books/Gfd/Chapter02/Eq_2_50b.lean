@@ -16,12 +16,12 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd02_ustar_50 (Q : ℝ → ℝ → ℝ) (dt tn un : ℝ) : ℝ :=
+noncomputable def gfd02_ustar_50_r29 (Q : ℝ → ℝ → ℝ) (dt tn un : ℝ) : ℝ :=
   un + dt * Q tn un
 
 noncomputable def gfd02_midpoint_next_50 (Q : ℝ → ℝ → ℝ) (dt tn tn1 un : ℝ) : ℝ :=
-  un + dt / 2 * (Q tn un + Q tn1 (gfd02_ustar_50 Q dt tn un))
+  un + dt / 2 * (Q tn un + Q tn1 (gfd02_ustar_50_r29 Q dt tn un))
 
 theorem midpoint_corrector_2_50b (Q : ℝ → ℝ → ℝ) (dt tn tn1 un : ℝ) :
     gfd02_midpoint_next_50 Q dt tn tn1 un
-      = un + dt / 2 * (Q tn un + Q tn1 (gfd02_ustar_50 Q dt tn un)) := rfl
+      = un + dt / 2 * (Q tn un + Q tn1 (gfd02_ustar_50_r29 Q dt tn un)) := rfl

@@ -16,11 +16,11 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
+noncomputable def gfd01_same_order_r7 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
 
 def gfd01_derivative_scale_1_7 (du U T : ℝ) : Prop :=
-  gfd01_same_order du (U / T)
+  gfd01_same_order_r7 du (U / T)
 
 theorem time_derivative_scale_definition_1_7 (du U T : ℝ) :
-    gfd01_derivative_scale_1_7 du U T ↔ gfd01_same_order du (U / T) := by
+    gfd01_derivative_scale_1_7 du U T ↔ gfd01_same_order_r7 du (U / T) := by
   rfl

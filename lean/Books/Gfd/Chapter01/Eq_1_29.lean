@@ -20,7 +20,7 @@ open Filter Topology
 open scoped Asymptotics
 open Asymptotics
 
-theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :
+theorem taylor_remainder_O_r4 (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :
     (fun x => f x - taylorWithinEval f n Set.univ t x)
       =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by
   have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf
@@ -46,7 +46,7 @@ theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1
 theorem taylor_general_q_1_29 (f : ℝ → ℝ) (p : ℕ) (hf : ContDiff ℝ (p + 1) f) (t : ℝ) (q : ℝ) :
     (fun dt : ℝ => f (t + q * dt) - taylorWithinEval f p Set.univ t (t + q * dt))
       =O[𝓝 0] (fun dt => dt ^ (p + 1)) := by
-  have h := taylor_remainder_O f p hf t
+  have h := taylor_remainder_O_r4 f p hf t
   have hu : Tendsto (fun dt : ℝ => t + q * dt) (𝓝 0) (𝓝 t) := by
     have : Tendsto (fun dt : ℝ => q * dt) (𝓝 0) (𝓝 0) := by
       simpa using (tendsto_const_nhds.mul tendsto_id : Tendsto (fun dt : ℝ => q * dt) (𝓝 0) (𝓝 (q * 0)))

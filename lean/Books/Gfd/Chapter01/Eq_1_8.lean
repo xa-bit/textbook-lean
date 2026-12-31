@@ -16,10 +16,10 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
+noncomputable def gfd01_same_order_r8 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
 
 theorem second_derivative_scaling_1_8 (du d2u U T k : ℝ) (hk : 0 < k)
     (h1 : du = k * (U / T)) (h2 : d2u = du / T) :
-    gfd01_same_order d2u (U / T ^ 2) := by
+    gfd01_same_order_r8 d2u (U / T ^ 2) := by
   refine ⟨k, hk, ?_⟩
   rw [h2, h1]; field_simp

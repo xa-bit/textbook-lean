@@ -16,14 +16,14 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd02_Z15 (Ω g X Y : ℝ) : ℝ := Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2)
+noncomputable def gfd02_Z15_r17 (Ω g X Y : ℝ) : ℝ := Ω ^ 2 / (2 * g) * (X ^ 2 + Y ^ 2)
 
 theorem pendulum_equations_2_16 (Ω g X Y : ℝ) (hg : g ≠ 0) :
-    -g * deriv (fun x => gfd02_Z15 Ω g x Y) X = -Ω ^ 2 * X ∧
-      -g * deriv (fun y => gfd02_Z15 Ω g X y) Y = -Ω ^ 2 * Y := by
+    -g * deriv (fun x => gfd02_Z15_r17 Ω g x Y) X = -Ω ^ 2 * X ∧
+      -g * deriv (fun y => gfd02_Z15_r17 Ω g X y) Y = -Ω ^ 2 * Y := by
   constructor
-  · have h : deriv (fun x => gfd02_Z15 Ω g x Y) X = Ω ^ 2 * X / g := by
-      unfold gfd02_Z15
+  · have h : deriv (fun x => gfd02_Z15_r17 Ω g x Y) X = Ω ^ 2 * X / g := by
+      unfold gfd02_Z15_r17
       have hp : HasDerivAt (fun x : ℝ => Ω ^ 2 / (2 * g) * (x ^ 2 + Y ^ 2))
           (Ω ^ 2 / (2 * g) * (2 * X)) X := by
         have h1 : HasDerivAt (fun x : ℝ => x ^ 2 + Y ^ 2) (2 * X) X := by
@@ -33,8 +33,8 @@ theorem pendulum_equations_2_16 (Ω g X Y : ℝ) (hg : g ≠ 0) :
       rw [hp.deriv]
       field_simp
     rw [h]; field_simp
-  · have h : deriv (fun y => gfd02_Z15 Ω g X y) Y = Ω ^ 2 * Y / g := by
-      unfold gfd02_Z15
+  · have h : deriv (fun y => gfd02_Z15_r17 Ω g X y) Y = Ω ^ 2 * Y / g := by
+      unfold gfd02_Z15_r17
       have hp : HasDerivAt (fun y : ℝ => Ω ^ 2 / (2 * g) * (X ^ 2 + y ^ 2))
           (Ω ^ 2 / (2 * g) * (2 * Y)) Y := by
         have h1 : HasDerivAt (fun y : ℝ => X ^ 2 + y ^ 2) (2 * Y) Y := by

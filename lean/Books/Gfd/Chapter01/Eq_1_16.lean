@@ -16,10 +16,10 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd01_much_smaller (δ L : ℝ) : Prop := 0 < δ ∧ δ < L
+def gfd01_much_smaller_r5 (δ L : ℝ) : Prop := 0 < δ ∧ δ < L
 
 theorem grid_spacing_smallness_definition_1_16 (dx dz L H : ℝ) :
-    (gfd01_much_smaller dx L ∧ gfd01_much_smaller dz H) ↔
+    (gfd01_much_smaller_r5 dx L ∧ gfd01_much_smaller_r5 dz H) ↔
       (0 < dx ∧ dx < L ∧ 0 < dz ∧ dz < H) := by
   constructor
   · rintro ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩; exact ⟨h1,h2,h3,h4⟩

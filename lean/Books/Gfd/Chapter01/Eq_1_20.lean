@@ -20,7 +20,7 @@ open Filter Topology
 open scoped Asymptotics
 open Asymptotics
 
-theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :
+theorem taylor_remainder_O_r3 (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :
     (fun x => f x - taylorWithinEval f n Set.univ t x)
       =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by
   have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf
@@ -46,7 +46,7 @@ theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1
 theorem taylor_step_1_20 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ) :
     (fun dt : ℝ => f (t - dt) - taylorWithinEval f 3 Set.univ t (t - dt))
       =O[𝓝 0] (fun dt => dt ^ 4) := by
-  have h := taylor_remainder_O f 3 hf t
+  have h := taylor_remainder_O_r3 f 3 hf t
   have hu : Tendsto (fun dt : ℝ => t - dt) (𝓝 0) (𝓝 t) := by
     have h1 : Tendsto (fun dt : ℝ => t - dt) (𝓝 0) (𝓝 (t - 0)) :=
       tendsto_const_nhds.sub (tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0))
@@ -55,7 +55,7 @@ theorem taylor_step_1_20 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ) :
   have hneg4 : ∀ x : ℝ, (-x) ^ 4 = x ^ 4 := fun x => by ring
   simpa [Function.comp_def, hneg4] using hh
 
-theorem taylor3_expand (f : ℝ → ℝ) (t dt : ℝ) :
+theorem taylor3_expand_r3 (f : ℝ → ℝ) (t dt : ℝ) :
     taylorWithinEval f 3 Set.univ t (t + dt)
       = f t + dt * iteratedDeriv 1 f t + dt ^ 2 / 2 * iteratedDeriv 2 f t
         + dt ^ 3 / 6 * iteratedDeriv 3 f t := by
@@ -72,6 +72,6 @@ theorem taylor_expansion_1_20 (f : ℝ → ℝ) (hf : ContDiff ℝ 4 f) (t : ℝ
         + dt ^ 2 / 2 * iteratedDeriv 2 f t - dt ^ 3 / 6 * iteratedDeriv 3 f t))
       = (fun dt : ℝ => f (t - dt) - taylorWithinEval f 3 Set.univ t (t - dt)) := by
     funext dt
-    rw [show t - dt = t + (-dt) by ring, taylor3_expand]
+    rw [show t - dt = t + (-dt) by ring, taylor3_expand_r3]
     ring
   rw [heq]; exact h

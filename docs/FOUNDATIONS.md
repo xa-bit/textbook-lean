@@ -300,24 +300,24 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.8b) | `second_derivative_y_2_8b` | kernel+语义通过(语义通过) | (2.8b) |
 | (2.9) | `absolute_acceleration_from_relative_2_9` | kernel+语义通过(语义通过) | (2.9) |
 | (2.10) | `absolute_acceleration_2_10` | kernel-verified(语义:需修改) | (2.10) |
-| (2.11) | `velocity_system_2_11` | kernel-verified(语义:需修改) | (2.11) |
-| (2.12) | `inertial_solution_2_11` | kernel-verified(语义:需修改) | (2.11), (2.12) |
+| (2.11) | `velocity_system_2_11` | kernel+语义通过(语义通过) | (2.11) |
+| (2.12) | `inertial_solution_2_11` | kernel+语义通过(语义通过) | (2.11), (2.12) |
 | (2.13a) | `trajectory_x_deriv` | kernel-verified(语义:需修改) | (2.12), (2.13a) |
 | (2.13b) | `trajectory_y_deriv` | kernel-verified(语义:需修改) | (2.12), (2.13b) |
-| (2.14) | `inertial_trajectory_circle` | kernel+语义通过(语义通过) | (2.13a), (2.13b), (2.14) |
-| (2.19) | `k3_omega_vec_2_19` | kernel-verified(语义:需修改) | (2.19) |
+| (2.14) | `inertial_trajectory_circle` | kernel-verified(语义:需修改) | (2.13a), (2.13b), (2.14) |
+| (2.19) | `k3_omega_vec_2_19` | kernel+语义通过(语义通过) | (2.19) |
 | (2.1a) | `basis_i_2_1a` | kernel+语义通过(语义通过) | (2.1a) |
 | (2.1b) | `basis_j_2_1b` | kernel+语义通过(语义通过) | (2.1b) |
-| (2.20a) | `acceleration_component_x_2_20a` | kernel-verified(语义:需修改) | (2.20a) |
+| (2.20a) | `acceleration_component_x_2_20a` | kernel+语义通过(语义通过) | (2.20a) |
 | (2.20b) | `acceleration_component_y_2_20b` | kernel+语义通过(语义通过) | (2.20b) |
 | (2.20c) | `acceleration_component_z_2_20c` | kernel+语义通过(语义通过) | (2.20c) |
 | (2.21) | `k3_f_coriolis_2_21` | kernel+语义通过(语义通过) | (2.21) |
 | (2.22) | `k3_f_star_2_22` | kernel+语义通过(语义通过) | (2.22) |
-| (2.23a) | `k3_horizontal_momentum_x_2_23a` | kernel-verified(语义:需修改) | (2.23a) |
-| (2.23b) | `k3_horizontal_momentum_y_2_23b` | kernel+语义通过(语义通过) | (2.23b) |
+| (2.23a) | `k3_horizontal_momentum_x_2_23a` | kernel+语义通过(语义通过) | (2.23a) |
+| (2.23b) | `k3_horizontal_momentum_y_2_23b` | kernel-verified(语义:需修改) | (2.23b) |
 | (2.2a) | `inverse_basis_i_2_2a` | kernel+语义通过(语义通过) | (2.2a) |
 | (2.2b) | `inverse_basis_j_2_2b` | kernel+语义通过(语义通过) | (2.2b) |
-| (2.3a) | `coordinates_2_3` | kernel-verified(语义:需修改) | (2.1a), (2.1b), (2.3a), (2.3b) |
+| (2.3a) | `coordinates_2_3` | kernel+语义通过(语义通过) | (2.1a), (2.1b), (2.3a), (2.3b) |
 | (2.3b) | `coordinate_y_2_3b` | kernel+语义通过(语义通过) | (2.3b) |
 | (2.4a) | `coordinate_x_deriv_2_4a` | kernel+语义通过(语义通过) | (2.4a) |
 | (2.4b) | `coordinate_y_deriv_2_4b` | kernel+语义通过(语义通过) | (2.4b) |

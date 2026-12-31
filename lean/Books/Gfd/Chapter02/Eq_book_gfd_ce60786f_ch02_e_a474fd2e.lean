@@ -16,18 +16,18 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd02_cross3 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
+noncomputable def gfd02_cross3_r15 (p q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (p.2.1 * q.2.2 - p.2.2 * q.2.1,
    p.2.2 * q.1 - p.1 * q.2.2,
    p.1 * q.2.1 - p.2.1 * q.1)
 
-noncomputable def gfd02_Omega19 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=
+noncomputable def gfd02_Omega19_r15 (Ω φ : ℝ) : ℝ × ℝ × ℝ :=
   (0, Ω * Real.cos φ, Ω * Real.sin φ)
 
-noncomputable def gfd02_coriolis_expr (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=
-  (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w)
+noncomputable def gfd02_coriolis_expr_r15 (du dv dw Ω φ u v w : ℝ) : ℝ × ℝ × ℝ :=
+  (du, dv, dw) + (2 : ℝ) • gfd02_cross3_r15 (gfd02_Omega19_r15 Ω φ) (u, v, w)
 
 theorem coriolis_vector_definition_2_20 (du dv dw Ω φ u v w : ℝ) :
-    gfd02_coriolis_expr du dv dw Ω φ u v w
-      = (du, dv, dw) + (2 : ℝ) • gfd02_cross3 (gfd02_Omega19 Ω φ) (u, v, w) := by
+    gfd02_coriolis_expr_r15 du dv dw Ω φ u v w
+      = (du, dv, dw) + (2 : ℝ) • gfd02_cross3_r15 (gfd02_Omega19_r15 Ω φ) (u, v, w) := by
   rfl

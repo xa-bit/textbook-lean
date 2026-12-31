@@ -20,7 +20,7 @@ open Filter Topology
 open scoped Asymptotics
 open Asymptotics
 
-theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :
+theorem taylor_remainder_O_r1 (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1) f) (t : ℝ) :
     (fun x => f x - taylorWithinEval f n Set.univ t x)
       =O[𝓝 t] (fun x => (x - t) ^ (n + 1)) := by
   have h := taylor_isLittleO_univ (f := f) (x₀ := t) (n := n + 1) hf
@@ -43,14 +43,14 @@ theorem taylor_remainder_O (f : ℝ → ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1
         + ((x - t) ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) * iteratedDerivWithin (n + 1) f Set.univ t) from funext hpoint]
   exact h.isBigO.add h2
 
-theorem taylor1_dt (f : ℝ → ℝ) (t dt : ℝ) :
+theorem taylor1_dt_r1 (f : ℝ → ℝ) (t dt : ℝ) :
     taylorWithinEval f 1 Set.univ t (t + dt) = f t + dt * deriv f t := by
   rw [taylor_within_apply]
   simp [Finset.sum_range_succ, iteratedDerivWithin_univ, iteratedDeriv_one]
 
 theorem forward_difference_error_1_15 (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f) (t : ℝ) :
     (fun dt : ℝ => (f (t + dt) - f t) / dt - deriv f t) =O[𝓝[≠] 0] (fun dt => dt) := by
-  have h := taylor_remainder_O f 1 hf t
+  have h := taylor_remainder_O_r1 f 1 hf t
   have hu : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 t) := by
     have h1 : Tendsto (fun dt : ℝ => t + dt) (𝓝 0) (𝓝 (t + 0)) :=
       tendsto_const_nhds.add (tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0))
@@ -59,7 +59,7 @@ theorem forward_difference_error_1_15 (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f) 
       =O[𝓝 0] (fun dt => dt ^ 2) := by
     simpa [Function.comp_def] using h.comp_tendsto hu
   have hg : (fun dt : ℝ => f (t + dt) - (f t + dt * deriv f t)) =O[𝓝 0] (fun dt => dt ^ 2) := by
-    simpa [taylor1_dt] using h2
+    simpa [taylor1_dt_r1] using h2
   rw [isBigO_iff] at hg ⊢
   obtain ⟨c, hc⟩ := hg
   refine ⟨c, ?_⟩

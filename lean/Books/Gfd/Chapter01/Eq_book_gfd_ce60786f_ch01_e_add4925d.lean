@@ -29,9 +29,9 @@ noncomputable def gfd01_U_ocean : ℝ :=
   Real.sqrt (((2 : ℝ) / 1028) * gfd01_g_earth * 1000)
 noncomputable def gfd01_L_ocean : ℝ := gfd01_U_ocean / gfd01_Omega_earth
 
-noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
+noncomputable def gfd01_same_order_r9 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
 
-theorem atmosphere_velocity_scale_example : gfd01_same_order gfd01_U_atm 30 := by
+theorem atmosphere_velocity_scale_example : gfd01_same_order_r9 gfd01_U_atm 30 := by
   refine ⟨gfd01_U_atm / 30, ?_, ?_⟩
   · have hpos : 0 < gfd01_U_atm := by
       unfold gfd01_U_atm gfd01_g_earth
@@ -39,14 +39,14 @@ theorem atmosphere_velocity_scale_example : gfd01_same_order gfd01_U_atm 30 := b
     positivity
   · ring
 
-theorem atmosphere_length_scale_example : gfd01_same_order gfd01_L_atm 500000 := by
+theorem atmosphere_length_scale_example : gfd01_same_order_r9 gfd01_L_atm 500000 := by
   refine ⟨gfd01_L_atm / 500000, ?_, ?_⟩
   · have hU : 0 < gfd01_U_atm := by unfold gfd01_U_atm gfd01_g_earth; positivity
     have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num
     exact div_pos (div_pos hU hOm) (by norm_num)
   · ring
 
-theorem ocean_velocity_scale_example : gfd01_same_order gfd01_U_ocean 4 := by
+theorem ocean_velocity_scale_example : gfd01_same_order_r9 gfd01_U_ocean 4 := by
   refine ⟨gfd01_U_ocean / 4, ?_, ?_⟩
   · have hpos : 0 < gfd01_U_ocean := by
       unfold gfd01_U_ocean gfd01_g_earth
@@ -54,7 +54,7 @@ theorem ocean_velocity_scale_example : gfd01_same_order gfd01_U_ocean 4 := by
     positivity
   · ring
 
-theorem ocean_length_scale_example : gfd01_same_order gfd01_L_ocean 60000 := by
+theorem ocean_length_scale_example : gfd01_same_order_r9 gfd01_L_ocean 60000 := by
   refine ⟨gfd01_L_ocean / 60000, ?_, ?_⟩
   · have hU : 0 < gfd01_U_ocean := by unfold gfd01_U_ocean gfd01_g_earth; positivity
     have hOm : 0 < gfd01_Omega_earth := by unfold gfd01_Omega_earth; norm_num

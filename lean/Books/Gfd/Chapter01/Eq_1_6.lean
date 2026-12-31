@@ -16,11 +16,11 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd01_same_order (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
+noncomputable def gfd01_same_order_r6 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b
 
 theorem scale_length_elimination_1_6 (L U Ω Δρ ρ0 g H k₁ k₂ : ℝ)
     (hk1 : 0 < k₁) (hk2 : 0 < k₂)
     (hL : L = k₁ * (U / Ω)) (hU : U = k₂ * Real.sqrt (Δρ / ρ0 * g * H)) :
-    gfd01_same_order L ((1 / Ω) * Real.sqrt (Δρ / ρ0 * g * H)) := by
+    gfd01_same_order_r6 L ((1 / Ω) * Real.sqrt (Δρ / ρ0 * g * H)) := by
   refine ⟨k₁ * k₂, mul_pos hk1 hk2, ?_⟩
   rw [hL, hU]; ring

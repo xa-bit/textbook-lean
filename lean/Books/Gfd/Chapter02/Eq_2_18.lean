@@ -16,21 +16,21 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd02_X17 (X0 U0 Ω t : ℝ) : ℝ :=
+noncomputable def gfd02_X17_r18 (X0 U0 Ω t : ℝ) : ℝ :=
   X0 * Real.cos (Ω * t) + U0 / Ω * Real.sin (Ω * t)
 
-noncomputable def gfd02_Y17 (V0 Ω t : ℝ) : ℝ :=
+noncomputable def gfd02_Y17_r18 (V0 Ω t : ℝ) : ℝ :=
   V0 / Ω * Real.sin (Ω * t)
 
 theorem circular_orbit_2_18 (X0 Ω t : ℝ) (hΩ : Ω ≠ 0) :
-    (gfd02_X17 X0 0 Ω t) ^ 2 + (gfd02_Y17 (Ω * X0) Ω t) ^ 2 = X0 ^ 2 ∧
-      (gfd02_X17 X0 0 Ω t) ^ 2 + (gfd02_Y17 (-(Ω * X0)) Ω t) ^ 2 = X0 ^ 2 := by
+    (gfd02_X17_r18 X0 0 Ω t) ^ 2 + (gfd02_Y17_r18 (Ω * X0) Ω t) ^ 2 = X0 ^ 2 ∧
+      (gfd02_X17_r18 X0 0 Ω t) ^ 2 + (gfd02_Y17_r18 (-(Ω * X0)) Ω t) ^ 2 = X0 ^ 2 := by
   constructor
-  · unfold gfd02_X17 gfd02_Y17
+  · unfold gfd02_X17_r18 gfd02_Y17_r18
     field_simp
     ring_nf
     linear_combination X0 ^ 2 * Ω ^ 2 * Real.sin_sq_add_cos_sq (Ω * t)
-  · unfold gfd02_X17 gfd02_Y17
+  · unfold gfd02_X17_r18 gfd02_Y17_r18
     field_simp
     ring_nf
     linear_combination X0 ^ 2 * Ω ^ 2 * Real.sin_sq_add_cos_sq (Ω * t)
