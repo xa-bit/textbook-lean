@@ -1064,3 +1064,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.7c: premises h6 : wt+uwx+vwy+wwz−fstar*u = −(1/rho0)*pz − g*rho/rho0 + ssum and hclose : ssum = ax+ay+az; linarith gives 4.7c.
 - Predicate defs gfd04_eq7b/7c kept in definitionsCode; expectedParameters add ssum/h5/hclose (and h6 for 4.7c); assumption leanRepresentation remapped to h5/h6/hclose.
 - Note: the 4.5/4.6 fixtures as transcribed from the source have the pressure term on the LHS with a minus; the h5/h6 here use the 4.7b/4.7c RHS convention. run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
+
+
+## 70. 4.21c recapitulated momentum equations derived from 4.7a/4.7b/4.19
+
+- 4.21c imports 4.7a, 4.7b, 4.19 and takes h7a, h7b, h19 plus hrho0 : rho0 ≠ 0, hdrop : fstar*w = 0 (the f_*w term is absent from the recapitulated x-momentum), and the right-hand-side identifications hR1 : ax+ay+az = axu+ayu+azu, hR2 : ax+ay+az = axv+ayv+azv.
+- linarith [h7a-after-drop, hR1] gives the x-momentum clause; linarith [h7b, hR2] the y clause; field_simp on h19 (0 = −(1/rho0)pz − g rho/rho0) with hrho0 gives 0 = −pz − rho*g, the third clause.
+- Kept gfd04_eq21c def; expectedParameters extended by w/fstar/ax/ay/az/h7a/h7b/h19/hrho0/hdrop/hR1/hR2; assumption leanRepresentation set to hrho0.
+- run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).

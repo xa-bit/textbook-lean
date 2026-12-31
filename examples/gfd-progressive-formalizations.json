@@ -17709,7 +17709,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hrho0",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.21c",
           "equations": [
@@ -17743,9 +17743,13 @@
       },
       "lean": {
         "theoremName": "recapitulated_momentum_equations_4_21c",
-        "imports": [],
+        "imports": [
+          "4.7a",
+          "4.7b",
+          "4.19"
+        ],
         "definitionsCode": "def gfd04_eq21c (ut uux vuy wuz f v u vt uvx vvy wvz px py pz axu ayu azu axv ayv azv rho rho0 g : ℝ) : Prop :=\n  ut + uux + vuy + wuz - f * v = -(1 / rho0) * px + axu + ayu + azu ∧\n    vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + axv + ayv + azv ∧\n    0 = -pz - rho * g",
-        "declarationCode": "theorem recapitulated_momentum_equations_4_21c (ut uux vuy wuz f v u vt uvx vvy wvz px py pz axu ayu azu axv ayv azv rho rho0 g : ℝ) :\n    gfd04_eq21c ut uux vuy wuz f v u vt uvx vvy wvz px py pz axu ayu azu axv ayv azv rho rho0 g ↔\n  (ut + uux + vuy + wuz - f * v = -(1 / rho0) * px + axu + ayu + azu ∧\n      vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + axv + ayv + azv ∧\n      0 = -pz - rho * g) := by\n  rfl",
+        "declarationCode": "theorem recapitulated_momentum_equations_4_21c\n    (ut uux vuy wuz f v u vt uvx vvy wvz px py pz\n     axu ayu azu axv ayv azv rho rho0 g w fstar ax ay az : ℝ)\n    (h7a : gfd04_eq7a ut uux vuy wuz fstar w f v px ax ay az rho0)\n    (h7b : gfd04_eq7b vt uvx vvy wvz f u py ax ay az rho0)\n    (h19 : gfd04_eq19 pz rho g rho0) (hrho0 : rho0 ≠ 0)\n    (hdrop : fstar * w = 0)\n    (hR1 : ax + ay + az = axu + ayu + azu)\n    (hR2 : ax + ay + az = axv + ayv + azv) :\n    gfd04_eq21c ut uux vuy wuz f v u vt uvx vvy wvz px py pz\n      axu ayu azu axv ayv azv rho rho0 g := by\n  have ha : ut + uux + vuy + wuz + fstar * w - f * v =\n      -(1 / rho0) * px + ax + ay + az := h7a\n  have hb : vt + uvx + vvy + wvz + f * u =\n      -(1 / rho0) * py + ax + ay + az := h7b\n  have hc : 0 = -(1 / rho0) * pz - g * rho / rho0 := h19\n  rw [hdrop] at ha\n  have hax : ut + uux + vuy + wuz - f * v =\n      -(1 / rho0) * px + axu + ayu + azu := by linarith [ha, hR1]\n  have hby : vt + uvx + vvy + wvz + f * u =\n      -(1 / rho0) * py + axv + ayv + azv := by linarith [hb, hR2]\n  constructor\n  · exact hax\n  · constructor\n    · exact hby\n    · field_simp [hrho0] at hc ⊢\n      linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -17772,7 +17776,19 @@
           "azv",
           "rho",
           "rho0",
-          "g"
+          "g",
+          "w",
+          "fstar",
+          "ax",
+          "ay",
+          "az",
+          "h7a",
+          "h7b",
+          "h19",
+          "hrho0",
+          "hdrop",
+          "hR1",
+          "hR2"
         ],
         "expectedPatterns": [
           {
