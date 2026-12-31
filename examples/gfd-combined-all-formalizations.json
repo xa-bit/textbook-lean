@@ -10242,7 +10242,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hrho",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.20",
           "equations": [
@@ -10278,9 +10278,11 @@
       },
       "lean": {
         "theoremName": "pure_hydrostatic_definition_4_20",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq20 (pz rho0 : ℝ) : Prop := 0 = -(1 / rho0) * pz",
-        "declarationCode": "theorem pure_hydrostatic_definition_4_20 (pz rho0 : ℝ) (hrho0 : rho0 ≠ 0) :\n    gfd04_eq20 pz rho0 ↔ 0 = -(1 / rho0) * pz := by\n  have _ := hrho0\n  rfl",
+        "imports": [
+          "4.19"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem pure_hydrostatic_definition_4_20\n    (pz rho g rho0 : ℝ) (hrho0 : rho0 ≠ 0)\n    (h19 : gfd04_eq19 pz rho g rho0) (hrho : rho = 0) :\n    0 = -(1 / rho0) * pz := by\n  have h := (hydrostatic_boussinesq_definition_4_19 pz rho g rho0 hrho0).mp h19\n  rw [hrho] at h\n  field_simp [hrho0] at h ⊢\n  linarith",
         "additionalAssumptionKeys": [
           "nonzero_reference_density_4_20"
         ]
@@ -10288,8 +10290,12 @@
       "semantic": {
         "expectedParameters": [
           "pz",
+          "rho",
+          "g",
           "rho0",
-          "hrho0"
+          "hrho0",
+          "h19",
+          "hrho"
         ],
         "expectedPatterns": [
           {
@@ -24697,7 +24703,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.16",
           "equations": [
@@ -24711,7 +24717,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hrho0",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.16",
           "equations": [
@@ -24764,8 +24770,8 @@
       "lean": {
         "theoremName": "pressure_scale_from_geostrophy_4_16",
         "imports": [],
-        "definitionsCode": "def gfd04_eq16 (P rho0 L Omega U : ℝ) : Prop :=\n  P / (rho0 * L) = Omega * U → P = rho0 * Omega * L * U",
-        "declarationCode": "theorem pressure_scale_from_geostrophy_4_16 (P rho0 L Omega U : ℝ) :\n    gfd04_eq16 P rho0 L Omega U ↔\n      (P / (rho0 * L) = Omega * U → P = rho0 * Omega * L * U) := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem pressure_scale_from_geostrophy_4_16\n    (P rho0 L Omega U : ℝ) (hrho0 : rho0 ≠ 0) (hL : L ≠ 0)\n    (h : P / (rho0 * L) = Omega * U) :\n    P = rho0 * Omega * L * U := by\n  field_simp [hrho0, hL] at h ⊢\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -24774,7 +24780,10 @@
           "rho0",
           "L",
           "Omega",
-          "U"
+          "U",
+          "hrho0",
+          "hL",
+          "h"
         ],
         "expectedPatterns": [
           {

@@ -917,3 +917,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.37: `h_eos : drho = -alpha*dT + beta*dS` (the z-derivative of the linearized state relation) as hypothesis; `rw [h_eos]; ring` derives `nuE*drho = -alpha*nuE*dT + beta*nuE*dS`.
 - 4.34: hypotheses `hstressx : tzxo = rho0*nuE*duz`, `hstressy : ...`, and stress continuity `hcontx : tzxo = taux`, `hconty : tzyo = tauy`; derives both surface boundary equations by `linarith`.
 - Old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated. run+resume: 360 kernel-verified, ch4 76/76.
+
+
+## 51. Hypothesis-based 4.16 (pressure scale) and 4.20 (pure hydrostatic from 4.19)
+
+- 4.16: takes `hrho0 : rho0 ≠ 0`, `hL : L ≠ 0` and `h : P/(rho0*L) = Omega*U`; field_simp then linarith gives `P = rho0*Omega*L*U`.
+- 4.20: imports 4.19, takes `hrho0`, `h19 : gfd04_eq19 pz rho g rho0` and `hrho : rho = 0`; uses the 4.19 equivalence, sets rho=0, and derives `0 = -(1/rho0)*pz`.
+- Both old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated. run+resume: 360 kernel-verified.

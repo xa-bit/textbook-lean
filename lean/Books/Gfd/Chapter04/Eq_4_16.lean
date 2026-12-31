@@ -16,10 +16,10 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq16 (P rho0 L Omega U : ℝ) : Prop :=
-  P / (rho0 * L) = Omega * U → P = rho0 * Omega * L * U
 
-theorem pressure_scale_from_geostrophy_4_16 (P rho0 L Omega U : ℝ) :
-    gfd04_eq16 P rho0 L Omega U ↔
-      (P / (rho0 * L) = Omega * U → P = rho0 * Omega * L * U) := by
-  rfl
+theorem pressure_scale_from_geostrophy_4_16
+    (P rho0 L Omega U : ℝ) (hrho0 : rho0 ≠ 0) (hL : L ≠ 0)
+    (h : P / (rho0 * L) = Omega * U) :
+    P = rho0 * Omega * L * U := by
+  field_simp [hrho0, hL] at h ⊢
+  linarith
