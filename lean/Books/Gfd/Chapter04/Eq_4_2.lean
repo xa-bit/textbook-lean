@@ -16,9 +16,45 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq2 (uv ubar vbar upvp : ℝ) : Prop :=
-  uv = ubar * vbar + upvp
 
-theorem reynolds_average_product_identity_4_2 (uv ubar vbar upvp : ℝ) :
-    gfd04_eq2 uv ubar vbar upvp ↔ uv = ubar * vbar + upvp := by
-  rfl
+theorem reynolds_average_product_identity_4_2
+    (L : (ℝ → ℝ) →ₗ[ℝ] ℝ) (hL1 : L (fun _ : ℝ => (1 : ℝ)) = 1)
+    (u v : ℝ → ℝ) :
+    L (fun x => u x * v x) =
+      L u * L v + L (fun x => (u x - L u) * (v x - L v)) := by
+  have hconst : ∀ c : ℝ, L (fun _ : ℝ => c) = c := by
+    intro c
+    have h := L.map_smul c (fun _ : ℝ => (1 : ℝ))
+    have hfun : (fun x : ℝ => c) = c • (fun _ : ℝ => (1 : ℝ)) := by
+      funext x; simp
+    rw [hfun, h]
+    simp [hL1]
+  have hup : L (fun x : ℝ => u x - L u) = 0 := by
+    have h : (fun x : ℝ => u x - L u) = (fun x => u x) - (fun _ : ℝ => L u) := by
+      funext x; simp
+    rw [h, map_sub, hconst]
+    simp
+  have hvp : L (fun x : ℝ => v x - L v) = 0 := by
+    have h : (fun x : ℝ => v x - L v) = (fun x => v x) - (fun _ : ℝ => L v) := by
+      funext x; simp
+    rw [h, map_sub, hconst]
+    simp
+  have hterm1 : L (fun x : ℝ => L u * (v x - L v)) = 0 := by
+    have hsm : (fun x : ℝ => L u * (v x - L v)) = L u • (fun x : ℝ => v x - L v) := rfl
+    rw [hsm, L.map_smul, hvp]
+    simp
+  have hterm2 : L (fun x : ℝ => (u x - L u) * L v) = 0 := by
+    have hsm : (fun x : ℝ => (u x - L u) * L v) = L v • (fun x : ℝ => u x - L u) := by
+      funext x
+      simp
+      ring
+    rw [hsm, L.map_smul, hup]
+    simp
+  have expand : (fun x : ℝ => u x * v x)
+      = (fun _ : ℝ => L u * L v) + (fun x => L u * (v x - L v)) +
+          (fun x => (u x - L u) * L v) + (fun x => (u x - L u) * (v x - L v)) := by
+    funext x
+    simp only [Pi.add_apply]
+    ring
+  rw [expand, map_add, map_add, map_add, hconst, hterm1, hterm2]
+  ring

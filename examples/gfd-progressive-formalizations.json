@@ -14424,7 +14424,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "L",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.2",
           "equations": [
@@ -14438,7 +14438,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "L",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.2",
           "equations": [
@@ -14452,7 +14452,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "L",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.2",
           "equations": [
@@ -14537,16 +14537,16 @@
       "lean": {
         "theoremName": "reynolds_average_product_identity_4_2",
         "imports": [],
-        "definitionsCode": "def gfd04_eq2 (uv ubar vbar upvp : ℝ) : Prop :=\n  uv = ubar * vbar + upvp",
-        "declarationCode": "theorem reynolds_average_product_identity_4_2 (uv ubar vbar upvp : ℝ) :\n    gfd04_eq2 uv ubar vbar upvp ↔ uv = ubar * vbar + upvp := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem reynolds_average_product_identity_4_2\n    (L : (ℝ → ℝ) →ₗ[ℝ] ℝ) (hL1 : L (fun _ : ℝ => (1 : ℝ)) = 1)\n    (u v : ℝ → ℝ) :\n    L (fun x => u x * v x) =\n      L u * L v + L (fun x => (u x - L u) * (v x - L v)) := by\n  have hconst : ∀ c : ℝ, L (fun _ : ℝ => c) = c := by\n    intro c\n    have h := L.map_smul c (fun _ : ℝ => (1 : ℝ))\n    have hfun : (fun x : ℝ => c) = c • (fun _ : ℝ => (1 : ℝ)) := by\n      funext x; simp\n    rw [hfun, h]\n    simp [hL1]\n  have hup : L (fun x : ℝ => u x - L u) = 0 := by\n    have h : (fun x : ℝ => u x - L u) = (fun x => u x) - (fun _ : ℝ => L u) := by\n      funext x; simp\n    rw [h, map_sub, hconst]\n    simp\n  have hvp : L (fun x : ℝ => v x - L v) = 0 := by\n    have h : (fun x : ℝ => v x - L v) = (fun x => v x) - (fun _ : ℝ => L v) := by\n      funext x; simp\n    rw [h, map_sub, hconst]\n    simp\n  have hterm1 : L (fun x : ℝ => L u * (v x - L v)) = 0 := by\n    have hsm : (fun x : ℝ => L u * (v x - L v)) = L u • (fun x : ℝ => v x - L v) := rfl\n    rw [hsm, L.map_smul, hvp]\n    simp\n  have hterm2 : L (fun x : ℝ => (u x - L u) * L v) = 0 := by\n    have hsm : (fun x : ℝ => (u x - L u) * L v) = L v • (fun x : ℝ => u x - L u) := by\n      funext x\n      simp\n      ring\n    rw [hsm, L.map_smul, hup]\n    simp\n  have expand : (fun x : ℝ => u x * v x)\n      = (fun _ : ℝ => L u * L v) + (fun x => L u * (v x - L v)) +\n          (fun x => (u x - L u) * L v) + (fun x => (u x - L u) * (v x - L v)) := by\n    funext x\n    simp only [Pi.add_apply]\n    ring\n  rw [expand, map_add, map_add, map_add, hconst, hterm1, hterm2]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "uv",
-          "ubar",
-          "vbar",
-          "upvp"
+          "L",
+          "hL1",
+          "u",
+          "v"
         ],
         "expectedPatterns": [
           {

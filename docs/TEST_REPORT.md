@@ -974,3 +974,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.44: takes the first-order nodal Taylor relation `h : Ttm1 = Ttm - dx*dTdx` and `hdx : dx≠0`; derives `(Ttm - Ttm1)/dx = dTdx` by rw/field_simp/ring.
 - 4.45: takes symmetric Taylor expansions through fourth order at x_i±h and x_i±2h (hp1/hm1/hp2/hm2) plus dx = h and h≠0; proves the 4/3, −1/3 centered fourth-order stencil equals dTdx by field_simp/ring (odd-derivative terms cancel).
 - Old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated. run+resume: 360 kernel-verified; 4317 server restarted.
+
+
+## 59. 4.2 Reynolds average product identity derived from a linear averaging functional
+
+- Model the averaging operator as `L : (ℝ → ℝ) →ₗ[ℝ] ℝ` with `hL1 : L (fun _ => 1) = 1`.
+- From linearity (`L.map_smul`, `map_add`) and `hL1`, prove hconst: `L (fun _ => c) = c`, and hup/hvp: the fluctuation `u − L u` / `v − L v` has mean zero.
+- Expand pointwise `u*v = (Lu*Lv) + Lu*(v−Lv) + (u−Lu)*Lv + (u−Lu)*(v−Lv)`, apply L, cancel the two mixed terms via hup/hvp, and get `L (u*v) = Lu*Lv + L ((u−Lu)*(v−Lv))` (4.2).
+- Old gfd04_eq2 wrapper removed; expectedParameters now L/hL1/u/v; assumption leanRepresentation L. run+resume: 360 kernel-verified.
