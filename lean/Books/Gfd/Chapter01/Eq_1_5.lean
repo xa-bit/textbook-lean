@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.6 (chapter 1)
 Target equation: (1.5)
-Source equations used: (1.5)
+Source equations used: (1.5), (1.3), (1.4)
 Formalization provenance: curated_fixture
 Theorem: scaling_relations_definition_1_5
 Imports: Mathlib

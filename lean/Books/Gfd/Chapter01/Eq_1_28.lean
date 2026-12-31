@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.11 (chapter 1)
 Target equation: (1.28)
-Source equations used: (1.28)
+Source equations used: (1.28), (1.24)
 Formalization provenance: curated_fixture
 Theorem: general_stencil_definition_1_28
 Imports: Mathlib

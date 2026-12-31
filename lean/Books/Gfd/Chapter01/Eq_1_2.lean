@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.5 (chapter 1)
 Target equation: (1.2)
-Source equations used: (1.2)
+Source equations used: (1.2), (1.1)
 Formalization provenance: curated_fixture
 Theorem: omega_definition_1_2
 Imports: Mathlib

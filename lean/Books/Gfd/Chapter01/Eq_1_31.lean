@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.12 (chapter 1)
 Target equation: (1.31)
-Source equations used: (1.31)
+Source equations used: (1.31), (1.23)
 Formalization provenance: curated_fixture
 Theorem: sinusoid_phase_definition_1_31
 Imports: Mathlib

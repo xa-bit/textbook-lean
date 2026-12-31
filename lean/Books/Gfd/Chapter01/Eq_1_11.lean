@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.10 (chapter 1)
 Target equation: (1.11)
-Source equations used: (1.11)
+Source equations used: (1.11), (1.10), (1.9)
 Formalization provenance: curated_fixture
 Theorem: forward_difference_definition_1_11
 Imports: Mathlib

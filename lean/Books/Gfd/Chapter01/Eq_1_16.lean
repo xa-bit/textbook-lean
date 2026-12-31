@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.10 (chapter 1)
 Target equation: (1.16)
-Source equations used: (1.16)
+Source equations used: (1.16), (1.11), (1.12), (1.13), (1.14)
 Formalization provenance: curated_fixture
 Theorem: grid_spacing_smallness_definition_1_16
 Imports: Mathlib

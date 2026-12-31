@@ -13,7 +13,7 @@ import { loadConfig } from "../src/core/config.js";
 import { openDb } from "../src/core/db.js";
 import { ModelClient, parseModelJson } from "../src/core/models.js";
 
-type Candidate = { equationNumber: string; raw: string; lineStart: number | null };
+type Candidate = { equationNumber: string; equationId: string; raw: string; lineStart: number | null };
 type Proposal = Record<string, any>;
 
 const chapterArg = process.argv[2] ?? "4";
@@ -30,23 +30,26 @@ async function main() {
   const bookId = "book_gfd_ce60786f";
   const chapterId = `${bookId}-ch${chapterArg.padStart(2, "0")}`;
   const targets = db.all<any>(
-    "SELECT id,equation_number,raw,line_start,line_end,surrounding_text FROM equations WHERE book_id=? AND chapter_id=? AND equation_number IS NOT NULL ORDER BY line_start, id",
+    "SELECT id,equation_number,raw,line_start,line_end,surrounding_text FROM equations WHERE book_id=? AND chapter_id=? ORDER BY line_start, id",
     bookId,
     chapterId,
   );
-  if (targets.length === 0) throw new Error(`no numbered equations in chapter ${chapterArg}`);
+  if (targets.length === 0) throw new Error(`no equations in chapter ${chapterArg}`);
   const extra = process.env.CROSS_CHAPTER === "1"
-    ? db.all<any>("SELECT equation_number,raw,line_start FROM equations WHERE book_id=? AND equation_number IS NOT NULL AND chapter_id!=? AND cast(substr(chapter_id, -2) as integer) < cast(? as integer) ORDER BY line_start", bookId, chapterId, chapterArg)
+    ? db.all<any>("SELECT id,equation_number,raw,line_start FROM equations WHERE book_id=? AND equation_number IS NOT NULL AND chapter_id!=? AND cast(substr(chapter_id, -2) as integer) < cast(? as integer) ORDER BY line_start", bookId, chapterId, chapterArg)
     : [];
-  const candidates: Candidate[] = [...targets, ...extra].map((r: any) => ({
-    equationNumber: r.equation_number, raw: r.raw, lineStart: r.line_start,
+  // Numbered equations are the citable source candidates. Unnumbered equations are
+  // targets too, but they are linked to preceding numbered equations.
+  const candidates: Candidate[] = [...targets.filter((t: any) => t.equation_number), ...extra].map((r: any) => ({
+    equationNumber: r.equation_number, equationId: r.id, raw: r.raw, lineStart: r.line_start,
   }));
 
   const existing = fs.existsSync(outPath)
     ? JSON.parse(fs.readFileSync(outPath, "utf8"))
     : { schemaVersion: "1.0.0", kind: "gfd-derivation-llm-proposal", bookId, chapter: chapterArg, proposals: {} };
   const proposals: Record<string, Proposal> = existing.proposals ?? {};
-  const unfinished = targets.filter((t: any) => !proposals[t.equation_number]?.ok);
+  const proposalKeyOf = (t: any): string => t.equation_number ?? t.id;
+  const unfinished = targets.filter((t: any) => !proposals[proposalKeyOf(t)]?.ok);
 
   const instructions = [
     "You are a mathematical derivation analyst for a geophysical fluid dynamics textbook.",
@@ -63,12 +66,14 @@ async function main() {
   let done = 0;
   async function one(target: any): Promise<void> {
     const num = target.equation_number;
+    const key = proposalKeyOf(target);
     const others = candidates.filter((c) => c.equationNumber !== num);
     const userPayload = {
-      target: { equationNumber: num, raw: target.raw, lineStart: target.line_start, lineEnd: target.line_end, surroundingText: target.surrounding_text },
+      target: { equationNumber: num, equationId: target.id, raw: target.raw, lineStart: target.line_start, lineEnd: target.line_end, surroundingText: target.surrounding_text },
       candidateEquations: others,
       responseShape: {
         targetEquationNumber: num,
+        targetEquationId: target.id,
         classification: "derived_from_equations | derived_from_assumptions_and_equations | derived_from_assumptions | genuinely_primitive",
         sourceEquations: [{ equationNumber: "must be one of candidateEquations", relation: "short_operation", rationale: "how it is used", evidenceQuote: "literal quote from surroundingText" }],
         assumptions: [{ key: "snake_case_identifier", statement: "short mathematical statement (plain ASCII or LaTeX)", kind: "mathematical | physical | source-premise | first-principle | definitional | approximation | discretization", explicitInSource: true, explanation: "why the derivation needs it", evidenceQuote: "literal quote if explicit" }],
@@ -83,8 +88,8 @@ async function main() {
         const completion = await client.complete("chain_extractor", messages, JSON.stringify({ prompt: "gfd-derivation-extractor-v1", userPayload }));
         const parsed = parseModelJson(completion.text, (v) => v as any) as any;
         if (parsed.targetEquationNumber && parsed.targetEquationNumber !== num) throw new Error(`target mismatch ${parsed.targetEquationNumber}`);
-        proposals[num] = {
-          ok: true, equationNumber: num, ...parsed,
+        proposals[key] = {
+          ok: true, equationNumber: num, equationId: target.id, ...parsed,
           sourceEquations: Array.isArray(parsed.sourceEquations) ? parsed.sourceEquations : [],
           assumptions: Array.isArray(parsed.assumptions) ? parsed.assumptions : [],
           steps: Array.isArray(parsed.steps) ? parsed.steps : [],
@@ -92,13 +97,13 @@ async function main() {
           provider: completion.provider, model: completion.model, promptVersion: completion.promptVersion, inputHash: completion.inputHash,
         };
         done += 1;
-        console.log(`[${done}/${unfinished.length}] ${num}: ${parsed.classification}; sources=${proposals[num].sourceEquations.length}; assumptions=${proposals[num].assumptions.length}; steps=${proposals[num].steps.length}`);
+        console.log(`[${done}/${unfinished.length}] ${key}: ${parsed.classification}; sources=${proposals[key].sourceEquations.length}; assumptions=${proposals[key].assumptions.length}; steps=${proposals[key].steps.length}`);
         fs.writeFileSync(outPath, JSON.stringify({ ...existing, proposals }, null, 2) + "\n");
         return;
       } catch (error) {
         console.error(`retry ${attempt} for ${num}:`, error instanceof Error ? error.message.slice(0, 300) : error);
         if (attempt === maxRetries) {
-          proposals[num] = { ok: false, equationNumber: num, error: String(error) };
+          proposals[key] = { ok: false, equationNumber: num, equationId: target.id, error: String(error) };
           fs.writeFileSync(outPath, JSON.stringify({ ...existing, proposals }, null, 2) + "\n");
         }
       }

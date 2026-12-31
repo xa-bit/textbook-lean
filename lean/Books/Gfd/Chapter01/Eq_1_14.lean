@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.10 (chapter 1)
 Target equation: (1.14)
-Source equations used: (1.14)
+Source equations used: (1.14), (1.13), (1.7)
 Formalization provenance: curated_fixture
 Theorem: time_step_smallness_definition_1_14
 Imports: Mathlib

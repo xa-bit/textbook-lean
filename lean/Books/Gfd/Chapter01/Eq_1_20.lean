@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.11 (chapter 1)
 Target equation: (1.20)
-Source equations used: (1.20)
+Source equations used: (1.20), (1.19)
 Formalization provenance: curated_fixture
 Theorem: taylor_expansion_1_20
 Imports: Mathlib

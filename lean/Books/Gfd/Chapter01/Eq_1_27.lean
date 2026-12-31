@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.11 (chapter 1)
 Target equation: (1.27)
-Source equations used: (1.25), (1.27)
+Source equations used: (1.25), (1.27), (1.26)
 Formalization provenance: curated_fixture
 Theorem: truncation_error_1_27
 Imports: Mathlib

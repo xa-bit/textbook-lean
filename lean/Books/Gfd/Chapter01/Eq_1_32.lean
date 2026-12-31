@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 1.12 (chapter 1)
 Target equation: (1.32)
-Source equations used: (1.32)
+Source equations used: (1.32), (1.31)
 Formalization provenance: curated_fixture
 Theorem: sampled_sinusoid_definition_1_32
 Imports: Mathlib

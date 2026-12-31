@@ -1123,3 +1123,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Data (4.54 assumptions, both fixture files): split the previous merged `nonzero_separation_4_54` into `order_positive_4_54` (m>0 → hm), `time_step_nonzero_4_54` (Δt≠0 → hdt), `amplitude_nonzero_4_54` (a≠0 → ha); the approximation assumption now states the 4.48 ansatz and maps to h48; `third_evaluation_at_4dt_4_54` is marked non-necessary (uN is total) and points at uN. Derivation step assumptionKeys updated.
 - Also note: the 4.54 Lean module imports only 4.48 and instantiates h48 at 4dt,2dt,dt; 4.49 is a derivation-metadata node, not a Lean lemma used by this proof.
 - After npm run build + restart 4317 + run + resume: 361 verified total; 4.54 and 5.45 kernel-verified (4.54 semantic changes_requested, 5.45 reviewed). Full lake build previously 19173 jobs.
+
+
+## 77. Whole-book relationship enrichment started: chapter 1 (numbered + unnumbered)
+
+- Generalized `scripts/gfd-derivation-extract.ts`: targets now include unnumbered equations (proposal key = equationId; numbered targets still keyed by equationNumber); source candidates remain numbered equations. Added `scripts/gfd-derivation-apply.py` to merge a chapter's proposals into both fixture files (sourceEquationNumbers union; LLM assumptions appended with suffixed keys; derivation steps replaced; assumptionKeys remapped).
+- Ran for chapter 1: 42/42 proposals (35 numbered + 7 unnumbered; classification: 27 derived_from_assumptions_and_equations, 7 derived_from_assumptions, 4 derived_from_equations, 4 genuinely_primitive). File: examples/gfd-ch1-derivation-proposals.json.
+- Examples now linked: 1.25 ← 1.24, 1.12 (3 steps); unnumbered eq007 (atmosphere/ocean scales) ← 1.5, 1.6; unnumbered coefficient conditions eq027–eq032 ← 1.25 (and 1.24 for eq027); 1.26 ← 1.24,1.25; 1.27 ← 1.25.
+- 86 LLM assumptions were appended to chapter-1 fixtures. They have no leanRepresentation (the chapter-1 Lean declarations were not regenerated with these hypotheses), so they are marked necessaryForTheorem=false / introducedDuringFormalization=false; they document the textual derivation without claiming to be Lean hypotheses. This avoids a rule_audit regression.
+- run+resume: 361 verified total (247 kernel_verified + 114 semantic_reviewed); chapter 1 still 42/42 verified. After re-review chapter-1 semantic: 5 reviewed, 37 changes_requested (the new assumptions changed the semantic-audit input).
