@@ -26,7 +26,7 @@ function SemanticPanel({ reviews }: { reviews: SemanticReview[] }) {
   if (reviews.length === 0) {
     return <Empty>{t("No semantic review has been recorded. Kernel verification alone is not semantic approval.")}</Empty>;
   }
-  const latest = reviews[0]!;
+  const latest = reviews.find((review) => review.reviewMethod !== "rule_audit") ?? reviews[0]!;
   const checks = Object.entries(latest.checks);
   return (
     <>
@@ -36,9 +36,19 @@ function SemanticPanel({ reviews }: { reviews: SemanticReview[] }) {
         <span className="muted">{label(latest.reviewerRole)} · {latest.reviewerProvider} / {latest.reviewerModel}</span>
         <span className="muted">{formatDate(latest.createdAt)}</span>
       </div>
-      <div className="notice">
-        {t("A rule audit is an independent mechanical pre-check. Passing it does not prove semantic equivalence and does not set")} <code>semantic_reviewed</code>{t(". Only a separately recorded model or human semantic review can do that.")}
-      </div>
+      {latest.recommendation && (
+        <p><strong>{t("Recommendation")}:</strong> <code>{latest.recommendation}</code></p>
+      )}
+      {latest.status === "changes_requested" && (
+        <div className="notice">
+          {t("This review requested changes. The checks marked ✕ below are the failed checks; the findings explain why.")}
+        </div>
+      )}
+      {latest.reviewMethod === "rule_audit" && (
+        <div className="notice">
+          {t("A rule audit is an independent mechanical pre-check. Passing it does not prove semantic equivalence and does not set")} <code>semantic_reviewed</code>{t(". Only a separately recorded model or human semantic review can do that.")}
+        </div>
+      )}
       <div className="checks-grid">
         {checks.map(([key, value]) => (
           <div className="check-row" key={key}>
@@ -132,6 +142,10 @@ export function EquationPage() {
   const { equation: eq } = data;
   const verification = data.lean?.latestVerification ?? null;
   const spec = data.formalizationSpec;
+  const semanticLatest = data.semanticReviews.find((review) => review.reviewMethod !== "rule_audit") ?? data.semanticReviews[0] ?? data.lean?.semanticReviews?.[0] ?? null;
+  const failedSemanticChecks = semanticLatest
+    ? Object.entries(semanticLatest.checks).filter(([, value]) => value === false).map(([key]) => key)
+    : [];
   return (
     <>
       <Breadcrumbs items={[
@@ -152,6 +166,18 @@ export function EquationPage() {
         <div><span className="status-label">{t("Lean kernel")}</span>{verification?.kernelVerified ? <Badge value="kernel_verified" tone="good" /> : <Badge value={verification ? "verification_failed" : "not run"} />}</div>
         <div><span className="status-label">{t("Provenance")}</span><code>{label(spec?.provenance ?? "catalogued")}</code></div>
       </div>
+
+      {eq.semanticStatus === "changes_requested" && semanticLatest && (
+        <div className="notice">
+          <strong>{t("Semantic review requested changes:")}</strong>{" "}
+          {t("{{failed}} of {{total}} checks failed: {{checks}}", {
+            failed: failedSemanticChecks.length,
+            total: Object.keys(semanticLatest.checks).length,
+            checks: failedSemanticChecks.join(", "),
+          })}{" "}
+          <a href="#semantic-review">{t("See the review findings")}</a>
+        </div>
+      )}
 
       {data.comparison && (
         <ComparisonPanel
@@ -496,9 +522,11 @@ export function EquationPage() {
         )}
       </Card>
 
-      <Card title={t("Semantic review")} subtitle={t("Independent fidelity review; nothing here is inferred from compiler success.")}>
-        <SemanticPanel reviews={data.semanticReviews.length ? data.semanticReviews : data.lean?.semanticReviews ?? []} />
-      </Card>
+      <div id="semantic-review">
+        <Card title={t("Semantic review")} subtitle={t("Independent fidelity review; nothing here is inferred from compiler success.")}>
+          <SemanticPanel reviews={data.semanticReviews.length ? data.semanticReviews : data.lean?.semanticReviews ?? []} />
+        </Card>
+      </div>
 
       <Card title={t("Applicability, assumptions, and limitations")}>
         <ul className="prose-list">

@@ -633,7 +633,7 @@ export function getEquationDetail(db: TextbookDb, equationId: string) {
     equationId,
   );
   const semanticReviews = db.all<Record<string, unknown>>(
-    `SELECT * FROM semantic_reviews WHERE equation_id = ? ORDER BY created_at DESC`,
+    `SELECT * FROM semantic_reviews WHERE equation_id = ? ORDER BY created_at DESC, CASE WHEN review_method = 'rule_audit' THEN 1 ELSE 0 END, id DESC`,
     equationId,
   ).map(mapSemanticReviewRow);
   const humanReviews = db.all<Record<string, unknown>>(
