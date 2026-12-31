@@ -20366,7 +20366,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hplus",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.39",
           "equations": [
@@ -20380,7 +20380,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.39",
           "equations": [
@@ -20394,7 +20394,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hplus",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.39",
           "equations": [
@@ -20408,7 +20408,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hplus",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.39",
           "equations": [
@@ -20422,7 +20422,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hplus",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.39",
           "equations": [
@@ -20565,17 +20565,24 @@
       "lean": {
         "theoremName": "boundary_derivative_approximation_4_39",
         "imports": [],
-        "definitionsCode": "def gfd04_eq39 (Tt2 Tt1 dx dTdx d3Tdx3 : ℝ) : Prop :=\n  (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3",
-        "declarationCode": "theorem boundary_derivative_approximation_4_39 (Tt2 Tt1 dx dTdx d3Tdx3 : ℝ) :\n    gfd04_eq39 Tt2 Tt1 dx dTdx d3Tdx3 ↔\n      (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3 := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem boundary_derivative_approximation_4_39\n    (T1 T2 Tb Tp Tpp Tppp h dx : ℝ)\n    (hplus : T2 = Tb + h * Tp + h ^ 2 / 2 * Tpp + h ^ 3 / 6 * Tppp)\n    (hminus : T1 = Tb - h * Tp + h ^ 2 / 2 * Tpp - h ^ 3 / 6 * Tppp)\n    (hdx : dx = 2 * h) (hh : h ≠ 0) :\n    (T2 - T1) / dx = Tp + (dx ^ 2 / 24) * Tppp := by\n  subst hdx\n  rw [hplus, hminus]\n  field_simp [hh]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "Tt2",
-          "Tt1",
+          "T1",
+          "T2",
+          "Tb",
+          "Tp",
+          "Tpp",
+          "Tppp",
+          "h",
           "dx",
-          "dTdx",
-          "d3Tdx3"
+          "hplus",
+          "hminus",
+          "hdx",
+          "hh"
         ],
         "expectedPatterns": [
           {
@@ -20762,7 +20769,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hplus",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.41",
           "equations": [
@@ -20776,7 +20783,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.41",
           "equations": [
@@ -20790,7 +20797,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hplus",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.41",
           "equations": [
@@ -20879,17 +20886,22 @@
       "lean": {
         "theoremName": "boundary_half_point_average_4_41",
         "imports": [],
-        "definitionsCode": "def gfd04_eq41 (Tt1 Tt2 Tb dx d2Tdx2 : ℝ) : Prop :=\n  (Tt1 + Tt2) / 2 = Tb + (dx ^ 2 / 8) * d2Tdx2",
-        "declarationCode": "theorem boundary_half_point_average_4_41 (Tt1 Tt2 Tb dx d2Tdx2 : ℝ) :\n    gfd04_eq41 Tt1 Tt2 Tb dx d2Tdx2 ↔\n      (Tt1 + Tt2) / 2 = Tb + (dx ^ 2 / 8) * d2Tdx2 := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem boundary_half_point_average_4_41\n    (T1 T2 Tb Tp Tpp h dx : ℝ)\n    (hplus : T2 = Tb + h * Tp + h ^ 2 / 2 * Tpp)\n    (hminus : T1 = Tb - h * Tp + h ^ 2 / 2 * Tpp)\n    (hdx : dx = 2 * h) :\n    (T1 + T2) / 2 = Tb + (dx ^ 2 / 8) * Tpp := by\n  subst hdx\n  rw [hplus, hminus]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "Tt1",
-          "Tt2",
+          "T1",
+          "T2",
           "Tb",
+          "Tp",
+          "Tpp",
+          "h",
           "dx",
-          "d2Tdx2"
+          "hplus",
+          "hminus",
+          "hdx"
         ],
         "expectedPatterns": [
           {

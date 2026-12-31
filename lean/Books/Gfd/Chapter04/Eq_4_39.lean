@@ -16,10 +16,14 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq39 (Tt2 Tt1 dx dTdx d3Tdx3 : ℝ) : Prop :=
-  (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3
 
-theorem boundary_derivative_approximation_4_39 (Tt2 Tt1 dx dTdx d3Tdx3 : ℝ) :
-    gfd04_eq39 Tt2 Tt1 dx dTdx d3Tdx3 ↔
-      (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3 := by
-  rfl
+theorem boundary_derivative_approximation_4_39
+    (T1 T2 Tb Tp Tpp Tppp h dx : ℝ)
+    (hplus : T2 = Tb + h * Tp + h ^ 2 / 2 * Tpp + h ^ 3 / 6 * Tppp)
+    (hminus : T1 = Tb - h * Tp + h ^ 2 / 2 * Tpp - h ^ 3 / 6 * Tppp)
+    (hdx : dx = 2 * h) (hh : h ≠ 0) :
+    (T2 - T1) / dx = Tp + (dx ^ 2 / 24) * Tppp := by
+  subst hdx
+  rw [hplus, hminus]
+  field_simp [hh]
+  ring

@@ -16,10 +16,13 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq41 (Tt1 Tt2 Tb dx d2Tdx2 : ℝ) : Prop :=
-  (Tt1 + Tt2) / 2 = Tb + (dx ^ 2 / 8) * d2Tdx2
 
-theorem boundary_half_point_average_4_41 (Tt1 Tt2 Tb dx d2Tdx2 : ℝ) :
-    gfd04_eq41 Tt1 Tt2 Tb dx d2Tdx2 ↔
-      (Tt1 + Tt2) / 2 = Tb + (dx ^ 2 / 8) * d2Tdx2 := by
-  rfl
+theorem boundary_half_point_average_4_41
+    (T1 T2 Tb Tp Tpp h dx : ℝ)
+    (hplus : T2 = Tb + h * Tp + h ^ 2 / 2 * Tpp)
+    (hminus : T1 = Tb - h * Tp + h ^ 2 / 2 * Tpp)
+    (hdx : dx = 2 * h) :
+    (T1 + T2) / 2 = Tb + (dx ^ 2 / 8) * Tpp := by
+  subst hdx
+  rw [hplus, hminus]
+  ring

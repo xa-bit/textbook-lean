@@ -931,3 +931,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.23: replaced the definitional wrapper with a ratio derivation: with `hU : U ≠ 0`, `hT : T ≠ 0`, `hO : Omega ≠ 0`, `(U/T)/(Omega*U) = 1/(Omega*T)` (field_simp).
 - 4.24: `(U^2/L)/(Omega*U) = U/(Omega*L)` with hU, hL, hO (field_simp).
 - Removed the old gfd04_RoT/gfd04_Ro definitions (only referenced by their own fixtures); expectedParameters and assumption leanRepresentation remapped (nonzero scales -> hU/hT/hO; scale terms -> U/T/Omega etc.). run+resume: 360 kernel-verified.
+
+
+## 53. Taylor-hypothesis derivations of 4.39 and 4.41
+
+- Hypothesis both nodal Taylor expansions about x_b (T̃₂ at x_b+h, T̃₁ at x_b−h through third order for 4.39; second order for 4.41) plus dx = 2h.
+- 4.39: `(T2 - T1)/dx = Tp + (dx^2/24)*Tppp` from the two expansions (field_simp [hh]; ring).
+- 4.41: `(T1 + T2)/2 = Tb + (dx^2/8)*Tpp` from the two second-order expansions (ring after subst hdx).
+- ExpectedParameters and assumption leanRepresentation updated to hplus/hminus/hdx/hh. run+resume: 360 kernel-verified.
