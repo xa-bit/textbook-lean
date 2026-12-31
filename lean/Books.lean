@@ -47,8 +47,11 @@ import Books.Gfd.Chapter15.Eq_15_17
 import Books.Gfd.Chapter15.Eq_15_18
 import Books.Gfd.Chapter15.Eq_15_19
 import Books.Gfd.Chapter15.Eq_15_2
+import Books.Gfd.Chapter15.Eq_15_20
+import Books.Gfd.Chapter15.Eq_15_21
 import Books.Gfd.Chapter15.Eq_15_22
 import Books.Gfd.Chapter15.Eq_15_23
+import Books.Gfd.Chapter15.Eq_15_25
 import Books.Gfd.Chapter15.Eq_15_26
 import Books.Gfd.Chapter15.Eq_15_27
 import Books.Gfd.Chapter15.Eq_15_28
@@ -76,8 +79,10 @@ import Books.Gfd.Chapter15.Eq_15_45
 import Books.Gfd.Chapter15.Eq_15_46
 import Books.Gfd.Chapter15.Eq_15_47
 import Books.Gfd.Chapter15.Eq_15_48
+import Books.Gfd.Chapter15.Eq_15_49
 import Books.Gfd.Chapter15.Eq_15_5
 import Books.Gfd.Chapter15.Eq_15_50
+import Books.Gfd.Chapter15.Eq_15_51
 import Books.Gfd.Chapter15.Eq_15_52
 import Books.Gfd.Chapter15.Eq_15_53
 import Books.Gfd.Chapter15.Eq_15_54

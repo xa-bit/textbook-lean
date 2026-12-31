@@ -411,7 +411,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (6.29) | `exact_dispersion_discrete_6_29` | kernel+语义通过(语义通过) | (6.22), (6.29) |
 | (6.33) | `upwind_update_definition_6_33` | kernel+语义通过(语义通过) | (6.33) |
 
-### 第 15 章(默认工作区(第 15–16 章及第 2/3 章节样本),80 个节点)
+### 第 15 章(默认工作区(第 15–16 章及第 2/3 章节样本),85 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -495,6 +495,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (15.83) | `uniform_limiter_bounds_sufficient_15_83` | kernel-verified(语义:需修改) | (15.80), (15.83) |
 | (15.84) | `final_tvd_limiter_bounds_15_84` | kernel+语义通过(语义通过) | (15.83), (15.84) |
 | (15.9) | `potential_vorticity_definition_15_9` | kernel+语义通过(语义通过) | (15.9) |
+| (15.20) | `potential_energy_release_definition_15_20` | kernel-verified(语义:需修改) | (15.20) |
+| (15.21) | `kinetic_energy_production_definition_15_21` | kernel-verified(语义:需修改) | (15.21) |
+| (15.25) | `variational_stationarity_definition_15_25` | kernel-verified(语义:需修改) | (15.25) |
+| (15.49) | `grid_variation_uniformity_definition_15_49` | kernel-verified(语义:需修改) | (15.49) |
+| (15.51) | `coordinate_gradient_uniformity_definition_15_51` | kernel-verified(语义:需修改) | (15.51) |
 
 ### 第 16 章(默认工作区(第 15–16 章及第 2/3 章节样本),3 个节点)
 
@@ -720,8 +725,11 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (15.17) | (15.17) |
 | (15.18) | (15.18) |
 | (15.19) | (15.19) |
+| (15.20) | (15.20) |
+| (15.21) | (15.21) |
 | (15.22) | (15.22) |
 | (15.23) | (15.23), (15.29), (15.43) |
+| (15.25) | (15.25) |
 | (15.26) | (15.26) |
 | (15.27) | (15.27) |
 | (15.28) | (15.28) |
@@ -744,7 +752,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (15.46) | (15.46) |
 | (15.47) | (15.47) |
 | (15.48) | (15.48) |
+| (15.49) | (15.49) |
 | (15.50) | (15.50) |
+| (15.51) | (15.51) |
 | (15.52) | (15.52) |
 | (15.53) | (15.53) |
 | (15.54) | (15.54) |
