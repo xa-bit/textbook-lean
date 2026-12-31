@@ -16,9 +16,8 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq46 (epsu utilde u : ℝ) : Prop :=
-  epsu = utilde - u
+noncomputable def discretization_error (u : ℝ) (uN : ℝ → ℝ) (s : ℝ) : ℝ := uN s - u
 
-theorem discretization_error_definition_4_46 (epsu utilde u : ℝ) :
-    gfd04_eq46 epsu utilde u ↔ epsu = utilde - u := by
+theorem discretization_error_definition_4_46 (u : ℝ) (uN : ℝ → ℝ) (s : ℝ) :
+    discretization_error u uN s = uN s - u := by
   rfl

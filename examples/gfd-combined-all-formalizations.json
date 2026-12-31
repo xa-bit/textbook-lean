@@ -29222,7 +29222,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "discretization_error",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.46",
           "equations": [
@@ -29255,15 +29255,15 @@
       "lean": {
         "theoremName": "discretization_error_definition_4_46",
         "imports": [],
-        "definitionsCode": "def gfd04_eq46 (epsu utilde u : ℝ) : Prop :=\n  epsu = utilde - u",
-        "declarationCode": "theorem discretization_error_definition_4_46 (epsu utilde u : ℝ) :\n    gfd04_eq46 epsu utilde u ↔ epsu = utilde - u := by\n  rfl",
+        "definitionsCode": "noncomputable def discretization_error (u : ℝ) (uN : ℝ → ℝ) (s : ℝ) : ℝ := uN s - u\n",
+        "declarationCode": "theorem discretization_error_definition_4_46 (u : ℝ) (uN : ℝ → ℝ) (s : ℝ) :\n    discretization_error u uN s = uN s - u := by\n  rfl",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "epsu",
-          "utilde",
-          "u"
+          "u",
+          "uN",
+          "s"
         ],
         "expectedPatterns": [
           {
@@ -29554,7 +29554,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": "h48",
+          "leanRepresentation": "gfd04_eq48",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.48",
           "equations": [
@@ -29588,9 +29588,11 @@
       },
       "lean": {
         "theoremName": "leading_error_ansatz_4_48",
-        "imports": [],
+        "imports": [
+          "4.46"
+        ],
         "definitionsCode": "def gfd04_eq48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) : Prop :=\n  ∀ s : ℝ, uN s - u = a * s ^ m\n",
-        "declarationCode": "theorem leading_error_ansatz_4_48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) :\n    gfd04_eq48 u uN a m ↔ ∀ s : ℝ, uN s - u = a * s ^ m := by\n  rfl\n",
+        "declarationCode": "theorem leading_error_ansatz_4_48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) :\n    gfd04_eq48 u uN a m ↔ ∀ s : ℝ, discretization_error u uN s = a * s ^ m := by\n  rfl",
         "additionalAssumptionKeys": []
       },
       "semantic": {

@@ -946,3 +946,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.25: `(nuE*U/H^2)/(Omega*U) = nuE/(Omega*H^2)` with hU/hH/hO by field_simp (viscous vs Coriolis scale).
 - 4.27: `(g*H*Drho/(rho0*L))/(U^2/L) = g*H*Drho/(rho0*U^2)` with hL/hrho0/hU by field_simp (buoyancy pressure-gradient scale vs horizontal inertia).
 - Old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated (hU/hH/hO, L/H/U/Drho tokens). run+resume: 360 kernel-verified.
+
+
+## 55. 4.46 discretization error as a function, tied into the 4.48 ansatz
+
+- 4.46: replaced the propositional wrapper with `noncomputable def discretization_error (u : ℝ) (uN : ℝ → ℝ) (s : ℝ) : ℝ := uN s - u` and a definitional theorem `discretization_error u uN s = uN s - u` (rfl). The error is now a function of the step size s.
+- 4.48: imports 4.46 and its theorem statement is `gfd04_eq48 u uN a m ↔ ∀ s, discretization_error u uN s = a * s^m`; the gfd04_eq48 definition (∀ s, uN s - u = a*s^m) is unchanged so all 4.49–4.54 proofs still elaborate. expectedParameters for 4.46 are now u/uN/s and assumption leanRepresentation is discretization_error; 4.48's ansatz assumption points at gfd04_eq48.
+- run+resume: 360 kernel-verified (4.46, 4.48, 4.49 all verified).
