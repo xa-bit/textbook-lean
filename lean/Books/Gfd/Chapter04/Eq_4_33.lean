@@ -23,6 +23,6 @@ theorem sea_surface_pressure_elevation_4_33
     (hhydro : ∀ z : ℝ, p z = p 0 - rho0 * g * z)
     (hsurf : gfd04_eq32 patm (p eta)) :
     p 0 = patm + rho0 * g * eta := by
-  have hs : patm = p eta := (air_sea_pressure_continuity_4_32 patm (p eta)).mp hsurf
+  have hs : patm = p eta := hsurf
   have he := hhydro eta
   linarith

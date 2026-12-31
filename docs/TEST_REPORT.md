@@ -1026,3 +1026,9 @@ Continuing the hypothesis→proof direction on chapter 4:
   hbalance : psea − patm = jump + visc, htension : jump = 0, hvisc : visc = 0 and derives gfd04_eq32 patm psea (patm = psea) by show/linarith.
 - Kept the gfd04_eq32 def; expectedParameters now patm,psea,jump,visc,hbalance,htension,hvisc; assumption leanRepresentation maps to those hypothesis names.
 - run+resume: 360 kernel-verified.
+
+
+### 65.1 follow-up: 4.33 proof adapted to the new 4.32 theorem
+
+- After 4.32 changed from an equivalence to a derivation theorem, 4.33's proof still called `(air_sea_pressure_continuity_4_32 ...).mp hsurf`, so the whole-book lake build failed on Eq_4_33 although per-equation compile/list had reported 360 verified.
+- Fixed 4.33: `have hs : patm = p eta := hsurf` (gfd04_eq32 is definitionally patm = p eta). Re-ran ingest+compile+resume (360 kernel-verified) and the full `lake build` now succeeds (19171 jobs).
