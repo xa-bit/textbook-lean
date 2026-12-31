@@ -22,5 +22,5 @@ theorem free_surface_kinematic_condition_4_31
     (w etat u etax v etay : ℝ)
     (h30 : gfd04_eq30 w (etat + u * etax + v * etay)) :
     w = etat + u * etax + v * etay := by
-  have h := (free_surface_material_condition_4_30 w (etat + u * etax + v * etay)).mp h30
+  have h : w - (etat + u * etax + v * etay) = 0 := h30
   linarith

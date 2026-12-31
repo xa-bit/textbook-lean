@@ -26937,7 +26937,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "etat",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.30",
           "equations": [
@@ -26951,7 +26951,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hmaterial",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.30",
           "equations": [
@@ -26965,7 +26965,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hmaterial",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.30",
           "equations": [
@@ -27018,14 +27018,19 @@
       "lean": {
         "theoremName": "free_surface_material_condition_4_30",
         "imports": [],
-        "definitionsCode": "def gfd04_eq30 (dzdt detadt : ℝ) : Prop :=\n  dzdt - detadt = 0",
-        "declarationCode": "theorem free_surface_material_condition_4_30 (dzdt detadt : ℝ) :\n    gfd04_eq30 dzdt detadt ↔\n      dzdt - detadt = 0 := by\n  rfl",
+        "definitionsCode": "def gfd04_eq30 (dzdt detadt : ℝ) : Prop :=\n  dzdt - detadt = 0\n\ndef gfd04_material_derivative (ft fx fy fz u v w : ℝ) : ℝ :=\n  ft + u * fx + v * fy + w * fz\n",
+        "declarationCode": "theorem free_surface_material_condition_4_30\n    (etat etax etay u v w : ℝ)\n    (hmaterial : gfd04_material_derivative (-etat) (-etax) (-etay) 1 u v w = 0) :\n    gfd04_eq30 w (etat + u * etax + v * etay) := by\n  show w - (etat + u * etax + v * etay) = 0\n  unfold gfd04_material_derivative at hmaterial\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "dzdt",
-          "detadt"
+          "etat",
+          "etax",
+          "etay",
+          "u",
+          "v",
+          "w",
+          "hmaterial"
         ],
         "expectedPatterns": [
           {
@@ -27162,7 +27167,7 @@
           "4.30"
         ],
         "definitionsCode": "",
-        "declarationCode": "theorem free_surface_kinematic_condition_4_31\n    (w etat u etax v etay : ℝ)\n    (h30 : gfd04_eq30 w (etat + u * etax + v * etay)) :\n    w = etat + u * etax + v * etay := by\n  have h := (free_surface_material_condition_4_30 w (etat + u * etax + v * etay)).mp h30\n  linarith",
+        "declarationCode": "theorem free_surface_kinematic_condition_4_31\n    (w etat u etax v etay : ℝ)\n    (h30 : gfd04_eq30 w (etat + u * etax + v * etay)) :\n    w = etat + u * etax + v * etay := by\n  have h : w - (etat + u * etax + v * etay) = 0 := h30\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -27974,7 +27979,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hbc",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.38",
           "equations": [
@@ -27988,7 +27993,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hnode",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.38",
           "equations": [
@@ -28024,14 +28029,17 @@
       "lean": {
         "theoremName": "boundary_point_temperature_4_38",
         "imports": [],
-        "definitionsCode": "def gfd04_eq38 (Ttm Tb : ℝ) : Prop :=\n  Ttm = Tb",
-        "declarationCode": "theorem boundary_point_temperature_4_38 (Ttm Tb : ℝ) :\n    gfd04_eq38 Ttm Tb ↔\n      Ttm = Tb := by\n  rfl",
+        "definitionsCode": "def gfd04_eq38 (Ttm Tb : ℝ) : Prop :=\n  Ttm = Tb\n",
+        "declarationCode": "def gfd04_eq38 (Ttm Tb : ℝ) : Prop :=\n  Ttm = Tb\n\ntheorem boundary_point_temperature_4_38\n    (Ttm Tb Txb : ℝ) (hnode : Ttm = Txb) (hbc : Txb = Tb) :\n    gfd04_eq38 Ttm Tb := by\n  show Ttm = Tb\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "Ttm",
-          "Tb"
+          "Tb",
+          "Txb",
+          "hnode",
+          "hbc"
         ],
         "expectedPatterns": [
           {

@@ -19,7 +19,13 @@ set_option autoImplicit false
 def gfd04_eq30 (dzdt detadt : ℝ) : Prop :=
   dzdt - detadt = 0
 
-theorem free_surface_material_condition_4_30 (dzdt detadt : ℝ) :
-    gfd04_eq30 dzdt detadt ↔
-      dzdt - detadt = 0 := by
-  rfl
+def gfd04_material_derivative (ft fx fy fz u v w : ℝ) : ℝ :=
+  ft + u * fx + v * fy + w * fz
+
+theorem free_surface_material_condition_4_30
+    (etat etax etay u v w : ℝ)
+    (hmaterial : gfd04_material_derivative (-etat) (-etax) (-etay) 1 u v w = 0) :
+    gfd04_eq30 w (etat + u * etax + v * etay) := by
+  show w - (etat + u * etax + v * etay) = 0
+  unfold gfd04_material_derivative at hmaterial
+  linarith

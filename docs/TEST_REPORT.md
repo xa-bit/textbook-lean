@@ -1040,3 +1040,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - From h3 and the three equalities, linarith derives the 4.4 form: RHS gets −upupx − upvpy − upwpz.
 - Kept gfd04_eq4 def; expectedParameters updated to the expanded signature + h3/hU/hV/hW; assumption leanRepresentation maps to those tokens.
 - run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
+
+
+## 67. 4.30 material-surface condition and 4.38 boundary-node value as hypothesis-based derivations
+
+- 4.30: added helper `gfd04_material_derivative (ft fx fy fz u v w) := ft + u*fx + v*fy + w*fz`. Takes hmaterial : gfd04_material_derivative (−ηt) (−ηx) (−ηy) 1 u v w = 0 (F=z−η is material) and derives gfd04_eq30 w (ηt + u ηx + v ηy) by unfolding and linarith.
+- 4.38: takes hnode : Ttm = Txb (node m sits on the boundary, so its value is the boundary solution value) and hbc : Txb = Tb, deriving gfd04_eq38 Ttm Tb by linarith.
+- Follow-up: 4.31's proof called the old 4.30 equivalence theorem via `.mp`; after 4.30 changed it broke the whole-book lake build. Fixed 4.31 to use h30 directly (`have h : w - (…) = 0 := h30`). Re-ran ingest+compile+resume (360 kernel-verified) and full lake build now succeeds (19171 jobs).
+- expectedParameters/assumption leanRepresentation updated for 4.30 and 4.38.

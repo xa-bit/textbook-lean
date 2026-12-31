@@ -19,7 +19,8 @@ set_option autoImplicit false
 def gfd04_eq38 (Ttm Tb : ℝ) : Prop :=
   Ttm = Tb
 
-theorem boundary_point_temperature_4_38 (Ttm Tb : ℝ) :
-    gfd04_eq38 Ttm Tb ↔
-      Ttm = Tb := by
-  rfl
+theorem boundary_point_temperature_4_38
+    (Ttm Tb Txb : ℝ) (hnode : Ttm = Txb) (hbc : Txb = Tb) :
+    gfd04_eq38 Ttm Tb := by
+  show Ttm = Tb
+  linarith
