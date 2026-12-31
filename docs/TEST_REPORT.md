@@ -1018,3 +1018,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Kept gfd04_eq13 def; theorem takes hL:0<L, hH:0<H and hsmall : H/L < 1.
 - First clause from hH; second from `(div_lt_one hL).mp hsmall`, i.e. H < L. Hence 0 < H ∧ H < L.
 - expectedParameters H,L,hL,hH,hsmall; assumption leanRepresentation hL/hsmall/hH. run+resume: 360 kernel-verified.
+
+
+## 65. 4.32 air–sea pressure continuity derived from the normal-stress balance
+
+- 4.32 now takes patm, psea, jump (surface-tension pressure jump), visc (normal viscous traction) with
+  hbalance : psea − patm = jump + visc, htension : jump = 0, hvisc : visc = 0 and derives gfd04_eq32 patm psea (patm = psea) by show/linarith.
+- Kept the gfd04_eq32 def; expectedParameters now patm,psea,jump,visc,hbalance,htension,hvisc; assumption leanRepresentation maps to those hypothesis names.
+- run+resume: 360 kernel-verified.

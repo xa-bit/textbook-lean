@@ -27198,7 +27198,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "htension",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.32",
           "equations": [
@@ -27212,7 +27212,7 @@
           "explicitInSource": true,
           "kind": "first-principle",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hbalance",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.32",
           "equations": [
@@ -27226,7 +27226,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hvisc",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.32",
           "equations": [
@@ -27280,14 +27280,19 @@
       "lean": {
         "theoremName": "air_sea_pressure_continuity_4_32",
         "imports": [],
-        "definitionsCode": "def gfd04_eq32 (patm psea : ℝ) : Prop :=\n  patm = psea",
-        "declarationCode": "theorem air_sea_pressure_continuity_4_32 (patm psea : ℝ) :\n    gfd04_eq32 patm psea ↔\n      patm = psea := by\n  rfl",
+        "definitionsCode": "def gfd04_eq32 (patm psea : ℝ) : Prop :=\n  patm = psea\n",
+        "declarationCode": "theorem air_sea_pressure_continuity_4_32\n    (patm psea jump visc : ℝ)\n    (hbalance : psea - patm = jump + visc)\n    (htension : jump = 0) (hvisc : visc = 0) :\n    gfd04_eq32 patm psea := by\n  show patm = psea\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "patm",
-          "psea"
+          "psea",
+          "jump",
+          "visc",
+          "hbalance",
+          "htension",
+          "hvisc"
         ],
         "expectedPatterns": [
           {

@@ -19,7 +19,10 @@ set_option autoImplicit false
 def gfd04_eq32 (patm psea : ℝ) : Prop :=
   patm = psea
 
-theorem air_sea_pressure_continuity_4_32 (patm psea : ℝ) :
-    gfd04_eq32 patm psea ↔
-      patm = psea := by
-  rfl
+theorem air_sea_pressure_continuity_4_32
+    (patm psea jump visc : ℝ)
+    (hbalance : psea - patm = jump + visc)
+    (htension : jump = 0) (hvisc : visc = 0) :
+    gfd04_eq32 patm psea := by
+  show patm = psea
+  linarith
