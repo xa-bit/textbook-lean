@@ -220,7 +220,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (1.8) | `second_derivative_scaling_1_8` | kernel-verified(语义:需修改) | (1.8) |
 | (1.9) | `time_grid_definition_1_9` | kernel-verified(语义:需修改) | (1.9) |
 
-### 第 2 章(渐进工作区(第 1–6 章),91 个节点)
+### 第 2 章(渐进工作区(第 1–6 章),101 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -249,6 +249,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.24b) | `forward_euler_update_v_2_24b` | kernel+语义通过(语义通过) | (2.24b) |
 | (2.25) | `forward_euler_first_step_u_2_25` | kernel+语义通过(语义通过) | (2.25) |
 | (2.26) | `forward_euler_first_step_v_2_26` | kernel+语义通过(语义通过) | (2.26) |
+| (2.27a) | `truncation_balance_27a_definition` | kernel-verified(语义:需修改) | (2.27a) |
+| (2.27b) | `truncation_balance_27b_definition` | kernel-verified(语义:需修改) | (2.27b) |
+| (2.28a) | `truncation_balance_28a_definition` | kernel-verified(语义:需修改) | (2.28a) |
+| (2.28b) | `truncation_balance_28b_definition` | kernel-verified(语义:需修改) | (2.28b) |
 | (2.29) | `forward_euler_energy_growth_2_29` | kernel+语义通过(语义通过) | (2.29) |
 | (2.2a) | `inertial_basis_I_2_2a` | kernel+语义通过(语义通过) | (2.2a) |
 | (2.2b) | `inertial_basis_J_2_2b` | kernel+语义通过(语义通过) | (2.2b) |
@@ -258,10 +262,16 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.32a) | `alpha_scheme_u_relation_definition_2_32a` | kernel-verified(语义:需修改) | (2.32a) |
 | (2.32b) | `alpha_scheme_v_relation_definition_2_32b` | kernel-verified(语义:需修改) | (2.32b) |
 | (2.33) | `semi_implicit_energy_ratio_2_33` | kernel-verified(语义:需修改) | (2.32a), (2.32b), (2.33) |
+| (2.34) | `effective_frequency_definition_2_34` | kernel-verified(语义:需修改) | (2.34) |
 | (2.35) | `scalar_implicit_scheme_2_35` | kernel+语义通过(语义通过) | (2.35) |
 | (2.36) | `backward_euler_growth_2_36` | kernel-verified(语义:需修改) | (2.36) |
+| (2.37) | `implicit_euler_limit_2_37` | kernel-verified(语义:需修改) | (2.37) |
+| (2.38) | `stability_definition_2_38` | kernel-verified(语义:需修改) | (2.38) |
+| (2.39) | `strict_stability_definition_2_39` | kernel-verified(语义:需修改) | (2.39) |
 | (2.3a) | `rotating_position_definition_2_3a` | kernel+语义通过(语义通过) | (2.3a) |
 | (2.3b) | `rotating_position_definition_2_3b` | kernel+语义通过(语义通过) | (2.3b) |
+| (2.40) | `euler_norm_growth_2_40` | kernel+语义通过(语义通过) | (2.40) |
+| (2.42) | `euler_growth_bound_2_42` | kernel+语义通过(语义通过) | (2.42) |
 | (2.43) | `general_ode_definition_2_43` | kernel+语义通过(语义通过) | (2.43) |
 | (2.44) | `general_forward_euler_definition_2_44` | kernel-verified(语义:需修改) | (2.44) |
 | (2.45) | `general_backward_euler_definition_2_45` | kernel-verified(语义:需修改) | (2.45) |
@@ -466,7 +476,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),26 个节点)
+### 第  章(渐进工作区(第 1–6 章),29 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -477,6 +487,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `third_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `fourth_derivative_coefficient_condition_1_25` | unknown | — |
 | () | `fourth_order_coefficient_solution_1_25` | unknown | (1.25) |
+| () | `absolute_velocity_definition_2_10` | unknown | — |
 | () | `relative_acceleration_component_definition_2_8` | unknown | — |
 | () | `absolute_acceleration_components_definition_2_8` | unknown | — |
 | () | `condensed_relative_acceleration_definition_2_8` | unknown | — |
@@ -485,8 +496,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `rotating_derivative_operator_definition` | unknown | — |
 | () | `coriolis_vector_definition_2_20` | unknown | — |
 | () | `forward_euler_scheme_definition_2_23` | unknown | — |
+| () | `taylor_second_order_definition_047` | unknown | — |
 | () | `oscillatory_solution_u_59` | unknown | — |
 | () | `oscillatory_solution_v_60` | unknown | — |
+| () | `effective_frequency_asymptotic_062` | unknown | — |
 | () | `rk4_update_first_half_084` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
@@ -574,10 +587,16 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.2b) | (2.2b), (2.2b) |
 | (2.31) | (2.31) |
 | (2.33) | (2.33) |
+| (2.34) | (2.34) |
 | (2.35) | (2.35) |
 | (2.36) | (2.36) |
+| (2.37) | (2.37) |
+| (2.38) | (2.38) |
+| (2.39) | (2.39) |
 | (2.3a) | (2.3a), (2.3a) |
 | (2.3b) | (2.3b), (2.3a), (2.3b) |
+| (2.40) | (2.40) |
+| (2.42) | (2.42) |
 | (2.43) | (2.43) |
 | (2.44) | (2.44) |
 | (2.45) | (2.45) |
@@ -706,6 +725,10 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.23b) | (2.23b), (2.23b) |
 | (2.24a) | (2.24a) |
 | (2.24b) | (2.24b) |
+| (2.27a) | (2.27a) |
+| (2.27b) | (2.27b) |
+| (2.28a) | (2.28a) |
+| (2.28b) | (2.28b) |
 | (2.30a) | (2.30a), (2.31) |
 | (2.30b) | (2.30b), (2.31) |
 | (2.32a) | (2.32a), (2.33) |

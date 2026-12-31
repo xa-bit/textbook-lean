@@ -4221,6 +4221,250 @@
       "equationNumber": "2.26"
     },
     {
+      "title": "Truncation error balance for u (2.27a)",
+      "summary": "Definitional Lean statement for (2.27a) as the big-O predicate: (fun dt => u'(tn) − f v(tn) + u''(tn) dt/2) =O[𝓝 0] (fun dt => dt²), i.e. [u'-fv]_{tn} = −[u'']_{tn} Δt/2 + O(Δt²).",
+      "category": "asymptotic_expression",
+      "sourceEquationNumbers": [
+        "2.27a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.27a) as the big-O predicate: (fun dt => u'(tn) − f v(tn) + u''(tn) dt/2) =O[𝓝 0] (fun dt => dt²), i.e. [u'-fv]_{tn} = −[u'']_{tn} Δt/2 + O(Δt²).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.27a)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.27a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "truncation_balance_27a_definition",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd02_balance_27a (u v : ℝ → ℝ) (f tn : ℝ) : Prop :=\n  (fun dt : ℝ => deriv u tn - f * v tn + deriv (deriv u) tn * dt / 2)\n    =O[𝓝 0] (fun dt : ℝ => dt ^ 2)",
+        "declarationCode": "theorem truncation_balance_27a_definition (u v : ℝ → ℝ) (f tn : ℝ) :\n    gfd02_balance_27a u v f tn\n      ↔ (fun dt : ℝ => deriv u tn - f * v tn + deriv (deriv u) tn * dt / 2)\n        =O[𝓝 0] (fun dt : ℝ => dt ^ 2) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "f",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem truncation_balance_27a_definition",
+            "description": "Truncation error balance for u (2.27a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The node defines the truncation-error predicate gfd02_balance_27a; the derivation from the Taylor expansion (eq047) is prose, not a Lean theorem."
+        ]
+      },
+      "equationNumber": "2.27a"
+    },
+    {
+      "title": "Truncation error balance for v (2.27b)",
+      "summary": "Definitional Lean statement for (2.27b): (fun dt => v'(tn) + f u(tn) + v''(tn) dt/2) =O[𝓝 0] (fun dt => dt²).",
+      "category": "asymptotic_expression",
+      "sourceEquationNumbers": [
+        "2.27b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.27b): (fun dt => v'(tn) + f u(tn) + v''(tn) dt/2) =O[𝓝 0] (fun dt => dt²).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.27b)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.27b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "truncation_balance_27b_definition",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd02_balance_27b (u v : ℝ → ℝ) (f tn : ℝ) : Prop :=\n  (fun dt : ℝ => deriv v tn + f * u tn + deriv (deriv v) tn * dt / 2)\n    =O[𝓝 0] (fun dt : ℝ => dt ^ 2)",
+        "declarationCode": "theorem truncation_balance_27b_definition (u v : ℝ → ℝ) (f tn : ℝ) :\n    gfd02_balance_27b u v f tn\n      ↔ (fun dt : ℝ => deriv v tn + f * u tn + deriv (deriv v) tn * dt / 2)\n        =O[𝓝 0] (fun dt : ℝ => dt ^ 2) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "f",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem truncation_balance_27b_definition",
+            "description": "Truncation error balance for v (2.27b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Predicate definition only; the derivation from the Taylor expansion is prose, not a Lean theorem."
+        ]
+      },
+      "equationNumber": "2.27b"
+    },
+    {
+      "title": "Simplified truncation error for u (2.28a)",
+      "summary": "Definitional Lean statement for (2.28a): (fun dt => u'(tn) − f v(tn) − f² dt/2 u(tn)) =O[𝓝 0] (fun dt => dt²), the simplified form with the anti-friction term f²Δt u/2.",
+      "category": "asymptotic_expression",
+      "sourceEquationNumbers": [
+        "2.28a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.28a): (fun dt => u'(tn) − f v(tn) − f² dt/2 u(tn)) =O[𝓝 0] (fun dt => dt²), the simplified form with the anti-friction term f²Δt u/2.",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.28a)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.28a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "truncation_balance_28a_definition",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd02_balance_28a (u v : ℝ → ℝ) (f tn : ℝ) : Prop :=\n  (fun dt : ℝ => deriv u tn - f * v tn - f ^ 2 * dt / 2 * u tn)\n    =O[𝓝 0] (fun dt : ℝ => dt ^ 2)",
+        "declarationCode": "theorem truncation_balance_28a_definition (u v : ℝ → ℝ) (f tn : ℝ) :\n    gfd02_balance_28a u v f tn\n      ↔ (fun dt : ℝ => deriv u tn - f * v tn - f ^ 2 * dt / 2 * u tn)\n        =O[𝓝 0] (fun dt : ℝ => dt ^ 2) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "f",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem truncation_balance_28a_definition",
+            "description": "Simplified truncation error for u (2.28a)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Predicate definition only; the derivation by differentiating (2.27a) and using (2.27b) is prose."
+        ]
+      },
+      "equationNumber": "2.28a"
+    },
+    {
+      "title": "Simplified truncation error for v (2.28b)",
+      "summary": "Definitional Lean statement for (2.28b): (fun dt => v'(tn) + f u(tn) − f² dt/2 v(tn)) =O[𝓝 0] (fun dt => dt²).",
+      "category": "asymptotic_expression",
+      "sourceEquationNumbers": [
+        "2.28b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.28b): (fun dt => v'(tn) + f u(tn) − f² dt/2 v(tn)) =O[𝓝 0] (fun dt => dt²).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.28b)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.28b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "truncation_balance_28b_definition",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd02_balance_28b (u v : ℝ → ℝ) (f tn : ℝ) : Prop :=\n  (fun dt : ℝ => deriv v tn + f * u tn - f ^ 2 * dt / 2 * v tn)\n    =O[𝓝 0] (fun dt : ℝ => dt ^ 2)",
+        "declarationCode": "theorem truncation_balance_28b_definition (u v : ℝ → ℝ) (f tn : ℝ) :\n    gfd02_balance_28b u v f tn\n      ↔ (fun dt : ℝ => deriv v tn + f * u tn - f ^ 2 * dt / 2 * v tn)\n        =O[𝓝 0] (fun dt : ℝ => dt ^ 2) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "f",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem truncation_balance_28b_definition",
+            "description": "Simplified truncation error for v (2.28b)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Predicate definition only."
+        ]
+      },
+      "equationNumber": "2.28b"
+    },
+    {
       "equationNumber": "2.29",
       "title": "Closed-form energy growth of the forward Euler inertial scheme",
       "summary": "Lean proof of (2.29): if the grid sequences satisfy the forward Euler inertial step u^{n+1}=u^n+fΔt v^n, v^{n+1}=v^n−fΔt u^n with initial values u^0=u0, v^0=v0, then by induction u_n²+v_n²=(1+f²Δt²)^n (u0²+v0²) for every n — the scheme amplifies the norm by exactly (1+f²Δt²) per step.",
@@ -4846,6 +5090,65 @@
       }
     },
     {
+      "title": "Modified angular frequency f~ of the leapfrog scheme (2.34)",
+      "summary": "Definitional Lean statement for (2.34): f~ = (1/Δt)·arctan(fΔt/(1 − f²Δt²/4)) as gfd02_ftilde_34 f dt.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.34): f~ = (1/Δt)·arctan(fΔt/(1 − f²Δt²/4)) as gfd02_ftilde_34 f dt.",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.34)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "effective_frequency_definition_2_34",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_ftilde_34 (f dt : ℝ) : ℝ :=\n  (1 / dt) * Real.arctan (f * dt / (1 - f ^ 2 * dt ^ 2 / 4))",
+        "declarationCode": "theorem effective_frequency_definition_2_34 (f dt : ℝ) :\n    gfd02_ftilde_34 f dt\n      = (1 / dt) * Real.arctan (f * dt / (1 - f ^ 2 * dt ^ 2 / 4)) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem effective_frequency_definition_2_34",
+            "description": "Modified angular frequency f~ of the leapfrog scheme (2.34)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional expression only; the absence of a singularity at f²dt²=4 and the frequency interpretation are prose."
+        ]
+      },
+      "equationNumber": "2.34"
+    },
+    {
       "title": "Scalar implicit (backward) Euler difference scheme (2.35)",
       "summary": "Genuine Lean proof of (2.35): for the model equation ∂u/∂t = γu discretized as (u^{n+1}−u^n)/Δt = γu^{n+1}; the sequence u^{n+1}=u^n/(1−γΔt) satisfies this scheme, proved by field algebra.",
       "category": "mathematical_derivation",
@@ -5023,6 +5326,186 @@
       }
     },
     {
+      "equationNumber": "2.37",
+      "title": "Convergence of the implicit-Euler solution to e^{γt} (2.37)",
+      "summary": "Genuine Lean proof of the limit in (2.37): Tendsto (fun Δt => u0·(1/(1−γΔt))^{t/Δt}) (𝓝[≠]0) (𝓝 (u0·e^{γt})). Proved by writing the power as exp(t·(−log(1−γΔt))/Δt) and using that the slope of −log(1−γx) at 0 tends to γ (HasDerivAt.slope limit).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of the limit in (2.37): Tendsto (fun Δt => u0·(1/(1−γΔt))^{t/Δt}) (𝓝[≠]0) (𝓝 (u0·e^{γt})). Proved by writing the power as exp(t·(−log(1−γΔt))/Δt) and using that the slope of −log(1−γx) at 0 tends to γ (HasDerivAt.slope limit).",
+        "steps": [
+          {
+            "previousExpression": "the inertial oscillation analysis and the stability criteria",
+            "resultExpression": "the displayed relation (2.37)",
+            "operation": "Prove/verify the relation in Lean.",
+            "explanation": "Chapter-2 stability and convergence analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "implicit_euler_limit_2_37",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\n",
+        "declarationCode": "theorem implicit_euler_limit_2_37 (gamma u0 t : ℝ) :\n    Tendsto (fun dt : ℝ => u0 * (1 / (1 - gamma * dt)) ^ (t / dt)) (𝓝[≠] 0)\n      (𝓝 (u0 * Real.exp (gamma * t))) := by\n  have hlin : HasDerivAt (fun x : ℝ => 1 - gamma * x) (-gamma) 0 := by\n    rw [hasDerivAt_iff_tendsto_slope]\n    refine (tendsto_const_nhds (x := (-gamma))).congr' ?_\n    filter_upwards [self_mem_nhdsWithin] with y hy\n    have hy' : y ≠ 0 := by simpa using hy\n    simp [slope]\n    field_simp [hy']\n  have hlog : HasDerivAt (fun x : ℝ => Real.log (1 - gamma * x)) (-gamma) 0 := by\n    have h := hlin.log (by norm_num : (1 - gamma * 0) ≠ 0)\n    simpa using h\n  have hderiv : HasDerivAt (fun x : ℝ => -Real.log (1 - gamma * x)) gamma 0 := by\n    have h := hlog.neg\n    convert h using 1\n    ring\n  have hslope := (hasDerivAt_iff_tendsto_slope.mp hderiv)\n  have hslope' : Tendsto (fun y : ℝ => -Real.log (1 - gamma * y) / y) (𝓝[≠] 0) (𝓝 gamma) := by\n    convert hslope using 1\n    ext y\n    simp [slope]\n    ring\n  have h_arg : Tendsto (fun dt : ℝ => t * (-Real.log (1 - gamma * dt) / dt)) (𝓝[≠] 0)\n      (𝓝 (t * gamma)) := hslope'.const_mul t\n  have h_exp : Tendsto (fun dt : ℝ => Real.exp (t * (-Real.log (1 - gamma * dt) / dt)))\n      (𝓝[≠] 0) (𝓝 (Real.exp (t * gamma))) :=\n    (Real.continuous_exp.continuousAt.tendsto).comp h_arg\n  have h_eq : ∀ᶠ dt in 𝓝[≠] 0,\n      Real.exp (t * (-Real.log (1 - gamma * dt) / dt))\n        = (1 / (1 - gamma * dt)) ^ (t / dt) := by\n    have hcont : Tendsto (fun dt : ℝ => 1 - gamma * dt) (𝓝 0) (𝓝 1) := by\n      have h : Tendsto (fun dt : ℝ => 1 - gamma * dt) (𝓝 0) (𝓝 (1 - gamma * 0)) := by\n        apply Continuous.tendsto\n        fun_prop\n      simpa using h\n    have hpos : ∀ᶠ dt in 𝓝 0, 0 < 1 - gamma * dt :=\n      hcont.eventually (lt_mem_nhds (by norm_num))\n    filter_upwards [hpos.filter_mono nhdsWithin_le_nhds] with dt hdt\n    have hpos' : 0 < 1 / (1 - gamma * dt) := by positivity\n    rw [Real.rpow_def_of_pos hpos']\n    congr 1\n    rw [Real.log_div (by norm_num) (ne_of_gt hdt), Real.log_one]\n    ring\n  have h_final : Tendsto (fun dt : ℝ => Real.exp (t * (-Real.log (1 - gamma * dt) / dt)))\n      (𝓝[≠] 0) (𝓝 (Real.exp (gamma * t))) := by\n    simpa [mul_comm] using h_exp\n  have h2 := h_final.const_mul u0\n  refine h2.congr' ?_\n  filter_upwards [h_eq] with dt hdt\n  rw [hdt]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gamma",
+          "u0",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem implicit_euler_limit_2_37",
+            "description": "Convergence of the implicit-Euler solution to e^{γt} (2.37)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The theorem proves the final limit (the t/Δt-exponent form) along 𝓝[≠]0; the intermediate identities with the n-indexed sequence and t=nΔt are prose. The real power x^y is Mathlib Real.rpow."
+        ]
+      }
+    },
+    {
+      "title": "Stability definition over a fixed time interval (2.38)",
+      "summary": "Definitional Lean statement for (2.38): stability in the sense of boundedness — gfd02_stable_38 x dt T := ∃ C, ∀ n, n·dt ≤ T → x n ≤ C·x 0 (x is the sequence of state norms).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.38): stability in the sense of boundedness — gfd02_stable_38 x dt T := ∃ C, ∀ n, n·dt ≤ T → x n ≤ C·x 0 (x is the sequence of state norms).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.38)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "stability_definition_2_38",
+        "imports": [],
+        "definitionsCode": "def gfd02_stable_38 (x : ℕ → ℝ) (dt T : ℝ) : Prop :=\n  ∃ C : ℝ, ∀ n : ℕ, (n : ℝ) * dt ≤ T → x n ≤ C * x 0",
+        "declarationCode": "theorem stability_definition_2_38 (x : ℕ → ℝ) (dt T : ℝ) :\n    gfd02_stable_38 x dt T\n      ↔ ∃ C : ℝ, ∀ n : ℕ, (n : ℝ) * dt ≤ T → x n ≤ C * x 0 := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "dt",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem stability_definition_2_38",
+            "description": "Stability definition over a fixed time interval (2.38)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The vector norm ‖x^n‖ is represented by a real sequence x:ℕ→ℝ; the norm is not separately formalized."
+        ]
+      },
+      "equationNumber": "2.38"
+    },
+    {
+      "title": "Strict stability definition (2.39)",
+      "summary": "Definitional Lean statement for (2.39): strict stability — gfd02_strict_stable_39 x dt T := ∀ n, n·dt ≤ T → x n ≤ x 0.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.39"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (2.39): strict stability — gfd02_strict_stable_39 x dt T := ∀ n, n·dt ≤ T → x n ≤ x 0.",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation (2.39)",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.39"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "strict_stability_definition_2_39",
+        "imports": [],
+        "definitionsCode": "def gfd02_strict_stable_39 (x : ℕ → ℝ) (dt T : ℝ) : Prop :=\n  ∀ n : ℕ, (n : ℝ) * dt ≤ T → x n ≤ x 0",
+        "declarationCode": "theorem strict_stability_definition_2_39 (x : ℕ → ℝ) (dt T : ℝ) :\n    gfd02_strict_stable_39 x dt T\n      ↔ ∀ n : ℕ, (n : ℝ) * dt ≤ T → x n ≤ x 0 := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "dt",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem strict_stability_definition_2_39",
+            "description": "Strict stability definition (2.39)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The vector norm ‖x^n‖ is represented by a real sequence x:ℕ→ℝ."
+        ]
+      },
+      "equationNumber": "2.39"
+    },
+    {
       "equationNumber": "2.3a",
       "title": "x coordinate in inertial coordinates (2.3a)",
       "summary": "Definitional Lean statement for (2.3a): x = X cos Ωt + Y sin Ωt. Defined as gfd02_x3 X Y Ω t; the theorem is by rfl.",
@@ -5141,6 +5624,136 @@
         "physicalModelAssumption": false,
         "limitations": [
           "The coordinate variables are real-valued functions of t in the derivative statements (2.4); here they are real parameters."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.40",
+      "title": "Euler-scheme velocity norm growth (2.40)",
+      "summary": "Genuine Lean proof of (2.40): given the forward-Euler energy identity u_n²+v_n² = (1+f²Δt²)^n(u0²+v0²) (2.29), the velocity norm satisfies ‖ũ^n‖ = sqrt((1+f²Δt²)^n)·‖ũ^0‖ = (1+f²Δt²)^{n/2}‖ũ^0‖ — proved as Real.sqrt(un n²+vn n²) = Real.sqrt((1+f²dt²)^n)·Real.sqrt(u0²+v0²).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.40"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of (2.40): given the forward-Euler energy identity u_n²+v_n² = (1+f²Δt²)^n(u0²+v0²) (2.29), the velocity norm satisfies ‖ũ^n‖ = sqrt((1+f²Δt²)^n)·‖ũ^0‖ = (1+f²Δt²)^{n/2}‖ũ^0‖ — proved as Real.sqrt(un n²+vn n²) = Real.sqrt((1+f²dt²)^n)·Real.sqrt(u0²+v0²).",
+        "steps": [
+          {
+            "previousExpression": "the inertial oscillation analysis and the stability criteria",
+            "resultExpression": "the displayed relation (2.40)",
+            "operation": "Prove/verify the relation in Lean.",
+            "explanation": "Chapter-2 stability and convergence analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.40"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "euler_norm_growth_2_40",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem euler_norm_growth_2_40 (f dt u0 v0 : ℝ) (un vn : ℕ → ℝ)\n    (henergy : ∀ n : ℕ, un n ^ 2 + vn n ^ 2 = (1 + f ^ 2 * dt ^ 2) ^ n * (u0 ^ 2 + v0 ^ 2))\n    (n : ℕ) :\n    Real.sqrt (un n ^ 2 + vn n ^ 2)\n      = Real.sqrt ((1 + f ^ 2 * dt ^ 2) ^ n) * Real.sqrt (u0 ^ 2 + v0 ^ 2) := by\n  rw [henergy n, Real.sqrt_mul (pow_nonneg (by positivity) n)]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "u0",
+          "v0",
+          "un",
+          "vn",
+          "henergy",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem euler_norm_growth_2_40",
+            "description": "Euler-scheme velocity norm growth (2.40)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The norm is Real.sqrt(u_n²+v_n²); the half-integer exponent n/2 is expressed as sqrt((1+f²dt²)^n). Requires the energy identity as an explicit universal hypothesis."
+        ]
+      }
+    },
+    {
+      "equationNumber": "2.42",
+      "title": "Amplification bound for the forward-Euler inertial scheme (2.42)",
+      "summary": "Genuine Lean proof of the inequality chain (2.42): if 0<Δt≤T and nΔt≤T then (1+f²Δt²)^{n/2} ≤ (1+f²Δt²)^{T/(2Δt)} ≤ exp(f²ΔtT/2) ≤ exp(f²T²/2). Uses Real.rpow monotonicity and 1+x ≤ e^x.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "2.42"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Genuine Lean proof of the inequality chain (2.42): if 0<Δt≤T and nΔt≤T then (1+f²Δt²)^{n/2} ≤ (1+f²Δt²)^{T/(2Δt)} ≤ exp(f²ΔtT/2) ≤ exp(f²T²/2). Uses Real.rpow monotonicity and 1+x ≤ e^x.",
+        "steps": [
+          {
+            "previousExpression": "the inertial oscillation analysis and the stability criteria",
+            "resultExpression": "the displayed relation (2.42)",
+            "operation": "Prove/verify the relation in Lean.",
+            "explanation": "Chapter-2 stability and convergence analysis.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "euler_growth_bound_2_42",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem euler_growth_bound_2_42 (f dt T : ℝ) (hdt : 0 < dt) (hT : 0 < T) (hdtT : dt ≤ T)\n    (n : ℕ) (hn : (n : ℝ) * dt ≤ T) :\n    (1 + f ^ 2 * dt ^ 2) ^ ((n : ℝ) / 2) ≤ (1 + f ^ 2 * dt ^ 2) ^ (T / (2 * dt)) ∧\n      (1 + f ^ 2 * dt ^ 2) ^ (T / (2 * dt)) ≤ Real.exp (f ^ 2 * dt * T / 2) ∧\n      Real.exp (f ^ 2 * dt * T / 2) ≤ Real.exp (f ^ 2 * T ^ 2 / 2) := by\n  have hA1 : (1 : ℝ) ≤ 1 + f ^ 2 * dt ^ 2 := by\n    have hsq : 0 ≤ f ^ 2 * dt ^ 2 := by positivity\n    linarith\n  have hApos : (0 : ℝ) < 1 + f ^ 2 * dt ^ 2 := by positivity\n  have h1 : (n : ℝ) / 2 ≤ T / (2 * dt) := by\n    rw [le_div_iff₀ (by positivity)]\n    nlinarith [hn]\n  have step1 : (1 + f ^ 2 * dt ^ 2) ^ ((n : ℝ) / 2) ≤ (1 + f ^ 2 * dt ^ 2) ^ (T / (2 * dt)) :=\n    Real.rpow_le_rpow_of_exponent_le hA1 h1\n  have hle : 1 + f ^ 2 * dt ^ 2 ≤ Real.exp (f ^ 2 * dt ^ 2) := by\n    have := Real.add_one_le_exp (f ^ 2 * dt ^ 2)\n    linarith\n  have hexp0 : 0 ≤ T / (2 * dt) := by positivity\n  have step2a : (1 + f ^ 2 * dt ^ 2) ^ (T / (2 * dt))\n      ≤ (Real.exp (f ^ 2 * dt ^ 2)) ^ (T / (2 * dt)) :=\n    Real.rpow_le_rpow (by positivity) hle hexp0\n  have step2b : (Real.exp (f ^ 2 * dt ^ 2)) ^ (T / (2 * dt))\n      = Real.exp (f ^ 2 * dt * T / 2) := by\n    rw [← Real.exp_mul]\n    congr 1\n    field_simp\n  have step2 : (1 + f ^ 2 * dt ^ 2) ^ (T / (2 * dt)) ≤ Real.exp (f ^ 2 * dt * T / 2) := by\n    rw [← step2b]\n    exact step2a\n  have step3 : Real.exp (f ^ 2 * dt * T / 2) ≤ Real.exp (f ^ 2 * T ^ 2 / 2) := by\n    apply Real.exp_le_exp.mpr\n    have hle2 : dt * T ≤ T ^ 2 := by nlinarith\n    nlinarith\n  exact ⟨step1, step2, step3⟩",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dt",
+          "T",
+          "hdt",
+          "hT",
+          "hdtT",
+          "n",
+          "hn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem euler_growth_bound_2_42",
+            "description": "Amplification bound for the forward-Euler inertial scheme (2.42)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Requires 0<Δt, 0<T, Δt≤T and nΔt≤T as explicit hypotheses; the rpow exponent n/2 is a real exponent."
         ]
       }
     },
@@ -10222,6 +10835,62 @@
       "equationId": "book_gfd_ce60786f-ch01-eq032"
     },
     {
+      "title": "Absolute velocity definition U = dX/dt I + dY/dt J",
+      "summary": "Definitional Lean statement for the absolute velocity definition (unnumbered, line 1545): U is the pair of inertial velocity components (dX/dt, dY/dt), defined as gfd02_U10 X Y t = (deriv X t, deriv Y t).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the absolute velocity definition (unnumbered, line 1545): U is the pair of inertial velocity components (dX/dt, dY/dt), defined as gfd02_U10 X Y t = (deriv X t, deriv Y t).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "absolute_velocity_definition_2_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd02_U10 (X Y : ℝ → ℝ) (t : ℝ) : ℝ × ℝ :=\n  (deriv X t, deriv Y t)",
+        "declarationCode": "theorem absolute_velocity_definition_2_10 (X Y : ℝ → ℝ) (t : ℝ) :\n    gfd02_U10 X Y t = (deriv X t, deriv Y t) := rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "X",
+          "Y",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem absolute_velocity_definition_2_10",
+            "description": "Absolute velocity definition U = dX/dt I + dY/dt J"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Vectors are represented as ℝ×ℝ component pairs."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq010"
+    },
+    {
       "title": "Relative acceleration components (definition)",
       "summary": "Definitional Lean statement for the unnumbered acceleration equation: the relative acceleration components are a = d²x/dt² and b = d²y/dt² (defined as gfd02_a15 x t = deriv (deriv x) t etc.).",
       "category": "definition",
@@ -10685,6 +11354,61 @@
       "equationId": "book_gfd_ce60786f-ch02-eq042"
     },
     {
+      "title": "Second-order Taylor expansion of the Euler update (unnumbered, eq047)",
+      "summary": "Definitional Lean statement for the Taylor expansion u^{n+1} = u^n + Δt u'(t^n) + Δt²/2 u''(t^n) + O(Δt³): the remainder predicate gfd02_taylor2_047 u tn says (fun dt => u(tn+dt) − (u tn + dt u'(tn) + dt²/2 u''(tn))) =O[𝓝 0] (fun dt => dt³).",
+      "category": "asymptotic_expression",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the Taylor expansion u^{n+1} = u^n + Δt u'(t^n) + Δt²/2 u''(t^n) + O(Δt³): the remainder predicate gfd02_taylor2_047 u tn says (fun dt => u(tn+dt) − (u tn + dt u'(tn) + dt²/2 u''(tn))) =O[𝓝 0] (fun dt => dt³).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "taylor_second_order_definition_047",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd02_taylor2_047 (u : ℝ → ℝ) (tn : ℝ) : Prop :=\n  (fun dt : ℝ => u (tn + dt) - (u tn + dt * deriv u tn + dt ^ 2 / 2 * deriv (deriv u) tn))\n    =O[𝓝 0] (fun dt : ℝ => dt ^ 3)",
+        "declarationCode": "theorem taylor_second_order_definition_047 (u : ℝ → ℝ) (tn : ℝ) :\n    gfd02_taylor2_047 u tn\n      ↔ (fun dt : ℝ => u (tn + dt) - (u tn + dt * deriv u tn + dt ^ 2 / 2 * deriv (deriv u) tn))\n        =O[𝓝 0] (fun dt : ℝ => dt ^ 3) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "tn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem taylor_second_order_definition_047",
+            "description": "Second-order Taylor expansion of the Euler update (unnumbered, eq047)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "This node defines the Taylor-expansion remainder predicate; it does not assert the predicate holds for a particular u. The expansion is stated as a big-O asymptotics relation at dt→0."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq047"
+    },
+    {
       "title": "Oscillatory solution u component (unnumbered)",
       "summary": "Definitional Lean statement for the unnumbered u solution u^n = V sin(f~ t^n + φ): gfd02_u59 V ft phi tn = V sin(ft·tn + φ).",
       "category": "definition",
@@ -10797,6 +11521,60 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch02-eq060"
+    },
+    {
+      "title": "Small-fΔt asymptotic of the modified frequency (unnumbered, eq062)",
+      "summary": "Definitional Lean statement for the small-fΔt asymptotics: (fun dt => gfd02_ftilde_34 f dt − f(1 − f²dt²/12)) =o[𝓝 0] (fun dt => dt²), meaning f~ = f(1 − f²Δt²/12) + o(Δt²).",
+      "category": "asymptotic_expression",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the small-fΔt asymptotics: (fun dt => gfd02_ftilde_34 f dt − f(1 − f²dt²/12)) =o[𝓝 0] (fun dt => dt²), meaning f~ = f(1 − f²Δt²/12) + o(Δt²).",
+        "steps": [
+          {
+            "previousExpression": "the time-stepping schemes and their truncation error / stability analysis",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition/identity in Lean.",
+            "explanation": "Chapter-2 truncation error, frequency and stability definitions.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "effective_frequency_asymptotic_062",
+        "imports": [],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\nnoncomputable def gfd02_ftilde_34 (f dt : ℝ) : ℝ :=\n  (1 / dt) * Real.arctan (f * dt / (1 - f ^ 2 * dt ^ 2 / 4))\n\ndef gfd02_ftilde_asymptotic_062 (f : ℝ) : Prop :=\n  (fun dt : ℝ => gfd02_ftilde_34 f dt - f * (1 - f ^ 2 * dt ^ 2 / 12))\n    =o[𝓝 0] (fun dt : ℝ => dt ^ 2)",
+        "declarationCode": "theorem effective_frequency_asymptotic_062 (f : ℝ) :\n    gfd02_ftilde_asymptotic_062 f\n      ↔ (fun dt : ℝ => gfd02_ftilde_34 f dt - f * (1 - f ^ 2 * dt ^ 2 / 12))\n        =o[𝓝 0] (fun dt : ℝ => dt ^ 2) := Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem effective_frequency_asymptotic_062",
+            "description": "Small-fΔt asymptotic of the modified frequency (unnumbered, eq062)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": false,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The node defines the little-o asymptotic predicate; the Taylor expansion proving it is prose, not a Lean theorem."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch02-eq062"
     },
     {
       "title": "Runge–Kutta update, first half of the displayed line (2.52d first half)",
