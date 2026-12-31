@@ -990,3 +990,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.18: from h17 (both horizontal-viscosity inequalities at velocity scale U) and h15 (W<U), with hU, hW≥0, hO:Omega>0; multiplies both 4.17 inequalities by W/U ≥0 and uses Omega*W < Omega*U for the third clause.
 - Note: the defs gfd04_eq15/gfd04_eq18 had to be kept in definitionsCode because the new theorem conclusions and 4.18's h15 still refer to them; a first compile failed (missing identifiers, then a proof-repair changed-definitions error), restoring the defs fixed it.
 - run+resume: 360 kernel-verified; expectedParameters and assumption leanRepresentation updated (hU/h13/h14/hW/hO/h17/h15).
+
+
+## 61. 4.12 velocity-gradient scale inequality derived from 4.11 and the advective time scale
+
+- Kept the gfd04_eq12 predicate def and imported 4.11 (gfd04_eq11).
+- With hU,hL,hO > 0, h11 : 1/Omega ≤ T, and hT : T = L/U: multiply h11 by U, use (L/U)U=L, multiply by Omega>0 to get U ≤ Omega*L, then divide by L>0 via div_le_iff₀ to obtain U/L ≤ Omega.
+- expectedParameters updated (U,L,T,Omega,hU,hL,hO,h11,hT); assumptions hT/hU. run+resume: 360 kernel-verified.

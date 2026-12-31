@@ -24056,7 +24056,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hT",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.12",
           "equations": [
@@ -24070,7 +24070,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hU",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.12",
           "equations": [
@@ -24121,16 +24121,24 @@
       },
       "lean": {
         "theoremName": "velocity_gradient_scale_rotation_4_12",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq12 (U L Omega : ℝ) : Prop :=\n  U / L ≤ Omega",
-        "declarationCode": "theorem velocity_gradient_scale_rotation_4_12 (U L Omega : ℝ) :\n    gfd04_eq12 U L Omega ↔ U / L ≤ Omega := by\n  rfl",
+        "imports": [
+          "4.11"
+        ],
+        "definitionsCode": "def gfd04_eq12 (U L Omega : ℝ) : Prop :=\n  U / L ≤ Omega\n",
+        "declarationCode": "theorem velocity_gradient_scale_rotation_4_12\n    (U L T Omega : ℝ) (hU : 0 < U) (hL : 0 < L) (hO : 0 < Omega)\n    (h11 : gfd04_eq11 T Omega) (hT : T = L / U) :\n    gfd04_eq12 U L Omega := by\n  have h11' : 1 / Omega ≤ T := h11\n  rw [hT] at h11'\n  have hmul := mul_le_mul_of_nonneg_right h11' (le_of_lt hU)\n  have hTU : (L / U) * U = L := by field_simp\n  rw [hTU] at hmul\n  have hUL : U ≤ Omega * L := by\n    have h2 := mul_le_mul_of_nonneg_right hmul (le_of_lt hO)\n    field_simp at h2\n    linarith\n  show U / L ≤ Omega\n  rw [div_le_iff₀ hL]\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "U",
           "L",
-          "Omega"
+          "T",
+          "Omega",
+          "hU",
+          "hL",
+          "hO",
+          "h11",
+          "hT"
         ],
         "expectedPatterns": [
           {
