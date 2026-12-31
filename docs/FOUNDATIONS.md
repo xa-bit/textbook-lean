@@ -326,22 +326,30 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.8b) | `second_deriv_y_2_8b` | kernel+语义通过(语义通过) | (2.8b) |
 | (2.9) | `k2_accel_inversion_2_9` | kernel+语义通过(语义通过) | (2.9) |
 
-### 第 3 章(渐进工作区(第 1–6 章),12 个节点)
+### 第 3 章(渐进工作区(第 1–6 章),20 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
 | (3.1) | `mass_conservation_definition_3_1` | kernel-verified(语义:需修改) | (3.1) |
+| (3.10) | `internal_energy_balance_definition_3_10` | kernel+语义通过(语义通过) | (3.10) |
 | (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19), (3.1) |
+| (3.2) | `x_momentum_definition_3_2` | kernel+语义通过(语义通过) | (3.2) |
 | (3.21) | `x_momentum_primitive_definition_3_21` | kernel+语义通过(语义通过) | (3.21) |
 | (3.22) | `y_momentum_primitive_definition_3_22` | kernel+语义通过(语义通过) | (3.22) |
 | (3.23) | `pressure_splitting_definition_3_23` | kernel+语义通过(语义通过) | (3.23) |
 | (3.24) | `z_momentum_primitive_definition_3_24` | kernel+语义通过(语义通过) | (3.24) |
+| (3.3) | `y_momentum_definition_3_3` | kernel+语义通过(语义通过) | (3.3) |
 | (3.31) | `local_conservation_definition_3_31` | kernel+语义通过(语义通过) | (3.31) |
 | (3.32) | `advection_diffusion_flux_definition_3_32` | kernel-verified(语义:需修改) | (3.32) |
 | (3.33) | `integrated_balance_definition_3_33` | kernel-verified(语义:需修改) | (3.33) |
 | (3.34) | `cell_average_definition_3_34` | kernel-verified(语义:需修改) | (3.34) |
 | (3.35) | `finite_volume_balance_definition_3_35` | kernel+语义通过(语义通过) | (3.35) |
+| (3.4) | `z_momentum_definition_3_4` | kernel+语义通过(语义通过) | (3.4) |
 | (3.5) | `material_derivative_definition_3_5` | kernel-verified(语义:需修改) | (3.5) |
+| (3.6) | `equation_of_state_linear_definition_3_6` | kernel-verified(语义:需修改) | (3.6) |
+| (3.7) | `ideal_gas_definition_3_7` | kernel-verified(语义:需修改) | (3.7) |
+| (3.8) | `moist_ideal_gas_definition_3_8` | kernel-verified(语义:需修改) | (3.8) |
+| (3.9) | `specific_humidity_definition_3_9` | kernel-verified(语义:需修改) | (3.9) |
 
 ### 第 4 章(渐进工作区(第 1–6 章),6 个节点)
 
@@ -476,7 +484,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),29 个节点)
+### 第  章(渐进工作区(第 1–6 章),31 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -501,6 +509,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `oscillatory_solution_v_60` | unknown | — |
 | () | `effective_frequency_asymptotic_062` | unknown | — |
 | () | `rk4_update_first_half_084` | unknown | — |
+| () | `specific_internal_energy_definition_e11` | unknown | — |
+| () | `heat_flux_definition_Q12` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -528,7 +538,14 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.7) | (2.7), (2.7) |
 | (2.9) | (2.9), (2.9) |
 | (3.1) | (3.1), (3.19) |
+| (3.2) | (3.2) |
+| (3.3) | (3.3) |
+| (3.4) | (3.4) |
 | (3.5) | (3.5) |
+| (3.6) | (3.6) |
+| (3.7) | (3.7) |
+| (3.8) | (3.8) |
+| (3.9) | (3.9) |
 | (5.7) | (5.7) |
 | (1.10) | (1.10) |
 | (1.11) | (1.11) |
@@ -610,6 +627,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.54) | (2.54) |
 | (2.8a) | (2.8a), (2.8a) |
 | (2.8b) | (2.8b), (2.8b) |
+| (3.10) | (3.10) |
 | (3.19) | (3.19) |
 | (3.21) | (3.21) |
 | (3.22) | (3.22) |
