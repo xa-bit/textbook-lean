@@ -1088,3 +1088,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Avoided a circular import (4.4 already imports 4.3): h44 is stated directly rather than via gfd04_eq4's type. Kept gfd04_eq3 def.
 - expectedParameters extended (uubarx/uvbary/uwbarz/upupx/upvpy/upwpz/h44/hU/hV/hW); assumptions leanRepresentation mapped to h44/hU/hV.
 - run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
+
+
+## 73. 4.5/4.6 Reynolds-averaged y/z momentum derived from the primitive 3.22/3.24 equations
+
+- 4.5: imports 3.22 (gfd03_eq22); takes h322 (with py := −pbary to match the 4.5 pressure-side sign), hdvdt : dvdt = vbt + uvbx + vvby + wvbz, and closure hclose : nu*lapv = sx+sy+sz; linarith derives gfd04_eq5.
+- 4.6: imports 3.24 (gfd03_eq24); takes h324 (with dpz := −pbz and rhop := rho0*rhobar to match the 4.6 LHS pressure-term sign and Boussinesq buoyancy term), hdwdt : dwdt = wbt + uwbx + vwby + wwbz, hrho0 : rho0 ≠ 0, and hclose : nu*lapw = sx+sy+sz; after field_simp on (rho0*rhobar)*g/rho0, linarith derives gfd04_eq6.
+- These substitutions encode the sign convention difference between the ch3 primitive equations and the book's 4.5/4.6 transcription; noted in the doc. expectedParameters/assumption leanRepresentation updated. run+resume: 360 kernel-verified; full lake build succeeds.

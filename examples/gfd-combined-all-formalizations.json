@@ -22648,7 +22648,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h322",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.5",
           "equations": [
@@ -22662,7 +22662,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h322",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.5",
           "equations": [
@@ -22676,7 +22676,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdvdt",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.5",
           "equations": [
@@ -22690,7 +22690,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdvdt",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.5",
           "equations": [
@@ -22704,7 +22704,7 @@
           "explicitInSource": false,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hclose",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.5",
           "equations": [
@@ -22718,7 +22718,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "nu",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.5",
           "equations": [
@@ -22806,9 +22806,11 @@
       },
       "lean": {
         "theoremName": "reynolds_averaged_y_momentum_4_5",
-        "imports": [],
+        "imports": [
+          "3.22"
+        ],
         "definitionsCode": "def gfd04_eq5 (vbt uvbx vvby vwbz f ubar pbary rho0 sx sy sz : ℝ) : Prop :=\n  vbt + uvbx + vvby + vwbz + f * ubar - (1 / rho0) * pbary = sx + sy + sz",
-        "declarationCode": "theorem reynolds_averaged_y_momentum_4_5 (vbt uvbx vvby vwbz f ubar pbary rho0 sx sy sz : ℝ) :\n    gfd04_eq5 vbt uvbx vvby vwbz f ubar pbary rho0 sx sy sz ↔\n      vbt + uvbx + vvby + vwbz + f * ubar - (1 / rho0) * pbary = sx + sy + sz := by\n  rfl",
+        "declarationCode": "theorem reynolds_averaged_y_momentum_4_5\n    (vbt uvbx vvby wvbz f ubar pbary rho0 sx sy sz dvdt nu lapv : ℝ)\n    (h322 : gfd03_eq22 dvdt f ubar rho0 (-pbary) nu lapv)\n    (hdvdt : dvdt = vbt + uvbx + vvby + wvbz)\n    (hclose : nu * lapv = sx + sy + sz) :\n    gfd04_eq5 vbt uvbx vvby wvbz f ubar pbary rho0 sx sy sz := by\n  have h322' : dvdt + f * ubar = -(1 / rho0) * (-pbary) + nu * lapv := h322\n  rw [hdvdt] at h322'\n  rw [hclose] at h322'\n  show vbt + uvbx + vvby + wvbz + f * ubar - (1 / rho0) * pbary = sx + sy + sz\n  linarith [h322']",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -22816,14 +22818,20 @@
           "vbt",
           "uvbx",
           "vvby",
-          "vwbz",
+          "wvbz",
           "f",
           "ubar",
           "pbary",
           "rho0",
           "sx",
           "sy",
-          "sz"
+          "sz",
+          "dvdt",
+          "nu",
+          "lapv",
+          "h322",
+          "hdvdt",
+          "hclose"
         ],
         "expectedPatterns": [
           {
@@ -22859,7 +22867,7 @@
           "explicitInSource": true,
           "kind": "source-premise",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h324",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.6",
           "equations": [
@@ -22873,7 +22881,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h324",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.6",
           "equations": [
@@ -22887,7 +22895,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdwdt",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.6",
           "equations": [
@@ -22901,7 +22909,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h324",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.6",
           "equations": [
@@ -22915,7 +22923,7 @@
           "explicitInSource": false,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "nu",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.6",
           "equations": [
@@ -22929,7 +22937,7 @@
           "explicitInSource": false,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hrho0",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.6",
           "equations": [
@@ -23007,9 +23015,11 @@
       },
       "lean": {
         "theoremName": "reynolds_averaged_z_momentum_4_6",
-        "imports": [],
+        "imports": [
+          "3.24"
+        ],
         "definitionsCode": "def gfd04_eq6 (wbt uwbx vwby wwbz fstar ubar pbz rho0 g rhobar sx sy sz : ℝ) : Prop :=\n  wbt + uwbx + vwby + wwbz - fstar * ubar - (1 / rho0) * pbz =\n    -g * rhobar + sx + sy + sz",
-        "declarationCode": "theorem reynolds_averaged_z_momentum_4_6 (wbt uwbx vwby wwbz fstar ubar pbz rho0 g rhobar sx sy sz : ℝ) :\n    gfd04_eq6 wbt uwbx vwby wwbz fstar ubar pbz rho0 g rhobar sx sy sz ↔\n      wbt + uwbx + vwby + wwbz - fstar * ubar - (1 / rho0) * pbz =\n        -g * rhobar + sx + sy + sz := by\n  rfl",
+        "declarationCode": "theorem reynolds_averaged_z_momentum_4_6\n    (wbt uwbx vwby wwbz fstar ubar pbz rho0 g rhobar sx sy sz\n     dwdt nu lapw : ℝ) (hrho0 : rho0 ≠ 0)\n    (h324 : gfd03_eq24 dwdt fstar ubar rho0 (-pbz) (rho0 * rhobar) g nu lapw)\n    (hdwdt : dwdt = wbt + uwbx + vwby + wwbz)\n    (hclose : nu * lapw = sx + sy + sz) :\n    gfd04_eq6 wbt uwbx vwby wwbz fstar ubar pbz rho0 g rhobar sx sy sz := by\n  have h324' : dwdt - fstar * ubar =\n      -(1 / rho0) * (-pbz) - (rho0 * rhobar) * g / rho0 + nu * lapw := h324\n  rw [hdwdt] at h324'\n  rw [hclose] at h324'\n  rw [show (rho0 * rhobar) * g / rho0 = g * rhobar by field_simp [hrho0]] at h324'\n  show wbt + uwbx + vwby + wwbz - fstar * ubar - (1 / rho0) * pbz =\n    -g * rhobar + sx + sy + sz\n  linarith [h324']",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -23026,7 +23036,14 @@
           "rhobar",
           "sx",
           "sy",
-          "sz"
+          "sz",
+          "dwdt",
+          "nu",
+          "lapw",
+          "hrho0",
+          "h324",
+          "hdwdt",
+          "hclose"
         ],
         "expectedPatterns": [
           {
