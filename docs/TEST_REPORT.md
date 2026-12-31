@@ -1072,3 +1072,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - linarith [h7a-after-drop, hR1] gives the x-momentum clause; linarith [h7b, hR2] the y clause; field_simp on h19 (0 = −(1/rho0)pz − g rho/rho0) with hrho0 gives 0 = −pz − rho*g, the third clause.
 - Kept gfd04_eq21c def; expectedParameters extended by w/fstar/ax/ay/az/h7a/h7b/h19/hrho0/hdrop/hR1/hR2; assumption leanRepresentation set to hrho0.
 - run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
+
+
+## 71. 4.17 horizontal-momentum consistency inequalities derived from scale comparisons
+
+- 4.17 takes the horizontal/vertical dissipation scales Dh = A*U/L^2, Dv = nuE*U/H^2 and the Coriolis scale C = Omega*U, plus the ordering assumptions hbh : Dh ≤ C, hbv : Dv ≤ C ("dissipation cannot dominate the Coriolis term").
+- `constructor <;> linarith` yields both inequalities of gfd04_eq17.
+- Kept gfd04_eq17 def; expectedParameters extended (Dh/Dv/C/hDh/hDv/hC/hbh/hbv); assumption leanRepresentation sets hbh/hDh/hC/hDv.
+- run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).

@@ -19,7 +19,13 @@ set_option autoImplicit false
 def gfd04_eq17 (A U L nuE H Omega : ℝ) : Prop :=
   A * U / L ^ 2 ≤ Omega * U ∧ nuE * U / H ^ 2 ≤ Omega * U
 
-theorem horizontal_momentum_consistency_4_17 (A U L nuE H Omega : ℝ) :
-    gfd04_eq17 A U L nuE H Omega ↔
-      A * U / L ^ 2 ≤ Omega * U ∧ nuE * U / H ^ 2 ≤ Omega * U := by
-  rfl
+theorem horizontal_momentum_consistency_4_17
+    (A U L nuE H Omega Dh Dv C : ℝ)
+    (hDh : Dh = A * U / L ^ 2)
+    (hDv : Dv = nuE * U / H ^ 2)
+    (hC : C = Omega * U)
+    (hbh : Dh ≤ C) (hbv : Dv ≤ C) :
+    gfd04_eq17 A U L nuE H Omega := by
+  constructor
+  · linarith
+  · linarith
