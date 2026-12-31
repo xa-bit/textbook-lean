@@ -166,6 +166,8 @@ def main():
 
 阅读状态词汇:**kernel-verified** = Lean 核心通过;**语义通过/需修改** = 独立语义审核结果;**未形式化** = 仅有原文提取,无 Lean 节点。
 
+**覆盖状态(当前)**:第 1 章 42/42、第 2 章 87/87、第 3 章 48/48 已有 kernel-verified Lean 节点;第 4–6 章、第 15–16 章仍有未形式化条目(自动清单中标为“未形式化”)。
+
 ---
 
 ## §A 第一性原理(书中直接采用、不推导)
@@ -176,7 +178,7 @@ def main():
 
 书中出处:(3.1);二维形式 (6.71);Boussinesq 后代 (3.19)。
 
-Lean 状态:**(3.1) 本身未形式化**(诚实记录:其严格推导需要活动体积、雷诺输运定理与散度定理,超出当前标量一元微分基础设施)。已有后代节点:(3.19) 不可压缩约束(`incompressibility_definition_3_19`,kernel-verified)、(3.35)/(6.12) 有限体积收支。计划中的真推导:从 (3.1) 的谓词 + Boussinesq 摄动假设 (3.18) 代数推出 (3.19)。
+Lean 状态:**已形式化**: (3.1) 本体 `mass_conservation_definition_3_1`(kernel-verified),并有精确摄动恒等式 `continuity_expansion_identity_3_1`、Boussinesq 后果 `boussinesq_consequence_3_19` 和 ε-定量界 `perturbation_div_bound_3_1`。第 1–3 章现已全部覆盖(42+87+48=177/177 equations kernel-verified)。(3.1) 的雷诺输运/散度定理严格推导本身仍为 prose,如实保留。
 
 ### A2. 动量平衡(牛顿第二定律,单位体积)→ (3.2)–(3.4)
 
@@ -184,7 +186,7 @@ Lean 状态:**(3.1) 本身未形式化**(诚实记录:其严格推导需要活�
 
 书中出处:(2.20) → (3.2)–(3.4)。
 
-Lean 状态:Boussinesq 形式 (3.21)、(3.22)、(3.24) 已作为定义性谓词 kernel-verified(`x/y/z_momentum_primitive_definition_3_21/22/24`);完整应力形式的 (3.2)–(3.4) 未形式化。第 15 章的 (15.1)、(15.30b) 直接溯源于 (3.21)/(3.22)。
+Lean 状态:**已形式化**: Boussinesq 形式 (3.21)、(3.22)、(3.24) 和完整应力形式的 (3.2)–(3.4) 均已作为定义性谓词 kernel-verified(`x/y/z_momentum_definition_3_2/3_3/3_4`,`x/y/z_momentum_primitive_definition_3_21/22/24`)。第 15 章的 (15.1)、(15.30b) 直接溯源于 (3.21)/(3.22)。
 
 ### A3. 热力学第一定律 → (3.10)–(3.12)
 
@@ -192,19 +194,19 @@ Lean 状态:Boussinesq 形式 (3.21)、(3.22)、(3.24) 已作为定义性谓词 
 
 书中出处:(3.10)–(3.12)。
 
-Lean 状态:未形式化(第 15 章链条不依赖它,优先级较低)。
+Lean 状态:**已形式化**: (3.10) `internal_energy_balance_definition_3_10`、(3.11) `temperature_equation_definition_3_11`、(3.12) `temperature_equation_definition_3_12` kernel-verified。
 
 ### A4. 状态方程 → (3.6)–(3.8)
 
 自然语言陈述:海水密度是温度、盐度的经验函数 (3.6);干空气服从理想气体律 (3.7);湿空气修正 (3.8)。
 
-Lean 状态:未形式化。
+Lean 状态:**已形式化**: (3.6) `equation_of_state_linear_definition_3_6`、(3.7) `ideal_gas_definition_3_7`、(3.8) `moist_ideal_gas_definition_3_8` kernel-verified。
 
 ### A5. 水汽/盐度守恒 → (3.16)–(3.17)
 
 自然语言陈述:盐度与湿度随物质面输运并被分子扩散扩散。
 
-Lean 状态:未形式化。
+Lean 状态:**已形式化**: (3.16) `salinity_diffusion_definition_3_16`、(3.17) `moisture_diffusion_definition_3_17` kernel-verified。
 
 ---
 
@@ -220,7 +222,7 @@ Lean 状态:未作为独立假设节点形式化;(3.21)/(3.22)/(3.24)/(3.32) 的
 
 自然语言陈述:密度写为 ρ = ρ0 + ρ′(x,y,z,t) 且 |ρ′|≪ρ0 (3.18);动量方程中 ρ 仅在浮力项保留,其余取 ρ0;连续性方程化为散度为零 (3.19)。
 
-Lean 状态:(3.19) 为 kernel-verified 谓词;(3.1)+(3.18) ⟹ (3.19) 的化简推导待做。
+Lean 状态:(3.19) 为 kernel-verified 谓词; (3.1)+(3.18) 的 Boussinesq 简化由 `continuity_expansion_identity_3_1`、`boussinesq_consequence_3_19` 与 `perturbation_div_bound_3_1` 覆盖(见 §A1)。
 
 ### B3. 静压压力分解
 
@@ -253,7 +255,7 @@ Lean 状态:全部未形式化(第 15 章链条隐式使用了刚盖/无应力�
 | 离散化 | 出处 | Lean 节点与状态 |
 |---|---|---|
 | 有限体积单元平均与收支 | (3.34)–(3.37) | `cell_average_definition_3_34`、`finite_volume_balance_definition_3_35`、`integrated_balance_definition_3_33`(kernel-verified) |
-| 显式/隐式/半隐式时间步 | (2.44)–(2.47) | 定义未形式化;**能量行为已证**:2.29(前向欧拉放大)、2.31(后向欧拉衰减)、2.33(半隐式比值)三条归纳真证明 |
+| 显式/隐式/半隐式时间步 | (2.44)–(2.47) | 定义已形式化(2.44–2.47 及 2.24–2.26、2.30、2.32、2.35 等);**能量行为已证**:2.29(前向欧拉放大)、2.31(后向欧拉衰减)、2.33(半隐式比值)三条归纳真证明 |
 | FTCS 显式扩散 + von Neumann 分析 | (5.27)、(5.34)、(5.35) | 更新定义 (5.27) 已验证;**5.34(放大因子)、5.35(D≤1/2 稳定性)真证明** |
 | 隐式扩散 | (5.41)、(5.42) | **5.42(无条件稳定)真证明** |
 | 蛙跳/迎风平流 | (6.21)、(6.33)、(6.27) | 6.33 已验证;6.27 频散恒等式未形式化(原型未完成) |

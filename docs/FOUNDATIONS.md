@@ -9,6 +9,8 @@
 
 阅读状态词汇:**kernel-verified** = Lean 核心通过;**语义通过/需修改** = 独立语义审核结果;**未形式化** = 仅有原文提取,无 Lean 节点。
 
+**覆盖状态(当前)**:第 1 章 42/42、第 2 章 87/87、第 3 章 48/48 已有 kernel-verified Lean 节点;第 4–6 章、第 15–16 章仍有未形式化条目。
+
 ---
 
 ## §A 第一性原理(书中直接采用、不推导)
@@ -45,7 +47,7 @@ $$\frac{dv}{dt}+fu=-\frac{1}{\rho_0}\frac{\partial p}{\partial y}+\nu\nabla^2v \
 
 **说明**:单位体积流体的加速度等于所受合力(压强梯度、黏性应力、重力、旋转系科氏与离心项)。旋转系科氏/离心项由第 2 章 (2.20) 的旋转坐标变换给出。
 
-**Lean 状态**:(3.21)/(3.22)/(3.24) 已作为定义性谓词 kernel-verified(`x/y/z_momentum_primitive_definition_3_21/22/24`);完整应力形式的 (3.2)–(3.4) 未形式化。第 15 章的 (15.1)、(15.30b) 直接溯源于 (3.21)/(3.22)。
+**Lean 状态**:已形式化: Boussinesq 形式 (3.21)、(3.22)、(3.24) 和完整应力形式的 (3.2)–(3.4) 均已作为定义性谓词 kernel-verified(`x/y/z_momentum_definition_3_2/3_3/3_4`,`x/y/z_momentum_primitive_definition_3_21/22/24`)。第 15 章的 (15.1)、(15.30b) 直接溯源于 (3.21)/(3.22)。
 
 ### A3. 热力学第一定律 → (3.10)–(3.12)
 
@@ -55,7 +57,7 @@ $$\rho C_v\frac{dT}{dt}+p\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\
 
 **说明**:单位质量内能的变化等于加热与做功之差;结合状态方程与不可压缩近似得到温度收支 (3.12)。
 
-**Lean 状态**:未形式化(第 15 章链条不依赖它,优先级较低)。
+**Lean 状态**:已形式化: (3.10) `internal_energy_balance_definition_3_10`、(3.11) `temperature_equation_definition_3_11`、(3.12) `temperature_equation_definition_3_12` kernel-verified。
 
 ### A4. 状态方程 → (3.6)–(3.8)
 
@@ -63,7 +65,7 @@ $$\rho=\rho_0\left[1-\alpha(T-T_0)+\beta(S-S_0)\right] \quad (3.6)\qquad \rho=\f
 
 **说明**:海水密度是温度、盐度的经验线性函数 (3.6);干空气服从理想气体律 (3.7);湿空气做修正 (3.8)。
 
-**Lean 状态**:未形式化。
+**Lean 状态**:已形式化: (3.6) `equation_of_state_linear_definition_3_6`、(3.7) `ideal_gas_definition_3_7`、(3.8) `moist_ideal_gas_definition_3_8` kernel-verified。
 
 ### A5. 水汽/盐度守恒 → (3.16)–(3.17)
 
@@ -71,7 +73,7 @@ $$\frac{dS}{dt}=\kappa_S\nabla^2S \quad (3.16)\qquad \frac{dq}{dt}=\kappa_q\nabl
 
 **说明**:盐度与湿度随物质面输运并被分子扩散扩散。
 
-**Lean 状态**:未形式化。
+**Lean 状态**:已形式化: (3.16) `salinity_diffusion_definition_3_16`、(3.17) `moisture_diffusion_definition_3_17` kernel-verified。
 
 ---
 
@@ -93,7 +95,7 @@ $$\rho=\rho_0+\rho'(x,y,z,t),\qquad |\rho'|\ll\rho_0 \qquad (3.18)$$
 
 **说明**:密度偏离参考值的部分远小于参考值,质量守恒化为体积守恒;隐藏代价是声波被消除。
 
-**Lean 状态**:(3.19) 为 kernel-verified 谓词;(3.1)+(3.18) ⟹ (3.19) 的化简推导待做(以摄动恒等式 + 显式量级假设的形式,见 A1)。
+**Lean 状态**:(3.19) 为 kernel-verified 谓词; (3.1)+(3.18) 的 Boussinesq 简化由 `continuity_expansion_identity_3_1`、`boussinesq_consequence_3_19` 与 `perturbation_div_bound_3_1` 覆盖(见 §A1)。
 
 ### B3. 静压压力分解
 
@@ -144,7 +146,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | 离散化 | 出处 | Lean 节点与状态 |
 |---|---|---|
 | 有限体积单元平均与收支 | (3.34)–(3.37) | `cell_average_definition_3_34`、`finite_volume_balance_definition_3_35`、`integrated_balance_definition_3_33`(kernel-verified) |
-| 显式/隐式/半隐式时间步 | (2.44)–(2.47) | 定义未形式化;**能量行为已证**:2.29(前向欧拉放大)、2.31(后向欧拉衰减)、2.33(半隐式比值)三条归纳真证明 |
+| 显式/隐式/半隐式时间步 | (2.44)–(2.47) | 定义已形式化(2.44–2.47 及 2.24–2.26、2.30、2.32、2.35 等);**能量行为已证**:2.29(前向欧拉放大)、2.31(后向欧拉衰减)、2.33(半隐式比值)三条归纳真证明 |
 | FTCS 显式扩散 + von Neumann 分析 | (5.27)、(5.34)、(5.35) | 更新定义 (5.27) 已验证;**5.34(放大因子)、5.35(D≤1/2 稳定性)真证明** |
 | 隐式扩散 | (5.41)、(5.42) | **5.42(无条件稳定)真证明** |
 | 蛙跳/迎风平流 | (6.21)、(6.33)、(6.27)、(6.29) | 6.33 已验证;**6.27 数值色散关系真证明**(实频形式);**6.29 精确色散恒等式 + 行波验证真证明** |
