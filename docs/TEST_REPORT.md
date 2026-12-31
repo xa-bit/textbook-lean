@@ -1004,3 +1004,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.19 now imports 4.7c (gfd04_eq7c) and takes h7c, plus hsmall : (wt+uwx+vwy+wwz−fstar*u=0) and hvisc : ax+ay+az=0 (neglected vertical acceleration/advection/Coriolis and viscous terms). With hsmall substituted into h7c, linarith [h7, hvisc] gives gfd04_eq19.
 - Kept the gfd04_eq19 predicate def. Removed the now-unused extra lemma hydrostatic_balance_from_4_19 from the fixture (nothing referenced it). Updated 4.20's proof to use the gfd04_eq19 definitional content directly instead of the old 4.19 equivalence theorem.
 - expectedParameters and assumption leanRepresentation updated (h7c/hsmall/hvisc/fstar/rho0). run+resume: 360 kernel-verified.
+
+
+## 63. 4.14 vertical-velocity scale derived from continuity 4.9 and divergence bounds
+
+- Imports 4.9 (gfd04_eq9) and takes h9 : ux+vy+wz=0, momentum/continuity scaling bounds hdiv : |ux+vy| ≤ U/L and hwz : |wz| = W/H, plus hH:0<H (and hL:0<L).
+- From h9, wz = −(ux+vy), so |wz| = |ux+vy| ≤ U/L; with |wz| = W/H gives W/H ≤ U/L; multiply by H>0 and rearrange to W ≤ (H/L)U (gfd04_eq14).
+- Kept gfd04_eq14 def; expectedParameters and assumption leanRepresentation updated (hH/hL/h9/hdiv/hwz). run+resume: 360 kernel-verified (compiler emits only an unused-hL linter warning).

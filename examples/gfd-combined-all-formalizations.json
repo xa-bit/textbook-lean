@@ -24351,7 +24351,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdiv",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.14",
           "equations": [
@@ -24365,7 +24365,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hwz",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.14",
           "equations": [
@@ -24379,7 +24379,7 @@
           "explicitInSource": true,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdiv",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.14",
           "equations": [
@@ -24393,7 +24393,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hH",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.14",
           "equations": [
@@ -24463,9 +24463,11 @@
       },
       "lean": {
         "theoremName": "vertical_velocity_scale_4_14",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq14 (W H L U : ℝ) : Prop :=\n  W ≤ (H / L) * U",
-        "declarationCode": "theorem vertical_velocity_scale_4_14 (W H L U : ℝ) :\n    gfd04_eq14 W H L U ↔ W ≤ (H / L) * U := by\n  rfl",
+        "imports": [
+          "4.9"
+        ],
+        "definitionsCode": "def gfd04_eq14 (W H L U : ℝ) : Prop :=\n  W ≤ (H / L) * U\n",
+        "declarationCode": "theorem vertical_velocity_scale_4_14\n    (W H L U ux vy wz : ℝ) (hH : 0 < H) (hL : 0 < L)\n    (h9 : gfd04_eq9 ux vy wz)\n    (hdiv : |ux + vy| ≤ U / L)\n    (hwz : |wz| = W / H) :\n    gfd04_eq14 W H L U := by\n  have h9' : ux + vy + wz = 0 := h9\n  have hw : wz = -(ux + vy) := by linarith\n  have habs : |wz| = |ux + vy| := by rw [hw, abs_neg]\n  have hle : W / H ≤ U / L := by\n    rw [← hwz, habs]\n    exact hdiv\n  show W ≤ (H / L) * U\n  have hW : W = (W / H) * H := by field_simp\n  calc W = (W / H) * H := hW\n    _ ≤ (U / L) * H := mul_le_mul_of_nonneg_right hle (le_of_lt hH)\n    _ = (H / L) * U := by ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -24473,7 +24475,15 @@
           "W",
           "H",
           "L",
-          "U"
+          "U",
+          "ux",
+          "vy",
+          "wz",
+          "hH",
+          "hL",
+          "h9",
+          "hdiv",
+          "hwz"
         ],
         "expectedPatterns": [
           {
