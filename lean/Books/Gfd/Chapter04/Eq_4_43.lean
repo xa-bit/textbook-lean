@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.7 (chapter 4)
 Target equation: (4.43)
-Source equations used: (4.43)
+Source equations used: (4.43), (4.42)
 Formalization provenance: curated_fixture
 Theorem: solved_boundary_node_temperature_4_43
 Imports: Mathlib

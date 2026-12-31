@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { buildQuery, useApi, type AssumptionRecord, type BookSummary } from "../api";
-import { Badge, Card, Empty, ErrorBox, Loading, MathText, PageHeader } from "../components/ui";
+import { AssumptionStatement, Badge, Card, Empty, ErrorBox, Loading, MathText, PageHeader } from "../components/ui";
 import { useI18n } from "../i18n";
 
 export function AssumptionsPage() {
@@ -71,7 +71,7 @@ export function AssumptionsPage() {
               {assumption.introducedDuringFormalization && <Badge value="introduced during formalization" tone="warn" />}
               {assumption.necessaryForTheorem ? <Badge value="necessary" tone="info" /> : <Badge value="contextual" tone="neutral" />}
             </div>
-            <p className="assumption-statement">{assumption.statement}</p>
+            <p className="assumption-statement"><AssumptionStatement value={assumption.statement} /></p>
             <p>{assumption.explanation}</p>
             {assumption.leanRepresentation && <p><span className="muted">{t("Lean representation:")} </span><code>{assumption.leanRepresentation}</code></p>}
             <div className="source-line">

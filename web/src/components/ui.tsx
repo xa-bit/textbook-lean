@@ -195,3 +195,52 @@ export function MathOrPlain({ value, block = false }: { value: string; block?: b
   if (looksLikeLatex(value)) return <MathText block={block}>{value}</MathText>;
   return <span>{value}</span>;
 }
+
+const GREEK_SYMBOLS: Record<string, string> = {
+  "Ω": "\\Omega", "Δ": "\\Delta", "ω": "\\omega", "γ": "\\gamma", "π": "\\pi", "α": "\\alpha",
+  "β": "\\beta", "ε": "\\varepsilon", "ν": "\\nu", "κ": "\\kappa", "τ": "\\tau", "λ": "\\lambda",
+  "μ": "\\mu", "ρ": "\\rho", "θ": "\\theta", "φ": "\\phi", "ψ": "\\psi", "η": "\\eta",
+  "ζ": "\\zeta", "ξ": "\\xi", "χ": "\\chi", "σ": "\\sigma", "Λ": "\\Lambda", "Σ": "\\Sigma",
+  "Φ": "\\Phi", "Ψ": "\\Psi", "Γ": "\\Gamma", "Π": "\\Pi", "Θ": "\\Theta",
+};
+const GREEK_WORDS: Record<string, string> = {
+  alpha: "\\alpha", beta: "\\beta", gamma: "\\gamma", delta: "\\delta", Delta: "\\Delta",
+  epsilon: "\\varepsilon", varepsilon: "\\varepsilon", lambda: "\\lambda", mu: "\\mu", nu: "\\nu",
+  rho: "\\rho", sigma: "\\sigma", tau: "\\tau", theta: "\\theta", phi: "\\phi", chi: "\\chi",
+  psi: "\\psi", omega: "\\omega", Omega: "\\Omega", kappa: "\\kappa",
+};
+
+/**
+ * Turn a short formula-like assumption statement such as "rho0 != 0" into
+ * standard math notation for KaTeX. Returns null for prose (including any
+ * Chinese text), which should stay plain text.
+ */
+export function assumptionLatex(value: string): string | null {
+  const text = (value ?? "").trim();
+  if (!text || /[\u3000-\u9fff]/.test(text)) return null;
+  if (text.length > 96) return null;
+  if (!/[=<>≤≥≠≈∼≪≫→^_+\-*/]|!=/.test(text)) return null;
+  if (/[\\$]/.test(text)) return null;
+  // Prose sentences with many explanatory words are not formulas.
+  const words = text.match(/[A-Za-z]{3,}/g) ?? [];
+  const symbolic = words.filter((word) => !(word in GREEK_WORDS));
+  if (symbolic.length > 5) return null;
+  let latex = text;
+  latex = latex.replace(/\b([A-Za-z]+)([0-9]+)\b/g, (_m, name: string, digits: string) =>
+    name in GREEK_WORDS ? `${GREEK_WORDS[name]}_${digits}` : name);
+  latex = latex.replace(/\b(alpha|beta|gamma|delta|Delta|epsilon|varepsilon|lambda|mu|nu|rho|sigma|tau|theta|phi|chi|psi|omega|Omega|kappa)\b/g,
+    (word) => GREEK_WORDS[word] ?? word);
+  latex = latex.replace(/Ω/g, "\\Omega ").replace(/Δ/g, "\\Delta ").replace(/ω/g, "\\omega ")
+    .replace(/γ/g, "\\gamma ").replace(/π/g, "\\pi ").replace(/α/g, "\\alpha ").replace(/β/g, "\\beta ")
+    .replace(/ε/g, "\\varepsilon ").replace(/ν/g, "\\nu ").replace(/κ/g, "\\kappa ").replace(/ρ/g, "\\rho ")
+    .replace(/∂/g, "\\partial ").replace(/∇/g, "\\nabla ").replace(/·/g, "\\cdot ").replace(/×/g, "\\times ");
+  latex = latex.replace(/!=/g, " \\neq ").replace(/≠/g, " \\neq ").replace(/<=/g, " \\le ").replace(/≤/g, " \\le ")
+    .replace(/>=/g, " \\ge ").replace(/≥/g, " \\ge ").replace(/≈/g, " \\approx ").replace(/∼/g, " \\sim ")
+    .replace(/≪/g, " \\ll ").replace(/≫/g, " \\gg ").replace(/→/g, " \\to ");
+  return latex;
+}
+
+export function AssumptionStatement({ value }: { value: string }) {
+  const latex = assumptionLatex(value);
+  return latex ? <MathText>{latex}</MathText> : <>{value}</>;
+}

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.4 (chapter 4)
 Target equation: (4.21d)
-Source equations used: (4.21d)
+Source equations used: (4.21d), (4.9)
 Formalization provenance: curated_fixture
 Theorem: recapitulated_continuity_4_21d
 Imports: Mathlib

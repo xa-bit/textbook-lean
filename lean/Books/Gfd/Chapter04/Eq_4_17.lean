@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.3 (chapter 4)
 Target equation: (4.17)
-Source equations used: (4.17)
+Source equations used: (4.17), (4.7a), (4.15)
 Formalization provenance: curated_fixture
 Theorem: horizontal_momentum_consistency_4_17
 Imports: Mathlib

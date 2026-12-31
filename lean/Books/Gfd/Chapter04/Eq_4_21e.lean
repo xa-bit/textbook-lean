@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.4 (chapter 4)
 Target equation: (4.21e)
-Source equations used: (4.21e)
+Source equations used: (4.21e), (4.8), (4.21d)
 Formalization provenance: curated_fixture
 Theorem: recapitulated_density_equation_4_21e
 Imports: Mathlib

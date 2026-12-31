@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { postJson, useApi, type EquationDetail, type SemanticReview } from "../api";
-import { Badge, Breadcrumbs, Card, ConfidencePill, Empty, ErrorBox, Expression, Loading, MathText, PageHeader, RichText, SourceMeta } from "../components/ui";
+import { AssumptionStatement, Badge, Breadcrumbs, Card, ConfidencePill, Empty, ErrorBox, Expression, Loading, MathText, PageHeader, RichText, SourceMeta } from "../components/ui";
 import { DerivationView } from "../components/DerivationView";
 import { NarrativeModule } from "../components/NarrativeModule";
 import { ComparisonPanel } from "../components/ComparisonPanel";
@@ -188,6 +188,8 @@ export function EquationPage() {
           assumptions={data.assumptions}
           theoremName={data.lean?.declaration.name ?? null}
           declarationId={data.lean?.declaration.id ?? null}
+          derivation={data.derivation}
+          baseDerivation={data.baseDerivation}
         />
       )}
 
@@ -261,94 +263,13 @@ export function EquationPage() {
                     {assumption.introducedDuringFormalization && <Badge value="introduced during formalization" tone="warn" />}
                     {assumption.necessaryForTheorem && <Badge value="necessary" tone="info" />}
                   </div>
-                  <p className="assumption-statement">{assumption.statement}</p>
+                  <p className="assumption-statement"><AssumptionStatement value={assumption.statement} /></p>
                   <p className="small-note">{assumption.explanation}</p>
                   {assumption.leanRepresentation && <code className="inline-code">{assumption.leanRepresentation}</code>}
                   <div className="muted small-note">{assumption.id}</div>
                 </div>
               ))}
             </div>
-          )}
-        </Card>
-        <Card
-          title={t("Derivation base")}
-          subtitle={t("Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.")}
-        >
-          {(data.derivation?.sourceEquations?.length ?? 0) === 0 ? (
-            <Empty>{t("No premise equations were recorded for this derivation.")}</Empty>
-          ) : (
-            <div className="base-premise-list">
-              {data.derivation!.sourceEquations!.map((premise) => (
-                <div className="base-premise" key={premise.id}>
-                  <Link to={`/equations/${premise.id}`} className="base-premise-link">
-                    {premise.equationNumber ? `(${premise.equationNumber})` : premise.id}
-                  </Link>
-                  <span className="base-premise-raw"><MathText>{premise.raw}</MathText></span>
-                  <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
-                </div>
-              ))}
-            </div>
-          )}
-          {(() => {
-            const approximations = data.assumptions.filter((a) => a.kind === "approximation" || a.kind === "discretization");
-            const kernelOk = ["kernel_verified", "semantic_reviewed", "formalization_pending"].includes(data.equation.formalizationStatus);
-            if (approximations.length > 0) {
-              return (
-                <p className="base-verdict warn">
-                  ⚠ {t("Downgraded: relies on explicitly declared approximation/discretization assumptions.")}
-                  {" "}{approximations.map((a) => a.id.replace(/^.*-assumption-/, "")).join(", ")}
-                </p>
-              );
-            }
-            if (kernelOk) {
-              return <p className="base-verdict good">✓ {t("Derivable from the base — Lean kernel verified.")}</p>;
-            }
-            return <p className="base-verdict">{t("Not yet formalized.")}</p>;
-          })()}
-        </Card>
-        <Card
-          title={t("Complete derivation from the base")}
-          subtitle={t("Every step from the base premises to this equation, in dependency order; each step is a Lean theorem with its latest verification result.")}
-        >
-          {(data.baseDerivation?.nodes.length ?? 0) === 0 ? (
-            <Empty>{t("No derivation path was recorded for this equation.")}</Empty>
-          ) : (
-            <>
-              <p className="base-derived-summary">{t("{{verified}} of {{total}} steps are Lean kernel verified.", { verified: data.baseDerivation!.kernelVerifiedCount, total: data.baseDerivation!.total })}</p>
-              <ol className="base-derived-list">
-                {data.baseDerivation!.nodes.map((node) => (
-                  <li className={`base-derived-node${node.isBase ? " is-base" : ""}`} key={node.equationId}>
-                    <div className="base-derived-head">
-                      <Link to={`/equations/${node.equationId}`} className="base-derived-link">
-                        {node.equationNumber ? `(${node.equationNumber})` : node.equationId}
-                      </Link>
-                      {node.isBase && <Badge value="base" tone="info" />}
-                      <Badge value={node.kernelVerified === true ? "kernel_verified" : node.kernelVerified === false ? "verification_failed" : "not run"} />
-                      {node.theoremName && <code className="small-code">{node.theoremName}</code>}
-                    </div>
-                    <div className="base-derived-raw"><MathText>{node.raw}</MathText></div>
-                    {node.isBase ? (
-                      <div className="muted small-note">{t("Base: no earlier equation is required; the premises are the assumptions listed below.")}</div>
-                    ) : (
-                      <div className="muted small-note">{t("Derived from")} {node.sourceEquationNumbers.map((number) => `(${number})`).join(", ")}</div>
-                    )}
-                    {node.steps.length > 0 && (
-                      <div className="muted small-note">{node.steps.map((step) => step.operation).join(" → ")}</div>
-                    )}
-                    {node.assumptions.length > 0 && (
-                      <details className="base-derived-assumptions">
-                        <summary>{t("Assumptions ({{count}})", { count: node.assumptions.length })}</summary>
-                        <ul>
-                          {node.assumptions.map((assumption) => (
-                            <li key={assumption.id}><Badge value={assumption.kind} /> {assumption.statement}{assumption.introducedDuringFormalization ? ` ${t("(introduced during formalization)")}` : ""}</li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </>
           )}
         </Card>
 
@@ -534,7 +455,7 @@ export function EquationPage() {
           {spec?.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}
           {!spec && data.derivation?.unresolvedQuestions.map((question) => <li key={question}><strong>{t("Unresolved:")}</strong> {question}</li>)}
           {data.assumptions.filter((assumption) => assumption.kind === "physical" || assumption.kind === "empirical").map((assumption) => (
-            <li key={assumption.id}><strong>{t("{{kind}} assumption:", { kind: label(assumption.kind) })}</strong> {assumption.statement} {assumption.introducedDuringFormalization ? t("(introduced during formalization)") : ""}</li>
+            <li key={assumption.id}><strong>{t("{{kind}} assumption:", { kind: label(assumption.kind) })}</strong> <AssumptionStatement value={assumption.statement} /> {assumption.introducedDuringFormalization ? t("(introduced during formalization)") : ""}</li>
           ))}
         </ul>
         {!spec && !data.derivation && data.assumptions.length === 0 && <Empty>{t("No applicability notes or limitations are recorded.")}</Empty>}

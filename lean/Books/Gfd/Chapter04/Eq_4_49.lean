@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.8 (chapter 4)
 Target equation: (4.49)
-Source equations used: (4.49)
+Source equations used: (4.49), (4.48)
 Formalization provenance: curated_fixture
 Theorem: two_step_error_differences_4_49
 Imports: Mathlib

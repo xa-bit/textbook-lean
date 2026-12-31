@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.8 (chapter 4)
 Target equation: (4.47)
-Source equations used: (4.47)
+Source equations used: (4.47), (4.46)
 Formalization provenance: curated_fixture
 Theorem: inertial_error_first_order_estimate_4_47
 Imports: Mathlib

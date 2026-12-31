@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.4 (chapter 4)
 Target equation: (4.22b)
-Source equations used: (4.22b)
+Source equations used: (4.22b), (4.21c), (4.21d)
 Formalization provenance: curated_fixture
 Theorem: y_momentum_flux_rhs_4_22b
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.6 (chapter 4)
 Target equation: (4.29)
-Source equations used: (4.29)
+Source equations used: (4.29), (4.28)
 Formalization provenance: curated_fixture
 Theorem: bottom_material_condition_4_29
 Imports: Mathlib

@@ -208,6 +208,8 @@ const zh = {
   "{{failed}} of {{total}} checks failed: {{checks}}": "{{failed}}/{{total}} 项检查未通过：{{checks}}",
   "See the review findings": "查看审核发现",
   "Recommendation": "建议",
+  "Derived from assumptions recorded below.": "由下列假设推得。",
+  "Derivation steps ({{count}})": "推导步骤（{{count}}）",
   "This review requested changes. The checks marked ✕ below are the failed checks; the findings explain why.": "该审核要求修改。下方标 ✕ 的检查项是未通过的检查，后面的「发现」解释了原因。",
   "Additional assumptions identified:": "识别出的额外假设：",
   "{{count}} earlier review record(s) are retained in the database and review history.": "数据库中保留了此前的 {{count}} 条审核记录。",

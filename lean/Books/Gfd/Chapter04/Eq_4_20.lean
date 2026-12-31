@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.3 (chapter 4)
 Target equation: (4.20)
-Source equations used: (4.20)
+Source equations used: (4.20), (4.19)
 Formalization provenance: curated_fixture
 Theorem: pure_hydrostatic_definition_4_20
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.1 (chapter 4)
 Target equation: (4.2)
-Source equations used: (4.2)
+Source equations used: (4.2), (4.1)
 Formalization provenance: curated_fixture
 Theorem: reynolds_average_product_identity_4_2
 Imports: Mathlib

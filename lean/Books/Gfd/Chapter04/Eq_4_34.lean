@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.6 (chapter 4)
 Target equation: (4.34)
-Source equations used: (4.34)
+Source equations used: (4.34), (4.7a), (4.7b)
 Formalization provenance: curated_fixture
 Theorem: surface_wind_stress_boundary_4_34
 Imports: Mathlib

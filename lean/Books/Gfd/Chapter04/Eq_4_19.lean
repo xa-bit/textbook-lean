@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.3 (chapter 4)
 Target equation: (4.19)
-Source equations used: (4.19)
+Source equations used: (4.19), (4.7c), (4.11), (4.12), (4.13), (4.14), (4.15), (4.16), (4.18)
 Formalization provenance: curated_fixture
 Theorem: hydrostatic_boussinesq_definition_4_19
 Imports: Mathlib

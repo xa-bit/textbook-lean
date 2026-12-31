@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.6 (chapter 4)
 Target equation: (4.31)
-Source equations used: (4.31)
+Source equations used: (4.31), (4.30)
 Formalization provenance: curated_fixture
 Theorem: free_surface_kinematic_condition_4_31
 Imports: Mathlib

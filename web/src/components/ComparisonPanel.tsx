@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type {
   AssumptionRecord,
+  BaseDerivation,
+  Derivation,
   EquationComparison,
   VerificationResult,
 } from "../api";
-import { Badge, Card, MathText, RichText } from "./ui";
+import { AssumptionStatement, Badge, Card, MathText, RichText } from "./ui";
 import { useI18n } from "../i18n";
 
 function ComparisonList({ items }: { items: string[] }) {
@@ -23,6 +25,120 @@ function ComparisonLabel({ children }: { children: string }) {
   return <div className="comparison-label">{children}</div>;
 }
 
+
+function BaseDerivationBlock({
+  derivation,
+  baseDerivation,
+  assumptions,
+  verified,
+}: {
+  derivation: Derivation | null;
+  baseDerivation?: BaseDerivation;
+  assumptions: AssumptionRecord[];
+  verified: boolean;
+}) {
+  const { t } = useI18n();
+  const sourceEquations = derivation?.sourceEquations ?? [];
+  const approximations = assumptions.filter((a) => a.kind === "approximation" || a.kind === "discretization");
+  const nodes = baseDerivation?.nodes ?? [];
+  return (
+    <div className="lean-derivation">
+      <div className="lean-derivation-head">
+        <h4>{t("Derivation base")}</h4>
+      </div>
+      <p className="lean-derivation-note">{t("Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.")}</p>
+      {sourceEquations.length === 0 ? (
+        <p className="lean-derivation-empty">{t("No premise equations were recorded for this derivation.")}</p>
+      ) : (
+        <div className="base-premise-list">
+          {sourceEquations.map((premise) => (
+            <div className="base-premise" key={premise.id}>
+              <Link to={`/equations/${premise.id}`} className="base-premise-link">
+                {premise.equationNumber ? `(${premise.equationNumber})` : premise.id}
+              </Link>
+              <span className="base-premise-raw"><MathText>{premise.raw}</MathText></span>
+              <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
+            </div>
+          ))}
+        </div>
+      )}
+      {approximations.length > 0 ? (
+        <p className="base-verdict warn">
+          ⚠ {t("Downgraded: relies on explicitly declared approximation/discretization assumptions.")}{" "}
+          {approximations.map((a) => a.id.replace(/^.*-assumption-/, "")).join(", ")}
+        </p>
+      ) : verified ? (
+        <p className="base-verdict good">✓ {t("Derivable from the base — Lean kernel verified.")}</p>
+      ) : (
+        <p className="base-verdict">{t("Not yet formalized.")}</p>
+      )}
+
+      <div className="lean-derivation-head">
+        <h4>{t("Complete derivation from the base")}</h4>
+      </div>
+      {nodes.length === 0 ? (
+        <p className="lean-derivation-empty">{t("No derivation path was recorded for this equation.")}</p>
+      ) : (
+        <>
+          <p className="base-derived-summary">{t("{{verified}} of {{total}} steps are Lean kernel verified.", { verified: baseDerivation!.kernelVerifiedCount, total: baseDerivation!.total })}</p>
+          <ol className="base-derived-list">
+            {baseDerivation!.nodes.map((node) => (
+              <li className={`base-derived-node${node.isBase ? " is-base" : ""}`} key={node.equationId}>
+                <div className="base-derived-head">
+                  <Link to={`/equations/${node.equationId}`} className="base-derived-link">
+                    {node.equationNumber ? `(${node.equationNumber})` : node.equationId}
+                  </Link>
+                  {node.isBase && <Badge value="base" tone="info" />}
+                  <Badge value={node.kernelVerified === true ? "kernel_verified" : node.kernelVerified === false ? "verification_failed" : "not run"} />
+                  {node.theoremName && <code className="small-code">{node.theoremName}</code>}
+                </div>
+                <div className="base-derived-raw"><MathText>{node.raw}</MathText></div>
+                {node.isBase ? (
+                  <div className="muted small-note">{t("Base: no earlier equation is required; the premises are the assumptions listed below.")}</div>
+                ) : node.sourceEquationNumbers.length > 0 ? (
+                  <div className="muted small-note">{t("Derived from")} {node.sourceEquationNumbers.map((number) => `(${number})`).join(", ")}</div>
+                ) : (
+                  <div className="muted small-note">{t("Derived from assumptions recorded below.")}</div>
+                )}
+                {node.steps.length > 0 && (
+                  <details className="base-derived-steps">
+                    <summary>{t("Derivation steps ({{count}})", { count: node.steps.length })}</summary>
+                    <ol>
+                      {node.steps.map((step) => (
+                        <li key={step.ordinal}>
+                          <div className="derived-step-operation">{step.ordinal}. {step.operation}</div>
+                          {(step.previousExpression || step.resultExpression) && (
+                            <div className="derived-step-expressions">
+                              {step.previousExpression && <MathText>{step.previousExpression}</MathText>}
+                              <span className="derived-step-arrow">→</span>
+                              {step.resultExpression && <MathText>{step.resultExpression}</MathText>}
+                            </div>
+                          )}
+                          {step.explanation && <div className="muted small-note">{step.explanation}</div>}
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
+                {node.assumptions.length > 0 && (
+                  <details className="base-derived-assumptions">
+                    <summary>{t("Assumptions ({{count}})", { count: node.assumptions.length })}</summary>
+                    <ul>
+                      {node.assumptions.map((assumption) => (
+                        <li key={assumption.id}><Badge value={assumption.kind} /> <AssumptionStatement value={assumption.statement} />{assumption.introducedDuringFormalization ? ` ${t("(introduced during formalization)")}` : ""}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function ComparisonPanel({
   comparison,
   verification,
@@ -31,6 +147,8 @@ export function ComparisonPanel({
   assumptions,
   theoremName,
   declarationId,
+  derivation,
+  baseDerivation,
 }: {
   comparison: EquationComparison;
   verification: VerificationResult | null;
@@ -39,6 +157,8 @@ export function ComparisonPanel({
   assumptions: AssumptionRecord[];
   theoremName: string | null;
   declarationId: string | null;
+  derivation: Derivation | null;
+  baseDerivation?: BaseDerivation;
 }) {
   const { t, locale } = useI18n();
   const sourceContent = comparison.source?.[locale] ?? null;
@@ -180,6 +300,7 @@ export function ComparisonPanel({
                 : t("This equation has no Lean verification, so its Lean formula and required assumptions are hidden.")}
             </div>
           )}
+          <BaseDerivationBlock derivation={derivation} baseDerivation={baseDerivation} assumptions={assumptions} verified={verified} />
         </section>
       </div>
     </Card>

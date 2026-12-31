@@ -590,7 +590,7 @@ export function getBaseDerivation(db: TextbookDb, equationId: string) {
       formalizationStatus: eq.formalizationStatus,
       semanticStatus: eq.semanticStatus,
       kernelVerified,
-      isBase: sourceIds.length === 0,
+      isBase: sourceIds.length === 0 && assumptions.length === 0 && steps.length <= 1,
       depth,
       assumptions,
       sourceEquationIds: sourceIds,

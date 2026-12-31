@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.8 (chapter 4)
 Target equation: (4.53)
-Source equations used: (4.53)
+Source equations used: (4.53), (4.48), (4.49), (4.50), (4.51), (4.52)
 Formalization provenance: curated_fixture
 Theorem: richardson_extrapolation_remainder_4_53
 Imports: Mathlib

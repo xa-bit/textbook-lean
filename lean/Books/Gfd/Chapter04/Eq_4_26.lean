@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.5 (chapter 4)
 Target equation: (4.26)
-Source equations used: (4.26)
+Source equations used: (4.26), (4.24), (4.25)
 Formalization provenance: curated_fixture
 Theorem: reynolds_from_rossby_ekman_4_26
 Imports: Mathlib

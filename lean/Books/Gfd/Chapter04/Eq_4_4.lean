@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.1 (chapter 4)
 Target equation: (4.4)
-Source equations used: (4.4)
+Source equations used: (4.4), (4.3), (4.2), (4.1)
 Formalization provenance: curated_fixture
 Theorem: reynolds_averaged_x_momentum_expanded_4_4
 Imports: Mathlib

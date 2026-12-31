@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.2 (chapter 4)
 Target equation: (4.7a)
-Source equations used: (4.7a)
+Source equations used: (4.7a), (4.4)
 Formalization provenance: curated_fixture
 Theorem: eddy_viscosity_x_momentum_4_7a
 Imports: Mathlib

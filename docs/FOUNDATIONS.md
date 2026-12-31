@@ -375,66 +375,66 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
-| (4.19) | `hydrostatic_boussinesq_definition_4_19` | kernel+语义通过(语义通过) | (4.19) |
-| (4.20) | `pure_hydrostatic_definition_4_20` | kernel-verified(语义:需修改) | (4.20) |
-| (4.23) | `temporal_rossby_number_definition_4_23` | kernel+语义通过(语义通过) | (4.23) |
-| (4.24) | `rossby_number_definition_4_24` | kernel+语义通过(语义通过) | (4.24) |
+| (4.19) | `hydrostatic_boussinesq_definition_4_19` | kernel+语义通过(语义通过) | (4.19), (4.7c), (4.11), (4.12), (4.13), (4.14), (4.15), (4.16), (4.18) |
+| (4.20) | `pure_hydrostatic_definition_4_20` | kernel-verified(语义:需修改) | (4.20), (4.19) |
+| (4.23) | `temporal_rossby_number_definition_4_23` | kernel+语义通过(语义通过) | (4.23), (4.21c) |
+| (4.24) | `rossby_number_definition_4_24` | kernel+语义通过(语义通过) | (4.24), (4.23), (4.12) |
 | (4.25) | `ekman_number_definition_4_25` | kernel+语义通过(语义通过) | (4.25) |
-| (4.26) | `reynolds_from_rossby_ekman_4_26` | kernel+语义通过(语义通过) | (4.26) |
+| (4.26) | `reynolds_from_rossby_ekman_4_26` | kernel+语义通过(语义通过) | (4.26), (4.24), (4.25) |
 | (4.1) | `reynolds_decomposition_definition_4_1` | 未形式化 | (4.1) |
-| (4.2) | `reynolds_average_product_identity_4_2` | 未形式化 | (4.2) |
-| (4.3) | `reynolds_averaged_x_momentum_4_3` | 未形式化 | (4.3) |
-| (4.4) | `reynolds_averaged_x_momentum_expanded_4_4` | 未形式化 | (4.4) |
-| (4.5) | `reynolds_averaged_y_momentum_4_5` | 未形式化 | (4.5) |
-| (4.6) | `reynolds_averaged_z_momentum_4_6` | 未形式化 | (4.6) |
-| (4.7a) | `eddy_viscosity_x_momentum_4_7a` | 未形式化 | (4.7a) |
-| (4.7b) | `eddy_viscosity_y_momentum_4_7b` | 未形式化 | (4.7b) |
-| (4.7c) | `eddy_viscosity_z_momentum_4_7c` | 未形式化 | (4.7c) |
+| (4.2) | `reynolds_average_product_identity_4_2` | 未形式化 | (4.2), (4.1) |
+| (4.3) | `reynolds_averaged_x_momentum_4_3` | 未形式化 | (4.3), (3.21), (4.1), (4.2) |
+| (4.4) | `reynolds_averaged_x_momentum_expanded_4_4` | 未形式化 | (4.4), (4.3), (4.2), (4.1) |
+| (4.5) | `reynolds_averaged_y_momentum_4_5` | 未形式化 | (4.5), (3.22) |
+| (4.6) | `reynolds_averaged_z_momentum_4_6` | 未形式化 | (4.6), (4.1), (4.2) |
+| (4.7a) | `eddy_viscosity_x_momentum_4_7a` | 未形式化 | (4.7a), (4.4) |
+| (4.7b) | `eddy_viscosity_y_momentum_4_7b` | 未形式化 | (4.7b), (4.5) |
+| (4.7c) | `eddy_viscosity_z_momentum_4_7c` | 未形式化 | (4.7c), (4.6) |
 | (4.8) | `density_budget_rhs_4_8` | 未形式化 | (4.8) |
 | (4.9) | `incompressible_continuity_4_9` | 未形式化 | (4.9) |
 | (4.10) | `smagorinsky_eddy_coefficient_4_10` | 未形式化 | (4.10) |
 | (4.11) | `timescale_dominates_rotation_4_11` | 未形式化 | (4.11) |
-| (4.12) | `velocity_gradient_scale_rotation_4_12` | 未形式化 | (4.12) |
+| (4.12) | `velocity_gradient_scale_rotation_4_12` | 未形式化 | (4.12), (4.11) |
 | (4.13) | `shallow_aspect_ratio_4_13` | 未形式化 | (4.13) |
-| (4.14) | `vertical_velocity_scale_4_14` | 未形式化 | (4.14) |
-| (4.15) | `vertical_velocity_much_smaller_4_15` | 未形式化 | (4.15) |
+| (4.14) | `vertical_velocity_scale_4_14` | 未形式化 | (4.14), (4.9) |
+| (4.15) | `vertical_velocity_much_smaller_4_15` | 未形式化 | (4.15), (4.13), (4.14) |
 | (4.16) | `pressure_scale_from_geostrophy_4_16` | 未形式化 | (4.16) |
-| (4.17) | `horizontal_momentum_consistency_4_17` | 未形式化 | (4.17) |
-| (4.18) | `vertical_momentum_consistency_4_18` | 未形式化 | (4.18) |
-| (4.21c) | `recapitulated_momentum_equations_4_21c` | 未形式化 | (4.21c) |
-| (4.21d) | `recapitulated_continuity_4_21d` | 未形式化 | (4.21d) |
-| (4.21e) | `recapitulated_density_equation_4_21e` | 未形式化 | (4.21e) |
-| (4.22a) | `x_momentum_flux_rhs_4_22a` | 未形式化 | (4.22a) |
-| (4.22b) | `y_momentum_flux_rhs_4_22b` | 未形式化 | (4.22b) |
-| (4.22c) | `density_flux_rhs_4_22c` | 未形式化 | (4.22c) |
-| (4.27) | `richardson_number_definition_4_27` | 未形式化 | (4.27) |
+| (4.17) | `horizontal_momentum_consistency_4_17` | 未形式化 | (4.17), (4.7a), (4.15) |
+| (4.18) | `vertical_momentum_consistency_4_18` | 未形式化 | (4.18), (4.17), (4.15) |
+| (4.21c) | `recapitulated_momentum_equations_4_21c` | 未形式化 | (4.21c), (4.19) |
+| (4.21d) | `recapitulated_continuity_4_21d` | 未形式化 | (4.21d), (4.9) |
+| (4.21e) | `recapitulated_density_equation_4_21e` | 未形式化 | (4.21e), (4.8), (4.21d) |
+| (4.22a) | `x_momentum_flux_rhs_4_22a` | 未形式化 | (4.22a), (4.21c), (4.21d) |
+| (4.22b) | `y_momentum_flux_rhs_4_22b` | 未形式化 | (4.22b), (4.21c), (4.21d) |
+| (4.22c) | `density_flux_rhs_4_22c` | 未形式化 | (4.22c), (4.21e), (4.21d), (4.8) |
+| (4.27) | `richardson_number_definition_4_27` | 未形式化 | (4.27), (4.19), (4.21c) |
 | (4.28) | `bottom_kinematic_condition_4_28` | 未形式化 | (4.28) |
-| (4.29) | `bottom_material_condition_4_29` | 未形式化 | (4.29) |
+| (4.29) | `bottom_material_condition_4_29` | 未形式化 | (4.29), (4.28) |
 | (4.30) | `free_surface_material_condition_4_30` | 未形式化 | (4.30) |
-| (4.31) | `free_surface_kinematic_condition_4_31` | 未形式化 | (4.31) |
+| (4.31) | `free_surface_kinematic_condition_4_31` | 未形式化 | (4.31), (4.30) |
 | (4.32) | `air_sea_pressure_continuity_4_32` | 未形式化 | (4.32) |
-| (4.33) | `sea_surface_pressure_elevation_4_33` | 未形式化 | (4.33) |
-| (4.34) | `surface_wind_stress_boundary_4_34` | 未形式化 | (4.34) |
+| (4.33) | `sea_surface_pressure_elevation_4_33` | 未形式化 | (4.33), (4.32), (4.19) |
+| (4.34) | `surface_wind_stress_boundary_4_34` | 未形式化 | (4.34), (4.7a), (4.7b) |
 | (4.35) | `bulk_wind_stress_drag_4_35` | 未形式化 | (4.35) |
 | (4.36) | `surface_heat_flux_boundary_4_36` | 未形式化 | (4.36) |
 | (4.37) | `density_temperature_salinity_flux_relation_4_37` | 未形式化 | (4.37) |
 | (4.38) | `boundary_point_temperature_4_38` | 未形式化 | (4.38) |
 | (4.39) | `boundary_derivative_approximation_4_39` | 未形式化 | (4.39) |
-| (4.40) | `boundary_flux_gradient_relation_4_40` | 未形式化 | (4.40) |
+| (4.40) | `boundary_flux_gradient_relation_4_40` | 未形式化 | (4.40), (4.39) |
 | (4.41) | `boundary_half_point_average_4_41` | 未形式化 | (4.41) |
-| (4.42) | `boundary_heat_flux_balance_4_42` | 未形式化 | (4.42) |
-| (4.43) | `solved_boundary_node_temperature_4_43` | 未形式化 | (4.43) |
+| (4.42) | `boundary_heat_flux_balance_4_42` | 未形式化 | (4.42), (4.39), (4.41) |
+| (4.43) | `solved_boundary_node_temperature_4_43` | 未形式化 | (4.43), (4.42) |
 | (4.44) | `interior_derivative_approximation_4_44` | 未形式化 | (4.44) |
 | (4.45) | `fourth_order_derivative_stencil_4_45` | 未形式化 | (4.45) |
 | (4.46) | `discretization_error_definition_4_46` | 未形式化 | (4.46) |
-| (4.47) | `inertial_error_first_order_estimate_4_47` | 未形式化 | (4.47) |
-| (4.48) | `leading_error_ansatz_4_48` | 未形式化 | (4.48) |
-| (4.49) | `two_step_error_differences_4_49` | 未形式化 | (4.49) |
-| (4.50) | `error_coefficient_estimate_4_50` | 未形式化 | (4.50) |
-| (4.51) | `discretization_error_estimate_4_51` | 未形式化 | (4.51) |
-| (4.52) | `richardson_extrapolated_solution_4_52` | 未形式化 | (4.52) |
-| (4.53) | `richardson_extrapolation_remainder_4_53` | 未形式化 | (4.53) |
-| (4.54) | `convergence_order_estimate_4_54` | 未形式化 | (4.54) |
+| (4.47) | `inertial_error_first_order_estimate_4_47` | 未形式化 | (4.47), (4.46) |
+| (4.48) | `leading_error_ansatz_4_48` | 未形式化 | (4.48), (4.46) |
+| (4.49) | `two_step_error_differences_4_49` | 未形式化 | (4.49), (4.48) |
+| (4.50) | `error_coefficient_estimate_4_50` | 未形式化 | (4.50), (4.48), (4.49) |
+| (4.51) | `discretization_error_estimate_4_51` | 未形式化 | (4.51), (4.48), (4.49) |
+| (4.52) | `richardson_extrapolated_solution_4_52` | 未形式化 | (4.52), (4.48), (4.49), (4.50), (4.51) |
+| (4.53) | `richardson_extrapolation_remainder_4_53` | 未形式化 | (4.53), (4.48), (4.49), (4.50), (4.51), (4.52) |
+| (4.54) | `convergence_order_estimate_4_54` | 未形式化 | (4.54), (4.48), (4.49) |
 
 ### 第 5 章(渐进工作区(第 1–6 章),12 个节点)
 
@@ -649,14 +649,14 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.7) | (3.7) |
 | (3.8) | (3.8) |
 | (3.9) | (3.9) |
-| (4.1) | (4.1) |
-| (4.2) | (4.2) |
-| (4.3) | (4.3) |
-| (4.4) | (4.4) |
-| (4.5) | (4.5) |
-| (4.6) | (4.6) |
-| (4.8) | (4.8) |
-| (4.9) | (4.9) |
+| (4.1) | (4.1), (4.2), (4.3), (4.4), (4.6) |
+| (4.2) | (4.2), (4.3), (4.4), (4.6) |
+| (4.3) | (4.3), (4.4) |
+| (4.4) | (4.4), (4.7a) |
+| (4.5) | (4.5), (4.7b) |
+| (4.6) | (4.6), (4.7c) |
+| (4.8) | (4.8), (4.21e), (4.22c) |
+| (4.9) | (4.9), (4.14), (4.21d) |
 | (5.7) | (5.7) |
 | (1.10) | (1.10) |
 | (1.11) | (1.11) |
@@ -749,8 +749,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.18) | (3.18) |
 | (3.19) | (3.19) |
 | (3.20) | (3.20) |
-| (3.21) | (3.21) |
-| (3.22) | (3.22) |
+| (3.21) | (3.21), (4.3) |
+| (3.22) | (3.22), (4.5) |
 | (3.23) | (3.23) |
 | (3.24) | (3.24) |
 | (3.25) | (3.25) |
@@ -768,51 +768,51 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.37) | (3.37) |
 | (3.38) | (3.38) |
 | (4.10) | (4.10) |
-| (4.11) | (4.11) |
-| (4.12) | (4.12) |
-| (4.13) | (4.13) |
-| (4.14) | (4.14) |
-| (4.15) | (4.15) |
-| (4.16) | (4.16) |
-| (4.17) | (4.17) |
-| (4.18) | (4.18) |
-| (4.19) | (4.19) |
+| (4.11) | (4.19), (4.11), (4.12) |
+| (4.12) | (4.19), (4.24), (4.12) |
+| (4.13) | (4.19), (4.13), (4.15) |
+| (4.14) | (4.19), (4.14), (4.15) |
+| (4.15) | (4.19), (4.15), (4.17), (4.18) |
+| (4.16) | (4.19), (4.16) |
+| (4.17) | (4.17), (4.18) |
+| (4.18) | (4.19), (4.18) |
+| (4.19) | (4.19), (4.20), (4.21c), (4.27), (4.33) |
 | (4.20) | (4.20) |
-| (4.23) | (4.23) |
-| (4.24) | (4.24) |
-| (4.25) | (4.25) |
+| (4.23) | (4.23), (4.24) |
+| (4.24) | (4.24), (4.26) |
+| (4.25) | (4.25), (4.26) |
 | (4.26) | (4.26) |
 | (4.27) | (4.27) |
-| (4.28) | (4.28) |
+| (4.28) | (4.28), (4.29) |
 | (4.29) | (4.29) |
-| (4.30) | (4.30) |
+| (4.30) | (4.30), (4.31) |
 | (4.31) | (4.31) |
-| (4.32) | (4.32) |
+| (4.32) | (4.32), (4.33) |
 | (4.33) | (4.33) |
 | (4.34) | (4.34) |
 | (4.35) | (4.35) |
 | (4.36) | (4.36) |
 | (4.37) | (4.37) |
 | (4.38) | (4.38) |
-| (4.39) | (4.39) |
+| (4.39) | (4.39), (4.40), (4.42) |
 | (4.40) | (4.40) |
-| (4.41) | (4.41) |
-| (4.42) | (4.42) |
+| (4.41) | (4.41), (4.42) |
+| (4.42) | (4.42), (4.43) |
 | (4.43) | (4.43) |
 | (4.44) | (4.44) |
 | (4.45) | (4.45) |
-| (4.46) | (4.46) |
+| (4.46) | (4.46), (4.47), (4.48) |
 | (4.47) | (4.47) |
-| (4.48) | (4.48) |
-| (4.49) | (4.49) |
-| (4.50) | (4.50) |
-| (4.51) | (4.51) |
-| (4.52) | (4.52) |
+| (4.48) | (4.48), (4.49), (4.50), (4.51), (4.52), (4.53), (4.54) |
+| (4.49) | (4.49), (4.50), (4.51), (4.52), (4.53), (4.54) |
+| (4.50) | (4.50), (4.52), (4.53) |
+| (4.51) | (4.51), (4.52), (4.53) |
+| (4.52) | (4.52), (4.53) |
 | (4.53) | (4.53) |
 | (4.54) | (4.54) |
-| (4.7a) | (4.7a) |
-| (4.7b) | (4.7b) |
-| (4.7c) | (4.7c) |
+| (4.7a) | (4.7a), (4.17), (4.34) |
+| (4.7b) | (4.7b), (4.34) |
+| (4.7c) | (4.19), (4.7c) |
 | (5.14) | (5.14) |
 | (5.16) | (5.19) |
 | (5.18) | (5.19) |
@@ -933,9 +933,9 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.52b) | (2.52b) |
 | (2.52c) | (2.52c) |
 | (2.52d) | (2.52d) |
-| (4.21c) | (4.21c) |
-| (4.21d) | (4.21d) |
-| (4.21e) | (4.21e) |
+| (4.21c) | (4.23), (4.21c), (4.22a), (4.22b), (4.27) |
+| (4.21d) | (4.21d), (4.21e), (4.22a), (4.22b), (4.22c) |
+| (4.21e) | (4.21e), (4.22c) |
 | (4.22a) | (4.22a) |
 | (4.22b) | (4.22b) |
 | (4.22c) | (4.22c) |
@@ -986,17 +986,32 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (3.34) | `nonzero_cell_width_3_34` | 数学条件 | 形式化引入 | dx != 0 |
 | (3.35) | `nonzero_cell_width_3_35` | 数学条件 | 形式化引入 | dx != 0 |
 | (4.19) | `nonzero_reference_density_4_19` | 数学条件 | 形式化引入 | rho0 != 0 |
+| (4.19) | `scale_estimates_for_derivatives_4_19` | 建模近似 | 形式化引入 | T, L, H, U, W and P are characteristic scales, so time derivatives scale as 1/T, horizontal derivatives as 1/L and vertical derivatives as 1/H. |
+| (4.19) | `f_star_order_Omega_4_19` | 建模近似 | 形式化引入 | \|f_*\| is of order Omega, so \|f_* u\| has scale Omega U. |
+| (4.19) | `rho0_nonzero_4_19` | 定义性 | 形式化引入 | rho_0 != 0 |
+| (4.19) | `asymptotic_small_term_neglect_4_19` | 建模近似 | 原文 | Terms much smaller than the retained leading-order vertical balance may be dropped in the asymptotic limit. |
 | (4.20) | `nonzero_reference_density_4_20` | 数学条件 | 形式化引入 | rho0 != 0 |
+| (4.20) | `density_perturbation_zero_4_20` | 建模近似 | 原文 | The density perturbation vanishes: \rho = 0 (absence of stratification, equivalently the limit \rho \rightarrow 0). |
 | (4.23) | `nonzero_rotation_rate_4_23` | 数学条件 | 形式化引入 | Omega != 0 |
 | (4.23) | `nonzero_time_scale_4_23` | 数学条件 | 形式化引入 | T != 0 |
+| (4.23) | `characteristic_velocity_scale_4_23` | 建模近似 | 形式化引入 | Horizontal velocity components have a common nonzero characteristic scale U > 0. |
+| (4.23) | `temporal_evolution_scale_4_23` | 建模近似 | 形式化引入 | The local temporal acceleration scales as \|\partial u/\partial t\| \sim U/T. |
+| (4.23) | `coriolis_acceleration_scale_4_23` | 建模近似 | 形式化引入 | The Coriolis acceleration scales as \|f v\| \sim \Omega U, with \|f\| taken on the order of \Omega. |
+| (4.23) | `nonzero_scales_4_23` | 数学条件 | 形式化引入 | T, U, and \Omega are nonzero, with T>0, U>0, and \Omega>0. |
+| (4.23) | `definition_as_term_ratio_4_23` | 定义性 | 原文 | Ro_T is defined as the dimensionless ratio of the local time-rate scale to the Coriolis acceleration scale. |
 | (4.24) | `nonzero_rotation_rate_4_24` | 数学条件 | 形式化引入 | Omega != 0 |
 | (4.24) | `nonzero_length_scale_4_24` | 数学条件 | 形式化引入 | L != 0 |
+| (4.24) | `advection_to_coriolis_ratio_4_24` | 定义性 | 原文 | The Rossby number is formed as an order-of-magnitude comparison of advective acceleration with Coriolis acceleration. |
+| (4.24) | `characteristic_acceleration_scales_4_24` | 建模近似 | 形式化引入 | With characteristic velocity U and horizontal length scale L, advective acceleration scales as U^2/L and Coriolis acceleration as Omega U. |
+| (4.24) | `advective_timescale_4_24` | 建模近似 | 形式化引入 | The characteristic advective time is T_adv ~ L/U. |
+| (4.24) | `nonzero_characteristic_scales_4_24` | 数学条件 | 形式化引入 | U > 0 and Omega > 0 are nonzero characteristic scales. |
 | (4.25) | `nonzero_rotation_rate_4_25` | 数学条件 | 形式化引入 | Omega != 0 |
 | (4.25) | `nonzero_depth_scale_4_25` | 数学条件 | 形式化引入 | H != 0 |
 | (4.26) | `nonzero_rotation_rate_4_26` | 数学条件 | 形式化引入 | Omega != 0 |
 | (4.26) | `nonzero_length_scale_4_26` | 数学条件 | 形式化引入 | L != 0 |
 | (4.26) | `nonzero_depth_scale_4_26` | 数学条件 | 形式化引入 | H != 0 |
 | (4.26) | `nonzero_viscosity_4_26` | 数学条件 | 形式化引入 | nuE != 0 |
+| (4.26) | `reynolds_number_definition_4_26` | 定义性 | 原文 | Re = U L / nu_E. |
 | (5.19) | `nonzero_depth_5_19` | 原文前提 | 原文 | h != 0 |
 | (5.24) | `nonzero_grid_spacing_5_24` | 数学条件 | 形式化引入 | dz != 0 |
 | (5.26) | `nonzero_grid_spacing_5_26` | 数学条件 | 形式化引入 | dz != 0 |
@@ -1010,6 +1025,164 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (6.29) | `courant_number_6_29` | 原文前提 | 原文 | C = u Δt / Δx  (6.22) |
 | (6.29) | `exact_dispersion_relation_6_29` | 原文前提 | 原文 | ω = u kx |
 | () | `nonzero_dt_1_25` | 数学条件 | 形式化引入 | Δt ≠ 0 |
+| (4.1) | `reynolds_decomposition_definition_4_1` | 定义性 | 原文 | Each turbulent velocity variable u is defined as the sum of its mean <u> and its fluctuation u'. |
+| (4.1) | `zero_mean_fluctuation_4_1` | 定义性 | 原文 | <u'> = 0 by definition of the averaging operation. |
+| (4.2) | `averaging_operator_linearity_4_2` | 数学条件 | 形式化引入 | For deterministic factors a, b and fields f, g, the averaging operator satisfies \langle a f + b g \rangle = a\langle f \rangle + b\langle g \rangle. |
+| (4.2) | `mean_fluctuation_zero_4_2` | 定义性 | 形式化引入 | \langle u ^ {\prime} \rangle = 0 and \langle v ^ {\prime} \rangle = 0. |
+| (4.2) | `mean_field_average_invariant_4_2` | 数学条件 | 形式化引入 | \langle \langle u \rangle \langle v \rangle \rangle = \langle u \rangle \langle v \rangle and \langle \langle u \rangle v ^ {\prime} \rangle = \langle u \rangle \langle v ^ {\prime} \rangle, with the analogous identity for \langle v \rangle u ^ {\prime}. |
+| (4.3) | `material_derivative_expansion_4_3` | 定义性 | 形式化引入 | \frac{du}{dt} = \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z} |
+| (4.3) | `incompressibility_4_3` | 第一性原理 | 形式化引入 | \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0 |
+| (4.3) | `reynolds_average_linearity_and_commutation_4_3` | 数学条件 | 形式化引入 | \langle a+b\rangle=\langle a\rangle+\langle b\rangle,\quad \left\langle \frac{\partial f}{\partial x_i}\right\rangle=\frac{\partial \langle f\rangle}{\partial x_i},\quad \langle \nabla^2 f\rangle=\nabla^2\langle f\rangle |
+| (4.3) | `constant_coefficients_4_3` | 第一性原理 | 形式化引入 | f,\ f_*,\ \rho_0,\ \nu\ \text{are independent of the averaging variable and may be pulled outside averages.} |
+| (4.4) | `reynolds_decomposition_all_components_4_4` | 定义性 | 形式化引入 | v = ⟨v⟩ + v′ and w = ⟨w⟩ + w′, in addition to u = ⟨u⟩ + u′. |
+| (4.4) | `zero_mean_fluctuations_4_4` | 定义性 | 形式化引入 | ⟨u′⟩ = ⟨v′⟩ = ⟨w′⟩ = 0. |
+| (4.4) | `averaging_linearity_and_idempotence_4_4` | 数学条件 | 形式化引入 | The averaging operator is linear and satisfies ⟨⟨a⟩⟩ = ⟨a⟩ for every averaged field a. |
+| (4.4) | `regularity_of_fields_4_4` | 数学条件 | 形式化引入 | The averaged and fluctuating velocity fields are sufficiently differentiable for the displayed partial derivatives to exist. |
+| (4.5) | `turbulent_average_4_5` | 第一性原理 | 原文 | Angle brackets denote averaging over turbulent fluctuations. |
+| (4.5) | `reynolds_identities_4_5` | 数学条件 | 形式化引入 | u=<u>+u', v=<v>+v', w=<w>+w', with <u'>=<v'>=<w'>=0 and <q'> = 0, so <ab>=<a><b>+<a'b'> for the needed velocity products. |
+| (4.5) | `derivative_average_commutation_4_5` | 数学条件 | 形式化引入 | Turbulent averaging commutes with temporal and spatial differentiation: <∂q/∂x_i>=∂<q>/∂x_i. |
+| (4.5) | `material_derivative_4_5` | 定义性 | 形式化引入 | d/dt = ∂/∂t + u∂/∂x + v∂/∂y + w∂/∂z. |
+| (4.5) | `incompressibility_4_5` | 第一性原理 | 形式化引入 | ∂u/∂x + ∂v/∂y + ∂w/∂z = 0. |
+| (4.5) | `constant_nu_4_5` | 数学条件 | 形式化引入 | The kinematic viscosity coefficient ν is spatially constant. |
+| (4.6) | `unaveraged_z_momentum_equation_4_6` | 原文前提 | 原文 | Use the unaveraged z-momentum component from equations (3.22)–(3.24), in flux form with Coriolis term -f_* u, pressure gradient, buoyancy, and viscous diffusion. |
+| (4.6) | `zero_mean_fluctuations_4_6` | 数学条件 | 形式化引入 | ⟨q′⟩ = 0 and ⟨q⟩ is independent of the turbulent-fluctuation average, so cross terms such as ⟨⟨a⟩ b′⟩ vanish. |
+| (4.6) | `averaging_commutes_with_differentiation_4_6` | 数学条件 | 形式化引入 | ⟨∂_t q⟩ = ∂_t⟨q⟩ and ⟨∂_{x_i} F⟩ = ∂_{x_i}⟨F⟩ for the smooth fields involved. |
+| (4.6) | `linear_terms_average_normally_4_6` | 数学条件 | 形式化引入 | Linear terms such as f_*u, ∂p/∂z, and ρ average by replacing each field by its mean. |
+| (4.6) | `constant_kinematic_viscosity_4_6` | 第一性原理 | 形式化引入 | ν is spatially constant (or moved inside each derivative by the displayed flux convention), so ν∇²⟨w⟩ can be written as ∂_x(ν∂_x⟨w⟩) + ∂_y(ν∂_y⟨w⟩) + ∂_z(ν∂_z⟨w⟩). |
+| (4.6) | `reference_density_nonzero_4_6` | 第一性原理 | 形式化引入 | ρ0 ≠ 0 and the Boussinesq reference-density normalization applies to the pressure-gradient term. |
+| (4.7a) | `mean_incompressibility_4_7a` | 第一性原理 | 形式化引入 | \partial u/\partial x + \partial v/\partial y + \partial w/\partial z = 0 |
+| (4.7a) | `anisotropic_two_eddy_viscosities_4_7a` | 建模近似 | 原文 | Horizontal eddy stresses use \mathcal{A}, while vertical eddy stresses use \nu_E. |
+| (4.7a) | `eddy_stress_gradient_closure_4_7a` | 建模近似 | 形式化引入 | \nu\partial u/\partial x - \langle u'u'\rangle = \mathcal{A}\,\partial u/\partial x, \quad \nu\partial u/\partial y - \langle u'v'\rangle = \mathcal{A}\,\partial u/\partial y, \quad \nu\partial u/\partial z - \langle u'w'\rangle = \nu_E\,\partial u/\partial z. |
+| (4.7a) | `coefficients_inside_derivatives_4_7a` | 数学条件 | 原文 | The spatially variable coefficients \mathcal{A} and \nu_E are differentiated together with the velocity gradients rather than pulled outside the derivatives. |
+| (4.7a) | `drop_mean_brackets_4_7a` | 定义性 | 原文 | Replace bracket-averaged quantities \langle u\rangle,\langle v\rangle,\langle w\rangle,\langle p\rangle by u,v,w,p. |
+| (4.7b) | `mean_flow_incompressible_4_7b` | 第一性原理 | 形式化引入 | \partial\langle u\rangle/\partial x + \partial\langle v\rangle/\partial y + \partial\langle w\rangle/\partial z = 0 |
+| (4.7b) | `drop_averaging_brackets_4_7b` | 定义性 | 原文 | The averaged variables are renamed without angle brackets: (\langle u\rangle,\langle v\rangle,\langle w\rangle,\langle p\rangle) -> (u,v,w,p). |
+| (4.7b) | `anisotropic_eddy_viscosity_selection_4_7b` | 定义性 | 原文 | Horizontal momentum fluxes use one eddy viscosity A, whereas vertical fluxes use a distinct eddy viscosity \nu_E. |
+| (4.7b) | `stress_flux_gradient_closure_4_7b` | 建模近似 | 形式化引入 | The total molecular-plus-Reynolds y-momentum stresses are parameterized as \nu\partial\langle v\rangle/\partial x-\langle u'v'\rangle = A\partial\langle v\rangle/\partial x, \nu\partial\langle v\rangle/\partial y-\langle v'v'\rangle = A\partial\langle v\rangle/\partial y, and \nu\partial\langle v\rangle/\partial z-\langle v'w'\rangle = \nu_E\partial\langle v\rangle/\partial z. |
+| (4.7b) | `retain_eddy_coefficients_inside_derivatives_4_7b` | 数学条件 | 原文 | The eddy viscosities are kept inside the spatial derivatives, giving \partial_x(A\partial_x v), \partial_y(A\partial_y v), and \partial_z(\nu_E\partial_z v). |
+| (4.7c) | `averaged_continuity_4_7c` | 数学条件 | 形式化引入 | \partial_x\langle u\rangle+\partial_y\langle v\rangle+\partial_z\langle w\rangle=0 |
+| (4.7c) | `anisotropic_eddy_viscosities_4_7c` | 建模近似 | 原文 | Horizontal diffusion uses the eddy viscosity \mathcal{A}; vertical diffusion uses \nu_E. |
+| (4.7c) | `downgradient_stress_closure_4_7c` | 建模近似 | 形式化引入 | \nu\partial_x\langle w\rangle-\langle u'w'\rangle \;\widehat{=}\; \mathcal{A}\partial_x\langle w\rangle, \quad \nu\partial_y\langle w\rangle-\langle v'w'\rangle \;\widehat{=}\; \mathcal{A}\partial_y\langle w\rangle, \quad \nu\partial_z\langle w\rangle-\langle w'w'\rangle \;\widehat{=}\; \nu_E\partial_z\langle w\rangle. |
+| (4.7c) | `coefficients_inside_divergence_4_7c` | 数学条件 | 原文 | The eddy viscosities are differentiated together with the fluxes rather than held fixed outside the derivatives. |
+| (4.7c) | `boussinesq_buoyancy_scaling_4_7c` | 建模近似 | 形式化引入 | The buoyancy term is represented as -g\,\rho/\rho_0 with nonzero reference density \rho_0. |
+| (4.7c) | `drop_averaging_brackets_4_7c` | 定义性 | 原文 | \langle w\rangle\mapsto w,\quad \langle u\rangle\mapsto u,\quad \langle v\rangle\mapsto v,\quad \langle p\rangle\mapsto p,\quad \langle\rho\rangle\mapsto\rho. |
+| (4.8) | `molecular_diffusion_superseded_by_turbulent_dispersion_4_8` | 第一性原理 | 原文 | In the density equation, molecular diffusion of heat and salt is replaced by dispersion due to unresolved turbulent and subgrid motions. |
+| (4.8) | `horizontal_density_diffusivity_equals_A_4_8` | 定义性 | 原文 | The horizontal eddy diffusivity for density is taken equal to the horizontal eddy viscosity A used in the momentum equations. |
+| (4.8) | `vertical_density_diffusivity_equals_kappa_E_4_8` | 定义性 | 原文 | The vertical eddy diffusivity for density is kappa_E, distinct from the vertical eddy viscosity nu_E. |
+| (4.8) | `advective_density_balance_4_8` | 数学条件 | 形式化引入 | The baseline density balance has the advective form D rho / Dt = -div q_disp, where q_disp is a diffusive or dispersive density flux. |
+| (4.8) | `eddy_gradient_flux_closure_4_8` | 建模近似 | 形式化引入 | Turbulent density fluxes are represented by a gradient closure: q_x = -A rho_x, q_y = -A rho_y, q_z = -kappa_E rho_z. |
+| (4.10) | `local_grid_dimensions_4_10` | 定义性 | 原文 | \Delta x and \Delta y are the local grid dimensions. |
+| (4.12) | `advective_time_scale_4_12` | 定义性 | 形式化引入 | T \simeq L/U |
+| (4.12) | `positive_scales_4_12` | 数学条件 | 形式化引入 | L > 0,\ U > 0,\ \Omega > 0 |
+| (4.13) | `horizontal_length_scale_positive_4_13` | 定义性 | 原文 | L is the positive horizontal length scale assigned to the horizontal coordinates. |
+| (4.13) | `small_aspect_ratio_4_13` | 第一性原理 | 原文 | For the geophysical flows under consideration, H/L << 1. |
+| (4.13) | `large_scale_motion_regime_4_13` | 原文前提 | 原文 | The motions under consideration are large-scale geophysical motions. |
+| (4.14) | `characteristic_horizontal_derivative_scaling_4_14` | 建模近似 | 形式化引入 | Horizontal velocity varies on scale $U$ over horizontal length $L$, so $\|\partial u/\partial x\|$ and $\|\partial v/\partial y\|$ are $O(U/L)$. |
+| (4.14) | `characteristic_vertical_derivative_scaling_4_14` | 建模近似 | 原文 | Vertical velocity varies on scale $W$ over depth $H$, so $\|\partial w/\partial z\|$ is $O(W/H)$. |
+| (4.14) | `horizontal_divergence_may_cancel_4_14` | 数学条件 | 原文 | The horizontal terms may balance in leading order, i.e. $\partial u/\partial x + \partial v/\partial y = 0$, so only an upper bound on $W/H$ follows. |
+| (4.14) | `positive_length_scales_4_14` | 数学条件 | 形式化引入 | $H>0$ and $L>0$, so $H/L$ is defined and multiplying by $H$ preserves the inequality. |
+| (4.15) | `positive_characteristic_scales_4_15` | 定义性 | 形式化引入 | U > 0, H > 0, and L > 0; W and U denote nonnegative characteristic velocity magnitudes. |
+| (4.15) | `asymptotic_order_composition_4_15` | 数学条件 | 形式化引入 | For nonnegative Q and positive epsilon, Q \lesssim epsilon and epsilon \ll 1 imply Q \ll 1. |
+| (4.16) | `pressure_gradient_scales_as_coriolis_4_16` | 建模近似 | 原文 | In the scaling estimate, the pressure-gradient acceleration P/(\rho_0 L) has the same scale as the rotation terms, namely \Omega U. |
+| (4.16) | `rho0_L_nonzero_4_16` | 数学条件 | 形式化引入 | \rho_0 \neq 0 and L \neq 0 so that P/(\rho_0 L) is defined and multiplication by \rho_0 L is valid. |
+| (4.17) | `dissipation_cannot_dominate_coriolis_4_17` | 原文前提 | 原文 | Both horizontal and vertical dissipation are at most of the order of the Coriolis term. |
+| (4.17) | `characteristic_scales_4_17` | 数学条件 | 形式化引入 | Horizontal velocity scales as U, horizontal spatial derivatives as 1/L, and vertical derivatives as 1/H. |
+| (4.17) | `coriolis_ordering_4_17` | 建模近似 | 形式化引入 | The horizontal Coriolis term -f v scales as Ω U. |
+| (4.17) | `eddy_coefficient_scaling_4_17` | 建模近似 | 形式化引入 | A and ν_E are smooth enough and vary on the horizontal and vertical scales L and H, so the divergence-form dissipation terms scale as A U/L^2 and ν_E U/H^2. |
+| (4.18) | `rotation_rate_positive_4_18` | 第一性原理 | 形式化引入 | Omega > 0 |
+| (4.21c) | `reference_density_nonzero_4_21c` | 数学条件 | 形式化引入 | \rho_0 \neq 0 |
+| (4.21e) | `density_flux_conservation_4_21e` | 第一性原理 | 形式化引入 | Before using incompressibility, rho satisfies the flux-form balance d(rho)/dt? No—partial_t rho + div(rho u) = diffusion. |
+| (4.21e) | `smooth_fields_4_21e` | 数学条件 | 形式化引入 | u, v, w, and rho are differentiable enough for the product rule and divergence to apply. |
+| (4.21e) | `eddy_diffusivity_parameterization_4_21e` | 建模近似 | 原文 | Horizontal diffusivity A and vertical eddy diffusivity kappa_E parameterize the diffusive density flux divergence, possibly as constants or flow/grid-dependent functions. |
+| (4.21e) | `recapitulation_of_simplified_system_4_21e` | 原文前提 | 原文 | The 4.21 system is a recapitulation of equations already simplified by the Boussinesq approximation and preceding developments, rather than a newly introduced primitive equation. |
+| (4.22b) | `sufficient_smoothness_for_product_rule_4_22b` | 数学条件 | 形式化引入 | The velocity components u, v, and w are sufficiently differentiable for the product rule and for the displayed derivatives to exist. |
+| (4.22c) | `sufficient_field_smoothness_4_22c` | 数学条件 | 形式化引入 | The fields u, v, w, and rho are sufficiently differentiable that the product rule can be applied to (u rho), (v rho), and (w rho). |
+| (4.27) | `characteristic_scales_4_27` | 定义性 | 形式化引入 | H is a vertical length scale, U is a horizontal velocity scale, Delta rho is a characteristic density anomaly, L is a horizontal length scale, and rho0 is a nonzero reference density. |
+| (4.27) | `density_anomaly_vertical_scale_4_27` | 建模近似 | 形式化引入 | The density anomaly changes by O(Delta rho) over the vertical scale H. |
+| (4.27) | `horizontal_gradient_and_inertial_scales_4_27` | 建模近似 | 形式化引入 | Horizontal gradients scale as ∂/∂x ~ 1/L and horizontal inertia scales as U^2/L. |
+| (4.27) | `scale_comparison_4_27` | 建模近似 | 形式化引入 | Dimensionless ratios are estimated by comparing characteristic term magnitudes, disregarding order-unity coefficients. |
+| (4.28) | `bottom_geometry_and_normal_4_28` | 定义性 | 原文 | The bottom is the surface z - b(x,y) = 0, whose normal direction is proportional to (-∂b/∂x, -∂b/∂y, 1). |
+| (4.28) | `bottom_impermeable_and_immobile_4_28` | 第一性原理 | 原文 | The bottom is not crossed by the flow and is immobile, so the fluid velocity normal to it vanishes. |
+| (4.28) | `smooth_fields_4_28` | 数学条件 | 形式化引入 | b(x,y) and the velocity components are differentiable enough for the surface derivatives and boundary evaluation to be defined. |
+| (4.29) | `bottom_material_immobile_4_29` | 第一性原理 | 原文 | The bottom is a material, immobile surface not crossed by the flow. |
+| (4.29) | `bottom_elevation_surface_4_29` | 定义性 | 形式化引入 | At the bottom, z = b(x,y); differentiation is evaluated on this surface. |
+| (4.29) | `bottom_time_independent_4_29` | 第一性原理 | 原文 | ∂b/∂t = 0. |
+| (4.29) | `vertical_particle_velocity_4_29` | 数学条件 | 原文 | Along a fluid trajectory, dz/dt = w. |
+| (4.29) | `horizontal_particle_velocity_4_29` | 定义性 | 形式化引入 | Along the same fluid trajectory, dx/dt = u and dy/dt = v. |
+| (4.30) | `surface_unique_height_graph_4_30` | 第一性原理 | 原文 | Excluding overturning waves, the free surface is single-valued and can be written as z = eta(x, y, t). |
+| (4.30) | `boundary_equation_4_30` | 定义性 | 原文 | The free-surface boundary is the level set F = z - eta(x, y, t) = 0. |
+| (4.30) | `free_surface_is_material_surface_4_30` | 第一性原理 | 原文 | The free surface is a material surface: a boundary function F vanishes identically for fluid parcels remaining on it, so dF/dt = 0 along that boundary. |
+| (4.31) | `free_surface_is_material_4_31` | 第一性原理 | 原文 | There is no appreciable mass penetration across the free surface, so it is a material surface. |
+| (4.31) | `free_surface_graph_no_z_dependence_4_31` | 定义性 | 形式化引入 | The free surface is represented by z = η(x,y,t), so η is independent of z and ∂η/∂z = 0. |
+| (4.31) | `material_derivative_formula_4_31` | 数学条件 | 形式化引入 | Along a fluid trajectory, d/dt = ∂/∂t + u ∂/∂x + v ∂/∂y + w ∂/∂z, and dz/dt = w. |
+| (4.31) | `sufficient_smoothness_4_31` | 数学条件 | 形式化引入 | η and the velocity components are sufficiently differentiable near the free surface. |
+| (4.32) | `negligible_surface_tension_4_32` | 建模近似 | 原文 | Surface-tension effects are neglected at the air-sea interface (equivalently, the surface-tension pressure jump is set to zero). |
+| (4.32) | `interface_normal_stress_balance_4_32` | 第一性原理 | 原文 | At the air-sea interface, the normal tractions exerted by the atmosphere and ocean balance because the interface has negligible inertia. |
+| (4.32) | `negligible_normal_viscous_traction_4_32` | 建模近似 | 形式化引入 | Normal viscous traction at the air-sea interface is negligible relative to pressure, so the ocean-side normal stress is represented by $p_{sea}$. |
+| (4.33) | `z_positive_upward_4_33` | 定义性 | 形式化引入 | z is positive upward, so the hydrostatic gradient is dp/dz=-rho*g. |
+| (4.33) | `reference_density_in_surface_layer_4_33` | 建模近似 | 形式化引入 | Across 0 <= z <= eta, the hydrostatic density is approximated by the constant reference density rho=rho0. |
+| (4.33) | `atmospheric_pressure_at_surface_equals_sea_level_value_4_33` | 建模近似 | 形式化引入 | p_atm(z=eta) is approximated by p_atmatsealevel. |
+| (4.34) | `tangential_stress_continuity_4_34` | 第一性原理 | 原文 | At the air-sea interface the tangential stress on the two sides is continuous. |
+| (4.34) | `wind_stress_exerted_on_sea_4_34` | 定义性 | 原文 | $\tau^x$ and $\tau^y$ are the interfacial stress components exerted by the atmosphere onto the sea. |
+| (4.34) | `near_horizontal_interface_4_34` | 建模近似 | 形式化引入 | Surface-slope contributions are neglected so that tangential stress components are represented by the vertical shear fluxes $\rho_0\nu_E\partial u/\partial z$ and $\rho_0\nu_E\partial v/\partial z$. |
+| (4.34) | `boussinesq_vertical_stress_definition_4_34` | 定义性 | 形式化引入 | The vertical shear stresses associated with the eddy-viscosity terms are $\tau_{zx}=\rho_0\nu_E\partial u/\partial z$ and $\tau_{zy}=\rho_0\nu_E\partial v/\partial z$. |
+| (4.36) | `air_sea_heat_exchange_law_prescribed_4_36` | 原文前提 | 原文 | At the air-sea interface the vertical heat flux is prescribed by a law F(T_sea, T_air, u_10, cloudiness, moisture, ...), determined from observations or exchange laws. |
+| (4.36) | `vertical_heat_flux_gradient_diffusion_4_36` | 定义性 | 原文 | The vertical turbulent heat flux in the ocean is represented as -κ_T ∂T/∂z. |
+| (4.36) | `interface_flux_matching_at_eta_4_36` | 第一性原理 | 原文 | The prescribed air-sea heat flux F is set equal to the ocean-side diffusive heat flux evaluated at the actual sea surface z = η. |
+| (4.37) | `linearized_equation_of_state_4_37` | 建模近似 | 原文 | \rho = -\alpha T + \beta S |
+| (4.37) | `constant_eos_coefficients_4_37` | 数学条件 | 形式化引入 | The linearized expansion coefficients \alpha and \beta are constant with respect to z. |
+| (4.37) | `common_turbulent_diffusivity_4_37` | 第一性原理 | 原文 | The same turbulent diffusivity \nu_E multiplies the vertical derivatives of \rho, T, and S. |
+| (4.37) | `vertical_smoothness_4_37` | 数学条件 | 形式化引入 | The fields T, S, and \rho are differentiable in z over the region or boundary where the relation is applied. |
+| (4.38) | `prescribed_boundary_value_4_38` | 第一性原理 | 原文 | The boundary condition prescribes the value T_b for the numerical variable tilde{T} at the boundary. |
+| (4.38) | `node_placed_at_boundary_4_38` | 离散化 | 原文 | Grid node m is placed exactly on the boundary. |
+| (4.39) | `straddling_nodes_4_39` | 离散化 | 原文 | Two grid nodes straddle the boundary x_b, with one slightly inside and the other slightly outside the domain. |
+| (4.39) | `equidistant_half_grid_spacing_4_39` | 离散化 | 形式化引入 | The nodes are x_1 = x_b - \Delta x/2 and x_2 = x_b + \Delta x/2. |
+| (4.39) | `nodal_values_sample_field_4_39` | 离散化 | 形式化引入 | \tilde{T}_1 = T(x_1) and \tilde{T}_2 = T(x_2) for the local Taylor-expansion analysis. |
+| (4.39) | `smooth_temperature_field_4_39` | 数学条件 | 形式化引入 | T is at least five times differentiable in a neighborhood of x_b. |
+| (4.39) | `retain_second_order_error_4_39` | 建模近似 | 原文 | Terms of order O(\Delta x^4) in the divided difference are neglected after retaining the leading O(\Delta x^2) truncation term. |
+| (4.40) | `boundary_flux_condition_4_40` | 第一性原理 | 原文 | $-\kappa_T(\partial T/\partial x) = q_b$ at the boundary |
+| (4.40) | `second_order_truncation_4_40` | 建模近似 | 原文 | In the boundary gradient approximation, neglect the $O(\Delta x^2)$ term $(\Delta x^2/24)\,\partial^3T/\partial x^3\|_{x_b}$. |
+| (4.40) | `nonzero_kappa_T_4_40` | 数学条件 | 形式化引入 | $\kappa_T \neq 0$ |
+| (4.41) | `smooth_temperature_near_boundary_4_41` | 数学条件 | 形式化引入 | T(x) is sufficiently smooth near x_b to admit a local Taylor expansion through the second derivative, with a remainder. |
+| (4.41) | `symmetric_half_cell_nodes_4_41` | 离散化 | 形式化引入 | The two nodal values satisfy \tilde{T}_1 = T(x_b - \Delta x/2) and \tilde{T}_2 = T(x_b + \Delta x/2), up to the discretization interpretation of the tilde variables; in particular, x_b lies midway between the two nodes separated by \Delta x. |
+| (4.41) | `second_order_extrapolation_retains_through_curvature_4_41` | 建模近似 | 原文 | The symmetric average is retained through its second-order, O(\Delta x^2), curvature term and higher-order terms are dropped. |
+| (4.42) | `continuous_total_flux_boundary_condition_4_42` | 原文前提 | 原文 | q_b = u_b T(x_b) - kappa_T (partial T / partial x)\|_{x_b} |
+| (4.42) | `boundary_midway_between_nodes_4_42` | 离散化 | 形式化引入 | x_1 = x_b - Delta x/2 and x_2 = x_b + Delta x/2 |
+| (4.42) | `neglect_finite_difference_truncation_terms_4_42` | 建模近似 | 形式化引入 | Terms of order Delta x^2, namely (Delta x^2/24) partial^3 T/partial x^3 and (Delta x^2/8) partial^2 T/partial x^2, are omitted. |
+| (4.43) | `nonzero_grid_spacing_4_43` | 离散化 | 形式化引入 | \Delta x \neq 0 |
+| (4.43) | `nonzero_denominator_4_43` | 数学条件 | 形式化引入 | 2\kappa_T + u_b \Delta x \neq 0 |
+| (4.43) | `boundary_diffusivity_identification_4_43` | 定义性 | 形式化引入 | \kappa_b = \kappa_T \quad \text{(or } \kappa_b \text{ denotes the boundary value of } \kappa_T\text{)} |
+| (4.44) | `ending_node_at_boundary_4_44` | 离散化 | 原文 | x_m is the ending grid node and lies exactly at the boundary. |
+| (4.44) | `uniform_grid_spacing_4_44` | 离散化 | 形式化引入 | x_m - x_{m-1} = \Delta x with \Delta x > 0. |
+| (4.44) | `nodal_value_identification_4_44` | 定义性 | 形式化引入 | \tilde{T}_m = T(x_m) and \tilde{T}_{m-1} = T(x_{m-1}). |
+| (4.44) | `smooth_temperature_field_4_44` | 数学条件 | 形式化引入 | T(x) is sufficiently smooth near x_m, with at least two continuous derivatives, so that its Taylor expansion about x_m is valid. |
+| (4.44) | `first_order_truncation_4_44` | 建模近似 | 原文 | The two-point difference approximates the derivative at x_m to first order, so the remaining O(\Delta x) error is suppressed in the \simeq notation. |
+| (4.45) | `smooth_temperature_field_4_45` | 数学条件 | 形式化引入 | T(x) is sufficiently smooth near x_i for symmetric Taylor expansions through fifth order to be valid. |
+| (4.45) | `uniform_discrete_grid_4_45` | 离散化 | 形式化引入 | The sampled values satisfy T_{i+k} = T(x_i + k h) with uniform spacing h = Delta x for k = -2, -1, 0, 1, 2. |
+| (4.45) | `centered_fourth_order_stencil_4_45` | 离散化 | 原文 | Approximate dT/dx at x_i by a centered linear combination of the symmetric divided differences at distances h and 2h, chosen to be fourth order accurate. |
+| (4.46) | `definition_of_discretization_error_4_46` | 定义性 | 原文 | \epsilon_u := \tilde{u} - u, where \tilde{u} is the exact solution of the discretized equation and u is the solution of the continuous equation. |
+| (4.47) | `source_terms_order_delta_t_4_47` | 原文前提 | 原文 | The source terms in the error equations are $O(\Delta t)$. |
+| (4.47) | `consistent_scheme_4_47` | 离散化 | 原文 | The numerical scheme is consistent, so the error-equation source terms vanish as $\Delta t\to0$. |
+| (4.47) | `proportional_error_response_4_47` | 建模近似 | 原文 | The velocity errors $\epsilon_u$ and $\epsilon_v$ have the same asymptotic order as, and respond proportionally to, the $O(\Delta t)$ source terms. |
+| (4.48) | `leading_error_power_law_ansatz_4_48` | 建模近似 | 原文 | The leading discretization error has the single power-law form a \Delta t^m, where a is an unknown coefficient and m may or may not be known. |
+| (4.49) | `same_error_constants_across_steps_4_49` | 建模近似 | 形式化引入 | The error ansatz uses the same coefficient a and order m for both time steps, so replacing \Delta t by 2\Delta t yields a(2\Delta t)^m. |
+| (4.49) | `step_solution_notation_4_49` | 定义性 | 原文 | \tilde{u}_{\Delta t} denotes the numerical solution obtained with step \Delta t, and \tilde{u}_{2\Delta t} denotes the numerical solution obtained with step 2\Delta t. |
+| (4.50) | `time_step_power_nonzero_4_50` | 数学条件 | 形式化引入 | \Delta t^m \neq 0 |
+| (4.50) | `richardson_denominator_nonzero_4_50` | 数学条件 | 形式化引入 | 2^m - 1 \neq 0 |
+| (4.51) | `constant_error_coefficient_4_51` | 建模近似 | 形式化引入 | The same resolution-independent constants a and m govern the asymptotic error expansions at time steps Δt and 2Δt. |
+| (4.51) | `m_positive_4_51` | 数学条件 | 形式化引入 | The error order satisfies m > 0, so 2^m - 1 != 0. |
+| (4.51) | `same_moment_evaluation_4_51` | 离散化 | 原文 | \tilde u_{2\Delta t}, \tilde u_{\Delta t}, and u are compared at the same physical time t rather than at the same time-step index. |
+| (4.51) | `higher_resolution_error_4_51` | 定义性 | 原文 | epsilon_u denotes the error of the higher-resolution numerical solution \tilde u_{\Delta t} relative to the exact solution u. |
+| (4.52) | `leading_order_error_model_4_52` | 建模近似 | 原文 | epsilon_u = tilde u - u = a Delta t^m represents the leading discretization error. |
+| (4.52) | `positive_error_order_4_52` | 数学条件 | 形式化引入 | m > 0, so that 2^m - 1 is nonzero. |
+| (4.52) | `drop_higher_order_terms_4_52` | 建模近似 | 原文 | Higher-order error terms are discarded when estimating a and forming the corrected value. |
+| (4.52) | `corrected_value_definition_4_52` | 定义性 | 形式化引入 | In equation 4.52, tilde u denotes the Richardson-corrected estimate obtained by subtracting the estimated error from tilde u_Delta t. |
+| (4.53) | `asymptotic_error_expansion_with_remainder_4_53` | 建模近似 | 原文 | \tilde u_{\Delta t}=u+a\Delta t^m+O(\Delta t^{m+1}) and \tilde u_{2\Delta t}=u+a(2\Delta t)^m+O(\Delta t^{m+1}). |
+| (4.53) | `richardson_order_gain_4_53` | 建模近似 | 原文 | After elimination of the leading a\Delta t^m term, the residual error is of order \Delta t^{m+1}. |
+| (4.53) | `nonzero_two_grid_factor_4_53` | 数学条件 | 形式化引入 | m>0, so 2^m-1\ne 0. |
+| (4.54) | `third_evaluation_at_4dt_4_54` | 离散化 | 原文 | A third numerical evaluation is available at time step 4 Delta t. |
+| (4.54) | `asymptotic_resolution_regime_4_54` | 建模近似 | 原文 | The estimate is used in a regime where the leading power-law error dominates to sufficient accuracy. |
+| (4.54) | `nonzero_separation_4_54` | 数学条件 | 形式化引入 | Delta t > 0, m is real, a != 0, and 2^m - 1 != 0, so the displayed differences are nonzero. |
 | (15.1) | `nonzero_reference_density_15_1` | 数学条件 | 形式化引入 | rho0 != 0 |
 | (15.10) | `nonzero_depth_15_10` | 数学条件 | 形式化引入 | h != 0 |
 | (15.10) | `nonzero_initial_depth_15_10` | 数学条件 | 形式化引入 | H != 0 |
@@ -1136,6 +1309,38 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | 公式 | Lean 定理 | 降级理由(显式声明的近似/离散化假设) |
 |---|---|---|
 | (3.19) | `incompressibility_definition_3_19` | 采用体积守恒近似 div_u = 0(即 (3.19) 本身,由 ||rho'|| << rho0 的 Boussinesq 量级论证支持)(boussinesq_volume_conservation_3_19) |
+| (4.19) | `hydrostatic_boussinesq_definition_4_19` | T, L, H, U, W and P are characteristic scales, so time derivatives scale as 1/T, horizontal derivatives as 1/L and vertical derivatives as 1/H.(scale_estimates_for_derivatives_4_19); ||f_*|| is of order Omega, so ||f_* u|| has scale Omega U.(f_star_order_Omega_4_19); Terms much smaller than the retained leading-order vertical balance may be dropped in the asymptotic limit.(asymptotic_small_term_neglect_4_19) |
+| (4.20) | `pure_hydrostatic_definition_4_20` | The density perturbation vanishes: \rho = 0 (absence of stratification, equivalently the limit \rho \rightarrow 0).(density_perturbation_zero_4_20) |
+| (4.23) | `temporal_rossby_number_definition_4_23` | Horizontal velocity components have a common nonzero characteristic scale U > 0.(characteristic_velocity_scale_4_23); The local temporal acceleration scales as ||\partial u/\partial t|| \sim U/T.(temporal_evolution_scale_4_23); The Coriolis acceleration scales as ||f v|| \sim \Omega U, with ||f|| taken on the order of \Omega.(coriolis_acceleration_scale_4_23) |
+| (4.24) | `rossby_number_definition_4_24` | With characteristic velocity U and horizontal length scale L, advective acceleration scales as U^2/L and Coriolis acceleration as Omega U.(characteristic_acceleration_scales_4_24); The characteristic advective time is T_adv ~ L/U.(advective_timescale_4_24) |
+| (4.7a) | `eddy_viscosity_x_momentum_4_7a` | Horizontal eddy stresses use \mathcal{A}, while vertical eddy stresses use \nu_E.(anisotropic_two_eddy_viscosities_4_7a); \nu\partial u/\partial x - \langle u'u'\rangle = \mathcal{A}\,\partial u/\partial x, \quad \nu\partial u/\partial y - \langle u'v'\rangle = \mathcal{A}\,\partial u/\partial y, \quad \nu\partial u/\partial z - \langle u'w'\rangle = \nu_E\,\partial u/\partial z.(eddy_stress_gradient_closure_4_7a) |
+| (4.7b) | `eddy_viscosity_y_momentum_4_7b` | The total molecular-plus-Reynolds y-momentum stresses are parameterized as \nu\partial\langle v\rangle/\partial x-\langle u'v'\rangle = A\partial\langle v\rangle/\partial x, \nu\partial\langle v\rangle/\partial y-\langle v'v'\rangle = A\partial\langle v\rangle/\partial y, and \nu\partial\langle v\rangle/\partial z-\langle v'w'\rangle = \nu_E\partial\langle v\rangle/\partial z.(stress_flux_gradient_closure_4_7b) |
+| (4.7c) | `eddy_viscosity_z_momentum_4_7c` | Horizontal diffusion uses the eddy viscosity \mathcal{A}; vertical diffusion uses \nu_E.(anisotropic_eddy_viscosities_4_7c); \nu\partial_x\langle w\rangle-\langle u'w'\rangle \;\widehat{=}\; \mathcal{A}\partial_x\langle w\rangle, \quad \nu\partial_y\langle w\rangle-\langle v'w'\rangle \;\widehat{=}\; \mathcal{A}\partial_y\langle w\rangle, \quad \nu\partial_z\langle w\rangle-\langle w'w'\rangle \;\widehat{=}\; \nu_E\partial_z\langle w\rangle.(downgradient_stress_closure_4_7c); The buoyancy term is represented as -g\,\rho/\rho_0 with nonzero reference density \rho_0.(boussinesq_buoyancy_scaling_4_7c) |
+| (4.8) | `density_budget_rhs_4_8` | Turbulent density fluxes are represented by a gradient closure: q_x = -A rho_x, q_y = -A rho_y, q_z = -kappa_E rho_z.(eddy_gradient_flux_closure_4_8) |
+| (4.14) | `vertical_velocity_scale_4_14` | Horizontal velocity varies on scale $U$ over horizontal length $L$, so $||\partial u/\partial x||$ and $||\partial v/\partial y||$ are $O(U/L)$.(characteristic_horizontal_derivative_scaling_4_14); Vertical velocity varies on scale $W$ over depth $H$, so $||\partial w/\partial z||$ is $O(W/H)$.(characteristic_vertical_derivative_scaling_4_14) |
+| (4.16) | `pressure_scale_from_geostrophy_4_16` | In the scaling estimate, the pressure-gradient acceleration P/(\rho_0 L) has the same scale as the rotation terms, namely \Omega U.(pressure_gradient_scales_as_coriolis_4_16) |
+| (4.17) | `horizontal_momentum_consistency_4_17` | The horizontal Coriolis term -f v scales as Ω U.(coriolis_ordering_4_17); A and ν_E are smooth enough and vary on the horizontal and vertical scales L and H, so the divergence-form dissipation terms scale as A U/L^2 and ν_E U/H^2.(eddy_coefficient_scaling_4_17) |
+| (4.21e) | `recapitulated_density_equation_4_21e` | Horizontal diffusivity A and vertical eddy diffusivity kappa_E parameterize the diffusive density flux divergence, possibly as constants or flow/grid-dependent functions.(eddy_diffusivity_parameterization_4_21e) |
+| (4.27) | `richardson_number_definition_4_27` | The density anomaly changes by O(Delta rho) over the vertical scale H.(density_anomaly_vertical_scale_4_27); Horizontal gradients scale as ∂/∂x ~ 1/L and horizontal inertia scales as U^2/L.(horizontal_gradient_and_inertial_scales_4_27); Dimensionless ratios are estimated by comparing characteristic term magnitudes, disregarding order-unity coefficients.(scale_comparison_4_27) |
+| (4.32) | `air_sea_pressure_continuity_4_32` | Surface-tension effects are neglected at the air-sea interface (equivalently, the surface-tension pressure jump is set to zero).(negligible_surface_tension_4_32); Normal viscous traction at the air-sea interface is negligible relative to pressure, so the ocean-side normal stress is represented by $p_{sea}$.(negligible_normal_viscous_traction_4_32) |
+| (4.33) | `sea_surface_pressure_elevation_4_33` | Across 0 <= z <= eta, the hydrostatic density is approximated by the constant reference density rho=rho0.(reference_density_in_surface_layer_4_33); p_atm(z=eta) is approximated by p_atmatsealevel.(atmospheric_pressure_at_surface_equals_sea_level_value_4_33) |
+| (4.34) | `surface_wind_stress_boundary_4_34` | Surface-slope contributions are neglected so that tangential stress components are represented by the vertical shear fluxes $\rho_0\nu_E\partial u/\partial z$ and $\rho_0\nu_E\partial v/\partial z$.(near_horizontal_interface_4_34) |
+| (4.37) | `density_temperature_salinity_flux_relation_4_37` | \rho = -\alpha T + \beta S(linearized_equation_of_state_4_37) |
+| (4.38) | `boundary_point_temperature_4_38` | Grid node m is placed exactly on the boundary.(node_placed_at_boundary_4_38) |
+| (4.39) | `boundary_derivative_approximation_4_39` | Two grid nodes straddle the boundary x_b, with one slightly inside and the other slightly outside the domain.(straddling_nodes_4_39); The nodes are x_1 = x_b - \Delta x/2 and x_2 = x_b + \Delta x/2.(equidistant_half_grid_spacing_4_39); \tilde{T}_1 = T(x_1) and \tilde{T}_2 = T(x_2) for the local Taylor-expansion analysis.(nodal_values_sample_field_4_39); Terms of order O(\Delta x^4) in the divided difference are neglected after retaining the leading O(\Delta x^2) truncation term.(retain_second_order_error_4_39) |
+| (4.40) | `boundary_flux_gradient_relation_4_40` | In the boundary gradient approximation, neglect the $O(\Delta x^2)$ term $(\Delta x^2/24)\,\partial^3T/\partial x^3||_{x_b}$.(second_order_truncation_4_40) |
+| (4.41) | `boundary_half_point_average_4_41` | The two nodal values satisfy \tilde{T}_1 = T(x_b - \Delta x/2) and \tilde{T}_2 = T(x_b + \Delta x/2), up to the discretization interpretation of the tilde variables; in particular, x_b lies midway between the two nodes separated by \Delta x.(symmetric_half_cell_nodes_4_41); The symmetric average is retained through its second-order, O(\Delta x^2), curvature term and higher-order terms are dropped.(second_order_extrapolation_retains_through_curvature_4_41) |
+| (4.42) | `boundary_heat_flux_balance_4_42` | x_1 = x_b - Delta x/2 and x_2 = x_b + Delta x/2(boundary_midway_between_nodes_4_42); Terms of order Delta x^2, namely (Delta x^2/24) partial^3 T/partial x^3 and (Delta x^2/8) partial^2 T/partial x^2, are omitted.(neglect_finite_difference_truncation_terms_4_42) |
+| (4.43) | `solved_boundary_node_temperature_4_43` | \Delta x \neq 0(nonzero_grid_spacing_4_43) |
+| (4.44) | `interior_derivative_approximation_4_44` | x_m is the ending grid node and lies exactly at the boundary.(ending_node_at_boundary_4_44); x_m - x_{m-1} = \Delta x with \Delta x > 0.(uniform_grid_spacing_4_44); The two-point difference approximates the derivative at x_m to first order, so the remaining O(\Delta x) error is suppressed in the \simeq notation.(first_order_truncation_4_44) |
+| (4.45) | `fourth_order_derivative_stencil_4_45` | The sampled values satisfy T_{i+k} = T(x_i + k h) with uniform spacing h = Delta x for k = -2, -1, 0, 1, 2.(uniform_discrete_grid_4_45); Approximate dT/dx at x_i by a centered linear combination of the symmetric divided differences at distances h and 2h, chosen to be fourth order accurate.(centered_fourth_order_stencil_4_45) |
+| (4.47) | `inertial_error_first_order_estimate_4_47` | The numerical scheme is consistent, so the error-equation source terms vanish as $\Delta t\to0$.(consistent_scheme_4_47); The velocity errors $\epsilon_u$ and $\epsilon_v$ have the same asymptotic order as, and respond proportionally to, the $O(\Delta t)$ source terms.(proportional_error_response_4_47) |
+| (4.48) | `leading_error_ansatz_4_48` | The leading discretization error has the single power-law form a \Delta t^m, where a is an unknown coefficient and m may or may not be known.(leading_error_power_law_ansatz_4_48) |
+| (4.49) | `two_step_error_differences_4_49` | The error ansatz uses the same coefficient a and order m for both time steps, so replacing \Delta t by 2\Delta t yields a(2\Delta t)^m.(same_error_constants_across_steps_4_49) |
+| (4.51) | `discretization_error_estimate_4_51` | The same resolution-independent constants a and m govern the asymptotic error expansions at time steps Δt and 2Δt.(constant_error_coefficient_4_51); \tilde u_{2\Delta t}, \tilde u_{\Delta t}, and u are compared at the same physical time t rather than at the same time-step index.(same_moment_evaluation_4_51) |
+| (4.52) | `richardson_extrapolated_solution_4_52` | epsilon_u = tilde u - u = a Delta t^m represents the leading discretization error.(leading_order_error_model_4_52); Higher-order error terms are discarded when estimating a and forming the corrected value.(drop_higher_order_terms_4_52) |
+| (4.53) | `richardson_extrapolation_remainder_4_53` | \tilde u_{\Delta t}=u+a\Delta t^m+O(\Delta t^{m+1}) and \tilde u_{2\Delta t}=u+a(2\Delta t)^m+O(\Delta t^{m+1}).(asymptotic_error_expansion_with_remainder_4_53); After elimination of the leading a\Delta t^m term, the residual error is of order \Delta t^{m+1}.(richardson_order_gain_4_53) |
+| (4.54) | `convergence_order_estimate_4_54` | A third numerical evaluation is available at time step 4 Delta t.(third_evaluation_at_4dt_4_54); The estimate is used in a regime where the leading power-law error dominates to sufficient accuracy.(asymptotic_resolution_regime_4_54) |
 | (15.41) | `wind_impulse_approximation_15_41` | I = (1/(rho0*H)) ∫_event τ dt is the source's ≃ approximation(impulse_approximation_15_41) |
 | (15.5) | `margules_relation_15_5` | (v1-v2)/Δz = -g/(ρ0 f) · (ρ2-ρ1)/Δx(explicit_finite_difference_15_5) |
 
