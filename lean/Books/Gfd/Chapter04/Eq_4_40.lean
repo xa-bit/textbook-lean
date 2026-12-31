@@ -16,10 +16,21 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq40 (Tt1 Tt2 dx qb kappaT : ℝ) : Prop :=
-  Tt1 = Tt2 + dx * qb / kappaT
 
-theorem boundary_flux_gradient_relation_4_40 (Tt1 Tt2 dx qb kappaT : ℝ) :
-    gfd04_eq40 Tt1 Tt2 dx qb kappaT ↔
-      Tt1 = Tt2 + dx * qb / kappaT := by
-  rfl
+theorem boundary_flux_gradient_relation_4_40
+    (Tt1 Tt2 dx qb kappaT dTdx d3Tdx3 : ℝ)
+    (hdx : dx ≠ 0) (hk : kappaT ≠ 0)
+    (h39 : (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3)
+    (htrunc : (dx ^ 2 / 24) * d3Tdx3 = 0)
+    (hflux : -kappaT * dTdx = qb) :
+    Tt1 = Tt2 + dx * qb / kappaT := by
+  have h39' : (Tt2 - Tt1) / dx = dTdx := by linarith
+  have hq : dTdx = -qb / kappaT := by
+    field_simp [hk] at hflux ⊢
+    linarith
+  have h : Tt2 - Tt1 = dx * dTdx := by
+    field_simp [hdx] at h39' ⊢
+    linarith
+  rw [hq] at h
+  field_simp [hk] at h ⊢
+  linarith

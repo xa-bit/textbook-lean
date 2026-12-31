@@ -896,3 +896,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.31: takes `h30 : gfd04_eq30 w (etat + u*etax + v*etay)` (the 4.30 predicate, imported), extracts its meaning via the 4.30 equivalence and derives `w = etat + u*etax + v*etay`.
 - expectedParameters and assumption leanRepresentation fields updated to the new hypothesis names (h_no_penetration, hbt, h30, ...). 4.30 remains the material-surface predicate for now.
 - run + resume: 360 kernel-verified unchanged; 4.28/4.29/4.31 still kernel_verified (semantic status is recomputed by the model audit).
+
+
+## 48. §4.7 numerical boundary-condition algebra re-modeled (4.40, 4.43)
+
+- 4.40: theorem now takes the 4.39 expansion `h39 : (Tt2 - Tt1)/dx = dTdx + (dx^2/24)*d3Tdx3`, the second-order truncation `htrunc : (dx^2/24)*d3Tdx3 = 0`, the flux condition `hflux : -kappaT*dTdx = qb`, and `hdx : dx≠0`, `hk : kappaT≠0`; derives `Tt1 = Tt2 + dx*qb/kappaT`.
+- 4.43: theorem takes the 4.42 total-flux equation as `h42`, plus `hkb : kb = kT` (the boundary diffusivity identification), `hdx`, `hden : 2*kT + ub*dx ≠ 0`; proves `Tt1 = (2*qb*dx + (2*kb - ub*dx)*Tt2)/(2*kT + ub*dx)` by field_simp/linarith (renamed back to the configured theoremName `solved_boundary_node_temperature_4_43` after a first compile failure said the fixture did not declare it).
+- Both old definitional `↔` wrappers removed; expectedParameters and assumption leanRepresentation updated (hflux/htrunc/hk/hdx/hden/hkb). run+resume: 360 kernel-verified again; docs, build 19171 jobs.

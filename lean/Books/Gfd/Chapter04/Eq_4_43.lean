@@ -16,10 +16,32 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq43 (Tt1 qb dx kappaB ub kappaT Tt2 : ℝ) : Prop :=
-  Tt1 = (2 * qb * dx + (2 * kappaB - ub * dx) * Tt2) / (2 * kappaT + ub * dx)
 
-theorem solved_boundary_node_temperature_4_43 (Tt1 qb dx kappaB ub kappaT Tt2 : ℝ) :
-    gfd04_eq43 Tt1 qb dx kappaB ub kappaT Tt2 ↔
-      Tt1 = (2 * qb * dx + (2 * kappaB - ub * dx) * Tt2) / (2 * kappaT + ub * dx) := by
-  rfl
+theorem solved_boundary_node_temperature_4_43
+    (Tt1 Tt2 qb ub kT kb dx : ℝ)
+    (hkb : kb = kT)
+    (hdx : dx ≠ 0)
+    (hden : 2 * kT + ub * dx ≠ 0)
+    (h42 : ub * (Tt1 + Tt2) / 2 - kT * (Tt2 - Tt1) / dx = qb) :
+    Tt1 = (2 * qb * dx + (2 * kb - ub * dx) * Tt2) / (2 * kT + ub * dx) := by
+  subst hkb
+  field_simp [hdx, hden] at h42 ⊢
+  linarith
+
+theorem boundary_flux_gradient_relation_4_40
+    (Tt1 Tt2 dx qb kappaT dTdx d3Tdx3 : ℝ)
+    (hdx : dx ≠ 0) (hk : kappaT ≠ 0)
+    (h39 : (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3)
+    (htrunc : (dx ^ 2 / 24) * d3Tdx3 = 0)
+    (hflux : -kappaT * dTdx = qb) :
+    Tt1 = Tt2 + dx * qb / kappaT := by
+  have h39' : (Tt2 - Tt1) / dx = dTdx := by linarith
+  have hq : dTdx = -qb / kappaT := by
+    field_simp [hk] at hflux ⊢
+    linarith
+  have h : Tt2 - Tt1 = dx * dTdx := by
+    field_simp [hdx] at h39' ⊢
+    linarith
+  rw [hq] at h
+  field_simp [hk] at h ⊢
+  linarith

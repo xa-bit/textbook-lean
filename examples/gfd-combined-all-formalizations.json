@@ -28209,7 +28209,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hflux",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.40",
           "equations": [
@@ -28223,7 +28223,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "htrunc",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.40",
           "equations": [
@@ -28237,7 +28237,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hk",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.40",
           "equations": [
@@ -28310,8 +28310,8 @@
       "lean": {
         "theoremName": "boundary_flux_gradient_relation_4_40",
         "imports": [],
-        "definitionsCode": "def gfd04_eq40 (Tt1 Tt2 dx qb kappaT : ℝ) : Prop :=\n  Tt1 = Tt2 + dx * qb / kappaT",
-        "declarationCode": "theorem boundary_flux_gradient_relation_4_40 (Tt1 Tt2 dx qb kappaT : ℝ) :\n    gfd04_eq40 Tt1 Tt2 dx qb kappaT ↔\n      Tt1 = Tt2 + dx * qb / kappaT := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem boundary_flux_gradient_relation_4_40\n    (Tt1 Tt2 dx qb kappaT dTdx d3Tdx3 : ℝ)\n    (hdx : dx ≠ 0) (hk : kappaT ≠ 0)\n    (h39 : (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3)\n    (htrunc : (dx ^ 2 / 24) * d3Tdx3 = 0)\n    (hflux : -kappaT * dTdx = qb) :\n    Tt1 = Tt2 + dx * qb / kappaT := by\n  have h39' : (Tt2 - Tt1) / dx = dTdx := by linarith\n  have hq : dTdx = -qb / kappaT := by\n    field_simp [hk] at hflux ⊢\n    linarith\n  have h : Tt2 - Tt1 = dx * dTdx := by\n    field_simp [hdx] at h39' ⊢\n    linarith\n  rw [hq] at h\n  field_simp [hk] at h ⊢\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -28320,7 +28320,14 @@
           "Tt2",
           "dx",
           "qb",
-          "kappaT"
+          "kappaT",
+          "dTdx",
+          "d3Tdx3",
+          "hdx",
+          "hk",
+          "h39",
+          "htrunc",
+          "hflux"
         ],
         "expectedPatterns": [
           {
@@ -28652,7 +28659,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.43",
           "equations": [
@@ -28666,7 +28673,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hden",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.43",
           "equations": [
@@ -28680,7 +28687,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hkb",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.43",
           "equations": [
@@ -28781,19 +28788,23 @@
       "lean": {
         "theoremName": "solved_boundary_node_temperature_4_43",
         "imports": [],
-        "definitionsCode": "def gfd04_eq43 (Tt1 qb dx kappaB ub kappaT Tt2 : ℝ) : Prop :=\n  Tt1 = (2 * qb * dx + (2 * kappaB - ub * dx) * Tt2) / (2 * kappaT + ub * dx)",
-        "declarationCode": "theorem solved_boundary_node_temperature_4_43 (Tt1 qb dx kappaB ub kappaT Tt2 : ℝ) :\n    gfd04_eq43 Tt1 qb dx kappaB ub kappaT Tt2 ↔\n      Tt1 = (2 * qb * dx + (2 * kappaB - ub * dx) * Tt2) / (2 * kappaT + ub * dx) := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem solved_boundary_node_temperature_4_43\n    (Tt1 Tt2 qb ub kT kb dx : ℝ)\n    (hkb : kb = kT)\n    (hdx : dx ≠ 0)\n    (hden : 2 * kT + ub * dx ≠ 0)\n    (h42 : ub * (Tt1 + Tt2) / 2 - kT * (Tt2 - Tt1) / dx = qb) :\n    Tt1 = (2 * qb * dx + (2 * kb - ub * dx) * Tt2) / (2 * kT + ub * dx) := by\n  subst hkb\n  field_simp [hdx, hden] at h42 ⊢\n  linarith\n\ntheorem boundary_flux_gradient_relation_4_40\n    (Tt1 Tt2 dx qb kappaT dTdx d3Tdx3 : ℝ)\n    (hdx : dx ≠ 0) (hk : kappaT ≠ 0)\n    (h39 : (Tt2 - Tt1) / dx = dTdx + (dx ^ 2 / 24) * d3Tdx3)\n    (htrunc : (dx ^ 2 / 24) * d3Tdx3 = 0)\n    (hflux : -kappaT * dTdx = qb) :\n    Tt1 = Tt2 + dx * qb / kappaT := by\n  have h39' : (Tt2 - Tt1) / dx = dTdx := by linarith\n  have hq : dTdx = -qb / kappaT := by\n    field_simp [hk] at hflux ⊢\n    linarith\n  have h : Tt2 - Tt1 = dx * dTdx := by\n    field_simp [hdx] at h39' ⊢\n    linarith\n  rw [hq] at h\n  field_simp [hk] at h ⊢\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "Tt1",
+          "Tt2",
           "qb",
-          "dx",
-          "kappaB",
           "ub",
-          "kappaT",
-          "Tt2"
+          "kB",
+          "kT",
+          "dx",
+          "hkb",
+          "hdx",
+          "hden",
+          "h42"
         ],
         "expectedPatterns": [
           {
