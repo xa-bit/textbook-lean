@@ -939,3 +939,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.39: `(T2 - T1)/dx = Tp + (dx^2/24)*Tppp` from the two expansions (field_simp [hh]; ring).
 - 4.41: `(T1 + T2)/2 = Tb + (dx^2/8)*Tpp` from the two second-order expansions (ring after subst hdx).
 - ExpectedParameters and assumption leanRepresentation updated to hplus/hminus/hdx/hh. run+resume: 360 kernel-verified.
+
+
+## 54. Scale-ratio derivations for Ekman number 4.25 and Richardson number 4.27
+
+- 4.25: `(nuE*U/H^2)/(Omega*U) = nuE/(Omega*H^2)` with hU/hH/hO by field_simp (viscous vs Coriolis scale).
+- 4.27: `(g*H*Drho/(rho0*L))/(U^2/L) = g*H*Drho/(rho0*U^2)` with hL/hrho0/hU by field_simp (buoyancy pressure-gradient scale vs horizontal inertia).
+- Old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated (hU/hH/hO, L/H/U/Drho tokens). run+resume: 360 kernel-verified.

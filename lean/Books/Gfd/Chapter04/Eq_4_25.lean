@@ -16,10 +16,8 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd04_Ek (nuE Omega H : ℝ) : ℝ := nuE / (Omega * H ^ 2)
 
-theorem ekman_number_definition_4_25 (nuE Omega H : ℝ) (hO : Omega ≠ 0) (hH : H ≠ 0) :
-    gfd04_Ek nuE Omega H = nuE / (Omega * H ^ 2) := by
-  have _ := hO
-  have _ := hH
-  rfl
+theorem ekman_number_definition_4_25
+    (nuE U Omega H : ℝ) (hU : U ≠ 0) (hH : H ≠ 0) (hO : Omega ≠ 0) :
+    (nuE * U / H ^ 2) / (Omega * U) = nuE / (Omega * H ^ 2) := by
+  field_simp [hU, hH, hO]

@@ -10784,8 +10784,8 @@
       "lean": {
         "theoremName": "ekman_number_definition_4_25",
         "imports": [],
-        "definitionsCode": "noncomputable def gfd04_Ek (nuE Omega H : ℝ) : ℝ := nuE / (Omega * H ^ 2)",
-        "declarationCode": "theorem ekman_number_definition_4_25 (nuE Omega H : ℝ) (hO : Omega ≠ 0) (hH : H ≠ 0) :\n    gfd04_Ek nuE Omega H = nuE / (Omega * H ^ 2) := by\n  have _ := hO\n  have _ := hH\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem ekman_number_definition_4_25\n    (nuE U Omega H : ℝ) (hU : U ≠ 0) (hH : H ≠ 0) (hO : Omega ≠ 0) :\n    (nuE * U / H ^ 2) / (Omega * U) = nuE / (Omega * H ^ 2) := by\n  field_simp [hU, hH, hO]",
         "additionalAssumptionKeys": [
           "nonzero_rotation_rate_4_25",
           "nonzero_depth_scale_4_25"
@@ -10794,10 +10794,12 @@
       "semantic": {
         "expectedParameters": [
           "nuE",
+          "U",
           "Omega",
           "H",
-          "hO",
-          "hH"
+          "hU",
+          "hH",
+          "hO"
         ],
         "expectedPatterns": [
           {
@@ -26383,7 +26385,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "L",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.27",
           "equations": [
@@ -26397,7 +26399,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "H",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.27",
           "equations": [
@@ -26411,7 +26413,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "U",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.27",
           "equations": [
@@ -26425,7 +26427,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "Drho",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.27",
           "equations": [
@@ -26518,18 +26520,21 @@
       "lean": {
         "theoremName": "richardson_number_definition_4_27",
         "imports": [],
-        "definitionsCode": "def gfd04_eq27 (Ri g H Drho rho0 U : ℝ) : Prop :=\n  Ri = g * H * Drho / (rho0 * U ^ 2)",
-        "declarationCode": "theorem richardson_number_definition_4_27 (Ri g H Drho rho0 U : ℝ) :\n    gfd04_eq27 Ri g H Drho rho0 U ↔\n      Ri = g * H * Drho / (rho0 * U ^ 2) := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem richardson_number_definition_4_27\n    (g H Drho rho0 U L : ℝ) (hL : L ≠ 0) (hrho0 : rho0 ≠ 0) (hU : U ≠ 0) :\n    (g * H * Drho / (rho0 * L)) / (U ^ 2 / L) = g * H * Drho / (rho0 * U ^ 2) := by\n  field_simp [hL, hrho0, hU]",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "Ri",
           "g",
           "H",
           "Drho",
           "rho0",
-          "U"
+          "U",
+          "L",
+          "hL",
+          "hrho0",
+          "hU"
         ],
         "expectedPatterns": [
           {

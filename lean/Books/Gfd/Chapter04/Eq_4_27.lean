@@ -16,10 +16,8 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq27 (Ri g H Drho rho0 U : ℝ) : Prop :=
-  Ri = g * H * Drho / (rho0 * U ^ 2)
 
-theorem richardson_number_definition_4_27 (Ri g H Drho rho0 U : ℝ) :
-    gfd04_eq27 Ri g H Drho rho0 U ↔
-      Ri = g * H * Drho / (rho0 * U ^ 2) := by
-  rfl
+theorem richardson_number_definition_4_27
+    (g H Drho rho0 U L : ℝ) (hL : L ≠ 0) (hrho0 : rho0 ≠ 0) (hU : U ≠ 0) :
+    (g * H * Drho / (rho0 * L)) / (U ^ 2 / L) = g * H * Drho / (rho0 * U ^ 2) := by
+  field_simp [hL, hrho0, hU]
