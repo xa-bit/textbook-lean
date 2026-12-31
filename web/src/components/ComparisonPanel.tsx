@@ -38,23 +38,24 @@ function BaseDerivationBlock({
   verified: boolean;
 }) {
   const { t } = useI18n();
-  const sourceEquations = derivation?.sourceEquations ?? [];
   const approximations = assumptions.filter((a) => a.kind === "approximation" || a.kind === "discretization");
   const nodes = baseDerivation?.nodes ?? [];
+  const targetEquationId = derivation?.targetEquationId ?? null;
+  const premiseNodes = nodes.filter((node) => node.equationId !== targetEquationId);
   return (
     <div className="lean-derivation">
       <div className="lean-derivation-head">
         <h4>{t("Derivation base")}</h4>
       </div>
       <p className="lean-derivation-note">{t("Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.")}</p>
-      {sourceEquations.length === 0 ? (
+      {premiseNodes.length === 0 ? (
         <p className="lean-derivation-empty">{t("No premise equations were recorded for this derivation.")}</p>
       ) : (
         <div className="base-premise-list">
-          {sourceEquations.map((premise) => (
-            <div className="base-premise" key={premise.id}>
-              <Link to={`/equations/${premise.id}`} className="base-premise-link">
-                {premise.equationNumber ? `(${premise.equationNumber})` : premise.id}
+          {premiseNodes.map((premise) => (
+            <div className="base-premise" key={premise.equationId}>
+              <Link to={`/equations/${premise.equationId}`} className="base-premise-link">
+                {premise.equationNumber ? `(${premise.equationNumber})` : premise.equationId}
               </Link>
               <span className="base-premise-raw"><MathText>{premise.raw}</MathText></span>
               <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
@@ -289,11 +290,7 @@ export function ComparisonPanel({
                 )}
               </div>
             </>
-          ) : verified ? (
-            <div className="comparison-gate">
-              {t("Lean verification passed, but no curated comparison summary has been recorded.")}
-            </div>
-          ) : (
+          ) : verified ? null : (
             <div className="comparison-gate">
               {verification
                 ? t("The latest Lean verification failed, so the Lean formula and required assumptions are hidden.")

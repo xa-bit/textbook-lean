@@ -16,10 +16,9 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq48 (epsu utilde u a dt : ℝ) (m : ℕ) : Prop :=
-  epsu = utilde - u ∧ epsu = a * dt ^ m
+def gfd04_eq48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) : Prop :=
+  ∀ s : ℝ, uN s - u = a * s ^ m
 
-theorem leading_error_ansatz_4_48 (epsu utilde u a dt : ℝ) (m : ℕ) :
-    gfd04_eq48 epsu utilde u a dt m ↔
-      epsu = utilde - u ∧ epsu = a * dt ^ m := by
+theorem leading_error_ansatz_4_48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) :
+    gfd04_eq48 u uN a m ↔ ∀ s : ℝ, uN s - u = a * s ^ m := by
   rfl

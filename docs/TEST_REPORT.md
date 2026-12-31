@@ -864,3 +864,24 @@ User asked for: (a) move "Derivation base" and "Complete derivation from the bas
 - **UI.** `ComparisonPanel` now receives `derivation` and `baseDerivation` and renders the 推导基底 + 从基底开始的完全推导 block inside the "Lean formalization" pane (below the verification evidence); the old standalone cards were removed from EquationPage. New CSS in styles.css (.lean-derivation,.base-derived-steps,...). Added i18n keys.
 - **Math formatting.** New `assumptionLatex()` + `<AssumptionStatement>` in ui.tsx convert short formula-like statements to KaTeX (rho0 != 0 → ρ₀ ≠ 0, Ω != 0 → Ω ≠ 0, Δt ≠ 0, etc.) and leave prose/Chinese statements plain. Applied in the assumption card, derivation-node assumption list, the assumptions list near the bottom, and AssumptionsPage.
 - Verified on the 4317 UI: the derivation block is inside `.comparison-pane.lean`; 4.28 shows 推导步骤（2）/假设（3）, no base badge; 3.21 assumption is KaTeX-rendered. `npm run typecheck`, `npm run build`, `npm test`, `lake build` (19171 jobs) pass; chain15 regenerated.
+
+
+## 46. §4.8 re-modeled as hypothesis → proof (4.48–4.54); derivation-base and narrative UI fixes
+
+Accepted the critique that "def gfd04_eq49 := the conclusion; theorem ... := by rfl" does not derive 4.49 from 4.48. Re-modeled the chapter-4 error-analysis chain:
+
+- 4.48 is now an ansatz over the step-size variable: `def gfd04_eq48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) : Prop := ∀ s : ℝ, uN s - u = a * s ^ m` (uN is the numerical solution as a function of the step). The theorem `leading_error_ansatz_4_48` still exposes that definition.
+- 4.49: `theorem two_step_error_differences_4_49 ... (h48 : gfd04_eq48 u uN a m) : uN (2*dt) - u = a * 2^m * dt^m ∧ uN dt - u = a * dt^m`, proved by applying h48 at 2*dt, `mul_pow`, ring. It imports the 4.48 module (lean.imports ["4.48"]).
+- 4.50: takes `hm : 0 < m`, `hdt : dt ≠ 0`, `h48`; proves `a = (uN (2*dt) - uN dt) / ((2:ℝ)^m - 1) / dt^m` via the two 4.49 equations (imports 4.48,4.49).
+- 4.51: derives both `uN dt - u = a*dt^m` and `uN dt - u = (uN (2*dt) - uN dt)/(2^m - 1)`.
+- 4.52: derives the Richardson-extrapolated value equals u.
+- 4.53: proves the remainder is exactly 0 under the pure-power ansatz, hence `=O[𝓝 0] (dt^(m+1))` using `Asymptotics.isBigO_zero` (after the hm/dt=0 case split).
+- 4.54: takes `ha : a ≠ 0` too and derives `(m:ℝ) = (1/Real.log 2) * Real.log ((uN(4dt)-uN(2dt))/(uN(2dt)-uN(dt)))` via the ratio = 2^m and `Real.log_pow`.
+- `lean.imports` now chain to the actual source modules, and new hypotheses h48/hm/hdt/ha are in the theorem signatures. semantic.expectedParameters and assumption.leanRepresentation were updated (h48/hm/hdt/ha/uN). After run+resume: 360 kernel-verified, chapter 4 still 76/76. Rule audit for 4.50 passes; the model semantic reviewer still reports changes_requested (domain/quantifier fidelity: no domain, uN not tied to a discretization, exact-ansatz assumption, etc.).
+- Only §4.8 (4.48–4.54) was re-modeled this round; the rest of chapter 4 still uses the earlier definitional encoding. A continuation goal tracks finishing the chapter.
+
+UI fixes from the same message:
+- "Derivation base" now lists the transitive prerequisite nodes from baseDerivation excluding the target equation itself (4.50 now lists 4.46, 4.48, 4.49 and not 4.50).
+- In the Lean formalization pane the "Lean verification passed, but no curated comparison summary has been recorded." placeholder is gone (verified equations show only the kernel-verified badge).
+- The Natural-language exposition section now shows the latest semantic review's change requests when semanticStatus = changes_requested (heading "语义审核对本栏内容提出了修改") so the requested changes are visible inside that section.
+- Verified via headless Chrome on 4.50; `npm run typecheck`, `npm run build`, `npm test`, `lake build` (19171 jobs) pass.

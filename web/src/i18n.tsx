@@ -204,6 +204,7 @@ const zh = {
   "A rule audit is an independent mechanical pre-check. Passing it does not prove semantic equivalence and does not set": "规则审核是独立机械预检。通过它不代表语义等价，也不会设置",
   ". Only a separately recorded model or human semantic review can do that.": "。只有单独记录的模型或人工语义审核才能做到这一点。",
   "Findings": "发现",
+  "Semantic review requested changes to this exposition": "语义审核对本栏内容提出了修改",
   "Semantic review requested changes:": "语义审核要求修改：",
   "{{failed}} of {{total}} checks failed: {{checks}}": "{{failed}}/{{total}} 项检查未通过：{{checks}}",
   "See the review findings": "查看审核发现",

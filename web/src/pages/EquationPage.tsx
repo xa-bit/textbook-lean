@@ -198,6 +198,7 @@ export function EquationPage() {
           narrative={data.narrative}
           verification={verification}
           semanticStatus={eq.semanticStatus}
+          semanticFindings={semanticLatest?.status === "changes_requested" ? semanticLatest.findings : []}
           theoremName={data.lean?.declaration.name ?? null}
           declarationId={data.lean?.declaration.id ?? null}
         />

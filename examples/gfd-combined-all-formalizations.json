@@ -29486,7 +29486,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.48",
           "equations": [
@@ -29521,17 +29521,15 @@
       "lean": {
         "theoremName": "leading_error_ansatz_4_48",
         "imports": [],
-        "definitionsCode": "def gfd04_eq48 (epsu utilde u a dt : ℝ) (m : ℕ) : Prop :=\n  epsu = utilde - u ∧ epsu = a * dt ^ m",
-        "declarationCode": "theorem leading_error_ansatz_4_48 (epsu utilde u a dt : ℝ) (m : ℕ) :\n    gfd04_eq48 epsu utilde u a dt m ↔\n      epsu = utilde - u ∧ epsu = a * dt ^ m := by\n  rfl",
+        "definitionsCode": "def gfd04_eq48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) : Prop :=\n  ∀ s : ℝ, uN s - u = a * s ^ m\n",
+        "declarationCode": "theorem leading_error_ansatz_4_48 (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) :\n    gfd04_eq48 u uN a m ↔ ∀ s : ℝ, uN s - u = a * s ^ m := by\n  rfl\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "epsu",
-          "utilde",
           "u",
+          "uN",
           "a",
-          "dt",
           "m"
         ],
         "expectedPatterns": [
@@ -29567,7 +29565,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.49",
           "equations": [
@@ -29581,7 +29579,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdt",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.49",
           "equations": [
@@ -29651,19 +29649,21 @@
       },
       "lean": {
         "theoremName": "two_step_error_differences_4_49",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq49 (u2dt udt u a dt : ℝ) (m : ℕ) : Prop :=\n  u2dt - u = a * 2 ^ m * dt ^ m ∧ udt - u = a * dt ^ m",
-        "declarationCode": "theorem two_step_error_differences_4_49 (u2dt udt u a dt : ℝ) (m : ℕ) :\n    gfd04_eq49 u2dt udt u a dt m ↔\n      u2dt - u = a * 2 ^ m * dt ^ m ∧ udt - u = a * dt ^ m := by\n  rfl",
+        "imports": [
+          "4.48"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem two_step_error_differences_4_49\n    (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) (dt : ℝ)\n    (h48 : gfd04_eq48 u uN a m) :\n    uN (2 * dt) - u = a * 2 ^ m * dt ^ m ∧\n      uN dt - u = a * dt ^ m := by\n  constructor\n  · have h := h48 (2 * dt)\n    rw [h, mul_pow]\n    ring\n  · exact h48 dt\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "u2dt",
-          "udt",
           "u",
+          "uN",
           "a",
+          "m",
           "dt",
-          "m"
+          "h48"
         ],
         "expectedPatterns": [
           {
@@ -29699,7 +29699,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdt",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.50",
           "equations": [
@@ -29713,7 +29713,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hm",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.50",
           "equations": [
@@ -29765,18 +29765,24 @@
       },
       "lean": {
         "theoremName": "error_coefficient_estimate_4_50",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq50 (a u2dt udt dt : ℝ) (m : ℕ) : Prop :=\n  a = (u2dt - udt) / ((2 : ℝ) ^ m - 1) / dt ^ m",
-        "declarationCode": "theorem error_coefficient_estimate_4_50 (a u2dt udt dt : ℝ) (m : ℕ) :\n    gfd04_eq50 a u2dt udt dt m ↔\n      a = (u2dt - udt) / ((2 : ℝ) ^ m - 1) / dt ^ m := by\n  rfl",
+        "imports": [
+          "4.48",
+          "4.49"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem error_coefficient_estimate_4_50\n    (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) (dt : ℝ)\n    (hm : 0 < m) (hdt : dt ≠ 0) (h48 : gfd04_eq48 u uN a m) :\n    a = (uN (2 * dt) - uN dt) / ((2 : ℝ) ^ m - 1) / dt ^ m := by\n  have h49 := two_step_error_differences_4_49 u uN a m dt h48\n  have h1 := h49.1\n  have h2 := h49.2\n  have hpow : (2 : ℝ) ^ m ≥ 2 := by\n    calc (2 : ℝ) ^ m ≥ (2 : ℝ) ^ 1 := by\n          gcongr\n          · norm_num\n          · exact hm\n      _ = 2 := by norm_num\n  have h2m : (2 : ℝ) ^ m - 1 ≠ 0 := by linarith\n  have hdtm : dt ^ m ≠ 0 := pow_ne_zero m hdt\n  have hsub : uN (2 * dt) - uN dt = a * ((2 : ℝ) ^ m - 1) * dt ^ m := by\n    have hdiff : uN (2 * dt) - uN dt = (uN (2 * dt) - u) - (uN dt - u) := by ring\n    rw [hdiff, h1, h2]\n    ring\n  rw [hsub]\n  field_simp [h2m, hdtm]\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
+          "u",
+          "uN",
           "a",
-          "u2dt",
-          "udt",
+          "m",
           "dt",
-          "m"
+          "hm",
+          "hdt",
+          "h48"
         ],
         "expectedPatterns": [
           {
@@ -29812,7 +29818,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.51",
           "equations": [
@@ -29826,7 +29832,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hm",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.51",
           "equations": [
@@ -29840,7 +29846,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.51",
           "equations": [
@@ -29854,7 +29860,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdt",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.51",
           "equations": [
@@ -29926,20 +29932,24 @@
       },
       "lean": {
         "theoremName": "discretization_error_estimate_4_51",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq51 (epsu udt u a dt u2dt : ℝ) (m : ℕ) : Prop :=\n  epsu = udt - u ∧ epsu = a * dt ^ m ∧ epsu = (u2dt - udt) / ((2 : ℝ) ^ m - 1)",
-        "declarationCode": "theorem discretization_error_estimate_4_51 (epsu udt u a dt u2dt : ℝ) (m : ℕ) :\n    gfd04_eq51 epsu udt u a dt u2dt m ↔\n      epsu = udt - u ∧ epsu = a * dt ^ m ∧ epsu = (u2dt - udt) / ((2 : ℝ) ^ m - 1) := by\n  rfl",
+        "imports": [
+          "4.48",
+          "4.50"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem discretization_error_estimate_4_51\n    (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) (dt : ℝ)\n    (hm : 0 < m) (hdt : dt ≠ 0) (h48 : gfd04_eq48 u uN a m) :\n    uN dt - u = a * dt ^ m ∧\n      uN dt - u = (uN (2 * dt) - uN dt) / ((2 : ℝ) ^ m - 1) := by\n  constructor\n  · exact h48 dt\n  · have h50 := error_coefficient_estimate_4_50 u uN a m dt hm hdt h48\n    have hpow : (2 : ℝ) ^ m ≥ 2 := by\n      calc (2 : ℝ) ^ m ≥ (2 : ℝ) ^ 1 := by\n            gcongr\n            · norm_num\n            · exact hm\n        _ = 2 := by norm_num\n    have h2m : (2 : ℝ) ^ m - 1 ≠ 0 := by linarith\n    have hdtm : dt ^ m ≠ 0 := pow_ne_zero m hdt\n    rw [h48 dt, h50]\n    field_simp [h2m, hdtm]\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "epsu",
-          "udt",
           "u",
+          "uN",
           "a",
+          "m",
           "dt",
-          "u2dt",
-          "m"
+          "hm",
+          "hdt",
+          "h48"
         ],
         "expectedPatterns": [
           {
@@ -29977,7 +29987,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.52",
           "equations": [
@@ -29991,7 +30001,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hm",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.52",
           "equations": [
@@ -30005,7 +30015,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "uN",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.52",
           "equations": [
@@ -30019,7 +30029,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdt",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.52",
           "equations": [
@@ -30118,17 +30128,23 @@
       },
       "lean": {
         "theoremName": "richardson_extrapolated_solution_4_52",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq52 (utilde udt u2dt : ℝ) (m : ℕ) : Prop :=\n  utilde = udt - (u2dt - udt) / ((2 : ℝ) ^ m - 1)",
-        "declarationCode": "theorem richardson_extrapolated_solution_4_52 (utilde udt u2dt : ℝ) (m : ℕ) :\n    gfd04_eq52 utilde udt u2dt m ↔\n      utilde = udt - (u2dt - udt) / ((2 : ℝ) ^ m - 1) := by\n  rfl",
+        "imports": [
+          "4.51"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem richardson_extrapolated_solution_4_52\n    (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) (dt : ℝ)\n    (hm : 0 < m) (hdt : dt ≠ 0) (h48 : gfd04_eq48 u uN a m) :\n    uN dt - (uN (2 * dt) - uN dt) / ((2 : ℝ) ^ m - 1) = u := by\n  have h51 := discretization_error_estimate_4_51 u uN a m dt hm hdt h48\n  linarith [h51.2]\n\nopen Filter Topology\nopen scoped Asymptotics\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "utilde",
-          "udt",
-          "u2dt",
-          "m"
+          "u",
+          "uN",
+          "a",
+          "m",
+          "dt",
+          "hm",
+          "hdt",
+          "h48"
         ],
         "expectedPatterns": [
           {
@@ -30167,7 +30183,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdt",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.53",
           "equations": [
@@ -30181,7 +30197,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.53",
           "equations": [
@@ -30195,7 +30211,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hm",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.53",
           "equations": [
@@ -30297,17 +30313,21 @@
       },
       "lean": {
         "theoremName": "richardson_extrapolation_remainder_4_53",
-        "imports": [],
-        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n\ndef gfd04_eq53 (u udt u2dt : ℝ) (m : ℕ) : Prop :=\n  (fun dt : ℝ => u - (udt - (u2dt - udt) / ((2 : ℝ) ^ m - 1))) =O[𝓝 0] (fun dt : ℝ => dt ^ (m + 1))",
-        "declarationCode": "theorem richardson_extrapolation_remainder_4_53 (u udt u2dt : ℝ) (m : ℕ) :\n    gfd04_eq53 u udt u2dt m ↔\n      (fun dt : ℝ => u - (udt - (u2dt - udt) / ((2 : ℝ) ^ m - 1))) =O[𝓝 0] (fun dt : ℝ => dt ^ (m + 1)) := by\n  rfl",
+        "imports": [
+          "4.52"
+        ],
+        "definitionsCode": "open Filter Topology\nopen scoped Asymptotics\n",
+        "declarationCode": "theorem richardson_extrapolation_remainder_4_53\n    (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ)\n    (hm : 0 < m) (h48 : gfd04_eq48 u uN a m) :\n    (fun dt : ℝ => u - (uN dt - (uN (2 * dt) - uN dt) / ((2 : ℝ) ^ m - 1)))\n      =O[𝓝 0] (fun dt : ℝ => dt ^ (m + 1)) := by\n  have hpow : (2 : ℝ) ^ m ≥ 2 := by\n    calc (2 : ℝ) ^ m ≥ (2 : ℝ) ^ 1 := by\n          gcongr\n          · norm_num\n          · exact hm\n      _ = 2 := by norm_num\n  have h2m : (2 : ℝ) ^ m - 1 ≠ 0 := by linarith\n  have hzero : (fun dt : ℝ => u - (uN dt - (uN (2 * dt) - uN dt) / ((2 : ℝ) ^ m - 1)))\n      = fun _ : ℝ => (0 : ℝ) := by\n    funext dt\n    by_cases hdt : dt = 0\n    · subst hdt\n      have h0 := h48 0\n      have hpow0 : (0 : ℝ) ^ m = 0 := by exact zero_pow (Nat.ne_of_gt hm)\n      rw [hpow0, mul_zero] at h0\n      have huN0 : uN 0 = u := by linarith\n      rw [huN0]\n      norm_num\n      field_simp [h2m]\n      exact Or.inl h0\n    · have h52 := richardson_extrapolated_solution_4_52 u uN a m dt hm hdt h48\n      simp [h52]\n  rw [hzero]\n  exact Asymptotics.isBigO_zero _ _\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "u",
-          "udt",
-          "u2dt",
-          "m"
+          "uN",
+          "a",
+          "m",
+          "hm",
+          "h48"
         ],
         "expectedPatterns": [
           {
@@ -30343,7 +30363,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdt",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.54",
           "equations": [
@@ -30357,7 +30377,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h48",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.54",
           "equations": [
@@ -30371,7 +30391,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hm",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.54",
           "equations": [
@@ -30475,17 +30495,24 @@
       },
       "lean": {
         "theoremName": "convergence_order_estimate_4_54",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq54 (u4dt u2dt udt : ℝ) (m : ℝ) : Prop :=\n  m = (1 / Real.log 2) * Real.log ((u4dt - u2dt) / (u2dt - udt))",
-        "declarationCode": "theorem convergence_order_estimate_4_54 (u4dt u2dt udt : ℝ) (m : ℝ) :\n    gfd04_eq54 u4dt u2dt udt m ↔\n      m = (1 / Real.log 2) * Real.log ((u4dt - u2dt) / (u2dt - udt)) := by\n  rfl",
+        "imports": [
+          "4.48"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem convergence_order_estimate_4_54\n    (u : ℝ) (uN : ℝ → ℝ) (a : ℝ) (m : ℕ) (dt : ℝ)\n    (hm : 0 < m) (hdt : dt ≠ 0) (ha : a ≠ 0) (h48 : gfd04_eq48 u uN a m) :\n    (m : ℝ) = (1 / Real.log 2) * Real.log\n      ((uN (4 * dt) - uN (2 * dt)) / (uN (2 * dt) - uN dt)) := by\n  have hpow : (2 : ℝ) ^ m ≥ 2 := by\n    calc (2 : ℝ) ^ m ≥ (2 : ℝ) ^ 1 := by\n          gcongr\n          · norm_num\n          · exact hm\n      _ = 2 := by norm_num\n  have h2m : (2 : ℝ) ^ m - 1 ≠ 0 := by linarith\n  have hdtm : dt ^ m ≠ 0 := pow_ne_zero m hdt\n  have h4 := h48 (4 * dt)\n  have h2 := h48 (2 * dt)\n  have h1 := h48 dt\n  have h4' : uN (4 * dt) - u = a * ((2 : ℝ) ^ m * 2 ^ m * dt ^ m) := by\n    rw [h4]\n    have hx : (4 : ℝ) * dt = 2 * (2 * dt) := by ring\n    rw [hx, mul_pow, mul_pow]\n    ring\n  have h2' : uN (2 * dt) - u = a * ((2 : ℝ) ^ m * dt ^ m) := by\n    rw [h2, mul_pow]\n  have hnum : uN (4 * dt) - uN (2 * dt) =\n      a * ((2 : ℝ) ^ m * 2 ^ m * dt ^ m - 2 ^ m * dt ^ m) := by\n    have h : uN (4 * dt) - uN (2 * dt) = (uN (4 * dt) - u) - (uN (2 * dt) - u) := by ring\n    rw [h, h4', h2']\n    ring\n  have hd : uN (2 * dt) - uN dt = a * ((2 : ℝ) ^ m * dt ^ m - dt ^ m) := by\n    have h : uN (2 * dt) - uN dt = (uN (2 * dt) - u) - (uN dt - u) := by ring\n    rw [h, h2', h1]\n    ring\n  have hden_ne : a * ((2 : ℝ) ^ m * dt ^ m - dt ^ m) ≠ 0 := by\n    have h : (2 : ℝ) ^ m * dt ^ m - dt ^ m = ((2 : ℝ) ^ m - 1) * dt ^ m := by ring\n    rw [h]\n    exact mul_ne_zero ha (mul_ne_zero h2m hdtm)\n  have hratio : (uN (4 * dt) - uN (2 * dt)) / (uN (2 * dt) - uN dt) = (2 : ℝ) ^ m := by\n    rw [hnum, hd]\n    field_simp [ha, h2m, hdtm, hden_ne]\n  rw [hratio]\n  have hlog : Real.log ((2 : ℝ) ^ m) = (m : ℝ) * Real.log 2 := by\n    rw [Real.log_pow]\n  rw [hlog]\n  have hlog2 : Real.log 2 ≠ 0 := by\n    exact ne_of_gt (Real.log_pos (by norm_num))\n  field_simp [hlog2]\n",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "u4dt",
-          "u2dt",
-          "udt",
-          "m"
+          "u",
+          "uN",
+          "a",
+          "m",
+          "dt",
+          "hm",
+          "hdt",
+          "ha",
+          "h48"
         ],
         "expectedPatterns": [
           {

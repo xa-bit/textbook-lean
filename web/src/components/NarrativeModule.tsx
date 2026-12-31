@@ -44,12 +44,14 @@ export function NarrativeModule({
   narrative,
   verification,
   semanticStatus,
+  semanticFindings = [],
   theoremName,
   declarationId,
 }: {
   narrative: EquationNarrative;
   verification: VerificationResult | null;
   semanticStatus: string;
+  semanticFindings?: string[];
   theoremName: string | null;
   declarationId: string | null;
 }) {
@@ -115,6 +117,14 @@ export function NarrativeModule({
           <p className="muted small-note">
             {t("Only content backed by a successful latest Lean verification is shown. A future LLM revision must also pass Lean verification and state its difference from the source before it is shown here.")}
           </p>
+          {semanticFindings.length > 0 && (
+            <div className="narrative-review-suggestions">
+              <h3>{t("Semantic review requested changes to this exposition")}</h3>
+              <ul className="findings">
+                {semanticFindings.map((finding) => <li key={finding}>{finding}</li>)}
+              </ul>
+            </div>
+          )}
         </>
       )}
     </Card>
