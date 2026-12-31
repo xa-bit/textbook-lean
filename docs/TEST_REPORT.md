@@ -1048,3 +1048,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.38: takes hnode : Ttm = Txb (node m sits on the boundary, so its value is the boundary solution value) and hbc : Txb = Tb, deriving gfd04_eq38 Ttm Tb by linarith.
 - Follow-up: 4.31's proof called the old 4.30 equivalence theorem via `.mp`; after 4.30 changed it broke the whole-book lake build. Fixed 4.31 to use h30 directly (`have h : w - (…) = 0 := h30`). Re-ran ingest+compile+resume (360 kernel-verified) and full lake build now succeeds (19171 jobs).
 - expectedParameters/assumption leanRepresentation updated for 4.30 and 4.38.
+
+
+## 68. 4.7a eddy-viscosity x-momentum derived from 4.4 plus closure hypothesis
+
+- 4.7a imports 4.4 (gfd04_eq4) and takes h44 plus the eddy-viscosity closure hclose : nu*lapu − upupx − upvpy − upwpz = ax + ay + az.
+- linarith [h44, hclose] gives the 4.7a form `ut+uux+vuy+wuz+fstar*w−f*v = −(1/rho0)*px + ax+ay+az`.
+- Kept gfd04_eq7a def; expectedParameters extended (lapu/upupx/upvpy/upwpz/nu/h44/hclose); assumption leanRepresentation remapped.
+- run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).

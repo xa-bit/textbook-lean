@@ -15429,7 +15429,7 @@
           "explicitInSource": false,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h44",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.7a",
           "equations": [
@@ -15443,7 +15443,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "nu",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.7a",
           "equations": [
@@ -15457,7 +15457,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hclose",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.7a",
           "equations": [
@@ -15471,7 +15471,7 @@
           "explicitInSource": true,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hclose",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.7a",
           "equations": [
@@ -15485,7 +15485,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "ut",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.7a",
           "equations": [
@@ -15572,9 +15572,11 @@
       },
       "lean": {
         "theoremName": "eddy_viscosity_x_momentum_4_7a",
-        "imports": [],
+        "imports": [
+          "4.4"
+        ],
         "definitionsCode": "def gfd04_eq7a (ut uux vuy wuz fstar w f v px ax ay az rho0 : ℝ) : Prop :=\n  ut + uux + vuy + wuz + fstar * w - f * v = -(1 / rho0) * px + ax + ay + az",
-        "declarationCode": "theorem eddy_viscosity_x_momentum_4_7a (ut uux vuy wuz fstar w f v px ax ay az rho0 : ℝ) :\n    gfd04_eq7a ut uux vuy wuz fstar w f v px ax ay az rho0 ↔\n      ut + uux + vuy + wuz + fstar * w - f * v = -(1 / rho0) * px + ax + ay + az := by\n  rfl",
+        "declarationCode": "theorem eddy_viscosity_x_momentum_4_7a\n    (ut uux vuy wuz fstar w f v px ax ay az rho0\n     lapu upupx upvpy upwpz nu : ℝ)\n    (h44 : gfd04_eq4 ut uux vuy wuz fstar w f v px lapu upupx upvpy upwpz rho0 nu)\n    (hclose : nu * lapu - upupx - upvpy - upwpz = ax + ay + az) :\n    gfd04_eq7a ut uux vuy wuz fstar w f v px ax ay az rho0 := by\n  have h44' : ut + uux + vuy + wuz + fstar * w - f * v =\n      -(1 / rho0) * px + nu * lapu - upupx - upvpy - upwpz := h44\n  show ut + uux + vuy + wuz + fstar * w - f * v = -(1 / rho0) * px + ax + ay + az\n  linarith [h44', hclose]",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -15591,7 +15593,14 @@
           "ax",
           "ay",
           "az",
-          "rho0"
+          "rho0",
+          "lapu",
+          "upupx",
+          "upvpy",
+          "upwpz",
+          "nu",
+          "h44",
+          "hclose"
         ],
         "expectedPatterns": [
           {
