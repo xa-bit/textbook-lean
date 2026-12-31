@@ -16,10 +16,10 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq37 (nuE drdz alphaT dTdz betaS dSdz : ℝ) : Prop :=
-  nuE * drdz = -alphaT * nuE * dTdz + betaS * nuE * dSdz
 
-theorem density_temperature_salinity_flux_relation_4_37 (nuE drdz alphaT dTdz betaS dSdz : ℝ) :
-    gfd04_eq37 nuE drdz alphaT dTdz betaS dSdz ↔
-      nuE * drdz = -alphaT * nuE * dTdz + betaS * nuE * dSdz := by
-  rfl
+theorem density_temperature_salinity_flux_relation_4_37
+    (nuE alpha beta drho dT dS : ℝ)
+    (h_eos : drho = -alpha * dT + beta * dS) :
+    nuE * drho = -alpha * nuE * dT + beta * nuE * dS := by
+  rw [h_eos]
+  ring

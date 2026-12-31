@@ -910,3 +910,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.33: imports 4.32; takes `p : ℝ → ℝ`, hydrostatic profile `hhydro : ∀ z, p z = p 0 - rho0*g*z` and `hsurf : gfd04_eq32 patm (p eta)`; extracts patm = p eta from the 4.32 predicate and linarith derives `p 0 = patm + rho0*g*eta`.
 - 4.42: takes continuous flux `hflux : qb = ub*Tb - kappaT*dTdx`, the 4.41 boundary value replacement `h41 : Tb = (Tt1+Tt2)/2`, and the 4.39 centered derivative `h39 : dTdx = (Tt2-Tt1)/dx`; rewrites and ring gives `ub*(Tt1+Tt2)/2 - kappaT*(Tt2-Tt1)/dx = qb`.
 - Old `gfd04_eq33`/`gfd04_eq42` definitional wrappers removed; expectedParameters and assumption leanRepresentation updated (hhydro/hsurf/hflux/h41/h39). run+resume: 360 kernel-verified, ch4 76/76. lake build unaffected.
+
+
+## 50. Hypothesis-based 4.34 and 4.37 (surface stress / linearized state equation)
+
+- 4.37: `h_eos : drho = -alpha*dT + beta*dS` (the z-derivative of the linearized state relation) as hypothesis; `rw [h_eos]; ring` derives `nuE*drho = -alpha*nuE*dT + beta*nuE*dS`.
+- 4.34: hypotheses `hstressx : tzxo = rho0*nuE*duz`, `hstressy : ...`, and stress continuity `hcontx : tzxo = taux`, `hconty : tzyo = tauy`; derives both surface boundary equations by `linarith`.
+- Old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated. run+resume: 360 kernel-verified, ch4 76/76.

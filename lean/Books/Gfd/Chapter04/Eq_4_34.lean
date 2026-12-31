@@ -16,10 +16,12 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq34 (rho0 nuE uzs tauX vzs tauY : ℝ) : Prop :=
-  rho0 * nuE * uzs = tauX ∧ rho0 * nuE * vzs = tauY
 
-theorem surface_wind_stress_boundary_4_34 (rho0 nuE uzs tauX vzs tauY : ℝ) :
-    gfd04_eq34 rho0 nuE uzs tauX vzs tauY ↔
-      rho0 * nuE * uzs = tauX ∧ rho0 * nuE * vzs = tauY := by
-  rfl
+theorem surface_wind_stress_boundary_4_34
+    (rho0 nuE duz dvz taux tauy tzxo tzyo : ℝ)
+    (hstressx : tzxo = rho0 * nuE * duz)
+    (hstressy : tzyo = rho0 * nuE * dvz)
+    (hcontx : tzxo = taux)
+    (hconty : tzyo = tauy) :
+    rho0 * nuE * duz = taux ∧ rho0 * nuE * dvz = tauy := by
+  constructor <;> linarith

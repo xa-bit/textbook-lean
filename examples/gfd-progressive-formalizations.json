@@ -19777,7 +19777,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hcontx",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.34",
           "equations": [
@@ -19791,7 +19791,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "taux",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.34",
           "equations": [
@@ -19805,7 +19805,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hstressx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.34",
           "equations": [
@@ -19819,7 +19819,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hstressx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.34",
           "equations": [
@@ -19893,18 +19893,24 @@
       "lean": {
         "theoremName": "surface_wind_stress_boundary_4_34",
         "imports": [],
-        "definitionsCode": "def gfd04_eq34 (rho0 nuE uzs tauX vzs tauY : ℝ) : Prop :=\n  rho0 * nuE * uzs = tauX ∧ rho0 * nuE * vzs = tauY",
-        "declarationCode": "theorem surface_wind_stress_boundary_4_34 (rho0 nuE uzs tauX vzs tauY : ℝ) :\n    gfd04_eq34 rho0 nuE uzs tauX vzs tauY ↔\n      rho0 * nuE * uzs = tauX ∧ rho0 * nuE * vzs = tauY := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem surface_wind_stress_boundary_4_34\n    (rho0 nuE duz dvz taux tauy tzxo tzyo : ℝ)\n    (hstressx : tzxo = rho0 * nuE * duz)\n    (hstressy : tzyo = rho0 * nuE * dvz)\n    (hcontx : tzxo = taux)\n    (hconty : tzyo = tauy) :\n    rho0 * nuE * duz = taux ∧ rho0 * nuE * dvz = tauy := by\n  constructor <;> linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "rho0",
           "nuE",
-          "uzs",
-          "tauX",
-          "vzs",
-          "tauY"
+          "duz",
+          "dvz",
+          "taux",
+          "tauy",
+          "tzxo",
+          "tzyo",
+          "hstressx",
+          "hstressy",
+          "hcontx",
+          "hconty"
         ],
         "expectedPatterns": [
           {
@@ -20112,7 +20118,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h_eos",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.37",
           "equations": [
@@ -20126,7 +20132,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h_eos",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.37",
           "equations": [
@@ -20140,7 +20146,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "nuE",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.37",
           "equations": [
@@ -20154,7 +20160,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h_eos",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.37",
           "equations": [
@@ -20211,18 +20217,19 @@
       "lean": {
         "theoremName": "density_temperature_salinity_flux_relation_4_37",
         "imports": [],
-        "definitionsCode": "def gfd04_eq37 (nuE drdz alphaT dTdz betaS dSdz : ℝ) : Prop :=\n  nuE * drdz = -alphaT * nuE * dTdz + betaS * nuE * dSdz",
-        "declarationCode": "theorem density_temperature_salinity_flux_relation_4_37 (nuE drdz alphaT dTdz betaS dSdz : ℝ) :\n    gfd04_eq37 nuE drdz alphaT dTdz betaS dSdz ↔\n      nuE * drdz = -alphaT * nuE * dTdz + betaS * nuE * dSdz := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem density_temperature_salinity_flux_relation_4_37\n    (nuE alpha beta drho dT dS : ℝ)\n    (h_eos : drho = -alpha * dT + beta * dS) :\n    nuE * drho = -alpha * nuE * dT + beta * nuE * dS := by\n  rw [h_eos]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "nuE",
-          "drdz",
-          "alphaT",
-          "dTdz",
-          "betaS",
-          "dSdz"
+          "alpha",
+          "beta",
+          "drho",
+          "dT",
+          "dS",
+          "h_eos"
         ],
         "expectedPatterns": [
           {
