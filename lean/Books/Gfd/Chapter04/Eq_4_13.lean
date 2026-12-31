@@ -19,6 +19,9 @@ set_option autoImplicit false
 def gfd04_eq13 (H L : ℝ) : Prop :=
   0 < H ∧ H < L
 
-theorem shallow_aspect_ratio_4_13 (H L : ℝ) :
-    gfd04_eq13 H L ↔ 0 < H ∧ H < L := by
-  rfl
+theorem shallow_aspect_ratio_4_13
+    (H L : ℝ) (hL : 0 < L) (hH : 0 < H) (hsmall : H / L < 1) :
+    gfd04_eq13 H L := by
+  constructor
+  · exact hH
+  · exact (div_lt_one hL).mp hsmall

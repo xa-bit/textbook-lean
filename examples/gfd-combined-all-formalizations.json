@@ -24185,7 +24185,7 @@
           "explicitInSource": true,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hL",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.13",
           "equations": [
@@ -24199,7 +24199,7 @@
           "explicitInSource": true,
           "kind": "physical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hsmall",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.13",
           "equations": [
@@ -24213,7 +24213,7 @@
           "explicitInSource": true,
           "kind": "source-premise",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hH",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.13",
           "equations": [
@@ -24249,14 +24249,17 @@
       "lean": {
         "theoremName": "shallow_aspect_ratio_4_13",
         "imports": [],
-        "definitionsCode": "def gfd04_eq13 (H L : ℝ) : Prop :=\n  0 < H ∧ H < L",
-        "declarationCode": "theorem shallow_aspect_ratio_4_13 (H L : ℝ) :\n    gfd04_eq13 H L ↔ 0 < H ∧ H < L := by\n  rfl",
+        "definitionsCode": "def gfd04_eq13 (H L : ℝ) : Prop :=\n  0 < H ∧ H < L\n",
+        "declarationCode": "theorem shallow_aspect_ratio_4_13\n    (H L : ℝ) (hL : 0 < L) (hH : 0 < H) (hsmall : H / L < 1) :\n    gfd04_eq13 H L := by\n  constructor\n  · exact hH\n  · exact (div_lt_one hL).mp hsmall",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
           "H",
-          "L"
+          "L",
+          "hL",
+          "hH",
+          "hsmall"
         ],
         "expectedPatterns": [
           {

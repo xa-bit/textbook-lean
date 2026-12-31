@@ -1011,3 +1011,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Imports 4.9 (gfd04_eq9) and takes h9 : ux+vy+wz=0, momentum/continuity scaling bounds hdiv : |ux+vy| ≤ U/L and hwz : |wz| = W/H, plus hH:0<H (and hL:0<L).
 - From h9, wz = −(ux+vy), so |wz| = |ux+vy| ≤ U/L; with |wz| = W/H gives W/H ≤ U/L; multiply by H>0 and rearrange to W ≤ (H/L)U (gfd04_eq14).
 - Kept gfd04_eq14 def; expectedParameters and assumption leanRepresentation updated (hH/hL/h9/hdiv/hwz). run+resume: 360 kernel-verified (compiler emits only an unused-hL linter warning).
+
+
+## 64. 4.13 shallow aspect ratio derived from H/L < 1
+
+- Kept gfd04_eq13 def; theorem takes hL:0<L, hH:0<H and hsmall : H/L < 1.
+- First clause from hH; second from `(div_lt_one hL).mp hsmall`, i.e. H < L. Hence 0 < H ∧ H < L.
+- expectedParameters H,L,hL,hH,hsmall; assumption leanRepresentation hL/hsmall/hH. run+resume: 360 kernel-verified.
