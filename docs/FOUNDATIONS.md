@@ -326,12 +326,20 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.8b) | `second_deriv_y_2_8b` | kernel+语义通过(语义通过) | (2.8b) |
 | (2.9) | `k2_accel_inversion_2_9` | kernel+语义通过(语义通过) | (2.9) |
 
-### 第 3 章(渐进工作区(第 1–6 章),20 个节点)
+### 第 3 章(渐进工作区(第 1–6 章),28 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
 | (3.1) | `mass_conservation_definition_3_1` | kernel-verified(语义:需修改) | (3.1) |
 | (3.10) | `internal_energy_balance_definition_3_10` | kernel+语义通过(语义通过) | (3.10) |
+| (3.11) | `temperature_equation_definition_3_11` | kernel-verified(语义:需修改) | (3.11) |
+| (3.12) | `temperature_equation_definition_3_12` | kernel-verified(语义:需修改) | (3.12) |
+| (3.13) | `potential_temperature_definition_3_13` | kernel-verified(语义:需修改) | (3.13) |
+| (3.14) | `potential_temperature_equation_definition_3_14` | kernel-verified(语义:需修改) | (3.14) |
+| (3.15) | `adiabatic_potential_temperature_definition_3_15` | kernel+语义通过(语义通过) | (3.15) |
+| (3.16) | `salinity_diffusion_definition_3_16` | kernel+语义通过(语义通过) | (3.16) |
+| (3.17) | `moisture_diffusion_definition_3_17` | kernel+语义通过(语义通过) | (3.17) |
+| (3.18) | `density_perturbation_definition_3_18` | kernel-verified(语义:需修改) | (3.18) |
 | (3.19) | `incompressibility_definition_3_19` | kernel-verified(语义:需修改) | (3.19), (3.1) |
 | (3.2) | `x_momentum_definition_3_2` | kernel+语义通过(语义通过) | (3.2) |
 | (3.21) | `x_momentum_primitive_definition_3_21` | kernel+语义通过(语义通过) | (3.21) |
@@ -484,7 +492,7 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (16.2) | `rossby_number_16_2` | kernel+语义通过(语义通过) | (16.2) |
 | (16.3) | `ekman_number_16_3` | kernel+语义通过(语义通过) | (16.3) |
 
-### 第  章(渐进工作区(第 1–6 章),31 个节点)
+### 第  章(渐进工作区(第 1–6 章),33 个节点)
 
 | 公式 | Lean 定理 | 状态 | 使用的前提公式 |
 |---|---|---|---|
@@ -511,6 +519,8 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | () | `rk4_update_first_half_084` | unknown | — |
 | () | `specific_internal_energy_definition_e11` | unknown | — |
 | () | `heat_flux_definition_Q12` | unknown | — |
+| () | `laplacian_definition_013` | unknown | — |
+| () | `work_definition_014` | unknown | — |
 | () | `absolute_velocity_inertial_definition_2` | unknown | — |
 | () | `relative_acceleration_chain_2` | unknown | — |
 | () | `absolute_acceleration_chain_2` | unknown | — |
@@ -628,6 +638,14 @@ $$\tilde{c}_i^{n+1}=\tilde{c}_i^n-\mathrm{C}\left(\tilde{c}_i^n-\tilde{c}_{i-1}^
 | (2.8a) | (2.8a), (2.8a) |
 | (2.8b) | (2.8b), (2.8b) |
 | (3.10) | (3.10) |
+| (3.11) | (3.11) |
+| (3.12) | (3.12) |
+| (3.13) | (3.13) |
+| (3.14) | (3.14) |
+| (3.15) | (3.15) |
+| (3.16) | (3.16) |
+| (3.17) | (3.17) |
+| (3.18) | (3.18) |
 | (3.19) | (3.19) |
 | (3.21) | (3.21) |
 | (3.22) | (3.22) |

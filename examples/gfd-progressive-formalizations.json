@@ -7488,6 +7488,508 @@
       "equationNumber": "3.10"
     },
     {
+      "title": "Thermodynamic temperature equation (3.11)",
+      "summary": "Definitional Lean statement for (3.11): C_v dT/dt = (k_T/ρ)∇²T − p d𝔳/dt = (k_T/ρ)∇²T + (p/ρ²) dρ/dt (both forms as a conjunction).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.11): C_v dT/dt = (k_T/ρ)∇²T − p d𝔳/dt = (k_T/ρ)∇²T + (p/ρ²) dρ/dt (both forms as a conjunction).",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.11)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "temperature_equation_definition_3_11",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq11 (Cv dTdt kT rho lapT p dvdt drho : ℝ) : Prop :=\n  Cv * dTdt = kT / rho * lapT - p * dvdt ∧\n    Cv * dTdt = kT / rho * lapT + p / rho ^ 2 * drho",
+        "declarationCode": "theorem temperature_equation_definition_3_11 (Cv dTdt kT rho lapT p dvdt drho : ℝ) :\n    gfd03_eq11 Cv dTdt kT rho lapT p dvdt drho ↔\n      Cv * dTdt = kT / rho * lapT - p * dvdt ∧\n        Cv * dTdt = kT / rho * lapT + p / rho ^ 2 * drho := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Cv",
+          "dTdt",
+          "kT",
+          "rho",
+          "lapT",
+          "p",
+          "dvdt",
+          "drho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem temperature_equation_definition_3_11",
+            "description": "Thermodynamic temperature equation (3.11)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "d𝔳/dt and dρ/dt are separate scalar parameters; the relation between them (d𝔳/dt = −dρ/dt/ρ²) is not formalized."
+        ]
+      },
+      "equationNumber": "3.11"
+    },
+    {
+      "title": "Thermodynamic equation with velocity divergence (3.12)",
+      "summary": "Definitional Lean statement for (3.12): ρC_v dT/dt + p(∂u/∂x+∂v/∂y+∂w/∂z) = k_T ∇²T.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.12): ρC_v dT/dt + p(∂u/∂x+∂v/∂y+∂w/∂z) = k_T ∇²T.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.12)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "temperature_equation_definition_3_12",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq12 (rho Cv dTdt p ux vy wz kT lapT : ℝ) : Prop :=\n  rho * Cv * dTdt + p * (ux + vy + wz) = kT * lapT",
+        "declarationCode": "theorem temperature_equation_definition_3_12 (rho Cv dTdt p ux vy wz kT lapT : ℝ) :\n    gfd03_eq12 rho Cv dTdt p ux vy wz kT lapT ↔\n      rho * Cv * dTdt + p * (ux + vy + wz) = kT * lapT := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "Cv",
+          "dTdt",
+          "p",
+          "ux",
+          "vy",
+          "wz",
+          "kT",
+          "lapT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem temperature_equation_definition_3_12",
+            "description": "Thermodynamic equation with velocity divergence (3.12)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The velocity derivatives ∂u/∂x, ∂v/∂y, ∂w/∂z are scalar parameters ux, vy, wz."
+        ]
+      },
+      "equationNumber": "3.12"
+    },
+    {
+      "title": "Potential temperature definition (3.13)",
+      "summary": "Definitional Lean statement for (3.13): θ = T(ρ0/ρ)^{R/C_v}.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.13): θ = T(ρ0/ρ)^{R/C_v}.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.13)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "potential_temperature_definition_3_13",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq13 (theta T rho0 rho R Cv : ℝ) : Prop :=\n  theta = T * (rho0 / rho) ^ (R / Cv)",
+        "declarationCode": "theorem potential_temperature_definition_3_13 (theta T rho0 rho R Cv : ℝ) :\n    gfd03_eq13 theta T rho0 rho R Cv ↔ theta = T * (rho0 / rho) ^ (R / Cv) := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "theta",
+          "T",
+          "rho0",
+          "rho",
+          "R",
+          "Cv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem potential_temperature_definition_3_13",
+            "description": "Potential temperature definition (3.13)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The exponent R/C_v is a real power (Mathlib Real.rpow)."
+        ]
+      },
+      "equationNumber": "3.13"
+    },
+    {
+      "title": "Potential temperature equation (3.14)",
+      "summary": "Definitional Lean statement for (3.14), all three displayed forms: C_v dθ/dt = (ρ0/ρ)^{R/C_v}(C_v dT/dt − RT/ρ dρ/dt); C_v dθ/dt = (θ/T)(C_v dT/dt − p/ρ² dρ/dt); ρC_v dθ/dt = k_T(θ/T)∇²T.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.14), all three displayed forms: C_v dθ/dt = (ρ0/ρ)^{R/C_v}(C_v dT/dt − RT/ρ dρ/dt); C_v dθ/dt = (θ/T)(C_v dT/dt − p/ρ² dρ/dt); ρC_v dθ/dt = k_T(θ/T)∇²T.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.14)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "potential_temperature_equation_definition_3_14",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq14 (Cv dthetadt rho0 rho R dTdt T p drho kT theta lapT : ℝ) : Prop :=\n  Cv * dthetadt = (rho0 / rho) ^ (R / Cv) * (Cv * dTdt - R * T / rho * drho) ∧\n    Cv * dthetadt = theta / T * (Cv * dTdt - p / rho ^ 2 * drho) ∧\n      rho * Cv * dthetadt = kT * (theta / T) * lapT",
+        "declarationCode": "theorem potential_temperature_equation_definition_3_14\n    (Cv dthetadt rho0 rho R dTdt T p drho kT theta lapT : ℝ) :\n    gfd03_eq14 Cv dthetadt rho0 rho R dTdt T p drho kT theta lapT ↔\n      Cv * dthetadt = (rho0 / rho) ^ (R / Cv) * (Cv * dTdt - R * T / rho * drho) ∧\n        Cv * dthetadt = theta / T * (Cv * dTdt - p / rho ^ 2 * drho) ∧\n          rho * Cv * dthetadt = kT * (theta / T) * lapT := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Cv",
+          "dthetadt",
+          "rho0",
+          "rho",
+          "R",
+          "dTdt",
+          "T",
+          "p",
+          "drho",
+          "kT",
+          "theta",
+          "lapT"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem potential_temperature_equation_definition_3_14",
+            "description": "Potential temperature equation (3.14)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The three lines are a conjunction of definitional predicates; the derivation between the forms is prose."
+        ]
+      },
+      "equationNumber": "3.14"
+    },
+    {
+      "title": "Adiabatic potential-temperature equation (3.15)",
+      "summary": "Definitional Lean statement for (3.15): dθ/dt = 0 (adiabatic case).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.15): dθ/dt = 0 (adiabatic case).",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.15)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "adiabatic_potential_temperature_definition_3_15",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq15 (dthetadt : ℝ) : Prop := dthetadt = 0",
+        "declarationCode": "theorem adiabatic_potential_temperature_definition_3_15 (dthetadt : ℝ) :\n    gfd03_eq15 dthetadt ↔ dthetadt = 0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dthetadt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem adiabatic_potential_temperature_definition_3_15",
+            "description": "Adiabatic potential-temperature equation (3.15)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Definitional equality dθ/dt=0."
+        ]
+      },
+      "equationNumber": "3.15"
+    },
+    {
+      "title": "Salinity diffusion equation (3.16)",
+      "summary": "Definitional Lean statement for (3.16): dS/dt = κ_S ∇²S.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.16): dS/dt = κ_S ∇²S.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.16)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "salinity_diffusion_definition_3_16",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq16 (dSdt kappaS lapS : ℝ) : Prop := dSdt = kappaS * lapS",
+        "declarationCode": "theorem salinity_diffusion_definition_3_16 (dSdt kappaS lapS : ℝ) :\n    gfd03_eq16 dSdt kappaS lapS ↔ dSdt = kappaS * lapS := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dSdt",
+          "kappaS",
+          "lapS"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem salinity_diffusion_definition_3_16",
+            "description": "Salinity diffusion equation (3.16)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "∇²S is the scalar parameter lapS."
+        ]
+      },
+      "equationNumber": "3.16"
+    },
+    {
+      "title": "Moisture diffusion equation (3.17)",
+      "summary": "Definitional Lean statement for (3.17): dq/dt = κ_q ∇²q.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.17): dq/dt = κ_q ∇²q.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.17)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "moisture_diffusion_definition_3_17",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq17 (dqdt kappaq lapq : ℝ) : Prop := dqdt = kappaq * lapq",
+        "declarationCode": "theorem moisture_diffusion_definition_3_17 (dqdt kappaq lapq : ℝ) :\n    gfd03_eq17 dqdt kappaq lapq ↔ dqdt = kappaq * lapq := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dqdt",
+          "kappaq",
+          "lapq"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem moisture_diffusion_definition_3_17",
+            "description": "Moisture diffusion equation (3.17)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "∇²q is the scalar parameter lapq."
+        ]
+      },
+      "equationNumber": "3.17"
+    },
+    {
+      "title": "Density perturbation and Boussinesq smallness (3.18)",
+      "summary": "Definitional Lean statement for (3.18): ρ = ρ0 + ρ′ with |ρ′| ≪ ρ0, formalized as ρ=ρ0+ρ′ ∧ 0<ε<1 ∧ |ρ′|≤ερ0 with an explicit smallness parameter ε.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "3.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for (3.18): ρ = ρ0 + ρ′ with |ρ′| ≪ ρ0, formalized as ρ=ρ0+ρ′ ∧ 0<ε<1 ∧ |ρ′|≤ερ0 with an explicit smallness parameter ε.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation (3.18)",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "density_perturbation_definition_3_18",
+        "imports": [],
+        "definitionsCode": "def gfd03_eq18 (rho rho0 rhop eps : ℝ) : Prop :=\n  rho = rho0 + rhop ∧ 0 < eps ∧ eps < 1 ∧ |rhop| ≤ eps * rho0",
+        "declarationCode": "theorem density_perturbation_definition_3_18 (rho rho0 rhop eps : ℝ) :\n    gfd03_eq18 rho rho0 rhop eps ↔\n      rho = rho0 + rhop ∧ 0 < eps ∧ eps < 1 ∧ |rhop| ≤ eps * rho0 := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "rho0",
+          "rhop",
+          "eps"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem density_perturbation_definition_3_18",
+            "description": "Density perturbation and Boussinesq smallness (3.18)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The ≪ relation is represented by an explicit smallness parameter ε∈(0,1) with |ρ′|≤ερ0."
+        ]
+      },
+      "equationNumber": "3.18"
+    },
+    {
       "equationNumber": "3.19",
       "title": "Definition of the incompressibility constraint",
       "summary": "Definitional Lean predicate for (3.19): ∂u/∂x+∂v/∂y+∂w/∂z = 0 under the Boussinesq approximation.",
@@ -12253,6 +12755,119 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch03-eq012"
+    },
+    {
+      "title": "Laplacian definition (unnumbered eq013)",
+      "summary": "Definitional Lean statement for the unnumbered Laplacian definition: ∇² = ∂²/∂x² + ∂²/∂y² + ∂²/∂z², with lapT = Txx+Tyy+Tzz.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the unnumbered Laplacian definition: ∇² = ∂²/∂x² + ∂²/∂y² + ∂²/∂z², with lapT = Txx+Tyy+Tzz.",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "laplacian_definition_013",
+        "imports": [],
+        "definitionsCode": "def gfd03_lap013 (lapT Txx Tyy Tzz : ℝ) : Prop := lapT = Txx + Tyy + Tzz",
+        "declarationCode": "theorem laplacian_definition_013 (lapT Txx Tyy Tzz : ℝ) :\n    gfd03_lap013 lapT Txx Tyy Tzz ↔ lapT = Txx + Tyy + Tzz := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lapT",
+          "Txx",
+          "Tyy",
+          "Tzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem laplacian_definition_013",
+            "description": "Laplacian definition (unnumbered eq013)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The second partial derivatives are scalar parameters."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch03-eq013"
+    },
+    {
+      "title": "Work term W = p d𝔳/dt (unnumbered eq014)",
+      "summary": "Definitional Lean statement for the unnumbered work term W = p d𝔳/dt (𝔳 = 1/ρ specific volume).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Definitional Lean statement for the unnumbered work term W = p d𝔳/dt (𝔳 = 1/ρ specific volume).",
+        "steps": [
+          {
+            "previousExpression": "the thermodynamic energy equation and the equations of state",
+            "resultExpression": "the displayed relation",
+            "operation": "Verify the definition in Lean.",
+            "explanation": "Chapter-3 thermodynamics and transport.",
+            "validity": "Kernel-checked in Lean.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "explicit",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "work_definition_014",
+        "imports": [],
+        "definitionsCode": "def gfd03_eqW14 (W p dvdt : ℝ) : Prop := W = p * dvdt",
+        "declarationCode": "theorem work_definition_014 (W p dvdt : ℝ) :\n    gfd03_eqW14 W p dvdt ↔ W = p * dvdt := by\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "p",
+          "dvdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem work_definition_014",
+            "description": "Work term W = p d𝔳/dt (unnumbered eq014)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "d𝔳/dt is a scalar parameter."
+        ]
+      },
+      "equationId": "book_gfd_ce60786f-ch03-eq014"
     }
   ]
 }

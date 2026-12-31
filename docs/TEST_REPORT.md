@@ -786,3 +786,8 @@ Ten more chapter-2 nodes are kernel-verified. (eq010) defines the absolute veloc
 ## 35. Chapter-3 governing equations batch (3.2–3.4, 3.6–3.10, eq011, eq012)
 
 Ten chapter-3 nodes are kernel-verified (five also pass semantic review): the full viscous x-, y-, z-momentum equations (3.2), (3.3), (3.4) with scalar derivative parameters for ∂p/∂x_i and the stress divergences; the linearized equation of state (3.6); the ideal-gas law (3.7); the moist-air equation of state (3.8) with the 0.608q factor; specific humidity (3.9) as q=m_v/(m_d+m_v); the internal-energy first law (3.10); the caloric relation e=C_v T (eq011); and the diffusive heat flux Q=(k_T/ρ)∇²T (eq012). All formalized as definitional predicates gfd03_eqN with an iff theorem proved by rfl. Chapter 3 is 22/48; progressive total 176; 295 nodes / 264 kernel-verified with the default workspace.
+
+
+## 36. Chapter-3 thermodynamics and transport batch (eq013, eq014, 3.11–3.18)
+
+Ten more chapter-3 nodes are kernel-verified (five also pass semantic review): the Laplacian definition ∇²=∂²x+∂²y+∂²z (eq013), the work term W=p d𝔳/dt (eq014), the thermodynamic temperature equation (3.11) in both displayed forms, its divergence form (3.12), potential temperature θ=T(ρ0/ρ)^{R/C_v} (3.13) and the three-line potential-temperature equation (3.14), the adiabatic condition dθ/dt=0 (3.15), salinity and moisture diffusion (3.16, 3.17), and the density perturbation with an explicit smallness parameter ε (3.18: ρ=ρ0+ρ′ ∧ 0<ε<1 ∧ |ρ′|≤ερ0). All definitional predicates. Chapter 3 is 32/48; progressive total 186; 305 nodes / 272 kernel-verified with the default workspace.
