@@ -21269,7 +21269,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "Ttm1",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.44",
           "equations": [
@@ -21283,7 +21283,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.44",
           "equations": [
@@ -21297,7 +21297,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "Ttm",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.44",
           "equations": [
@@ -21311,7 +21311,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.44",
           "equations": [
@@ -21325,7 +21325,7 @@
           "explicitInSource": true,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.44",
           "equations": [
@@ -21399,16 +21399,18 @@
       "lean": {
         "theoremName": "interior_derivative_approximation_4_44",
         "imports": [],
-        "definitionsCode": "def gfd04_eq44 (dTdx Ttm Ttm1 dx : ℝ) : Prop :=\n  dTdx = (Ttm - Ttm1) / dx",
-        "declarationCode": "theorem interior_derivative_approximation_4_44 (dTdx Ttm Ttm1 dx : ℝ) :\n    gfd04_eq44 dTdx Ttm Ttm1 dx ↔\n      dTdx = (Ttm - Ttm1) / dx := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem interior_derivative_approximation_4_44\n    (Ttm Ttm1 dx dTdx : ℝ) (hdx : dx ≠ 0)\n    (h : Ttm1 = Ttm - dx * dTdx) :\n    (Ttm - Ttm1) / dx = dTdx := by\n  rw [h]\n  field_simp [hdx]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "dTdx",
           "Ttm",
           "Ttm1",
-          "dx"
+          "dx",
+          "dTdx",
+          "hdx",
+          "h"
         ],
         "expectedPatterns": [
           {
@@ -21442,7 +21444,7 @@
           "explicitInSource": false,
           "kind": "mathematical",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hp1",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.45",
           "equations": [
@@ -21456,7 +21458,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hdx",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.45",
           "equations": [
@@ -21470,7 +21472,7 @@
           "explicitInSource": true,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.45",
           "equations": [
@@ -21563,18 +21565,29 @@
       "lean": {
         "theoremName": "fourth_order_derivative_stencil_4_45",
         "imports": [],
-        "definitionsCode": "def gfd04_eq45 (dTdx Tip1 Tim1 Tip2 Tim2 dx : ℝ) : Prop :=\n  dTdx = (4 / 3) * ((Tip1 - Tim1) / (2 * dx)) - (1 / 3) * ((Tip2 - Tim2) / (4 * dx))",
-        "declarationCode": "theorem fourth_order_derivative_stencil_4_45 (dTdx Tip1 Tim1 Tip2 Tim2 dx : ℝ) :\n    gfd04_eq45 dTdx Tip1 Tim1 Tip2 Tim2 dx ↔\n      dTdx = (4 / 3) * ((Tip1 - Tim1) / (2 * dx)) - (1 / 3) * ((Tip2 - Tim2) / (4 * dx)) := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem fourth_order_derivative_stencil_4_45\n    (Ti Tip1 Tim1 Tip2 Tim2 dTdx d2 d3 d4 h dx : ℝ)\n    (hp1 : Tip1 = Ti + h * dTdx + h ^ 2 / 2 * d2 + h ^ 3 / 6 * d3 + h ^ 4 / 24 * d4)\n    (hm1 : Tim1 = Ti - h * dTdx + h ^ 2 / 2 * d2 - h ^ 3 / 6 * d3 + h ^ 4 / 24 * d4)\n    (hp2 : Tip2 = Ti + (2 * h) * dTdx + (2 * h) ^ 2 / 2 * d2 + (2 * h) ^ 3 / 6 * d3 + (2 * h) ^ 4 / 24 * d4)\n    (hm2 : Tim2 = Ti - (2 * h) * dTdx + (2 * h) ^ 2 / 2 * d2 - (2 * h) ^ 3 / 6 * d3 + (2 * h) ^ 4 / 24 * d4)\n    (hdx : dx = h) (hh : h ≠ 0) :\n    4 / 3 * ((Tip1 - Tim1) / (2 * dx)) - 1 / 3 * ((Tip2 - Tim2) / (4 * dx)) = dTdx := by\n  subst hdx\n  rw [hp1, hm1, hp2, hm2]\n  field_simp [hh]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "dTdx",
+          "Ti",
           "Tip1",
           "Tim1",
           "Tip2",
           "Tim2",
-          "dx"
+          "dTdx",
+          "d2",
+          "d3",
+          "d4",
+          "h",
+          "dx",
+          "hp1",
+          "hm1",
+          "hp2",
+          "hm2",
+          "hdx",
+          "hh"
         ],
         "expectedPatterns": [
           {

@@ -16,10 +16,16 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq45 (dTdx Tip1 Tim1 Tip2 Tim2 dx : ℝ) : Prop :=
-  dTdx = (4 / 3) * ((Tip1 - Tim1) / (2 * dx)) - (1 / 3) * ((Tip2 - Tim2) / (4 * dx))
 
-theorem fourth_order_derivative_stencil_4_45 (dTdx Tip1 Tim1 Tip2 Tim2 dx : ℝ) :
-    gfd04_eq45 dTdx Tip1 Tim1 Tip2 Tim2 dx ↔
-      dTdx = (4 / 3) * ((Tip1 - Tim1) / (2 * dx)) - (1 / 3) * ((Tip2 - Tim2) / (4 * dx)) := by
-  rfl
+theorem fourth_order_derivative_stencil_4_45
+    (Ti Tip1 Tim1 Tip2 Tim2 dTdx d2 d3 d4 h dx : ℝ)
+    (hp1 : Tip1 = Ti + h * dTdx + h ^ 2 / 2 * d2 + h ^ 3 / 6 * d3 + h ^ 4 / 24 * d4)
+    (hm1 : Tim1 = Ti - h * dTdx + h ^ 2 / 2 * d2 - h ^ 3 / 6 * d3 + h ^ 4 / 24 * d4)
+    (hp2 : Tip2 = Ti + (2 * h) * dTdx + (2 * h) ^ 2 / 2 * d2 + (2 * h) ^ 3 / 6 * d3 + (2 * h) ^ 4 / 24 * d4)
+    (hm2 : Tim2 = Ti - (2 * h) * dTdx + (2 * h) ^ 2 / 2 * d2 - (2 * h) ^ 3 / 6 * d3 + (2 * h) ^ 4 / 24 * d4)
+    (hdx : dx = h) (hh : h ≠ 0) :
+    4 / 3 * ((Tip1 - Tim1) / (2 * dx)) - 1 / 3 * ((Tip2 - Tim2) / (4 * dx)) = dTdx := by
+  subst hdx
+  rw [hp1, hm1, hp2, hm2]
+  field_simp [hh]
+  ring

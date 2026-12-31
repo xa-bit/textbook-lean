@@ -967,3 +967,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.21d: imports 4.9 and reuses the 4.9 theorem as the recapitulated continuity equation (no rfl wrapper); statement `gfd04_eq9 ux vy wz ↔ ux + vy + wz = 0` proved by exact.
 - 4.21e: Flux-form density balance hypothesis `hflux : rdt + (u*rdx + r*ux) + (v*rdy + r*vy) + (w*rdz + r*wz) = ax + ay + az` plus continuity `hcont : ux + vy + wz = 0`; `linear_combination hflux - r * hcont` derives the advective form `rdt + u*rdx + v*rdy + w*rdz = ax + ay + az`.
 - expectedParameters/assumption leanRepresentation updated (hflux, hcont). run+resume: 360 kernel-verified.
+
+
+## 58. Taylor-hypothesis derivations of 4.44 and 4.45 (one-sided and fourth-order derivative stencils)
+
+- 4.44: takes the first-order nodal Taylor relation `h : Ttm1 = Ttm - dx*dTdx` and `hdx : dx≠0`; derives `(Ttm - Ttm1)/dx = dTdx` by rw/field_simp/ring.
+- 4.45: takes symmetric Taylor expansions through fourth order at x_i±h and x_i±2h (hp1/hm1/hp2/hm2) plus dx = h and h≠0; proves the 4/3, −1/3 centered fourth-order stencil equals dTdx by field_simp/ring (odd-derivative terms cancel).
+- Old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated. run+resume: 360 kernel-verified; 4317 server restarted.

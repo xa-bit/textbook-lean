@@ -16,10 +16,11 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq44 (dTdx Ttm Ttm1 dx : ℝ) : Prop :=
-  dTdx = (Ttm - Ttm1) / dx
 
-theorem interior_derivative_approximation_4_44 (dTdx Ttm Ttm1 dx : ℝ) :
-    gfd04_eq44 dTdx Ttm Ttm1 dx ↔
-      dTdx = (Ttm - Ttm1) / dx := by
-  rfl
+theorem interior_derivative_approximation_4_44
+    (Ttm Ttm1 dx dTdx : ℝ) (hdx : dx ≠ 0)
+    (h : Ttm1 = Ttm - dx * dTdx) :
+    (Ttm - Ttm1) / dx = dTdx := by
+  rw [h]
+  field_simp [hdx]
+  ring
