@@ -16,10 +16,8 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd04_Ro (U Omega L : ℝ) : ℝ := U / (Omega * L)
 
-theorem rossby_number_definition_4_24 (U Omega L : ℝ) (hO : Omega ≠ 0) (hL : L ≠ 0) :
-    gfd04_Ro U Omega L = U / (Omega * L) := by
-  have _ := hO
-  have _ := hL
-  rfl
+theorem rossby_number_definition_4_24
+    (U L Omega : ℝ) (hU : U ≠ 0) (hL : L ≠ 0) (hO : Omega ≠ 0) :
+    (U ^ 2 / L) / (Omega * U) = U / (Omega * L) := by
+  field_simp [hU, hL, hO]

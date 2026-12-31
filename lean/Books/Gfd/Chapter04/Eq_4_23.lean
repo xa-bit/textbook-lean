@@ -16,10 +16,8 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-noncomputable def gfd04_RoT (Omega T : ℝ) : ℝ := 1 / (Omega * T)
 
-theorem temporal_rossby_number_definition_4_23 (Omega T : ℝ) (hO : Omega ≠ 0) (hT : T ≠ 0) :
-    gfd04_RoT Omega T = 1 / (Omega * T) := by
-  have _ := hO
-  have _ := hT
-  rfl
+theorem temporal_rossby_number_definition_4_23
+    (U T Omega : ℝ) (hU : U ≠ 0) (hT : T ≠ 0) (hO : Omega ≠ 0) :
+    (U / T) / (Omega * U) = 1 / (Omega * T) := by
+  field_simp [hU, hT, hO]

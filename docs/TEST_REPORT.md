@@ -924,3 +924,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.16: takes `hrho0 : rho0 ≠ 0`, `hL : L ≠ 0` and `h : P/(rho0*L) = Omega*U`; field_simp then linarith gives `P = rho0*Omega*L*U`.
 - 4.20: imports 4.19, takes `hrho0`, `h19 : gfd04_eq19 pz rho g rho0` and `hrho : rho = 0`; uses the 4.19 equivalence, sets rho=0, and derives `0 = -(1/rho0)*pz`.
 - Both old definitional wrappers removed; expectedParameters and assumption leanRepresentation updated. run+resume: 360 kernel-verified.
+
+
+## 52. Dimensionless-number ratios as derivations (4.23, 4.24)
+
+- 4.23: replaced the definitional wrapper with a ratio derivation: with `hU : U ≠ 0`, `hT : T ≠ 0`, `hO : Omega ≠ 0`, `(U/T)/(Omega*U) = 1/(Omega*T)` (field_simp).
+- 4.24: `(U^2/L)/(Omega*U) = U/(Omega*L)` with hU, hL, hO (field_simp).
+- Removed the old gfd04_RoT/gfd04_Ro definitions (only referenced by their own fixtures); expectedParameters and assumption leanRepresentation remapped (nonzero scales -> hU/hT/hO; scale terms -> U/T/Omega etc.). run+resume: 360 kernel-verified.
