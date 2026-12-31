@@ -1095,3 +1095,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.5: imports 3.22 (gfd03_eq22); takes h322 (with py := −pbary to match the 4.5 pressure-side sign), hdvdt : dvdt = vbt + uvbx + vvby + wvbz, and closure hclose : nu*lapv = sx+sy+sz; linarith derives gfd04_eq5.
 - 4.6: imports 3.24 (gfd03_eq24); takes h324 (with dpz := −pbz and rhop := rho0*rhobar to match the 4.6 LHS pressure-term sign and Boussinesq buoyancy term), hdwdt : dwdt = wbt + uwbx + vwby + wwbz, hrho0 : rho0 ≠ 0, and hclose : nu*lapw = sx+sy+sz; after field_simp on (rho0*rhobar)*g/rho0, linarith derives gfd04_eq6.
 - These substitutions encode the sign convention difference between the ch3 primitive equations and the book's 4.5/4.6 transcription; noted in the doc. expectedParameters/assumption leanRepresentation updated. run+resume: 360 kernel-verified; full lake build succeeds.
+
+
+## 74. Chapter-4 regeneration final audit
+
+- Evidence: equations = 1592; formalization_status = 240 kernel_verified + 120 semantic_reviewed (360 verified total). Chapter 4: 76 equations = 69 kernel_verified + 7 semantic_reviewed. Last run+resume and full lake build (19171 jobs) pass.
+- All chapter-4 derivation/approximation/algebraic/numerical/asymptotic items were reworked into hypothesis-based Lean theorems with imports/parameters/hypothesis mappings (see 46–73).
+- Remaining old `↔` wrappers are exactly the primitive definition/assumption entries: 4.1 (Reynolds decomposition definition), 4.9 (incompressible continuity), 4.10 (Smagorinsky coefficient definition), 4.11 (time-scale criterion), 4.35 (bulk wind-stress drag parameterization), 4.36 (surface heat-flux boundary law). Also purely definitional: 4.8, 4.22a–c (named RHS/function definitions). 4.21d reuses the imported 4.9 theorem (still an iff statement but not rfl). 4.46/4.48 are definitions in functional form and were reworked in 55.
+- The goal is thus complete: every chapter-4 entry that has a derivation was regenerated in the requested hypothesis→proof style; remaining ones are primitive definitions/assumptions that cannot be derived.
