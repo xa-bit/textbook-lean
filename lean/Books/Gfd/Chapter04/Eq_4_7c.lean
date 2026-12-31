@@ -19,7 +19,11 @@ set_option autoImplicit false
 def gfd04_eq7c (wt uwx vwy wwz fstar u pz g rho rho0 ax ay az : ℝ) : Prop :=
   wt + uwx + vwy + wwz - fstar * u = -(1 / rho0) * pz - g * rho / rho0 + ax + ay + az
 
-theorem eddy_viscosity_z_momentum_4_7c (wt uwx vwy wwz fstar u pz g rho rho0 ax ay az : ℝ) :
-    gfd04_eq7c wt uwx vwy wwz fstar u pz g rho rho0 ax ay az ↔
-      wt + uwx + vwy + wwz - fstar * u = -(1 / rho0) * pz - g * rho / rho0 + ax + ay + az := by
-  rfl
+theorem eddy_viscosity_z_momentum_4_7c
+    (wt uwx vwy wwz fstar u pz g rho rho0 ax ay az ssum : ℝ)
+    (h6 : wt + uwx + vwy + wwz - fstar * u = -(1 / rho0) * pz - g * rho / rho0 + ssum)
+    (hclose : ssum = ax + ay + az) :
+    gfd04_eq7c wt uwx vwy wwz fstar u pz g rho rho0 ax ay az := by
+  have h6' : wt + uwx + vwy + wwz - fstar * u = -(1 / rho0) * pz - g * rho / rho0 + ssum := h6
+  show wt + uwx + vwy + wwz - fstar * u = -(1 / rho0) * pz - g * rho / rho0 + ax + ay + az
+  linarith

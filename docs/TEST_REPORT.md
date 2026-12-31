@@ -1056,3 +1056,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - linarith [h44, hclose] gives the 4.7a form `ut+uux+vuy+wuz+fstar*w−f*v = −(1/rho0)*px + ax+ay+az`.
 - Kept gfd04_eq7a def; expectedParameters extended (lapu/upupx/upvpy/upwpz/nu/h44/hclose); assumption leanRepresentation remapped.
 - run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).
+
+
+## 69. 4.7b/4.7c eddy-viscosity y/z momentum derived with closure hypotheses
+
+- 4.7b: premises h5 : vt+uvx+vvy+wvz+f*u = −(1/rho0)*py + ssum (averaged y-momentum with pressure on RHS) and hclose : ssum = ax+ay+az; linarith gives the 4.7b form.
+- 4.7c: premises h6 : wt+uwx+vwy+wwz−fstar*u = −(1/rho0)*pz − g*rho/rho0 + ssum and hclose : ssum = ax+ay+az; linarith gives 4.7c.
+- Predicate defs gfd04_eq7b/7c kept in definitionsCode; expectedParameters add ssum/h5/hclose (and h6 for 4.7c); assumption leanRepresentation remapped to h5/h6/hclose.
+- Note: the 4.5/4.6 fixtures as transcribed from the source have the pressure term on the LHS with a minus; the h5/h6 here use the 4.7b/4.7c RHS convention. run+resume: 360 kernel-verified; full lake build succeeds (19171 jobs).

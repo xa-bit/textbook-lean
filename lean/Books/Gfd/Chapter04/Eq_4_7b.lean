@@ -19,7 +19,11 @@ set_option autoImplicit false
 def gfd04_eq7b (vt uvx vvy wvz f u py ax ay az rho0 : ℝ) : Prop :=
   vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + ax + ay + az
 
-theorem eddy_viscosity_y_momentum_4_7b (vt uvx vvy wvz f u py ax ay az rho0 : ℝ) :
-    gfd04_eq7b vt uvx vvy wvz f u py ax ay az rho0 ↔
-      vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + ax + ay + az := by
-  rfl
+theorem eddy_viscosity_y_momentum_4_7b
+    (vt uvx vvy wvz f u py ax ay az rho0 ssum : ℝ)
+    (h5 : vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + ssum)
+    (hclose : ssum = ax + ay + az) :
+    gfd04_eq7b vt uvx vvy wvz f u py ax ay az rho0 := by
+  have h5' : vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + ssum := h5
+  show vt + uvx + vvy + wvz + f * u = -(1 / rho0) * py + ax + ay + az
+  linarith
