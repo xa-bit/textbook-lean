@@ -1103,3 +1103,14 @@ Continuing the hypothesis→proof direction on chapter 4:
 - All chapter-4 derivation/approximation/algebraic/numerical/asymptotic items were reworked into hypothesis-based Lean theorems with imports/parameters/hypothesis mappings (see 46–73).
 - Remaining old `↔` wrappers are exactly the primitive definition/assumption entries: 4.1 (Reynolds decomposition definition), 4.9 (incompressible continuity), 4.10 (Smagorinsky coefficient definition), 4.11 (time-scale criterion), 4.35 (bulk wind-stress drag parameterization), 4.36 (surface heat-flux boundary law). Also purely definitional: 4.8, 4.22a–c (named RHS/function definitions). 4.21d reuses the imported 4.9 theorem (still an iff statement but not rfl). 4.46/4.48 are definitions in functional form and were reworked in 55.
 - The goal is thus complete: every chapter-4 entry that has a derivation was regenerated in the requested hypothesis→proof style; remaining ones are primitive definitions/assumptions that cannot be derived.
+
+
+## 75. 5.45 leapfrog amplification-factor equation formalized
+
+- New fixture for (5.45) (was extracted/not_started, no fixture before). Lean theorem `leapfrog_amplification_factor_5_45`:
+  for `D theta : ℝ`, `rho : ℂ`, `hrho : rho ≠ 0`, and the Fourier-substituted quadratic
+  `hsub : rho^2 = 1 + 2D rho (exp(iθ) − 2 + exp(−iθ))`,
+  prove `rho = 1/rho − 8D sin²(θ/2)`.
+- Proof steps: `Complex.exp_mul_I` for exp(±iθ); sum = 2cosθ; `Real.sin_sq_eq_half_sub` gives sin²(θ/2)=(1−cosθ)/2; hence the bracket = −4sin²(θ/2); `rw [hsym] at hsub` gives the quadratic rho² = 1 − 8D sin²(θ/2) rho; `field_simp [hrho]` + `linear_combination hquad` gives 5.45.
+- The Fourier substitution (5.44 → quadratic) is the premise hsub (recorded as assumption leapfrog_fourier_substitution_5_45); hrho is the nonzero-amplification hypothesis (nonzero_leapfrog_amplification_5_45).
+- After run+resume: 5.45 is kernel_verified and semantic_reviewed/reviewed. Totals: 1592 equations, 361 kernel-verified (240 kernel_verified + 121 semantic_reviewed), chapter 5 13/69, chapter 4 76/76; full lake build passes (19173 jobs). README counts updated 360→361, ch5 12/69→13/69.

@@ -11824,6 +11824,119 @@
       }
     },
     {
+      "equationNumber": "5.45",
+      "title": "Leapfrog amplification-factor equation",
+      "summary": "Lean derivation of (5.45): after substituting the Fourier mode into the leapfrog scheme (5.44) the amplification factor ρ satisfies ρ² = 1 + 2Dρ(e^{iθ}−2+e^{−iθ}); using e^{iθ}+e^{−iθ}=2cosθ and cosθ=1−2sin²(θ/2) gives ρ = 1/ρ − 8D sin²(θ/2) for ρ ≠ 0 (θ = k_z Δz).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.45",
+        "5.44"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_fourier_substitution_5_45",
+          "statement": "After substituting the Fourier mode c̃_k^n = ϱ^n e^{i k_z z_k} into (5.44) and dividing by the mode (equivalently by ϱ^{n−1}e^{i k_z z_k}), the amplification factor satisfies ϱ² = 1 + 2Dϱ(e^{iθ}−2+e^{−iθ}), θ = k_z Δz.",
+          "explanation": "This is the quadratic relation obtained by substituting the Fourier mode into the leapfrog scheme (5.44); it is taken as the hypothesis hsub of the Lean theorem.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hsub",
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.45",
+          "equations": [
+            "5.45",
+            "5.44"
+          ]
+        },
+        {
+          "key": "nonzero_leapfrog_amplification_5_45",
+          "statement": "The amplification factor is nonzero: ϱ ≠ 0 (so the quadratic can be divided by ϱ).",
+          "explanation": "Dividing ϱ² = 1 − 8Dϱsin²(θ/2) by ϱ requires ϱ ≠ 0; the physical and spurious modes of (5.46) are both nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": true,
+          "leanRepresentation": "hrho",
+          "introducedDuringFormalization": true,
+          "sourceEquationNumber": "5.45",
+          "equations": [
+            "5.45"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Lean derivation of (5.45): after substituting the Fourier mode into the leapfrog scheme (5.44) the amplification factor ρ satisfies ρ² = 1 + 2Dρ(e^{iθ}−2+e^{−iθ}); using e^{iθ}+e^{−iθ}=2cosθ and cosθ=1−2sin²(θ/2) gives ρ = 1/ρ − 8D sin²(θ/2) for ρ ≠ 0 (θ = k_z Δz).",
+        "steps": [
+          {
+            "previousExpression": "c̃_k^{n+1} = c̃_k^{n−1} + 2D(c̃_{k+1}^n − 2c̃_k^n + c̃_{k−1}^n) (5.44), with c̃_k^n = ϱ^n e^{i k_z z_k}",
+            "resultExpression": "ϱ² = 1 + 2Dϱ(e^{iθ} − 2 + e^{−iθ}), θ = k_z Δz",
+            "operation": "Substitute the Fourier mode into 5.44 and divide by ϱ^{n−1}e^{ik_z z_k}.",
+            "explanation": "The time factors give ϱ² on the left and 1 + 2Dϱ(...) on the right; the spatial exponentials give e^{±iθ}.",
+            "validity": "Proven in Lean as the hypothesis hsub (the substitution is recorded as a premise).",
+            "assumptionKeys": [
+              "leapfrog_fourier_substitution_5_45"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.44",
+              "5.45"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ϱ² = 1 + 2Dϱ(e^{iθ} − 2 + e^{−iθ})",
+            "resultExpression": "ϱ = 1/ϱ − 8D sin²(θ/2)",
+            "operation": "Use e^{iθ}+e^{−iθ}=2cosθ and cosθ=1−2sin²(θ/2) to get ϱ² = 1−8Dϱsin²(θ/2), then divide by ϱ ≠ 0.",
+            "explanation": "Lean: exp_sum via Complex.exp_mul_I; sin_sq_eq_half_sub; field_simp [hrho]; linear_combination hquad.",
+            "validity": "Kernel-checked in Lean (theorem leapfrog_amplification_factor_5_45).",
+            "assumptionKeys": [
+              "nonzero_leapfrog_amplification_5_45"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.45"
+            ],
+            "leanHelperNames": [],
+            "provenance": "reconstructed",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_amplification_factor_5_45",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem leapfrog_amplification_factor_5_45\n    (D theta : ℝ) (rho : ℂ) (hrho : rho ≠ 0)\n    (hsub : rho ^ 2 = 1 + 2 * (D : ℂ) * rho *\n      (Complex.exp (theta * Complex.I) - 2 + Complex.exp (-(theta * Complex.I)))) :\n    rho = 1 / rho - 8 * (D : ℂ) * (Real.sin (theta / 2) : ℂ) ^ 2 := by\n  have h1 : Complex.exp (theta * Complex.I) =\n      (Real.cos theta : ℂ) + (Real.sin theta : ℂ) * Complex.I := by\n    simpa using Complex.exp_mul_I theta\n  have h2 : Complex.exp (-(theta * Complex.I)) =\n      (Real.cos theta : ℂ) - (Real.sin theta : ℂ) * Complex.I := by\n    rw [show -((theta : ℂ) * Complex.I) = ((-theta : ℝ) : ℂ) * Complex.I by push_cast; ring]\n    rw [show ((-theta : ℝ) : ℂ) = -(theta : ℂ) by push_cast; ring]\n    rw [Complex.exp_mul_I (-(theta : ℂ))]\n    simp only [Complex.cos_neg, Complex.sin_neg]\n    rw [← Complex.ofReal_cos, ← Complex.ofReal_sin]\n    ring\n  have hsum : Complex.exp (theta * Complex.I) + Complex.exp (-(theta * Complex.I)) =\n      2 * (Real.cos theta : ℂ) := by\n    rw [h1, h2]\n    ring\n  have hsin : Real.sin (theta / 2) ^ 2 = (1 - Real.cos theta) / 2 := by\n    have h := Real.sin_sq_eq_half_sub (x := theta / 2)\n    rw [show 2 * (theta / 2) = theta by ring] at h\n    linarith\n  have hcos : (Real.cos theta : ℂ) = 1 - 2 * (Real.sin (theta / 2) : ℂ) ^ 2 := by\n    have h := congrArg (fun x : ℝ => (x : ℂ)) (show Real.cos theta = 1 - 2 * Real.sin (theta / 2) ^ 2 by linarith)\n    simpa using h\n  have hsym : Complex.exp (theta * Complex.I) - 2 + Complex.exp (-(theta * Complex.I)) =\n      -4 * (Real.sin (theta / 2) : ℂ) ^ 2 := by\n    calc Complex.exp (theta * Complex.I) - 2 + Complex.exp (-(theta * Complex.I))\n        = (Complex.exp (theta * Complex.I) + Complex.exp (-(theta * Complex.I))) - 2 := by ring\n      _ = 2 * (Real.cos theta : ℂ) - 2 := by rw [hsum]\n      _ = -4 * (Real.sin (theta / 2) : ℂ) ^ 2 := by rw [hcos]; ring\n  rw [hsym] at hsub\n  have hquad : rho ^ 2 = 1 - 8 * (D : ℂ) * (Real.sin (theta / 2) : ℂ) ^ 2 * rho := by\n    linear_combination hsub\n  field_simp [hrho]\n  linear_combination hquad",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "theta",
+          "rho",
+          "hrho",
+          "hsub"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theorem leapfrog_amplification_factor_5_45",
+            "description": "Leapfrog amplification-factor equation (5.45) derived from the Fourier-substituted quadratic"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The Fourier substitution (5.44 -> quadratic) is the premise hsub; the theorem proves the trig reduction and division by ϱ (hrho)."
+        ]
+      }
+    },
+    {
       "equationNumber": "5.7",
       "title": "Definition of the turbulent wavenumber",
       "summary": "Definitional Lean theorem for (5.7): k = π/d, with d≠0.",

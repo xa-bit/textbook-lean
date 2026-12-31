@@ -263,6 +263,7 @@ import Books.Gfd.Chapter05.Eq_5_34
 import Books.Gfd.Chapter05.Eq_5_35
 import Books.Gfd.Chapter05.Eq_5_36
 import Books.Gfd.Chapter05.Eq_5_42
+import Books.Gfd.Chapter05.Eq_5_45
 import Books.Gfd.Chapter05.Eq_5_7
 import Books.Gfd.Chapter06.Eq_6_10
 import Books.Gfd.Chapter06.Eq_6_11
