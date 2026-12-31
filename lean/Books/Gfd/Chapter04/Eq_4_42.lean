@@ -16,10 +16,12 @@ Mathematical review is separate from Lean kernel acceptance.
 
 set_option autoImplicit false
 
-def gfd04_eq42 (ub Tt1 Tt2 kappaT dx qb : ℝ) : Prop :=
-  ub * (Tt1 + Tt2) / 2 - kappaT * (Tt2 - Tt1) / dx = qb
 
-theorem boundary_heat_flux_balance_4_42 (ub Tt1 Tt2 kappaT dx qb : ℝ) :
-    gfd04_eq42 ub Tt1 Tt2 kappaT dx qb ↔
-      ub * (Tt1 + Tt2) / 2 - kappaT * (Tt2 - Tt1) / dx = qb := by
-  rfl
+theorem boundary_heat_flux_balance_4_42
+    (ub Tt1 Tt2 kappaT dx qb Tb dTdx : ℝ)
+    (hflux : qb = ub * Tb - kappaT * dTdx)
+    (h41 : Tb = (Tt1 + Tt2) / 2)
+    (h39 : dTdx = (Tt2 - Tt1) / dx) :
+    ub * (Tt1 + Tt2) / 2 - kappaT * (Tt2 - Tt1) / dx = qb := by
+  rw [hflux, h41, h39]
+  ring

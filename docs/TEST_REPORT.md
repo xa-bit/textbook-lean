@@ -903,3 +903,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 4.40: theorem now takes the 4.39 expansion `h39 : (Tt2 - Tt1)/dx = dTdx + (dx^2/24)*d3Tdx3`, the second-order truncation `htrunc : (dx^2/24)*d3Tdx3 = 0`, the flux condition `hflux : -kappaT*dTdx = qb`, and `hdx : dx≠0`, `hk : kappaT≠0`; derives `Tt1 = Tt2 + dx*qb/kappaT`.
 - 4.43: theorem takes the 4.42 total-flux equation as `h42`, plus `hkb : kb = kT` (the boundary diffusivity identification), `hdx`, `hden : 2*kT + ub*dx ≠ 0`; proves `Tt1 = (2*qb*dx + (2*kb - ub*dx)*Tt2)/(2*kT + ub*dx)` by field_simp/linarith (renamed back to the configured theoremName `solved_boundary_node_temperature_4_43` after a first compile failure said the fixture did not declare it).
 - Both old definitional `↔` wrappers removed; expectedParameters and assumption leanRepresentation updated (hflux/htrunc/hk/hdx/hden/hkb). run+resume: 360 kernel-verified again; docs, build 19171 jobs.
+
+
+## 49. Hypothesis-based 4.33 and 4.42
+
+- 4.33: imports 4.32; takes `p : ℝ → ℝ`, hydrostatic profile `hhydro : ∀ z, p z = p 0 - rho0*g*z` and `hsurf : gfd04_eq32 patm (p eta)`; extracts patm = p eta from the 4.32 predicate and linarith derives `p 0 = patm + rho0*g*eta`.
+- 4.42: takes continuous flux `hflux : qb = ub*Tb - kappaT*dTdx`, the 4.41 boundary value replacement `h41 : Tb = (Tt1+Tt2)/2`, and the 4.39 centered derivative `h39 : dTdx = (Tt2-Tt1)/dx`; rewrites and ring gives `ub*(Tt1+Tt2)/2 - kappaT*(Tt2-Tt1)/dx = qb`.
+- Old `gfd04_eq33`/`gfd04_eq42` definitional wrappers removed; expectedParameters and assumption leanRepresentation updated (hhydro/hsurf/hflux/h41/h39). run+resume: 360 kernel-verified, ch4 76/76. lake build unaffected.

@@ -27248,7 +27248,7 @@
           "explicitInSource": false,
           "kind": "definitional",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hhydro",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.33",
           "equations": [
@@ -27262,7 +27262,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hhydro",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.33",
           "equations": [
@@ -27276,7 +27276,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hsurf",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.33",
           "equations": [
@@ -27348,18 +27348,22 @@
       },
       "lean": {
         "theoremName": "sea_surface_pressure_elevation_4_33",
-        "imports": [],
-        "definitionsCode": "def gfd04_eq33 (psea0 patm rho0 g eta : ℝ) : Prop :=\n  psea0 = patm + rho0 * g * eta",
-        "declarationCode": "theorem sea_surface_pressure_elevation_4_33 (psea0 patm rho0 g eta : ℝ) :\n    gfd04_eq33 psea0 patm rho0 g eta ↔\n      psea0 = patm + rho0 * g * eta := by\n  rfl",
+        "imports": [
+          "4.32"
+        ],
+        "definitionsCode": "",
+        "declarationCode": "theorem sea_surface_pressure_elevation_4_33\n    (p : ℝ → ℝ) (patm rho0 g eta : ℝ)\n    (hhydro : ∀ z : ℝ, p z = p 0 - rho0 * g * z)\n    (hsurf : gfd04_eq32 patm (p eta)) :\n    p 0 = patm + rho0 * g * eta := by\n  have hs : patm = p eta := (air_sea_pressure_continuity_4_32 patm (p eta)).mp hsurf\n  have he := hhydro eta\n  linarith",
         "additionalAssumptionKeys": []
       },
       "semantic": {
         "expectedParameters": [
-          "psea0",
+          "p",
           "patm",
           "rho0",
           "g",
-          "eta"
+          "eta",
+          "hhydro",
+          "hsurf"
         ],
         "expectedPatterns": [
           {
@@ -28524,7 +28528,7 @@
           "explicitInSource": true,
           "kind": "source-premise",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "hflux",
           "introducedDuringFormalization": false,
           "sourceEquationNumber": "4.42",
           "equations": [
@@ -28538,7 +28542,7 @@
           "explicitInSource": false,
           "kind": "discretization",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h39",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.42",
           "equations": [
@@ -28552,7 +28556,7 @@
           "explicitInSource": false,
           "kind": "approximation",
           "necessaryForTheorem": true,
-          "leanRepresentation": null,
+          "leanRepresentation": "h41",
           "introducedDuringFormalization": true,
           "sourceEquationNumber": "4.42",
           "equations": [
@@ -28613,8 +28617,8 @@
       "lean": {
         "theoremName": "boundary_heat_flux_balance_4_42",
         "imports": [],
-        "definitionsCode": "def gfd04_eq42 (ub Tt1 Tt2 kappaT dx qb : ℝ) : Prop :=\n  ub * (Tt1 + Tt2) / 2 - kappaT * (Tt2 - Tt1) / dx = qb",
-        "declarationCode": "theorem boundary_heat_flux_balance_4_42 (ub Tt1 Tt2 kappaT dx qb : ℝ) :\n    gfd04_eq42 ub Tt1 Tt2 kappaT dx qb ↔\n      ub * (Tt1 + Tt2) / 2 - kappaT * (Tt2 - Tt1) / dx = qb := by\n  rfl",
+        "definitionsCode": "",
+        "declarationCode": "theorem boundary_heat_flux_balance_4_42\n    (ub Tt1 Tt2 kappaT dx qb Tb dTdx : ℝ)\n    (hflux : qb = ub * Tb - kappaT * dTdx)\n    (h41 : Tb = (Tt1 + Tt2) / 2)\n    (h39 : dTdx = (Tt2 - Tt1) / dx) :\n    ub * (Tt1 + Tt2) / 2 - kappaT * (Tt2 - Tt1) / dx = qb := by\n  rw [hflux, h41, h39]\n  ring",
         "additionalAssumptionKeys": []
       },
       "semantic": {
@@ -28624,7 +28628,12 @@
           "Tt2",
           "kappaT",
           "dx",
-          "qb"
+          "qb",
+          "Tb",
+          "dTdx",
+          "hflux",
+          "h41",
+          "h39"
         ],
         "expectedPatterns": [
           {
