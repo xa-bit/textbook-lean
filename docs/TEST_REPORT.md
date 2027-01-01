@@ -1176,3 +1176,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - 7 chapter-6 equations have Lean fixtures and were updated via the fixture path; the other 85 got derivation-only records via scripts/gfd-derivation-insert.py after run (run wipes all derivations). After resume+reinsert: derivations 502 total; ch6 92 (7 curated_fixture + 85 model_generated); ch5 remains 69 (56 derivation-only reinserted).
 - Unnumbered examples: eq004,eq005 ← 6.2; eq018 ← 6.14; eq043 ← 6.38; eq064 ← 6.57; eq069 ← 6.61; eq075 ← 6.57,6.63a,6.63b; eq078 ← 6.57,6.63a,6.63b,6.65; eq089 ← 6.71; eq086 ← 6.68a,6.57,6.62a; eq091 ← 6.68b,6.73,6.62b; eq008 and eq053 derived_from_assumptions (no source equation).
 - run+resume: 361 verified total (252 kernel_verified + 109 semantic_reviewed); chapter 6 7/92 verified. Chapter-6 semantic: 4 reviewed / 3 changes_requested / 85 not_started.
+
+
+## 83. Relationship enrichment: chapter 7 (104 equations incl. 29 unnumbered)
+
+- All 104 chapter-7 targets (75 numbered + 29 unnumbered) produced ok proposals on the first pass (examples/gfd-ch7-derivation-proposals.json). Classification: 70 derived_from_assumptions_and_equations, 21 derived_from_equations, 9 genuinely_primitive, 4 derived_from_assumptions.
+- Chapter 7 has no Lean formalization fixtures, so no run was needed (run would wipe derivations). All 104 were inserted with scripts/gfd-derivation-insert.py as derivation-only records; derivations 502→606. Equations stay formalization_status=extracted (chapter-7 verified remains 0/104).
+- Unnumbered examples: eq006 ← 7.2,7.4; eq017 ← 7.5; eq020 ← 7.15; eq044 ← 7.17; eq045 ← 4.16,7.18,7.17 (verified through /api/equations/book_gfd_ce60786f-ch07-eq045, 4 sources incl. self, 5 steps); eq049 ← 7.13a,7.20c; eq053 ← 7.36a,7.36b,7.35,7.37; eq065 ← 7.35,7.36a,7.36b; eq072 ← 7.46,7.47,7.48; eq076 ← 7.51,5.56,7.52; eq077 ← 7.51,5.56; eq087,eq088 ← 7.56,7.57,7.58; eq097 ← 7.56,7.66; eq099 ← 7.63,7.65; eq102 ← 7.66; eq031,eq101 genuinely_primitive.
+- State after insertion: derivations 606; 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged; chapter-7 semantic not_started (no formalization).
+- Reminder: the next run wipes derivations; reinsert ch5 (56), ch6 (85) and ch7 (104) derivation-only records after it.
