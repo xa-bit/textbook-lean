@@ -72622,6 +72622,3180 @@
         "fidelityGaps": []
       },
       "equationNumber": "7.54"
+    },
+    {
+      "title": "Conjugate-gradient quadratic objective",
+      "summary": "The discrete Poisson equation (7.51) produces the linear system A x = b; when A is symmetric and positive definite, the quadratic potential J = (1/2)x^T A x - x^T b, normalized with zero constant, has gradient A x - b and therefore gives an equivalent minimization problem for the solution.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.55",
+        "7.51"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "A_symmetric_positive_definite_7_55",
+          "statement": "A = A^T and x^T A x > 0 for every nonzero real x.",
+          "explanation": "Symmetry makes the gradient of (1/2)x^T A x equal to A x; positive definiteness makes J strictly convex so that its stationary point is the unique minimizer.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.55",
+          "equations": [
+            "7.51"
+          ]
+        },
+        {
+          "key": "real_unknown_vector_and_rhs_7_55",
+          "statement": "x and b are real column vectors and A is a real square matrix.",
+          "explanation": "These are needed for the transpose expressions to be real scalars and for ordinary differentiation with respect to x.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.55",
+          "equations": [
+            "7.51"
+          ]
+        },
+        {
+          "key": "zero_additive_constant_7_55",
+          "statement": "The quadratic potential is normalized so that its arbitrary additive constant is zero.",
+          "explanation": "A scalar potential whose gradient is A x - b is defined only up to an additive constant; the displayed form of J fixes that constant to zero.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.55",
+          "equations": [
+            "7.51"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The discrete Poisson equation (7.51) produces the linear system A x = b; when A is symmetric and positive definite, the quadratic potential J = (1/2)x^T A x - x^T b, normalized with zero constant, has gradient A x - b and therefore gives an equivalent minimization problem for the solution.",
+        "steps": [
+          {
+            "previousExpression": "discrete Poisson equation (7.51)",
+            "resultExpression": "A x = b",
+            "operation": "Assemble the finite-difference stencil coefficients of (7.51) into the matrix A and the discretized source term into b.",
+            "explanation": "The text explicitly identifies (7.51) as the discrete equation and writes the resulting linear system as A x = b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_unknown_vector_and_rhs_7_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A x - b",
+            "resultExpression": "J = (1/2) x^T A x - x^T b",
+            "operation": "Construct a scalar potential whose x-gradient is A x - b: antidifferentiate A x using A = A^T to obtain (1/2)x^T A x, antidifferentiate -b to obtain -x^T b, and choose the integration constant to be zero.",
+            "explanation": "Symmetry gives grad_x[(1/2)x^T A x] = A x, while grad_x[-x^T b] = -b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_symmetric_positive_definite_7_55",
+              "real_unknown_vector_and_rhs_7_55",
+              "zero_additive_constant_7_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "J = (1/2) x^T A x - x^T b",
+            "resultExpression": "grad_x J = A x - b",
+            "operation": "Differentiate the scalar quadratic form with respect to x.",
+            "explanation": "Thus stationarity of J is exactly A x = b; positive definiteness makes this stationary point the unique minimum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_symmetric_positive_definite_7_55",
+              "real_unknown_vector_and_rhs_7_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The symmetry and positive definiteness of the matrix arising from (7.51) are asserted with a reference to Numerical Exercise 7-10; the proof is not included in the supplied context.",
+          "The additive constant of J is not discussed in the text and is implicitly set to zero to match the displayed equation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "cg_objective_7_55",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq55 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x b : Fin n → ℝ) (J : ℝ) : Prop :=\n  J = (1 / 2) * dotProduct x (A.mulVec x) - dotProduct x b",
+        "declarationCode": "theorem cg_objective_7_55 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x b : Fin n → ℝ) (J : ℝ) :\n    gfd07_eq55 A x b J ↔\n      J = (1 / 2) * dotProduct x (A.mulVec x) - dotProduct x b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "x",
+          "b",
+          "J"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_objective_7_55",
+            "description": "Conjugate-gradient quadratic objective"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.55"
+    },
+    {
+      "title": "Gradient of the quadratic objective",
+      "summary": "Differentiating the quadratic objective (7.55) with respect to x and using the stated symmetry of A yields (7.56).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.56",
+        "7.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "A_symmetric_7_56",
+          "statement": "\\mathbf{A} = \\mathbf{A}^{\\mathsf{T}}",
+          "explanation": "Symmetry collapses the general quadratic-form gradient (1/2)(A + A^T)x to Ax.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.56",
+          "equations": [
+            "7.55"
+          ]
+        },
+        {
+          "key": "A_and_b_independent_of_x_7_56",
+          "statement": "A and b are fixed with respect to differentiation by x",
+          "explanation": "The gradient is taken with respect to the unknown array x while A and b are the fixed matrix and right-hand side in Ax = b.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.56",
+          "equations": [
+            "7.55"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the quadratic objective (7.55) with respect to x and using the stated symmetry of A yields (7.56).",
+        "steps": [
+          {
+            "previousExpression": "J = \\frac{1}{2}\\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{x} - \\mathbf{x}^{\\mathsf{T}}\\mathbf{b}",
+            "resultExpression": "\\nabla_x J = \\frac{1}{2}(\\mathbf{A}+\\mathbf{A}^{\\mathsf{T}})\\mathbf{x} - \\mathbf{b}",
+            "operation": "Apply the matrix-calculus derivatives \\nabla_x(\\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}) = (\\mathbf{A}+\\mathbf{A}^{\\mathsf{T}})\\mathbf{x} and \\nabla_x(\\mathbf{x}^{\\mathsf{T}}\\mathbf{b})=\\mathbf{b}, holding A and b fixed",
+            "explanation": "The product rule for the quadratic term produces (A + A^T)x, and the linear term produces b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_and_b_independent_of_x_7_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nabla_x J = \\frac{1}{2}(\\mathbf{A}+\\mathbf{A}^{\\mathsf{T}})\\mathbf{x} - \\mathbf{b}",
+            "resultExpression": "\\nabla_x J = \\mathbf{A}\\mathbf{x} - \\mathbf{b}",
+            "operation": "Replace A^T by A",
+            "explanation": "Because A is symmetric, (1/2)(A + A^T) = A.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_symmetric_7_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_gradient_7_56",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq56 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x b gradJ : Fin n → ℝ) : Prop :=\n  gradJ = A.mulVec x - b",
+        "declarationCode": "theorem cg_gradient_7_56 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x b gradJ : Fin n → ℝ) :\n    gfd07_eq56 A x b gradJ ↔ gradJ = A.mulVec x - b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "x",
+          "b",
+          "gradJ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_gradient_7_56",
+            "description": "Gradient of the quadratic objective"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.56"
+    },
+    {
+      "title": "Steepest-descent step",
+      "summary": "Evaluating the gradient formula (7.56) at x_0 gives the residual r, and choosing a scalar step along the steepest-descent direction -grad J(x_0) yields x = x_0 - alpha r.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.57",
+        "7.56"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "steepest_descent_direction_7_57",
+          "statement": "The update moves from x_0 along the direction of fastest decrease of J, namely minus the gradient.",
+          "explanation": "Provides the search direction -grad J(x_0) = -r used in the update formula.",
+          "explicitInSource": true,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.57",
+          "equations": [
+            "7.56"
+          ]
+        },
+        {
+          "key": "scalar_step_parameter_7_57",
+          "statement": "The update uses a scalar step-size parameter alpha multiplying the search direction.",
+          "explanation": "Introduces alpha as the scalar coefficient of the negative-gradient step.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.57",
+          "equations": [
+            "7.56"
+          ]
+        },
+        {
+          "key": "residual_definition_7_57",
+          "statement": "r = A x_0 - b",
+          "explanation": "Identifies the residual with the gradient evaluated at the starting point x_0.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.57",
+          "equations": [
+            "7.56"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating the gradient formula (7.56) at x_0 gives the residual r, and choosing a scalar step along the steepest-descent direction -grad J(x_0) yields x = x_0 - alpha r.",
+        "steps": [
+          {
+            "previousExpression": "\\nabla_x J = \\mathbf{A}\\mathbf{x} - \\mathbf{b}, \\quad \\mathbf{r} = \\mathbf{A}\\mathbf{x}_0 - \\mathbf{b}",
+            "resultExpression": "\\nabla_x J(\\mathbf{x}_0) = \\mathbf{r}",
+            "operation": "evaluate the gradient at x_0 and substitute the residual definition",
+            "explanation": "The gradient at the starting iterate is precisely the stated residual.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_definition_7_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{d} = -\\nabla_x J(\\mathbf{x}_0)",
+            "resultExpression": "\\mathbf{d} = -\\mathbf{r}",
+            "operation": "take the direction of steepest decrease as the negative gradient",
+            "explanation": "Steepest descent follows the direction in which J decreases fastest.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "steepest_descent_direction_7_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{x} = \\mathbf{x}_0 + \\alpha\\,\\mathbf{d}",
+            "resultExpression": "\\mathbf{x} = \\mathbf{x}_0 - \\alpha \\mathbf{r}",
+            "operation": "substitute d = -r and scale by the scalar step alpha",
+            "explanation": "This gives the stated steepest-descent update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "scalar_step_parameter_7_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "steepest_descent_step_7_57",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq57 {n : ℕ} (x x0 r : Fin n → ℝ) (alpha : ℝ) : Prop :=\n  x = x0 - alpha • r",
+        "declarationCode": "theorem steepest_descent_step_7_57 (n : ℕ) (x x0 r : Fin n → ℝ) (alpha : ℝ) :\n    gfd07_eq57 x x0 r alpha ↔ x = x0 - alpha • r :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "x",
+          "x0",
+          "r",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "steepest_descent_step_7_57",
+            "description": "Steepest-descent step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.57"
+    },
+    {
+      "title": "Optimal step length",
+      "summary": "Restricting J to x=x0-alpha r, differentiating using grad J=Ax-b, setting the derivative to zero, and dividing by r^T A r > 0 yields alpha=(r^T r)/(r^T A r).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.58",
+        "7.55",
+        "7.56",
+        "7.57"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "alpha_minimizes_J_7_58",
+          "statement": "The scalar alpha is chosen to minimize J(x0-alpha r).",
+          "explanation": "This supplies the condition that the derivative with respect to alpha vanishes (and positivity makes it a minimum).",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.58",
+          "equations": [
+            "7.55",
+            "7.56",
+            "7.57"
+          ]
+        },
+        {
+          "key": "residual_definition_7_58",
+          "statement": "At the current iterate x0, r = A x0 - b.",
+          "explanation": "This identifies the vector r used in both the descent direction and the numerator and denominator of alpha.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.58",
+          "equations": [
+            "7.55",
+            "7.56",
+            "7.57"
+          ]
+        },
+        {
+          "key": "A_positive_definite_7_58",
+          "statement": "A is positive definite.",
+          "explanation": "It guarantees r^T A r > 0 for r != 0, so the stationary point is a minimum and the denominator can be divided by.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.58",
+          "equations": [
+            "7.55",
+            "7.56",
+            "7.57"
+          ]
+        },
+        {
+          "key": "residual_nonzero_7_58",
+          "statement": "r != 0 while the iteration is continued.",
+          "explanation": "This ensures that the numerator r^T r and, with positive definiteness, the denominator r^T A r are nonzero.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.58",
+          "equations": [
+            "7.55",
+            "7.56",
+            "7.57"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Restricting J to x=x0-alpha r, differentiating using grad J=Ax-b, setting the derivative to zero, and dividing by r^T A r > 0 yields alpha=(r^T r)/(r^T A r).",
+        "steps": [
+          {
+            "previousExpression": "J(x)=x^T A x/2 - x^T b and x=x0-alpha r",
+            "resultExpression": "f(alpha)=J(x0-alpha r)",
+            "operation": "Substitute the descent-line expression for x into J",
+            "explanation": "The minimization over x along the chosen direction becomes a one-variable minimization over alpha as in 7.55 and 7.57.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.56",
+              "7.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f(alpha)=J(x0-alpha r)",
+            "resultExpression": "df/dalpha = -r^T (A(x0-alpha r)-b)",
+            "operation": "Apply the chain rule using grad J(x)=Ax-b",
+            "explanation": "Equation 7.56 gives the gradient, and differentiating x0-alpha r with respect to alpha gives -r.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.56",
+              "7.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "df/dalpha = -r^T (A(x0-alpha r)-b)",
+            "resultExpression": "df/dalpha = -r^T r + alpha r^T A r",
+            "operation": "Substitute A x0-b=r and rearrange",
+            "explanation": "The current residual is r=A x0-b, so the linear term becomes -r^T r.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_definition_7_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.56",
+              "7.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-r^T r + alpha r^T A r = 0",
+            "resultExpression": "alpha r^T A r = r^T r",
+            "operation": "Set the derivative to zero",
+            "explanation": "A minimizer of the quadratic function in alpha is a stationary point.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alpha_minimizes_J_7_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.56",
+              "7.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "alpha r^T A r = r^T r",
+            "resultExpression": "alpha = (r^T r)/(r^T A r)",
+            "operation": "Divide by r^T A r and use its positivity",
+            "explanation": "For nonzero r, positive definiteness of A gives r^T A r>0, so division is valid and the stationary point is a minimum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_positive_definite_7_58",
+              "residual_nonzero_7_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.56",
+              "7.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "optimal_step_length_7_58",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq58 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r : Fin n → ℝ) (alpha : ℝ) : Prop :=\n  alpha = dotProduct r r / dotProduct r (A.mulVec r)",
+        "declarationCode": "theorem optimal_step_length_7_58 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r : Fin n → ℝ) (alpha : ℝ) :\n    gfd07_eq58 A r alpha ↔ alpha = dotProduct r r / dotProduct r (A.mulVec r) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "r",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "optimal_step_length_7_58",
+            "description": "Optimal step length"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.58"
+    },
+    {
+      "title": "Residual definition",
+      "summary": "The residual equation is obtained by evaluating the gradient relation 7.56, Ax - b, at the current iterate x^(k).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.56"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "current_estimate_iteration_k_eq086",
+          "statement": "x^(k) denotes the current estimate at iteration k.",
+          "explanation": "The iteration index k identifies the current estimate at which the residual/gradient is evaluated.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The residual equation is obtained by evaluating the gradient relation 7.56, Ax - b, at the current iterate x^(k).",
+        "steps": [
+          {
+            "previousExpression": "\\nabla_x J = \\mathbf{A}\\mathbf{x}-\\mathbf{b}",
+            "resultExpression": "\\mathbf{r} = \\mathbf{A}\\mathbf{x}^{(k)}-\\mathbf{b}",
+            "operation": "substitute the current iterative estimate x = x^(k)",
+            "explanation": "At each iteration the newly computed residual is the gradient evaluated at the updated estimate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "current_estimate_iteration_k_eq086"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "residual_definition_086",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq086 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x b r : Fin n → ℝ) : Prop :=\n  r = A.mulVec x - b",
+        "declarationCode": "theorem residual_definition_086 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x b r : Fin n → ℝ) :\n    gfd07_eq086 A x b r ↔ r = A.mulVec x - b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "x",
+          "b",
+          "r"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "residual_definition_086",
+            "description": "Residual definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq086"
+    },
+    {
+      "title": "Optimal step length (alternative form)",
+      "summary": "Evaluating the gradient Ax - b at the current iterate gives the current residual r, and instantiating the previously established optimal step formula from equation 7.58 with that residual yields alpha = r^T r / (r^T A r), provided A is positive definite and r is non-zero.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.56",
+        "7.57",
+        "7.58"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_definite_A_eq087",
+          "statement": "A is positive definite.",
+          "explanation": "This makes the quadratic denominator r^T A r positive whenever r is non-zero, so the formula is well defined and gives an optimal descent step.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.57",
+            "7.58"
+          ]
+        },
+        {
+          "key": "nonzero_residual_when_iterating_eq087",
+          "statement": "r is non-zero whenever another iteration is performed; if r = 0 the solution has already been found.",
+          "explanation": "A non-zero residual is required to divide by r^T A r and to avoid the trivial zero step.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.57",
+            "7.58"
+          ]
+        },
+        {
+          "key": "residual_and_alpha_update_each_iteration_eq087",
+          "statement": "At each iteration, both the residual and the optimal descent parameter alpha are recomputed for the current iterate.",
+          "explanation": "This permits instantiating the optimal-step coefficient with the current residual instead of the initial residual.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.57",
+            "7.58"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating the gradient Ax - b at the current iterate gives the current residual r, and instantiating the previously established optimal step formula from equation 7.58 with that residual yields alpha = r^T r / (r^T A r), provided A is positive definite and r is non-zero.",
+        "steps": [
+          {
+            "previousExpression": "x = x^{(k)}",
+            "resultExpression": "\\mathbf {r} = \\mathbf {A} \\mathbf {x}^{(k)} - \\mathbf {b}",
+            "operation": "evaluate the gradient/residual at the current iterate",
+            "explanation": "Equation 7.56 identifies the gradient of J with Ax - b; the iteration denotes this vector by r.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf {r} \\ne 0,\\quad \\mathbf {A} \\text{ positive definite}",
+            "resultExpression": "\\mathbf {r}^{\\mathsf T}\\mathbf {A}\\mathbf {r} > 0",
+            "operation": "check positivity of the quadratic form",
+            "explanation": "Positive definiteness makes the denominator non-zero for every non-zero residual, so alpha can always be calculated.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_definite_A_eq087",
+              "nonzero_residual_when_iterating_eq087"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\alpha = \\frac{\\mathbf {r}_0^{\\mathsf T}\\mathbf {r}_0}{\\mathbf {r}_0^{\\mathsf T}\\mathbf {A}\\mathbf {r}_0}",
+            "resultExpression": "\\alpha = \\frac{\\mathbf {r}^{\\mathsf T}\\mathbf {r}}{\\mathbf {r}^{\\mathsf T}\\mathbf {A}\\mathbf {r}}",
+            "operation": "replace the initial residual by the current residual at iteration k",
+            "explanation": "Equation 7.58 is the optimal descent coefficient for direction r, and the iteration recomputes both r and alpha at every step.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_and_alpha_update_each_iteration_eq087"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\alpha = \\frac{\\mathbf {r}^{\\mathsf T}\\mathbf {r}}{\\mathbf {r}^{\\mathsf T}\\mathbf {A}\\mathbf {r}}",
+            "resultExpression": "\\mathbf {x}^{(k+1)} = \\mathbf {x}^{(k)} - \\alpha\\mathbf {r}",
+            "operation": "substitute alpha into the descent update",
+            "explanation": "This is the iteration written around the target expression; the target equation itself supplies the alpha coefficient used in equation 7.57's iterative form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_definite_A_eq087",
+              "nonzero_residual_when_iterating_eq087"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not restate the minimization of J that originally produced equation 7.58, so the reconstruction uses equation 7.58 as an already established result rather than re-deriving it from equation 7.55."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "optimal_step_length_087",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq087 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r : Fin n → ℝ) (alpha : ℝ) : Prop :=\n  alpha = dotProduct r r / dotProduct r (A.mulVec r)",
+        "declarationCode": "theorem optimal_step_length_087 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r : Fin n → ℝ) (alpha : ℝ) :\n    gfd07_eq087 A r alpha ↔ alpha = dotProduct r r / dotProduct r (A.mulVec r) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "r",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "optimal_step_length_087",
+            "description": "Optimal step length (alternative form)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq087"
+    },
+    {
+      "title": "Steepest-descent update",
+      "summary": "The target is the iterative reindexing of the single descent step x = x0 - αr from 7.57, with r identified as the gradient Ax-b from 7.56 at the current iterate and α supplied by 7.58; the source explicitly states that both r and α are recomputed each iteration.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.56",
+        "7.57",
+        "7.58"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "iteration_reindexing_eq088",
+          "statement": "Replace x0 by the current iterate x^(k) and x by the next iterate x^(k+1) in the descent-step formula.",
+          "explanation": "The displayed update is the iterative form of the prior single-step formula, with iteration indices added.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.57",
+            "7.58"
+          ]
+        },
+        {
+          "key": "residual_recomputed_at_current_iterate_eq088",
+          "statement": "At iteration k, r is recomputed from the current estimate as r = A x^(k) - b.",
+          "explanation": "This ensures that the symbol r in the update is the current residual/gradient rather than a fixed initial residual.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.57",
+            "7.58"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the iterative reindexing of the single descent step x = x0 - αr from 7.57, with r identified as the gradient Ax-b from 7.56 at the current iterate and α supplied by 7.58; the source explicitly states that both r and α are recomputed each iteration.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf {x} = \\mathbf {x} _ {0} - \\alpha \\mathbf {r}",
+            "resultExpression": "\\mathbf {x} ^ {(k + 1)} = \\mathbf {x} ^ {(k)} - \\alpha \\mathbf {r}",
+            "operation": "Reindex the descent formula from the initial and updated vectors to the current and next iterates.",
+            "explanation": "Take x0 = x^(k) and x = x^(k+1), with the descent parameter and residual updated at each iteration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "iteration_reindexing_eq088"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nabla_ {x} J = \\mathbf {A x} - \\mathbf {b}",
+            "resultExpression": "\\mathbf {r} = \\mathbf {A} \\mathbf {x} ^ {(k)} - \\mathbf {b}",
+            "operation": "Evaluate the gradient at the current iterate and identify it with the current residual r.",
+            "explanation": "The surrounding text computes a new residual and gradient from the current estimate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_recomputed_at_current_iterate_eq088"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\alpha = \\frac {\\mathbf {r} ^ {\\mathsf {T}} \\mathbf {r}}{\\mathbf {r} ^ {\\mathsf {T}} \\mathbf {A r}}",
+            "resultExpression": "\\mathbf {x} ^ {(k + 1)} = \\mathbf {x} ^ {(k)} - \\alpha \\mathbf {r} \\quad \\text{with } \\alpha \\text{ so defined}",
+            "operation": "Insert the α defined by 7.58 into the reindexed descent step.",
+            "explanation": "The update uses the optimal descent parameter computed for the current residual.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "iteration_reindexing_eq088",
+              "residual_recomputed_at_current_iterate_eq088"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.57",
+              "7.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "steepest_descent_update_088",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq088 {n : ℕ} (xnext x r : Fin n → ℝ) (alpha : ℝ) : Prop :=\n  xnext = x - alpha • r",
+        "declarationCode": "theorem steepest_descent_update_088 (n : ℕ) (xnext x r : Fin n → ℝ) (alpha : ℝ) :\n    gfd07_eq088 xnext x r alpha ↔ xnext = x - alpha • r :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "xnext",
+          "x",
+          "r",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "steepest_descent_update_088",
+            "description": "Steepest-descent update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq088"
+    },
+    {
+      "title": "Conjugate-direction expansion",
+      "summary": "Equation 7.59 is a newly introduced search ansatz expressing the trial state as an affine combination of prescribed directions e_i; it is not algebraically derived from earlier numbered equations.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.59"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "prescribed_search_directions_7_59",
+          "statement": "The search directions e_i are prescribed rather than being the steepest-descent direction.",
+          "explanation": "Equation 7.59 is introduced as the parameterization for minimizing along these prescribed directions; it is not obtained from a prior directional update.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.59",
+          "equations": []
+        },
+        {
+          "key": "M_scalar_search_parameters_7_59",
+          "statement": "The search uses M scalar parameters alpha_i associated with M directions e_i.",
+          "explanation": "The target writes the trial state in terms of these M parameters.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.59",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 7.59 is a newly introduced search ansatz expressing the trial state as an affine combination of prescribed directions e_i; it is not algebraically derived from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The sum is over Fin M."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "conjugate_direction_expansion_7_59",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq59 {n M : ℕ} (x x0 : Fin n → ℝ) (alpha : Fin M → ℝ)\n    (e : Fin M → Fin n → ℝ) : Prop :=\n  x = x0 - ∑ k : Fin M, alpha k • e k",
+        "declarationCode": "theorem conjugate_direction_expansion_7_59 (n M : ℕ) (x x0 : Fin n → ℝ) (alpha : Fin M → ℝ)\n    (e : Fin M → Fin n → ℝ) :\n    gfd07_eq59 x x0 alpha e ↔ x = x0 - ∑ k : Fin M, alpha k • e k :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "M",
+          "x",
+          "x0",
+          "alpha",
+          "e"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "conjugate_direction_expansion_7_59",
+            "description": "Conjugate-direction expansion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.59"
+    },
+    {
+      "title": "A-conjugacy of search directions",
+      "summary": "Equation (7.60) is not derived from earlier numbered equations; it is an explicitly imposed choice that the M search directions e_i be A-orthogonal (e_i^T A e_j = 0 for i != j), adopted because in that case J reduces to the diagonalized form (7.61).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.60"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "a_conjugate_search_directions_7_60",
+          "statement": "The M search directions e_i are chosen to satisfy e_i^T A e_j = 0 for i != j (A-orthogonality / conjugacy).",
+          "explanation": "Equation (7.60) is introduced verbatim as a choice ('if we choose'), not as a consequence of any earlier numbered equation; it is the premise that makes the cross terms in J disappear.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.60",
+          "equations": []
+        },
+        {
+          "key": "linearly_independent_directions_7_60",
+          "statement": "The M vectors e_i are chosen to be linearly independent, so that minimization over the M parameters alpha_i yields the exact minimum of J.",
+          "explanation": "The text states this immediately before (7.60) as the setting in which a set of directions e_i replaces a direct search over the M components of X.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.60",
+          "equations": []
+        },
+        {
+          "key": "a_symmetric_7_60",
+          "statement": "The matrix A of the quadratic form J = (1/2) x^T A x - x^T b is symmetric, so that e_i^T A e_j = e_j^T A e_i.",
+          "explanation": "Symmetry ensures the cross term for each pair (i,j) in the expansion of J is 2 alpha_i alpha_j e_i^T A e_j, which is then annihilated by the chosen condition; the source writes J as a quadratic form and speaks of 'the quadratic form J' without restating symmetry.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.60",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.60) is not derived from earlier numbered equations; it is an explicitly imposed choice that the M search directions e_i be A-orthogonal (e_i^T A e_j = 0 for i != j), adopted because in that case J reduces to the diagonalized form (7.61).",
+        "steps": [
+          {
+            "previousExpression": "e_i^T A e_j arbitrary for i != j",
+            "resultExpression": "e_i^T A e_j = 0 when i != j",
+            "operation": "impose A-conjugacy of the search directions as a simplifying choice",
+            "explanation": "The textbook introduces the relation by 'if we choose', so it enters as a premise on the e_i rather than following from (7.55)-(7.59).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_conjugate_search_directions_7_60",
+              "linearly_independent_directions_7_60"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No derivation of (7.60) exists in the source; it is a chosen condition on e_i. Its consequence, the diagonalized form (7.61), is derived only after (7.60) is assumed."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "conjugate_orthogonality_7_60",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq60 {n M : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (e : Fin M → Fin n → ℝ) : Prop :=\n  ∀ i j : Fin M, i ≠ j → dotProduct (e i) (A.mulVec (e j)) = 0",
+        "declarationCode": "theorem conjugate_orthogonality_7_60 (n M : ℕ) (A : Matrix (Fin n) (Fin n) ℝ)\n    (e : Fin M → Fin n → ℝ) :\n    gfd07_eq60 A e ↔ ∀ i j : Fin M, i ≠ j → dotProduct (e i) (A.mulVec (e j)) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "M",
+          "A",
+          "e"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "conjugate_orthogonality_7_60",
+            "description": "A-conjugacy of search directions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.60"
+    },
+    {
+      "title": "Objective value in conjugate directions",
+      "summary": "Substituting x = x0 - sum_k alpha_k e_k into the quadratic form (7.55), using symmetry of A, and deleting all cross terms with the A-orthogonality condition (7.60) yields (7.61).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.61",
+        "7.55",
+        "7.59",
+        "7.60"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "symmetry_of_A_7_61",
+          "statement": "\\mathbf{A}=\\mathbf{A}^{\\mathsf{T}}",
+          "explanation": "Used to combine -1/2 x0^T A q and -1/2 q^T A x0 into -q^T A x0 when forming -q^T(A x0 - b).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.61",
+          "equations": [
+            "7.55",
+            "7.59",
+            "7.60"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting x = x0 - sum_k alpha_k e_k into the quadratic form (7.55), using symmetry of A, and deleting all cross terms with the A-orthogonality condition (7.60) yields (7.61).",
+        "steps": [
+          {
+            "previousExpression": "J(\\mathbf{x})=\\frac{1}{2}\\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}-\\mathbf{x}^{\\mathsf{T}}\\mathbf{b}",
+            "resultExpression": "J(\\mathbf{x}_0-\\mathbf{q})=\\frac{1}{2}(\\mathbf{x}_0-\\mathbf{q})^{\\mathsf{T}}\\mathbf{A}(\\mathbf{x}_0-\\mathbf{q})-(\\mathbf{x}_0-\\mathbf{q})^{\\mathsf{T}}\\mathbf{b},\\quad \\mathbf{q}=\\sum_{k=1}^{M}\\alpha_k\\mathbf{e}_k",
+            "operation": "Substitute the expansion of x from (7.59) and collect the subtracted sum into q.",
+            "explanation": "Equation (7.59) gives x = x0 - alpha_1 e_1 - ... - alpha_M e_M.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.59",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{2}(\\mathbf{x}_0-\\mathbf{q})^{\\mathsf{T}}\\mathbf{A}(\\mathbf{x}_0-\\mathbf{q})-(\\mathbf{x}_0-\\mathbf{q})^{\\mathsf{T}}\\mathbf{b}",
+            "resultExpression": "\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}-\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{q}-\\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0+\\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{A}\\mathbf{q}+\\mathbf{q}^{\\mathsf{T}}\\mathbf{b}",
+            "operation": "Expand the two products and distribute the minus signs.",
+            "explanation": "Direct expansion of the bilinear and linear terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.59",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}-\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{q}-\\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0+\\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{A}\\mathbf{q}+\\mathbf{q}^{\\mathsf{T}}\\mathbf{b}",
+            "resultExpression": "\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}+\\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{A}\\mathbf{q}-\\mathbf{q}^{\\mathsf{T}}(\\mathbf{A}\\mathbf{x}_0-\\mathbf{b})",
+            "operation": "Use symmetry of A to combine the two mixed terms, then group the linear terms.",
+            "explanation": "Since x0^T A q = q^T A x0, the mixed contribution is -q^T A x0 + q^T b = -q^T(A x0 - b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "symmetry_of_A_7_61"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.59",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}+\\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{A}\\mathbf{q}-\\mathbf{q}^{\\mathsf{T}}(\\mathbf{A}\\mathbf{x}_0-\\mathbf{b})",
+            "resultExpression": "\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}+\\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j\\mathbf{e}_i^{\\mathsf{T}}\\mathbf{A}\\mathbf{e}_j-\\sum_i\\alpha_i\\mathbf{e}_i^{\\mathsf{T}}(\\mathbf{A}\\mathbf{x}_0-\\mathbf{b})",
+            "operation": "Insert q = sum_i alpha_i e_i and expand the double sum.",
+            "explanation": "The quadratic term becomes a double sum and the linear term a single sum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.59",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j\\mathbf{e}_i^{\\mathsf{T}}\\mathbf{A}\\mathbf{e}_j",
+            "resultExpression": "\\frac{1}{2}\\sum_{k=1}^{M}\\alpha_k^{2}\\mathbf{e}_k^{\\mathsf{T}}\\mathbf{A}\\mathbf{e}_k",
+            "operation": "Apply e_i^T A e_j = 0 for i != j from (7.60).",
+            "explanation": "All off-diagonal pairs vanish, leaving only i = j terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.59",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "J=\\frac{1}{2}\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}+\\frac{1}{2}\\sum_{k}\\alpha_k^{2}\\mathbf{e}_k^{\\mathsf{T}}\\mathbf{A}\\mathbf{e}_k-\\sum_{k}\\alpha_k\\mathbf{e}_k^{\\mathsf{T}}(\\mathbf{A}\\mathbf{x}_0-\\mathbf{b})",
+            "resultExpression": "J=\\frac12\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{A}\\mathbf{x}_0-\\mathbf{x}_0^{\\mathsf{T}}\\mathbf{b}+\\sum_{k=1}^{M}\\left[\\frac{\\alpha_k^2}{2}\\mathbf{e}_k^{\\mathsf{T}}\\mathbf{A}\\mathbf{e}_k-\\alpha_k\\mathbf{e}_k^{\\mathsf{T}}(\\mathbf{A}\\mathbf{x}_0-\\mathbf{b})\\right]",
+            "operation": "Write the diagonal sum explicitly term by term for k = 1,...,M.",
+            "explanation": "Expanding the summation gives exactly the displayed lines of (7.61).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.55",
+              "7.59",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The sum over conjugate directions uses Fin M."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "cg_objective_expansion_7_61",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq61 {n M : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x0 b : Fin n → ℝ)\n    (alpha : Fin M → ℝ) (e : Fin M → Fin n → ℝ) (J : ℝ) : Prop :=\n  J = (1 / 2) * dotProduct x0 (A.mulVec x0) - dotProduct x0 b +\n    ∑ k : Fin M, ((alpha k) ^ 2 / 2 * dotProduct (e k) (A.mulVec (e k)) -\n      alpha k * dotProduct (e k) (A.mulVec x0 - b))",
+        "declarationCode": "theorem cg_objective_expansion_7_61 (n M : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x0 b : Fin n → ℝ)\n    (alpha : Fin M → ℝ) (e : Fin M → Fin n → ℝ) (J : ℝ) :\n    gfd07_eq61 A x0 b alpha e J ↔\n      J = (1 / 2) * dotProduct x0 (A.mulVec x0) - dotProduct x0 b +\n        ∑ k : Fin M, ((alpha k) ^ 2 / 2 * dotProduct (e k) (A.mulVec (e k)) -\n          alpha k * dotProduct (e k) (A.mulVec x0 - b)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "M",
+          "A",
+          "x0",
+          "b",
+          "alpha",
+          "e",
+          "J"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_objective_expansion_7_61",
+            "description": "Objective value in conjugate directions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.61"
+    },
+    {
+      "title": "Conjugate-direction coefficient",
+      "summary": "Selecting the alpha_k-dependent term of the expanded objective in (7.61), substituting the stated definition of r_0, differentiating with respect to alpha_k, setting the derivative to zero, and dividing by the nonzero coefficient gives (7.62).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.62",
+        "7.61"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "r0_definition_7_62",
+          "statement": "\\mathbf{r}_0 = \\mathbf{A}\\mathbf{x}_0 - \\mathbf{b}",
+          "explanation": "Used to replace A x_0 - b by r_0 in the linear coefficient of alpha_k.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.62",
+          "equations": [
+            "7.61"
+          ]
+        },
+        {
+          "key": "nonzero_quadratic_coefficient_7_62",
+          "statement": "\\mathbf{e}_k^\\top \\mathbf{A}\\mathbf{e}_k \\neq 0",
+          "explanation": "Required so that the stationary-point equation can be divided by the quadratic coefficient; the surrounding text's minimization language additionally indicates this coefficient has the sign required for a minimum.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.62",
+          "equations": [
+            "7.61"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Selecting the alpha_k-dependent term of the expanded objective in (7.61), substituting the stated definition of r_0, differentiating with respect to alpha_k, setting the derivative to zero, and dividing by the nonzero coefficient gives (7.62).",
+        "steps": [
+          {
+            "previousExpression": "J \\text{ as expanded in (7.61)}",
+            "resultExpression": "J_k(\\alpha_k) = \\frac{\\alpha_k^2}{2}\\,\\mathbf{e}_k^\\top \\mathbf{A}\\mathbf{e}_k - \\alpha_k\\,\\mathbf{e}_k^\\top(\\mathbf{A}\\mathbf{x}_0 - \\mathbf{b})",
+            "operation": "Select the alpha_k-dependent term to minimize independently",
+            "explanation": "Equation (7.61) is already a sum of quadratic terms in the separate parameters alpha_1,...,alpha_M.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "J_k(\\alpha_k) = \\frac{\\alpha_k^2}{2}\\,\\mathbf{e}_k^\\top \\mathbf{A}\\mathbf{e}_k - \\alpha_k\\,\\mathbf{e}_k^\\top(\\mathbf{A}\\mathbf{x}_0 - \\mathbf{b})",
+            "resultExpression": "J_k(\\alpha_k) = \\frac{\\alpha_k^2}{2}\\,\\mathbf{e}_k^\\top \\mathbf{A}\\mathbf{e}_k - \\alpha_k\\,\\mathbf{e}_k^\\top\\mathbf{r}_0",
+            "operation": "Substitute the definition r_0 = A x_0 - b",
+            "explanation": "The coefficient of alpha_k is identified with e_k^T r_0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "r0_definition_7_62"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "J_k(\\alpha_k) = \\frac{\\alpha_k^2}{2}\\,\\mathbf{e}_k^\\top \\mathbf{A}\\mathbf{e}_k - \\alpha_k\\,\\mathbf{e}_k^\\top\\mathbf{r}_0",
+            "resultExpression": "\\frac{dJ_k}{d\\alpha_k} = \\alpha_k\\,\\mathbf{e}_k^\\top\\mathbf{A}\\mathbf{e}_k - \\mathbf{e}_k^\\top\\mathbf{r}_0",
+            "operation": "Differentiate the quadratic with respect to alpha_k",
+            "explanation": "e_k, A, and r_0 do not depend on alpha_k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dJ_k}{d\\alpha_k} = \\alpha_k\\,\\mathbf{e}_k^\\top\\mathbf{A}\\mathbf{e}_k - \\mathbf{e}_k^\\top\\mathbf{r}_0",
+            "resultExpression": "\\alpha_k\\,\\mathbf{e}_k^\\top\\mathbf{A}\\mathbf{e}_k = \\mathbf{e}_k^\\top\\mathbf{r}_0",
+            "operation": "Set the derivative equal to zero for the minimizer",
+            "explanation": "A stationary minimum of the quadratic term in alpha_k satisfies dJ_k/dalpha_k = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\alpha_k\\,\\mathbf{e}_k^\\top\\mathbf{A}\\mathbf{e}_k = \\mathbf{e}_k^\\top\\mathbf{r}_0",
+            "resultExpression": "\\alpha_k = \\frac{\\mathbf{e}_k^\\top\\mathbf{r}_0}{\\mathbf{e}_k^\\top\\mathbf{A}\\mathbf{e}_k}",
+            "operation": "Divide by the nonzero quadratic coefficient",
+            "explanation": "This yields the displayed expression for all k = 1,...,M.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_quadratic_coefficient_7_62"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_coefficient_7_62",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq62 {n M : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r0 : Fin n → ℝ)\n    (alpha : Fin M → ℝ) (e : Fin M → Fin n → ℝ) : Prop :=\n  ∀ k : Fin M, alpha k = dotProduct (e k) r0 / dotProduct (e k) (A.mulVec (e k))",
+        "declarationCode": "theorem cg_coefficient_7_62 (n M : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r0 : Fin n → ℝ)\n    (alpha : Fin M → ℝ) (e : Fin M → Fin n → ℝ) :\n    gfd07_eq62 A r0 alpha e ↔\n      ∀ k : Fin M, alpha k = dotProduct (e k) r0 / dotProduct (e k) (A.mulVec (e k)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "M",
+          "A",
+          "r0",
+          "alpha",
+          "e"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_coefficient_7_62",
+            "description": "Conjugate-direction coefficient"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.62"
+    },
+    {
+      "title": "CG iterate update",
+      "summary": "Successive partial sums of (7.59), with alpha_k selected independently via (7.60)-(7.62), differ by -alpha_k e_k and therefore give x^(k)=x^(k-1)-alpha_k e_k.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.63",
+        "7.59",
+        "7.60",
+        "7.61",
+        "7.62"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "successive_minimization_7_63",
+          "statement": "At step k, x^(k) is obtained from x^(k-1) by minimizing only along direction e_k.",
+          "explanation": "This fixes the update to be a one-direction move along e_k from the previous iterate.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.63",
+          "equations": [
+            "7.59",
+            "7.60",
+            "7.61",
+            "7.62"
+          ]
+        },
+        {
+          "key": "recursive_iterate_partial_sum_7_63",
+          "statement": "x^(0)=x_0 and x^(k)=x_0-sum_{i=1}^k alpha_i e_i for k>=1.",
+          "explanation": "Identifies the step-by-step iterates with successive partial sums of the conjugate-direction expansion.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.63",
+          "equations": [
+            "7.59",
+            "7.60",
+            "7.61",
+            "7.62"
+          ]
+        },
+        {
+          "key": "nonzero_direction_A_norm_7_63",
+          "statement": "e_k^T A e_k != 0 for every direction used in the iteration.",
+          "explanation": "Makes the alpha_k quotient in (7.62) well-defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.63",
+          "equations": [
+            "7.59",
+            "7.60",
+            "7.61",
+            "7.62"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Successive partial sums of (7.59), with alpha_k selected independently via (7.60)-(7.62), differ by -alpha_k e_k and therefore give x^(k)=x^(k-1)-alpha_k e_k.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{x}=\\mathbf{x}_0-\\alpha_1\\mathbf{e}_1-\\alpha_2\\mathbf{e}_2-\\cdots-\\alpha_M\\mathbf{e}_M",
+            "resultExpression": "\\mathbf{x}^{(k-1)}=\\mathbf{x}_0-\\sum_{i=1}^{k-1}\\alpha_i\\mathbf{e}_i,\\qquad \\mathbf{x}^{(k)}=\\mathbf{x}_0-\\sum_{i=1}^{k}\\alpha_i\\mathbf{e}_i",
+            "operation": "Form the successive partial sums through k-1 and k terms.",
+            "explanation": "These are the iterates obtained by proceeding step by step through the directions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "recursive_iterate_partial_sum_7_63",
+              "successive_minimization_7_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.59",
+              "7.60",
+              "7.61",
+              "7.62"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "J \\text{ expressed as a sum of terms in } \\alpha_1,\\ldots,\\alpha_M \\text{ with } \\mathbf{e}_i^{\\top}\\mathbf{A}\\mathbf{e}_j=0\\ (i\\neq j)",
+            "resultExpression": "\\alpha_k=\\frac{\\mathbf{e}_k^{\\top}\\mathbf{r}_0}{\\mathbf{e}_k^{\\top}\\mathbf{A}\\mathbf{e}_k}",
+            "operation": "Use A-conjugacy to eliminate cross terms and minimize the kth scalar term.",
+            "explanation": "The coefficient associated with the single allowed direction e_k is determined by the single-direction minimization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "successive_minimization_7_63",
+              "nonzero_direction_A_norm_7_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.59",
+              "7.60",
+              "7.61",
+              "7.62"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{x}^{(k)}-\\mathbf{x}^{(k-1)}=\\left(\\mathbf{x}_0-\\sum_{i=1}^{k}\\alpha_i\\mathbf{e}_i\\right)-\\left(\\mathbf{x}_0-\\sum_{i=1}^{k-1}\\alpha_i\\mathbf{e}_i\\right)",
+            "resultExpression": "\\mathbf{x}^{(k)}-\\mathbf{x}^{(k-1)}=-\\alpha_k\\mathbf{e}_k",
+            "operation": "Cancel the common x_0 and first k-1 terms.",
+            "explanation": "Only the kth summand remains.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "recursive_iterate_partial_sum_7_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.59",
+              "7.60",
+              "7.61",
+              "7.62"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{x}^{(k)}-\\mathbf{x}^{(k-1)}=-\\alpha_k\\mathbf{e}_k",
+            "resultExpression": "\\mathbf{x}^{(k)}=\\mathbf{x}^{(k-1)}-\\alpha_k\\mathbf{e}_k",
+            "operation": "Add x^(k-1) to both sides and set alpha_k from (7.62).",
+            "explanation": "This is exactly the single-direction iterative update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "successive_minimization_7_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.59",
+              "7.60",
+              "7.61",
+              "7.62"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_update_7_63",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq63 {n : ℕ} (x : ℕ → Fin n → ℝ) (e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k → x k = x (k - 1) - alpha k • e k",
+        "declarationCode": "theorem cg_update_7_63 (n : ℕ) (x e : ℕ → Fin n → ℝ) (alpha : ℕ → ℝ) :\n    gfd07_eq63 x e alpha ↔\n      ∀ k : ℕ, 0 < k → x k = x (k - 1) - alpha k • e k :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "x",
+          "e",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_update_7_63",
+            "description": "CG iterate update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.63"
+    },
+    {
+      "title": "CG residual expansion",
+      "summary": "Substituting the iterative update (7.63) into the explicitly defined residual A x^(k) - b gives r_k = r_{k-1} - alpha_k A e_k, and iterating this one-step recurrence from k down to 1 gives the displayed finite sum.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.64",
+        "7.63"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "residual_definition_7_64",
+          "statement": "For each iteration index j, r_j = A x^(j) - b, including j = 0, k-1, and k.",
+          "explanation": "The recurrence in 7.64 uses both r_k and r_{k-1} as residuals of successive iterates; iterating it reaches r_0.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.64",
+          "equations": [
+            "7.63"
+          ]
+        },
+        {
+          "key": "matrix_linearity_7_64",
+          "statement": "A is a linear matrix/operator, so A(x^(k-1) - alpha_k e_k) = A x^(k-1) - alpha_k A e_k.",
+          "explanation": "Linearity permits distributing A over the update in 7.63 when forming the new residual.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.64",
+          "equations": [
+            "7.63"
+          ]
+        },
+        {
+          "key": "finite_iteration_index_7_64",
+          "statement": "k is a positive integer and the recurrence applies successively for i = 1, ..., k.",
+          "explanation": "Allows iterating the one-step residual recurrence down to r_0 and producing the displayed finite sum.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.64",
+          "equations": [
+            "7.63"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the iterative update (7.63) into the explicitly defined residual A x^(k) - b gives r_k = r_{k-1} - alpha_k A e_k, and iterating this one-step recurrence from k down to 1 gives the displayed finite sum.",
+        "steps": [
+          {
+            "previousExpression": "r_k = A x^(k) - b, with x^(k) = x^(k-1) - alpha_k e_k from (7.63)",
+            "resultExpression": "r_k = A(x^(k-1) - alpha_k e_k) - b",
+            "operation": "insert the (7.63) update into the residual definition",
+            "explanation": "The new residual is formed from the new iterate x^(k).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_definition_7_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "r_k = A(x^(k-1) - alpha_k e_k) - b",
+            "resultExpression": "r_k = (A x^(k-1) - b) - alpha_k A e_k = r_{k-1} - alpha_k A e_k",
+            "operation": "distribute A and identify the previous residual",
+            "explanation": "Linearity of A separates the previous residual from the update contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "matrix_linearity_7_64",
+              "residual_definition_7_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "r_i = r_{i-1} - alpha_i A e_i for i = 1, ..., k",
+            "resultExpression": "r_k = r_0 - alpha_1 A e_1 - alpha_2 A e_2 - ... - alpha_k A e_k",
+            "operation": "iterate the one-step recurrence downward from i = k to i = 1 and collect terms",
+            "explanation": "Telescoping leaves the initial residual r_0 minus all successive A-weighted search-direction updates.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "finite_iteration_index_7_64",
+              "residual_definition_7_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The finite sum is over Finset.range k with index shift to 1..k."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "cg_residual_expansion_7_64",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq64 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k →\n    r k = r (k - 1) - alpha k • A.mulVec (e k) ∧\n    r k = r 0 - Finset.sum (Finset.range k) (fun i : ℕ => alpha (i + 1) • A.mulVec (e (i + 1)))",
+        "declarationCode": "theorem cg_residual_expansion_7_64 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) :\n    gfd07_eq64 A r e alpha ↔\n      ∀ k : ℕ, 0 < k →\n        r k = r (k - 1) - alpha k • A.mulVec (e k) ∧\n        r k = r 0 - Finset.sum (Finset.range k)\n          (fun i : ℕ => alpha (i + 1) • A.mulVec (e (i + 1))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "r",
+          "e",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_residual_expansion_7_64",
+            "description": "CG residual expansion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.64"
+    },
+    {
+      "title": "CG coefficient from the previous residual",
+      "summary": "Expanding r_{k-1} using (7.64) and applying A-conjugacy (7.60) shows e_k^T r_{k-1}=e_k^T r_0, so substituting this into (7.62) yields (7.65).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.65",
+        "7.62",
+        "7.64",
+        "7.60"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Expanding r_{k-1} using (7.64) and applying A-conjugacy (7.60) shows e_k^T r_{k-1}=e_k^T r_0, so substituting this into (7.62) yields (7.65).",
+        "steps": [
+          {
+            "previousExpression": "\\alpha_k=\\frac{\\mathbf e_k^{\\top}\\mathbf r_0}{\\mathbf e_k^{\\top}\\mathbf A\\mathbf e_k}",
+            "resultExpression": "\\mathbf r_{k-1}=\\mathbf r_0-\\sum_{j=1}^{k-1}\\alpha_j\\mathbf A\\mathbf e_j",
+            "operation": "Use the expanded residual formula (7.64) with index k-1.",
+            "explanation": "This isolates the residual appearing in the proposed numerator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.62",
+              "7.64",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf r_{k-1}=\\mathbf r_0-\\sum_{j=1}^{k-1}\\alpha_j\\mathbf A\\mathbf e_j",
+            "resultExpression": "\\mathbf e_k^{\\top}\\mathbf r_{k-1}=\\mathbf e_k^{\\top}\\mathbf r_0-\\sum_{j=1}^{k-1}\\alpha_j\\mathbf e_k^{\\top}\\mathbf A\\mathbf e_j",
+            "operation": "Left-multiply by \\mathbf e_k^{\\top}.",
+            "explanation": "Linearizes the comparison between \\mathbf e_k^{\\top}\\mathbf r_{k-1} and \\mathbf e_k^{\\top}\\mathbf r_0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.62",
+              "7.64",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf e_k^{\\top}\\mathbf r_{k-1}=\\mathbf e_k^{\\top}\\mathbf r_0-\\sum_{j=1}^{k-1}\\alpha_j\\mathbf e_k^{\\top}\\mathbf A\\mathbf e_j",
+            "resultExpression": "\\mathbf e_k^{\\top}\\mathbf r_{k-1}=\\mathbf e_k^{\\top}\\mathbf r_0",
+            "operation": "Apply \\mathbf e_k^{\\top}\\mathbf A\\mathbf e_j=0 for every j<k by (7.60).",
+            "explanation": "Every term in the sum has j\\ne k, so the entire sum vanishes (and for k=1 it is empty).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.62",
+              "7.64",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\alpha_k=\\frac{\\mathbf e_k^{\\top}\\mathbf r_0}{\\mathbf e_k^{\\top}\\mathbf A\\mathbf e_k},\\qquad \\mathbf e_k^{\\top}\\mathbf r_0=\\mathbf e_k^{\\top}\\mathbf r_{k-1}",
+            "resultExpression": "\\alpha_k=\\frac{\\mathbf e_k^{\\top}\\mathbf r_{k-1}}{\\mathbf e_k^{\\top}\\mathbf A\\mathbf e_k}",
+            "operation": "Substitute \\mathbf e_k^{\\top}\\mathbf r_{k-1} for \\mathbf e_k^{\\top}\\mathbf r_0 in (7.62).",
+            "explanation": "The denominator is unchanged, producing (7.65).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.62",
+              "7.64",
+              "7.60"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_coefficient_7_65",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq65 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k →\n    alpha k = dotProduct (e k) (r (k - 1)) / dotProduct (e k) (A.mulVec (e k))",
+        "declarationCode": "theorem cg_coefficient_7_65 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) :\n    gfd07_eq65 A r e alpha ↔\n      ∀ k : ℕ, 0 < k →\n        alpha k = dotProduct (e k) (r (k - 1)) / dotProduct (e k) (A.mulVec (e k)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "r",
+          "e",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_coefficient_7_65",
+            "description": "CG coefficient from the previous residual"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.65"
+    },
+    {
+      "title": "CG search-direction update",
+      "summary": "A-orthogonal Gram-Schmidt projection of r_k leaves only the e_k term; 7.64 and residual orthogonality give its coefficient as -||r_k||^2/(alpha_k e_k^T A e_k), and 7.65 together with e_k^T r_{k-1} = ||r_{k-1}||^2 reduces this to -||r_k||^2/||r_{k-1}||^2, hence the plus sign in 7.66.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.66",
+        "7.60",
+        "7.64",
+        "7.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "residual_mutual_orthogonality_7_66",
+          "statement": "The residuals are mutually Euclidean-orthogonal: r_i^T r_j = 0 when i != j.",
+          "explanation": "Used to set r_k^T r_{j-1} = r_k^T r_j = 0 for j < k and r_k^T r_{k-1} = 0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.66",
+          "equations": [
+            "7.60",
+            "7.64",
+            "7.65"
+          ]
+        },
+        {
+          "key": "residual_direction_orthogonality_7_66",
+          "statement": "Successive residuals are orthogonal to all earlier search directions; in particular r_{k-1}^T e_j = 0 for j < k.",
+          "explanation": "Used because e_k differs from r_{k-1} by a combination of earlier directions, so e_k^T r_{k-1} = ||r_{k-1}||^2.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.66",
+          "equations": [
+            "7.60",
+            "7.64",
+            "7.65"
+          ]
+        },
+        {
+          "key": "gram_schmidt_a_orthogonalization_7_66",
+          "statement": "e_{k+1} is obtained by A-orthogonal Gram-Schmidt projection of r_k against e_1, ..., e_k, enforcing e_{k+1}^T A e_j = 0 for j <= k.",
+          "explanation": "This gives the projection expansion of the new search direction before the surviving terms are simplified.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.66",
+          "equations": [
+            "7.60",
+            "7.64",
+            "7.65"
+          ]
+        },
+        {
+          "key": "nondegenerate_a_and_step_scalars_7_66",
+          "statement": "A is symmetric, e_j^T A e_j != 0 for the search directions used, and alpha_j != 0 at the preceding nonterminal iterations.",
+          "explanation": "Symmetry makes the A-orthogonality projection symmetric, while nonvanishing denominators and alpha_j permit division in the projection coefficients and in 7.64.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.66",
+          "equations": [
+            "7.60",
+            "7.64",
+            "7.65"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "A-orthogonal Gram-Schmidt projection of r_k leaves only the e_k term; 7.64 and residual orthogonality give its coefficient as -||r_k||^2/(alpha_k e_k^T A e_k), and 7.65 together with e_k^T r_{k-1} = ||r_{k-1}||^2 reduces this to -||r_k||^2/||r_{k-1}||^2, hence the plus sign in 7.66.",
+        "steps": [
+          {
+            "previousExpression": "r_k and A-orthogonal directions e_1, ..., e_k",
+            "resultExpression": "e_{k+1} = r_k - sum_{j=1}^k (r_k^T A e_j)/(e_j^T A e_j) e_j",
+            "operation": "Apply A-orthogonal Gram-Schmidt projection of r_k against e_1, ..., e_k.",
+            "explanation": "Enforcing 7.60 for the new direction gives the usual A-projection expansion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gram_schmidt_a_orthogonalization_7_66",
+              "nondegenerate_a_and_step_scalars_7_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.60",
+              "7.64",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "r_j = r_{j-1} - alpha_j A e_j from 7.64",
+            "resultExpression": "r_k^T A e_j = (r_k^T r_{j-1} - r_k^T r_j)/alpha_j = 0 for j < k",
+            "operation": "Solve 7.64 for A e_j, dot with r_k, and use mutual residual orthogonality.",
+            "explanation": "All projection coefficients for j < k vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_mutual_orthogonality_7_66",
+              "nondegenerate_a_and_step_scalars_7_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.60",
+              "7.64",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "r_k^T A e_k = (r_k^T r_{k-1} - r_k^T r_k)/alpha_k",
+            "resultExpression": "r_k^T A e_k = -||r_k||^2/alpha_k",
+            "operation": "Use r_k^T r_{k-1} = 0 and r_k^T r_k = ||r_k||^2.",
+            "explanation": "This is the only nonzero numerator in the Gram-Schmidt sum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_mutual_orthogonality_7_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.60",
+              "7.64",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e_k differs from r_{k-1} by a linear combination of e_1, ..., e_{k-1}, and r_{k-1}^T e_j = 0 for j < k",
+            "resultExpression": "e_k^T r_{k-1} = ||r_{k-1}||^2",
+            "operation": "Take the inner product of the construction of e_k with r_{k-1}.",
+            "explanation": "All earlier search-direction terms vanish by residual-direction orthogonality.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_direction_orthogonality_7_66",
+              "gram_schmidt_a_orthogonalization_7_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.60",
+              "7.64",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(r_k^T A e_k)/(e_k^T A e_k) = (-||r_k||^2/alpha_k)/(e_k^T A e_k)",
+            "resultExpression": "= -||r_k||^2/(alpha_k e_k^T A e_k) = -||r_k||^2/(e_k^T r_{k-1}) = -||r_k||^2/||r_{k-1}||^2",
+            "operation": "Use 7.65 as alpha_k e_k^T A e_k = e_k^T r_{k-1}, then substitute e_k^T r_{k-1} = ||r_{k-1}||^2.",
+            "explanation": "This converts the surviving projection coefficient to the squared-residual norm ratio.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_direction_orthogonality_7_66",
+              "nondegenerate_a_and_step_scalars_7_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.60",
+              "7.64",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e_{k+1} = r_k - (r_k^T A e_k)/(e_k^T A e_k) e_k",
+            "resultExpression": "e_{k+1} = r_k + (||r_k||^2/||r_{k-1}||^2) e_k",
+            "operation": "Substitute that all j < k coefficients vanish and that the j = k coefficient is -||r_k||^2/||r_{k-1}||^2.",
+            "explanation": "Subtracting the negative coefficient produces the positive ratio in equation 7.66.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_mutual_orthogonality_7_66",
+              "residual_direction_orthogonality_7_66",
+              "nondegenerate_a_and_step_scalars_7_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.60",
+              "7.64",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The excerpt states residual mutual orthogonality and residual-search-direction orthogonality without proving them in the supplied surrounding text.",
+          "Symmetry/nondegeneracy of A and nonvanishing alpha_j for preceding nonterminal iterations are implicit rather than explicitly stated in the supplied excerpt.",
+          "The squared norms are dotProduct r r."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "cg_direction_update_7_66",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq66 {n : ℕ} (e r : ℕ → Fin n → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k →\n    e (k + 1) = r k +\n      (dotProduct (r k) (r k) / dotProduct (r (k - 1)) (r (k - 1))) • e k",
+        "declarationCode": "theorem cg_direction_update_7_66 (n : ℕ) (e r : ℕ → Fin n → ℝ) :\n    gfd07_eq66 e r ↔\n      ∀ k : ℕ, 0 < k →\n        e (k + 1) = r k +\n          (dotProduct (r k) (r k) / dotProduct (r (k - 1)) (r (k - 1))) • e k :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "e",
+          "r"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_direction_update_7_66",
+            "description": "CG search-direction update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.66"
+    },
+    {
+      "title": "CG initialization",
+      "summary": "The initialization follows by starting from the prescribed x0, evaluating the residual A x - b from (7.56) at x0, setting the first direction e1 equal to r0, and defining s0 as the squared residual norm used by the recurrence (7.66).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.56",
+        "7.66"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "initial_iterate_is_x0_eq097",
+          "statement": "The initial iterate is the prescribed vector x0: x^(0) = x0.",
+          "explanation": "The target algorithm starts from x0 rather than deriving it as a minimum.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.66"
+          ]
+        },
+        {
+          "key": "first_direction_is_initial_residual_eq097",
+          "statement": "The first search direction is initialized as the initial residual: e1 = r0.",
+          "explanation": "This is the algorithm's chosen starting direction, corresponding to the first steepest-descent direction.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.66"
+          ]
+        },
+        {
+          "key": "s0_is_squared_residual_norm_eq097",
+          "statement": "The scalar s0 is defined as the squared Euclidean norm of the initial residual: s0 = ||r0||^2.",
+          "explanation": "This initializes the squared-norm scalar used in the direction recurrence.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.56",
+            "7.66"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The initialization follows by starting from the prescribed x0, evaluating the residual A x - b from (7.56) at x0, setting the first direction e1 equal to r0, and defining s0 as the squared residual norm used by the recurrence (7.66).",
+        "steps": [
+          {
+            "previousExpression": "x0 prescribed",
+            "resultExpression": "\\mathbf{x}^{(0)} = \\mathbf{x}_0",
+            "operation": "set the initial iterate",
+            "explanation": "Algorithm initialization starts at the chosen vector x0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "initial_iterate_is_x0_eq097"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.66"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nabla_x J = \\mathbf{A}\\mathbf{x}-\\mathbf{b}, \\qquad \\mathbf{x}=\\mathbf{x}_0",
+            "resultExpression": "\\mathbf{r}_0 = \\mathbf{A}\\mathbf{x}_0-\\mathbf{b}",
+            "operation": "substitute x = x0 into (7.56)",
+            "explanation": "The initial residual is the gradient/residual evaluated at the initial iterate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "initial_iterate_is_x0_eq097"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.66"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{r}_0",
+            "resultExpression": "\\mathbf{e}_1 = \\mathbf{r}_0",
+            "operation": "initialize the first search direction to the residual",
+            "explanation": "The conjugate-gradient recurrence starts with the steepest-descent direction r0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "first_direction_is_initial_residual_eq097"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.66"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{r}_0",
+            "resultExpression": "s_0 = \\left\\|\\mathbf{r}_0\\right\\|^2",
+            "operation": "take the squared norm",
+            "explanation": "This supplies the starting scalar for the squared-norm ratio appearing in (7.66).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "s0_is_squared_residual_norm_eq097"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.56",
+              "7.66"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The sequence arrays x,r,e,s are indexed by ℕ; the source's e₁ corresponds to index 1."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "cg_initialization_097",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq097 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x0 b : Fin n → ℝ)\n    (x r e : ℕ → Fin n → ℝ) (s : ℕ → ℝ) : Prop :=\n  x 0 = x0 ∧ r 0 = A.mulVec x0 - b ∧ e 1 = r 0 ∧ s 0 = dotProduct (r 0) (r 0)",
+        "declarationCode": "theorem cg_initialization_097 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x0 b : Fin n → ℝ)\n    (x r e : ℕ → Fin n → ℝ) (s : ℕ → ℝ) :\n    gfd07_eq097 A x0 b x r e s ↔\n      x 0 = x0 ∧ r 0 = A.mulVec x0 - b ∧ e 1 = r 0 ∧\n        s 0 = dotProduct (r 0) (r 0) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "x0",
+          "b",
+          "x",
+          "r",
+          "e",
+          "s"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_initialization_097",
+            "description": "CG initialization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq097"
+    },
+    {
+      "title": "CG coefficient",
+      "summary": "Minimizing the quadratic objective along e_k requires e_k^T r_k = 0; combining this with the residual update r_k = r_(k-1) - alpha_k A e_k yields the stated quotient for alpha_k.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.63",
+        "7.64"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "residual_is_gradient_eq098",
+          "statement": "For the quadratic objective, r_k = A x^(k) - b = grad J(x^(k)); this holds initially and is preserved by the x and r updates.",
+          "explanation": "Makes the residual the gradient whose projection onto the search direction vanishes at the line minimum.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.63",
+            "7.64"
+          ]
+        },
+        {
+          "key": "alpha_k_minimizes_along_e_k_eq098",
+          "statement": "alpha_k is chosen to minimize the objective along x^(k-1) - alpha e_k, so stationarity gives e_k^T r_k = 0.",
+          "explanation": "Provides the scalar stationarity condition from which alpha_k is obtained.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.63",
+            "7.64"
+          ]
+        },
+        {
+          "key": "A_symmetric_positive_definite_nonzero_direction_eq098",
+          "statement": "A is symmetric positive definite and e_k is nonzero, so e_k^T A e_k > 0 and division is legitimate.",
+          "explanation": "Ensures the denominator is nonzero and the line minimum exists.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.63",
+            "7.64"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Minimizing the quadratic objective along e_k requires e_k^T r_k = 0; combining this with the residual update r_k = r_(k-1) - alpha_k A e_k yields the stated quotient for alpha_k.",
+        "steps": [
+          {
+            "previousExpression": "x^(k) = x^(k-1) - alpha_k e_k",
+            "resultExpression": "phi(alpha) = J(x^(k-1) - alpha e_k)",
+            "operation": "restrict the objective to the line through x^(k-1) in direction e_k",
+            "explanation": "The scalar coefficient alpha_k is determined by line minimization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alpha_k_minimizes_along_e_k_eq098"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63",
+              "7.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "phi(alpha) = J(x^(k-1) - alpha e_k)",
+            "resultExpression": "e_k^T r_k = 0",
+            "operation": "set the directional derivative at alpha_k to zero and use grad J(x^(k)) = r_k",
+            "explanation": "Stationarity at the line minimum makes the residual orthogonal to e_k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alpha_k_minimizes_along_e_k_eq098",
+              "residual_is_gradient_eq098"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63",
+              "7.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = e_k^T r_k,  r_k = r_(k-1) - alpha_k A e_k",
+            "resultExpression": "0 = e_k^T r_(k-1) - alpha_k e_k^T A e_k",
+            "operation": "substitute the residual update into the orthogonality condition",
+            "explanation": "Separates the known residual numerator from the alpha_k coefficient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_is_gradient_eq098"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63",
+              "7.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = e_k^T r_(k-1) - alpha_k e_k^T A e_k",
+            "resultExpression": "alpha_k = (e_k^T r_(k-1))/(e_k^T A e_k)",
+            "operation": "solve for alpha_k",
+            "explanation": "The denominator is nonzero under positive definiteness and e_k != 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_symmetric_positive_definite_nonzero_direction_eq098"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63",
+              "7.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_coefficient_098",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq098 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k →\n    alpha k = dotProduct (e k) (r (k - 1)) / dotProduct (e k) (A.mulVec (e k))",
+        "declarationCode": "theorem cg_coefficient_098 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) :\n    gfd07_eq098 A r e alpha ↔\n      ∀ k : ℕ, 0 < k →\n        alpha k = dotProduct (e k) (r (k - 1)) / dotProduct (e k) (A.mulVec (e k)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "r",
+          "e",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_coefficient_098",
+            "description": "CG coefficient"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq098"
+    },
+    {
+      "title": "CG iterate update (duplicate)",
+      "summary": "The target is not a new primitive relation: it restates the previously established conjugate-direction update (7.63), using the step length alpha_k defined by (7.65) and beginning from x^(0)=x_0.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.63",
+        "7.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "initial_iterate_eq099",
+          "statement": "x^(0) = x_0 starts the iteration",
+          "explanation": "The recursive update needs the starting iterate supplied by the algorithm initialization.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.63",
+            "7.65"
+          ]
+        },
+        {
+          "key": "positive_integer_step_index_eq099",
+          "statement": "k is a positive integer index of the iteration sequence",
+          "explanation": "This makes the index shift from k-1 to k meaningful in the recurrence.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.63",
+            "7.65"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is not a new primitive relation: it restates the previously established conjugate-direction update (7.63), using the step length alpha_k defined by (7.65) and beginning from x^(0)=x_0.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf {x} ^ {(0)} = \\mathbf {x} _ {0}",
+            "resultExpression": "\\mathbf {x} ^ {(k)} = \\mathbf {x} _ {0} - \\sum_{j=1}^{k} \\alpha_{j} \\mathbf {e}_{j}",
+            "operation": "iterate the recurrence of Eq. (7.63) k times",
+            "explanation": "Each step subtracts alpha_j e_j, so the k-th iterate is the initialized vector minus the accumulated increments.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "initial_iterate_eq099",
+              "positive_integer_step_index_eq099"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf {x} ^ {(k)} = \\mathbf {x} _ {0} - \\sum_{j=1}^{k} \\alpha_{j} \\mathbf {e}_{j}",
+            "resultExpression": "\\mathbf {x} ^ {(k)} = \\mathbf {x} ^ {(k - 1)} - \\alpha_{k} \\mathbf {e}_{k}",
+            "operation": "separate the last summand and identify the preceding partial sum with x^(k-1)",
+            "explanation": "This gives exactly the algorithm's update step, with alpha_k as specified by (7.65).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_integer_step_index_eq099"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.63",
+              "7.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_update_099",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq099 {n : ℕ} (x e : ℕ → Fin n → ℝ) (alpha : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k → x k = x (k - 1) - alpha k • e k",
+        "declarationCode": "theorem cg_update_099 (n : ℕ) (x e : ℕ → Fin n → ℝ) (alpha : ℕ → ℝ) :\n    gfd07_eq099 x e alpha ↔ ∀ k : ℕ, 0 < k → x k = x (k - 1) - alpha k • e k :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "x",
+          "e",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_update_099",
+            "description": "CG iterate update (duplicate)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq099"
+    },
+    {
+      "title": "CG residual update",
+      "summary": "The target residual update is the same recurrence previously numbered as equation 7.64 and is restated in the compact algorithm; it introduces no new premise.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.64"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target residual update is the same recurrence previously numbered as equation 7.64 and is restated in the compact algorithm; it introduces no new premise.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{r}_k = \\mathbf{r}_{k-1} - \\alpha_k \\mathbf{A}\\mathbf{e}_k \\quad (7.64)",
+            "resultExpression": "\\mathbf{r}_k = \\mathbf{r}_{k-1} - \\alpha_k \\mathbf{A}\\mathbf{e}_k",
+            "operation": "restate earlier numbered recurrence",
+            "explanation": "The algorithm line copies the residual update already established in equation 7.64, with only the matrix-vector product spacing rendered as A e_k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_residual_update_100",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq100 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k → r k = r (k - 1) - alpha k • A.mulVec (e k)",
+        "declarationCode": "theorem cg_residual_update_100 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r e : ℕ → Fin n → ℝ)\n    (alpha : ℕ → ℝ) :\n    gfd07_eq100 A r e alpha ↔\n      ∀ k : ℕ, 0 < k → r k = r (k - 1) - alpha k • A.mulVec (e k) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "r",
+          "e",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_residual_update_100",
+            "description": "CG residual update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq100"
+    },
+    {
+      "title": "CG residual norm squared",
+      "summary": "The target is not derived from earlier numbered equations; it is an explicit algorithmic definition of the scalar s_k as the squared Euclidean norm of the residual r_k.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "definition_of_s_k_eq101",
+          "statement": "s_k := \\left\\| \\mathbf{r}_k \\right\\|^2",
+          "explanation": "The algorithm explicitly introduces s_k as the squared Euclidean norm of the current residual vector r_k; this is a scalar shorthand used in the recurrence for e_{k+1}, not an algebraically derived equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target is not derived from earlier numbered equations; it is an explicit algorithmic definition of the scalar s_k as the squared Euclidean norm of the residual r_k.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf {r} _ {k} = \\mathbf {r} _ {k - 1} - \\alpha_ {k} \\mathbf {A} \\mathbf {e} _ {k}",
+            "resultExpression": "s _ {k} = \\left\\| \\mathbf {r} _ {k} \\right\\| ^ {2}",
+            "operation": "Define the scalar s_k as the squared Euclidean norm of the current residual vector r_k.",
+            "explanation": "This is a definitional storage step in the algorithm, not a consequence of the residual update itself.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "definition_of_s_k_eq101"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cg_residual_norm_squared_101",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq101 {n : ℕ} (r : ℕ → Fin n → ℝ) (s : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, s k = dotProduct (r k) (r k)",
+        "declarationCode": "theorem cg_residual_norm_squared_101 (n : ℕ) (r : ℕ → Fin n → ℝ) (s : ℕ → ℝ) :\n    gfd07_eq101 r s ↔ ∀ k : ℕ, s k = dotProduct (r k) (r k) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "r",
+          "s"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_residual_norm_squared_101",
+            "description": "CG residual norm squared"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq101"
+    },
+    {
+      "title": "CG search-direction update (duplicate)",
+      "summary": "The target is equation 7.66 with the algorithm's defined shorthand s_j = ||r_j||^2 substituted for the squared residual norms, provided s_{k-1} is nonzero at that step.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.66"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "residual_squared_norm_shorthand_eq102",
+          "statement": "For each residual index j, s_j := ||r_j||^2, so in particular s_k = ||r_k||^2 and s_{k-1} = ||r_{k-1}||^2.",
+          "explanation": "This is the shorthand used to replace the norm-square ratio in equation 7.66 by s_k/s_{k-1}.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.66"
+          ]
+        },
+        {
+          "key": "nonzero_previous_residual_norm_eq102",
+          "statement": "s_{k-1} = ||r_{k-1}||^2 ≠ 0 at an iterative step where e_{k+1} is formed.",
+          "explanation": "Needed for the quotient s_k/s_{k-1} to be defined; if the residual vanished the iteration would already have reached the exact minimum.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.66"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is equation 7.66 with the algorithm's defined shorthand s_j = ||r_j||^2 substituted for the squared residual norms, provided s_{k-1} is nonzero at that step.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf {e} _ {k + 1} = \\mathbf {r} _ {k} + \\frac {\\left\\| \\mathbf {r} _ {k} \\right\\| ^ {2}}{\\left\\| \\mathbf {r} _ {k - 1} \\right\\| ^ {2}} \\mathbf {e} _ {k}",
+            "resultExpression": "\\mathbf {e} _ {k + 1} = \\mathbf {r} _ {k} + \\frac {s _ {k}}{s _ {k - 1}} \\mathbf {e} _ {k}",
+            "operation": "Replace ||r_k||^2 by s_k and ||r_{k-1}||^2 by s_{k-1}.",
+            "explanation": "The algorithm defines s_j as the squared residual norm, with s_k = ||r_k||^2 displayed immediately before the target recurrence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "residual_squared_norm_shorthand_eq102",
+              "nonzero_previous_residual_norm_eq102"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.66"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly state a termination test guaranteeing s_{k-1} ≠ 0 before the quotient is evaluated."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "cg_direction_update_102",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq102 {n : ℕ} (e r : ℕ → Fin n → ℝ) (s : ℕ → ℝ) : Prop :=\n  ∀ k : ℕ, 0 < k →\n    e (k + 1) = r k + (s k / s (k - 1)) • e k",
+        "declarationCode": "theorem cg_direction_update_102 (n : ℕ) (e r : ℕ → Fin n → ℝ) (s : ℕ → ℝ) :\n    gfd07_eq102 e r s ↔\n      ∀ k : ℕ, 0 < k → e (k + 1) = r k + (s k / s (k - 1)) • e k :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "e",
+          "r",
+          "s"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cg_direction_update_102",
+            "description": "CG search-direction update (duplicate)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq102"
+    },
+    {
+      "title": "Preconditioned linear system",
+      "summary": "Starting from A x = b, left-multiply by the inverse of an invertible L and insert L^(-T)L^T = I between A and x to obtain Eq. (7.67).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.67",
+        "5.54"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "L_square_nonsingular_7_67",
+          "statement": "L is a square nonsingular matrix, so L^(-1) and L^(-T) exist.",
+          "explanation": "The target uses L^(-1) and L^(-T); invertibility of L is required for these operations. Triangularity and sparsity are not needed for the algebraic identity, only for computational efficiency.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.67",
+          "equations": [
+            "5.54"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from A x = b, left-multiply by the inverse of an invertible L and insert L^(-T)L^T = I between A and x to obtain Eq. (7.67).",
+        "steps": [
+          {
+            "previousExpression": "A x = b",
+            "resultExpression": "L^(-1) A x = L^(-1) b",
+            "operation": "left-multiply both sides by L^(-1)",
+            "explanation": "Multiplication by an invertible matrix preserves equality and gives the right-hand-side preconditioning seen in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "L_square_nonsingular_7_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L^(-1) A x = L^(-1) b",
+            "resultExpression": "L^(-1) A L^(-T) L^T x = L^(-1) b",
+            "operation": "insert L^(-T)L^T = I between A and x and reassociate products",
+            "explanation": "Since L^(-T) = (L^T)^(-1), one has L^(-T)L^T = I, so inserting it does not change the left-hand side; reassociation yields the target factored form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "L_square_nonsingular_7_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The immediate surrounding text calls this the original problem but does not cite Eq. (5.54) by number; the identification with Eq. (5.54) rests on the identical displayed system A x = b. Symmetry and positive definiteness of L^(-1) A L^(-T) are discussed separately and are not required for deriving the displayed equality.",
+          "Matrix.inv is Lean's total inverse; invertibility of L is not assumed."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "preconditioned_system_7_67",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq67 {n : ℕ} (L A : Matrix (Fin n) (Fin n) ℝ) (x b : Fin n → ℝ) : Prop :=\n  ((L⁻¹ * A * Matrix.transpose L⁻¹ * Matrix.transpose L).mulVec x) = (L⁻¹).mulVec b",
+        "declarationCode": "theorem preconditioned_system_7_67 (n : ℕ) (L A : Matrix (Fin n) (Fin n) ℝ) (x b : Fin n → ℝ) :\n    gfd07_eq67 L A x b ↔\n      ((L⁻¹ * A * Matrix.transpose L⁻¹ * Matrix.transpose L).mulVec x) =\n        (L⁻¹).mulVec b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "L",
+          "A",
+          "x",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "preconditioned_system_7_67",
+            "description": "Preconditioned linear system"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.67"
+    },
+    {
+      "title": "Augmented block linear system",
+      "summary": "The augmented equation is constructed by adjoining A^T y = c to the original system A x = b and writing the pair in block-matrix form with variable ordering (y, x), which is symmetric for any A.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.68"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonsymmetric_original_problem_7_68",
+          "statement": "The original linear-algebra problem has a non-symmetric coefficient matrix A.",
+          "explanation": "This motivates replacing the original system with a symmetric augmented system.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.68",
+          "equations": []
+        },
+        {
+          "key": "original_system_7_68",
+          "statement": "The original problem to be solved is A x = b.",
+          "explanation": "The first block row of the augmented equation must recover the original equation for the same x; the equation itself is implicit in the surrounding discussion.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.68",
+          "equations": []
+        },
+        {
+          "key": "auxiliary_transpose_equation_7_68",
+          "statement": "Introduce an auxiliary vector y and the complementary equation A^T y = c for a compatible vector c.",
+          "explanation": "Together with Ax=b this supplies the two block equations represented by equation 7.68.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.68",
+          "equations": []
+        },
+        {
+          "key": "compatible_block_dimensions_7_68",
+          "statement": "A, x, b, y, and c have compatible dimensions so that Ax, A^T y, and the block products are defined.",
+          "explanation": "Needed for multiplication by the block matrix and vectors in equation 7.68.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.68",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The augmented equation is constructed by adjoining A^T y = c to the original system A x = b and writing the pair in block-matrix form with variable ordering (y, x), which is symmetric for any A.",
+        "steps": [
+          {
+            "previousExpression": "A x = b",
+            "resultExpression": "A x = b, \\quad A^T y = c",
+            "operation": "Adjoin a complementary transpose equation using an auxiliary vector y.",
+            "explanation": "This is the double or augmented problem referred to in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "original_system_7_68",
+              "auxiliary_transpose_equation_7_68",
+              "compatible_block_dimensions_7_68"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A x = b, \\quad A^T y = c",
+            "resultExpression": "\\begin{pmatrix} 0 & A \\\\ A^T & 0 \\end{pmatrix} \\begin{pmatrix} y \\\\ x \\end{pmatrix} = \\begin{pmatrix} b \\\\ c \\end{pmatrix}",
+            "operation": "Stack the equations in block form, placing y before x.",
+            "explanation": "The top block row gives 0*y + A*x = b, and the bottom block row gives A^T*y + 0*x = c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "auxiliary_transpose_equation_7_68",
+              "compatible_block_dimensions_7_68"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "M = \\begin{pmatrix} 0 & A \\\\ A^T & 0 \\end{pmatrix}",
+            "resultExpression": "M^T = \\begin{pmatrix} 0 & A \\\\ A^T & 0 \\end{pmatrix} = M",
+            "operation": "Transpose the block matrix.",
+            "explanation": "The two off-diagonal blocks exchange under transposition, so the augmented matrix is symmetric even though A need not be.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0\\,y + A x = b",
+            "resultExpression": "A x = b",
+            "operation": "Extract the first block row.",
+            "explanation": "Thus the x-component of a solution of the augmented system satisfies the original equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "original_system_7_68"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No earlier numbered equation is explicitly invoked in the supplied target context; in particular, adjacency to equation 7.67 is not evidence of derivation.",
+          "The text does not specify c or state conditions guaranteeing existence of y; consistency of the augmented system may require c to lie in the range of A^T.",
+          "The block matrix equation is decoded into its two row equations A x = b and Aᵀ y = c."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "augmented_block_system_7_68",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq68 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (x y b c : Fin n → ℝ) : Prop :=\n  A.mulVec x = b ∧ (Matrix.transpose A).mulVec y = c",
+        "declarationCode": "theorem augmented_block_system_7_68 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ)\n    (x y b c : Fin n → ℝ) :\n    gfd07_eq68 A x y b c ↔\n      A.mulVec x = b ∧ (Matrix.transpose A).mulVec y = c :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "x",
+          "y",
+          "b",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "augmented_block_system_7_68",
+            "description": "Augmented block linear system"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.68"
     }
   ]
 }

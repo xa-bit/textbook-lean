@@ -1407,3 +1407,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq056, 7.40, 7.45a/b, 7.46, eq069, 7.47, 7.48, eq072, 7.49–7.54, eq076, eq077, eq079 (combined 565→583; progressive 477→495). All 18 kernel_verified.
 - Formalization: discrete pressure x-term eq056 and y-sum 7.40; transport streamfunction 7.45a/b; streamfunction tendency 7.46 and continuation eq069; implicit Poisson update 7.47, forcing 7.48 + eq072; homogeneous mode 7.49; mode expansion 7.50 (∑ over Fin N); discrete Poisson 7.51; Jacobi update eq076, residual eq077/7.52; Gauss-Seidel residual eq079/7.53; SOR estimate 7.54 (~ encoded as positive-constant proportionality). All complex derivatives/discrete stencil blocks are scalar placeholders; statements are declarative `Iff.rfl`.
 - Chapter 7: 63→81/104 verified (80 kernel_verified + 1 semantic_reviewed; 23 extracted). Global: 583 verified (450 kernel_verified + 133 semantic_reviewed), extracted 1009. Reinsert: ch7 inserted 23 / skipped 81; derivations 1237. typecheck, lake build (19617 jobs), npm test 38/38 pass.
+
+
+## 111. Chapter 7 Lean complete: conjugate-gradient method and preconditioning (23 equations)
+
+- Added the final 23 chapter-7 fixtures: 7.55–7.68 and unnumbered eq086/eq087/eq088/eq097–eq102 (combined 583→606; progressive 495→518). Results: 11 kernel_verified + 12 semantic_reviewed (all 23 verified).
+- Formalization uses actual `Fin n → ℝ` vectors, `dotProduct`, `Matrix.mulVec`, matrix transpose/inverse: CG objective 7.55, gradient 7.56, steepest-descent step/length 7.57/7.58 and eq086–eq088; direction expansion 7.59, A-conjugacy 7.60, objective expansion 7.61, coefficient formulas 7.62/7.65, updates 7.63/7.66, residual expansion 7.64; initialization eq097, coefficient eq098, iterate update eq099, residual update eq100, norm-squared eq101, direction update eq102; preconditioned system 7.67 (Matrix.inv is total; no invertibility assumed); augmented block system 7.68 decoded into A x = b and Aᵀ y = c.
+- Chapter 7: 81→104/104 verified (91 kernel_verified + 13 semantic_reviewed; 0 extracted). Global: 606 verified (461 kernel_verified + 145 semantic_reviewed), extracted 986. Reinsert: ch7 inserted 0 / skipped 104; derivations 1237. typecheck, lake build (19663 jobs), npm test 38/38 pass.
+- Next chapter in the all-formula Lean sequence: chapter 8 (91 equations, currently 0 formalized).
