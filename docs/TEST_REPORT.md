@@ -1400,3 +1400,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 7.36a/b, 7.37–7.43, unnumbered eq049/eq051/eq053/eq060/eq062/eq063/eq064/eq065 (combined 549→565; progressive 461→477). All 16 kernel_verified.
 - Formalization: transport momentum 7.36a/b and forcing Fx/Fy definitions eq049/eq051; elliptic pressure 7.37 + continuation eq053; boundary normal derivatives 7.38/7.39; discrete no-divergence 7.41; staggered leapfrog u/v updates 7.42a and eq060; discrete pressure equation 7.43 (uses symmetric v-slot; source prints u typo); divergence constraint eq062; transport momentum eq063/eq064; consistent derivative eq065. Derivative terms are aggregated scalar placeholders except explicit scalar quotient formulas. Declarative `Iff.rfl` statements.
 - Chapter 7: 47→63/104 verified (62 kernel_verified + 1 semantic_reviewed; 41 extracted). Global: 565 verified (432 kernel_verified + 133 semantic_reviewed), extracted 1027. Reinsert: ch7 inserted 41 / skipped 63; derivations 1237. typecheck, lake build (19581 jobs), npm test 38/38 pass.
+
+
+## 110. Chapter 7 Lean batch 5: streamfunction formulation and Laplacian inversion (18 equations)
+
+- Added fixtures for eq056, 7.40, 7.45a/b, 7.46, eq069, 7.47, 7.48, eq072, 7.49–7.54, eq076, eq077, eq079 (combined 565→583; progressive 477→495). All 18 kernel_verified.
+- Formalization: discrete pressure x-term eq056 and y-sum 7.40; transport streamfunction 7.45a/b; streamfunction tendency 7.46 and continuation eq069; implicit Poisson update 7.47, forcing 7.48 + eq072; homogeneous mode 7.49; mode expansion 7.50 (∑ over Fin N); discrete Poisson 7.51; Jacobi update eq076, residual eq077/7.52; Gauss-Seidel residual eq079/7.53; SOR estimate 7.54 (~ encoded as positive-constant proportionality). All complex derivatives/discrete stencil blocks are scalar placeholders; statements are declarative `Iff.rfl`.
+- Chapter 7: 63→81/104 verified (80 kernel_verified + 1 semantic_reviewed; 23 extracted). Global: 583 verified (450 kernel_verified + 133 semantic_reviewed), extracted 1009. Reinsert: ch7 inserted 23 / skipped 81; derivations 1237. typecheck, lake build (19617 jobs), npm test 38/38 pass.

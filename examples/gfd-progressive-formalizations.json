@@ -69658,6 +69658,2970 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch07-eq065"
+    },
+    {
+      "title": "x-direction discrete pressure-flux term",
+      "summary": "Discretizing the x-part of the elliptic pressure operator in 7.37, after multiplying by rho_0, gives the h-weighted face gradients and their outer centered difference shown in the target fragment.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_nonzero_reference_density_eq056",
+          "statement": "rho_0 is constant and nonzero, so 7.37 can be multiplied by rho_0 to replace (h/rho_0) partial p/partial x with h partial p/partial x.",
+          "explanation": "The displayed discrete term contains no 1/rho_0 factor, while 7.37 contains h/rho_0; this scaling removes that denominator.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "uniform_rectangular_grid_eq056",
+          "statement": "The domain is covered by a rectangular grid with spacings Delta x and Delta y, and pressure unknowns are denoted tilde p_{i,j}.",
+          "explanation": "This supplies the grid indices and finite spacings used in the target expression.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "face_centered_layer_thickness_eq056",
+          "statement": "The layer thickness h is evaluated at cell faces x_{i+1/2} and x_{i-1/2}, giving h_{i+1/2} and h_{i-1/2}.",
+          "explanation": "The continuous coefficient h inside the x-derivative is approximated at the two faces where the pressure gradient flux is evaluated.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "centered_pressure_gradients_eq056",
+          "statement": "At face i+1/2, partial p/partial x is approximated by (tilde p_{i+1,j} - tilde p_{i,j})/Delta x; at face i-1/2 it is approximated by (tilde p_{i,j} - tilde p_{i-1,j})/Delta x.",
+          "explanation": "These are the centered face-gradient approximations used to form the h-weighted pressure flux.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "outer_centered_divergence_eq056",
+          "statement": "The outer x-derivative is approximated by the difference of the two face fluxes divided by Delta x.",
+          "explanation": "Applying this flux difference yields the target one-dimensional divergence term.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Discretizing the x-part of the elliptic pressure operator in 7.37, after multiplying by rho_0, gives the h-weighted face gradients and their outer centered difference shown in the target fragment.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}\\right)",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\left(h\\frac{\\partial p}{\\partial x}\\right)",
+            "operation": "Multiply the elliptic equation by the constant nonzero reference density rho_0.",
+            "explanation": "This clears the 1/rho_0 factor present in equation 7.37 and matches the coefficient structure of the discrete equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_nonzero_reference_density_eq056"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}\\left(h\\frac{\\partial p}{\\partial x}\\right)",
+            "resultExpression": "\\left\\{h_{i+1/2}\\frac{\\tilde p_{i+1,j}-\\tilde p_{i,j}}{\\Delta x},\\quad h_{i-1/2}\\frac{\\tilde p_{i,j}-\\tilde p_{i-1,j}}{\\Delta x}\\right\\}",
+            "operation": "Evaluate the h-weighted pressure flux at the two x-faces using centered pressure differences and face-centered h.",
+            "explanation": "The continuous derivative is replaced by face fluxes on the rectangular grid.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_rectangular_grid_eq056",
+              "face_centered_layer_thickness_eq056",
+              "centered_pressure_gradients_eq056"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left\\{h_{i+1/2}\\frac{\\tilde p_{i+1,j}-\\tilde p_{i,j}}{\\Delta x},\\quad h_{i-1/2}\\frac{\\tilde p_{i,j}-\\tilde p_{i-1,j}}{\\Delta x}\\right\\}",
+            "resultExpression": "\\frac{1}{\\Delta x}\\left(h_{i+1/2}\\frac{\\tilde p_{i+1,j}-\\tilde p_{i,j}}{\\Delta x}-h_{i-1/2}\\frac{\\tilde p_{i,j}-\\tilde p_{i-1,j}}{\\Delta x}\\right)",
+            "operation": "Take the difference of the right-face and left-face fluxes divided by Delta x.",
+            "explanation": "This is the discretized outer x-divergence and gives exactly the target fragment.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "outer_centered_divergence_eq056"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target is only the x-direction summand and ends with a plus sign; the y-direction summand and right-hand side rho_0 Q_{ij} occur in the continuation numbered 7.40.",
+          "The surrounding text does not define Q_{ij}; this does not affect the derivation of the isolated x-term fragment.",
+          "The pressure flux term is a scalar placeholder computed from the explicit finite-difference expression."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_pressure_xterm_056",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq056 (xterm hR hL pR pC pL dx : ℝ) : Prop :=\n  xterm = (1 / dx) * (hR * (pR - pC) / dx - hL * (pC - pL) / dx)",
+        "declarationCode": "theorem discrete_pressure_xterm_056 (xterm hR hL pR pC pL dx : ℝ) :\n    gfd07_eq056 xterm hR hL pR pC pL dx ↔\n      xterm = (1 / dx) * (hR * (pR - pC) / dx - hL * (pC - pL) / dx) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xterm",
+          "hR",
+          "hL",
+          "pR",
+          "pC",
+          "pL",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_pressure_xterm_056",
+            "description": "x-direction discrete pressure-flux term"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq056"
+    },
+    {
+      "title": "Discrete elliptic pressure equation",
+      "summary": "Equation 7.40 follows by multiplying the elliptic pressure equation (7.37) by constant rho0 and discretizing its two flux-divergence terms with centered face differences on a rectangular five-point grid, with Qij representing the grid approximation to the divergence of the force terms.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.40",
+        "7.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rectangular_grid_7_40",
+          "statement": "The pressure equation is discretized on a rectangular grid.",
+          "explanation": "The centered differences use x- and y-grid indices and uniform separations Δx and Δy.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "pressure_at_grid_points_7_40",
+          "statement": "The unknowns \\tilde{p}_{i,j} approximate pressure at grid points (i,j).",
+          "explanation": "This identifies the tilde pressure values appearing in the stencil as the discrete pressure unknowns.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "five_point_stencil_7_40",
+          "statement": "Each grid-point equation couples the central pressure and its four x/y neighbors.",
+          "explanation": "This supports using p_{i±1,j} and p_{i,j±1} in the two divergence terms.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "rho0_constant_nonzero_7_40",
+          "statement": "\\rho_0 is a constant nonzero reference density.",
+          "explanation": "A constant \\rho_0 can be moved outside derivatives and used to multiply Equation (7.37) through.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "uniform_spacings_7_40",
+          "statement": "The grid spacings \\Delta x and \\Delta y are uniform over each displayed stencil.",
+          "explanation": "The target uses a single \\Delta x and \\Delta y rather than face-dependent spacings.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "face_centered_layer_depth_7_40",
+          "statement": "h_{i+1/2}, h_{i-1/2}, h_{j+1/2}, and h_{j-1/2} denote layer depths at the corresponding cell faces.",
+          "explanation": "The face-depth values are the coefficients multiplying the pressure differences in the flux approximation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "centered_flux_difference_7_40",
+          "statement": "Flux divergences are approximated by centered differences of face fluxes, using \\tilde{p} for p.",
+          "explanation": "For example, ∂_x(h∂_x p) is approximated by [h_{i+1/2}(p_{i+1,j}-p_{i,j})/Δx - h_{i-1/2}(p_{i,j}-p_{i-1,j})/Δx]/Δx, with the analogous y expression.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "qij_force_divergence_7_40",
+          "statement": "Q_{ij} denotes the grid approximation to ∂F_x/∂x + ∂F_y/∂y at (i,j).",
+          "explanation": "This identifies the \\rho_0 Q_{ij} right-hand side with the discretized forcing-divergence term inherited from 7.37.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        },
+        {
+          "key": "smooth_fluxes_7_40",
+          "statement": "The fields or face fluxes are smooth enough for the centered differences to approximate the flux divergences.",
+          "explanation": "This justifies replacing derivatives by the displayed finite differences.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.40",
+          "equations": [
+            "7.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 7.40 follows by multiplying the elliptic pressure equation (7.37) by constant rho0 and discretizing its two flux-divergence terms with centered face differences on a rectangular five-point grid, with Qij representing the grid approximation to the divergence of the force terms.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_x(h\\rho_0^{-1}\\partial_x p)+\\partial_y(h\\rho_0^{-1}\\partial_y p)=\\partial_x F_x+\\partial_y F_y",
+            "resultExpression": "\\partial_x(h\\partial_x p)+\\partial_y(h\\partial_y p)=\\rho_0(\\partial_x F_x+\\partial_y F_y)",
+            "operation": "Multiply Equation (7.37) by the constant nonzero rho0.",
+            "explanation": "Because rho0 is constant, it cancels in the derivative coefficients and multiplies the forcing divergence on the right.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho0_constant_nonzero_7_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\rho_0(\\partial_x F_x+\\partial_y F_y)",
+            "resultExpression": "\\rho_0 Q_{ij}",
+            "operation": "Replace the grid-point forcing divergence by its discrete value Q_{ij}.",
+            "explanation": "The resulting right-hand side has the form displayed in the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "qij_force_divergence_7_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_x(h\\partial_x p)",
+            "resultExpression": "\\frac{1}{\\Delta x}\\left(h_{i+1/2}\\frac{\\tilde{p}_{i+1,j}-\\tilde{p}_{i,j}}{\\Delta x}-h_{i-1/2}\\frac{\\tilde{p}_{i,j}-\\tilde{p}_{i-1,j}}{\\Delta x}\\right)",
+            "operation": "Apply centered face-flux differences in x.",
+            "explanation": "The pressure difference gives the face flux and the outer difference divides by Δx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_spacings_7_40",
+              "face_centered_layer_depth_7_40",
+              "centered_flux_difference_7_40",
+              "pressure_at_grid_points_7_40",
+              "smooth_fluxes_7_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_y(h\\partial_y p)",
+            "resultExpression": "\\frac{1}{\\Delta y}\\left(h_{j+1/2}\\frac{\\tilde{p}_{i,j+1}-\\tilde{p}_{i,j}}{\\Delta y}-h_{j-1/2}\\frac{\\tilde{p}_{i,j}-\\tilde{p}_{i,j-1}}{\\Delta y}\\right)",
+            "operation": "Apply centered face-flux differences in y.",
+            "explanation": "This produces the y-direction term displayed in the extracted target line.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_spacings_7_40",
+              "face_centered_layer_depth_7_40",
+              "centered_flux_difference_7_40",
+              "pressure_at_grid_points_7_40",
+              "smooth_fluxes_7_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "x-stencil + y-stencil = \\rho_0 Q_{ij}",
+            "resultExpression": "Equation (7.40), with the sum of the x and y face-difference terms equal to \\rho_0 Q_{ij}",
+            "operation": "Sum the x and y discretizations and equate the result to the discretized forcing term.",
+            "explanation": "This is the full rectangular five-point pressure equation; the supplied raw target line shows only its y-direction term while the surrounding display includes the preceding x-direction term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rectangular_grid_7_40",
+              "five_point_stencil_7_40",
+              "pressure_at_grid_points_7_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text warns that Q_{ij} depends on the unknown velocity and pressure-gradient fields, but it does not explicitly define the discrete divergence used to form Q_{ij}.",
+          "The extracted raw line for 7.40 contains only the y-direction term, whereas the surrounding display shows the full equation as the x term plus the y term equal to rho0 Q_{ij}.",
+          "The exact face-centering or averaging prescription for h, and any boundary treatment, is not specified in the supplied target context.",
+          "The x and y pressure-flux terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_pressure_equation_7_40",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq40 (xterm yterm rho0 Qij : ℝ) : Prop :=\n  xterm + yterm = rho0 * Qij",
+        "declarationCode": "theorem discrete_pressure_equation_7_40 (xterm yterm rho0 Qij : ℝ) :\n    gfd07_eq40 xterm yterm rho0 Qij ↔ xterm + yterm = rho0 * Qij :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xterm",
+          "yterm",
+          "rho0",
+          "Qij"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_pressure_equation_7_40",
+            "description": "Discrete elliptic pressure equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.40"
+    },
+    {
+      "title": "Transport streamfunction: u-component",
+      "summary": "Rigid-lid continuity makes the volume transport divergence-free, so it admits a transport streamfunction Ψ with hu = -∂Ψ/∂y; writing Ψ = hψ up to a spatially constant gauge gives hu = -∂(hψ)/∂y = -∂Ψ/∂y.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.45a",
+        "7.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_7_45a",
+          "statement": "The rigid-lid approximation is in force, so the depth-integrated horizontal transport is nondivergent as in (7.35).",
+          "explanation": "This supplies the compatibility condition for defining a horizontal transport streamfunction.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45a",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "smooth_transport_7_45a",
+          "statement": "hu and hv are sufficiently smooth that their first derivatives exist and mixed partial derivatives commute.",
+          "explanation": "Needed to equate mixed derivatives when constructing Ψ.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45a",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "single_valued_streamfunction_7_45a",
+          "statement": "On the working domain, Ψ can be chosen single-valued, for example on a simply connected domain or when circulation periods vanish.",
+          "explanation": "Ensures that the local closed form integrates to a single scalar streamfunction; at least local existence is enough for the differential identity.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45a",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "streamfunction_sign_7_45a",
+          "statement": "The streamfunction orientation is chosen as hu = -∂Ψ/∂y and hv = +∂Ψ/∂x.",
+          "explanation": "This fixes the sign convention consistent with the transport being directed with higher Ψ to its right.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45a",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "definition_hpsi_7_45a",
+          "statement": "The generalized velocity streamfunction ψ is related to Ψ through equal spatial derivatives, equivalently hψ = Ψ + C(t) with a spatially constant gauge C(t).",
+          "explanation": "This is the identification in the displayed chain hψ ↔ Ψ and allows the middle expression in (7.45a).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45a",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "nonzero_depth_7_45a",
+          "statement": "The layer depth h is finite and nonzero, physically h > 0, so ψ can be obtained from Ψ by division by h.",
+          "explanation": "Needed to introduce the generalized velocity streamfunction ψ = (Ψ + C(t))/h.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45a",
+          "equations": [
+            "7.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rigid-lid continuity makes the volume transport divergence-free, so it admits a transport streamfunction Ψ with hu = -∂Ψ/∂y; writing Ψ = hψ up to a spatially constant gauge gives hu = -∂(hψ)/∂y = -∂Ψ/∂y.",
+        "steps": [
+          {
+            "previousExpression": "∂(h u)/∂x + ∂(h v)/∂y = 0",
+            "resultExpression": "∂(h v)/∂y = -∂(h u)/∂x",
+            "operation": "Rearrange the divergence-free transport condition.",
+            "explanation": "This is the integrability condition for a scalar Ψ whose derivatives would be (Ψ_x, Ψ_y) = (hv, -hu).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rigid_lid_7_45a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂(h v)/∂y = -∂(h u)/∂x",
+            "resultExpression": "There exists Ψ with Ψ_x = h v and Ψ_y = -h u",
+            "operation": "Apply the compatibility condition for a gradient field: ∂_y Ψ_x = ∂_x Ψ_y.",
+            "explanation": "Smoothness permits equality of mixed partials, and single-valuedness fixes a scalar streamfunction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_transport_7_45a",
+              "single_valued_streamfunction_7_45a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ψ_x = h v, Ψ_y = -h u",
+            "resultExpression": "h u = -∂Ψ/∂y, h v = +∂Ψ/∂x",
+            "operation": "Read off the transport components using the selected streamfunction sign convention.",
+            "explanation": "These are the two defining relations of the volume transport streamfunction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "streamfunction_sign_7_45a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h u = -∂Ψ/∂y with Ψ = hψ + C(t)",
+            "resultExpression": "h u = -∂(hψ)/∂y = -∂Ψ/∂y",
+            "operation": "Substitute Ψ = hψ + C(t); the gauge term C(t) disappears under spatial differentiation.",
+            "explanation": "This introduces the generalized velocity streamfunction ψ and yields the target equality.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "definition_hpsi_7_45a",
+              "nonzero_depth_7_45a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The excerpt does not state the boundary topology or the gauge condition for globally single-valued Ψ; the differential identity itself only requires local existence and is unaffected by an additive function of time."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "transport_streamfunction_u_7_45a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq45a (hu dhpsi_dy dPsi_dy : ℝ) : Prop :=\n  hu = -dhpsi_dy ∧ dhpsi_dy = dPsi_dy",
+        "declarationCode": "theorem transport_streamfunction_u_7_45a (hu dhpsi_dy dPsi_dy : ℝ) :\n    gfd07_eq45a hu dhpsi_dy dPsi_dy ↔ hu = -dhpsi_dy ∧ dhpsi_dy = dPsi_dy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hu",
+          "dhpsi_dy",
+          "dPsi_dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "transport_streamfunction_u_7_45a",
+            "description": "Transport streamfunction: u-component"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.45a"
+    },
+    {
+      "title": "Transport streamfunction: v-component",
+      "summary": "Rigid-lid continuity makes the volume transport divergence-free, so it admits a transport streamfunction with hu = -∂Ψ/∂y and hv = +∂Ψ/∂x; using (7.45a)'s identification Ψ = hψ gives hv = ∂(hψ)/∂x = ∂Ψ/∂x.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.45b",
+        "7.35",
+        "7.45a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_transport_nondivergence_7_45b",
+          "statement": "Under the rigid-lid approximation, the horizontal volume transport is nondivergent: ∂(hu)/∂x + ∂(hv)/∂y = 0.",
+          "explanation": "This is equation (7.35) in the rigid-lid context and provides the condition for a transport streamfunction.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45b",
+          "equations": [
+            "7.35",
+            "7.45a"
+          ]
+        },
+        {
+          "key": "volume_transport_streamfunction_identity_7_45b",
+          "statement": "The generalized volume-transport streamfunction is identified with hψ, i.e. Ψ = hψ, as displayed in (7.45a).",
+          "explanation": "The middle and right members of (7.45a) set hψ = Ψ, allowing the transport-streamfunction derivatives to be written in terms of either hψ or Ψ.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45b",
+          "equations": [
+            "7.35",
+            "7.45a"
+          ]
+        },
+        {
+          "key": "smooth_simply_connected_transport_field_7_45b",
+          "statement": "Assume hu and hv are sufficiently smooth and the horizontal domain is simply connected, or work locally, so that a divergence-free planar transport admits a single-valued streamfunction.",
+          "explanation": "Smoothness and simple connectivity ensure the closed one-form (hv) dx - (hu) dy is exact, giving Ψ with ∂xΨ = hv and ∂yΨ = -hu.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.45b",
+          "equations": [
+            "7.35",
+            "7.45a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rigid-lid continuity makes the volume transport divergence-free, so it admits a transport streamfunction with hu = -∂Ψ/∂y and hv = +∂Ψ/∂x; using (7.45a)'s identification Ψ = hψ gives hv = ∂(hψ)/∂x = ∂Ψ/∂x.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial(hu)}{\\partial x} + \\frac{\\partial(hv)}{\\partial y} = 0",
+            "resultExpression": "\\frac{\\partial(hv)}{\\partial y} = -\\frac{\\partial(hu)}{\\partial x} = \\frac{\\partial(-hu)}{\\partial x}",
+            "operation": "Rearrange the rigid-lid continuity equation (7.35).",
+            "explanation": "This is the integrability condition for the transport components.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rigid_lid_transport_nondivergence_7_45b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.45a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial(hv)}{\\partial y} = \\frac{\\partial(-hu)}{\\partial x}",
+            "resultExpression": "\\exists\\,\\Psi:\\quad d\\Psi = (hv)\\,dx + (-hu)\\,dy",
+            "operation": "Apply planar exactness to the closed one-form (hv) dx - (hu) dy.",
+            "explanation": "Zero divergence plus smoothness and simple connectivity yield a single-valued transport streamfunction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_simply_connected_transport_field_7_45b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.45a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d\\Psi = (hv)\\,dx - (hu)\\,dy",
+            "resultExpression": "\\frac{\\partial\\Psi}{\\partial x} = hv,\\qquad \\frac{\\partial\\Psi}{\\partial y} = -hu",
+            "operation": "Compare the differential coefficients.",
+            "explanation": "This is the standard transport-streamfunction representation with the sign convention used in (7.45a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.45a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "hu = -\\frac{\\partial(h\\psi)}{\\partial y} = -\\frac{\\partial\\Psi}{\\partial y}",
+            "resultExpression": "\\Psi = h\\psi,\\qquad hv = \\frac{\\partial\\Psi}{\\partial x} = \\frac{\\partial(h\\psi)}{\\partial x}",
+            "operation": "Use the identification displayed in (7.45a) and substitute Ψ = hψ into the x-derivative component.",
+            "explanation": "The y-component fixes the identification with hψ, and the streamfunction representation supplies the complementary x-component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "volume_transport_streamfunction_identity_7_45b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.45a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "hv = \\frac{\\partial\\Psi}{\\partial x} = \\frac{\\partial(h\\psi)}{\\partial x}",
+            "resultExpression": "h v = +\\frac{\\partial(h\\psi)}{\\partial x} = +\\frac{\\partial\\Psi}{\\partial x}",
+            "operation": "Write the equation in the ordering and signs of (7.45b).",
+            "explanation": "This is exactly the stated volume-transport streamfunction component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.45a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text does not explicitly state smoothness or simple connectivity of the horizontal domain; these are needed for a globally single-valued streamfunction, while a local representation is always possible.",
+          "Equation (7.45a), read only as equality of y-derivatives, would allow an x-dependent integration function; the standard definition of Ψ as a transport streamfunction (or boundary transport data) fixes that freedom. An additive constant in Ψ is immaterial."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "transport_streamfunction_v_7_45b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq45b (hv dhpsi_dx dPsi_dx : ℝ) : Prop :=\n  hv = dhpsi_dx ∧ dhpsi_dx = dPsi_dx",
+        "declarationCode": "theorem transport_streamfunction_v_7_45b (hv dhpsi_dx dPsi_dx : ℝ) :\n    gfd07_eq45b hv dhpsi_dx dPsi_dx ↔ hv = dhpsi_dx ∧ dhpsi_dx = dPsi_dx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hv",
+          "dhpsi_dx",
+          "dPsi_dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "transport_streamfunction_v_7_45b",
+            "description": "Transport streamfunction: v-component"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.45b"
+    },
+    {
+      "title": "Streamfunction tendency equation",
+      "summary": "Dividing the two momentum equations by h, taking the y-derivative of the x-momentum equation and the x-derivative of the y-momentum equation, subtracting to eliminate pressure, commuting the time derivative through the spatial derivatives, and substituting hu = -Ψ_y and hv = Ψ_x gives equation (7.46).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.46",
+        "7.36a",
+        "7.36b",
+        "7.45a",
+        "7.45b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "h_nonzero_7_46",
+          "statement": "h ≠ 0 wherever the momentum equations are divided by h.",
+          "explanation": "Division by h in the stated elimination procedure requires h to be nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.46",
+          "equations": [
+            "7.36a",
+            "7.36b",
+            "7.45a",
+            "7.45b"
+          ]
+        },
+        {
+          "key": "rho0_spatially_constant_7_46",
+          "statement": "ρ₀ is a spatially constant reference density.",
+          "explanation": "The pressure derivatives cancel between the x- and y-differentiated equations only when (1/ρ₀) can be pulled through the spatial derivatives as a constant factor.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.46",
+          "equations": [
+            "7.36a",
+            "7.36b",
+            "7.45a",
+            "7.45b"
+          ]
+        },
+        {
+          "key": "smooth_fields_7_46",
+          "statement": "p, h, hu, hv, F_x, and F_y are sufficiently smooth that mixed spatial derivatives commute, p_xy = p_yx, and spatial and temporal derivatives commute where required.",
+          "explanation": "Needed to differentiate the momentum equations, identify the two pressure derivatives as equal, and interchange ∂/∂t with ∂/∂x and ∂/∂y.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.46",
+          "equations": [
+            "7.36a",
+            "7.36b",
+            "7.45a",
+            "7.45b"
+          ]
+        },
+        {
+          "key": "h_time_independent_7_46",
+          "statement": "∂h/∂t = 0.",
+          "explanation": "Allows (1/h) ∂_t(hv) = ∂_t(hv/h) and similarly for hu, producing the time derivative outside the streamfunction operator in (7.46).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.46",
+          "equations": [
+            "7.36a",
+            "7.36b",
+            "7.45a",
+            "7.45b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dividing the two momentum equations by h, taking the y-derivative of the x-momentum equation and the x-derivative of the y-momentum equation, subtracting to eliminate pressure, commuting the time derivative through the spatial derivatives, and substituting hu = -Ψ_y and hv = Ψ_x gives equation (7.46).",
+        "steps": [
+          {
+            "previousExpression": "∂_t(h u) = -(h/ρ₀) ∂_x p + F_x",
+            "resultExpression": "(1/h) ∂_t(h u) = -(1/ρ₀) ∂_x p + F_x/h",
+            "operation": "Divide equation (7.36a) by h",
+            "explanation": "Prepares the x-momentum equation for pressure elimination.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_nonzero_7_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.45a",
+              "7.45b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂_t(h v) = -(h/ρ₀) ∂_y p + F_y",
+            "resultExpression": "(1/h) ∂_t(h v) = -(1/ρ₀) ∂_y p + F_y/h",
+            "operation": "Divide equation (7.36b) by h",
+            "explanation": "Prepares the y-momentum equation for pressure elimination.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_nonzero_7_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.45a",
+              "7.45b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(1/h) ∂_t(h u) = -(1/ρ₀) ∂_x p + F_x/h; (1/h) ∂_t(h v) = -(1/ρ₀) ∂_y p + F_y/h",
+            "resultExpression": "∂_y[(1/h) ∂_t(h u)] = -(1/ρ₀) p_xy + ∂_y(F_x/h); ∂_x[(1/h) ∂_t(h v)] = -(1/ρ₀) p_yx + ∂_x(F_y/h)",
+            "operation": "Differentiate the divided x-momentum equation by y and the divided y-momentum equation by x",
+            "explanation": "Both differentiated pressure terms are proportional to the same mixed derivative of p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho0_spatially_constant_7_46",
+              "smooth_fields_7_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.45a",
+              "7.45b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂_y[(1/h) ∂_t(h u)] = -(1/ρ₀) p_xy + ∂_y(F_x/h); ∂_x[(1/h) ∂_t(h v)] = -(1/ρ₀) p_yx + ∂_x(F_y/h)",
+            "resultExpression": "∂_x[(1/h) ∂_t(h v)] - ∂_y[(1/h) ∂_t(h u)] = ∂_x(F_y/h) - ∂_y(F_x/h)",
+            "operation": "Subtract the y-differentiated x-momentum equation from the x-differentiated y-momentum equation",
+            "explanation": "The pressure terms cancel because p_xy = p_yx; this direction of subtraction matches the target sign.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho0_spatially_constant_7_46",
+              "smooth_fields_7_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.45a",
+              "7.45b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂_x[(1/h) ∂_t(h v)] - ∂_y[(1/h) ∂_t(h u)] = ∂_x(F_y/h) - ∂_y(F_x/h)",
+            "resultExpression": "∂_t{ ∂_x[(h v)/h] - ∂_y[(h u)/h] } = ∂_x(F_y/h) - ∂_y(F_x/h)",
+            "operation": "Use ∂h/∂t = 0 and interchange temporal and spatial derivatives",
+            "explanation": "Moves ∂_t outside the spatial operators.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_time_independent_7_46",
+              "smooth_fields_7_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.45a",
+              "7.45b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂_t{ ∂_x[(h v)/h] - ∂_y[(h u)/h] } = ∂_x(F_y/h) - ∂_y(F_x/h)",
+            "resultExpression": "∂_t[ ∂_x((1/h) ∂_x Ψ) + ∂_y((1/h) ∂_y Ψ) ] = ∂_x(F_y/h) - ∂_y(F_x/h)",
+            "operation": "Substitute h v = ∂Ψ/∂x and h u = -∂Ψ/∂y from (7.45a,b)",
+            "explanation": "The minus sign in front of ∂_y and hu = -Ψ_y combine to give the final positive ∂_y((1/h)Ψ_y) term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.45a",
+              "7.45b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly state h ≠ 0, spatial constancy of ρ₀, smoothness, or ∂h/∂t = 0; these are implicit requirements of the stated elimination procedure and are listed as assumptions rather than source statements.",
+          "Each operator term is an aggregated scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_tendency_7_46",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq46 (timeDiv RHSx RHSy : ℝ) : Prop :=\n  timeDiv = RHSx - RHSy",
+        "declarationCode": "theorem streamfunction_tendency_7_46 (timeDiv RHSx RHSy : ℝ) :\n    gfd07_eq46 timeDiv RHSx RHSy ↔ timeDiv = RHSx - RHSy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "timeDiv",
+          "RHSx",
+          "RHSy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_tendency_7_46",
+            "description": "Streamfunction tendency equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.46"
+    },
+    {
+      "title": "Right-hand side of the streamfunction tendency",
+      "summary": "The unnumbered continuation line `= Q` simply renames the right-hand side of Eq. (7.46) as the lumped forcing term Q.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.46"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "q_is_lumped_rhs_eq069",
+          "statement": "Q := \\frac{\\partial}{\\partial x}(F_y/h) - \\frac{\\partial}{\\partial y}(F_x/h)",
+          "explanation": "The text explicitly lumps all terms of the right-hand side of the streamfunction equation into the forcing term Q.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.46"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The unnumbered continuation line `= Q` simply renames the right-hand side of Eq. (7.46) as the lumped forcing term Q.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\frac{\\partial}{\\partial x}\\left(\\frac{1}{h}\\frac{\\partial \\Psi}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\frac{1}{h}\\frac{\\partial \\Psi}{\\partial y}\\right)\\right]=\\frac{\\partial}{\\partial x}\\left(\\frac{F_y}{h}\\right)-\\frac{\\partial}{\\partial y}\\left(\\frac{F_x}{h}\\right)",
+            "resultExpression": ", \\quad Q := \\frac{\\partial}{\\partial x}\\left(\\frac{F_y}{h}\\right)-\\frac{\\partial}{\\partial y}\\left(\\frac{F_x}{h}\\right)",
+            "operation": "Define the right-hand side of (7.46) as Q",
+            "explanation": "The source states that all terms on the right-hand side may be lumped into Q.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "q_is_lumped_rhs_eq069"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\text{LHS of (7.46)} = \\frac{\\partial}{\\partial x}\\left(\\frac{F_y}{h}\\right)-\\frac{\\partial}{\\partial y}\\left(\\frac{F_x}{h}\\right)",
+            "resultExpression": "\\text{LHS of (7.46)} = Q",
+            "operation": "Substitute Q for the right-hand side",
+            "explanation": "The displayed continuation `= Q` abbreviates the second equality in (7.46).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "q_is_lumped_rhs_eq069"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target has no printed equation number; it is an unnumbered continuation line attached to Eq. (7.46).",
+          "Continuation fragment of 7.46: lhs = Q."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_tendency_rhs_069",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq069 (lhs Q : ℝ) : Prop := lhs = Q",
+        "declarationCode": "theorem streamfunction_tendency_rhs_069 (lhs Q : ℝ) :\n    gfd07_eq069 lhs Q ↔ lhs = Q :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lhs",
+          "Q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_tendency_rhs_069",
+            "description": "Right-hand side of the streamfunction tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq069"
+    },
+    {
+      "title": "Streamfunction implicit Poisson update",
+      "summary": "Equation (7.47) is obtained by writing (7.46) as d/dt[L_h Ψ] = Q, applying a time discretization that isolates L_h at level n+1, and collecting the remaining known time-level contributions into F.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.47",
+        "7.46"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "time_discretization_isolates_next_level_7_47",
+          "statement": "The chosen time discretization can be arranged so that the unknown time level n+1 enters only through L_h tilde{Psi}^{n+1}, with all other contributions collected in F.",
+          "explanation": "This is precisely the form required for the later elliptic solve for tilde{Psi}^{n+1}.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.47",
+          "equations": [
+            "7.46"
+          ]
+        },
+        {
+          "key": "previous_levels_are_known_7_47",
+          "statement": "F depends only on already available time levels, such as tilde{Psi}^n and tilde{Psi}^{n-1}, and earlier levels.",
+          "explanation": "This makes the right-hand side known before solving the elliptic equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.47",
+          "equations": [
+            "7.46"
+          ]
+        },
+        {
+          "key": "tilde_fields_at_time_levels_7_47",
+          "statement": "The continuous field is represented at discrete times by tilde{Psi}^n, with spatial operator L_h = ∂x((1/h)∂x) + ∂y((1/h)∂y).",
+          "explanation": "Needed to replace the continuous Ψ in (7.46) by its time-level values in (7.47).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.47",
+          "equations": [
+            "7.46"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.47) is obtained by writing (7.46) as d/dt[L_h Ψ] = Q, applying a time discretization that isolates L_h at level n+1, and collecting the remaining known time-level contributions into F.",
+        "steps": [
+          {
+            "previousExpression": "∂/∂t [ ∂/∂x((1/h)∂Ψ/∂x) + ∂/∂y((1/h)∂Ψ/∂y) ] = ∂/∂x(F_y/h) - ∂/∂y(F_x/h)",
+            "resultExpression": "dA/dt = Q, where A = L_h Ψ, L_h = ∂/∂x((1/h)∂/∂x) + ∂/∂y((1/h)∂/∂y), and Q = ∂/∂x(F_y/h) - ∂/∂y(F_x/h)",
+            "operation": "Define the spatial elliptic operator and group the forcing from (7.46)",
+            "explanation": "Converts (7.46) into a first-order-in-time equation for the elliptic operator applied to Ψ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dA/dt = Q",
+            "resultExpression": "L_h tilde{Psi}^{n+1} = F(tilde{Psi}^n, tilde{Psi}^{n-1}, ...)",
+            "operation": "Apply the chosen time discretization, evaluate the future operator term at n+1, and move all known time-level terms into F",
+            "explanation": "The discretization and isolation assumption yield the next-level elliptic equation stated in (7.47).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_discretization_isolates_next_level_7_47",
+              "previous_levels_are_known_7_47",
+              "tilde_fields_at_time_levels_7_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText does not explicitly cite equation (7.46); the linkage is inferred from the identical elliptic operator appearing in (7.46) and target (7.47).",
+          "Equation (7.47) leaves F generic; the specific leapfrog expression for F is only supplied by the following equation (7.48).",
+          "The discrete operator values are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_poisson_update_7_47",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq47 (lapNext Fval : ℝ) : Prop := lapNext = Fval",
+        "declarationCode": "theorem streamfunction_poisson_update_7_47 (lapNext Fval : ℝ) :\n    gfd07_eq47 lapNext Fval ↔ lapNext = Fval :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lapNext",
+          "Fval"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_poisson_update_7_47",
+            "description": "Streamfunction implicit Poisson update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.47"
+    },
+    {
+      "title": "Streamfunction forcing function",
+      "summary": "Leapfrogging ∂t L[tilde-Ψ] = Q from equation (7.46) and substituting the resulting L[tilde-Ψ]^{n+1} into equation (7.47) gives F = L[tilde-Ψ]^{n-1} + 2Δt Q^n, which is equation (7.48).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.48",
+        "7.46",
+        "7.47"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_time_discretization_7_48",
+          "statement": "The time derivative of L[tilde-Ψ] is approximated at time level n by the centered leapfrog difference (L[tilde-Ψ]^{n+1} - L[tilde-Ψ]^{n-1})/(2Δt).",
+          "explanation": "This is the discretization selected by the text and is what produces both the n-1 evaluation of the elliptic operator and the factor 2Δt multiplying Q^n.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.48",
+          "equations": [
+            "7.46",
+            "7.47"
+          ]
+        },
+        {
+          "key": "q_is_rhs_of_746_at_level_n_7_48",
+          "statement": "Q^n denotes the right-hand side of equation (7.46), ∂x(F_y/h) - ∂y(F_x/h), evaluated at time level n.",
+          "explanation": "The supplied target sentence uses Q^n without restating its definition; matching the right-hand side of (7.46) identifies this term.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.48",
+          "equations": [
+            "7.46",
+            "7.47"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Leapfrogging ∂t L[tilde-Ψ] = Q from equation (7.46) and substituting the resulting L[tilde-Ψ]^{n+1} into equation (7.47) gives F = L[tilde-Ψ]^{n-1} + 2Δt Q^n, which is equation (7.48).",
+        "steps": [
+          {
+            "previousExpression": "∂_t L[Ψ] = Q, with L[Ψ] = ∂_x[(1/h)∂_xΨ] + ∂_y[(1/h)∂_yΨ]",
+            "resultExpression": "(L[tilde-Ψ]^{n+1} - L[tilde-Ψ]^{n-1})/(2Δt) = Q^n",
+            "operation": "Apply the leapfrog centered time difference at level n",
+            "explanation": "The text states that a leapfrog discretization is being used; centered differencing of the time derivative gives times n+1 and n-1 divided by 2Δt.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_7_48",
+              "q_is_rhs_of_746_at_level_n_7_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46",
+              "7.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(L[tilde-Ψ]^{n+1} - L[tilde-Ψ]^{n-1})/(2Δt) = Q^n",
+            "resultExpression": "L[tilde-Ψ]^{n+1} = L[tilde-Ψ]^{n-1} + 2Δt Q^n",
+            "operation": "Multiply by 2Δt and move L[tilde-Ψ]^{n-1} to the right-hand side",
+            "explanation": "Equation (7.47) solves for L[tilde-Ψ]^{n+1}, so the leapfrog relation is rearranged in that form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_7_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46",
+              "7.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L[tilde-Ψ]^{n-1} = [∂_x((1/h)∂_x tilde-Ψ)]^{n-1} + [∂_y((1/h)∂_y tilde-Ψ)]^{n-1}",
+            "resultExpression": "F(tilde-Ψ^n, tilde-Ψ^{n-1}, ...) = [∂_x((1/h)∂_x tilde-Ψ)]^{n-1} + [∂_y((1/h)∂_y tilde-Ψ)]^{n-1} + 2Δt Q^n",
+            "operation": "Expand L[tilde-Ψ]^{n-1} and equate it to F using (7.47)",
+            "explanation": "Equation (7.47) defines F as the value of L[tilde-Ψ]^{n+1}; replacing that value by the rearranged leapfrog expression gives exactly the displayed equation (7.48).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_7_48",
+              "q_is_rhs_of_746_at_level_n_7_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46",
+              "7.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied raw field for (7.48) stops after the bracketed term, whereas surroundingText displays the tagged equation together with '+ 2 Δt Q^n'; the reconstruction uses the full displayed equation.",
+          "The discrete operator values are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_rhs_7_48",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq48 (Fval lapPrev : ℝ) : Prop := Fval = lapPrev",
+        "declarationCode": "theorem streamfunction_rhs_7_48 (Fval lapPrev : ℝ) :\n    gfd07_eq48 Fval lapPrev ↔ Fval = lapPrev :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Fval",
+          "lapPrev"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_rhs_7_48",
+            "description": "Streamfunction forcing function"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.48"
+    },
+    {
+      "title": "Additional forcing tail",
+      "summary": "Applying leapfrog differencing to the forced elliptic time-tendency equation (7.46), rearranging, and comparing with (7.47) yields F = L_h[tilde Psi^{n-1}] + 2 Delta t Q^n, so the target term is +2 Delta t Q^n.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.46",
+        "7.47",
+        "7.48"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_time_discretization_eq072",
+          "statement": "The time derivative of the elliptic operator is discretized by the leapfrog approximation [L^{n+1}-L^{n-1}]/(2 Delta t) at time level n.",
+          "explanation": "This produces the factor 2 Delta t multiplying Q^n and the n-1 lagged operator term.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.46",
+            "7.47",
+            "7.48"
+          ]
+        },
+        {
+          "key": "forcing_at_time_n_eq072",
+          "statement": "Q^n is the right-hand forcing of the Psi equation evaluated at time level t^n.",
+          "explanation": "The displayed target uses Q^n; identifying it with the forcing in (7.46) turns the rearranged leapfrog equation into the displayed F.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.46",
+            "7.47",
+            "7.48"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying leapfrog differencing to the forced elliptic time-tendency equation (7.46), rearranging, and comparing with (7.47) yields F = L_h[tilde Psi^{n-1}] + 2 Delta t Q^n, so the target term is +2 Delta t Q^n.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}L_h[\\Psi]=Q,\\quad L_h[\\Psi]=\\frac{\\partial}{\\partial x}\\left(\\frac{1}{h}\\frac{\\partial\\Psi}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\frac{1}{h}\\frac{\\partial\\Psi}{\\partial y}\\right)",
+            "resultExpression": "\\frac{L_h[\\tilde{\\Psi}^{\\,n+1}]-L_h[\\tilde{\\Psi}^{\\,n-1}]}{2\\Delta t}=Q^n",
+            "operation": "Apply leapfrog discretization of the time derivative at level n.",
+            "explanation": "A leapfrog derivative cancels the n-level value and uses a centered interval of length 2 Delta t around t^n.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_eq072",
+              "forcing_at_time_n_eq072"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46",
+              "7.47",
+              "7.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{L_h[\\tilde{\\Psi}^{\\,n+1}]-L_h[\\tilde{\\Psi}^{\\,n-1}]}{2\\Delta t}=Q^n",
+            "resultExpression": "L_h[\\tilde{\\Psi}^{\\,n+1}]=L_h[\\tilde{\\Psi}^{\\,n-1}]+2\\Delta t\\,Q^n",
+            "operation": "Multiply by 2 Delta t and isolate the n+1 operator term.",
+            "explanation": "This gives the n+1 elliptic equation with a lagged operator term and an additive forcing term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_eq072",
+              "forcing_at_time_n_eq072"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46",
+              "7.47",
+              "7.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L_h[\\tilde{\\Psi}^{\\,n+1}]=F(\\tilde{\\Psi}^{\\,n},\\tilde{\\Psi}^{\\,n-1},\\dots)",
+            "resultExpression": "F(\\tilde{\\Psi}^{\\,n},\\tilde{\\Psi}^{\\,n-1},\\dots)=L_h[\\tilde{\\Psi}^{\\,n-1}]+2\\Delta t\\,Q^n",
+            "operation": "Compare (7.47) with the rearranged leapfrog equation and identify F.",
+            "explanation": "The additive term in F is exactly +2 Delta t Q^n, the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_eq072",
+              "forcing_at_time_n_eq072"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.46",
+              "7.47",
+              "7.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The sampled surrounding text does not repeat the definition of Q^n; the derivation identifies it as the right-hand forcing carried at time level n, consistent with (7.46).",
+          "The target raw expression is the second line/continuation of equation (7.48), not a separately numbered equation.",
+          "Continuation fragment: term = 2 Δt Q^n."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_rhs_tail_072",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq072 (term dt Qn : ℝ) : Prop := term = 2 * dt * Qn",
+        "declarationCode": "theorem streamfunction_rhs_tail_072 (term dt Qn : ℝ) :\n    gfd07_eq072 term dt Qn ↔ term = 2 * dt * Qn :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "term",
+          "dt",
+          "Qn"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_rhs_tail_072",
+            "description": "Additional forcing tail"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq072"
+    },
+    {
+      "title": "Homogeneous streamfunction mode",
+      "summary": "Eq. (7.47) gives the linear elliptic streamfunction operator with known RHS; superposition isolates each boundary-driven one-island basis mode, whose interior forcing is zero, yielding Eq. (7.49).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.49",
+        "7.47"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "linearity_and_superposition_7_49",
+          "statement": "The streamfunction equation is linear, so its forced solution and its boundary-driven island modes can be superposed.",
+          "explanation": "Permits separating the known-RHS problem from one-island boundary modes, each of which can be treated separately.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.49",
+          "equations": [
+            "7.47"
+          ]
+        },
+        {
+          "key": "one_island_homogeneous_interior_7_49",
+          "statement": "For the k-th island basis mode ψ_k, the interior right-hand side is zero: L[ψ_k]=0.",
+          "explanation": "Once the particular forced solution is separated by linearity, the boundary-normalized island mode carries no interior forcing, so its elliptic equation is homogeneous.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.49",
+          "equations": [
+            "7.47"
+          ]
+        },
+        {
+          "key": "island_basis_boundary_values_7_49",
+          "statement": "ψ_k=0 on all boundaries except the boundary of the k-th island, where ψ_k=1.",
+          "explanation": "Normalizes the one-island basis function and identifies it as the boundary-driven homogeneous mode.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.49",
+          "equations": [
+            "7.47"
+          ]
+        },
+        {
+          "key": "island_basis_is_spatial_7_49",
+          "statement": "The island basis function is a dimensionless spatial field ψ_k=ψ_k(x,y).",
+          "explanation": "Matches the spatial form of the target equation, with time dependence carried by the eventual expansion coefficients.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.49",
+          "equations": [
+            "7.47"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Eq. (7.47) gives the linear elliptic streamfunction operator with known RHS; superposition isolates each boundary-driven one-island basis mode, whose interior forcing is zero, yielding Eq. (7.49).",
+        "steps": [
+          {
+            "previousExpression": "\\left[\\frac{\\partial}{\\partial x}\\left(\\frac{1}{h}\\frac{\\partial\\tilde{\\Psi}}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\frac{1}{h}\\frac{\\partial\\tilde{\\Psi}}{\\partial y}\\right)\\right]^{n+1}=F(\\tilde{\\Psi}^{n},\\tilde{\\Psi}^{n-1},\\ldots)",
+            "resultExpression": "\\mathcal{L}=\\frac{\\partial}{\\partial x}\\left(\\frac{1}{h}\\frac{\\partial}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\frac{1}{h}\\frac{\\partial}{\\partial y}\\right)",
+            "operation": "Identify the spatial elliptic operator on the left side of Eq. (7.47).",
+            "explanation": "The displayed target has exactly this operator acting on an island basis function.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathcal{L}[\\psi_k]=F_k",
+            "resultExpression": "\\mathcal{L}[\\psi_k]=0",
+            "operation": "Keep the one-island boundary mode and set its interior forcing RHS to zero.",
+            "explanation": "Superposition separates the particular forced part from the boundary-driven island mode; the latter is homogeneous in the interior.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "linearity_and_superposition_7_49",
+              "one_island_homogeneous_interior_7_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathcal{L}[\\psi_k]=0,\\quad \\psi_k=0\\ \\text{on other boundaries},\\quad \\psi_k=1\\ \\text{on island }k",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\left(\\frac{1}{h}\\frac{\\partial\\psi_k}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\frac{1}{h}\\frac{\\partial\\psi_k}{\\partial y}\\right)=0",
+            "operation": "Expand the operator and impose the one-island Dirichlet normalization.",
+            "explanation": "Expansion gives Eq. (7.49), while the stated boundary values select the k-th dimensionless island streamfunction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "island_basis_boundary_values_7_49",
+              "island_basis_is_spatial_7_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly write 'set F=0'; this is the implicit homogeneous one-island mode split resulting from the stated superposition.",
+          "Existence and uniqueness of the weighted elliptic boundary-value problem are not discussed in the supplied context.",
+          "The two discrete derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "homogeneous_streamfunction_mode_7_49",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq49 (lx ly : ℝ) : Prop := lx + ly = 0",
+        "declarationCode": "theorem homogeneous_streamfunction_mode_7_49 (lx ly : ℝ) :\n    gfd07_eq49 lx ly ↔ lx + ly = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lx",
+          "ly"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "homogeneous_streamfunction_mode_7_49",
+            "description": "Homogeneous streamfunction mode"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.49"
+    },
+    {
+      "title": "Streamfunction mode expansion",
+      "summary": "Because the auxiliary psi_k satisfy the homogeneous elliptic equation 7.49 and form prescribed Kronecker boundary data, linear superposition adds their time-dependent zero-forcing corrections to a particular zero-boundary streamfunction Psi_f, yielding equation 7.50.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.50",
+        "7.49"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "kronecker_island_boundary_data_7_50",
+          "statement": "For each k, psi_k equals 1 on the kth island boundary and 0 on all other boundaries.",
+          "explanation": "This boundary normalization makes the coefficient Psi_k(t) the streamfunction value assigned to the kth island boundary in the superposition.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.50",
+          "equations": [
+            "7.49"
+          ]
+        },
+        {
+          "key": "particular_solution_zero_boundary_7_50",
+          "statement": "Psi_f is a particular solution of the forced streamfunction equation whose boundary contribution is zero on the island boundaries.",
+          "explanation": "A particular part with zero boundary trace is needed so that adding the island corrections leaves the interior forcing unchanged while reproducing the island boundary values.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.50",
+          "equations": [
+            "7.49"
+          ]
+        },
+        {
+          "key": "elliptic_operator_linearity_7_50",
+          "statement": "D_h[Psi] := d/dx((1/h) dPsi/dx) + d/dy((1/h) dPsi/dy) is linear in Psi.",
+          "explanation": "Linearity permits pointwise-in-time superposition: D_h(Psi_f + sum Psi_k(t) psi_k) = D_h(Psi_f) + sum Psi_k(t) D_h(psi_k) = D_h(Psi_f).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.50",
+          "equations": [
+            "7.49"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Because the auxiliary psi_k satisfy the homogeneous elliptic equation 7.49 and form prescribed Kronecker boundary data, linear superposition adds their time-dependent zero-forcing corrections to a particular zero-boundary streamfunction Psi_f, yielding equation 7.50.",
+        "steps": [
+          {
+            "previousExpression": "D_h[\\psi_k] = 0,\\quad k=1,\\dots",
+            "resultExpression": "D_h\\left[\\sum_k \\Psi_k(t)\\psi_k\\right] = \\sum_k \\Psi_k(t)D_h[\\psi_k] = 0",
+            "operation": "apply linearity of D_h and move the time-dependent scalar coefficients outside the spatial operator",
+            "explanation": "The time coefficients are independent of (x,y), so each added homogeneous mode preserves the forcing of the particular solution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "elliptic_operator_linearity_7_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\psi_k|_{\\partial \\Omega_j}=\\delta_{kj}",
+            "resultExpression": "\\left.\\sum_k \\Psi_k(t)\\psi_k\\right|_{\\partial \\Omega_j} = \\Psi_j(t)",
+            "operation": "evaluate the linear combination on the jth island boundary",
+            "explanation": "Only psi_j survives on boundary j, so this term independently prescribes the streamfunction value there.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "kronecker_island_boundary_data_7_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D_h[\\Psi_f] \\text{ prescribed},\\quad \\Psi_f|_{\\partial \\Omega_j}=0",
+            "resultExpression": "\\Psi(x,y,t)=\\Psi_f(x,y,t)+\\sum_k\\Psi_k(t)\\psi_k(x,y)",
+            "operation": "add the particular zero-boundary solution to the homogeneous boundary-correcting modes",
+            "explanation": "The sum retains the forced interior equation of Psi_f and acquires the required island boundary traces from the psi_k modes, giving 7.50.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "particular_solution_zero_boundary_7_50",
+              "kronecker_island_boundary_data_7_50",
+              "elliptic_operator_linearity_7_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local surrounding text does not explicitly state the defining forced elliptic problem or zero-boundary condition of \\Psi_f; that role is inferred because 7.50 must retain the forcing while adding homogeneous boundary corrections.",
+          "The local excerpt does not specify how the time-dependent coefficients \\Psi_k(t) are determined; taking them as the kth island-boundary streamfunction values follows from the stated boundary normalization.",
+          "Equation 7.49 is a homogeneous equation and 7.47 carries a tilde, whereas target 7.50 uses \\Psi without a tilde; the local excerpt does not show the tilde-removal convention.",
+          "Modes are indexed by Fin N and summed."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_mode_expansion_7_50",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq50 (N : ℕ) (Psi Psif : ℝ) (Psi_k psi_k : Fin N → ℝ) : Prop :=\n  Psi = Psif + ∑ k : Fin N, Psi_k k * psi_k k",
+        "declarationCode": "theorem streamfunction_mode_expansion_7_50 (N : ℕ) (Psi Psif : ℝ) (Psi_k psi_k : Fin N → ℝ) :\n    gfd07_eq50 N Psi Psif Psi_k psi_k ↔\n      Psi = Psif + ∑ k : Fin N, Psi_k k * psi_k k :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "Psi",
+          "Psif",
+          "Psi_k",
+          "psi_k"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_mode_expansion_7_50",
+            "description": "Streamfunction mode expansion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.50"
+    },
+    {
+      "title": "Discrete Poisson equation for the streamfunction",
+      "summary": "Equation (7.51) is introduced directly as the discrete Poisson equation to be inverted, with a prescribed right-hand side and unknown field, so it serves as a source premise for the subsequent iterative-method discussion rather than being derived from an earlier numbered equation in the supplied context.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.51"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "discrete_poisson_problem_statement_7_51",
+          "statement": "Equation (7.51) is posited as the discrete Poisson equation to be inverted, with prescribed right-hand side and unknown discrete field.",
+          "explanation": "The surrounding text introduces this equation directly as the discrete Poisson problem governing the unknown; it does not present it as the result of an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.51",
+          "equations": []
+        },
+        {
+          "key": "given_rhs_unknown_psi_7_51",
+          "statement": "The right-hand-side values are given and the field \\tilde{\\psi} is unknown.",
+          "explanation": "The text explicitly assigns which quantity is prescribed and which is the unknown in (7.51).",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.51",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.51) is introduced directly as the discrete Poisson equation to be inverted, with a prescribed right-hand side and unknown field, so it serves as a source premise for the subsequent iterative-method discussion rather than being derived from an earlier numbered equation in the supplied context.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No displayed derivation from a continuous Poisson equation or from an earlier numbered equation appears in the supplied surrounding text.",
+          "East/west/north/south stencil values are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_poisson_7_51",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq51 (psiR psiC psiL psiU psiD dx dy qij : ℝ) : Prop :=\n  (psiR - 2 * psiC + psiL) / dx ^ 2 + (psiU - 2 * psiC + psiD) / dy ^ 2 = qij",
+        "declarationCode": "theorem discrete_poisson_7_51 (psiR psiC psiL psiU psiD dx dy qij : ℝ) :\n    gfd07_eq51 psiR psiC psiL psiU psiD dx dy qij ↔\n      (psiR - 2 * psiC + psiL) / dx ^ 2 + (psiU - 2 * psiC + psiD) / dy ^ 2 = qij :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "psiR",
+          "psiC",
+          "psiL",
+          "psiU",
+          "psiD",
+          "dx",
+          "dy",
+          "qij"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_poisson_7_51",
+            "description": "Discrete Poisson equation for the streamfunction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.51"
+    },
+    {
+      "title": "Over-relaxed Jacobi update",
+      "summary": "Rewriting (7.51) in standard linear-system form, applying the generic iteration (5.56) with the diagonal over-relaxed Jacobi splitting B=(D/omega)I, and substituting the epsilon definition from (7.52) yields the target update.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.51",
+        "5.56",
+        "7.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nodal_grid_linear_system_eq076",
+          "statement": "The nodal values psi_{i,j} form the unknown vector of a finite linear system.",
+          "explanation": "This allows the generic linear-system iteration (5.56) to be applied to the discretized equation (7.51).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56",
+            "7.52"
+          ]
+        },
+        {
+          "key": "grid_spacing_nonzero_eq076",
+          "statement": "Delta x != 0 and Delta y != 0, so D=2/Delta x^2+2/Delta y^2 is positive and invertible.",
+          "explanation": "Needed to divide the residual by D and obtain epsilon.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56",
+            "7.52"
+          ]
+        },
+        {
+          "key": "diagonal_overrelaxed_jacobi_B_eq076",
+          "statement": "The Jacobi choice for the splitting matrix is B=(D/omega) I.",
+          "explanation": "The text states that B in (5.56) is diagonal and identifies the scheme as over-relaxed Jacobi; the exact diagonal scaling B=(D/omega)I is implicit and yields the factor omega multiplying the residual correction.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56",
+            "7.52"
+          ]
+        },
+        {
+          "key": "positive_relaxation_parameter_eq076",
+          "statement": "omega is the relaxation parameter used here with omega > 0 (indeed omega > 1 for over-relaxation).",
+          "explanation": "Nonzero omega is needed when writing B^{-1}=(omega/D)I and gives the coefficient in the target update.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56",
+            "7.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rewriting (7.51) in standard linear-system form, applying the generic iteration (5.56) with the diagonal over-relaxed Jacobi splitting B=(D/omega)I, and substituting the epsilon definition from (7.52) yields the target update.",
+        "steps": [
+          {
+            "previousExpression": "L(\\tilde{\\psi})=\\tilde{q},\\quad L=N-DI,\\quad D=2/\\Delta x^2+2/\\Delta y^2",
+            "resultExpression": "A\\tilde{\\psi}=b,\\quad A=-L=DI-N,\\quad b=-\\tilde{q}",
+            "operation": "Rewrite the discretized linear system (7.51) in standard A x=b form.",
+            "explanation": "Equation (5.56) is stated for a general linear system A x=b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nodal_grid_linear_system_eq076"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{\\psi}^{(k+1)}=\\tilde{\\psi}^{(k)}+B^{-1}(b-A\\tilde{\\psi}^{(k)})",
+            "resultExpression": "\\tilde{\\psi}^{(k+1)}=\\tilde{\\psi}^{(k)}+B^{-1}\\big(L(\\tilde{\\psi}^{(k)})-\\tilde{q}\\big)",
+            "operation": "Substitute A=-L and b=-q_tilde from the preceding rearrangement into (5.56).",
+            "explanation": "This identifies the vector corrected in (5.56) with the discretized residual of (7.51).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "B=(D/\\omega)I",
+            "resultExpression": "B^{-1}\\big(L(\\tilde{\\psi}^{(k)})-\\tilde{q}\\big)=\\frac{\\omega}{D}\\big(L(\\tilde{\\psi}^{(k)})-\\tilde{q}\\big)",
+            "operation": "Use the diagonal over-relaxed Jacobi splitting and invert the scalar multiple of the identity.",
+            "explanation": "The diagonal matrix B makes its inverse simply (omega/D)I; this supplies the over-relaxation factor omega.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "diagonal_overrelaxed_jacobi_B_eq076",
+              "positive_relaxation_parameter_eq076"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D\\epsilon_{i,j}^{(k)}=L(\\tilde{\\psi}^{(k)})_{i,j}-\\tilde{q}_{i,j}",
+            "resultExpression": "\\epsilon_{i,j}^{(k)}=D^{-1}\\big(L(\\tilde{\\psi}^{(k)})_{i,j}-\\tilde{q}_{i,j}\\big)",
+            "operation": "Solve the residual-correction definition (7.52) for epsilon^(k).",
+            "explanation": "This expresses the correction in (7.52) explicitly as the scaled residual.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_spacing_nonzero_eq076"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{\\psi}_{i,j}^{(k+1)}=\\tilde{\\psi}_{i,j}^{(k)}+\\omega D^{-1}\\big(L(\\tilde{\\psi}^{(k)})_{i,j}-\\tilde{q}_{i,j}\\big)",
+            "resultExpression": "\\tilde{\\psi}_{i,j}^{(k+1)}=\\tilde{\\psi}_{i,j}^{(k)}+\\omega\\epsilon_{i,j}^{(k)}",
+            "operation": "Substitute the expression for epsilon^(k) from (7.52) into the scaled generic iteration.",
+            "explanation": "This gives exactly the displayed over-relaxed Jacobi update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "diagonal_overrelaxed_jacobi_B_eq076",
+              "grid_spacing_nonzero_eq076"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (7.52) is typeset immediately after the target and serves as the companion definition of epsilon^(k); the exact choice B=(D/omega)I is inferred from the stated diagonal-B Jacobi identification rather than written out algebraically."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "jacobi_overrelaxation_update_076",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq076 (psiNext psiCur eps omega : ℝ) : Prop :=\n  psiNext = psiCur + omega * eps",
+        "declarationCode": "theorem jacobi_overrelaxation_update_076 (psiNext psiCur eps omega : ℝ) :\n    gfd07_eq076 psiNext psiCur eps omega ↔ psiNext = psiCur + omega * eps :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "psiNext",
+          "psiCur",
+          "eps",
+          "omega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "jacobi_overrelaxation_update_076",
+            "description": "Over-relaxed Jacobi update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq076"
+    },
+    {
+      "title": "Laplacian residual normalization",
+      "summary": "Regrouping the centered differences in (7.51) isolates the diagonal term with coefficient 2/Delta x^2 + 2/Delta y^2, and writing the Jacobi iterate as a diagonal-preconditioned residual correction gives a epsilon^(k) equal to the five-point difference of psi^(k) minus qtilde.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.51",
+        "5.56"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_grid_spacings_eq077",
+          "statement": "Delta x != 0 and Delta y != 0.",
+          "explanation": "The centered-difference coefficients and the factor 2/Delta x^2 + 2/Delta y^2 require nonzero grid spacings.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56"
+          ]
+        },
+        {
+          "key": "diagonal_residual_normalization_eq077",
+          "statement": "The Jacobi correction epsilon^(k) is the residual normalized by the diagonal coefficient a = 2/Delta x^2 + 2/Delta y^2; over-relaxation multiplies this correction by omega in the update but does not change its normalization.",
+          "explanation": "This identifies epsilon in the over-relaxed Jacobi update as the diagonal-preconditioned residual rather than the unnormalized residual.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56"
+          ]
+        },
+        {
+          "key": "overrelaxed_jacobi_update_eq077",
+          "statement": "The iterate is updated by psi_{i,j}^{(k+1)} = psi_{i,j}^{(k)} + omega epsilon_{i,j}^{(k)}.",
+          "explanation": "The target equation defines the quantity epsilon added to the old estimate; omega only scales the update.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "5.56"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Regrouping the centered differences in (7.51) isolates the diagonal term with coefficient 2/Delta x^2 + 2/Delta y^2, and writing the Jacobi iterate as a diagonal-preconditioned residual correction gives a epsilon^(k) equal to the five-point difference of psi^(k) minus qtilde.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde{\\psi}_{i+1,j}-2\\tilde{\\psi}_{i,j}+\\tilde{\\psi}_{i-1,j}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}-2\\tilde{\\psi}_{i,j}+\\tilde{\\psi}_{i,j-1}}{\\Delta y^{2}}=\\tilde{q}_{i,j}",
+            "resultExpression": "\\frac{\\tilde{\\psi}_{i+1,j}+\\tilde{\\psi}_{i-1,j}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}+\\tilde{\\psi}_{i,j-1}}{\\Delta y^{2}}-\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\tilde{\\psi}_{i,j}=\\tilde{q}_{i,j}",
+            "operation": "collect neighbor terms and the diagonal terms",
+            "explanation": "Each second difference contributes two copies of the center value, one from each coordinate direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_grid_spacings_eq077"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde{\\psi}_{i+1,j}+\\tilde{\\psi}_{i-1,j}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}+\\tilde{\\psi}_{i,j-1}}{\\Delta y^{2}}-\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\tilde{\\psi}_{i,j}=\\tilde{q}_{i,j}",
+            "resultExpression": "\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\tilde{\\psi}_{i,j}=\\frac{\\tilde{\\psi}_{i+1,j}+\\tilde{\\psi}_{i-1,j}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}+\\tilde{\\psi}_{i,j-1}}{\\Delta y^{2}}-\\tilde{q}_{i,j}",
+            "operation": "isolate the diagonal coefficient times psi",
+            "explanation": "This is the expression used by Jacobi iteration to update the center value.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_grid_spacings_eq077"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\tilde{\\psi}_{i,j}^{\\mathrm{new}}=\\frac{\\tilde{\\psi}_{i+1,j}^{(k)}+\\tilde{\\psi}_{i-1,j}^{(k)}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}^{(k)}+\\tilde{\\psi}_{i,j-1}^{(k)}}{\\Delta y^{2}}-\\tilde{q}_{i,j}",
+            "resultExpression": "\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\left(\\tilde{\\psi}_{i,j}^{\\mathrm{new}}-\\tilde{\\psi}_{i,j}^{(k)}\\right)=\\frac{\\tilde{\\psi}_{i+1,j}^{(k)}+\\tilde{\\psi}_{i-1,j}^{(k)}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}^{(k)}+\\tilde{\\psi}_{i,j-1}^{(k)}}{\\Delta y^{2}}-\\tilde{q}_{i,j}-\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\tilde{\\psi}_{i,j}^{(k)}",
+            "operation": "subtract the diagonal term of the current iterate",
+            "explanation": "The difference between the Jacobi-updated value and the current iterate is the diagonal-preconditioned defect; in the over-relaxed scheme this difference is omega times epsilon, so epsilon itself has this normalization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "diagonal_residual_normalization_eq077",
+              "overrelaxed_jacobi_update_eq077"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\epsilon_{i,j}^{(k)}=\\frac{\\tilde{\\psi}_{i+1,j}^{(k)}+\\tilde{\\psi}_{i-1,j}^{(k)}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}^{(k)}+\\tilde{\\psi}_{i,j-1}^{(k)}}{\\Delta y^{2}}-\\tilde{q}_{i,j}-\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\tilde{\\psi}_{i,j}^{(k)}",
+            "resultExpression": "\\left(\\frac{2}{\\Delta x^{2}}+\\frac{2}{\\Delta y^{2}}\\right)\\epsilon_{i,j}^{(k)}=\\frac{\\tilde{\\psi}_{i+1,j}^{(k)}-2\\tilde{\\psi}_{i,j}^{(k)}+\\tilde{\\psi}_{i-1,j}^{(k)}}{\\Delta x^{2}}+\\frac{\\tilde{\\psi}_{i,j+1}^{(k)}-2\\tilde{\\psi}_{i,j}^{(k)}+\\tilde{\\psi}_{i,j-1}^{(k)}}{\\Delta y^{2}}-\\tilde{q}_{i,j}",
+            "operation": "reinsert the two center terms into their respective second differences",
+            "explanation": "Distributing -(2/Delta x^2 + 2/Delta y^2) psi across the x and y differences yields the centered five-point residual displayed in (7.52).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_grid_spacings_eq077",
+              "diagonal_residual_normalization_eq077"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Same Jacobi residual statement as 7.52; the source splits the left-hand coefficient across a fragment."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "jacobi_residual_077",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq077 (eps psiR psiC psiL psiU psiD qij dx dy : ℝ) : Prop :=\n  (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n    (psiR - 2 * psiC + psiL) / dx ^ 2 + (psiU - 2 * psiC + psiD) / dy ^ 2 - qij",
+        "declarationCode": "theorem jacobi_residual_077 (eps psiR psiC psiL psiU psiD qij dx dy : ℝ) :\n    gfd07_eq077 eps psiR psiC psiL psiU psiD qij dx dy ↔\n      (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n        (psiR - 2 * psiC + psiL) / dx ^ 2 + (psiU - 2 * psiC + psiD) / dy ^ 2 - qij :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eps",
+          "psiR",
+          "psiC",
+          "psiL",
+          "psiU",
+          "psiD",
+          "qij",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "jacobi_residual_077",
+            "description": "Laplacian residual normalization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq077"
+    },
+    {
+      "title": "Jacobi residual equation",
+      "summary": "Equation (7.52) is the Jacobi residual-correction equation for (7.51): evaluating (7.51) at iterate k gives residual R^(k), and using the diagonal part B=-S I of the discrete operator gives B epsilon = q-A psi = -R^(k), hence S epsilon = R^(k), exactly the displayed equation.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.52",
+        "7.51",
+        "5.56"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "jacobi_overrelaxation_update_7_52",
+          "statement": "\\tilde{\\psi}_{i,j}^{(k+1)} = \\tilde{\\psi}_{i,j}^{(k)} + \\omega \\epsilon_{i,j}^{(k)}",
+          "explanation": "The correction epsilon solves the residual equation in (7.52), while omega multiplies the correction in the over-relaxed Jacobi update.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.52",
+          "equations": [
+            "7.51",
+            "5.56"
+          ]
+        },
+        {
+          "key": "diagonal_B_jacobi_7_52",
+          "statement": "For the Jacobi solve, B in the general iterative formula (5.56) is diagonal and is taken from the diagonal part of the discrete operator in (7.51).",
+          "explanation": "Using a diagonal B neglects the off-diagonal neighbor coupling when forming the correction, which defines Jacobi iteration.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.52",
+          "equations": [
+            "7.51",
+            "5.56"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.52) is the Jacobi residual-correction equation for (7.51): evaluating (7.51) at iterate k gives residual R^(k), and using the diagonal part B=-S I of the discrete operator gives B epsilon = q-A psi = -R^(k), hence S epsilon = R^(k), exactly the displayed equation.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde{\\psi}_{i+1,j}-2\\tilde{\\psi}_{i,j}+\\tilde{\\psi}_{i-1,j}}{\\Delta x^2}+\\frac{\\tilde{\\psi}_{i,j+1}-2\\tilde{\\psi}_{i,j}+\\tilde{\\psi}_{i,j-1}}{\\Delta y^2}=\\tilde q_{i,j}",
+            "resultExpression": "R_{ij}^{(k)}:=\\frac{\\tilde{\\psi}_{i+1,j}^{(k)}-2\\tilde{\\psi}_{i,j}^{(k)}+\\tilde{\\psi}_{i-1,j}^{(k)}}{\\Delta x^2}+\\frac{\\tilde{\\psi}_{i,j+1}^{(k)}-2\\tilde{\\psi}_{i,j}^{(k)}+\\tilde{\\psi}_{i,j-1}^{(k)}}{\\Delta y^2}-\\tilde q_{i,j}",
+            "operation": "Evaluate the discrete operator (7.51) at the kth iterate and subtract its right-hand side.",
+            "explanation": "This is the residual whose expanded stencil is the right-hand side of (7.52).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A_{xy}\\tilde{\\psi}:= \\text{the left side of (7.51)}, \\qquad S:=\\frac{2}{\\Delta x^2}+\\frac{2}{\\Delta y^2}",
+            "resultExpression": "B=-S\\mathbf{I}",
+            "operation": "Separate the diagonal and neighbor terms of the stencil and select the diagonal part for Jacobi.",
+            "explanation": "Only the central -2/Delta x^2 and -2/Delta y^2 terms form the diagonal of A_xy; with B diagonal, its entries are -S.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "diagonal_B_jacobi_7_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{B}\\epsilon^{(k)}=\\mathbf{q}-\\mathbf{A}\\tilde{\\psi}^{(k)}",
+            "resultExpression": "(-S)\\epsilon_{ij}^{(k)}=-R_{ij}^{(k)}",
+            "operation": "Substitute B=-S I and q-A psi^(k) = -(A psi^(k)-q) = -R^(k).",
+            "explanation": "The correction equation is the residual relation associated with the general iteration (5.56), with over-relaxation applied in the update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "jacobi_overrelaxation_update_7_52",
+              "diagonal_B_jacobi_7_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(-S)\\epsilon_{ij}^{(k)}=-R_{ij}^{(k)}",
+            "resultExpression": "\\left(\\frac{2}{\\Delta x^2}+\\frac{2}{\\Delta y^2}\\right)\\epsilon_{ij}^{(k)}=R_{ij}^{(k)}",
+            "operation": "Multiply both sides by -1 and substitute S and the expanded residual.",
+            "explanation": "This yields the full displayed form of (7.52), with the given expanded right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "jacobi_overrelaxation_update_7_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "5.56"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "jacobi_residual_7_52",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq52 (eps psiR psiC psiL psiU psiD qij dx dy : ℝ) : Prop :=\n  (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n    (psiR - 2 * psiC + psiL) / dx ^ 2 + (psiU - 2 * psiC + psiD) / dy ^ 2 - qij",
+        "declarationCode": "theorem jacobi_residual_7_52 (eps psiR psiC psiL psiU psiD qij dx dy : ℝ) :\n    gfd07_eq52 eps psiR psiC psiL psiU psiD qij dx dy ↔\n      (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n        (psiR - 2 * psiC + psiL) / dx ^ 2 + (psiU - 2 * psiC + psiD) / dy ^ 2 - qij :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eps",
+          "psiR",
+          "psiC",
+          "psiL",
+          "psiU",
+          "psiD",
+          "qij",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "jacobi_residual_7_52",
+            "description": "Jacobi residual equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.52"
+    },
+    {
+      "title": "Gauss-Seidel residual normalization",
+      "summary": "Rearranging finite-difference equation (7.51), imposing the Gauss-Seidel immediate-update order on the previous neighbors, and subtracting the current iterate gives the target coefficient times epsilon equal to the mixed-neighbor residual.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.51",
+        "7.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "gauss_seidel_immediate_update_eq079",
+          "statement": "With loops in increasing i and j, values at (i-1,j) and (i,j-1) are already available at sweep k+1, whereas values at (i+1,j), (i,j) and (i,j+1) remain at sweep k when forming the residual for point (i,j).",
+          "explanation": "This mixed iteration indexing supplies the (k+1) superscripts on the two backward neighbors and the (k) superscripts on all other grid values.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "7.52"
+          ]
+        },
+        {
+          "key": "correction_increment_definition_eq079",
+          "statement": "Define epsilon_{i,j}^{(k)} := psi_{i,j}^{(k+1)} - psi_{i,j}^{(k)}, the unrelaxed Gauss-Seidel point correction for grid point (i,j).",
+          "explanation": "Subtracting the current-point recurrence from the Gauss-Seidel recurrence leaves the left factor (2/Delta x^2 + 2/Delta y^2) multiplying this increment.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.51",
+            "7.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging finite-difference equation (7.51), imposing the Gauss-Seidel immediate-update order on the previous neighbors, and subtracting the current iterate gives the target coefficient times epsilon equal to the mixed-neighbor residual.",
+        "steps": [
+          {
+            "previousExpression": "(psi_{i+1,j} - 2 psi_{i,j} + psi_{i-1,j})/Delta x^2 + (psi_{i,j+1} - 2 psi_{i,j} + psi_{i,j-1})/Delta y^2 = q_{i,j}",
+            "resultExpression": "A psi_{i,j} = (psi_{i+1,j} + psi_{i-1,j})/Delta x^2 + (psi_{i,j+1} + psi_{i,j-1})/Delta y^2 - q_{i,j}, where A = 2/Delta x^2 + 2/Delta y^2",
+            "operation": "collect the two -2 psi_{i,j} terms and move q_{i,j} to the right",
+            "explanation": "Equation (7.51) is rewritten as an explicit recurrence for the value at (i,j).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A psi_{i,j} = (psi_{i+1,j} + psi_{i-1,j})/Delta x^2 + (psi_{i,j+1} + psi_{i,j-1})/Delta y^2 - q_{i,j}",
+            "resultExpression": "A psi_{i,j}^{(k+1)} = (psi_{i+1,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - q_{i,j}",
+            "operation": "apply one Gauss-Seidel sweep with immediate use of the already updated backward neighbors",
+            "explanation": "Increasing-i,j looping makes (i-1,j) and (i,j-1) sweep-(k+1) values while forward neighbors remain at sweep k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gauss_seidel_immediate_update_eq079"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A psi_{i,j}^{(k+1)} = (psi_{i+1,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - q_{i,j}",
+            "resultExpression": "A (psi_{i,j}^{(k+1)} - psi_{i,j}^{(k)}) = (psi_{i+1,j}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - q_{i,j}",
+            "operation": "subtract A psi_{i,j}^{(k)} from both sides and expand A psi_{i,j}^{(k)}",
+            "explanation": "This produces exactly the mixed residual displayed as the right-hand side of the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A (psi_{i,j}^{(k+1)} - psi_{i,j}^{(k)}) = mixed residual",
+            "resultExpression": "(2/Delta x^2 + 2/Delta y^2) epsilon_{i,j}^{(k)} = (psi_{i+1,j}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - q_{i,j}",
+            "operation": "identify psi_{i,j}^{(k+1)} - psi_{i,j}^{(k)} with epsilon_{i,j}^{(k)} and substitute A",
+            "explanation": "Substitution yields the target left-hand coefficient multiplying epsilon and the Gauss-Seidel updated residual on the right.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "correction_increment_definition_eq079"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.51",
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed relation contains no over-relaxation factor; this reconstruction treats epsilon_{i,j}^{(k)} as the unrelaxed Gauss-Seidel correction computed before any over-relaxation update.",
+          "The supplied target surrounding text does not explicitly define epsilon_{i,j}^{(k)}; the increment definition is reconstructed from the displayed equality and standard Gauss-Seidel subtraction.",
+          "Same Gauss-Seidel residual statement as 7.53; the source splits the left-hand coefficient across a fragment."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "gauss_seidel_residual_079",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq079 (eps psiR psiC psiLnew psiU psiDnew qij dx dy : ℝ) : Prop :=\n  (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n    (psiR - 2 * psiC + psiLnew) / dx ^ 2 + (psiU - 2 * psiC + psiDnew) / dy ^ 2 - qij",
+        "declarationCode": "theorem gauss_seidel_residual_079 (eps psiR psiC psiLnew psiU psiDnew qij dx dy : ℝ) :\n    gfd07_eq079 eps psiR psiC psiLnew psiU psiDnew qij dx dy ↔\n      (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n        (psiR - 2 * psiC + psiLnew) / dx ^ 2 + (psiU - 2 * psiC + psiDnew) / dy ^ 2 - qij :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eps",
+          "psiR",
+          "psiC",
+          "psiLnew",
+          "psiU",
+          "psiDnew",
+          "qij",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "gauss_seidel_residual_079",
+            "description": "Gauss-Seidel residual normalization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq079"
+    },
+    {
+      "title": "Gauss-Seidel residual equation",
+      "summary": "Equation (7.53) is obtained from the residual (7.52) by substituting the already-updated west and south neighbor values of an increasing-(i,j) Gauss-Seidel sweep and writing the resulting central correction equation as (2/Delta x^2 + 2/Delta y^2) epsilon = residual.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.53",
+        "7.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "increasing_i_j_sweep_7_53",
+          "statement": "The grid is traversed with increasing indices i and j.",
+          "explanation": "This determines which neighbor values are already available at the time cell (i,j) is processed.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.53",
+          "equations": [
+            "7.52"
+          ]
+        },
+        {
+          "key": "immediate_updated_sw_neighbors_7_53",
+          "statement": "When evaluating cell (i,j), the already computed values at (i-1,j) and (i,j-1) are used immediately at iteration k+1.",
+          "explanation": "These are exactly the two neighbor terms whose superscript changes from k in (7.52) to k+1 in (7.53).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.53",
+          "equations": [
+            "7.52"
+          ]
+        },
+        {
+          "key": "central_increment_epsilon_7_53",
+          "statement": "epsilon_{i,j}^{(k)} denotes the central value correction psi_{i,j}^{(k+1)} - psi_{i,j}^{(k)}.",
+          "explanation": "The residual expression contains -2 psi_{i,j}^{(k)} in each direction, so changing the central value by epsilon changes the residual by -(2/Delta x^2 + 2/Delta y^2) epsilon.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.53",
+          "equations": [
+            "7.52"
+          ]
+        },
+        {
+          "key": "zero_residual_point_update_7_53",
+          "statement": "The Gauss-Seidel point update chooses the central correction so that the residual at (i,j) is annulled, with neighboring values held fixed.",
+          "explanation": "Setting the updated residual to zero yields the central coefficient times epsilon equal to the modified residual.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.53",
+          "equations": [
+            "7.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.53) is obtained from the residual (7.52) by substituting the already-updated west and south neighbor values of an increasing-(i,j) Gauss-Seidel sweep and writing the resulting central correction equation as (2/Delta x^2 + 2/Delta y^2) epsilon = residual.",
+        "steps": [
+          {
+            "previousExpression": "(psi_{i+1,j}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i-1,j}^{(k)})/Delta x^2 + (psi_{i,j+1}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i,j-1}^{(k)})/Delta y^2 - qtilde_{i,j}",
+            "resultExpression": "(psi_{i+1,j}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - qtilde_{i,j}",
+            "operation": "Replace psi_{i-1,j}^{(k)} by psi_{i-1,j}^{(k+1)} and psi_{i,j-1}^{(k)} by psi_{i,j-1}^{(k+1)}.",
+            "explanation": "In an increasing i,j sweep, the west and south neighbors of (i,j) have already been updated, while the east and north neighbors remain at iteration k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "increasing_i_j_sweep_7_53",
+              "immediate_updated_sw_neighbors_7_53"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "R_GS := (psi_{i+1,j}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - qtilde_{i,j}",
+            "resultExpression": "(2/Delta x^2 + 2/Delta y^2) epsilon_{i,j}^{(k)} = R_GS",
+            "operation": "Increase the central value by epsilon and require the updated residual to vanish; adding epsilon changes the residual by -(2/Delta x^2 + 2/Delta y^2) epsilon.",
+            "explanation": "Thus zero updated residual is equivalent to (2/Delta x^2 + 2/Delta y^2) epsilon = R_GS, with all neighboring values fixed during the point update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "central_increment_epsilon_7_53",
+              "zero_residual_point_update_7_53"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(2/Delta x^2 + 2/Delta y^2) epsilon_{i,j}^{(k)} = R_GS",
+            "resultExpression": "(2/Delta x^2 + 2/Delta y^2) epsilon_{i,j}^{(k)} = (psi_{i+1,j}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i-1,j}^{(k+1)})/Delta x^2 + (psi_{i,j+1}^{(k)} - 2 psi_{i,j}^{(k)} + psi_{i,j-1}^{(k+1)})/Delta y^2 - qtilde_{i,j}",
+            "operation": "Substitute the modified residual R_GS on the right-hand side.",
+            "explanation": "This is exactly equation (7.53), formatted with the common coefficient on the left.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly define epsilon_{i,j}^{(k)}; its interpretation as the Gauss-Seidel central correction is inferred and marked explicitInSource=false.",
+          "psiLnew/psiDnew are the updated neighbors ψ_{i-1,j}^{k+1}, ψ_{i,j-1}^{k+1}."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "gauss_seidel_residual_7_53",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq53 (eps psiR psiC psiLnew psiU psiDnew qij dx dy : ℝ) : Prop :=\n  (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n    (psiR - 2 * psiC + psiLnew) / dx ^ 2 + (psiU - 2 * psiC + psiDnew) / dy ^ 2 - qij",
+        "declarationCode": "theorem gauss_seidel_residual_7_53 (eps psiR psiC psiLnew psiU psiDnew qij dx dy : ℝ) :\n    gfd07_eq53 eps psiR psiC psiLnew psiU psiDnew qij dx dy ↔\n      (2 / dx ^ 2 + 2 / dy ^ 2) * eps =\n        (psiR - 2 * psiC + psiLnew) / dx ^ 2 + (psiU - 2 * psiC + psiDnew) / dy ^ 2 - qij :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eps",
+          "psiR",
+          "psiC",
+          "psiLnew",
+          "psiU",
+          "psiDnew",
+          "qij",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "gauss_seidel_residual_7_53",
+            "description": "Gauss-Seidel residual equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.53"
+    },
+    {
+      "title": "Optimal relaxation parameter estimate",
+      "summary": "Equation 7.54 is stated as an asserted asymptotic guideline for the optimal relaxation parameter; the supplied text gives no derivation from the earlier numbered equations, and the boundary-dependent coefficient α is left only as O(1).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "7.54"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "omega_is_optimal_relaxation_parameter_7_54",
+          "statement": "ω is the relaxation parameter whose particular optimal value minimizes the iteration count.",
+          "explanation": "Identifies the quantity on the left of the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.54",
+          "equations": []
+        },
+        {
+          "key": "square_isotropic_grid_m_7_54",
+          "statement": "The discretization is a square, isotropic grid with m grid points in each direction.",
+          "explanation": "Specifies the geometry and mesh parameter appearing in the asymptotic formula.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.54",
+          "equations": []
+        },
+        {
+          "key": "boundary_dependent_O1_alpha_7_54",
+          "statement": "alpha = O(1), with its value depending on the boundary conditions.",
+          "explanation": "Specifies the order of magnitude and dependence of the coefficient in the target asymptotic relation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.54",
+          "equations": []
+        },
+        {
+          "key": "large_m_leading_asymptotic_7_54",
+          "statement": "The displayed relation is interpreted as the leading large-m asymptotic behavior, with boundary-dependent O(1) coefficient.",
+          "explanation": "The notation ∼ and the presence of the 1/m term indicate a leading asymptotic guideline rather than an exact identity.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.54",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 7.54 is stated as an asserted asymptotic guideline for the optimal relaxation parameter; the supplied text gives no derivation from the earlier numbered equations, and the boundary-dependent coefficient α is left only as O(1).",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No derivation of the optimal SOR relaxation parameter or of the governing Jacobi spectral radius is supplied in the source text.",
+          "The coefficient α is not determined beyond being O(1) and boundary dependent, so the exact coefficient cannot be reconstructed from the stated information.",
+          "Any derivation from equations 7.51–7.53 would require importing an unstated SOR spectral theorem; adjacency to the iteration equations is not sufficient evidence of derivation.",
+          "The ∼ is encoded as same-order existence of a positive proportionality constant."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sor_optimal_omega_7_54",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq54 (omega alpha m : ℝ) : Prop :=\n  ∃ k : ℝ, 0 < k ∧ omega = k * (2 - alpha * (2 * Real.pi / m))",
+        "declarationCode": "theorem sor_optimal_omega_7_54 (omega alpha m : ℝ) :\n    gfd07_eq54 omega alpha m ↔\n      ∃ k : ℝ, 0 < k ∧ omega = k * (2 - alpha * (2 * Real.pi / m)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "alpha",
+          "m"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sor_optimal_omega_7_54",
+            "description": "Optimal relaxation parameter estimate"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.54"
     }
   ]
 }
