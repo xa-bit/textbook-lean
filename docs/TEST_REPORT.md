@@ -1185,3 +1185,13 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Unnumbered examples: eq006 ← 7.2,7.4; eq017 ← 7.5; eq020 ← 7.15; eq044 ← 7.17; eq045 ← 4.16,7.18,7.17 (verified through /api/equations/book_gfd_ce60786f-ch07-eq045, 4 sources incl. self, 5 steps); eq049 ← 7.13a,7.20c; eq053 ← 7.36a,7.36b,7.35,7.37; eq065 ← 7.35,7.36a,7.36b; eq072 ← 7.46,7.47,7.48; eq076 ← 7.51,5.56,7.52; eq077 ← 7.51,5.56; eq087,eq088 ← 7.56,7.57,7.58; eq097 ← 7.56,7.66; eq099 ← 7.63,7.65; eq102 ← 7.66; eq031,eq101 genuinely_primitive.
 - State after insertion: derivations 606; 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged; chapter-7 semantic not_started (no formalization).
 - Reminder: the next run wipes derivations; reinsert ch5 (56), ch6 (85) and ch7 (104) derivation-only records after it.
+
+
+## 84. Relationship enrichment: chapter 8 (91 equations incl. 17 unnumbered)
+
+- 91/91 chapter-8 proposals (74 numbered + 17 unnumbered; examples/gfd-ch8-derivation-proposals.json). 89 came from the first LLM pass; 8.33a and 8.40a repeatedly returned invalid JSON escapes and were manually reconstructed. Classification: 60 derived_from_assumptions_and_equations, 13 derived_from_equations, 13 genuinely_primitive, 5 derived_from_assumptions.
+- Added a strict-JSON/backslash-escape sentence to the extractor prompt after the first bad-JSON failures (8.33a then 8.40a; no formalization fixtures exist for chapter 8).
+- Manual records: 8.33a is derived from the steady surface-Ekman BVP 8.32a–d (complex ODE W_zz=if/ν_E W, decaying root W=A exp((1+i)z/d), stress amplitude A=(1−i)(τx+iτy)/(ρ0 f d), take real part); 8.40a is a genuinely_primitive finite-basis trial ansatz mirroring 8.40b. API check for 8.33a: sources 8.32a–d, 4 steps.
+- All 91 inserted derivation-only (no Lean fixtures); derivations 606→697. Chapter 8 remains 0/91 verified (formalization extracted).
+- Unnumbered examples: eq011 ← 8.6,8.1,8.7; eq016 ← 8.11; eq023 ← 8.13a,8.13c,8.14b; eq027 ← 8.15a,8.15b,8.16; eq050 ← 7.5,8.30a,8.30b; eq061 ← 4.21d; eq062 ← 4.21d,8.35; eq088 ← 8.48a,8.48b,8.53; eq090 ← 8.47; eq001,eq002,eq006 genuinely_primitive/assumption-only.
+- State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5 (56), ch6 (85), ch7 (104), ch8 (91) derivation-only records.
