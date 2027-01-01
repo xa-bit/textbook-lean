@@ -1422,3 +1422,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq001, eq002, 8.1–8.12, eq006, eq011, eq016 (combined 606→623; progressive 518→535). Results: 15 kernel_verified + 8.9/8.10 semantic_reviewed (all 17 verified).
 - Formalization: dimensional velocity profiles eq001/eq002 (function-valued F), friction velocity 8.1, velocity self-similarity 8.2/8.3, logarithmic fit eq006, von Kármán profile 8.4, laminar-sublayer thickness 8.5, rough-wall log profile 8.6, stress-shear relation 8.7 using Real.deriv, stress balance eq011, eddy-viscosity law 8.8, mixing-length relations 8.9/8.10, Ekman number 8.11, and order relations eq016/8.12 encoded via same-order existential constants with Real.sqrt. Declarative statements using Real.log/Real.sqrt/deriv.
 - Chapter 8: 0→17/91 verified (15 kernel_verified + 2 semantic_reviewed; 74 extracted). Global: 623 verified (476 kernel_verified + 147 semantic_reviewed), extracted 969. Reinsert: ch8 inserted 74 / skipped 17; derivations 1237. typecheck, lake build (19697 jobs), npm test 38/38 pass.
+
+
+## 113. Chapter 8 Lean batch 2: bottom Ekman layer (17 equations)
+
+- Added fixtures for 8.13a–8.19 and eq023/eq024/eq027/eq034 (combined 623→640; progressive 535→552). Results: 16 kernel_verified + 8.15b semantic_reviewed.
+- Formalization: Ekman momentum/hydrostatic balances 8.13a–c; no-slip bottom and interior matching conditions 8.14a/b; interior pressure/geostrophic balances eq023/eq024/eq034; homogeneous Ekman equations 8.15a/b; characteristic roots eq027 over ℂ; Ekman depth 8.16; general solutions 8.17a/b and bottom profiles 8.18a/b using Real.exp/Real.cos/Real.sin; cross-isobath transport 8.19 (evaluated integral as scalar V). Complex derivatives remain scalar placeholders; declarative statements.
+- Chapter 8: 17→34/91 verified (31 kernel_verified + 3 semantic_reviewed; 57 extracted). Global: 640 verified (492 kernel_verified + 148 semantic_reviewed), extracted 952. Reinsert: ch8 inserted 57 / skipped 34; derivations 1237. typecheck, lake build (19731 jobs), npm test 38/38 pass.

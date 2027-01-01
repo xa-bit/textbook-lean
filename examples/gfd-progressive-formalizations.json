@@ -77840,6 +77840,2464 @@
         "fidelityGaps": []
       },
       "equationNumber": "8.12"
+    },
+    {
+      "title": "Ekman-layer u-momentum balance",
+      "summary": "Starting from the x-momentum equation in (4.21a)-(4.21c), dropping the steady-time, advective, and horizontal-diffusion terms while retaining the pressure gradient, and using constant vertical eddy viscosity yields (8.13a).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.13a",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "steady_boundary_layer_flow_8_13a",
+          "statement": "The boundary-layer flow is steady to leading order, so \\partial u/\\partial t = 0.",
+          "explanation": "The target contains no local time derivative, so the time derivative in the parent x-momentum equation is omitted.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "advective_terms_negligible_8_13a",
+          "statement": "At leading boundary-layer order, u\\partial u/\\partial x + v\\partial u/\\partial y + w\\partial u/\\partial z is negligible compared with the Coriolis and vertical-friction terms.",
+          "explanation": "All three nonlinear advective terms in (4.21a) are absent from (8.13a).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "horizontal_diffusion_negligible_8_13a",
+          "statement": "Horizontal turbulent diffusion terms \\partial_x(\\mathcal{A}\\partial_x u) and \\partial_y(\\mathcal{A}\\partial_y u) are negligible at leading Ekman-layer order.",
+          "explanation": "Only the vertical derivative of the vertical turbulent stress survives in the target.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "eddy_viscosity_constant_8_13a",
+          "statement": "\\nu_E is treated as a constant in the vertical shear term.",
+          "explanation": "Constant \\nu_E allows \\partial/\\partial z(\\nu_E\\partial u/\\partial z) to become \\nu_E\\partial^2u/\\partial z^2.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "coriolis_parameter_constant_8_13a",
+          "statement": "f is taken as a constant Coriolis parameter.",
+          "explanation": "The target retains f v with a constant coefficient, as used in the boundary-layer balance.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "horizontal_pressure_gradient_retained_8_13a",
+          "statement": "The horizontal pressure-gradient term is retained rather than discarded in the boundary-layer approximation.",
+          "explanation": "This explains why -\\rho_0^{-1}\\partial p/\\partial x remains in the target.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13a",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the x-momentum equation in (4.21a)-(4.21c), dropping the steady-time, advective, and horizontal-diffusion terms while retaining the pressure gradient, and using constant vertical eddy viscosity yields (8.13a).",
+        "steps": [
+          {
+            "previousExpression": "\\partial u/\\partial t + u\\partial u/\\partial x + v\\partial u/\\partial y + w\\partial u/\\partial z - f v = -\\rho_0^{-1}\\partial p/\\partial x + \\partial_x(\\mathcal{A}\\partial_x u)+\\partial_y(\\mathcal{A}\\partial_y u)+\\partial_z(\\nu_E\\partial_z u)",
+            "resultExpression": "- f v = -\\rho_0^{-1}\\partial p/\\partial x + \\partial_z(\\nu_E\\partial_z u)",
+            "operation": "Set the time derivative and advective terms to zero/negligible, neglect horizontal diffusion, and keep the horizontal pressure gradient",
+            "explanation": "This isolates the Coriolis-pressure-vertical-friction balance required by the boundary-layer scaling.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "steady_boundary_layer_flow_8_13a",
+              "advective_terms_negligible_8_13a",
+              "horizontal_diffusion_negligible_8_13a",
+              "horizontal_pressure_gradient_retained_8_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_z(\\nu_E\\partial_z u)",
+            "resultExpression": "\\nu_E\\partial^2 u/\\partial z^2",
+            "operation": "Factor constant \\nu_E out of the vertical derivative",
+            "explanation": "Constant eddy viscosity converts the vertical stress divergence into a second vertical derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eddy_viscosity_constant_8_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt states that (8.13a)-(8.13c) follow from (4.21a)-(4.21c) but does not explicitly spell out the steady/local boundary-layer approximations used to remove advection and horizontal diffusion; these are recorded as implicit assumptions.",
+          "uzz is a scalar placeholder for ∂²u/∂z²; px for ∂p/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_momentum_u_8_13a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq13a (f v rho0 px nuE uzz : ℝ) : Prop :=\n  -f * v = -(1 / rho0) * px + nuE * uzz",
+        "declarationCode": "theorem ekman_momentum_u_8_13a (f v rho0 px nuE uzz : ℝ) :\n    gfd08_eq13a f v rho0 px nuE uzz ↔\n      -f * v = -(1 / rho0) * px + nuE * uzz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "v",
+          "rho0",
+          "px",
+          "nuE",
+          "uzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_momentum_u_8_13a",
+            "description": "Ekman-layer u-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.13a"
+    },
+    {
+      "title": "Ekman-layer v-momentum balance",
+      "summary": "Applying steady, horizontally uniform boundary-layer approximations to the y-momentum component of 4.21c and using constant vertical eddy viscosity yields equation 8.13b.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.13b",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "steady_flow_8_13b",
+          "statement": "The boundary-layer flow is steady, so the time derivative in the y-momentum equation vanishes.",
+          "explanation": "Removes the partial derivative of v with respect to time.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13b",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "horizontally_uniform_boundary_layer_8_13b",
+          "statement": "The boundary-layer horizontal velocity is horizontally uniform, so partial v/partial x = partial v/partial y = 0.",
+          "explanation": "Removes horizontal advection and horizontal diffusion of v; the interior pressure may still vary in x and y.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13b",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "zero_vertical_velocity_8_13b",
+          "statement": "Vertical velocity is zero or negligible in the horizontal momentum balance.",
+          "explanation": "Removes the w partial-v/partial-z advective term.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13b",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "constant_eddy_viscosity_8_13b",
+          "statement": "The vertical eddy viscosity nu_E is spatially constant.",
+          "explanation": "Allows partial/partial z (nu_E partial v/partial z) to reduce to nu_E partial^2 v/partial z^2.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13b",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "pressure_gradient_retained_8_13b",
+          "statement": "The horizontal pressure gradient is retained rather than omitted.",
+          "explanation": "The target keeps the term - (1/rho0) partial p/partial y.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13b",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying steady, horizontally uniform boundary-layer approximations to the y-momentum component of 4.21c and using constant vertical eddy viscosity yields equation 8.13b.",
+        "steps": [
+          {
+            "previousExpression": "\\partial v/\\partial t + u\\partial v/\\partial x + v\\partial v/\\partial y + w\\partial v/\\partial z + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y} + \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial v}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial v}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial v}{\\partial z}\\right)",
+            "resultExpression": "f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y} + \\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial v}{\\partial z}\\right)",
+            "operation": "Delete the time derivative, horizontal advection of v, vertical advection w partial v/partial z, and horizontal diffusion terms.",
+            "explanation": "These terms vanish under steady, horizontally uniform flow with negligible vertical velocity, while the pressure-gradient term is retained.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "steady_flow_8_13b",
+              "horizontally_uniform_boundary_layer_8_13b",
+              "zero_vertical_velocity_8_13b",
+              "pressure_gradient_retained_8_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial v}{\\partial z}\\right)",
+            "resultExpression": "\\nu_E\\frac{\\partial^2 v}{\\partial z^2}",
+            "operation": "Differentiate with nu_E constant and factor it outside the vertical derivative.",
+            "explanation": "Constant eddy viscosity turns the vertical diffusion term into the required second derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_eddy_viscosity_8_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "vzz is a scalar placeholder for ∂²v/∂z²; py for ∂p/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_momentum_v_8_13b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq13b (f u rho0 py nuE vzz : ℝ) : Prop :=\n  f * u = -(1 / rho0) * py + nuE * vzz",
+        "declarationCode": "theorem ekman_momentum_v_8_13b (f u rho0 py nuE vzz : ℝ) :\n    gfd08_eq13b f u rho0 py nuE vzz ↔\n      f * u = -(1 / rho0) * py + nuE * vzz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "u",
+          "rho0",
+          "py",
+          "nuE",
+          "vzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_momentum_v_8_13b",
+            "description": "Ekman-layer v-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.13b"
+    },
+    {
+      "title": "Hydrostatic balance in the Ekman layer",
+      "summary": "The z-momentum branch of (4.21c), divided by the positive constant density rho_0 and stripped of its hydrostatic background pressure, yields 0 = -(1/rho_0) ∂p/∂z for the dynamic pressure.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.13c",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_reference_density_8_13c",
+          "statement": "rho_0 > 0 is the reference fluid density, so the vertical momentum equation may be divided by rho_0.",
+          "explanation": "Division by rho_0 produces the 1/rho_0 factor appearing in the target.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13c",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "uniform_density_no_buoyancy_8_13c",
+          "statement": "The fluid is treated as homogeneous with rho = rho_0, and density perturbations do not contribute a buoyancy term to the boundary-layer vertical momentum balance.",
+          "explanation": "This replaces the density multiplying gravity by rho_0 and removes any perturbation-density gravity term before extracting the dynamic-pressure balance.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13c",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "hydrostatic_plus_dynamic_pressure_8_13c",
+          "statement": "Total pressure is written as p_h(z) + p, where dp_h/dz = -rho_0 g and p is the dynamic pressure.",
+          "explanation": "The background hydrostatic pressure is subtracted so that the remaining pressure is the dynamic pressure denoted by p in (8.13c).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.13c",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The z-momentum branch of (4.21c), divided by the positive constant density rho_0 and stripped of its hydrostatic background pressure, yields 0 = -(1/rho_0) ∂p/∂z for the dynamic pressure.",
+        "steps": [
+          {
+            "previousExpression": "0 = -\\partial p_{\\mathrm{tot}}/\\partial z - \\rho g",
+            "resultExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p_{\\mathrm{tot}}}{\\partial z} - g",
+            "operation": "set rho = rho_0 and divide the vertical momentum balance by rho_0",
+            "explanation": "Converts the body-force term to g and introduces the reference-density normalization used in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_reference_density_8_13c",
+              "uniform_density_no_buoyancy_8_13c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p_{\\mathrm{tot}} = p_h(z) + p, \\quad dp_h/dz = -\\rho_0 g",
+            "resultExpression": "0 = -\\frac{1}{\\rho_0}\\left(-\\rho_0 g + \\frac{\\partial p}{\\partial z}\\right) - g",
+            "operation": "substitute the hydrostatic background plus dynamic pressure into the normalized vertical balance",
+            "explanation": "Separates the background hydrostatic pressure from the dynamic pressure p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "hydrostatic_plus_dynamic_pressure_8_13c",
+              "uniform_density_no_buoyancy_8_13c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\left(-\\rho_0 g + \\frac{\\partial p}{\\partial z}\\right) - g",
+            "resultExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "operation": "cancel the +g and -g terms",
+            "explanation": "The hydrostatic background exactly cancels gravity, leaving zero vertical gradient of dynamic pressure.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "hydrostatic_plus_dynamic_pressure_8_13c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "pz is a scalar placeholder for ∂p/∂z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_hydrostatic_8_13c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq13c (rho0 pz : ℝ) : Prop :=\n  0 = -(1 / rho0) * pz",
+        "declarationCode": "theorem ekman_hydrostatic_8_13c (rho0 pz : ℝ) :\n    gfd08_eq13c rho0 pz ↔ 0 = -(1 / rho0) * pz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "pz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_hydrostatic_8_13c",
+            "description": "Hydrostatic balance in the Ekman layer"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.13c"
+    },
+    {
+      "title": "Bottom boundary condition (no slip)",
+      "summary": "Equation (8.14a) is directly imposed as the bottom no-slip boundary condition at z = 0 and is not derived from earlier equations.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.14a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "no_slip_bottom_at_z_zero_8_14a",
+          "statement": "The bottom is the plane z = 0 and the horizontal velocity components vanish there: u = 0 and v = 0.",
+          "explanation": "The textbook directly prescribes this no-slip boundary condition rather than deriving it from the momentum equations or another numbered equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.14a",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.14a) is directly imposed as the bottom no-slip boundary condition at z = 0 and is not derived from earlier equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "u0,v0 are boundary values at z=0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_bottom_condition_8_14a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq14a (u0 v0 : ℝ) : Prop := u0 = 0 ∧ v0 = 0",
+        "declarationCode": "theorem ekman_bottom_condition_8_14a (u0 v0 : ℝ) :\n    gfd08_eq14a u0 v0 ↔ u0 = 0 ∧ v0 = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u0",
+          "v0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_bottom_condition_8_14a",
+            "description": "Bottom boundary condition (no slip)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.14a"
+    },
+    {
+      "title": "Interior matching conditions",
+      "summary": "Equation 8.14b follows by integrating 8.13c so that p is independent of z and equals \\bar{p}(x,y), while the far-field matching and x-axis alignment impose u = \\bar{u} and v = 0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.14b",
+        "8.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_flow_aligned_with_x_8_14b",
+          "statement": "The interior horizontal flow is uniform, has speed \\bar{u}, and is directed along the x-axis.",
+          "explanation": "Aligning x with the interior flow makes the interior y-velocity vanish and sets the far-field x-velocity to \\bar{u}.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.14b",
+          "equations": [
+            "8.13c"
+          ]
+        },
+        {
+          "key": "far_field_matches_interior_8_14b",
+          "statement": "As z \\gg d, equivalently z -> infinity, (u,v,p) approaches the interior state (\\bar{u},0,\\bar{p}(x,y)).",
+          "explanation": "This is the prescribed matching boundary condition toward the interior.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.14b",
+          "equations": [
+            "8.13c"
+          ]
+        },
+        {
+          "key": "rho0_nonzero_8_14b",
+          "statement": "The reference fluid density \\rho_0 is finite and nonzero.",
+          "explanation": "Needed to infer ∂p/∂z = 0 from 0 = -(1/rho_0) ∂p/∂z.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.14b",
+          "equations": [
+            "8.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 8.14b follows by integrating 8.13c so that p is independent of z and equals \\bar{p}(x,y), while the far-field matching and x-axis alignment impose u = \\bar{u} and v = 0.",
+        "steps": [
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "resultExpression": "\\frac{\\partial p}{\\partial z}=0 \\;\\Rightarrow\\; p=p(x,y)",
+            "operation": "Multiply by -rho0 and integrate with respect to z.",
+            "explanation": "A vanishing vertical derivative means the dynamic pressure is independent of depth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho0_nonzero_8_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p=p(x,y)",
+            "resultExpression": "p\\to \\bar{p}(x,y)\\quad (z\\gg d)",
+            "operation": "Identify the horizontally varying pressure in the outer limit with the interior pressure \\bar{p}(x,y).",
+            "explanation": "The text identifies the depth-independent dynamic pressure in the outer flow and throughout the boundary layer as \\bar{p}(x,y).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "far_field_matches_interior_8_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\text{Interior horizontal velocity aligned with the x-axis at speed }\\bar{u}",
+            "resultExpression": "u\\to\\bar{u},\\quad v\\to 0 \\quad (z\\gg d)",
+            "operation": "Project the interior velocity onto the aligned axes and impose far-field matching.",
+            "explanation": "There is no interior cross-axis velocity, and the boundary layer approaches the interior velocity as z becomes much larger than d.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_flow_aligned_with_x_8_14b",
+              "far_field_matches_interior_8_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u\\to\\bar{u},\\quad v\\to 0,\\quad p\\to\\bar{p}(x,y)",
+            "resultExpression": "\\text{Toward the interior }(z\\gg d): \\quad u=\\bar{u},\\quad v=0,\\quad p=\\bar{p}(x,y)",
+            "operation": "Assemble the three far-field conditions.",
+            "explanation": "This is exactly the stated interior boundary condition 8.14b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "far_field_matches_interior_8_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Values toward the interior z≫d."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_interior_condition_8_14b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq14b (u v p ubar pbar : ℝ) : Prop :=\n  u = ubar ∧ v = 0 ∧ p = pbar",
+        "declarationCode": "theorem ekman_interior_condition_8_14b (u v p ubar pbar : ℝ) :\n    gfd08_eq14b u v p ubar pbar ↔ u = ubar ∧ v = 0 ∧ p = pbar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "p",
+          "ubar",
+          "pbar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_interior_condition_8_14b",
+            "description": "Interior matching conditions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.14b"
+    },
+    {
+      "title": "Interior x-pressure-gradient balance",
+      "summary": "Substituting the outer-flow conditions v=0 and vanishing vertical viscous curvature, together with p=bar p(x,y) from hydrostatic balance, into equation (8.13a) yields the target.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.13a",
+        "8.13c",
+        "8.14b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "outer_flow_vertical_diffusive_derivative_vanishes_eq023",
+          "statement": "As z \\to \\infty in the outer flow, \\partial^2 u / \\partial z^2 \\to 0 because u approaches the depth-independent interior value \\bar u smoothly.",
+          "explanation": "The outer boundary condition specifies the limiting value of u but not its derivatives; smoothness of the asymptotic approach is needed to make the vertical viscous term vanish.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the outer-flow conditions v=0 and vanishing vertical viscous curvature, together with p=bar p(x,y) from hydrostatic balance, into equation (8.13a) yields the target.",
+        "steps": [
+          {
+            "previousExpression": "- f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x} + \\nu_E \\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "- f \\cdot 0 = - \\frac{1}{\\rho_0} \\frac{\\partial \\bar p}{\\partial x} + \\nu_E \\cdot 0",
+            "operation": "Evaluate equation (8.13a) in the outer flow z->infinity, applying v=0, p=bar p(x,y), and vanishing vertical viscous derivative.",
+            "explanation": "The interior conditions remove the Coriolis and vertical diffusion terms, while hydrostatic balance replaces p with bar p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "outer_flow_vertical_diffusive_derivative_vanishes_eq023"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- f \\cdot 0 = - \\frac{1}{\\rho_0} \\frac{\\partial \\bar p}{\\partial x} + \\nu_E \\cdot 0",
+            "resultExpression": "0 = - \\frac{1}{\\rho_0} \\frac{\\partial \\bar p}{\\partial x}",
+            "operation": "Simplify the zero terms.",
+            "explanation": "The left side and the vertical diffusion contribution both vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "pbx is a scalar placeholder for ∂p̄/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "interior_pressure_x_023",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq023 (rho0 pbx : ℝ) : Prop :=\n  0 = -(1 / rho0) * pbx",
+        "declarationCode": "theorem interior_pressure_x_023 (rho0 pbx : ℝ) :\n    gfd08_eq023 rho0 pbx ↔ 0 = -(1 / rho0) * pbx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "pbx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "interior_pressure_x_023",
+            "description": "Interior x-pressure-gradient balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq023"
+    },
+    {
+      "title": "Interior geostrophic balance",
+      "summary": "Equation (8.13c) makes p independent of depth so p = p-bar(x,y); evaluating (8.13b) in the outer-flow limit where u approaches u-bar and the vertical viscous term vanishes yields f u-bar = -(1/rho_0) p-bar_y, which is constant with depth.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.13b",
+        "8.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "outer_velocity_limit_eq024",
+          "statement": "As z \\to \\infty in the outer flow, u \\to \\bar{u}.",
+          "explanation": "Needed to replace u in equation (8.13b) by the outer-flow velocity u-bar appearing in the target.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.13b",
+            "8.13c"
+          ]
+        },
+        {
+          "key": "vanishing_vertical_viscous_term_eq024",
+          "statement": "\\nu_E \\partial^2 v/\\partial z^2 \\to 0 as z \\to \\infty, with \\nu_E finite in the outer limit.",
+          "explanation": "Needed to remove the vertical eddy-viscosity term from equation (8.13b) in the limiting outer flow where the velocity approaches a z-independent state.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.13b",
+            "8.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.13c) makes p independent of depth so p = p-bar(x,y); evaluating (8.13b) in the outer-flow limit where u approaches u-bar and the vertical viscous term vanishes yields f u-bar = -(1/rho_0) p-bar_y, which is constant with depth.",
+        "steps": [
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "resultExpression": "p = \\bar{p}(x,y), \\qquad \\frac{\\partial \\bar{p}}{\\partial y} \\text{ independent of } z",
+            "operation": "Integrate the vertical hydrostatic balance with respect to z",
+            "explanation": "Equation (8.13c) makes p the same at all depths, so the pressure in the outer flow and throughout the layer is p-bar(x,y).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y} + \\nu_E \\frac{\\partial^2 v}{\\partial z^2}",
+            "resultExpression": "f \\bar{u} = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial y}",
+            "operation": "Take the outer-flow limit z -> infinity and substitute u -> u-bar, p -> p-bar, and nu_E d^2v/dz^2 -> 0",
+            "explanation": "The outer flow is z >> d, mathematically z -> infinity; the velocity tends to its outer value and the vertical viscous-curvature term vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "outer_velocity_limit_eq024",
+              "vanishing_vertical_viscous_term_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f \\bar{u} = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial y}",
+            "resultExpression": "f \\bar{u} = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial y} = \\text{constant}",
+            "operation": "Use independence of p-bar from z to identify the pressure-gradient expression as constant with depth",
+            "explanation": "Since p-bar depends only on x and y, its y-derivative does not change with z and can be substituted at any depth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text does not explicitly state u -> u-bar or nu_E d^2v/dz^2 -> 0 in the outer limit; these are recorded as implicit assumptions rather than sourced equations. The word constant is therefore understood as constant with respect to depth, consistent with the following statement about substitution at any depth.",
+          "c is the constant value; pby is a scalar placeholder for ∂p̄/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "interior_geostrophic_balance_024",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq024 (f ubar rho0 pby c : ℝ) : Prop :=\n  f * ubar = -(1 / rho0) * pby ∧ f * ubar = c",
+        "declarationCode": "theorem interior_geostrophic_balance_024 (f ubar rho0 pby c : ℝ) :\n    gfd08_eq024 f ubar rho0 pby c ↔\n      f * ubar = -(1 / rho0) * pby ∧ f * ubar = c :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "ubar",
+          "rho0",
+          "pby",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "interior_geostrophic_balance_024",
+            "description": "Interior geostrophic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq024"
+    },
+    {
+      "title": "Homogeneous Ekman u-equation",
+      "summary": "Equation 8.13c makes the horizontal pressure gradient depth-independent; applying 8.13a in the frictionless interior where v=0 and vertical derivatives vanish forces partial p / partial x = 0, which when substituted back into 8.13a gives the target Ekman-layer x-momentum equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.15a",
+        "8.13a",
+        "8.13c",
+        "8.14b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reference_density_nonzero_8_15a",
+          "statement": "rho_0 > 0",
+          "explanation": "Needed to divide the hydrostatic pressure-gradient equation by rho_0 and to infer that a vanishing pressure-gradient term means partial p / partial x = 0.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.15a",
+          "equations": [
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "interior_vertical_derivatives_vanish_8_15a",
+          "statement": "For z >> d, the smooth interior limit u -> bar u and v -> 0 implies partial^2 u / partial z^2 -> 0 and partial^2 v / partial z^2 -> 0.",
+          "explanation": "The interior boundary condition specifies limiting velocities but not their derivatives; smooth decay of the boundary-layer correction is required to drop the viscous term in the interior.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.15a",
+          "equations": [
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "local_ordinary_z_derivative_8_15a",
+          "statement": "At a fixed horizontal location, the vertical operator partial^2 / partial z^2 may be written as d^2 / dz^2 for the local column profile.",
+          "explanation": "Explains why the target uses ordinary rather than partial z derivatives; x and y enter only parametrically when taking the vertical derivative.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.15a",
+          "equations": [
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 8.13c makes the horizontal pressure gradient depth-independent; applying 8.13a in the frictionless interior where v=0 and vertical derivatives vanish forces partial p / partial x = 0, which when substituted back into 8.13a gives the target Ekman-layer x-momentum equation.",
+        "steps": [
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "resultExpression": "\\frac{\\partial p}{\\partial z}=0",
+            "operation": "multiply by -rho_0",
+            "explanation": "With nonzero reference density, hydrostatic balance forces pressure to be independent of z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_nonzero_8_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u \\to \\bar u,\\quad v \\to 0 \\quad (z \\gg d)",
+            "resultExpression": "\\frac{\\partial^2 u}{\\partial z^2}\\to 0,\\quad \\frac{\\partial^2 v}{\\partial z^2}\\to 0",
+            "operation": "take the smooth asymptotic interior limit of the vertical derivatives",
+            "explanation": "The boundary-layer correction and its vertical derivatives decay toward the interior.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_vertical_derivatives_vanish_8_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- f v = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x} + \\nu_E \\frac{\\partial^2 u}{\\partial z^2},\\quad v\\to 0,\\quad \\frac{\\partial^2 u}{\\partial z^2}\\to 0",
+            "resultExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "operation": "evaluate equation 8.13a in the interior",
+            "explanation": "The Coriolis term and vertical viscous term vanish in the interior limit.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_vertical_derivatives_vanish_8_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{\\partial p}{\\partial x}=0",
+            "operation": "solve for the horizontal pressure gradient",
+            "explanation": "The factor 1/rho_0 is nonzero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_nonzero_8_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- f v = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x} + \\nu_E \\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "- f v = \\nu_E \\frac{\\partial^2 u}{\\partial z^2}",
+            "operation": "substitute partial p / partial x = 0, which is valid at any depth by 8.13c",
+            "explanation": "This eliminates the horizontal pressure-gradient term from the x-momentum balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_nonzero_8_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- f v = \\nu_E \\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "- f v = \\nu_E \\frac{d^2 u}{dz^2}",
+            "operation": "write the vertical derivative as an ordinary derivative at fixed horizontal location",
+            "explanation": "Matches the ordinary-derivative notation used for the local Ekman spiral profile in 8.15a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_ordinary_z_derivative_8_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative term is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_homogeneous_u_8_15a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq15a (f v nuE uzz : ℝ) : Prop :=\n  -f * v = nuE * uzz",
+        "declarationCode": "theorem ekman_homogeneous_u_8_15a (f v nuE uzz : ℝ) :\n    gfd08_eq15a f v nuE uzz ↔ -f * v = nuE * uzz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "v",
+          "nuE",
+          "uzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_homogeneous_u_8_15a",
+            "description": "Homogeneous Ekman u-equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.15a"
+    },
+    {
+      "title": "Homogeneous Ekman v-equation",
+      "summary": "Taking the far-interior limit of the y-momentum equation gives f u-bar = -(1/rho0) partial p-bar/partial y; hydrostatic balance makes that pressure gradient depth-independent, so substituting it back into 8.13b at any depth yields 8.15b.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.15b",
+        "8.13b",
+        "8.13c",
+        "8.14b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_viscous_curvature_vanishes_8_15b",
+          "statement": "In the interior limit z >> d, partial^2 v / partial z^2 tends to zero as v tends to the constant interior value 0.",
+          "explanation": "This permits the viscous term to be dropped when forming the interior y-momentum balance from 8.13b and 8.14b.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.15b",
+          "equations": [
+            "8.13b",
+            "8.13c",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "local_vertical_profile_ordinary_derivative_8_15b",
+          "statement": "For the locally horizontal-uniform Ekman profile, the vertical derivative partial^2 v / partial z^2 is written as d^2 v / dz^2 at each horizontal location.",
+          "explanation": "The target equation uses an ordinary z derivative rather than a partial derivative, while 8.13b uses partial z derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.15b",
+          "equations": [
+            "8.13b",
+            "8.13c",
+            "8.14b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the far-interior limit of the y-momentum equation gives f u-bar = -(1/rho0) partial p-bar/partial y; hydrostatic balance makes that pressure gradient depth-independent, so substituting it back into 8.13b at any depth yields 8.15b.",
+        "steps": [
+          {
+            "previousExpression": "+ f u = - (1/rho0) partial p/partial y + nu_E partial^2 v/partial z^2, with u -> u-bar, v -> 0, p -> p-bar as z >> d",
+            "resultExpression": "f u-bar = - (1/rho0) partial p-bar/partial y",
+            "operation": "take the far-interior limit and drop the vanishing viscous term",
+            "explanation": "Equation 8.14b gives the interior values; the vertical curvature of v tends to zero there.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_viscous_curvature_vanishes_8_15b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = - (1/rho0) partial p/partial z",
+            "resultExpression": "partial p/partial y at any depth = partial p-bar/partial y",
+            "operation": "use depth independence of pressure from the hydrostatic equation",
+            "explanation": "Equation 8.13c makes p a function of horizontal coordinates only, so its horizontal gradient is the same at every depth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "+ f u = - (1/rho0) partial p/partial y + nu_E partial^2 v/partial z^2",
+            "resultExpression": "+ f u = f u-bar + nu_E partial^2 v/partial z^2",
+            "operation": "replace the depth-independent pressure-gradient term by f u-bar",
+            "explanation": "The interior momentum balance supplies -(1/rho0) partial p-bar/partial y = f u-bar, and hydrostatic balance allows this substitution at any depth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f u = f u-bar + nu_E partial^2 v/partial z^2",
+            "resultExpression": "f (u - u-bar) = nu_E partial^2 v/partial z^2",
+            "operation": "subtract f u-bar and factor f",
+            "explanation": "This isolates the departure of u from its interior value in terms of the vertical curvature of v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f (u - u-bar) = nu_E partial^2 v/partial z^2",
+            "resultExpression": "f (u - u-bar) = nu_E d^2 v/dz^2",
+            "operation": "write the vertical derivative in ordinary derivative notation",
+            "explanation": "The local boundary-layer profile is treated as a function of z at fixed horizontal position.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_vertical_profile_ordinary_derivative_8_15b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.13b",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative term is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_homogeneous_v_8_15b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq15b (f u ubar nuE vzz : ℝ) : Prop :=\n  f * (u - ubar) = nuE * vzz",
+        "declarationCode": "theorem ekman_homogeneous_v_8_15b (f u ubar nuE vzz : ℝ) :\n    gfd08_eq15b f u ubar nuE vzz ↔ f * (u - ubar) = nuE * vzz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "u",
+          "ubar",
+          "nuE",
+          "vzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_homogeneous_v_8_15b",
+            "description": "Homogeneous Ekman v-equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.15b"
+    },
+    {
+      "title": "Characteristic roots of the Ekman equation",
+      "summary": "Substituting the exponential ansatz into 8.15a,b gives a homogeneous 2x2 system whose zero determinant yields the quartic for \\lambda; using d = \\sqrt{2\\nu_E/f} from 8.16 reduces it to (\\lambda d)^4 = -4, whose four roots are \\lambda = \\pm(1\\pm i)/d.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.15a",
+        "8.15b",
+        "8.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "exponential_normal_mode_ansatz_eq027",
+          "statement": "u = \\bar u + A\\exp(\\lambda z), and v = B\\exp(\\lambda z), with constant A and B.",
+          "explanation": "This ansatz makes each second z-derivative equal to \\lambda^2 times the perturbation itself.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.15a",
+            "8.15b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "nontrivial_perturbation_amplitudes_eq027",
+          "statement": "(A,B) \\ne (0,0).",
+          "explanation": "A nontrivial exponential solution requires the coefficient determinant to vanish.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.15a",
+            "8.15b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "nonzero_viscosity_and_coriolis_parameter_eq027",
+          "statement": "\\nu_E > 0 and f \\ne 0, so that division by \\nu_E and f and the definition of d are meaningful.",
+          "explanation": "Needed to rearrange the quartic and define d = \\sqrt{2\\nu_E/f}.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.15a",
+            "8.15b",
+            "8.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the exponential ansatz into 8.15a,b gives a homogeneous 2x2 system whose zero determinant yields the quartic for \\lambda; using d = \\sqrt{2\\nu_E/f} from 8.16 reduces it to (\\lambda d)^4 = -4, whose four roots are \\lambda = \\pm(1\\pm i)/d.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d^2}{dz^2}\\left(\\bar u + A e^{\\lambda z}\\right)=\\lambda^2 A e^{\\lambda z},\\quad \\frac{d^2}{dz^2}\\left(B e^{\\lambda z}\\right)=\\lambda^2 B e^{\\lambda z}",
+            "resultExpression": "-f B e^{\\lambda z}=\\nu_E A\\lambda^2 e^{\\lambda z},\\quad f A e^{\\lambda z}=\\nu_E B\\lambda^2 e^{\\lambda z}",
+            "operation": "Differentiate the ansatz twice in z and substitute into 8.15a and 8.15b.",
+            "explanation": "The constant interior part \\bar u is annihilated by the second z-derivative in 8.15b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "exponential_normal_mode_ansatz_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-f B e^{\\lambda z}=\\nu_E A\\lambda^2 e^{\\lambda z},\\quad f A e^{\\lambda z}=\\nu_E B\\lambda^2 e^{\\lambda z}",
+            "resultExpression": "\\nu_E\\lambda^2 A+fB=0,\\quad fA-\\nu_E\\lambda^2 B=0",
+            "operation": "Cancel the nonzero common factor e^{\\lambda z} and collect A and B.",
+            "explanation": "This gives a homogeneous linear algebraic system for the amplitudes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "exponential_normal_mode_ansatz_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\begin{pmatrix}\\nu_E\\lambda^2 & f\\\\ f & -\\nu_E\\lambda^2\\end{pmatrix}\\binom{A}{B}=0",
+            "resultExpression": "\\left(\\nu_E\\lambda^2\\right)\\left(-\\nu_E\\lambda^2\\right)-f^2=0\\quad\\Longrightarrow\\quad \\nu_E^2\\lambda^4+f^2=0",
+            "operation": "Set the determinant of the 2x2 coefficient matrix to zero.",
+            "explanation": "A nonzero pair (A,B) exists only when the determinant vanishes; the printed equation writes this as \\nu^2\\lambda^4+f^2=0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nontrivial_perturbation_amplitudes_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nu_E^2\\lambda^4+f^2=0,\\qquad d^2=\\frac{2\\nu_E}{f}",
+            "resultExpression": "\\lambda^4=-\\frac{f^2}{\\nu_E^2}=-\\frac{4}{d^4},\\qquad (\\lambda d)^4=-4",
+            "operation": "Solve the quartic for \\lambda^4 and substitute d^2 = 2\\nu_E/f from 8.16.",
+            "explanation": "Since f/\\nu_E = 2/d^2, squaring gives f^2/\\nu_E^2 = 4/d^4.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_viscosity_and_coriolis_parameter_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\lambda d)^4=-4",
+            "resultExpression": "\\lambda=\\pm(1\\pm\\mathrm{i})\\frac{1}{d}",
+            "operation": "Take the four fourth roots of -4 and divide by d.",
+            "explanation": "The fourth roots of -4 are \\pm(1+\\mathrm{i}) and \\pm(1-\\mathrm{i}), equivalently the four combinations represented by \\pm(1\\pm\\mathrm{i}).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text prints the quartic as \\nu^2\\lambda^4+f^2=0, whereas 8.15a,b use the eddy viscosity symbol \\nu_E; the displayed chain treats the printed \\nu there as \\nu_E, as required by the stated d in 8.16.",
+          "Complex roots over ℂ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_characteristic_roots_027",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq027 (lam : ℂ) (d : ℝ) : Prop :=\n  lam = (1 + Complex.I) / (d : ℂ) ∨ lam = (1 - Complex.I) / (d : ℂ) ∨\n    lam = (-1 + Complex.I) / (d : ℂ) ∨ lam = (-1 - Complex.I) / (d : ℂ)",
+        "declarationCode": "theorem ekman_characteristic_roots_027 (lam : ℂ) (d : ℝ) :\n    gfd08_eq027 lam d ↔\n      lam = (1 + Complex.I) / (d : ℂ) ∨ lam = (1 - Complex.I) / (d : ℂ) ∨\n        lam = (-1 + Complex.I) / (d : ℂ) ∨ lam = (-1 - Complex.I) / (d : ℂ) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lam",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_characteristic_roots_027",
+            "description": "Characteristic roots of the Ekman equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq027"
+    },
+    {
+      "title": "Ekman depth definition",
+      "summary": "Equation (8.16) is explicitly introduced as the definition of the distance parameter d, so it is a primitive definitional premise in the supplied passage rather than a result derived from numbered equations there.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "d_defined_as_distance_8_16",
+          "statement": "The symbol d is a newly defined distance parameter given by d = sqrt(2 nu_E / f).",
+          "explanation": "The source explicitly says that the distance d is defined by this equation, rather than deriving it from an earlier numbered equation in the supplied passage.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.16",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.16) is explicitly introduced as the definition of the distance parameter d, so it is a primitive definitional premise in the supplied passage rather than a result derived from numbered equations there.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText contains only the definition; it provides no characteristic-root derivation or other operation from which the factor 2 could be cited in this context."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_depth_definition_8_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq16 (d nuE f : ℝ) : Prop :=\n  d = Real.sqrt (2 * nuE / f)",
+        "declarationCode": "theorem ekman_depth_definition_8_16 (d nuE f : ℝ) :\n    gfd08_eq16 d nuE f ↔ d = Real.sqrt (2 * nuE / f) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d",
+          "nuE",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_depth_definition_8_16",
+            "description": "Ekman depth definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.16"
+    },
+    {
+      "title": "General Ekman solution for u",
+      "summary": "Eliminating v from (8.15a,b), scaling with d from (8.16), solving the resulting fourth-order constant-coefficient equation, and discarding the exponentially growing roots using (8.14b) yields (8.17a).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.17a",
+        "8.15a",
+        "8.15b",
+        "8.16",
+        "8.14b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_coriolis_parameter_8_17a",
+          "statement": "f > 0.",
+          "explanation": "The positive-f restriction ensures that sqrt(2 nu_E/f) is real and positive and matches the stated Northern-Hemisphere setting.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.17a",
+          "equations": [
+            "8.15a",
+            "8.15b",
+            "8.16",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "constant_positive_vertical_viscosity_8_17a",
+          "statement": "nu_E is positive and constant with respect to z in the boundary layer.",
+          "explanation": "This permits treating nu_E as a constant coefficient and writing nu_E d^2/dz^2 in 8.15a,b, and also makes d positive through 8.16.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.17a",
+          "equations": [
+            "8.15a",
+            "8.15b",
+            "8.16",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "smooth_horizontal_velocity_8_17a",
+          "statement": "u and v are sufficiently smooth in z to differentiate the 8.15 equations and form a fourth-order equation.",
+          "explanation": "Eliminating v requires differentiating v = -(nu_E/f)u'' twice with respect to z.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.17a",
+          "equations": [
+            "8.15a",
+            "8.15b",
+            "8.16",
+            "8.14b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Eliminating v from (8.15a,b), scaling with d from (8.16), solving the resulting fourth-order constant-coefficient equation, and discarding the exponentially growing roots using (8.14b) yields (8.17a).",
+        "steps": [
+          {
+            "previousExpression": "-f v = nu_E d^2u/dz^2",
+            "resultExpression": "v = -(nu_E/f) d^2u/dz^2",
+            "operation": "Solve the first Ekman balance relation for v.",
+            "explanation": "This expresses v in terms of the second z-derivative of u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_coriolis_parameter_8_17a",
+              "constant_positive_vertical_viscosity_8_17a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f(u - u_bar) = nu_E d^2v/dz^2, with v = -(nu_E/f) d^2u/dz^2",
+            "resultExpression": "u'''' + (f^2/nu_E^2)(u - u_bar) = 0",
+            "operation": "Differentiate v twice and substitute v'' into (8.15b).",
+            "explanation": "The coupled first-order-in-v system becomes an equation involving only u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_horizontal_velocity_8_17a",
+              "constant_positive_vertical_viscosity_8_17a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u'''' + (f^2/nu_E^2)(u - u_bar) = 0, with d = sqrt(2 nu_E/f)",
+            "resultExpression": "u'''' + (4/d^4)(u - u_bar) = 0",
+            "operation": "Use f/nu_E = 2/d^2 from (8.16).",
+            "explanation": "This rewrites the ODE so its exponential scale is d.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_coriolis_parameter_8_17a",
+              "constant_positive_vertical_viscosity_8_17a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u'''' + (4/d^4)(u - u_bar) = 0",
+            "resultExpression": "m^4 + 4/d^4 = 0, so m in {(1+i)/d, (1-i)/d, (-1+i)/d, (-1-i)/d}",
+            "operation": "Solve the constant-coefficient characteristic equation.",
+            "explanation": "The four roots give growing and decaying exponential/trigonometric factors with scale d.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_coriolis_parameter_8_17a",
+              "constant_positive_vertical_viscosity_8_17a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "roots m = +- (1 +- i)/d",
+            "resultExpression": "u = u_bar + e^{z/d}(C_1 cos(z/d) + C_2 sin(z/d)) + e^{-z/d}(C_3 cos(z/d) + C_4 sin(z/d))",
+            "operation": "Form the general real solution corresponding to the four characteristic roots.",
+            "explanation": "Each conjugate pair produces an exponential factor times cosine and sine.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = u_bar + e^{z/d}(C_1 cos(z/d) + C_2 sin(z/d)) + e^{-z/d}(C_3 cos(z/d) + C_4 sin(z/d)), with u -> u_bar toward the interior",
+            "resultExpression": "u = u_bar + e^{-z/d}(A cos(z/d) + B sin(z/d))",
+            "operation": "Set C_1 = C_2 = 0 to remove the exponentially growing terms, and rename C_3 = A, C_4 = B.",
+            "explanation": "The interior boundary condition (8.14b) excludes unbounded e^{+z/d} solutions, yielding the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_coriolis_parameter_8_17a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.15a",
+              "8.15b",
+              "8.16",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText names (8.14b) and (8.16) but does not explicitly print or cite (8.15a,b); their governing role is identified from their coupled differential form in candidateEquations and the phrase 'leaving' before the target solution.",
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_general_solution_u_8_17a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq17a (u : ℝ → ℝ) (ubar d A B : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ubar + Real.exp (-z / d) * (A * Real.cos (z / d) + B * Real.sin (z / d))",
+        "declarationCode": "theorem ekman_general_solution_u_8_17a (u : ℝ → ℝ) (ubar d A B : ℝ) :\n    gfd08_eq17a u ubar d A B ↔\n      ∀ z : ℝ, u z = ubar + Real.exp (-z / d) * (A * Real.cos (z / d) + B * Real.sin (z / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ubar",
+          "d",
+          "A",
+          "B"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_general_solution_u_8_17a",
+            "description": "General Ekman solution for u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.17a"
+    },
+    {
+      "title": "General Ekman solution for v",
+      "summary": "The interior condition (8.14b) selects the exponentially decaying solution (8.17a); subtracting the interior flow, differentiating twice with respect to z, and using the zonal Ekman balance with d^2 = 2 nu_E/f yields v in (8.17b).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.17b",
+        "8.17a",
+        "8.14b",
+        "8.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_coriolis_parameter_8_17b",
+          "statement": "f > 0",
+          "explanation": "The surrounding derivation explicitly restricts attention to the Northern Hemisphere, where f is positive.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.17b",
+          "equations": [
+            "8.17a",
+            "8.14b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "positive_ekman_depth_8_17b",
+          "statement": "d > 0",
+          "explanation": "A positive Ekman depth makes e^{+z/d} the exponentially growing branch and e^{-z/d} the decaying branch as z becomes large.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.17b",
+          "equations": [
+            "8.17a",
+            "8.14b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "ekman_velocity_relation_8_17b",
+          "statement": "v = -(d^2/2) U_{zz}, where U = u - \\bar u and subscripts denote z derivatives",
+          "explanation": "Eliminating nu_E between the zonal Ekman momentum balance and d^2 = 2 nu_E/f gives this relation; the local surroundingText states the solution pair without restating the combined relation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.17b",
+          "equations": [
+            "8.17a",
+            "8.14b",
+            "8.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The interior condition (8.14b) selects the exponentially decaying solution (8.17a); subtracting the interior flow, differentiating twice with respect to z, and using the zonal Ekman balance with d^2 = 2 nu_E/f yields v in (8.17b).",
+        "steps": [
+          {
+            "previousExpression": "u = \\bar u + e^{-z/d}(A \\cos(z/d)+B \\sin(z/d))",
+            "resultExpression": "U \\equiv u-\\bar u = e^{-z/d}(A \\cos(z/d)+B \\sin(z/d))",
+            "operation": "subtract the interior zonal velocity \\bar u",
+            "explanation": "Isolates the boundary-layer correction governed by the decaying oscillatory solution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.14b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U = e^{-z/d}(A \\cos(z/d)+B \\sin(z/d))",
+            "resultExpression": "U_{zz} = -\\frac{2}{d^2}e^{-z/d}\\left(B \\cos\\frac{z}{d}-A \\sin\\frac{z}{d}\\right)",
+            "operation": "differentiate twice in z using s = z/d and d^2/dz^2 = d^{-2}d^2/ds^2",
+            "explanation": "Produces the curvature needed by the zonal momentum balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_ekman_depth_8_17b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.14b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = -\\frac{d^2}{2}U_{zz}, \\quad U_{zz} = -\\frac{2}{d^2}e^{-z/d}\\left(B \\cos\\frac{z}{d}-A \\sin\\frac{z}{d}\\right)",
+            "resultExpression": "v = e^{-z/d}\\left(B \\cos\\frac{z}{d}-A \\sin\\frac{z}{d}\\right)",
+            "operation": "substitute U_{zz} and cancel d^2/2 with 2/d^2",
+            "explanation": "Gives the meridional component paired with the bounded zonal solution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ekman_velocity_relation_8_17b",
+              "positive_ekman_depth_8_17b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.14b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local surroundingText does not reproduce equation (8.15a); the combined relation v = -(d^2/2)U_{zz} is therefore recorded as an implicit assumption rather than a separately quotable source equation.",
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_general_solution_v_8_17b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq17b (v : ℝ → ℝ) (d A B : ℝ) : Prop :=\n  ∀ z : ℝ, v z = Real.exp (-z / d) * (B * Real.cos (z / d) - A * Real.sin (z / d))",
+        "declarationCode": "theorem ekman_general_solution_v_8_17b (v : ℝ → ℝ) (d A B : ℝ) :\n    gfd08_eq17b v d A B ↔\n      ∀ z : ℝ, v z = Real.exp (-z / d) * (B * Real.cos (z / d) - A * Real.sin (z / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "d",
+          "A",
+          "B"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_general_solution_v_8_17b",
+            "description": "General Ekman solution for v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.17b"
+    },
+    {
+      "title": "Bottom Ekman profile for u",
+      "summary": "Applying the bottom boundary conditions to determine A=-u_bar and B=0, then substituting these values into the general u solution (8.17a), gives u=u_bar(1-exp(-z/d)cos(z/d)).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.18a",
+        "8.14a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ekman_solution_coefficients_8_18a",
+          "statement": "A = -\\bar{u},\\quad B = 0",
+          "explanation": "These coefficient values are explicitly stated as the result of applying the bottom boundary conditions to the general homogeneous-layer solution; they are then substituted into the u component.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.18a",
+          "equations": [
+            "8.14a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the bottom boundary conditions to determine A=-u_bar and B=0, then substituting these values into the general u solution (8.17a), gives u=u_bar(1-exp(-z/d)cos(z/d)).",
+        "steps": [
+          {
+            "previousExpression": "u = \\bar{u} + e^{-z/d}\\left(A\\cos\\frac{z}{d} + B\\sin\\frac{z}{d}\\right)",
+            "resultExpression": "u = \\bar{u} + e^{-z/d}\\left(-\\bar{u}\\cos\\frac{z}{d}\\right)",
+            "operation": "substitute A=-u_bar and B=0",
+            "explanation": "The coefficients obtained from the bottom boundary condition replace A and B in the general u solution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ekman_solution_coefficients_8_18a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = \\bar{u} + e^{-z/d}\\left(-\\bar{u}\\cos\\frac{z}{d}\\right)",
+            "resultExpression": "u = \\bar{u}\\left(1 - e^{-z/d}\\cos\\frac{z}{d}\\right)",
+            "operation": "factor out u_bar",
+            "explanation": "Factoring the common interior velocity produces the target form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_profile_u_8_18a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq18a (u : ℝ → ℝ) (ubar d : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ubar * (1 - Real.exp (-z / d) * Real.cos (z / d))",
+        "declarationCode": "theorem ekman_profile_u_8_18a (u : ℝ → ℝ) (ubar d : ℝ) :\n    gfd08_eq18a u ubar d ↔\n      ∀ z : ℝ, u z = ubar * (1 - Real.exp (-z / d) * Real.cos (z / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ubar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_profile_u_8_18a",
+            "description": "Bottom Ekman profile for u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.18a"
+    },
+    {
+      "title": "Bottom Ekman profile for v",
+      "summary": "Applying the bottom boundary conditions to the general solutions fixes A = -\\bar{u} and B = 0, which reduces the v solution directly to (8.18b).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.18b",
+        "8.17a",
+        "8.17b",
+        "8.14a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Applying the bottom boundary conditions to the general solutions fixes A = -\\bar{u} and B = 0, which reduces the v solution directly to (8.18b).",
+        "steps": [
+          {
+            "previousExpression": "v = e^{-z/d}\\left(B\\cos\\frac{z}{d}-A\\sin\\frac{z}{d}\\right)",
+            "resultExpression": "v(0)=B",
+            "operation": "Set z=0 in (8.17b) and use exp(0)=1, cos(0)=1, sin(0)=0.",
+            "explanation": "This extracts the coefficient B entering the bottom value of v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.17b",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(0)=B,\\quad v(0)=0",
+            "resultExpression": "B=0",
+            "operation": "Equate the evaluated expression to the bottom boundary condition (8.14a).",
+            "explanation": "The no-slip bottom condition forces the remaining cosine coefficient to vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.17b",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(0)=\\bar{u}+A,\\quad u(0)=0",
+            "resultExpression": "A=-\\bar{u}",
+            "operation": "Evaluate (8.17a) at z=0 and equate to the bottom condition u=0 from (8.14a).",
+            "explanation": "This determines the coefficient A in terms of the interior velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.17b",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v=e^{-z/d}\\left(B\\cos\\frac{z}{d}-A\\sin\\frac{z}{d}\\right)",
+            "resultExpression": "v=\\bar{u}e^{-z/d}\\sin\\frac{z}{d}",
+            "operation": "Substitute A=-\\bar{u} and B=0 into (8.17b).",
+            "explanation": "The cosine term disappears and the double negative in the sine term becomes positive.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.17a",
+              "8.17b",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_profile_v_8_18b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq18b (v : ℝ → ℝ) (ubar d : ℝ) : Prop :=\n  ∀ z : ℝ, v z = ubar * Real.exp (-z / d) * Real.sin (z / d)",
+        "declarationCode": "theorem ekman_profile_v_8_18b (v : ℝ → ℝ) (ubar d : ℝ) :\n    gfd08_eq18b v ubar d ↔\n      ∀ z : ℝ, v z = ubar * Real.exp (-z / d) * Real.sin (z / d) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "ubar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_profile_v_8_18b",
+            "description": "Bottom Ekman profile for v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.18b"
+    },
+    {
+      "title": "Cross-isobath Ekman transport",
+      "summary": "Substituting the cross-flow profile from equation 8.18b into the defining transport integral and evaluating the resulting standard integral gives V = \\bar{u} d / 2.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.19",
+        "8.18b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_ekman_depth_8_19",
+          "statement": "d > 0 so that e^{-z/d} decays as z tends to infinity and z = d x preserves the limits 0 to infinity.",
+          "explanation": "The evaluation uses the decay of the exponential and the change of variable z = d x with positive d.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.19",
+          "equations": [
+            "8.18b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the cross-flow profile from equation 8.18b into the defining transport integral and evaluating the resulting standard integral gives V = \\bar{u} d / 2.",
+        "steps": [
+          {
+            "previousExpression": "\\mathrm{V} = \\int_{0}^{\\infty} v \\, dz",
+            "resultExpression": "\\mathrm{V} = \\bar{u} \\int_{0}^{\\infty} e^{-z/d} \\sin\\!\\left(\\frac{z}{d}\\right) dz",
+            "operation": "substitute equation 8.18b for v(z)",
+            "explanation": "Equation 8.18b supplies the transverse velocity profile to be integrated.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.18b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathrm{V} = \\bar{u} \\int_{0}^{\\infty} e^{-z/d} \\sin\\!\\left(\\frac{z}{d}\\right) dz",
+            "resultExpression": "\\mathrm{V} = \\bar{u} d \\int_{0}^{\\infty} e^{-x} \\sin x \\, dx",
+            "operation": "set x = z/d, dz = d dx, with limits still 0 to infinity",
+            "explanation": "The positive Ekman depth permits the scaling and gives the required exponential decay at the upper limit.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_ekman_depth_8_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.18b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathrm{V} = \\bar{u} d \\int_{0}^{\\infty} e^{-x} \\sin x \\, dx",
+            "resultExpression": "\\mathrm{V} = \\bar{u} d \\left(\\frac{1}{2}\\right)",
+            "operation": "evaluate the standard integral \\int_{0}^{\\infty} e^{-x}\\sin x\\,dx = 1/2",
+            "explanation": "The integral converges and evaluates to one half.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_ekman_depth_8_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.18b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathrm{V} = \\bar{u} d \\left(\\frac{1}{2}\\right)",
+            "resultExpression": "\\mathrm{V} = \\frac{\\bar{u} d}{2}",
+            "operation": "simplify",
+            "explanation": "Algebraic rearrangement produces equation 8.19.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.18b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The evaluated integral ∫₀^∞ v dz is represented by the scalar V."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_transport_v_8_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq19 (V ubar d : ℝ) : Prop :=\n  V = ubar * d / 2",
+        "declarationCode": "theorem ekman_transport_v_8_19 (V ubar d : ℝ) :\n    gfd08_eq19 V ubar d ↔ V = ubar * d / 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V",
+          "ubar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_transport_v_8_19",
+            "description": "Cross-isobath Ekman transport"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.19"
+    },
+    {
+      "title": "Interior geostrophic balance (with vbar)",
+      "summary": "Substituting the barred interior velocity and pressure into the horizontal geostrophic balances (7.2)-(7.3), under the stated low-Rossby-number geostrophic assumption, gives the two target equations.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.2",
+        "7.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_flow_in_geostrophic_equilibrium_eq034",
+          "statement": "The selected interior flow varies on a sufficiently large scale that its low-Rossby-number horizontal momentum balance is geostrophic.",
+          "explanation": "This justifies applying the balances (7.2)-(7.3) to the nonuniform interior flow rather than retaining acceleration or viscous terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.2",
+            "7.3"
+          ]
+        },
+        {
+          "key": "barred_fields_are_interior_flow_eq034",
+          "statement": "The barred velocity components and barred pressure denote the selected interior geostrophic flow and its arbitrary pressure field.",
+          "explanation": "This identifies the unbarred fields in (7.2)-(7.3) with the barred interior fields appearing in the target equations.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.2",
+            "7.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the barred interior velocity and pressure into the horizontal geostrophic balances (7.2)-(7.3), under the stated low-Rossby-number geostrophic assumption, gives the two target equations.",
+        "steps": [
+          {
+            "previousExpression": "- f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "- f \\bar{v} = - \\frac{1}{\\rho_0} \\frac{\\partial \\bar{p}}{\\partial x}",
+            "operation": "Apply the x-direction geostrophic balance to the selected barred interior flow.",
+            "explanation": "The interior flow is explicitly placed in geostrophic equilibrium on a sufficiently large scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_flow_in_geostrophic_equilibrium_eq034",
+              "barred_fields_are_interior_flow_eq034"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "+ f u = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial y}",
+            "resultExpression": "f \\bar{u} = - \\frac{1}{\\rho_0} \\frac{\\partial \\bar{p}}{\\partial y}",
+            "operation": "Apply the y-direction geostrophic balance to the selected barred interior flow.",
+            "explanation": "This supplies the second component of the geostrophic balance for the same interior flow.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_flow_in_geostrophic_equilibrium_eq034",
+              "barred_fields_are_interior_flow_eq034"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "pbx,pby are scalar placeholders for ∂p̄/∂x,∂p̄/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "interior_geostrophic_balance_034",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq034 (f vbar ubar rho0 pbx pby : ℝ) : Prop :=\n  -f * vbar = -(1 / rho0) * pbx ∧ f * ubar = -(1 / rho0) * pby",
+        "declarationCode": "theorem interior_geostrophic_balance_034 (f vbar ubar rho0 pbx pby : ℝ) :\n    gfd08_eq034 f vbar ubar rho0 pbx pby ↔\n      -f * vbar = -(1 / rho0) * pbx ∧ f * ubar = -(1 / rho0) * pby :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "vbar",
+          "ubar",
+          "rho0",
+          "pbx",
+          "pby"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "interior_geostrophic_balance_034",
+            "description": "Interior geostrophic balance (with vbar)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq034"
     }
   ]
 }
