@@ -1295,3 +1295,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Derivation metadata was carried over from examples/gfd-ch5-derivation-proposals.json: sourceEquationNumbers, assumptions (with suffixed keys; the one invalid kind `assumption` was normalized to physical), steps, unresolved. 5.18 (genuinely primitive, empty steps in the proposal) got one explicit initial-condition step.
 - run + resume: all eight became **kernel_verified**. Chapter 5 goes from 13/69 to **21/69** verified. Global formalization_status: 369 verified = 259 kernel_verified + 110 semantic_reviewed; extracted 1223. Derivations restored to 1237 by reinserting derivation-only records (ch5 script reports 48 inserted, 21 skipped; ch6–16 unchanged).
 - Counter reset after this run: ch5 has 48 remaining extracted equations (the other 48 of the former 56).
+
+
+## 96. Chapter 5 Lean batch 2: Fourier modes and stability relations (10 equations)
+
+- Added Lean fixtures for **5.28, 5.29, 5.30, 5.31a, 5.31b, 5.31c, 5.33, 5.41, 5.44, 5.46** in both fixture files (combined 369→379; progressive 281→291).
+- Formalization: declarative `gfd05_eqNN` Prop definitions for the Fourier ansatz, the discrete mode, its growth/phase form, amplification-factor definitions, the complex exponential form 5.33, the implicit FTCS update 5.41, the leapfrog update 5.44 and the quadratic roots 5.46; each theorem is `... ↔ ... := Iff.rfl`. 5.30's printed formula has a duplicated n in the phase; the Lean statement uses the corrected expansion from ω=ω_r+iω_i and an unresolved note records this.
+- run + resume: 6 became kernel_verified (5.28–5.31c) and 4 semantic_reviewed (5.33, 5.41, 5.44, 5.46). Chapter 5: 21→31/69 verified (24 kernel_verified + 7 semantic_reviewed, 38 extracted). Global: 379 verified (265 kernel_verified + 114 semantic_reviewed), extracted 1213.
+- Reinserted derivation-only records after run (ch5 insert 38, skip 31; ch6–16 unchanged): derivations 1237. npm run typecheck passes; full lake build passes (19209 jobs).
+- Remaining chapter-5 equation groups: 5.1–5.12 turbulence scaling/energy-spectrum, 5.13b/c, the remaining stability/asymptotic formulas (5.32,5.37–5.40,5.43,5.47–5.57) and 5.13b/c, 5.30 etc. — 38 equations.

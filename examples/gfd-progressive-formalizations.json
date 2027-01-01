@@ -41956,6 +41956,1176 @@
         ],
         "fidelityGaps": []
       }
+    },
+    {
+      "equationNumber": "5.28",
+      "title": "Continuous Fourier mode ansatz",
+      "summary": "Equation (5.28) is introduced as the elementary continuous complex-exponential wave ansatz for c(z,t), not derived from earlier numbered equations.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_exponential_mode_ansatz_5_28",
+          "statement": "Represent the elementary continuous wave field as c(z,t) = A exp(i(k_z z - omega t)).",
+          "explanation": "Equation (5.28) is introduced directly as the continuous elementary periodic/wave function; it is not obtained from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.28",
+          "equations": [
+            "5.28"
+          ]
+        },
+        {
+          "key": "wavenumber_and_frequency_interpretation_5_28",
+          "statement": "k_z is a vertical wavenumber and omega is the wave frequency; k_z is taken real positive and omega may be complex.",
+          "explanation": "These identify the phase k_z z - omega t in the introduced complex-exponential mode.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.28",
+          "equations": [
+            "5.28"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.28) is introduced as the elementary continuous complex-exponential wave ansatz for c(z,t), not derived from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "continuous periodic wave field c(z,t)",
+            "resultExpression": "c (z, t) = A e^{\\mathrm{i}(k_z z - \\omega t)}",
+            "operation": "introduce elementary complex-exponential wave ansatz",
+            "explanation": "The text directly postulates the continuous analogue later discretized in (5.29).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_exponential_mode_ansatz_5_28",
+              "wavenumber_and_frequency_interpretation_5_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "fourier_mode_ansatz_5_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq28 (c : ℝ → ℝ → ℂ) (A kz : ℝ) (ω : ℂ) : Prop :=\n  ∀ z t : ℝ, c z t =\n    (A : ℂ) * Complex.exp (Complex.I * (((kz * z : ℝ) : ℂ) - ω * (t : ℂ)))",
+        "declarationCode": "theorem fourier_mode_ansatz_5_28 (c : ℝ → ℝ → ℂ) (A kz : ℝ) (ω : ℂ) :\n    gfd05_eq28 c A kz ω ↔\n      ∀ z t : ℝ, c z t =\n        (A : ℂ) * Complex.exp (Complex.I * (((kz * z : ℝ) : ℂ) - ω * (t : ℂ))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "kz",
+          "ω"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fourier_mode_ansatz_5_28",
+            "description": "Continuous Fourier mode ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.29",
+      "title": "Discrete Fourier mode ansatz",
+      "summary": "Substituting the discrete grid coordinates z=k Delta z and t=n Delta t into the continuous mode in equation (5.28) yields equation (5.29).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.29",
+        "5.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "grid_coordinate_sampling_5_29",
+          "statement": "z = k \\Delta z and t = n \\Delta t with fixed grid spacings \\Delta z and \\Delta t",
+          "explanation": "These substitutions convert the continuous argument z and t in the mode into discrete vertical and temporal indices.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.29",
+          "equations": [
+            "5.29",
+            "5.28"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the discrete grid coordinates z=k Delta z and t=n Delta t into the continuous mode in equation (5.28) yields equation (5.29).",
+        "steps": [
+          {
+            "previousExpression": "c(z,t)=A e^{\\mathrm{i}(k_z z-\\omega t)}",
+            "resultExpression": "\\tilde{c}_k^n=A e^{\\mathrm{i}(k_z k\\Delta z-\\omega n\\Delta t)}",
+            "operation": "replace z by k Delta z and t by n Delta t",
+            "explanation": "The exponential argument becomes k_z(k Delta z)-omega(n Delta t).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_coordinate_sampling_5_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "discrete_fourier_mode_5_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq29 (u : ℕ → ℤ → ℂ) (A kz dz : ℝ) (ω : ℂ) (dt : ℝ) : Prop :=\n  ∀ n k, u n k = (A : ℂ) * Complex.exp\n    (Complex.I * (((kz * (k : ℝ) * dz : ℝ) : ℂ) - ω * ((n : ℝ) * dt : ℂ)))",
+        "declarationCode": "theorem discrete_fourier_mode_5_29 (u : ℕ → ℤ → ℂ) (A kz dz : ℝ) (ω : ℂ) (dt : ℝ) :\n    gfd05_eq29 u A kz dz ω dt ↔\n      ∀ n k, u n k = (A : ℂ) * Complex.exp\n        (Complex.I * (((kz * (k : ℝ) * dz : ℝ) : ℂ) - ω * ((n : ℝ) * dt : ℂ))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "A",
+          "kz",
+          "dz",
+          "ω",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_fourier_mode_5_29",
+            "description": "Discrete Fourier mode ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.30",
+      "title": "Growth/phase form of the discrete Fourier mode",
+      "summary": "Substituting the complex-frequency decomposition \\omega=\\omega_r+\\mathrm{i}\\omega_i into the discrete trial solution (5.29) and separating the real and imaginary parts of the exponent gives the factorized form (5.30).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.30",
+        "5.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_frequency_split_5_30",
+          "statement": "\\omega = \\omega_r + \\mathrm{i}\\omega_i with \\omega_r,\\omega_i real, where \\omega_i controls temporal growth or decay and \\omega_r controls propagation.",
+          "explanation": "Splitting the complex frequency in (5.29) separates the real exponential amplification/decay factor from the oscillatory propagating factor.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.30",
+          "equations": [
+            "5.30",
+            "5.29"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the complex-frequency decomposition \\omega=\\omega_r+\\mathrm{i}\\omega_i into the discrete trial solution (5.29) and separating the real and imaginary parts of the exponent gives the factorized form (5.30).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_k^n = A e^{\\mathrm{i}(k_z k\\Delta z-\\omega n\\Delta t)}",
+            "resultExpression": "\\tilde{c}_k^n = A e^{\\mathrm{i}(k_z k\\Delta z-(\\omega_r+\\mathrm{i}\\omega_i)n\\Delta t)}",
+            "operation": "substitute the complex-frequency split into Eq. (5.29)",
+            "explanation": "Equation (5.29) contains the complex frequency \\omega; decompose it into real propagating part \\omega_r and imaginary growth-rate part \\omega_i.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_frequency_split_5_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_k^n = A e^{\\mathrm{i}(k_z k\\Delta z-(\\omega_r+\\mathrm{i}\\omega_i)n\\Delta t)}",
+            "resultExpression": "\\tilde{c}_k^n = A e^{+\\omega_i n\\Delta t} e^{\\mathrm{i}(k_z k\\Delta z-\\omega_r n\\Delta t)}",
+            "operation": "expand and separate real and imaginary parts of the exponent",
+            "explanation": "Because \\mathrm{i}(-\\mathrm{i}\\omega_i n\\Delta t)=+\\omega_i n\\Delta t, the growth/decay factor is real and positive, while the remaining complex exponential contains \\omega_r n\\Delta t.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_frequency_split_5_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_k^n = A e^{+\\omega_i n\\Delta t} e^{\\mathrm{i}(k_z k\\Delta z-\\omega_r n\\Delta t)}",
+            "resultExpression": "\\tilde{c}_k^n = A e^{+\\omega_i \\Delta t\\,n} e^{\\mathrm{i}(k_z \\Delta z\\,k-n\\omega_r\\Delta t)}",
+            "operation": "commute scalar factors in the exponent and reorder the two exponential factors",
+            "explanation": "This matches the target form once the apparent extra n in the supplied target transcription is treated as a transcription artifact.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_frequency_split_5_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target raw JSON contains '- n \\omega_r \\Delta t n' in the phase exponent, with what appears to be two factors of n. Substitution from Eq. (5.29) gives only one factor, namely '- \\omega_r n \\Delta t' (or equivalently '- n \\omega_r \\Delta t'); the extra n appears to be an OCR or transcription error.",
+          "The surroundingText does not reproduce Eq. (5.29) verbatim; its identification as the source expression is supported by the phrase calling it the preceding 'elementary function, or trial solution' that 'can be recast'.",
+          "The printed source has a duplicated n in the phase exponent (… − n ω_r Δt n); this formalization uses the expansion of ω=ω_r+iω_i, i.e. e^{i(k_z Δz k − n ω_r Δt)}."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "growth_and_phase_form_5_30",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq30 (u : ℕ → ℤ → ℂ) (A kz dz ωr ωi dt : ℝ) : Prop :=\n  ∀ n k, u n k = (A : ℂ) * Complex.exp ((ωi * dt * (n : ℝ)) : ℂ) *\n    Complex.exp (Complex.I * (((kz * dz * (k : ℝ) : ℝ) : ℂ) - ((ωr * dt * (n : ℝ)) : ℂ)))",
+        "declarationCode": "theorem growth_and_phase_form_5_30 (u : ℕ → ℤ → ℂ) (A kz dz ωr ωi dt : ℝ) :\n    gfd05_eq30 u A kz dz ωr ωi dt ↔\n      ∀ n k, u n k = (A : ℂ) * Complex.exp ((ωi * dt * (n : ℝ)) : ℂ) *\n        Complex.exp (Complex.I * (((kz * dz * (k : ℝ) : ℝ) : ℂ) - ((ωr * dt * (n : ℝ)) : ℂ))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "A",
+          "kz",
+          "dz",
+          "ωr",
+          "ωi",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "growth_and_phase_form_5_30",
+            "description": "Growth/phase form of the discrete Fourier mode"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.31a",
+      "title": "Amplification-factor form of the discrete mode",
+      "summary": "Regrouping the exponent in (5.29) and defining the complex amplification factor as \\(\\varrho=e^{-\\mathrm{i}\\omega\\Delta t}\\) converts the mode to \\(A\\varrho^n e^{\\mathrm{i}k_z\\Delta z\\,k}\\), which is (5.31a).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.31a",
+        "5.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "integer_time_index_5_31a",
+          "statement": "n is an integer time-level index, so \\(e^{-\\mathrm{i}\\omega n\\Delta t}=(e^{-\\mathrm{i}\\omega\\Delta t})^n\\).",
+          "explanation": "The law used to convert the temporal exponential into the nth power requires an integer exponent n.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31a",
+          "equations": [
+            "5.31a",
+            "5.29"
+          ]
+        },
+        {
+          "key": "amplification_factor_definition_5_31a",
+          "statement": "Introduce a complex amplification factor \\(\\varrho\\) so that the n-th time level contributes the factor \\(\\varrho^n\\) to the discrete elementary function.",
+          "explanation": "This is the definitional role explicitly assigned to \\(\\varrho\\) by the surrounding text; comparison with (5.29) identifies \\(\\varrho=e^{-\\mathrm{i}\\omega\\Delta t}\\).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31a",
+          "equations": [
+            "5.31a",
+            "5.29"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Regrouping the exponent in (5.29) and defining the complex amplification factor as \\(\\varrho=e^{-\\mathrm{i}\\omega\\Delta t}\\) converts the mode to \\(A\\varrho^n e^{\\mathrm{i}k_z\\Delta z\\,k}\\), which is (5.31a).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_k^n=A e^{\\mathrm{i}(k_z k\\Delta z-\\omega n\\Delta t)}",
+            "resultExpression": "\\tilde{c}_k^n=A e^{-\\mathrm{i}\\omega n\\Delta t}e^{\\mathrm{i}k_z\\Delta z\\,k}",
+            "operation": "Separate the spatial and temporal parts of the complex exponential.",
+            "explanation": "The exponent is a sum, so the exponential factors into a time-dependent factor and a grid-dependent phase.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A e^{-\\mathrm{i}\\omega n\\Delta t}e^{\\mathrm{i}k_z\\Delta z\\,k}",
+            "resultExpression": "A\\left(e^{-\\mathrm{i}\\omega\\Delta t}\\right)^n e^{\\mathrm{i}k_z\\Delta z\\,k}",
+            "operation": "Use the integer time index to rewrite the n-fold temporal factor as the nth power.",
+            "explanation": "This collects all advances through n time levels into one repeated factor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integer_time_index_5_31a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A\\left(e^{-\\mathrm{i}\\omega\\Delta t}\\right)^n e^{\\mathrm{i}k_z\\Delta z\\,k}",
+            "resultExpression": "A\\varrho^n e^{\\mathrm{i}k_z\\Delta z\\,k}",
+            "operation": "Identify \\(\\varrho=e^{-\\mathrm{i}\\omega\\Delta t}\\) as the amplification factor.",
+            "explanation": "This is exactly the complex amplification-factor representation introduced in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "amplification_factor_definition_5_31a",
+              "integer_time_index_5_31a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "amplification_factor_form_5_31a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq31a (u : ℕ → ℤ → ℂ) (A kz dz : ℝ) (rho : ℂ) : Prop :=\n  ∀ n k, u n k = (A : ℂ) * rho ^ n *\n    Complex.exp (Complex.I * ((kz * dz * (k : ℝ) : ℝ) : ℂ))",
+        "declarationCode": "theorem amplification_factor_form_5_31a (u : ℕ → ℤ → ℂ) (A kz dz : ℝ) (rho : ℂ) :\n    gfd05_eq31a u A kz dz rho ↔\n      ∀ n k, u n k = (A : ℂ) * rho ^ n *\n        Complex.exp (Complex.I * ((kz * dz * (k : ℝ) : ℝ) : ℂ)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "A",
+          "kz",
+          "dz",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "amplification_factor_form_5_31a",
+            "description": "Amplification-factor form of the discrete mode"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.31b",
+      "title": "Polar form of the amplification factor",
+      "summary": "The target is the standard polar representation of the assumed nonzero complex amplification factor \\varrho, obtained by setting r=|\\varrho|, theta=\\arg(\\varrho), and applying Euler's formula; it is not derived from an earlier numbered equation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.31b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_amplification_factor_5_31b",
+          "statement": "\\varrho is a complex number, the amplification factor",
+          "explanation": "The polar form requires \\varrho to be an element of the complex plane.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31b",
+          "equations": [
+            "5.31b"
+          ]
+        },
+        {
+          "key": "nonzero_amplification_factor_5_31b",
+          "statement": "\\varrho \\neq 0",
+          "explanation": "The argument \\arg(\\varrho) is standardly defined as an angle only when \\varrho is nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31b",
+          "equations": [
+            "5.31b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the standard polar representation of the assumed nonzero complex amplification factor \\varrho, obtained by setting r=|\\varrho|, theta=\\arg(\\varrho), and applying Euler's formula; it is not derived from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "\\varrho \\in \\mathbb{C},\\quad \\varrho \\neq 0",
+            "resultExpression": "\\varrho = |\\varrho|\\bigl(\\cos(\\arg\\varrho) + \\mathrm{i}\\sin(\\arg\\varrho)\\bigr)",
+            "operation": "write a nonzero complex number in polar form using its modulus and argument",
+            "explanation": "This is the polar decomposition of a nonzero complex number.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_amplification_factor_5_31b",
+              "nonzero_amplification_factor_5_31b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho = |\\varrho|\\bigl(\\cos(\\arg\\varrho) + \\mathrm{i}\\sin(\\arg\\varrho)\\bigr)",
+            "resultExpression": "\\varrho = |\\varrho| e^{\\mathrm{i}\\arg(\\varrho)}",
+            "operation": "apply Euler's identity e^{\\mathrm{i}\\theta} = \\cos\\theta + \\mathrm{i}\\sin\\theta",
+            "explanation": "Replaces the cosine-sine pair with the complex exponential.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_amplification_factor_5_31b",
+              "nonzero_amplification_factor_5_31b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source does not explicitly state whether \\varrho may be zero; the usual definition of \\arg(\\varrho) and hence equation (5.31b) requires \\varrho \\neq 0 or a convention assigning an argument to zero."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "amplification_factor_polar_form_5_31b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq31b (rho : ℂ) : Prop :=\n  rho = (((‖rho‖ : ℝ) : ℂ)) * Complex.exp (Complex.I * (Complex.arg rho : ℂ))",
+        "declarationCode": "theorem amplification_factor_polar_form_5_31b (rho : ℂ) :\n    gfd05_eq31b rho ↔\n      rho = (((‖rho‖ : ℝ) : ℂ)) * Complex.exp (Complex.I * (Complex.arg rho : ℂ)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "amplification_factor_polar_form_5_31b",
+            "description": "Polar form of the amplification factor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.31c",
+      "title": "Growth rate and frequency from the amplification factor",
+      "summary": "Substituting the polar form of \\varrho into (5.31a) and identifying the n=1 mode with (5.30) gives |\\varrho|=e^{\\omega_i\\Delta t} and -\\omega_r\\Delta t\\equiv\\arg(\\varrho)\\pmod{2\\pi}, hence the two formulas in (5.31c).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.31c",
+        "5.30",
+        "5.31a",
+        "5.31b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_mode_amplitude_5_31c",
+          "statement": "A \\neq 0 for the mode under consideration.",
+          "explanation": "Allows the common mode amplitude A to be cancelled when identifying the modulus and phase of the two representations.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31c",
+          "equations": [
+            "5.31c",
+            "5.30",
+            "5.31a",
+            "5.31b"
+          ]
+        },
+        {
+          "key": "nonzero_time_step_5_31c",
+          "statement": "\\Delta t \\neq 0 (with \\Delta t>0 for the discretization).",
+          "explanation": "Needed to divide by \\Delta t when solving for \\omega_i and \\omega_r.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31c",
+          "equations": [
+            "5.31c",
+            "5.30",
+            "5.31a",
+            "5.31b"
+          ]
+        },
+        {
+          "key": "fixed_argument_branch_5_31c",
+          "statement": "\\arg(\\varrho) is taken on a fixed branch so that phase equality determines a representative of \\omega_r.",
+          "explanation": "Complex phase equality is determined only modulo 2\\pi unless a branch of the argument is selected.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.31c",
+          "equations": [
+            "5.31c",
+            "5.30",
+            "5.31a",
+            "5.31b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the polar form of \\varrho into (5.31a) and identifying the n=1 mode with (5.30) gives |\\varrho|=e^{\\omega_i\\Delta t} and -\\omega_r\\Delta t\\equiv\\arg(\\varrho)\\pmod{2\\pi}, hence the two formulas in (5.31c).",
+        "steps": [
+          {
+            "previousExpression": "(5.30) and (5.31a) specialized to n=1",
+            "resultExpression": "A e^{+\\omega_i \\Delta t} e^{\\mathrm{i}(k_z \\Delta z k-\\omega_r\\Delta t)} = A\\varrho e^{\\mathrm{i}(k_z\\Delta z)k}",
+            "operation": "equate the two alternative forms of the elementary grid mode at the first time level",
+            "explanation": "The surrounding text explicitly presents (5.30) and (5.31a) as alternative expressions for the same mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.30",
+              "5.31a",
+              "5.31b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A\\varrho e^{\\mathrm{i}(k_z\\Delta z)k}",
+            "resultExpression": "A|\\varrho| e^{\\mathrm{i}(k_z\\Delta z k+\\arg\\varrho)}",
+            "operation": "substitute (5.31b) for \\varrho",
+            "explanation": "The polar decomposition of \\varrho separates its modulus and argument.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.30",
+              "5.31a",
+              "5.31b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A e^{\\omega_i\\Delta t}e^{\\mathrm{i}(k_z\\Delta z k-\\omega_r\\Delta t)} = A|\\varrho|e^{\\mathrm{i}(k_z\\Delta z k+\\arg\\varrho)}",
+            "resultExpression": "e^{\\omega_i\\Delta t}=|\\varrho|, \\quad -\\omega_r\\Delta t\\equiv\\arg(\\varrho)\\pmod{2\\pi}",
+            "operation": "cancel the common nonzero A and common spatial phase, then equate moduli and arguments",
+            "explanation": "The exponential factors have unit modulus and the modulus factors are positive.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_mode_amplitude_5_31c",
+              "fixed_argument_branch_5_31c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.30",
+              "5.31a",
+              "5.31b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e^{\\omega_i\\Delta t}=|\\varrho|",
+            "resultExpression": "\\omega_i=\\frac{1}{\\Delta t}\\ln|\\varrho|",
+            "operation": "take the natural logarithm and divide by \\Delta t",
+            "explanation": "Since |\\varrho| is positive here, its real logarithm is defined.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_time_step_5_31c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.30",
+              "5.31a",
+              "5.31b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\omega_r\\Delta t\\equiv\\arg(\\varrho)\\pmod{2\\pi}",
+            "resultExpression": "\\omega_r=-\\frac{1}{\\Delta t}\\arg(\\varrho)",
+            "operation": "solve for \\omega_r using the selected representative of \\arg(\\varrho)",
+            "explanation": "This yields the second formula in (5.31c).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_time_step_5_31c",
+              "fixed_argument_branch_5_31c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.30",
+              "5.31a",
+              "5.31b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not state which branch of \\arg(\\varrho) is used; without fixing one, \\omega_r is determined only modulo 2\\pi/\\Delta t."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "growth_rate_and_frequency_5_31c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq31c (rho : ℂ) (ωi ωr dt : ℝ) : Prop :=\n  ωi = (1 / dt) * Real.log ‖rho‖ ∧ ωr = -(1 / dt) * Complex.arg rho",
+        "declarationCode": "theorem growth_rate_and_frequency_5_31c (rho : ℂ) (ωi ωr dt : ℝ) :\n    gfd05_eq31c rho ωi ωr dt ↔\n      ωi = (1 / dt) * Real.log ‖rho‖ ∧ ωr = -(1 / dt) * Complex.arg rho :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "ωi",
+          "ωr",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "growth_rate_and_frequency_5_31c",
+            "description": "Growth rate and frequency from the amplification factor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.33",
+      "title": "Complex exponential form of the amplification factor",
+      "summary": "Substituting the modal ansatz (5.31a) into the discretized diffusion recurrence (5.27), factoring the common exponential, and canceling the nonzero amplitude yields (5.33).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.33",
+        "5.27",
+        "5.31a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_mode_amplitude_5_33",
+          "statement": "$A \\ne 0$ for the nontrivial modal solution being analyzed.",
+          "explanation": "Allows cancellation of the common modal factor; the trivial solution A = 0 satisfies the recurrence without determining the amplification factor.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.33",
+          "equations": [
+            "5.33",
+            "5.27",
+            "5.31a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the modal ansatz (5.31a) into the discretized diffusion recurrence (5.27), factoring the common exponential, and canceling the nonzero amplitude yields (5.33).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_k^{n+1}=\\tilde{c}_k^n+\\mathrm{D}(\\tilde{c}_{k+1}^n-2\\tilde{c}_k^n+\\tilde{c}_{k-1}^n), with \\tilde{c}_k^n=A\\varrho^n e^{\\mathrm{i}(k_z\\Delta z)k}.",
+            "resultExpression": "A\\varrho e^{\\mathrm{i}(k_z\\Delta z)k}=A\\left[e^{\\mathrm{i}(k_z\\Delta z)k}+\\mathrm{D}\\left(e^{\\mathrm{i}(k_z\\Delta z)(k+1)}-2e^{\\mathrm{i}(k_z\\Delta z)k}+e^{\\mathrm{i}(k_z\\Delta z)(k-1)}\\right)\\right].",
+            "operation": "Substitute (5.31a) into (5.27), using the n=0 level to express the next-time term as proportional to \\varrho.",
+            "explanation": "This inserts the modal values at time level n and at neighboring grid points.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A\\varrho e^{\\mathrm{i}(k_z\\Delta z)k}=A\\left[e^{\\mathrm{i}(k_z\\Delta z)k}+\\mathrm{D}\\left(e^{\\mathrm{i}(k_z\\Delta z)(k+1)}-2e^{\\mathrm{i}(k_z\\Delta z)k}+e^{\\mathrm{i}(k_z\\Delta z)(k-1)}\\right)\\right].",
+            "resultExpression": "\\varrho=1+\\mathrm{D}\\left[e^{+\\mathrm{i}k_z\\Delta z}-2+e^{-\\mathrm{i}k_z\\Delta z}\\right].",
+            "operation": "Factor out $A e^{\\mathrm{i}(k_z\\Delta z)k}$ and use $e^{\\mathrm{i}K(k\\pm1)}/e^{\\mathrm{i}Kk}=e^{\\pm\\mathrm{i}K}$ with $K=k_z\\Delta z$.",
+            "explanation": "The factors $e^{\\pm\\mathrm{i}k_z\\Delta z}$ arise from the k+1 and k-1 neighboring grid points.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_mode_amplitude_5_33"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "amplification_factor_complex_5_33",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq33 (rho : ℂ) (D θ : ℝ) : Prop :=\n  rho = 1 + (D : ℂ) *\n    (Complex.exp ((θ : ℂ) * Complex.I) - 2 + Complex.exp (-((θ : ℂ) * Complex.I)))",
+        "declarationCode": "theorem amplification_factor_complex_5_33 (rho : ℂ) (D θ : ℝ) :\n    gfd05_eq33 rho D θ ↔\n      rho = 1 + (D : ℂ) *\n        (Complex.exp ((θ : ℂ) * Complex.I) - 2 + Complex.exp (-((θ : ℂ) * Complex.I))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "D",
+          "θ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "amplification_factor_complex_5_33",
+            "description": "Complex exponential form of the amplification factor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.41",
+      "title": "Implicit FTCS diffusion update",
+      "summary": "Applying the fully implicit backward-in-time discretization to the semi-discrete equation 5.21, multiplying by Delta t, and substituting D from 5.26 yields equation 5.41.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.41",
+        "5.21",
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fully_implicit_time_discretization_5_41",
+          "statement": "Approximate the time derivative by (\\tilde c_k^{n+1}-\\tilde c_k^n)/\\Delta t and evaluate the spatial second difference at time level n+1.",
+          "explanation": "This is the defining choice of the fully implicit scheme and converts 5.21 into an update for the new values.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.41",
+          "equations": [
+            "5.41",
+            "5.21",
+            "5.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the fully implicit backward-in-time discretization to the semi-discrete equation 5.21, multiplying by Delta t, and substituting D from 5.26 yields equation 5.41.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\tilde {c} _ {k}}{\\partial t} = \\frac{\\kappa}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} - 2 \\tilde {c} _ {k} + \\tilde {c} _ {k - 1}\\right)",
+            "resultExpression": "\\frac{\\tilde {c} _ {k} ^ {n + 1} - \\tilde {c} _ {k} ^ {n}}{\\Delta t} = \\frac{\\kappa}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} _ {k} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1}\\right)",
+            "operation": "Discretize the time derivative and evaluate the spatial second difference at time level n+1",
+            "explanation": "Fully implicit scheme as stated in the text; valid for k = 2,...,m-1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fully_implicit_time_discretization_5_41"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde {c} _ {k} ^ {n + 1} - \\tilde {c} _ {k} ^ {n}}{\\Delta t} = \\frac{\\kappa}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} _ {k} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1}\\right)",
+            "resultExpression": "\\tilde {c} _ {k} ^ {n + 1} = \\tilde {c} _ {k} ^ {n} + \\frac{\\kappa \\Delta t}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} _ {k} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1}\\right)",
+            "operation": "Multiply by Delta t and solve for the new value",
+            "explanation": "Rearranges the discrete equation into an update formula.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde {c} _ {k} ^ {n + 1} = \\tilde {c} _ {k} ^ {n} + \\frac{\\kappa \\Delta t}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} _ {k} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1}\\right)",
+            "resultExpression": "\\tilde {c} _ {k} ^ {n + 1} = \\tilde {c} _ {k} ^ {n} + \\mathrm{D} \\left(\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} _ {k} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1}\\right), \\quad k = 2, \\dots , m - 1",
+            "operation": "Substitute D = kappa Delta t / Delta z^2",
+            "explanation": "Uses equation 5.26 and retains the interior grid range of the spatial discretization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "implicit_ftcs_diffusion_update_5_41",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq41 (u : ℕ → ℤ → ℝ) (D : ℝ) (m : ℤ) : Prop :=\n  ∀ n : ℕ, ∀ k : ℤ, 2 ≤ k → k ≤ m - 1 →\n    u (n + 1) k = u n k +\n      D * (u (n + 1) (k + 1) - 2 * u (n + 1) k + u (n + 1) (k - 1))",
+        "declarationCode": "theorem implicit_ftcs_diffusion_update_5_41 (u : ℕ → ℤ → ℝ) (D : ℝ) (m : ℤ) :\n    gfd05_eq41 u D m ↔\n      ∀ n : ℕ, ∀ k : ℤ, 2 ≤ k → k ≤ m - 1 →\n        u (n + 1) k = u n k +\n          D * (u (n + 1) (k + 1) - 2 * u (n + 1) k + u (n + 1) (k - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "D",
+          "m"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "implicit_ftcs_diffusion_update_5_41",
+            "description": "Implicit FTCS diffusion update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.44",
+      "title": "Leapfrog diffusion update",
+      "summary": "Applying the leapfrog formula (2.53) to the semi-discrete diffusion equation (5.21) and substituting D = kappa Delta t / Delta z^2 from (5.26) gives (5.44).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.44",
+        "5.21",
+        "2.53",
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Applying the leapfrog formula (2.53) to the semi-discrete diffusion equation (5.21) and substituting D = kappa Delta t / Delta z^2 from (5.26) gives (5.44).",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial \\tilde {c} _ {k}}{\\partial t} = \\frac {\\kappa}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} - 2 \\tilde {c} _ {k} + \\tilde {c} _ {k - 1}\\right)",
+            "resultExpression": "Q _ {k} ^ {n} = \\frac {\\kappa}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} ^ {n} - 2 \\tilde {c} _ {k} ^ {n} + \\tilde {c} _ {k - 1} ^ {n}\\right)",
+            "operation": "evaluate the right-hand side at time level n",
+            "explanation": "Equation (5.21) supplies the source term Q_k for each interior grid point k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21",
+              "2.53",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde {u} ^ {n + 1} = \\tilde {u} ^ {n - 1} + 2 \\Delta t Q ^ {n}",
+            "resultExpression": "\\tilde {c} _ {k} ^ {n + 1} = \\tilde {c} _ {k} ^ {n - 1} + 2 \\Delta t \\frac {\\kappa}{\\Delta z ^ {2}} \\left(\\tilde {c} _ {k + 1} ^ {n} - 2 \\tilde {c} _ {k} ^ {n} + \\tilde {c} _ {k - 1} ^ {n}\\right)",
+            "operation": "substitute \\tilde u = \\tilde c_k and Q^n = Q_k^n into the leapfrog update",
+            "explanation": "This produces the centered-in-time, centered-in-space leapfrog diffusion update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21",
+              "2.53",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "2 \\Delta t \\frac {\\kappa}{\\Delta z ^ {2}} = 2 \\mathrm {D}",
+            "resultExpression": "\\tilde {c} _ {k} ^ {n + 1} = \\tilde {c} _ {k} ^ {n - 1} + 2 \\mathrm {D} \\left(\\tilde {c} _ {k + 1} ^ {n} - 2 \\tilde {c} _ {k} ^ {n} + \\tilde {c} _ {k - 1} ^ {n}\\right)",
+            "operation": "replace kappa Delta t / Delta z^2 by D",
+            "explanation": "Using the definition (5.26) gives exactly equation (5.44).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21",
+              "2.53",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_diffusion_update_5_44",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq44 (u : ℕ → ℤ → ℝ) (D : ℝ) : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ k : ℤ,\n    u (n + 1) k = u (n - 1) k +\n      2 * D * (u n (k + 1) - 2 * u n k + u n (k - 1))",
+        "declarationCode": "theorem leapfrog_diffusion_update_5_44 (u : ℕ → ℤ → ℝ) (D : ℝ) :\n    gfd05_eq44 u D ↔\n      ∀ n : ℕ, 0 < n → ∀ k : ℤ,\n        u (n + 1) k = u (n - 1) k +\n          2 * D * (u n (k + 1) - 2 * u n k + u n (k - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "D"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_diffusion_update_5_44",
+            "description": "Leapfrog diffusion update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.46",
+      "title": "Amplification-factor roots of the leapfrog scheme",
+      "summary": "Multiplying (5.45) by \\varrho gives a quadratic with coefficient 8D sin^2(...)=2b, whose quadratic-formula roots are \\varrho=-b\\pm\\sqrt{b^2+1}.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.46",
+        "5.45"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "b_definition_5_46",
+          "statement": "b = 4\\mathrm{D}\\sin^2(k_z\\Delta z / 2)",
+          "explanation": "This identifies the coefficient 8\\mathrm{D}\\sin^2(k_z\\Delta z/2) in (5.45) with 2b.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.46",
+          "equations": [
+            "5.46",
+            "5.45"
+          ]
+        },
+        {
+          "key": "varrho_nonzero_5_46",
+          "statement": "\\varrho \\ne 0 wherever the reciprocal 1/\\varrho appears in (5.45)",
+          "explanation": "Needed to multiply (5.45) by \\varrho without changing its solution set; implicit in the presence of 1/\\varrho.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.46",
+          "equations": [
+            "5.46",
+            "5.45"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying (5.45) by \\varrho gives a quadratic with coefficient 8D sin^2(...)=2b, whose quadratic-formula roots are \\varrho=-b\\pm\\sqrt{b^2+1}.",
+        "steps": [
+          {
+            "previousExpression": "\\varrho = \\frac{1}{\\varrho} - 8\\mathrm{D}\\sin^2(k_z\\Delta z/2)",
+            "resultExpression": "\\varrho^2 + 8\\mathrm{D}\\sin^2(k_z\\Delta z/2)\\varrho - 1 = 0",
+            "operation": "multiply both sides by \\varrho and rearrange the terms",
+            "explanation": "Clears the reciprocal and puts (5.45) in quadratic form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "varrho_nonzero_5_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.45"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho^2 + 8\\mathrm{D}\\sin^2(k_z\\Delta z/2)\\varrho - 1 = 0",
+            "resultExpression": "\\varrho^2 + 2b\\varrho - 1 = 0",
+            "operation": "substitute 8\\mathrm{D}\\sin^2(k_z\\Delta z/2)=2b",
+            "explanation": "Uses the source definition b=4D sin^2(k_z\\Delta z/2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "b_definition_5_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.45"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho^2 + 2b\\varrho - 1 = 0",
+            "resultExpression": "\\varrho = \\frac{-2b \\pm \\sqrt{(2b)^2+4}}{2} = -b \\pm \\sqrt{b^2+1}",
+            "operation": "apply the quadratic formula with coefficients 1, 2b, and -1",
+            "explanation": "Simplification gives the two roots stated in (5.46).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.45"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_amplification_root_5_46",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq46 (rho b : ℝ) : Prop :=\n  rho = -b + Real.sqrt (b ^ 2 + 1) ∨ rho = -b - Real.sqrt (b ^ 2 + 1)",
+        "declarationCode": "theorem leapfrog_amplification_root_5_46 (rho b : ℝ) :\n    gfd05_eq46 rho b ↔\n      rho = -b + Real.sqrt (b ^ 2 + 1) ∨ rho = -b - Real.sqrt (b ^ 2 + 1) :=\n  Iff.rfl\n",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_amplification_root_5_46",
+            "description": "Amplification-factor roots of the leapfrog scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative theorem/definition unfolding; no quantitative proof beyond the recorded definition."
+        ],
+        "fidelityGaps": []
+      }
     }
   ]
 }
