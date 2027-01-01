@@ -95267,6 +95267,2435 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch08-eq034"
+    },
+    {
+      "title": "Background-removed Ekman u-equation",
+      "summary": "Use hydrostatic z-independence and the aloft pressure match to replace p by bar p in 8.13a, then use the geostrophic balance to replace -(1/rho0) bar p_x by -f bar v and rearrange to obtain 8.20a.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.20a",
+        "7.7",
+        "8.13a",
+        "8.13c",
+        "8.14b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_coriolis_parameter_8_20a",
+          "statement": "f is constant in space and time.",
+          "explanation": "Constant f permits the interior barred flow to be treated as geostrophic and non-divergent.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.20a",
+          "equations": [
+            "7.7",
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "geostrophic_barred_flow_8_20a",
+          "statement": "-f \\bar{v} = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial x} and f\\bar{u} = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial y}.",
+          "explanation": "Applying the geostrophic relation 7.7 to the interior barred velocity and barred pressure is what allows the pressure gradient to be replaced by -f bar v.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.20a",
+          "equations": [
+            "7.7",
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        },
+        {
+          "key": "bar_velocity_independent_of_z_8_20a",
+          "statement": "\\frac{\\partial \\bar{u}}{\\partial z} = \\frac{\\partial \\bar{v}}{\\partial z} = 0.",
+          "explanation": "The barred velocity subtracted from the boundary-layer velocity is the z-independent interior reference velocity.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.20a",
+          "equations": [
+            "7.7",
+            "8.13a",
+            "8.13c",
+            "8.14b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Use hydrostatic z-independence and the aloft pressure match to replace p by bar p in 8.13a, then use the geostrophic balance to replace -(1/rho0) bar p_x by -f bar v and rearrange to obtain 8.20a.",
+        "steps": [
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}, and p \\rightarrow \\bar{p}(x,y,t) toward the interior",
+            "resultExpression": "p = \\bar{p}(x,y,t), \\quad \\frac{\\partial p}{\\partial x} = \\frac{\\partial \\bar{p}}{\\partial x}",
+            "operation": "integrate in z and match to the interior pressure",
+            "explanation": "Hydrostatic balance makes pressure independent of z, so the interior pressure applies throughout the boundary layer.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar{v} = \\frac{1}{\\rho_0 f}\\frac{\\partial \\bar{p}}{\\partial x}",
+            "resultExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial x} = -f\\bar{v}",
+            "operation": "solve the geostrophic relation for the x pressure gradient",
+            "explanation": "The interior barred velocity is geostrophic with respect to bar p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_coriolis_parameter_8_20a",
+              "geostrophic_barred_flow_8_20a",
+              "bar_velocity_independent_of_z_8_20a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-fv = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x} + \\nu_E\\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "-fv = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial x} + \\nu_E\\frac{\\partial^2 u}{\\partial z^2}",
+            "operation": "substitute p = bar p into 8.13a",
+            "explanation": "Pressure has no z dependence, so its horizontal gradient is the gradient of bar p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-fv = -\\frac{1}{\\rho_0}\\frac{\\partial \\bar{p}}{\\partial x} + \\nu_E\\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "-fv = -f\\bar{v} + \\nu_E\\frac{\\partial^2 u}{\\partial z^2}",
+            "operation": "replace the pressure gradient by the geostrophic Coriolis term",
+            "explanation": "The pressure-gradient force on the interior flow is in geostrophic balance with f bar v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "geostrophic_barred_flow_8_20a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-fv = -f\\bar{v} + \\nu_E\\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "-f(v-\\bar{v}) = \\nu_E\\frac{\\partial^2 u}{\\partial z^2}",
+            "operation": "collect the Coriolis terms on the left-hand side",
+            "explanation": "This rearranges the balance into the stated target equation 8.20a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bar_velocity_independent_of_z_8_20a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "8.13a",
+              "8.13c",
+              "8.14b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt does not explicitly restate the geostrophic equations for the barred flow immediately before 8.20a; their application is reconstructed from equation 7.7 and the stated non-divergence of the barred flow.",
+          "Equation 8.14b belongs to the earlier unidirectional example and contains v = 0 there; only its pressure-matching component p = bar p(x,y) is carried forward to the two-component case.",
+          "uzz is a scalar placeholder for ∂²u/∂z²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "homogeneous_ekman_u_8_20a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq20a (f v vbar nuE uzz : ℝ) : Prop :=\n  -f * (v - vbar) = nuE * uzz",
+        "declarationCode": "theorem homogeneous_ekman_u_8_20a (f v vbar nuE uzz : ℝ) :\n    gfd08_eq20a f v vbar nuE uzz ↔ -f * (v - vbar) = nuE * uzz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "v",
+          "vbar",
+          "nuE",
+          "uzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "homogeneous_ekman_u_8_20a",
+            "description": "Background-removed Ekman u-equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.20a"
+    },
+    {
+      "title": "Background-removed Ekman v-equation",
+      "summary": "Applying a proper 90-degree rotation to the constant-f Ekman balance 8.20a transforms its tangential component into the transverse balance f(u-\\bar u)=\\nu_E \\partial^2 v/\\partial z^2, which is 8.20b.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.20b",
+        "8.20a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_coriolis_parameter_8_20b",
+          "statement": "The Coriolis parameter f is constant in the horizontal coordinates.",
+          "explanation": "A constant f ensures that the Coriolis operator retains the same coefficient and form under an orientation-preserving horizontal rotation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.20b",
+          "equations": [
+            "8.20a"
+          ]
+        },
+        {
+          "key": "interior_reference_velocity_8_20b",
+          "statement": "\\bar u and \\bar v are the reference interior horizontal velocities approached as z -> infinity.",
+          "explanation": "The differences u-\\bar u and v-\\bar v then transform as components of the same horizontal vector under rotation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.20b",
+          "equations": [
+            "8.20a"
+          ]
+        },
+        {
+          "key": "horizontal_rotational_invariance_8_20b",
+          "statement": "The constant-f boundary-layer momentum operator with scalar vertical eddy viscosity and only vertical stress divergence is invariant under proper horizontal rotations.",
+          "explanation": "This covariance permits the same component equation, 8.20a, to be written in rotated horizontal axes and thereby produces the transverse equation 8.20b.",
+          "explicitInSource": false,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.20b",
+          "equations": [
+            "8.20a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying a proper 90-degree rotation to the constant-f Ekman balance 8.20a transforms its tangential component into the transverse balance f(u-\\bar u)=\\nu_E \\partial^2 v/\\partial z^2, which is 8.20b.",
+        "steps": [
+          {
+            "previousExpression": "- f (v - \\bar v) = \\nu_E \\frac{\\partial^2 u}{\\partial z^2}",
+            "resultExpression": "- f (v' - \\bar v') = \\nu_E \\frac{\\partial^2 u'}{\\partial z^2}",
+            "operation": "Re-express the component balance in horizontal axes rotated properly about the vertical axis.",
+            "explanation": "On the constant-f plane the boundary-layer momentum operator has the same form in the rotated frame.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_coriolis_parameter_8_20b",
+              "horizontal_rotational_invariance_8_20b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- f (v' - \\bar v') = \\nu_E \\frac{\\partial^2 u'}{\\partial z^2}",
+            "resultExpression": "f (u - \\bar u) = \\nu_E \\frac{\\partial^2 v}{\\partial z^2}",
+            "operation": "Substitute the rotation relations u'=v, v'=-u, \\bar u'=\\bar v, and \\bar v'=-\\bar u.",
+            "explanation": "Then v'-\\bar v'=-(u-\\bar u), so the left side becomes f(u-\\bar u), while u'=v gives the right side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_reference_velocity_8_20b",
+              "horizontal_rotational_invariance_8_20b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local excerpt does not explicitly state horizontal rotational invariance; it is supplied as an implicit property of the constant-f boundary-layer model.",
+          "vzz is a scalar placeholder for ∂²v/∂z²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "homogeneous_ekman_v_8_20b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq20b (f u ubar nuE vzz : ℝ) : Prop :=\n  f * (u - ubar) = nuE * vzz",
+        "declarationCode": "theorem homogeneous_ekman_v_8_20b (f u ubar nuE vzz : ℝ) :\n    gfd08_eq20b f u ubar nuE vzz ↔ f * (u - ubar) = nuE * vzz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "u",
+          "ubar",
+          "nuE",
+          "vzz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "homogeneous_ekman_v_8_20b",
+            "description": "Background-removed Ekman v-equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.20b"
+    },
+    {
+      "title": "General Ekman u-solution with background v",
+      "summary": "Combining 8.20a and 8.20b into a complex deviation, using d^2=2\\nu_E/f from 8.16, rejecting the growing characteristic root via the aloft condition, and taking its real part yields equation 8.21.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.21",
+        "8.20a",
+        "8.20b",
+        "8.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "aloft_decay_of_deviations_8_21",
+          "statement": "As z -> infinity, u -> \\bar{u} and v -> \\bar{v}; hence W=(u-\\bar{u})+i(v-\\bar{v}) -> 0.",
+          "explanation": "This boundary condition eliminates the characteristic root with positive real part.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.21",
+          "equations": [
+            "8.20a",
+            "8.20b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "interior_flow_independent_of_z_8_21",
+          "statement": "\\bar{u} and \\bar{v} are independent of z.",
+          "explanation": "The deviations \\Delta u=u-\\bar{u} and \\Delta v=v-\\bar{v} can then be differentiated twice with respect to z without extra \\bar{u} or \\bar{v} derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.21",
+          "equations": [
+            "8.20a",
+            "8.20b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "smooth_velocity_fields_8_21",
+          "statement": "u and v are twice differentiable with respect to z.",
+          "explanation": "Needed to substitute the exponential-trigonometric form into the second-order balances 8.20a and 8.20b.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.21",
+          "equations": [
+            "8.20a",
+            "8.20b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "positive_parameters_8_21",
+          "statement": "f>0 and \\nu_E>0, so d=\\sqrt{2\\nu_E/f}>0 is real and positive.",
+          "explanation": "Makes the characteristic roots real-oscillatory with a genuine decaying branch as z -> infinity.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.21",
+          "equations": [
+            "8.20a",
+            "8.20b",
+            "8.16"
+          ]
+        },
+        {
+          "key": "integration_constants_independent_of_z_8_21",
+          "statement": "The constants A and B are independent of z.",
+          "explanation": "They can be collected into one z-independent complex amplitude C=A+iB multiplying the decaying vertical mode.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.21",
+          "equations": [
+            "8.20a",
+            "8.20b",
+            "8.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining 8.20a and 8.20b into a complex deviation, using d^2=2\\nu_E/f from 8.16, rejecting the growing characteristic root via the aloft condition, and taking its real part yields equation 8.21.",
+        "steps": [
+          {
+            "previousExpression": "8.20a and 8.20b",
+            "resultExpression": "u''=-(f/\\nu_E)(v-\\bar{v}),\\quad v''=(f/\\nu_E)(u-\\bar{u})",
+            "operation": "Rearranged the two coupled vertical-diffusion balances.",
+            "explanation": "With \\bar{u} and \\bar{v} independent of z, these are the second derivatives of the deviations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_flow_independent_of_z_8_21",
+              "smooth_velocity_fields_8_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.20b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u''=-(f/\\nu_E)(v-\\bar{v}),\\quad v''=(f/\\nu_E)(u-\\bar{u})",
+            "resultExpression": "W''=i(f/\\nu_E)W,\\quad W=(u-\\bar{u})+i(v-\\bar{v})",
+            "operation": "Formed u''+i v'' and factored the result through W.",
+            "explanation": "The real and imaginary parts give -(f/\\nu_E)\\Delta v and +(f/\\nu_E)\\Delta u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.20b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W''=(2i/d^2)W,\\quad d^2=2\\nu_E/f",
+            "resultExpression": "m=\\pm(1+i)/d",
+            "operation": "Solved the characteristic equation m^2=2i/d^2.",
+            "explanation": "Because (1+i)^2=2i, the two roots are \\pm(1+i)/d.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_parameters_8_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.20b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W=C_+ e^{(1+i)z/d}+C_- e^{-(1+i)z/d}",
+            "resultExpression": "C_+=0,\\quad W=C_- e^{-(1+i)z/d}",
+            "operation": "Applied W -> 0 as z -> infinity.",
+            "explanation": "The e^{(1+i)z/d} branch grows in magnitude, whereas the negative branch decays.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "aloft_decay_of_deviations_8_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.20b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W=(A+iB)e^{-(1+i)z/d}",
+            "resultExpression": "W=e^{-z/d}\\left[(A\\cos(z/d)+B\\sin(z/d))+i(B\\cos(z/d)-A\\sin(z/d))\\right]",
+            "operation": "Expanded the complex exponential and multiplied by A+iB.",
+            "explanation": "Here A and B are the z-independent real and imaginary parts of the complex integration constant.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integration_constants_independent_of_z_8_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.20b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W=e^{-z/d}\\left[(A\\cos(z/d)+B\\sin(z/d))+i(B\\cos(z/d)-A\\sin(z/d))\\right]",
+            "resultExpression": "u=\\bar{u}+e^{-z/d}\\left(A\\cos(z/d)+B\\sin(z/d)\\right)",
+            "operation": "Took the real part and added back \\bar{u}.",
+            "explanation": "The real part of W is u-\\bar{u}, which gives 8.21; the imaginary part gives the companion 8.22.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.20b",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "general_ekman_u_8_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq21 (u : ℝ → ℝ) (ubar d A B : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ubar + Real.exp (-z / d) * (A * Real.cos (z / d) + B * Real.sin (z / d))",
+        "declarationCode": "theorem general_ekman_u_8_21 (u : ℝ → ℝ) (ubar d A B : ℝ) :\n    gfd08_eq21 u ubar d A B ↔\n      ∀ z : ℝ, u z = ubar + Real.exp (-z / d) * (A * Real.cos (z / d) + B * Real.sin (z / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ubar",
+          "d",
+          "A",
+          "B"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "general_ekman_u_8_21",
+            "description": "General Ekman u-solution with background v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.21"
+    },
+    {
+      "title": "General Ekman v-solution with background v",
+      "summary": "Rearranging 8.20a expresses v-\\bar v as - (ν_E/f) ∂²u/∂z²; substituting ν_E/f=d²/2 from 8.16 and differentiating the 8.21 form of u twice gives v-\\bar v=e^{-z/d}(B cos(z/d)-A sin(z/d)), hence 8.22.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.22",
+        "8.20a",
+        "8.16",
+        "8.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "upward_decay_boundary_values_8_22",
+          "statement": "u -> \\bar u and v -> \\bar v as z -> infinity",
+          "explanation": "Selects the decaying solution aloft and fixes the particular value of v at large z as \\bar v.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.22",
+          "equations": [
+            "8.20a",
+            "8.16",
+            "8.21"
+          ]
+        },
+        {
+          "key": "integration_constants_independent_of_z_8_22",
+          "statement": "A and B are independent of z (they may depend on x and y)",
+          "explanation": "Allows A and B to be treated as constants when taking vertical derivatives of 8.21.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.22",
+          "equations": [
+            "8.20a",
+            "8.16",
+            "8.21"
+          ]
+        },
+        {
+          "key": "interior_velocities_independent_of_z_8_22",
+          "statement": "\\bar u and \\bar v are independent of z in this boundary-layer solution",
+          "explanation": "The derivative of u-\\bar u with respect to z drops \\bar u, and the particular solution for v is the z-independent \\bar v.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.22",
+          "equations": [
+            "8.20a",
+            "8.16",
+            "8.21"
+          ]
+        },
+        {
+          "key": "f_and_nuE_constant_in_z_8_22",
+          "statement": "f and ν_E are z-independent constants in the boundary-layer equations",
+          "explanation": "Permits replacing ν_E/f by d²/2 using 8.16 and treating d as constant during z differentiation.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.22",
+          "equations": [
+            "8.20a",
+            "8.16",
+            "8.21"
+          ]
+        },
+        {
+          "key": "positive_decay_scale_8_22",
+          "statement": "d > 0, so exp(-z/d) -> 0 for z -> +infinity",
+          "explanation": "Ensures that the exponential part vanishes in the boundary condition aloft.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.22",
+          "equations": [
+            "8.20a",
+            "8.16",
+            "8.21"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging 8.20a expresses v-\\bar v as - (ν_E/f) ∂²u/∂z²; substituting ν_E/f=d²/2 from 8.16 and differentiating the 8.21 form of u twice gives v-\\bar v=e^{-z/d}(B cos(z/d)-A sin(z/d)), hence 8.22.",
+        "steps": [
+          {
+            "previousExpression": "-f(v-\\bar v)=\\nu_E \\, \\partial^2 u/\\partial z^2",
+            "resultExpression": "v-\\bar v = -(\\nu_E/f)\\, \\partial^2 u/\\partial z^2",
+            "operation": "Rearrange 8.20a and divide by -f",
+            "explanation": "Isolates the vertical velocity perturbation in terms of u_{zz}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_velocities_independent_of_z_8_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.16",
+              "8.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d^2 = 2\\nu_E/f",
+            "resultExpression": "\\nu_E/f = d^2/2",
+            "operation": "Solve 8.16 for ν_E/f",
+            "explanation": "Converts the coefficient in the v relation to d²/2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_and_nuE_constant_in_z_8_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.16",
+              "8.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u-\\bar u = e^{-z/d}\\left(A\\cos(z/d)+B\\sin(z/d)\\right),\\quad q=z/d",
+            "resultExpression": "\\partial^2 u/\\partial z^2 = (2/d^2)e^{-q}\\left(A\\sin q-B\\cos q\\right)",
+            "operation": "Differentiate twice with respect to z, treating A and B as z-independent",
+            "explanation": "For U(q)=e^{-q}(A cos q+B sin q), U_{qq}=2e^{-q}(A sin q-B cos q), and ∂_z²=d^{-2}∂_q².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integration_constants_independent_of_z_8_22",
+              "interior_velocities_independent_of_z_8_22",
+              "f_and_nuE_constant_in_z_8_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.16",
+              "8.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v-\\bar v = -(d^2/2)\\,\\partial^2 u/\\partial z^2",
+            "resultExpression": "v-\\bar v = e^{-q}\\left(B\\cos q-A\\sin q\\right)",
+            "operation": "Substitute the second derivative and cancel the factor 2/d²",
+            "explanation": "The factors d²/2 and 2/d² cancel, leaving the rotated-decaying component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.16",
+              "8.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v-\\bar v = e^{-z/d}\\left(B\\cos(z/d)-A\\sin(z/d)\\right)",
+            "resultExpression": "v = \\bar v + e^{-z/d}\\left(B\\cos(z/d)-A\\sin(z/d)\\right)",
+            "operation": "Add \\bar v and check the z -> infinity limit",
+            "explanation": "Adding the interior velocity gives 8.22; with d>0 the exponential term vanishes aloft, yielding v -> \\bar v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upward_decay_boundary_values_8_22",
+              "positive_decay_scale_8_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.20a",
+              "8.16",
+              "8.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local surroundingText repeats only the displayed solution 8.21, the aloft boundary behavior, and the independence of A and B from z; the explicit forms of 8.16 and 8.20a occur only in the supplied candidateEquations, so their evidence quotes identify the nearby solution context rather than restating those equations.",
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "general_ekman_v_8_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq22 (v : ℝ → ℝ) (vbar d A B : ℝ) : Prop :=\n  ∀ z : ℝ, v z = vbar + Real.exp (-z / d) * (B * Real.cos (z / d) - A * Real.sin (z / d))",
+        "declarationCode": "theorem general_ekman_v_8_22 (v : ℝ → ℝ) (vbar d A B : ℝ) :\n    gfd08_eq22 v vbar d A B ↔\n      ∀ z : ℝ, v z = vbar + Real.exp (-z / d) * (B * Real.cos (z / d) - A * Real.sin (z / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "vbar",
+          "d",
+          "A",
+          "B"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "general_ekman_v_8_22",
+            "description": "General Ekman v-solution with background v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.22"
+    },
+    {
+      "title": "Ekman profile u (general background)",
+      "summary": "Evaluating 8.21 and 8.22 at z = 0 with the bottom condition u = v = 0 gives A = -ū and B = -v̄, which substituted into 8.21 yields equation 8.23a.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.23a",
+        "8.21",
+        "8.22",
+        "8.14a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Evaluating 8.21 and 8.22 at z = 0 with the bottom condition u = v = 0 gives A = -ū and B = -v̄, which substituted into 8.21 yields equation 8.23a.",
+        "steps": [
+          {
+            "previousExpression": "u = ū + e^{-z/d}(A cos(z/d) + B sin(z/d)) from 8.21, with u(0) = 0 from 8.14a",
+            "resultExpression": "0 = ū + A, hence A = -ū",
+            "operation": "Evaluate at z = 0 and solve for A",
+            "explanation": "At z = 0, exp(-z/d) = 1, cos(z/d) = 1, and sin(z/d) = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = v̄ + e^{-z/d}(B cos(z/d) - A sin(z/d)) from 8.22, with v(0) = 0 from 8.14a",
+            "resultExpression": "0 = v̄ + B, hence B = -v̄",
+            "operation": "Evaluate at z = 0 and solve for B",
+            "explanation": "At z = 0, exp(-z/d) = 1, cos(z/d) = 1, and sin(z/d) = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = ū + e^{-z/d}(A cos(z/d) + B sin(z/d)) with A = -ū and B = -v̄",
+            "resultExpression": "u = ū(1 - e^{-z/d} cos(z/d)) - v̄ e^{-z/d} sin(z/d)",
+            "operation": "Substitute A and B and collect the ū terms",
+            "explanation": "This is the required u component in 8.23a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_profile_u_8_23a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq23a (u : ℝ → ℝ) (ubar vbar d : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ubar * (1 - Real.exp (-z / d) * Real.cos (z / d)) -\n    vbar * Real.exp (-z / d) * Real.sin (z / d)",
+        "declarationCode": "theorem ekman_profile_u_8_23a (u : ℝ → ℝ) (ubar vbar d : ℝ) :\n    gfd08_eq23a u ubar vbar d ↔\n      ∀ z : ℝ, u z = ubar * (1 - Real.exp (-z / d) * Real.cos (z / d)) -\n        vbar * Real.exp (-z / d) * Real.sin (z / d) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ubar",
+          "vbar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_profile_u_8_23a",
+            "description": "Ekman profile u (general background)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.23a"
+    },
+    {
+      "title": "Ekman profile v (general background)",
+      "summary": "Applying u(0)=v(0)=0 to equations 8.21 and 8.22 gives A=-\\bar{u} and B=-\\bar{v}; substituting these into 8.22 produces equation 8.23b.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.23b",
+        "8.21",
+        "8.22",
+        "8.14a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "a_b_independent_of_z_8_23b",
+          "statement": "A and B are independent of z at fixed x and y.",
+          "explanation": "This permits evaluating the integration constants at z=0 once and using those same values in the velocity profile for all z.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.23b",
+          "equations": [
+            "8.21",
+            "8.22",
+            "8.14a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying u(0)=v(0)=0 to equations 8.21 and 8.22 gives A=-\\bar{u} and B=-\\bar{v}; substituting these into 8.22 produces equation 8.23b.",
+        "steps": [
+          {
+            "previousExpression": "u(z)=\\bar{u}+e^{-z/d}\\left(A\\cos(z/d)+B\\sin(z/d)\\right)",
+            "resultExpression": "0=u(0)=\\bar{u}+A",
+            "operation": "set z=0 in equation 8.21 and impose u(0)=0",
+            "explanation": "The bottom boundary condition fixes A in terms of the interior zonal velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_b_independent_of_z_8_23b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0=\\bar{u}+A",
+            "resultExpression": "A=-\\bar{u}",
+            "operation": "solve algebraically for A",
+            "explanation": "Direct rearrangement supplies the value of A.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_b_independent_of_z_8_23b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(z)=\\bar{v}+e^{-z/d}\\left(B\\cos(z/d)-A\\sin(z/d)\\right)",
+            "resultExpression": "0=v(0)=\\bar{v}+B",
+            "operation": "set z=0 in equation 8.22 and impose v(0)=0",
+            "explanation": "The bottom boundary condition fixes B.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_b_independent_of_z_8_23b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0=\\bar{v}+B",
+            "resultExpression": "B=-\\bar{v}",
+            "operation": "solve algebraically for B",
+            "explanation": "Direct rearrangement supplies the value of B.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_b_independent_of_z_8_23b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v=\\bar{v}+e^{-z/d}\\left(B\\cos(z/d)-A\\sin(z/d)\\right)",
+            "resultExpression": "v=\\bar{v}+e^{-z/d}\\left(-\\bar{v}\\cos(z/d)+\\bar{u}\\sin(z/d)\\right)=\\bar{u}e^{-z/d}\\sin(z/d)+\\bar{v}\\left(1-e^{-z/d}\\cos(z/d)\\right)",
+            "operation": "substitute A=-\\bar{u} and B=-\\bar{v} into equation 8.22 and rearrange",
+            "explanation": "This is equation 8.23b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_b_independent_of_z_8_23b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.21",
+              "8.22",
+              "8.14a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_profile_v_8_23b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq23b (v : ℝ → ℝ) (ubar vbar d : ℝ) : Prop :=\n  ∀ z : ℝ, v z = ubar * Real.exp (-z / d) * Real.sin (z / d) +\n    vbar * (1 - Real.exp (-z / d) * Real.cos (z / d))",
+        "declarationCode": "theorem ekman_profile_v_8_23b (v : ℝ → ℝ) (ubar vbar d : ℝ) :\n    gfd08_eq23b v ubar vbar d ↔\n      ∀ z : ℝ, v z = ubar * Real.exp (-z / d) * Real.sin (z / d) +\n        vbar * (1 - Real.exp (-z / d) * Real.cos (z / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "ubar",
+          "vbar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_profile_v_8_23b",
+            "description": "Ekman profile v (general background)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.23b"
+    },
+    {
+      "title": "Zonal Ekman transport U",
+      "summary": "Substituting the u profile from 8.23a into the defining transport integral, integrating the exponentially damped sine and cosine terms, and collecting terms gives U = -(d/2)(bar u + bar v).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.24a",
+        "8.23a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_means_z_independent_8_24a",
+          "statement": "\\bar{u} and \\bar{v} are independent of z over the integration interval.",
+          "explanation": "They must be taken outside the z-integrals when integrating the boundary-layer profile.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.24a",
+          "equations": [
+            "8.23a"
+          ]
+        },
+        {
+          "key": "d_positive_8_24a",
+          "statement": "d > 0.",
+          "explanation": "This makes exp(-z/d) decay as z -> infinity and gives the standard values of the two improper integrals.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.24a",
+          "equations": [
+            "8.23a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the u profile from 8.23a into the defining transport integral, integrating the exponentially damped sine and cosine terms, and collecting terms gives U = -(d/2)(bar u + bar v).",
+        "steps": [
+          {
+            "previousExpression": "u = \\bar{u}\\left(1 - e^{-z/d}\\cos(z/d)\\right) - \\bar{v}e^{-z/d}\\sin(z/d)",
+            "resultExpression": "u - \\bar{u} = -\\bar{u}e^{-z/d}\\cos(z/d) - \\bar{v}e^{-z/d}\\sin(z/d)",
+            "operation": "subtract bar u from both sides",
+            "explanation": "This is the integrand in the definition of U.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathrm{U} = \\int_0^{\\infty} (u-\\bar{u})\\,dz",
+            "resultExpression": "\\mathrm{U} = -\\bar{u}\\int_0^{\\infty} e^{-z/d}\\cos(z/d)\\,dz - \\bar{v}\\int_0^{\\infty} e^{-z/d}\\sin(z/d)\\,dz",
+            "operation": "substitute the profile and pull bar u and bar v outside the integrals",
+            "explanation": "Linearity of integration and z-independence of the interior means separate the two contributions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_means_z_independent_8_24a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^{\\infty} e^{-z/d}\\cos(z/d)\\,dz,\\quad \\int_0^{\\infty} e^{-z/d}\\sin(z/d)\\,dz",
+            "resultExpression": "\\int_0^{\\infty} e^{-z/d}\\cos(z/d)\\,dz = \\frac{d}{2},\\quad \\int_0^{\\infty} e^{-z/d}\\sin(z/d)\\,dz = \\frac{d}{2}",
+            "operation": "evaluate the damped trigonometric integrals using z = d s and d/(1-i) = d(1+i)/2",
+            "explanation": "The real and imaginary parts of the complex exponential integral are both d/2 when d > 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "d_positive_8_24a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathrm{U} = -\\bar{u}\\frac{d}{2} - \\bar{v}\\frac{d}{2}",
+            "resultExpression": "\\mathrm{U} = -\\frac{d}{2}(\\bar{u}+\\bar{v})",
+            "operation": "substitute the integral values and factor",
+            "explanation": "This is exactly the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied immediate surroundingText only states the transport definition and result; the use of profile 8.23a relies on the supplied candidate equation rather than an adjacent verbatim quote.",
+          "The evaluated integral ∫₀^∞ (u-ū) dz is represented by U."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_transport_u_8_24a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq24a (U ubar vbar d : ℝ) : Prop :=\n  U = -(d / 2) * (ubar + vbar)",
+        "declarationCode": "theorem ekman_transport_u_8_24a (U ubar vbar d : ℝ) :\n    gfd08_eq24a U ubar vbar d ↔ U = -(d / 2) * (ubar + vbar) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "ubar",
+          "vbar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_transport_u_8_24a",
+            "description": "Zonal Ekman transport U"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.24a"
+    },
+    {
+      "title": "Meridional Ekman transport V",
+      "summary": "Substituting the general v-profile from Eq. (8.23b), subtracting \\bar v, and evaluating the two exponentially damped trigonometric integrals gives V = d/2(\\bar u - \\bar v).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.24b",
+        "8.23b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "transport_definition_8_24b",
+          "statement": "V = \\int_0^\\infty (v - \\bar v) dz is the boundary-layer transport deviation in the y-direction.",
+          "explanation": "This fixes the integrand and integration limits used in the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.24b",
+          "equations": [
+            "8.23b"
+          ]
+        },
+        {
+          "key": "z_independent_interior_velocity_8_24b",
+          "statement": "\\bar u and \\bar v are independent of z in the leading-order Ekman layer and may be factored outside the z integrals.",
+          "explanation": "The factors \\bar u and \\bar v multiply the depth-dependent exponential terms without any z dependence of their own.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.24b",
+          "equations": [
+            "8.23b"
+          ]
+        },
+        {
+          "key": "d_positive_8_24b",
+          "statement": "d>0, so e^{-z/d} decays as z\\to\\infty and the improper integrals converge.",
+          "explanation": "This permits evaluation of the exponential-trigonometric integrals on 0 to infinity.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.24b",
+          "equations": [
+            "8.23b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the general v-profile from Eq. (8.23b), subtracting \\bar v, and evaluating the two exponentially damped trigonometric integrals gives V = d/2(\\bar u - \\bar v).",
+        "steps": [
+          {
+            "previousExpression": "v = \\bar u e^{-z/d}\\sin(z/d) + \\bar v\\left(1-e^{-z/d}\\cos(z/d)\\right)",
+            "resultExpression": "v-\\bar v = e^{-z/d}\\left(\\bar u\\sin(z/d)-\\bar v\\cos(z/d)\\right)",
+            "operation": "Subtract \\bar v and collect the remaining terms under the common factor e^{-z/d}.",
+            "explanation": "This exposes the boundary-layer deviation that appears in the integral for V.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "V = \\int_0^\\infty (v-\\bar v)\\,dz",
+            "resultExpression": "V = \\bar u\\int_0^\\infty e^{-z/d}\\sin(z/d)\\,dz - \\bar v\\int_0^\\infty e^{-z/d}\\cos(z/d)\\,dz",
+            "operation": "Insert the preceding expression, integrate termwise, and factor out the z-independent \\bar u and \\bar v.",
+            "explanation": "Linearity reduces V to two standard improper integrals.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "transport_definition_8_24b",
+              "z_independent_interior_velocity_8_24b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^\\infty e^{-z/d}\\sin(z/d)\\,dz, \\quad \\int_0^\\infty e^{-z/d}\\cos(z/d)\\,dz",
+            "resultExpression": "\\int_0^\\infty e^{-z/d}\\sin(z/d)\\,dz = \\frac{d}{2}, \\quad \\int_0^\\infty e^{-z/d}\\cos(z/d)\\,dz = \\frac{d}{2}",
+            "operation": "Set s=z/d and use \\int_0^\\infty e^{-s}\\sin s\\,ds = \\int_0^\\infty e^{-s}\\cos s\\,ds = 1/2.",
+            "explanation": "The equal sine and cosine integrals are a result of the quarter-period phase of the damped oscillation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "d_positive_8_24b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "V = \\bar u\\frac{d}{2} - \\bar v\\frac{d}{2}",
+            "resultExpression": "V = \\frac{d}{2}(\\bar u-\\bar v)",
+            "operation": "Factor out d/2.",
+            "explanation": "This is Eq. (8.24b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The narrow surroundingText excerpt for 8.24b contains only 8.24a and 8.24b, not the text of 8.23b; the quoted 8.23b right-hand side is taken from the supplied candidateEquations.",
+          "The evaluated integral ∫₀^∞ (v-v̄) dz is represented by V."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_transport_v_8_24b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq24b (V ubar vbar d : ℝ) : Prop :=\n  V = d / 2 * (ubar - vbar)",
+        "declarationCode": "theorem ekman_transport_v_8_24b (V ubar vbar d : ℝ) :\n    gfd08_eq24b V ubar vbar d ↔ V = d / 2 * (ubar - vbar) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V",
+          "ubar",
+          "vbar",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_transport_v_8_24b",
+            "description": "Meridional Ekman transport V"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.24b"
+    },
+    {
+      "title": "Divergence of Ekman transport",
+      "summary": "Differentiating the transport definitions 8.24a,b, using geostrophic horizontal nondivergence 7.8, and substituting the geostrophic relations 7.7 yields the stated divergence of the Ekman transport and its expression in terms of the interior pressure Laplacian.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.25",
+        "8.24a",
+        "8.24b",
+        "7.7",
+        "7.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "d_horizontally_constant_8_25",
+          "statement": "The Ekman depth d is independent of x and y over the scale of the horizontal derivatives.",
+          "explanation": "Allows d to be factored out when differentiating the expressions for U and V in 8.24a,b.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.25",
+          "equations": [
+            "8.24a",
+            "8.24b",
+            "7.7",
+            "7.8"
+          ]
+        },
+        {
+          "key": "f_constant_nonzero_8_25",
+          "statement": "The Coriolis parameter f is nonzero and treated as horizontally constant over the boundary-layer scales.",
+          "explanation": "Needed to pull 1/f outside horizontal derivatives and to make the geostrophic interior flow horizontally nondivergent.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.25",
+          "equations": [
+            "8.24a",
+            "8.24b",
+            "7.7",
+            "7.8"
+          ]
+        },
+        {
+          "key": "rho0_nonzero_constant_8_25",
+          "statement": "rho_0 is a nonzero constant reference density.",
+          "explanation": "Permits division by rho_0 and factoring it outside the horizontal Laplacian.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.25",
+          "equations": [
+            "8.24a",
+            "8.24b",
+            "7.7",
+            "7.8"
+          ]
+        },
+        {
+          "key": "smooth_decaying_integrand_8_25",
+          "statement": "u, v, ubar, vbar are sufficiently smooth, and the Ekman correction and its relevant horizontal divergence decay as z tends to infinity so that horizontal differentiation under the improper z integral is valid.",
+          "explanation": "Justifies commuting partial_x and partial_y with integral_0^infinity and using the boundary-layer transport definitions.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.25",
+          "equations": [
+            "8.24a",
+            "8.24b",
+            "7.7",
+            "7.8"
+          ]
+        },
+        {
+          "key": "pressure_twice_differentiable_8_25",
+          "statement": "The interior pressure pbar is twice horizontally differentiable in x and y.",
+          "explanation": "Needed to form pbar_xx + pbar_yy = Laplacian(pbar).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.25",
+          "equations": [
+            "8.24a",
+            "8.24b",
+            "7.7",
+            "7.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the transport definitions 8.24a,b, using geostrophic horizontal nondivergence 7.8, and substituting the geostrophic relations 7.7 yields the stated divergence of the Ekman transport and its expression in terms of the interior pressure Laplacian.",
+        "steps": [
+          {
+            "previousExpression": "U=\\int_0^\\infty (u-\\bar u)\\,dz,\\quad V=\\int_0^\\infty (v-\\bar v)\\,dz",
+            "resultExpression": "\\partial_x U+\\partial_y V=\\int_0^\\infty [\\partial_x u+\\partial_y v-(\\partial_x\\bar u+\\partial_y\\bar v)]\\,dz",
+            "operation": "Differentiate the definitions of U and V horizontally and interchange differentiation with the z integral",
+            "explanation": "The boundary-layer correction decays with height, and the field is assumed smooth enough to differentiate under the integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_decaying_integrand_8_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.24a",
+              "8.24b",
+              "7.7",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_x U+\\partial_y V=\\int_0^\\infty [\\partial_x u+\\partial_y v-(\\partial_x\\bar u+\\partial_y\\bar v)]\\,dz",
+            "resultExpression": "\\partial_x U+\\partial_y V=\\int_0^\\infty (\\partial_x u+\\partial_y v)\\,dz",
+            "operation": "Apply geostrophic nondivergence, \\partial_x\\bar u+\\partial_y\\bar v=0",
+            "explanation": "Equation 7.8 makes the subtracted interior-divergence term vanish pointwise before integration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_constant_nonzero_8_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.24a",
+              "8.24b",
+              "7.7",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U=-\\frac{d}{2}(\\bar u+\\bar v),\\quad V=\\frac{d}{2}(\\bar u-\\bar v)",
+            "resultExpression": "\\partial_x U+\\partial_y V=-\\frac{d}{2}(\\bar v_x-\\bar u_y)-\\frac{d}{2}(\\bar u_x+\\bar v_y)",
+            "operation": "Substitute 8.24a,b and differentiate with respect to x and y with d constant horizontally, then collect terms",
+            "explanation": "The differentiated expressions separate into the interior relative vorticity and interior horizontal divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "d_horizontally_constant_8_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.24a",
+              "8.24b",
+              "7.7",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_x U+\\partial_y V=-\\frac{d}{2}(\\bar v_x-\\bar u_y)-\\frac{d}{2}(\\bar u_x+\\bar v_y)",
+            "resultExpression": "\\partial_x U+\\partial_y V=-\\frac{d}{2}(\\bar v_x-\\bar u_y)",
+            "operation": "Set \\bar u_x+\\bar v_y=0 using 7.8",
+            "explanation": "The geostrophic interior is horizontally nondivergent under constant f.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_constant_nonzero_8_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.24a",
+              "8.24b",
+              "7.7",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar u=-\\frac{1}{\\rho_0 f}\\bar p_y,\\quad \\bar v=\\frac{1}{\\rho_0 f}\\bar p_x",
+            "resultExpression": "\\bar v_x-\\bar u_y=\\frac{1}{\\rho_0 f}(\\bar p_{xx}+\\bar p_{yy})=\\frac{1}{\\rho_0 f}\\nabla^2\\bar p",
+            "operation": "Substitute the geostrophic relations 7.7 and differentiate with f and rho_0 constant",
+            "explanation": "The signs combine so that the interior relative vorticity is the horizontal pressure Laplacian divided by rho_0 f.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_constant_nonzero_8_25",
+              "rho0_nonzero_constant_8_25",
+              "pressure_twice_differentiable_8_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.24a",
+              "8.24b",
+              "7.7",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{d}{2}(\\bar v_x-\\bar u_y)",
+            "resultExpression": "-\\frac{d}{2}\\frac{1}{\\rho_0 f}\\nabla^2\\bar p=-\\frac{d}{2\\rho_0 f}\\nabla^2\\bar p",
+            "operation": "Multiply the vorticity representation by -d/2",
+            "explanation": "This gives the final pressure-Laplacian form of 8.25.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "d_horizontally_constant_8_25",
+              "f_constant_nonzero_8_25",
+              "rho0_nonzero_constant_8_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.24a",
+              "8.24b",
+              "7.7",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt does not explicitly restate equations 8.24a,b or 7.7-7.8; these are supplied in the candidate equation list.",
+          "Horizontal constancy of d and f is required to obtain the displayed factors outside the derivatives but is only implicit in this excerpt and is recorded as an approximation.",
+          "Chain of scalar equalities: intDiv is the depth-integrated divergence, vort the vertical vorticity difference, lapP the Laplacian of p̄."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_transport_divergence_8_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq25 (Ux Vy intDiv vort lapP d rho0 f : ℝ) : Prop :=\n  Ux + Vy = intDiv ∧ intDiv = -(d / 2) * vort ∧\n    -(d / 2) * vort = -(d / (2 * rho0 * f)) * lapP",
+        "declarationCode": "theorem ekman_transport_divergence_8_25 (Ux Vy intDiv vort lapP d rho0 f : ℝ) :\n    gfd08_eq25 Ux Vy intDiv vort lapP d rho0 f ↔\n      Ux + Vy = intDiv ∧ intDiv = -(d / 2) * vort ∧\n        -(d / 2) * vort = -(d / (2 * rho0 * f)) * lapP :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ux",
+          "Vy",
+          "intDiv",
+          "vort",
+          "lapP",
+          "d",
+          "rho0",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_transport_divergence_8_25",
+            "description": "Divergence of Ekman transport"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.25"
+    },
+    {
+      "title": "Interior vertical velocity is depth-independent",
+      "summary": "Geostrophic horizontal nondivergence (Eq. 7.8) combined with incompressible continuity (Eq. 7.5) gives vertical derivative zero, the Section 7.1 result Eq. 7.9; writing w for the geostrophic interior as \\bar w yields Eq. 8.26.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.26",
+        "7.5",
+        "7.8",
+        "7.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "overbar_denotes_interior_geostrophic_value_8_26",
+          "statement": "In the boundary-layer notation, \\bar w denotes the vertical velocity of the geostrophic interior, so it corresponds to w in the Section 7.1 geostrophic relations.",
+          "explanation": "The target carries an overbar whereas Eq. 7.9 uses w; this notation identifies the two quantities.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.26",
+          "equations": [
+            "7.5",
+            "7.8",
+            "7.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Geostrophic horizontal nondivergence (Eq. 7.8) combined with incompressible continuity (Eq. 7.5) gives vertical derivative zero, the Section 7.1 result Eq. 7.9; writing w for the geostrophic interior as \\bar w yields Eq. 8.26.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}=0 \\quad\\text{and}\\quad \\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial w}{\\partial z}=0",
+            "operation": "subtract the zero horizontal divergence of Eq. 7.8 from continuity Eq. 7.5",
+            "explanation": "This is the Section 7.1 geostrophic relation recorded as Eq. 7.9.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.8",
+              "7.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial \\bar w}{\\partial z}=0",
+            "operation": "replace w by the interior/geostrophic notation \\bar w used in the boundary-layer analysis",
+            "explanation": "The overbar identifies the geostrophic interior value.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "overbar_denotes_interior_geostrophic_value_8_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.8",
+              "7.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text cites only Section 7.1, not the individual equation numbers 7.5, 7.8, and 7.9; those matches come from the supplied candidate equations.",
+          "The explicit definition of the overbar notation for w is not contained in the supplied snippet and is treated as implicit chapter notation.",
+          "wbarz is a scalar placeholder for ∂w̄/∂z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "interior_vertical_velocity_8_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq26 (wbarz : ℝ) : Prop := wbarz = 0",
+        "declarationCode": "theorem interior_vertical_velocity_8_26 (wbarz : ℝ) :\n    gfd08_eq26 wbarz ↔ wbarz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wbarz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "interior_vertical_velocity_8_26",
+            "description": "Interior vertical velocity is depth-independent"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.26"
+    },
+    {
+      "title": "Ekman pumping relation",
+      "summary": "Vertical integration of continuity gives wbar as minus the integrated horizontal divergence; equation 8.25 evaluates that integral in terms of mean vorticity and pressure, and equation 8.16 converts the Ekman depth into the coefficient in 8.27.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.27",
+        "4.21d",
+        "8.25",
+        "8.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bottom_vertical_velocity_zero_8_27",
+          "statement": "w(z=0) = 0",
+          "explanation": "Sets the lower end of the vertical integral of ∂w/∂z to zero.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.27",
+          "equations": [
+            "4.21d",
+            "8.25",
+            "8.16"
+          ]
+        },
+        {
+          "key": "interior_vertical_velocity_limit_8_27",
+          "statement": "w(z -> infinity) = wbar",
+          "explanation": "Sets the upper boundary value of the integrated vertical velocity to the interior Ekman pumping velocity.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.27",
+          "equations": [
+            "4.21d",
+            "8.25",
+            "8.16"
+          ]
+        },
+        {
+          "key": "sufficient_smoothness_and_decay_8_27",
+          "statement": "u, v, and w are sufficiently smooth and the horizontal-divergence integral converges as the upper limit tends to infinity",
+          "explanation": "Needed to integrate the continuity equation to infinity and use the supplied integral relation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.27",
+          "equations": [
+            "4.21d",
+            "8.25",
+            "8.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Vertical integration of continuity gives wbar as minus the integrated horizontal divergence; equation 8.25 evaluates that integral in terms of mean vorticity and pressure, and equation 8.16 converts the Ekman depth into the coefficient in 8.27.",
+        "steps": [
+          {
+            "previousExpression": "\\partial u/\\partial x + \\partial v/\\partial y + \\partial w/\\partial z = 0",
+            "resultExpression": "\\bar{w} = -\\int_0^\\infty \\left(\\partial u/\\partial x + \\partial v/\\partial y\\right) dz",
+            "operation": "Integrate vertically from z=0 to z=infinity and apply w(0)=0 and w(infinity)=wbar.",
+            "explanation": "The integral of ∂w/∂z is w(infinity)-w(0)=wbar, so moving it to the other side gives the negative divergence integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bottom_vertical_velocity_zero_8_27",
+              "interior_vertical_velocity_limit_8_27",
+              "sufficient_smoothness_and_decay_8_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d",
+              "8.25",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^\\infty (\\partial u/\\partial x + \\partial v/\\partial y) dz = -\\frac{d}{2}\\left(\\frac{\\partial \\bar{v}}{\\partial x}-\\frac{\\partial \\bar{u}}{\\partial y}\\right)",
+            "resultExpression": "\\bar{w} = \\frac{d}{2}\\left(\\frac{\\partial \\bar{v}}{\\partial x}-\\frac{\\partial \\bar{u}}{\\partial y}\\right)",
+            "operation": "Substitute the equation-8.25 expression for the integral and apply the minus sign.",
+            "explanation": "wbar is the negative of the integrated horizontal divergence, so the negative coefficient in 8.25 becomes positive.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d",
+              "8.25",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^\\infty (\\partial u/\\partial x + \\partial v/\\partial y) dz = -\\frac{d}{2\\rho_0 f}\\nabla^2\\bar{p}",
+            "resultExpression": "\\bar{w} = \\frac{d}{2\\rho_0 f}\\nabla^2\\bar{p}",
+            "operation": "Use the pressure form in equation 8.25 and again apply the leading minus sign.",
+            "explanation": "This yields the third expression in 8.27 directly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d",
+              "8.25",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d}{2\\rho_0 f}",
+            "resultExpression": "\\frac{1}{\\rho_0}\\sqrt{\\frac{\\nu_E}{2 f^3}}",
+            "operation": "Substitute d = sqrt(2 nu_E/f) from equation 8.16 and simplify: sqrt(2 nu_E/f)/(2 f)=sqrt(nu_E/(2 f^3)).",
+            "explanation": "This converts the Ekman-depth coefficient to the coefficient in the final equality of 8.27.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d",
+              "8.25",
+              "8.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Chain of scalar equalities relating w̄ to the depth-integrated divergence, vorticity, Laplacian and viscosity."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_pumping_8_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq27 (wbar intDiv vort lapP d rho0 f nuE : ℝ) : Prop :=\n  wbar = -intDiv ∧ -intDiv = d / 2 * vort ∧ d / 2 * vort = d / (2 * rho0 * f) * lapP ∧\n    d / (2 * rho0 * f) * lapP = (1 / rho0) * Real.sqrt (nuE / (2 * f ^ 3)) * lapP",
+        "declarationCode": "theorem ekman_pumping_8_27 (wbar intDiv vort lapP d rho0 f nuE : ℝ) :\n    gfd08_eq27 wbar intDiv vort lapP d rho0 f nuE ↔\n      wbar = -intDiv ∧ -intDiv = d / 2 * vort ∧\n        d / 2 * vort = d / (2 * rho0 * f) * lapP ∧\n        d / (2 * rho0 * f) * lapP = (1 / rho0) * Real.sqrt (nuE / (2 * f ^ 3)) * lapP :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wbar",
+          "intDiv",
+          "vort",
+          "lapP",
+          "d",
+          "rho0",
+          "f",
+          "nuE"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_pumping_8_27",
+            "description": "Ekman pumping relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.27"
+    },
+    {
+      "title": "Sloping-bottom boundary conditions",
+      "summary": "Equation (8.28) is introduced directly as the bottom boundary condition, so it is a primitive premise rather than a derived equation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bottom_velocity_vanishes_at_z_equals_b_8_28",
+          "statement": "At the bottom boundary z = b, the velocity components satisfy u = 0, v = 0, and w = 0.",
+          "explanation": "The text directly stipulates this as a boundary condition for the sloping-bottom problem; it is not obtained there by manipulating an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.28",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.28) is introduced directly as the bottom boundary condition, so it is a primitive premise rather than a derived equation.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ub,vb,wb are boundary values at z=b."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sloping_bottom_condition_8_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq28 (ub vb wb : ℝ) : Prop :=\n  ub = 0 ∧ vb = 0 ∧ wb = 0",
+        "declarationCode": "theorem sloping_bottom_condition_8_28 (ub vb wb : ℝ) :\n    gfd08_eq28 ub vb wb ↔ ub = 0 ∧ vb = 0 ∧ wb = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ub",
+          "vb",
+          "wb"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sloping_bottom_condition_8_28",
+            "description": "Sloping-bottom boundary conditions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.28"
+    },
+    {
+      "title": "Sloping-bottom interior matching",
+      "summary": "Equation (8.29) is not derived; it is directly stipulated as the boundary condition matching the flow to the prescribed interior velocity as z \\gg d.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_far_field_boundary_condition_8_29",
+          "statement": "As z \\gg d, the horizontal velocity matches the prescribed interior velocity: u = \\bar{u}, v = \\bar{v}.",
+          "explanation": "This is explicitly stipulated as the far-field boundary condition for the boundary-layer problem; it is not derived from earlier numbered equations.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.29",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.29) is not derived; it is directly stipulated as the boundary condition matching the flow to the prescribed interior velocity as z \\gg d.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Values toward the interior z≫d."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sloping_bottom_interior_condition_8_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq29 (u v ubar vbar : ℝ) : Prop :=\n  u = ubar ∧ v = vbar",
+        "declarationCode": "theorem sloping_bottom_interior_condition_8_29 (u v ubar vbar : ℝ) :\n    gfd08_eq29 u v ubar vbar ↔ u = ubar ∧ v = vbar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "ubar",
+          "vbar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sloping_bottom_interior_condition_8_29",
+            "description": "Sloping-bottom interior matching"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.29"
+    },
+    {
+      "title": "Sloping-bottom Ekman profile u",
+      "summary": "Substituting z -> z - b into equation 8.23a and rewriting the exponential and factoring yields equation 8.30a.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.30a",
+        "8.23a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting z -> z - b into equation 8.23a and rewriting the exponential and factoring yields equation 8.30a.",
+        "steps": [
+          {
+            "previousExpression": "u = \\bar{u}\\left(1 - e^{-z/d}\\cos\\frac{z}{d}\\right) - \\bar{v}e^{-z/d}\\sin\\frac{z}{d}",
+            "resultExpression": "u = \\bar{u}\\left(1 - e^{-(z-b)/d}\\cos\\frac{z-b}{d}\\right) - \\bar{v}e^{-(z-b)/d}\\sin\\frac{z-b}{d}",
+            "operation": "Replace z by z - b throughout equation 8.23a",
+            "explanation": "This is the substitution explicitly prescribed by the surrounding text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = \\bar{u}\\left(1 - e^{-(z-b)/d}\\cos\\frac{z-b}{d}\\right) - \\bar{v}e^{-(z-b)/d}\\sin\\frac{z-b}{d}",
+            "resultExpression": "u = \\bar{u} - e^{(b-z)/d}\\left(\\bar{u}\\cos\\frac{z-b}{d} + \\bar{v}\\sin\\frac{z-b}{d}\\right)",
+            "operation": "Distribute \\bar{u}, use e^{-(z-b)/d} = e^{(b-z)/d}, and factor out the common exponential",
+            "explanation": "Algebraic rearrangement converts the substituted 8.23a into the displayed target form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z involving Real.exp/Real.cos/Real.sin."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sloping_bottom_profile_u_8_30a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq30a (u : ℝ → ℝ) (ubar vbar b d : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ubar - Real.exp ((b - z) / d) *\n    (ubar * Real.cos ((z - b) / d) + vbar * Real.sin ((z - b) / d))",
+        "declarationCode": "theorem sloping_bottom_profile_u_8_30a (u : ℝ → ℝ) (ubar vbar b d : ℝ) :\n    gfd08_eq30a u ubar vbar b d ↔\n      ∀ z : ℝ, u z = ubar - Real.exp ((b - z) / d) *\n        (ubar * Real.cos ((z - b) / d) + vbar * Real.sin ((z - b) / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ubar",
+          "vbar",
+          "b",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sloping_bottom_profile_u_8_30a",
+            "description": "Sloping-bottom Ekman profile u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.30a"
+    },
+    {
+      "title": "Sloping-bottom Ekman profile v",
+      "summary": "Substituting z - b for z in equation (8.23b), rewriting the exponential as exp((b-z)/d), and reordering terms gives equation (8.30b).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.30b",
+        "8.23b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting z - b for z in equation (8.23b), rewriting the exponential as exp((b-z)/d), and reordering terms gives equation (8.30b).",
+        "steps": [
+          {
+            "previousExpression": "v = \\bar{u} e^{-z/d} \\sin(z/d) + \\bar{v}\\left(1 - e^{-z/d}\\cos(z/d)\\right)",
+            "resultExpression": "v = \\bar{u} e^{-(z-b)/d} \\sin\\left(\\frac{z-b}{d}\\right) + \\bar{v}\\left(1 - e^{-(z-b)/d}\\cos\\left(\\frac{z-b}{d}\\right)\\right)",
+            "operation": "Replace z by z - b throughout equation (8.23b)",
+            "explanation": "The source explicitly prescribes the shifted vertical coordinate z - b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = \\bar{u} e^{-(z-b)/d} \\sin\\left(\\frac{z-b}{d}\\right) + \\bar{v}\\left(1 - e^{-(z-b)/d}\\cos\\left(\\frac{z-b}{d}\\right)\\right)",
+            "resultExpression": "v = \\bar{v} + e^{(b-z)/d}\\left(\\bar{u}\\sin\\frac{z-b}{d} - \\bar{v}\\cos\\frac{z-b}{d}\\right)",
+            "operation": "Use exp(-(z-b)/d) = exp((b-z)/d), distribute the exponential, and reorder the terms",
+            "explanation": "This algebraically matches the displayed target equation (8.30b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.23b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function equality over z involving Real.exp/Real.cos/Real.sin."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sloping_bottom_profile_v_8_30b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq30b (v : ℝ → ℝ) (ubar vbar b d : ℝ) : Prop :=\n  ∀ z : ℝ, v z = vbar + Real.exp ((b - z) / d) *\n    (ubar * Real.sin ((z - b) / d) - vbar * Real.cos ((z - b) / d))",
+        "declarationCode": "theorem sloping_bottom_profile_v_8_30b (v : ℝ → ℝ) (ubar vbar b d : ℝ) :\n    gfd08_eq30b v ubar vbar b d ↔\n      ∀ z : ℝ, v z = vbar + Real.exp ((b - z) / d) *\n        (ubar * Real.sin ((z - b) / d) - vbar * Real.cos ((z - b) / d)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "ubar",
+          "vbar",
+          "b",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sloping_bottom_profile_v_8_30b",
+            "description": "Sloping-bottom Ekman profile v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.30b"
+    },
+    {
+      "title": "Vertical divergence of sloping-bottom Ekman flow",
+      "summary": "The target follows by inserting the Ekman profiles 8.30a,b into continuity, differentiating with respect to x and y at fixed z, and then using the stated interior non-divergence condition.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.5",
+        "8.30a",
+        "8.30b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_geostrophic_nondivergence_eq050",
+          "statement": "\\partial \\bar u/\\partial x + \\partial \\bar v/\\partial y = 0",
+          "explanation": "This eliminates the horizontally divergent part of the differentiated background flow.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.5",
+            "8.30a",
+            "8.30b"
+          ]
+        },
+        {
+          "key": "constant_ekman_depth_eq050",
+          "statement": "d is nonzero and independent of x and y during horizontal differentiation.",
+          "explanation": "Differentiating E=e^{(b-z)/d} and theta=(z-b)/d with respect to x and y treats d as constant, giving factors 1/d.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.5",
+            "8.30a",
+            "8.30b"
+          ]
+        },
+        {
+          "key": "smooth_fields_eq050",
+          "statement": "\\bar u, \\bar v, and b are differentiable functions of x and y, with b=b(x,y).",
+          "explanation": "The chain rule applied to the Ekman profiles requires the indicated horizontal derivatives and bottom-slope derivatives to exist.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.5",
+            "8.30a",
+            "8.30b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target follows by inserting the Ekman profiles 8.30a,b into continuity, differentiating with respect to x and y at fixed z, and then using the stated interior non-divergence condition.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y} + \\frac {\\partial w}{\\partial z} = 0",
+            "resultExpression": "\\frac {\\partial w}{\\partial z} = - \\frac {\\partial u}{\\partial x} - \\frac {\\partial v}{\\partial y}",
+            "operation": "isolate the vertical derivative in the continuity equation",
+            "explanation": "This reproduces the first equality of the target display.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "8.30a",
+              "8.30b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "E=e^{(b-z)/d}, \\quad \\theta=(z-b)/d",
+            "resultExpression": "E_x=E\\frac{b_x}{d}, \\quad E_y=E\\frac{b_y}{d}, \\quad \\theta_x=-\\frac{b_x}{d}, \\quad \\theta_y=-\\frac{b_y}{d}",
+            "operation": "differentiate E and theta with respect to x and y at fixed z and fixed d",
+            "explanation": "These Jacobian factors generate every bottom-slope term in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_ekman_depth_eq050",
+              "smooth_fields_eq050"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "8.30a",
+              "8.30b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u=\\bar u-E(\\bar u\\cos\\theta+\\bar v\\sin\\theta), \\quad v=\\bar v+E(\\bar u\\sin\\theta-\\bar v\\cos\\theta)",
+            "resultExpression": "u_x+v_y=(U_x+V_y)+E\\left\\{\\frac{b_x}{d}[(V-U)c-(U+V)s]+\\frac{b_y}{d}[(U-V)s-(U+V)c]+[-(U_x+V_y)c+(U_y-V_x)s]\\right\\}",
+            "operation": "apply the chain rule to 8.30a,b and add the two divergences",
+            "explanation": "Here U=\\bar u, V=\\bar v, c=\\cos\\theta, and s=\\sin\\theta; all b_x/d and b_y/d terms come from differentiating the exponential factor and phase.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_ekman_depth_eq050",
+              "smooth_fields_eq050"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "8.30a",
+              "8.30b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u_x+v_y=(U_x+V_y)+E\\left\\{\\frac{b_x}{d}[(V-U)c-(U+V)s]+\\frac{b_y}{d}[(U-V)s-(U+V)c]+[-(U_x+V_y)c+(U_y-V_x)s]\\right\\}",
+            "resultExpression": "\\frac{\\partial w}{\\partial z}=e^{(b-z)/d}\\left\\{\\left(\\frac{\\partial\\bar v}{\\partial x}-\\frac{\\partial\\bar u}{\\partial y}\\right)\\sin\\frac{z-b}{d}+\\frac{1}{d}\\frac{\\partial b}{\\partial x}\\left[(\\bar u-\\bar v)\\cos\\frac{z-b}{d}+(\\bar u+\\bar v)\\sin\\frac{z-b}{d}\\right]+\\frac{1}{d}\\frac{\\partial b}{\\partial y}\\left[(\\bar u+\\bar v)\\cos\\frac{z-b}{d}-(\\bar u-\\bar v)\\sin\\frac{z-b}{d}\\right]\\right\\}",
+            "operation": "set U_x+V_y=0, take the negative of u_x+v_y, and collect terms",
+            "explanation": "The stated non-divergence of the interior geostrophic flow removes all terms containing U_x+V_y, and negation changes U_y-V_x into V_x-U_y and flips the two bottom-slope brackets to the displayed signs.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_geostrophic_nondivergence_eq050",
+              "constant_ekman_depth_eq050"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "8.30a",
+              "8.30b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target display is unnumbered in the supplied text and lies between equations 8.30b and 8.31.",
+          "The supplied surroundingText starts at the target display, so the literal evidence quotes listed for 8.30a and 8.30b are matching target-display fragments; the full source profiles come from the candidateEquations entries 8.30a and 8.30b.",
+          "negdiv=-∂u/∂x-∂v/∂y, vort=∂v̄/∂x-∂ū/∂y, bx=∂b/∂x, byv=∂b/∂y are scalar placeholders; by is renamed byv to avoid the Lean keyword."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sloping_bottom_w_divergence_050",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq050 (wz negdiv vort bx byv ubar vbar b d z : ℝ) : Prop :=\n  wz = negdiv ∧ negdiv = Real.exp ((b - z) / d) *\n    (vort * Real.sin ((z - b) / d) +\n      (1 / d) * bx * ((ubar - vbar) * Real.cos ((z - b) / d) +\n        (ubar + vbar) * Real.sin ((z - b) / d)) +\n      (1 / d) * byv * ((ubar + vbar) * Real.cos ((z - b) / d) -\n        (ubar - vbar) * Real.sin ((z - b) / d)))",
+        "declarationCode": "theorem sloping_bottom_w_divergence_050\n    (wz negdiv vort bx byv ubar vbar b d z : ℝ) :\n    gfd08_eq050 wz negdiv vort bx byv ubar vbar b d z ↔\n      wz = negdiv ∧ negdiv = Real.exp ((b - z) / d) *\n        (vort * Real.sin ((z - b) / d) +\n          (1 / d) * bx * ((ubar - vbar) * Real.cos ((z - b) / d) +\n            (ubar + vbar) * Real.sin ((z - b) / d)) +\n          (1 / d) * byv * ((ubar + vbar) * Real.cos ((z - b) / d) -\n            (ubar - vbar) * Real.sin ((z - b) / d))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wz",
+          "negdiv",
+          "vort",
+          "bx",
+          "byv",
+          "ubar",
+          "vbar",
+          "b",
+          "d",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sloping_bottom_w_divergence_050",
+            "description": "Vertical divergence of sloping-bottom Ekman flow"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq050"
     }
   ]
 }

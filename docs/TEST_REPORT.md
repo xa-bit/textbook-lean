@@ -1429,3 +1429,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 8.13a–8.19 and eq023/eq024/eq027/eq034 (combined 623→640; progressive 535→552). Results: 16 kernel_verified + 8.15b semantic_reviewed.
 - Formalization: Ekman momentum/hydrostatic balances 8.13a–c; no-slip bottom and interior matching conditions 8.14a/b; interior pressure/geostrophic balances eq023/eq024/eq034; homogeneous Ekman equations 8.15a/b; characteristic roots eq027 over ℂ; Ekman depth 8.16; general solutions 8.17a/b and bottom profiles 8.18a/b using Real.exp/Real.cos/Real.sin; cross-isobath transport 8.19 (evaluated integral as scalar V). Complex derivatives remain scalar placeholders; declarative statements.
 - Chapter 8: 17→34/91 verified (31 kernel_verified + 3 semantic_reviewed; 57 extracted). Global: 640 verified (492 kernel_verified + 148 semantic_reviewed), extracted 952. Reinsert: ch8 inserted 57 / skipped 34; derivations 1237. typecheck, lake build (19731 jobs), npm test 38/38 pass.
+
+
+## 114. Chapter 8 Lean batch 3: general Ekman solution, pumping and sloping bottom (16 equations)
+
+- Added fixtures for 8.20a/b, 8.21, 8.22, 8.23a/b, 8.24a/b, 8.25, 8.26, 8.27, 8.28, 8.29, 8.30a/b and eq050 (combined 640→656; progressive 552→568). All 16 kernel_verified.
+- Formalization: background-removed equations 8.20a/b; general solutions 8.21/8.22 and profiles 8.23a/b (Real.exp/cos/sin); Ekman transports 8.24a/b; transport divergence 8.25 and interior w 8.26; Ekman pumping chain 8.27; sloping-bottom conditions 8.28/8.29, profiles 8.30a/b, and the full ∂w/∂z expression eq050 with scalar placeholders for derivatives (vort, bx, byv=∂b/∂y renamed to avoid the keyword). Declarative statements.
+- Chapter 8: 34→50/91 verified (47 kernel_verified + 3 semantic_reviewed; 41 extracted). Global: 656 verified (508 kernel_verified + 148 semantic_reviewed), extracted 936. Reinsert: ch8 inserted 41 / skipped 50; derivations 1237. typecheck, lake build (19763 jobs), npm test 38/38 pass.
