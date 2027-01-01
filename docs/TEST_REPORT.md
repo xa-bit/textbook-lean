@@ -1240,3 +1240,13 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Unresolved discrepancies flagged in proposals: printed 13.12b has +fu on the RHS (standard sign is −fu as in 4.21c/13.14b); printed 13.22 numerator is N²+f² while direct algebra gives N²−f². These are recorded rather than silently altered.
 - All 73 inserted derivation-only (chapter 13 has no Lean fixtures): derivations 986→1059; chapter 13 remains 0/73 verified.
 - State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–13 derivation-only records.
+
+
+## 90. Relationship enrichment: chapter 14 (75 equations incl. 5 unnumbered)
+
+- OpenCode Go REST quota still unavailable; 4 subagents reconstructed chapter-14 proposals from the textbook + DB context (19+19+19+18 = 75 keys). All 75 keys ok; source numbers exist; assumptionKeys resolve; equationId/equationNumber consistent; every proposal has >=1 step.
+- Classification: 48 derived_from_assumptions_and_equations, 15 derived_from_equations, 6 derived_from_assumptions, 6 genuinely_primitive.
+- Examples: 14.3 ← 14.1,14.2; 14.5 ← 14.4; 14.6 ← 14.5; 14.7 ← 14.6; 14.8–14.11 ← 4.21c,4.21d,4.21e; 14.12 ← 14.8; 14.13 ← 14.9; 14.14 ← 14.10; 14.15 ← 14.11; 14.16 ← 14.12–14.15,13.3 (Taylor-Goldstein eigenvalue elimination); 14.17 ← 14.14; 14.19 ← 14.16,14.18; 14.20 ← 14.17,14.18; 14.25/14.26 ← 14.19–14.22; unnumbered Ri=N²/M² ← 14.23,14.24 and eq025 ← 14.23,14.24; 14.30 → 14.32–14.34; 14.36–14.39; 14.82–14.96; 14.97 ← 14.95,14.96,14.99; 14.101 ← 14.100; 14.107 ← 14.107–14.112 chain through 14.102–14.109.
+- Flagged in unresolved: 14.4 is quoted from Kundu (1990) and not derived in the text; 14.16 divides by ubar−c without explicitly stating the no-critical-layer restriction; 14.91's TKE budget source is missing from the extracted equations (extraction gap); 14.92 has a turbulent-Prandtl-number convention question (printed Ri Pr-like factor vs Pr=cmu/cmu′).
+- All 75 inserted derivation-only (chapter 14 has no Lean fixtures): derivations 1059→1134; chapter 14 remains 0/75 verified.
+- State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–14 derivation-only records.
