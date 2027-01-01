@@ -1386,3 +1386,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq017, 7.14–7.22 and eq020, eq031 (combined 518→534; progressive 430→446). All 16 became kernel_verified.
 - Formalization: depth-integrated continuity 7.14 (∫dz = h shorthand), surface kinematic condition 7.15, eta derivative continuation eq020, bottom kinematic condition 7.16, free-surface continuity 7.17/7.19c, surface pressure 7.18, shallow-water u/v momentum 7.19a/b and 7.20a/b, depth continuity 7.20c, vorticity equation 7.21, relative vorticity 7.22, material-derivative definition eq031, incompressibility eq017. All derivative terms are scalar placeholders; equations are declarative `Iff.rfl` statements (no deep PDE proof).
 - Chapter 7: 16→32/104 verified (31 kernel_verified + 1 semantic_reviewed; 72 extracted). Global: 534 verified (401 kernel_verified + 133 semantic_reviewed), extracted 1058. Reinsert: ch7 inserted 72 / skipped 32; derivations 1237. typecheck, lake build (19519 jobs), npm test 38/38 pass.
+
+
+## 108. Chapter 7 Lean batch 3: potential vorticity, sigma coordinates and rigid-lid scaling (15 equations)
+
+- Added fixtures for 7.23–7.35 and unnumbered eq044/eq045 (combined 534→549; progressive 446→461). All 15 became kernel_verified.
+- Formalization: material depth conservation 7.23, volume-element conservation 7.24, area-element evolution 7.25, absolute-vorticity flux 7.26, potential vorticity conservation 7.27, PV definition 7.28, geostrophic PV 7.29, sigma coordinate 7.30, sigma material derivative 7.31, linear vertical-velocity profile 7.32, sigma advection 7.33, rigid-lid parameter 7.34 (encoded as 0<param<1), rigid-lid continuity 7.35, free-surface continuity fragment eq044, and the three scale terms eq045. Material derivatives and partial derivatives are scalar placeholders; the statements are declarative.
+- Chapter 7: 32→47/104 verified (46 kernel_verified + 1 semantic_reviewed; 57 extracted). Global: 549 verified (416 kernel_verified + 133 semantic_reviewed), extracted 1043. Reinsert: ch7 inserted 57 / skipped 47; derivations 1237. typecheck, lake build (19549 jobs), npm test 38/38 pass.

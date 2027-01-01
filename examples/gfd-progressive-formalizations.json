@@ -65439,6 +65439,1912 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch07-eq031"
+    },
+    {
+      "title": "Material thickness conservation",
+      "summary": "Using (7.17), eta = b+h with a stationary bottom, the product rule, and depth-independent h yields d h/d t + h(partial u/partial x + partial v/partial y) = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.23",
+        "7.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "surface_elevation_is_b_plus_h_7_23",
+          "statement": "The free-surface elevation satisfies eta = b + h, where b is the bottom elevation and h is the layer depth.",
+          "explanation": "This converts the time derivative of eta in (7.17) into the time derivative of h.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.23",
+          "equations": [
+            "7.17"
+          ]
+        },
+        {
+          "key": "bottom_stationary_7_23",
+          "statement": "The bottom does not depend explicitly on time: partial b / partial t = 0.",
+          "explanation": "Together with eta = b + h, stationarity of the bottom gives partial eta / partial t = partial h / partial t.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.23",
+          "equations": [
+            "7.17"
+          ]
+        },
+        {
+          "key": "h_independent_of_z_7_23",
+          "statement": "The layer thickness h = h(x,y,t) is independent of z, so the vertical-advection term w partial h / partial z vanishes in the material derivative.",
+          "explanation": "This makes d h / d t = partial h / partial t + u partial h / partial x + v partial h / partial y.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.23",
+          "equations": [
+            "7.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using (7.17), eta = b+h with a stationary bottom, the product rule, and depth-independent h yields d h/d t + h(partial u/partial x + partial v/partial y) = 0.",
+        "steps": [
+          {
+            "previousExpression": "partial eta / partial t + partial(h u)/partial x + partial(h v)/partial y = 0",
+            "resultExpression": "partial h / partial t + partial(h u)/partial x + partial(h v)/partial y = 0",
+            "operation": "Substitute eta = b+h and use partial b / partial t = 0.",
+            "explanation": "The only time derivative in (7.17) becomes the time derivative of h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_elevation_is_b_plus_h_7_23",
+              "bottom_stationary_7_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "partial h / partial t + partial(h u)/partial x + partial(h v)/partial y = 0",
+            "resultExpression": "partial h / partial t + u partial h / partial x + v partial h / partial y + h(partial u/partial x + partial v/partial y) = 0",
+            "operation": "Expand the two spatial product derivatives.",
+            "explanation": "Applying the product rule separates advection of h from the horizontal divergence of velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "partial h / partial t + u partial h / partial x + v partial h / partial y + h(partial u/partial x + partial v/partial y) = 0",
+            "resultExpression": "d h / d t + h(partial u/partial x + partial v/partial y) = 0",
+            "operation": "Combine the local and horizontal-advection terms into the material derivative of h.",
+            "explanation": "Because h is independent of z, the material derivative has no vertical-advection term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_independent_of_z_7_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Material derivatives and velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "material_depth_conservation_7_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq23 (dh ux vy h : ℝ) : Prop :=\n  dh + (ux + vy) * h = 0",
+        "declarationCode": "theorem material_depth_conservation_7_23 (dh ux vy h : ℝ) :\n    gfd07_eq23 dh ux vy h ↔ dh + (ux + vy) * h = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dh",
+          "ux",
+          "vy",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "material_depth_conservation_7_23",
+            "description": "Material thickness conservation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.23"
+    },
+    {
+      "title": "Conservation of a material fluid column volume",
+      "summary": "Identifying the material column volume as h ds and applying volume conservation for an incompressible fluid gives d(h ds)/dt = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "narrow_column_horizontal_cross_section_ds_7_24",
+          "statement": "Consider a narrow fluid column whose horizontal cross-sectional area is ds and whose depth is h.",
+          "explanation": "Identifies the geometric objects appearing in h ds.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.24",
+          "equations": []
+        },
+        {
+          "key": "column_volume_equals_h_ds_7_24",
+          "statement": "The volume of the narrow vertical fluid column is V = h ds.",
+          "explanation": "Rewrites the column volume needed for the conservation statement.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.24",
+          "equations": []
+        },
+        {
+          "key": "incompressible_volume_conservation_7_24",
+          "statement": "Conservation of volume in an incompressible fluid gives dV/dt = 0 for a material fluid column.",
+          "explanation": "Provides the zero material rate of change of the column volume.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.24",
+          "equations": []
+        },
+        {
+          "key": "ds_is_material_area_7_24",
+          "statement": "The derivative d/dt in the equation follows the fluid column, so ds denotes the cross-sectional area carried and deformed with that material column.",
+          "explanation": "Needed to interpret d(h ds)/dt as the rate of change of the volume of the same fluid column rather than a fixed Eulerian area.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.24",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Identifying the material column volume as h ds and applying volume conservation for an incompressible fluid gives d(h ds)/dt = 0.",
+        "steps": [
+          {
+            "previousExpression": "V = h ds",
+            "resultExpression": "dV/dt = d/dt(h ds)",
+            "operation": "differentiate the column volume along the material fluid column",
+            "explanation": "The target derivative is the material rate of change of the column volume.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "narrow_column_horizontal_cross_section_ds_7_24",
+              "column_volume_equals_h_ds_7_24",
+              "ds_is_material_area_7_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dV/dt = d/dt(h ds) = 0",
+            "resultExpression": "d/dt(h ds) = 0",
+            "operation": "apply conservation of volume in an incompressible fluid",
+            "explanation": "The material column volume cannot change in an incompressible flow.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "incompressible_volume_conservation_7_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook states the result directly from conservation of volume and does not give a numbered-equation derivation here; the material interpretation of ds is implicit.",
+          "The material derivative d(h ds)/dt is a scalar placeholder d_hds."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "volume_element_conservation_7_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq24 (d_hds : ℝ) : Prop := d_hds = 0",
+        "declarationCode": "theorem volume_element_conservation_7_24 (d_hds : ℝ) :\n    gfd07_eq24 d_hds ↔ d_hds = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d_hds"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "volume_element_conservation_7_24",
+            "description": "Conservation of a material fluid column volume"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.24"
+    },
+    {
+      "title": "Evolution of the material area element",
+      "summary": "Apply the product rule to (7.24), substitute dh/dt = -(∂u/∂x + ∂v/∂y)h from (7.23), and divide by nonzero h to obtain (7.25).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.25",
+        "7.23",
+        "7.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "differentiable_product_rule_7_25",
+          "statement": "The material derivative obeys the product rule for differentiable scalar quantities h and ds.",
+          "explanation": "Required to expand d(h ds)/dt as ds dh/dt + h d(ds)/dt.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.25",
+          "equations": [
+            "7.23",
+            "7.24"
+          ]
+        },
+        {
+          "key": "nonzero_layer_thickness_7_25",
+          "statement": "h is nonzero, physically h > 0, so the equation can be divided by h.",
+          "explanation": "Required to isolate d(ds)/dt after substituting (7.23).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.25",
+          "equations": [
+            "7.23",
+            "7.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Apply the product rule to (7.24), substitute dh/dt = -(∂u/∂x + ∂v/∂y)h from (7.23), and divide by nonzero h to obtain (7.25).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d}{dt}(h\\,ds)=0",
+            "resultExpression": "\\frac{dh}{dt}\\,ds + h\\,\\frac{d(ds)}{dt}=0",
+            "operation": "Expand the material derivative of the product h ds by the product rule",
+            "explanation": "Equation (7.24) is the conservation statement for h ds.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differentiable_product_rule_7_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.23",
+              "7.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dh}{dt}\\,ds + h\\,\\frac{d(ds)}{dt}=0,\\qquad \\frac{dh}{dt}=-\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)h",
+            "resultExpression": "-\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)h\\,ds + h\\,\\frac{d(ds)}{dt}=0",
+            "operation": "Substitute dh/dt from (7.23)",
+            "explanation": "Equation (7.23) expresses the material rate of thickness change in terms of horizontal divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.23",
+              "7.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)h\\,ds + h\\,\\frac{d(ds)}{dt}=0",
+            "resultExpression": "\\frac{d}{dt}ds=\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)ds",
+            "operation": "Divide by nonzero h and rearrange",
+            "explanation": "Cancelling h leaves the evolution equation for ds stated as (7.25).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_layer_thickness_7_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.23",
+              "7.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Material derivative and velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shear_strain_divergence_7_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq25 (dds ux vy ds : ℝ) : Prop :=\n  dds = (ux + vy) * ds",
+        "declarationCode": "theorem shear_strain_divergence_7_25 (dds ux vy ds : ℝ) :\n    gfd07_eq25 dds ux vy ds ↔ dds = (ux + vy) * ds :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dds",
+          "ux",
+          "vy",
+          "ds"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shear_strain_divergence_7_25",
+            "description": "Evolution of the material area element"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.25"
+    },
+    {
+      "title": "Conservation of absolute-vorticity flux",
+      "summary": "Applying the product rule to (f+ζ)ds and substituting the evolution equations for absolute vorticity (7.21 with ζ as in 7.22) and for ds (7.25) produces two opposite divergence terms that cancel, giving (7.26).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.26",
+        "7.21",
+        "7.22",
+        "7.25"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Applying the product rule to (f+ζ)ds and substituting the evolution equations for absolute vorticity (7.21 with ζ as in 7.22) and for ds (7.25) produces two opposite divergence terms that cancel, giving (7.26).",
+        "steps": [
+          {
+            "previousExpression": "d/dt(f + \\partial v/\\partial x - \\partial u/\\partial y) + (\\partial u/\\partial x + \\partial v/\\partial y)(f + \\partial v/\\partial x - \\partial u/\\partial y) = 0 [7.21]; f + \\partial v/\\partial x - \\partial u/\\partial y = f + \\zeta [7.22]",
+            "resultExpression": "d(f+\\zeta)/dt = -\\delta(f+\\zeta), where \\delta = \\partial u/\\partial x + \\partial v/\\partial y",
+            "operation": "substitute (7.22) and define the horizontal divergence \\delta, then solve (7.21) for the material derivative",
+            "explanation": "This converts (7.21) into the evolution equation for f+ζ in the notation of the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d(ds)/dt = (\\partial u/\\partial x + \\partial v/\\partial y) ds [7.25]",
+            "resultExpression": "d(ds)/dt = \\delta ds",
+            "operation": "rewrite the divergence factor using \\delta",
+            "explanation": "Equation (7.25) gives the rate of change of the area element appearing in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dt[(f+\\zeta)ds] = (f+\\zeta) d(ds)/dt + ds d(f+\\zeta)/dt",
+            "resultExpression": "= (f+\\zeta)(\\delta ds) + ds[-\\delta(f+\\zeta)]",
+            "operation": "apply the product rule and substitute the results from (7.21)/(7.22) and (7.25)",
+            "explanation": "Both derivatives have now been replaced by expressions proportional to \\delta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(f+\\zeta)(\\delta ds) + ds[-\\delta(f+\\zeta)]",
+            "resultExpression": "0",
+            "operation": "cancel the two identical terms of opposite sign",
+            "explanation": "This yields d/dt[(f+ζ)ds] = 0, which is (7.26).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The material derivative d((f+ζ) ds)/dt is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vorticity_flux_conservation_7_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq26 (d_fzds : ℝ) : Prop := d_fzds = 0",
+        "declarationCode": "theorem vorticity_flux_conservation_7_26 (d_fzds : ℝ) :\n    gfd07_eq26 d_fzds ↔ d_fzds = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d_fzds"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vorticity_flux_conservation_7_26",
+            "description": "Conservation of absolute-vorticity flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.26"
+    },
+    {
+      "title": "Material conservation of potential vorticity",
+      "summary": "Combining the material evolution equations for absolute vorticity (7.21) and layer thickness (7.23), which share the same horizontal divergence factor, shows that the material derivative of their ratio is zero.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.27",
+        "7.21",
+        "7.22",
+        "7.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_fields_7_27",
+          "statement": "A = f + zeta and h are differentiable along material trajectories so that the material derivative and quotient rule apply.",
+          "explanation": "Needed to differentiate A/h with respect to time along a parcel trajectory.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.27",
+          "equations": [
+            "7.21",
+            "7.22",
+            "7.23"
+          ]
+        },
+        {
+          "key": "h_nonzero_7_27",
+          "statement": "h > 0, so division by h and the quotient rule are defined.",
+          "explanation": "h is the finite layer thickness or parcel volume cross-section, and the ratio A/h requires h nonzero.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.27",
+          "equations": [
+            "7.21",
+            "7.22",
+            "7.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining the material evolution equations for absolute vorticity (7.21) and layer thickness (7.23), which share the same horizontal divergence factor, shows that the material derivative of their ratio is zero.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {d}{d t} \\left(f + \\frac {\\partial v}{\\partial x} - \\frac {\\partial u}{\\partial y}\\right) + \\left(\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y}\\right) \\left(f + \\frac {\\partial v}{\\partial x} - \\frac {\\partial u}{\\partial y}\\right) = 0",
+            "resultExpression": "\\frac {d A}{d t} + D A = 0, \\quad A = f + \\zeta, \\quad D = \\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y}",
+            "operation": "Introduce A and D and identify A = f + zeta using (7.22).",
+            "explanation": "This rewrites (7.21) compactly in terms of the numerator appearing in potential vorticity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {d}{d t} h + \\left(\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y}\\right) h = 0",
+            "resultExpression": "\\frac {d h}{d t} = - D h",
+            "operation": "Rearrange (7.23) and use the same divergence D.",
+            "explanation": "Provides the material rate of change of h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {d}{d t} \\left(\\frac {A}{h}\\right)",
+            "resultExpression": "\\frac {h \\, dA/dt - A \\, dh/dt}{h^2}",
+            "operation": "Apply the quotient rule for material differentiation.",
+            "explanation": "Differentiates the ratio of the absolute vorticity numerator to layer thickness.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_7_27",
+              "h_nonzero_7_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {h \\, dA/dt - A \\, dh/dt}{h^2}",
+            "resultExpression": "\\frac {h(-D A) - A(-D h)}{h^2} = 0",
+            "operation": "Substitute dA/dt = -D A from (7.21) and dh/dt = -D h from (7.23).",
+            "explanation": "The two terms cancel identically, giving material conservation of (f + zeta)/h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_nonzero_7_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.21",
+              "7.22",
+              "7.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The material derivative dq/dt is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_conservation_7_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq27 (dq : ℝ) : Prop := dq = 0",
+        "declarationCode": "theorem potential_vorticity_conservation_7_27 (dq : ℝ) :\n    gfd07_eq27 dq ↔ dq = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dq"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "potential_vorticity_conservation_7_27",
+            "description": "Material conservation of potential vorticity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.27"
+    },
+    {
+      "title": "Potential vorticity definition",
+      "summary": "Introducing q as shorthand for the ratio (f + zeta)/h appearing in 7.27 and substituting 7.22 for f + zeta yields equation 7.28.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.28",
+        "7.22",
+        "7.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Introducing q as shorthand for the ratio (f + zeta)/h appearing in 7.27 and substituting 7.22 for f + zeta yields equation 7.28.",
+        "steps": [
+          {
+            "previousExpression": "(f + \\zeta)/h",
+            "resultExpression": "q := (f + \\zeta)/h",
+            "operation": "introduce q as notation for the ratio",
+            "explanation": "The source says this quantity \"is called the potential vorticity.\"",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.22",
+              "7.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f + \\zeta",
+            "resultExpression": "f + \\partial v/\\partial x - \\partial u/\\partial y",
+            "operation": "substitute equation 7.22",
+            "explanation": "Equation 7.22 gives f + zeta = f + dv/dx - du/dy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.22",
+              "7.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q := (f + \\zeta)/h",
+            "resultExpression": "q = \\frac{f + \\partial v/\\partial x - \\partial u/\\partial y}{h}",
+            "operation": "replace the numerator using the substituted expression",
+            "explanation": "This gives both equalities displayed in equation 7.28.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.22",
+              "7.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The relative-vorticity partial derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_definition_7_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq28 (q f dvx duy h : ℝ) : Prop :=\n  q = (f + dvx - duy) / h",
+        "declarationCode": "theorem potential_vorticity_definition_7_28 (q f dvx duy h : ℝ) :\n    gfd07_eq28 q f dvx duy h ↔ q = (f + dvx - duy) / h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "q",
+          "f",
+          "dvx",
+          "duy",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "potential_vorticity_definition_7_28",
+            "description": "Potential vorticity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.28"
+    },
+    {
+      "title": "Geostrophic potential vorticity",
+      "summary": "Starting from q = (f + zeta)/h in (7.28), the small-Rossby-number approximation makes the relative vorticity zeta negligible compared with f, so the numerator reduces to f and q = f/h.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.29",
+        "7.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rossby_number_much_less_than_unity_7_29",
+          "statement": "Ro = U / (Omega L) << 1",
+          "explanation": "Rapidly rotating flow implies the Rossby number is much less than unity.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.29",
+          "equations": [
+            "7.28"
+          ]
+        },
+        {
+          "key": "relative_vorticity_negligible_7_29",
+          "statement": "|zeta| << |f|, where zeta = dv/dx - du/dy",
+          "explanation": "Allows replacing f + zeta by f in the potential-vorticity numerator.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.29",
+          "equations": [
+            "7.28"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from q = (f + zeta)/h in (7.28), the small-Rossby-number approximation makes the relative vorticity zeta negligible compared with f, so the numerator reduces to f and q = f/h.",
+        "steps": [
+          {
+            "previousExpression": "q = \\frac{f + \\zeta}{h}",
+            "resultExpression": "q = \\frac{f}{h}",
+            "operation": "replace f + zeta by f when |zeta| << |f|",
+            "explanation": "Relative vorticity is negligible in front of ambient vorticity under Ro << 1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rossby_number_much_less_than_unity_7_29",
+              "relative_vorticity_negligible_7_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "geostrophic_potential_vorticity_7_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq29 (q f h : ℝ) : Prop := q = f / h",
+        "declarationCode": "theorem geostrophic_potential_vorticity_7_29 (q f h : ℝ) :\n    gfd07_eq29 q f h ↔ q = f / h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "q",
+          "f",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_potential_vorticity_7_29",
+            "description": "Geostrophic potential vorticity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.29"
+    },
+    {
+      "title": "Sigma coordinate definition",
+      "summary": "Equation (7.30) is not derived from any earlier numbered equation: the textbook directly introduces \\sigma as the definitional dimensionless ratio of the height above the bottom z-b to the total fluid depth h, valid for b \\leq z \\leq b+h.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.30"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "sigma_definitional_ratio_7_30",
+          "statement": "\\sigma \\equiv (z-b)/h is defined as the ratio of height above the bottom to total fluid depth",
+          "explanation": "The text introduces the expression as a definition ('Consider the dimensionless expression'), not as a consequence of any earlier numbered equation; hence no source equations are required.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.30",
+          "equations": []
+        },
+        {
+          "key": "h_is_total_depth_7_30",
+          "statement": "h is the full depth of the fluid and is nonzero so that the ratio is well defined",
+          "explanation": "The denominator of the ratio is interpreted in the text as the full fluid depth; division by h requires h \\neq 0.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.30",
+          "equations": []
+        },
+        {
+          "key": "z_within_depth_range_7_30",
+          "statement": "b \\leq z \\leq b+h, so that 0 \\leq \\sigma \\leq 1",
+          "explanation": "The text states the range of the quantity, which amounts to assuming the height above the bottom lies between zero and the total depth.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.30",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.30) is not derived from any earlier numbered equation: the textbook directly introduces \\sigma as the definitional dimensionless ratio of the height above the bottom z-b to the total fluid depth h, valid for b \\leq z \\leq b+h.",
+        "steps": [
+          {
+            "previousExpression": "z",
+            "resultExpression": "z - b",
+            "operation": "subtract the bottom elevation b to form the local height above the bottom",
+            "explanation": "The numerator is the local height above the bottom.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "z_within_depth_range_7_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{z-b}{h}",
+            "resultExpression": "\\sigma = \\frac{z-b}{h}",
+            "operation": "define \\sigma as the ratio of height above bottom to total depth",
+            "explanation": "Normalizing by the full depth h yields a dimensionless relative height in [0,1].",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sigma_definitional_ratio_7_30",
+              "h_is_total_depth_7_30",
+              "z_within_depth_range_7_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (7.30) is a definitional introduction ('Consider the dimensionless expression'); no earlier numbered equation in the supplied candidate list is used or cited, so sourceEquations is empty by design."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sigma_coordinate_definition_7_30",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq30 (sigma z b h : ℝ) : Prop :=\n  sigma = (z - b) / h",
+        "declarationCode": "theorem sigma_coordinate_definition_7_30 (sigma z b h : ℝ) :\n    gfd07_eq30 sigma z b h ↔ sigma = (z - b) / h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "sigma",
+          "z",
+          "b",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sigma_coordinate_definition_7_30",
+            "description": "Sigma coordinate definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.30"
+    },
+    {
+      "title": "Material derivative of sigma",
+      "summary": "Substituting sigma=(z-b)/h from (7.30) and applying the quotient rule for the material time derivative gives (7.31).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.31",
+        "7.30"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "material_time_derivative_7_31",
+          "statement": "d/dt applied to sigma denotes the material time derivative along a fluid trajectory.",
+          "explanation": "The target differentiates sigma following the fluid motion rather than at a fixed coordinate.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.31",
+          "equations": [
+            "7.30"
+          ]
+        },
+        {
+          "key": "fields_differentiable_7_31",
+          "statement": "z-b and h have material derivatives along the trajectory.",
+          "explanation": "This permits applying the material derivative to the quotient defining sigma.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.31",
+          "equations": [
+            "7.30"
+          ]
+        },
+        {
+          "key": "depth_nonzero_7_31",
+          "statement": "h != 0 (physically h > 0).",
+          "explanation": "Division by h and by h^2 in the quotient rule requires nonzero fluid depth.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.31",
+          "equations": [
+            "7.30"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting sigma=(z-b)/h from (7.30) and applying the quotient rule for the material time derivative gives (7.31).",
+        "steps": [
+          {
+            "previousExpression": "\\sigma = \\frac{z-b}{h}",
+            "resultExpression": "\\frac{d\\sigma}{dt} = \\frac{d}{dt}\\left(\\frac{z-b}{h}\\right)",
+            "operation": "Apply the material derivative to the definition of sigma.",
+            "explanation": "The text states that the material time derivative of sigma is sought.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "material_time_derivative_7_31",
+              "fields_differentiable_7_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d}{dt}\\left(\\frac{z-b}{h}\\right)",
+            "resultExpression": "\\frac{1}{h}\\frac{d}{dt}(z-b) + (z-b)\\frac{d}{dt}\\left(h^{-1}\\right)",
+            "operation": "Apply the quotient/product rule for material differentiation.",
+            "explanation": "Differentiating a quotient with denominator h gives numerator derivative over h plus numerator times derivative of h^{-1}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fields_differentiable_7_31",
+              "depth_nonzero_7_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{h}\\frac{d}{dt}(z-b) + (z-b)\\frac{d}{dt}\\left(h^{-1}\\right)",
+            "resultExpression": "\\frac{1}{h}\\frac{d}{dt}(z-b) - \\frac{z-b}{h^{2}}\\frac{dh}{dt}",
+            "operation": "Use d(h^{-1})/dt = -h^{-2} dh/dt and combine.",
+            "explanation": "This produces exactly the right-hand side of (7.31).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fields_differentiable_7_31",
+              "depth_nonzero_7_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "All material derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sigma_material_derivative_7_31",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq31 (dsigma z b h dz db dh : ℝ) : Prop :=\n  dsigma = (1 / h) * (dz - db) - (z - b) / h ^ 2 * dh",
+        "declarationCode": "theorem sigma_material_derivative_7_31 (dsigma z b h dz db dh : ℝ) :\n    gfd07_eq31 dsigma z b h dz db dh ↔\n      dsigma = (1 / h) * (dz - db) - (z - b) / h ^ 2 * dh :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dsigma",
+          "z",
+          "b",
+          "h",
+          "dz",
+          "db",
+          "dh"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sigma_material_derivative_7_31",
+            "description": "Material derivative of sigma"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.31"
+    },
+    {
+      "title": "Linear vertical velocity profile",
+      "summary": "Linear vertical interpolation of w between its bottom value db/dt and its top value d(b+h)/dt gives w=db/dt+((z-b)/h)dh/dt, and then dz/dt=w gives equation (7.32).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertical_velocity_definition_7_32",
+          "statement": "dz/dt = w by definition of the vertical velocity",
+          "explanation": "Identifies the material vertical velocity with dz/dt for a fluid parcel.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.32",
+          "equations": []
+        },
+        {
+          "key": "linear_vertical_w_profile_7_32",
+          "statement": "w varies linearly in z between the bottom z=b and the top z=b+h",
+          "explanation": "A linear profile allows vertical interpolation using the normalized height (z-b)/h.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.32",
+          "equations": []
+        },
+        {
+          "key": "boundary_vertical_velocities_7_32",
+          "statement": "w(z=b)=db/dt and w(z=b+h)=d(b+h)/dt",
+          "explanation": "These are the endpoint values used to determine the linear profile.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.32",
+          "equations": []
+        },
+        {
+          "key": "differentiability_of_b_and_h_7_32",
+          "statement": "b and h are differentiable in time so that d(b+h)/dt = db/dt + dh/dt",
+          "explanation": "Needed to split the top-boundary derivative into the bottom and thickness terms.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.32",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Linear vertical interpolation of w between its bottom value db/dt and its top value d(b+h)/dt gives w=db/dt+((z-b)/h)dh/dt, and then dz/dt=w gives equation (7.32).",
+        "steps": [
+          {
+            "previousExpression": "w(z=b)=db/dt, w(z=b+h)=d(b+h)/dt, and w is linear in z",
+            "resultExpression": "w(z)=w(z=b)+\\frac{z-b}{h}\\left[w(z=b+h)-w(z=b)\\right]",
+            "operation": "Linear interpolation between the two boundary values using the fraction (z-b)/h of the layer thickness",
+            "explanation": "The explicit linearity and boundary values fix w at every height in the layer.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "linear_vertical_w_profile_7_32",
+              "boundary_vertical_velocities_7_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w(z=b+h)-w(z=b)=\\frac{d(b+h)}{dt}-\\frac{db}{dt}",
+            "resultExpression": "w(z=b+h)-w(z=b)=\\frac{dh}{dt}",
+            "operation": "Use linearity of the time derivative",
+            "explanation": "Separates the top material velocity into bottom motion plus rate of change of thickness.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differentiability_of_b_and_h_7_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w=w(z=b)+\\frac{z-b}{h}\\left[w(z=b+h)-w(z=b)\\right]",
+            "resultExpression": "w=\\frac{db}{dt}+\\frac{z-b}{h}\\frac{dh}{dt}",
+            "operation": "Substitute the boundary values and the difference dh/dt",
+            "explanation": "Produces the explicit vertical-velocity formula in terms of b and h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_vertical_velocities_7_32",
+              "differentiability_of_b_and_h_7_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dz}{dt}=w,\\qquad w=\\frac{db}{dt}+\\frac{z-b}{h}\\frac{dh}{dt}",
+            "resultExpression": "\\frac{dz}{dt}=w=\\frac{db}{dt}+\\frac{z-b}{h}\\frac{dh}{dt}",
+            "operation": "Apply the definition of vertical velocity",
+            "explanation": "Combines the kinematic definition with the linearly interpolated w to obtain the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_definition_7_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The material derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_velocity_linear_7_32",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq32 (dz w db z b h dh : ℝ) : Prop :=\n  dz = w ∧ w = db + (z - b) / h * dh",
+        "declarationCode": "theorem vertical_velocity_linear_7_32 (dz w db z b h dh : ℝ) :\n    gfd07_eq32 dz w db z b h dh ↔\n      dz = w ∧ w = db + (z - b) / h * dh :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dz",
+          "w",
+          "db",
+          "z",
+          "b",
+          "h",
+          "dh"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_velocity_linear_7_32",
+            "description": "Linear vertical velocity profile"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.32"
+    },
+    {
+      "title": "Advection of sigma",
+      "summary": "Substituting (7.32) for dz/dt in (7.31) gives d(z-b)/dt = ((z-b)/h) dh/dt, so the two terms in (7.31) cancel and yield dσ/dt = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.33",
+        "7.31",
+        "7.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting (7.32) for dz/dt in (7.31) gives d(z-b)/dt = ((z-b)/h) dh/dt, so the two terms in (7.31) cancel and yield dσ/dt = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d(z-b)}{dt} = \\frac{dz}{dt} - \\frac{db}{dt}",
+            "resultExpression": "\\frac{d(z-b)}{dt} = \\left(\\frac{db}{dt} + \\frac{z-b}{h}\\frac{dh}{dt}\\right) - \\frac{db}{dt} = \\frac{z-b}{h}\\frac{dh}{dt}",
+            "operation": "Substitute dz/dt from (7.32) into the derivative of z-b and cancel db/dt.",
+            "explanation": "This eliminates dz/dt from the expression needed in (7.31).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.31",
+              "7.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\sigma}{dt} = \\frac{1}{h}\\frac{d}{dt}(z-b) - \\frac{z-b}{h^{2}}\\frac{dh}{dt}",
+            "resultExpression": "\\frac{d\\sigma}{dt} = \\frac{1}{h}\\left(\\frac{z-b}{h}\\frac{dh}{dt}\\right) - \\frac{z-b}{h^{2}}\\frac{dh}{dt} = 0",
+            "operation": "Replace d(z-b)/dt by ((z-b)/h) dh/dt and simplify the equal terms.",
+            "explanation": "The two remaining right-hand terms are identical up to opposite signs, so they cancel.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.31",
+              "7.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{h}\\left(\\frac{z-b}{h}\\frac{dh}{dt}\\right) - \\frac{z-b}{h^{2}}\\frac{dh}{dt} = 0",
+            "resultExpression": "\\frac{d\\sigma}{dt} = 0",
+            "operation": "Combine over the common denominator h^2 and conclude the target identity.",
+            "explanation": "Equating the right-hand side to zero gives equation (7.33).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.31",
+              "7.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The material derivative dσ/dt is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sigma_advected_7_33",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq33 (dsigma : ℝ) : Prop := dsigma = 0",
+        "declarationCode": "theorem sigma_advected_7_33 (dsigma : ℝ) :\n    gfd07_eq33 dsigma ↔ dsigma = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dsigma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sigma_advected_7_33",
+            "description": "Advection of sigma"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.33"
+    },
+    {
+      "title": "Rigid-lid smallness parameter",
+      "summary": "Equation (7.34) is introduced as an explicit small-ratio regime condition for the rigid-lid approximation rather than derived from preceding numbered equations.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "7.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "scale_ratio_definition_7_34",
+          "statement": "R = \\Omega^2 L^2/(g H)",
+          "explanation": "The surrounding text identifies this dimensionless quantity as the ratio of the first term to the other terms.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.34",
+          "equations": []
+        },
+        {
+          "key": "small_scale_ratio_regime_7_34",
+          "statement": "\\Omega^2 L^2/(g H) \\ll 1",
+          "explanation": "The inequality is asserted directly as the small-ratio regime in which the time derivative in the volume-conservation equation may be neglected; it is not derived from earlier numbered equations.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.34",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.34) is introduced as an explicit small-ratio regime condition for the rigid-lid approximation rather than derived from preceding numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text gives only the qualitative statement 'in many situations' and does not derive or quantify the inequality from earlier equations.",
+          "The ≪ condition is encoded as 0<x<1 for the dimensionless parameter."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rigid_lid_parameter_7_34",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq34 (Omega L g H : ℝ) : Prop :=\n  0 < Omega ^ 2 * L ^ 2 / (g * H) ∧ Omega ^ 2 * L ^ 2 / (g * H) < 1",
+        "declarationCode": "theorem rigid_lid_parameter_7_34 (Omega L g H : ℝ) :\n    gfd07_eq34 Omega L g H ↔\n      0 < Omega ^ 2 * L ^ 2 / (g * H) ∧ Omega ^ 2 * L ^ 2 / (g * H) < 1 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Omega",
+          "L",
+          "g",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rigid_lid_parameter_7_34",
+            "description": "Rigid-lid smallness parameter"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.34"
+    },
+    {
+      "title": "Rigid-lid continuity equation",
+      "summary": "Starting from the volume-conservation equation 7.20c and applying the stated rigid-lid neglect of its time-derivative term gives the horizontal transport-divergence equation 7.35.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.35",
+        "7.20c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_approximation_7_35",
+          "statement": "The free-surface/depth adjustment is suppressed and treated as a rigid lid.",
+          "explanation": "This is the physical approximation under which the time derivative in the volume-conservation equation is omitted.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.35",
+          "equations": [
+            "7.20c"
+          ]
+        },
+        {
+          "key": "neglect_continuity_time_derivative_7_35",
+          "statement": "The explicit time-derivative term in the volume-conservation equation is set to zero: \\partial h/\\partial t \\simeq 0 in the depth form.",
+          "explanation": "Removing this term from equation 7.20c leaves exactly the horizontal divergence relation for the transports.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.35",
+          "equations": [
+            "7.20c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the volume-conservation equation 7.20c and applying the stated rigid-lid neglect of its time-derivative term gives the horizontal transport-divergence equation 7.35.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial h}{\\partial t} + \\frac{\\partial}{\\partial x}(h u) + \\frac{\\partial}{\\partial y}(h v) = 0",
+            "resultExpression": "\\frac{\\partial}{\\partial x}(h u) + \\frac{\\partial}{\\partial y}(h v) = 0",
+            "operation": "Set the negligibly small time-derivative term \\partial h/\\partial t to zero while retaining both horizontal flux-divergence terms.",
+            "explanation": "This is the explicit operation stated as neglecting the time derivative in the volume-conservation equation under the rigid-lid approximation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rigid_lid_approximation_7_35",
+              "neglect_continuity_time_derivative_7_35"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The two flux-divergence terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rigid_lid_continuity_7_35",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq35 (hux hvy : ℝ) : Prop := hux + hvy = 0",
+        "declarationCode": "theorem rigid_lid_continuity_7_35 (hux hvy : ℝ) :\n    gfd07_eq35 hux hvy ↔ hux + hvy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hux",
+          "hvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rigid_lid_continuity_7_35",
+            "description": "Rigid-lid continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.35"
+    },
+    {
+      "title": "Free-surface continuity equation (rigid-lid comparison)",
+      "summary": "The target equation is the previously derived vertically integrated volume-conservation equation (7.17), restated unchanged in the rigid-lid discussion.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target equation is the previously derived vertically integrated volume-conservation equation (7.17), restated unchanged in the rigid-lid discussion.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial \\eta}{\\partial t} + \\frac {\\partial}{\\partial x} (h u) + \\frac {\\partial}{\\partial y} (h v) = 0",
+            "resultExpression": "\\frac {\\partial \\eta}{\\partial t} + \\frac {\\partial}{\\partial x} (h u) + \\frac {\\partial}{\\partial y} (h v) = 0",
+            "operation": "restate the earlier vertically integrated volume-conservation equation",
+            "explanation": "The surrounding text explicitly invokes the vertically-integrated volume-conservation equation and displays the identical expression from Eq. (7.17).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This particular display is unnumbered; its identification with Eq. (7.17) is based on the identical expression and the surrounding textual reference.",
+          "The terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "free_surface_continuity_044",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq044 (et hux hvy : ℝ) : Prop :=\n  et + hux + hvy = 0",
+        "declarationCode": "theorem free_surface_continuity_044 (et hux hvy : ℝ) :\n    gfd07_eq044 et hux hvy ↔ et + hux + hvy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "et",
+          "hux",
+          "hvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "free_surface_continuity_044",
+            "description": "Free-surface continuity equation (rigid-lid comparison)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq044"
+    },
+    {
+      "title": "Scale of volume-conservation terms",
+      "summary": "Scaling the three terms of equation 7.17 with |eta| ~ Delta H, h ~ H, |u|,|v| ~ U, horizontal gradients ~ 1/L, and 1/T less than or comparable to Omega produces ΩΔH, HU/L, and HU/L; Delta H itself follows from equations 4.16 and 7.18 as ΩUL/g.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "4.16",
+        "7.18",
+        "7.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "time_scale_bound_eq045",
+          "statement": "T \\ge 1/\\Omega",
+          "explanation": "The characteristic time T is not shorter than the inertial time 1/Omega, so the time-derivative rate is bounded by Omega.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "7.18",
+            "7.17"
+          ]
+        },
+        {
+          "key": "surface_height_scale_eq045",
+          "statement": "|\\eta| \\sim \\Delta H",
+          "explanation": "Delta H denotes the characteristic scale of free-surface-height displacements.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "7.18",
+            "7.17"
+          ]
+        },
+        {
+          "key": "time_derivative_scale_eq045",
+          "statement": "|\\partial_t \\eta| \\sim \\Delta H/T",
+          "explanation": "A field of amplitude Delta H varying on the characteristic time T has time-derivative scale Delta H/T.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "7.18",
+            "7.17"
+          ]
+        },
+        {
+          "key": "layer_thickness_scale_eq045",
+          "statement": "h \\sim H",
+          "explanation": "The layer thickness is assigned the vertical scale H in the termwise scaling.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "7.18",
+            "7.17"
+          ]
+        },
+        {
+          "key": "horizontal_velocity_scale_eq045",
+          "statement": "|u|,\\ |v| \\sim U",
+          "explanation": "Horizontal velocities are assigned the velocity scale U.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "7.18",
+            "7.17"
+          ]
+        },
+        {
+          "key": "horizontal_length_scale_eq045",
+          "statement": "|\\partial_x|,\\ |\\partial_y| \\sim 1/L",
+          "explanation": "Horizontal variations are assigned the horizontal length scale L.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "7.18",
+            "7.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Scaling the three terms of equation 7.17 with |eta| ~ Delta H, h ~ H, |u|,|v| ~ U, horizontal gradients ~ 1/L, and 1/T less than or comparable to Omega produces ΩΔH, HU/L, and HU/L; Delta H itself follows from equations 4.16 and 7.18 as ΩUL/g.",
+        "steps": [
+          {
+            "previousExpression": "p \\sim \\rho_0 \\Omega U L,\\quad p = \\rho_0 g \\eta",
+            "resultExpression": "\\Delta H \\sim |\\eta| \\sim \\frac{\\Omega U L}{g}",
+            "operation": "Equate the pressure scales and divide by rho0 g.",
+            "explanation": "The geostrophic pressure scaling together with p = rho0 g eta fixes the surface-height displacement scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_height_scale_eq045"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "7.18",
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial \\eta}{\\partial t}",
+            "resultExpression": "\\left|\\frac{\\partial \\eta}{\\partial t}\\right| \\lesssim \\frac{\\Delta H}{T} \\lesssim \\Omega \\Delta H",
+            "operation": "Estimate the time derivative as amplitude divided by time scale and apply 1/T <= Omega.",
+            "explanation": "Since the motion time scale is not shorter than 1/Omega, Omega Delta H is the scale assigned to the time-derivative term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_height_scale_eq045",
+              "time_derivative_scale_eq045",
+              "time_scale_bound_eq045"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "7.18",
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}(h u)",
+            "resultExpression": "\\frac{\\partial}{\\partial x}(h u) \\sim \\frac{H U}{L}",
+            "operation": "Replace h, u, and the x-derivative by their characteristic scales.",
+            "explanation": "The product h u has scale H U and one horizontal derivative contributes 1/L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "layer_thickness_scale_eq045",
+              "horizontal_velocity_scale_eq045",
+              "horizontal_length_scale_eq045"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "7.18",
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial y}(h v)",
+            "resultExpression": "\\frac{\\partial}{\\partial y}(h v) \\sim \\frac{H U}{L}",
+            "operation": "Replace h, v, and the y-derivative by their characteristic scales.",
+            "explanation": "The second horizontal flux divergence has the same scale as the first because v is also scaled by U and the horizontal scale is L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "layer_thickness_scale_eq045",
+              "horizontal_velocity_scale_eq045",
+              "horizontal_length_scale_eq045"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "7.18",
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial \\eta}{\\partial t} + \\frac{\\partial}{\\partial x}(h u) + \\frac{\\partial}{\\partial y}(h v) = 0",
+            "resultExpression": "\\Omega \\Delta H \\qquad \\frac{H U}{L} \\qquad \\frac{H U}{L}",
+            "operation": "Write the characteristic scale of each term directly beneath its position in equation 7.17.",
+            "explanation": "This produces the displayed triple of term scales.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_scale_bound_eq045",
+              "surface_height_scale_eq045",
+              "time_derivative_scale_eq045",
+              "layer_thickness_scale_eq045",
+              "horizontal_velocity_scale_eq045",
+              "horizontal_length_scale_eq045"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "7.18",
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed triple is an unnumbered order-of-magnitude scaling annotation, not an equality; proportionality constants are omitted.",
+          "For a characteristic time strictly larger than 1/Omega, ΩΔH is an upper scale for the time-derivative term rather than an exact equality.",
+          "The surrounding snippet does not explicitly define h ~ H, |u|,|v| ~ U, or horizontal-derivative scale ~ 1/L; these are treated as implicit scaling assumptions.",
+          "The three scale terms are encoded as equalities to ΩΔH, HU/L, HU/L."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "volume_conservation_term_scales_045",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq045 (term1 term2 term3 Omega DeltaH H U L : ℝ) : Prop :=\n  term1 = Omega * DeltaH ∧ term2 = H * U / L ∧ term3 = H * U / L",
+        "declarationCode": "theorem volume_conservation_term_scales_045 (term1 term2 term3 Omega DeltaH H U L : ℝ) :\n    gfd07_eq045 term1 term2 term3 Omega DeltaH H U L ↔\n      term1 = Omega * DeltaH ∧ term2 = H * U / L ∧ term3 = H * U / L :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "term1",
+          "term2",
+          "term3",
+          "Omega",
+          "DeltaH",
+          "H",
+          "U",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "volume_conservation_term_scales_045",
+            "description": "Scale of volume-conservation terms"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq045"
     }
   ]
 }
