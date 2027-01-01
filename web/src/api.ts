@@ -296,6 +296,7 @@ export interface BaseDerivation {
   total: number;
   kernelVerifiedCount: number;
   complete: boolean;
+  minimalBaseIds: string[];
   roots: Array<{ equationId: string; equationNumber: string | null }>;
 }
 

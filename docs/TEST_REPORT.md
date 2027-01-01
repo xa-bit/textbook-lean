@@ -1277,3 +1277,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 
 - Added the second OpenCode Go key as the active `OPENCODE_API_KEY` in the ignored local `.env`; the previous key is kept as `OPENCODE_API_KEY_ALT`. `.env` stays gitignored, chmod 600; no key value is quoted in docs or tracked files.
 - Added `scripts/switch-opencode-key.mjs` and npm scripts `key:status` (fingerprints only) and `key:swap` (exchanges active and standby in .env). `.env.example` now lists `OPENCODE_API_KEY_ALT` by name only; README documents the rotation. The model stays deepseek-v4.1-flash.
+
+
+## 94. Minimal derivation bases, unified premise display, and math in hypotheses
+
+- Observed on (4.6): the "Derivation base" listed both (4.1) and (4.2), but (4.2) is derived from (4.1) (its sources are 4.2 + 4.1; 4 steps). The old UI listed every transitive prerequisite node. Added `minimalBaseEquationIds(nodes, target)` in src/core/read-models.ts and `baseDerivation.minimalBaseIds` in the API: the leaves of the prerequisite closure (nodes that do not depend on another prerequisite in that closure). The full derivation still uses all `nodes`.
+- Result: 4.6 minimal base = [4.1]; nodes stay [4.1,4.2,4.6]; 4.2 minimal base = [4.1]; 4.50 minimal = [4.46]. Global sweep of all 1237 derivations: 908 shrink; old premise occurrences 34,736 -> minimal base occurrences 9,422; no cyclic closures.
+- UI: `ComparisonPanel` now renders one "Derivation premises" block (基础方程 + 必要假设（含数据范围限制）) instead of the two separate blocks. Hypothesis rows now show kind, explicit/inferred, introduced-during-formalization, leanRepresentation, rendered statement, and explanation. A note reports how many intermediate derived equations were omitted from the base and are shown only in the full derivation below.
+- Math display: `AssumptionStatement` (used on equation pages, assumptions pages, and the derivation block) now splits dollar-delimited math and prose-plus-Unicode-math chunks; Unicode symbols (∂, ∇, ⟨⟩, Greek, sub/superscripts, etc.) are converted to KaTeX while prose stays plain HTML. 4.6's six necessary hypotheses render 15 math chunks with zero katex-error; no block <div> is emitted inside <p>.
+- Tests/build: npm run typecheck, npm run build, npm test (38 tests: 29 core incl. 3 new minimal-base tests + 9 mini.e2e) pass. Restarted 4317; headless Chrome DOM for 4.6: 推导前提=1, 基础方程=1, 必要假设=2, base-premise-link=1 (only (4.1)), no katex-error; screenshot layout reviewed.

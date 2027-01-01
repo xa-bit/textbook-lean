@@ -241,6 +241,92 @@ export function assumptionLatex(value: string): string | null {
 }
 
 export function AssumptionStatement({ value }: { value: string }) {
-  const latex = assumptionLatex(value);
-  return latex ? <MathText>{latex}</MathText> : <>{value}</>;
+  if (!value) return null;
+  const nodes: ReactNode[] = [];
+  let key = 0;
+  const parts = value.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g);
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith("$$") && part.endsWith("$$")) {
+      nodes.push(<MathText key={key++} block>{part.slice(2, -2)}</MathText>);
+      continue;
+    }
+    if (part.startsWith("$") && part.endsWith("$")) {
+      nodes.push(<MathText key={key++}>{part.slice(1, -1)}</MathText>);
+      continue;
+    }
+    for (const chunk of splitStatementMath(part)) {
+      nodes.push(chunk.math
+        ? <MathText key={key++}>{statementMathToLatex(chunk.text.trim())}</MathText>
+        : <span key={key++}>{chunk.text}</span>);
+    }
+  }
+  return <>{nodes}</>;
+}
+
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+  "⁺": "+", "⁻": "−", "⁼": "=", "⁽": "(", "⁾": ")", "ⁿ": "n",
+};
+const SUBSCRIPT_DIGITS: Record<string, string> = {
+  "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+  "₊": "+", "₋": "−", "₌": "=", "₍": "(", "₎": ")", "ₙ": "n",
+};
+const STATEMENT_SYMBOLS: Record<string, string> = {
+  "∂": "\\partial ", "∇": "\\nabla ", "⟨": "\\langle ", "⟩": "\\rangle ",
+  "∞": "\\infty ", "∫": "\\int ", "∑": "\\sum ", "√": "\\sqrt ", "∝": "\\propto ",
+  "±": "\\pm ", "×": "\\times ", "÷": "\\div ", "·": "\\cdot ", "⋅": "\\cdot ",
+  "≈": "\\approx ", "≠": "\\neq ", "≤": "\\le ", "≥": "\\ge ",
+  "∼": "\\sim ", "≪": "\\ll ", "≫": "\\gg ", "→": "\\to ", "←": "\\leftarrow ",
+  "↔": "\\leftrightarrow ", "−": "-", "′": "'", "∈": "\\in ", "∉": "\\notin ",
+  "⊂": "\\subset ", "⊃": "\\supset ", "∪": "\\cup ", "∩": "\\cap ",
+  "…": "\\ldots ", "⋯": "\\cdots ", "%": "\\% ", "&": "\\& ", "#": "\\# ",
+};
+
+function tokenLooksMath(token: string): boolean {
+  if (/[\u3000-\u9fff]/.test(token)) return false;
+  if (/[\\_^=<>≤≥≠≈∼≪≫→←↔∞∫∑∂∇⟨⟩α-ωΑ-Ω√±×÷·′]/.test(token)) return true;
+  if (/\d/.test(token)) return true;
+  const bare = token.replace(/^[("'“‘]+|[.,;:!?)\]]+["”’]*$/g, "");
+  if (/^[A-Za-z]$/.test(bare)) return true;
+  return /^(sin|cos|tan|cot|sec|csc|exp|log|ln|max|min|lim|sup|inf|det|mod|Re|Im)$/.test(bare);
+}
+
+/** Convert a math-ish token to KaTeX source without changing prose tokens. */
+function statementMathToLatex(token: string): string {
+  let out = "";
+  for (const ch of token) {
+    if (GREEK_SYMBOLS[ch]) out += `${GREEK_SYMBOLS[ch]} `;
+    else if (SUPERSCRIPT_DIGITS[ch]) out += `^{${SUPERSCRIPT_DIGITS[ch]}}`;
+    else if (SUBSCRIPT_DIGITS[ch]) out += `_{${SUBSCRIPT_DIGITS[ch]}}`;
+    else if (STATEMENT_SYMBOLS[ch]) out += STATEMENT_SYMBOLS[ch];
+    else out += ch;
+  }
+  return out.replace(/([_^])(?!\{)(\\[A-Za-z]+|[A-Za-z0-9*+\-])/g, "$1{$2}");
+}
+
+/**
+ * Split a prose-plus-Unicode-math statement into alternating plain and math
+ * chunks. The prose stays plain HTML (so long statements wrap normally); only
+ * the math spans become KaTeX. This is intentionally conservative: CJK prose
+ * and words are left as text.
+ */
+export function splitStatementMath(value: string): Array<{ math: boolean; text: string }> {
+  const chunks: Array<{ math: boolean; text: string }> = [];
+  let current: { math: boolean; text: string } | null = null;
+  for (const part of value.split(/(\s+)/)) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      if (current) current.text += " ";
+      continue;
+    }
+    const math = tokenLooksMath(part);
+    if (!current || current.math !== math) {
+      current = { math, text: part };
+      chunks.push(current);
+    } else {
+      current.text += part;
+    }
+  }
+  return chunks;
 }

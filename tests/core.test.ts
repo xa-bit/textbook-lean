@@ -34,6 +34,7 @@ import {
 import { findKernelVerifiedChainPath } from "../src/core/chain-verification.js";
 import {
   assembleDerivationChainPaths,
+  minimalBaseEquationIds,
   type ChainCandidateLink,
 } from "../src/core/read-models.js";
 import type { TextbookDb } from "../src/core/db.js";
@@ -550,5 +551,35 @@ describe("semantic and verification gates", () => {
     ).toEqual({ names: ["propext", "Classical.choice", "Quot.sound"], reported: true });
     expect(extractAxiomNames("'demo' does not depend on any axioms")).toEqual({ names: [], reported: true });
     expect(extractAxiomNames("unrelated output").reported).toBe(false);
+  });
+});
+
+describe("minimal derivation bases", () => {
+  it("keeps only leaves of the prerequisite closure (4.6 -> base 4.1, not intermediate 4.2)", () => {
+    const nodes = [
+      { equationId: "4.1", sourceEquationIds: [] },
+      { equationId: "4.2", sourceEquationIds: ["4.1"] },
+      { equationId: "4.6", sourceEquationIds: ["4.1", "4.2"] },
+    ];
+    expect(minimalBaseEquationIds(nodes, "4.6")).toEqual(["4.1"]);
+  });
+
+  it("keeps independent leaves and ignores the target", () => {
+    const nodes = [
+      { equationId: "a", sourceEquationIds: [] },
+      { equationId: "b", sourceEquationIds: [] },
+      { equationId: "c", sourceEquationIds: ["a"] },
+      { equationId: "target", sourceEquationIds: ["a", "b", "c"] },
+    ];
+    expect(minimalBaseEquationIds(nodes, "target")).toEqual(["a", "b"]);
+  });
+
+  it("returns no base for a cyclic prerequisite graph", () => {
+    const nodes = [
+      { equationId: "a", sourceEquationIds: ["b"] },
+      { equationId: "b", sourceEquationIds: ["a"] },
+      { equationId: "target", sourceEquationIds: ["a"] },
+    ];
+    expect(minimalBaseEquationIds(nodes, "target")).toEqual([]);
   });
 });

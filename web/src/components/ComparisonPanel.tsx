@@ -43,41 +43,68 @@ function BaseDerivationBlock({
   const nodes = baseDerivation?.nodes ?? [];
   const targetEquationId = derivation?.targetEquationId ?? null;
   const premiseNodes = nodes.filter((node) => node.equationId !== targetEquationId);
+  const minimalBaseIds = new Set(
+    baseDerivation?.minimalBaseIds ?? premiseNodes.map((node) => node.equationId),
+  );
+  const baseNodes = premiseNodes.filter((node) => minimalBaseIds.has(node.equationId));
+  const intermediateCount = premiseNodes.length - baseNodes.length;
   return (
     <div className="lean-derivation">
       <div className="lean-derivation-head">
-        <h4>{t("Derivation base")}</h4>
+        <h4>{t("Derivation premises")}</h4>
       </div>
-      <p className="lean-derivation-note">{t("Premise equations this result is derived from, with their Lean status; the verdict states whether the result follows from this base.")}</p>
-      {premiseNodes.length === 0 ? (
-        <p className="lean-derivation-empty">{t("No premise equations were recorded for this derivation.")}</p>
-      ) : (
-        <div className="base-premise-list">
-          {premiseNodes.map((premise) => (
-            <div className="base-premise" key={premise.equationId}>
-              <Link to={`/equations/${premise.equationId}`} className="base-premise-link">
-                {premise.equationNumber ? `(${premise.equationNumber})` : premise.equationId}
-              </Link>
-              <span className="base-premise-raw"><MathText>{premise.raw}</MathText></span>
-              <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
+      <p className="lean-derivation-note">{t("The minimal base equations and required hypotheses supporting this result. Intermediate equations that can themselves be derived from this base are omitted.")}</p>
+      <div className="derivation-premise-groups">
+        <section className="derivation-premise-group">
+          <div className="premise-group-title">{t("Base equations")}</div>
+          {baseNodes.length === 0 ? (
+            <p className="lean-derivation-empty">{t("No base equations were determined for this derivation.")}</p>
+          ) : (
+            <div className="base-premise-list">
+              {baseNodes.map((premise) => (
+                <div className="base-premise" key={premise.equationId}>
+                  <Link to={`/equations/${premise.equationId}`} className="base-premise-link">
+                    {premise.equationNumber ? `(${premise.equationNumber})` : premise.equationId}
+                  </Link>
+                  <span className="base-premise-raw"><MathText>{premise.raw}</MathText></span>
+                  <Badge value={premise.formalizationStatus} tone={premise.formalizationStatus === "extracted" ? "warn" : "good"} />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
-      {requiredAssumptions.length > 0 && (
-        <div className="base-required-assumptions">
-          <div className="base-required-title">{t("Required hypotheses (data-range restrictions)")}</div>
-          <ul className="base-required-list">
-            {requiredAssumptions.map((assumption) => (
-              <li key={assumption.id}>
-                <Badge value={assumption.kind} />
-                <AssumptionStatement value={assumption.statement} />
-                {assumption.leanRepresentation && <code className="small-code">{assumption.leanRepresentation}</code>}
-              </li>
-            ))}
-          </ul>
-          <p className="muted small-note">{t("The verdict is conditional on these hypotheses; without them the Lean theorem cannot be applied.")}</p>
-        </div>
+          )}
+        </section>
+        <section className="derivation-premise-group">
+          <div className="premise-group-title">{t("Required hypotheses (data-range restrictions)")}</div>
+          {requiredAssumptions.length === 0 ? (
+            <p className="lean-derivation-empty">{t("No required hypotheses were recorded for this theorem.")}</p>
+          ) : (
+            <>
+              <ul className="derivation-hypothesis-list">
+                {requiredAssumptions.map((assumption) => (
+                  <li key={assumption.id} className="derivation-hypothesis">
+                    <div className="derivation-hypothesis-head">
+                      <Badge value={assumption.kind} />
+                      <Badge value={assumption.explicitInSource ? "explicit in source" : "inferred / not explicit"} tone={assumption.explicitInSource ? "neutral" : "warn"} />
+                      {assumption.introducedDuringFormalization && <Badge value="introduced during formalization" tone="warn" />}
+                      {assumption.leanRepresentation && (
+                        <span className="derivation-hypothesis-lean">
+                          <span className="muted">{t("Lean representation:")}</span>{" "}
+                          <code className="small-code">{assumption.leanRepresentation}</code>
+                        </span>
+                      )}
+                    </div>
+                    <div className="derivation-hypothesis-statement"><AssumptionStatement value={assumption.statement} /></div>
+                    {assumption.explanation && <p className="derivation-hypothesis-explanation">{assumption.explanation}</p>}
+                  </li>
+                ))}
+              </ul>
+              <p className="muted small-note">{t("The verdict is conditional on these hypotheses; without them the Lean theorem cannot be applied.")}</p>
+            </>
+          )}
+        </section>
+      </div>
+      {intermediateCount > 0 && (
+        <p className="lean-derivation-note">{t("{{count}} intermediate derived equations are shown only in the full derivation below.", { count: intermediateCount })}</p>
       )}
       {approximations.length > 0 ? (
         <p className="base-verdict warn">

@@ -521,6 +521,30 @@ export function getDerivationChainPaths(db: TextbookDb, bookId: string, targetEq
   return assembleDerivationChainPaths(loadDerivationChainLinks(db, bookId), targetEquationId);
 }
 
+/**
+ * The minimal premise equations of a derivation closure.
+ *
+ * `getBaseDerivation.nodes` contains every prerequisite visited transitively
+ * (including equations that are themselves derived from other prerequisites).
+ * For the "derivation base" display we only want the leaves of that dependency
+ * graph: nodes which do not depend on another prerequisite in the same closure.
+ * For example, for 4.6 -> {4.1, 4.2} where 4.2 -> 4.1, the base is just 4.1.
+ */
+export function minimalBaseEquationIds(
+  nodes: ReadonlyArray<{ equationId: string; sourceEquationIds: readonly string[] }>,
+  targetEquationId: string,
+): string[] {
+  const prerequisiteIds = new Set(
+    nodes.filter((node) => node.equationId !== targetEquationId).map((node) => node.equationId),
+  );
+  return nodes
+    .filter((node) =>
+      node.equationId !== targetEquationId
+      && !node.sourceEquationIds.some((sourceId) => sourceId !== node.equationId && prerequisiteIds.has(sourceId)),
+    )
+    .map((node) => node.equationId);
+}
+
 export function getBaseDerivation(db: TextbookDb, equationId: string) {
   const nodes: Array<Record<string, unknown>> = [];
   const visited = new Set<string>();
@@ -607,6 +631,10 @@ export function getBaseDerivation(db: TextbookDb, equationId: string) {
     total: nodes.length,
     kernelVerifiedCount: verified,
     complete: nodes.length > 0 && nodes.every((node) => node.kernelVerified === true),
+    minimalBaseIds: minimalBaseEquationIds(
+      nodes as Array<{ equationId: string; sourceEquationIds: string[] }>,
+      equationId,
+    ),
     roots: nodes
       .filter((node) => node.isBase === true)
       .map((node) => ({ equationId: node.equationId, equationNumber: node.equationNumber })),
