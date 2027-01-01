@@ -8,7 +8,7 @@ Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introdu
 Section: 4.7 (chapter 4)
 Target equation: (4.38)
 Source equations used: (4.38)
-Formalization provenance: model_generated
+Formalization provenance: curated_fixture
 Theorem: boundary_point_temperature_4_38
 Imports: Mathlib
 Mathematical review is separate from Lean kernel acceptance.

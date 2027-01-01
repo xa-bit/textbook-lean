@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.9 (chapter 3)
 Target equation: (3.31)
-Source equations used: (3.31)
+Source equations used: (3.31), (3.28)
 Formalization provenance: curated_fixture
 Theorem: local_conservation_definition_3_31
 Imports: Mathlib

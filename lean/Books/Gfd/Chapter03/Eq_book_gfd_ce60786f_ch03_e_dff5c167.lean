@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.7 (chapter 3)
 Target equation: (unnumbered)
-Source equations used: none
+Source equations used: (3.1), (3.18)
 Formalization provenance: curated_fixture
 Theorem: boussinesq_continuity_definition_023
 Imports: Mathlib

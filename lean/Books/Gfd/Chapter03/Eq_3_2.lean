@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.2 (chapter 3)
 Target equation: (3.2)
-Source equations used: (3.2), (2.20a)
+Source equations used: (3.2), (2.20a), (2.21), (2.22)
 Formalization provenance: curated_fixture
 Theorem: x_momentum_definition_3_2
 Imports: Mathlib

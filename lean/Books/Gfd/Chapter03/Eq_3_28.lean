@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.8 (chapter 3)
 Target equation: (3.28)
-Source equations used: (3.28)
+Source equations used: (3.28), (3.27), (3.19)
 Formalization provenance: curated_fixture
 Theorem: conservative_transport_definition_3_28
 Imports: Mathlib

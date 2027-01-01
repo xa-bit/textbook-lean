@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.8 (chapter 3)
 Target equation: (3.27)
-Source equations used: (3.27)
+Source equations used: (3.27), (3.25), (3.5)
 Formalization provenance: curated_fixture
 Theorem: advection_diffusion_definition_3_27
 Imports: Mathlib

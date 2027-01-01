@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.7 (chapter 3)
 Target equation: (3.19)
-Source equations used: (3.19), (3.1)
+Source equations used: (3.19), (3.1), (3.18)
 Formalization provenance: curated_fixture
 Theorem: incompressibility_definition_3_19
 Imports: Mathlib

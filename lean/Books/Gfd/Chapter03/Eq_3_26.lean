@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.7 (chapter 3)
 Target equation: (3.26)
-Source equations used: (3.26)
+Source equations used: (3.26), (3.6), (3.16), (3.25)
 Formalization provenance: curated_fixture
 Theorem: density_diffusion_definition_3_26
 Imports: Mathlib

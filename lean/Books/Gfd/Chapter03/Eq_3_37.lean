@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.9 (chapter 3)
 Target equation: (3.37)
-Source equations used: (3.37)
+Source equations used: (3.37), (3.35), (3.36)
 Formalization provenance: curated_fixture
 Theorem: finite_volume_discrete_balance_definition_3_37
 Imports: Mathlib

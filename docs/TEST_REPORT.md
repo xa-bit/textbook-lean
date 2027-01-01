@@ -1141,3 +1141,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Examples applied: 2.29 ← 2.24a/b; 2.30a ← 2.23a; 2.30b ← 2.23b; 2.31 ← 2.30a/b; 2.50a ← 2.44; 2.50b ← 2.50a (so the previously base-marked 2.50 is no longer base); unnumbered eq084 ← 2.52a/2.52b/2.52c.
 - New LLM assumptions were appended with necessaryForTheorem=false / introducedDuringFormalization=false and null leanRepresentation (they document textual derivations, not Lean theorem hypotheses); the apply script defaults were updated accordingly.
 - run+resume: total 361 verified (245 kernel_verified + 116 semantic_reviewed); chapter 2 87/87 verified. Chapter-2 semantic after re-review: 41 reviewed / 46 changes_requested.
+
+
+## 79. Relationship enrichment: chapter 3 (48 equations incl. 10 unnumbered)
+
+- All 48 chapter-3 targets (38 numbered + 10 unnumbered) produced ok proposals on the first pass (examples/gfd-ch3-derivation-proposals.json). Classification: 23 derived_from_assumptions_and_equations, 13 genuinely_primitive, 7 derived_from_assumptions, 5 derived_from_equations.
+- Unnumbered examples: eq012 ← 3.10; eq014 (work term) derived_from_assumptions; eq023 ← 3.1,3.18; eq032 ← 3.12,3.19; eq044 ← 3.35; eq047 ← 3.37; eq011/eq013/eq025/eq026 genuinely_primitive.
+- Numbered examples: 3.2 ← 2.20a,2.21,2.22; 3.22 ← 3.3,3.18,3.19,3.20; 3.38 ← 3.33.
+- Applied with scripts/gfd-derivation-apply.py (LLM assumptions appended as textual, non-Lean-necessary/non-introduced, null leanRepresentation).
+- run+resume: total 361 verified (250 kernel_verified + 111 semantic_reviewed). Chapter 3: 48/48 verified; semantic 14 reviewed / 34 changes_requested.

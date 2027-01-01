@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.4 (chapter 3)
 Target equation: (3.12)
-Source equations used: (3.12)
+Source equations used: (3.12), (3.11), (3.1)
 Formalization provenance: curated_fixture
 Theorem: temperature_equation_definition_3_12
 Imports: Mathlib

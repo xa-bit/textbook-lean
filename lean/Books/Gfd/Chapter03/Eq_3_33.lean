@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.9 (chapter 3)
 Target equation: (3.33)
-Source equations used: (3.33)
+Source equations used: (3.33), (3.31)
 Formalization provenance: curated_fixture
 Theorem: integrated_balance_definition_3_33
 Imports: Mathlib

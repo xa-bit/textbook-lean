@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.7 (chapter 3)
 Target equation: (3.23)
-Source equations used: (3.23)
+Source equations used: (3.23), (3.18), (3.4)
 Formalization provenance: curated_fixture
 Theorem: pressure_splitting_definition_3_23
 Imports: Mathlib

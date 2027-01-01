@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.3 (chapter 3)
 Target equation: (3.8)
-Source equations used: (3.8)
+Source equations used: (3.8), (3.7), (3.9)
 Formalization provenance: curated_fixture
 Theorem: moist_ideal_gas_definition_3_8
 Imports: Mathlib

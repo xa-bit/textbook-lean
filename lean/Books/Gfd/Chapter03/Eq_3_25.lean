@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 3.7 (chapter 3)
 Target equation: (3.25)
-Source equations used: (3.25)
+Source equations used: (3.25), (3.12), (3.19)
 Formalization provenance: curated_fixture
 Theorem: thermal_diffusivity_definition_3_25
 Imports: Mathlib
