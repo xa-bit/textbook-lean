@@ -1356,3 +1356,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 6.32, 6.41–6.54 and unnumbered eq053 (combined 454→470; progressive 366→382). Results: 9 kernel_verified (6.32, 6.41, 6.42, 6.43, 6.46, 6.48, 6.50, 6.53, 6.54) and 7 semantic_reviewed (6.44, 6.45, 6.47, 6.49, 6.51, 6.52, eq053).
 - Formalization: time-averaged flux 6.32 (integral plus the ≃ flux equality); Lax-Wendroff flux 6.41 has a genuine field_simp/ring algebraic proof from dx≠0; Lax-Wendroff update 6.42; Beam-Warming flux 6.43; MacCormack predictor/corrector/eliminated forms 6.44–6.46; theta-weighted implicit flux 6.47; flux-limiter blending eq053; decay advection-diffusion equation 6.48; decay CN scheme 6.49; modified equation 6.50 (O terms omitted); 6.51 update; complex amplification factor 6.52; squared modulus 6.53; stability inequality 6.54.
 - Chapter 6: 44→60/92 verified (48 kernel_verified + 12 semantic_reviewed; 32 extracted). Global: 470 verified (345 kernel_verified + 125 semantic_reviewed), extracted 1122. Reinsert: ch6 inserted 32 / skipped 60; derivations 1237. typecheck, lake build (19391 jobs), npm test 38/38 pass.
+
+
+## 104. Chapter 6 Lean batch 5: 2-D finite-volume / CTU schemes (17 equations)
+
+- Added fixtures for 6.55–6.66 and unnumbered eq064/eq075/eq078 (combined 470→487; progressive 382→399). Results: 10 kernel_verified and 7 semantic_reviewed.
+- Formalization: general linear stencil 6.55 (Finset.Icc sum), grid Peclet inequality 6.56, 2-D finite-volume budget 6.57, discrete continuity 6.58, streamfunction velocity relations 6.59/6.60, 2-D advection PDE 6.61, signed upwind fluxes 6.62a/b (piecewise implications), CTU fluxes 6.63a/b and cross term 6.64, directional Courant numbers 6.65, four-point weighted CTU update 6.66, the uniform-tracer test eq064, plus the continuation fragments eq075/eq078 as named expression equalities.
+- Chapter 6: 60→77/92 verified (58 kernel_verified + 19 semantic_reviewed; 15 extracted). Global: 487 verified (355 kernel_verified + 132 semantic_reviewed), extracted 1105. Reinsert: ch6 inserted 15 / skipped 77; derivations 1237. typecheck, lake build (19425 jobs), npm test 38/38 pass.

@@ -71714,6 +71714,2609 @@
         "fidelityGaps": []
       },
       "equationNumber": "6.54"
+    },
+    {
+      "title": "General linear high-order advection stencil",
+      "summary": "Under the assumed explicit, linear, finite-stencil update and offset-only coefficients, the update is a linear combination of the p+q+1 values at time level n, which yields equation (6.55).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "explicit_linear_finite_stencil_6_55",
+          "statement": "The numerical update is explicit and linear and uses a stencil containing p grid points upstream and q downstream of i, totaling p+q+1 points.",
+          "explanation": "Explicitness restricts the right-hand side to time level n, linearity makes it a weighted sum, and the stencil assumption fixes the participating grid points.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.55",
+          "equations": []
+        },
+        {
+          "key": "constant_offset_coefficients_6_55",
+          "statement": "The coefficient associated with each stencil offset is independent of the grid index i and depends only on that offset.",
+          "explanation": "The displayed general form writes the weights as a_{-p},...,a_q without an i-dependence, i.e. as constant offset coefficients.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.55",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Under the assumed explicit, linear, finite-stencil update and offset-only coefficients, the update is a linear combination of the p+q+1 values at time level n, which yields equation (6.55).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_i^{n+1} = \\mathcal{F}(\\tilde{c}_{i-p}^{n},\\ldots,\\tilde{c}_{i-1}^{n},\\tilde{c}_{i}^{n},\\tilde{c}_{i+1}^{n},\\ldots,\\tilde{c}_{i+q}^{n})",
+            "resultExpression": "\\tilde{c}_i^{n+1} = \\sum_{m=-p}^{q} a_m \\tilde{c}_{i+m}^{n}",
+            "operation": "Replace the explicit linear update by its weighted sum over the assumed stencil.",
+            "explanation": "Linearity gives a linear functional of the stencil values, and explicitness keeps every value at level n.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_linear_finite_stencil_6_55",
+              "constant_offset_coefficients_6_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_i^{n+1} = \\sum_{m=-p}^{q} a_m \\tilde{c}_{i+m}^{n}",
+            "resultExpression": "\\tilde{c}_i^{n+1} = a_{-p}\\tilde{c}_{i-p}^{n} + \\cdots + a_{-1}\\tilde{c}_{i-1}^{n} + a_0\\tilde{c}_{i}^{n} + a_1\\tilde{c}_{i+1}^{n} + \\cdots + a_q\\tilde{c}_{i+q}^{n}",
+            "operation": "Expand the finite sum in increasing stencil-offset order.",
+            "explanation": "This is the displayed general form spanning indices i-p through i+q.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_linear_finite_stencil_6_55",
+              "constant_offset_coefficients_6_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The stencil sum is restricted to k in Finset.Icc (-p) q; the ellipses are rendered as this finite sum."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "general_linear_stencil_6_55",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq55 (c : ℕ → ℤ → ℝ) (a : ℤ → ℝ) (p q : ℤ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ,\n    c (n + 1) i = Finset.sum (Finset.Icc (-p) q) (fun k : ℤ => a k * c n (i + k))",
+        "declarationCode": "theorem general_linear_stencil_6_55 (c : ℕ → ℤ → ℝ) (a : ℤ → ℝ) (p q : ℤ) :\n    gfd06_eq55 c a p q ↔\n      ∀ n : ℕ, ∀ i : ℤ,\n        c (n + 1) i = Finset.sum (Finset.Icc (-p) q) (fun k : ℤ => a k * c n (i + k)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "a",
+          "p",
+          "q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "general_linear_stencil_6_55",
+            "description": "General linear high-order advection stencil"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.55"
+    },
+    {
+      "title": "Grid Peclet inequality",
+      "summary": "The forward-neighbor coefficient in scheme (6.51) must be nonnegative for monotonicity, giving C <= C^2 + 2D; dividing by D and substituting the Courant and diffusion-number definitions gives Pe_{Delta x} <= u^2 Delta t/A + 2.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.56",
+        "6.55",
+        "6.51"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "monotone_requires_nonnegative_coefficients_6_56",
+          "statement": "A monotonic update requires every neighbor coefficient to be nonnegative.",
+          "explanation": "This chooses the sign condition on the coefficient of tilde c_{i+1}^n in scheme (6.51).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.56",
+          "equations": [
+            "6.55",
+            "6.51"
+          ]
+        },
+        {
+          "key": "courant_definition_6_56",
+          "statement": "C = u Delta t / Delta x",
+          "explanation": "Needed to identify C/D with u Delta x / A.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.56",
+          "equations": [
+            "6.55",
+            "6.51"
+          ]
+        },
+        {
+          "key": "diffusion_number_definition_6_56",
+          "statement": "D = A Delta t / (Delta x)^2, where A is the horizontal diffusivity.",
+          "explanation": "Needed to evaluate C/D and C^2/D in terms of the grid Peclet number and u^2 Delta t/A.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.56",
+          "equations": [
+            "6.55",
+            "6.51"
+          ]
+        },
+        {
+          "key": "positive_D_6_56",
+          "statement": "A > 0, Delta t > 0, and Delta x > 0, hence D > 0.",
+          "explanation": "Allows division of C <= C^2 + 2D by D and makes the diffusivity ratio well defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.56",
+          "equations": [
+            "6.55",
+            "6.51"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The forward-neighbor coefficient in scheme (6.51) must be nonnegative for monotonicity, giving C <= C^2 + 2D; dividing by D and substituting the Courant and diffusion-number definitions gives Pe_{Delta x} <= u^2 Delta t/A + 2.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c_i^{n+1}=\\tilde c_i^n-B\\tilde c_i^n-\\frac{C}{2}(\\tilde c_{i+1}^n-\\tilde c_{i-1}^n)+\\left(D+\\frac{C^2}{2}\\right)(\\tilde c_{i+1}^n-2\\tilde c_i^n+\\tilde c_{i-1}^n)",
+            "resultExpression": "a_{+1}=D+\\frac{C^2-C}{2}",
+            "operation": "Collect the coefficient of \\tilde c_{i+1}^n.",
+            "explanation": "The forward-neighbor coefficient receives -C/2 from the centered term and D+C^2/2 from the second difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.55",
+              "6.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D+\\frac{C^2-C}{2}\\geq 0",
+            "resultExpression": "C\\leq C^2+2D",
+            "operation": "Impose nonnegative coefficient and multiply by 2.",
+            "explanation": "This is the positivity condition required by the monotonicity criterion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "monotone_requires_nonnegative_coefficients_6_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.55",
+              "6.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C\\leq C^2+2D",
+            "resultExpression": "\\frac{C}{D}\\leq\\frac{C^2}{D}+2",
+            "operation": "Divide by D > 0.",
+            "explanation": "Prepares the grid Peclet form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_D_6_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.55",
+              "6.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{C}{D}\\leq\\frac{C^2}{D}+2",
+            "resultExpression": "\\frac{u\\,\\Delta x}{A}\\leq\\frac{u^2\\,\\Delta t}{A}+2",
+            "operation": "Substitute C = u Delta t / Delta x and D = A Delta t /(Delta x)^2.",
+            "explanation": "The factors Delta t and one power of Delta x cancel in C/D and C^2/D.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "courant_definition_6_56",
+              "diffusion_number_definition_6_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.55",
+              "6.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{u\\,\\Delta x}{A}\\leq\\frac{u^2\\,\\Delta t}{A}+2",
+            "resultExpression": "Pe_{\\Delta x}=\\frac{u\\,\\Delta x}{A}=\\frac{C}{D}\\leq\\frac{u^2\\,\\Delta t}{A}+2",
+            "operation": "Identify the grid Peclet number and combine the equalities with the inequality.",
+            "explanation": "This gives the stated equation (6.56).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.55",
+              "6.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt states C <= C^2 + 2D directly but does not quote the separate definitions C = u Delta t/Delta x and D = A Delta t/(Delta x)^2; they are therefore recorded as implicit discretization definitions.",
+          "The bound is a necessary monotonicity condition, not a stability condition, as the source explicitly notes."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "grid_peclet_inequality_6_56",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq56 (Pe u dx A C D dt : ℝ) : Prop :=\n  Pe = u * dx / A ∧ Pe = C / D ∧ Pe ≤ u ^ 2 * dt / A + 2",
+        "declarationCode": "theorem grid_peclet_inequality_6_56 (Pe u dx A C D dt : ℝ) :\n    gfd06_eq56 Pe u dx A C D dt ↔\n      Pe = u * dx / A ∧ Pe = C / D ∧ Pe ≤ u ^ 2 * dt / A + 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pe",
+          "u",
+          "dx",
+          "A",
+          "C",
+          "D",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "grid_peclet_inequality_6_56",
+            "description": "Grid Peclet inequality"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.56"
+    },
+    {
+      "title": "Two-dimensional finite-volume update",
+      "summary": "Rearranging the 1D finite-volume update (6.31) and applying the same conservative balance to a 2D cell, with x- and y-normal face fluxes weighted by their face lengths and divided by the cell area, gives Eq. (6.57).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.57",
+        "6.31"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "two_dimensional_finite_volume_cell_6_57",
+          "statement": "The 1D finite-volume balance extends to a 2D Cartesian cell whose interfaces are normal to the x and y directions.",
+          "explanation": "This supplies both the x- and y-directed flux-divergence terms.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.57",
+          "equations": [
+            "6.31"
+          ]
+        },
+        {
+          "key": "normal_face_fluxes_6_57",
+          "statement": "q_x is evaluated on the faces at i +/- 1/2,j and q_y on the faces at i,j +/- 1/2.",
+          "explanation": "These are the normal fluxes located on the cell interfaces in the target equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.57",
+          "equations": [
+            "6.31"
+          ]
+        },
+        {
+          "key": "flux_approximations_uc_vc_6_57",
+          "statement": "tilde{q}_x and tilde{q}_y approximate the actual fluxes u c and v c, respectively.",
+          "explanation": "This identifies the face-flux variables and confirms that the displayed balance retains the x- and y-directed fluxes.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.57",
+          "equations": [
+            "6.31"
+          ]
+        },
+        {
+          "key": "uniform_cell_dimensions_and_time_step_6_57",
+          "statement": "The 2D cell has side lengths Delta x and Delta y, and the update uses time step Delta t.",
+          "explanation": "These are the increments appearing in the finite-volume cell balance and in the target equation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.57",
+          "equations": [
+            "6.31"
+          ]
+        },
+        {
+          "key": "cartesian_face_area_scaling_6_57",
+          "statement": "An x-normal face has length Delta y, a y-normal face has length Delta x, and the cell area is Delta x Delta y.",
+          "explanation": "This converts integrated face fluxes into the denominators Delta x and Delta y after division by cell area.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.57",
+          "equations": [
+            "6.31"
+          ]
+        },
+        {
+          "key": "cell_representative_concentration_6_57",
+          "statement": "tilde c_{i,j}^{n} is the concentration associated with cell (i,j) at time level n.",
+          "explanation": "The discrete time difference in the target represents the change in the cell concentration during one time step.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.57",
+          "equations": [
+            "6.31"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging the 1D finite-volume update (6.31) and applying the same conservative balance to a 2D cell, with x- and y-normal face fluxes weighted by their face lengths and divided by the cell area, gives Eq. (6.57).",
+        "steps": [
+          {
+            "previousExpression": "\\bar c_i^{n+1}=\\bar c_i^n-\\frac{\\Delta t}{\\Delta x}(\\hat q_{i+1/2}-\\hat q_{i-1/2})",
+            "resultExpression": "\\frac{\\bar c_i^{n+1}-\\bar c_i^n}{\\Delta t}+\\frac{\\hat q_{i+1/2}-\\hat q_{i-1/2}}{\\Delta x}=0",
+            "operation": "Subtract bar{c}_i^n, divide by Delta t, and move the flux difference to the left-hand side.",
+            "explanation": "Puts Eq. (6.31) into per-time-step conservation form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\bar c_i^{n+1}-\\bar c_i^n}{\\Delta t}+\\frac{\\hat q_{i+1/2}-\\hat q_{i-1/2}}{\\Delta x}=0",
+            "resultExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^n}{\\Delta t}+\\frac{(\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j})\\Delta y+(\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2})\\Delta x}{\\Delta x\\,\\Delta y}=0",
+            "operation": "Apply the finite-volume balance to a 2D cell, multiplying x-normal face fluxes by Delta y and y-normal face fluxes by Delta x, then dividing by cell area Delta x Delta y.",
+            "explanation": "The 2D extension contributes one flux difference in each coordinate direction, using the corresponding face lengths.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "two_dimensional_finite_volume_cell_6_57",
+              "normal_face_fluxes_6_57",
+              "uniform_cell_dimensions_and_time_step_6_57",
+              "cartesian_face_area_scaling_6_57",
+              "cell_representative_concentration_6_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^n}{\\Delta t}+\\frac{(\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j})\\Delta y+(\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2})\\Delta x}{\\Delta x\\,\\Delta y}=0",
+            "resultExpression": "\\frac {\\tilde {c} _ {i , j} ^ {n + 1} - \\tilde {c} _ {i , j} ^ {n}}{\\Delta t} + \\frac {\\tilde {q} _ {x , i + 1 / 2 , j} - \\tilde {q} _ {x , i - 1 / 2 , j}}{\\Delta x} + \\frac {\\tilde {q} _ {y , i , j + 1 / 2} - \\tilde {q} _ {y , i , j - 1 / 2}}{\\Delta y} = 0",
+            "operation": "Cancel Delta y from the x-flux term and Delta x from the y-flux term, using the stated approximation of the actual fluxes by tilde{q}_x and tilde{q}_y.",
+            "explanation": "This yields exactly Eq. (6.57).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cartesian_face_area_scaling_6_57",
+              "flux_approximations_uc_vc_6_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The paragraph does not explicitly display the face-length weighting or cell-area division used in the 2D finite-volume extension; those standard cell-balance operations are reconstructed here.",
+          "The paragraph identifies tilde{q}_x and tilde{q}_y only as flux approximations and does not state their interpolation formulas, which do not affect the conservative form of Eq. (6.57)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_dimensional_finite_volume_6_57",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq57 (c : ℕ → ℤ → ℤ → ℝ) (qx qy : ℕ → ℤ → ℤ → ℝ)\n    (dt dx dy : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    (c (n + 1) i j - c n i j) / dt\n      + (qx n (i + 1) j - qx n i j) / dx\n      + (qy n i (j + 1) - qy n i j) / dy = 0",
+        "declarationCode": "theorem two_dimensional_finite_volume_6_57 (c : ℕ → ℤ → ℤ → ℝ) (qx qy : ℕ → ℤ → ℤ → ℝ)\n    (dt dx dy : ℝ) :\n    gfd06_eq57 c qx qy dt dx dy ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        (c (n + 1) i j - c n i j) / dt\n          + (qx n (i + 1) j - qx n i j) / dx\n          + (qy n i (j + 1) - qy n i j) / dy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qx",
+          "qy",
+          "dt",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_dimensional_finite_volume_6_57",
+            "description": "Two-dimensional finite-volume update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.57"
+    },
+    {
+      "title": "Discrete incompressibility condition",
+      "summary": "Requiring the finite-volume concentration update (6.57) to preserve a uniform nonzero concentration C yields C times the discrete face-velocity divergence equal to zero; cancelling C gives (6.58), the face-difference discretization of the two-dimensional continuity equation cited from (4.21d).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.58",
+        "6.57",
+        "4.21d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "preservation_of_constant_concentration_6_58",
+          "statement": "A spatially uniform discrete concentration field with value C is required to remain C at the next time step.",
+          "explanation": "This requirement makes the time-difference term in the finite-volume concentration update vanish and thereby constrains the velocity field.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.58",
+          "equations": [
+            "6.57",
+            "4.21d"
+          ]
+        },
+        {
+          "key": "uniform_field_face_fluxes_6_58",
+          "statement": "When the discrete concentration is uniformly C, the advective face fluxes are q_x(i+1/2,j)=C*u_tilde(i+1/2,j), q_x(i-1/2,j)=C*u_tilde(i-1/2,j), and analogously q_y=C*v_tilde in the y direction.",
+          "explanation": "This turns the face-flux divergence in the finite-volume update into the face-velocity divergence multiplied by C.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.58",
+          "equations": [
+            "6.57",
+            "4.21d"
+          ]
+        },
+        {
+          "key": "nonzero_constant_concentration_6_58",
+          "statement": "The constant concentration satisfies C != 0.",
+          "explanation": "Nonzero C is required to divide C*div_h(u,v)=0 by C and obtain the stated divergence condition.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.58",
+          "equations": [
+            "6.57",
+            "4.21d"
+          ]
+        },
+        {
+          "key": "two_dimensional_horizontal_balance_6_58",
+          "statement": "The continuity constraint used here is the two-dimensional form ∂u/∂x + ∂v/∂y = 0, omitting the vertical contribution.",
+          "explanation": "This identifies the continuum equation being discretized and matches the absence of w in (6.58).",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.58",
+          "equations": [
+            "6.57",
+            "4.21d"
+          ]
+        },
+        {
+          "key": "face_difference_discretization_6_58",
+          "statement": "The horizontal velocity divergence is discretized by the conservative face differences (u_tilde(i+1/2,j)-u_tilde(i-1/2,j))/Delta x + (v_tilde(i,j+1/2)-v_tilde(i,j-1/2))/Delta y.",
+          "explanation": "This is the discrete operator displayed in (6.58).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.58",
+          "equations": [
+            "6.57",
+            "4.21d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Requiring the finite-volume concentration update (6.57) to preserve a uniform nonzero concentration C yields C times the discrete face-velocity divergence equal to zero; cancelling C gives (6.58), the face-difference discretization of the two-dimensional continuity equation cited from (4.21d).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^{n}}{\\Delta t}+\\frac{\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}}{\\Delta x}+\\frac{\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}}{\\Delta y}=0",
+            "resultExpression": "\\frac{\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}}{\\Delta x}+\\frac{\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}}{\\Delta y}=0",
+            "operation": "Set the concentration at both time levels equal to the same constant C, so the time-difference term vanishes.",
+            "explanation": "A uniform concentration that remains unchanged has zero time tendency in the finite-volume update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "preservation_of_constant_concentration_6_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}}{\\Delta x}+\\frac{\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}}{\\Delta y}=0",
+            "resultExpression": "C\\left(\\frac{\\tilde u_{i+1/2,j}-\\tilde u_{i-1/2,j}}{\\Delta x}+\\frac{\\tilde v_{i,j+1/2}-\\tilde v_{i,j-1/2}}{\\Delta y}\\right)=0",
+            "operation": "Substitute the uniform-field face fluxes q_x=C*u_tilde and q_y=C*v_tilde.",
+            "explanation": "For a spatially uniform concentration, every advective face flux is the face velocity multiplied by C.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_field_face_fluxes_6_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C\\left(\\frac{\\tilde u_{i+1/2,j}-\\tilde u_{i-1/2,j}}{\\Delta x}+\\frac{\\tilde v_{i,j+1/2}-\\tilde v_{i,j-1/2}}{\\Delta y}\\right)=0",
+            "resultExpression": "\\frac{\\tilde u_{i+1/2,j}-\\tilde u_{i-1/2,j}}{\\Delta x}+\\frac{\\tilde v_{i,j+1/2}-\\tilde v_{i,j-1/2}}{\\Delta y}=0",
+            "operation": "Divide by nonzero C.",
+            "explanation": "Cancellation of C leaves the stated discrete non-divergence condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_constant_concentration_6_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}=0",
+            "resultExpression": "\\frac{\\tilde u_{i+1/2,j}-\\tilde u_{i-1/2,j}}{\\Delta x}+\\frac{\\tilde v_{i,j+1/2}-\\tilde v_{i,j-1/2}}{\\Delta y}=0",
+            "operation": "Apply the face-difference discretization to the two-dimensional horizontal divergence.",
+            "explanation": "This shows that (6.58) is the staggered-grid discretization of the continuity equation identified in the source text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "two_dimensional_horizontal_balance_6_58",
+              "face_difference_discretization_6_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text does not specify the time level at which the face velocities in (6.58) are evaluated.",
+          "Equation (4.21d) contains the three-dimensional divergence including ∂w/∂z; the supplied snippet asserts the two-dimensional form without showing the elimination or neglect of the vertical term."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_continuity_6_58",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq58 (u v : ℤ → ℤ → ℝ) (dx dy : ℝ) : Prop :=\n  ∀ i j : ℤ,\n    (u (i + 1) j - u i j) / dx + (v i (j + 1) - v i j) / dy = 0",
+        "declarationCode": "theorem discrete_continuity_6_58 (u v : ℤ → ℤ → ℝ) (dx dy : ℝ) :\n    gfd06_eq58 u v dx dy ↔\n      ∀ i j : ℤ, (u (i + 1) j - u i j) / dx + (v i (j + 1) - v i j) / dy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_continuity_6_58",
+            "description": "Discrete incompressibility condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.58"
+    },
+    {
+      "title": "Streamfunction representation of u",
+      "summary": "Equation (6.59) is not derived algebraically from an earlier numbered equation; it is the centered finite-difference definition of the staggered velocity component generated by the textbook's assumed discretized streamfunction ψ.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.59"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "discrete_streamfunction_invoked_6_59",
+          "statement": "A discretized streamfunction ψ on the staggered grid is introduced to generate the discrete velocity distribution.",
+          "explanation": "The target is introduced as part of a discrete streamfunction representation rather than obtained algebraically from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.59",
+          "equations": []
+        },
+        {
+          "key": "centered_streamfunction_difference_6_59",
+          "statement": "The streamfunction-to-velocity map uses the sign convention u = -∂ψ/∂y, approximated by a centered y-difference with spacing Δy at the staggered u-point.",
+          "explanation": "This implicit discretization supplies the negative sign, the two half-level ψ values, and division by Δy in (6.59).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.59",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.59) is not derived algebraically from an earlier numbered equation; it is the centered finite-difference definition of the staggered velocity component generated by the textbook's assumed discretized streamfunction ψ.",
+        "steps": [
+          {
+            "previousExpression": "u at the staggered point represented via -∂ψ/∂y using discrete ψ values at j±1/2",
+            "resultExpression": "ũ_{i-1/2,j} = -(ψ_{i-1/2,j+1/2} - ψ_{i-1/2,j-1/2})/Δy",
+            "operation": "Replace the y derivative by a centered two-point difference of ψ with grid spacing Δy and retain the negative streamfunction sign.",
+            "explanation": "This directly produces the sign, indices, and denominator displayed in (6.59).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "discrete_streamfunction_invoked_6_59",
+              "centered_streamfunction_difference_6_59"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No earlier numbered equation directly derives (6.59); (6.58) is the discrete nondivergence constraint that the combined construction with (6.60) is stated to satisfy, not an algebraic parent of (6.59).",
+          "The continuum streamfunction convention and centered-difference stencil are implicit in the presentation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_u_6_59",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq59 (u : ℤ → ℤ → ℝ) (psi : ℤ → ℤ → ℝ) (dy : ℝ) : Prop :=\n  ∀ i j : ℤ, u i j = -(psi i (j + 1) - psi i j) / dy",
+        "declarationCode": "theorem streamfunction_u_6_59 (u : ℤ → ℤ → ℝ) (psi : ℤ → ℤ → ℝ) (dy : ℝ) :\n    gfd06_eq59 u psi dy ↔\n      ∀ i j : ℤ, u i j = -(psi i (j + 1) - psi i j) / dy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "psi",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_u_6_59",
+            "description": "Streamfunction representation of u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.59"
+    },
+    {
+      "title": "Streamfunction representation of v",
+      "summary": "Equation (6.60) is introduced directly as the discrete streamfunction definition of the staggered y-velocity; it is not derived from earlier equations, and the text only verifies afterward that the constructed velocity field satisfies (6.58).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.60"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "discrete_streamfunction_ansatz_6_60",
+          "statement": "A discrete streamfunction ψ is introduced on the staggered grid, and the discrete velocity components are defined from centered differences of ψ; the y-component is defined by equation (6.60).",
+          "explanation": "The target equation is the definition of the staggered ṽ component under the discrete streamfunction construction, not a consequence derived from an earlier numbered equation. Continuity (6.58) is checked afterward for any streamfunction values.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.60",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.60) is introduced directly as the discrete streamfunction definition of the staggered y-velocity; it is not derived from earlier equations, and the text only verifies afterward that the constructed velocity field satisfies (6.58).",
+        "steps": [
+          {
+            "previousExpression": "ψ_{i+1/2,j-1/2}, ψ_{i-1/2,j-1/2}, Δx",
+            "resultExpression": "\\tilde{v}_{i,j-1/2} = (ψ_{i+1/2,j-1/2} - ψ_{i-1/2,j-1/2}) / Δx",
+            "operation": "Define the staggered v-component as the centered x-difference of the discrete streamfunction divided by Δx.",
+            "explanation": "This is a definitional construction used to generate a discrete velocity distribution; the text states it as equation (6.60).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "discrete_streamfunction_ansatz_6_60"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No derivation is provided in the source because (6.60) is introduced as a definition; that the resulting velocities satisfy (6.58) is asserted separately and not used to derive (6.60)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_v_6_60",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq60 (v : ℤ → ℤ → ℝ) (psi : ℤ → ℤ → ℝ) (dx : ℝ) : Prop :=\n  ∀ i j : ℤ, v i j = (psi (i + 1) j - psi i j) / dx",
+        "declarationCode": "theorem streamfunction_v_6_60 (v : ℤ → ℤ → ℝ) (psi : ℤ → ℤ → ℝ) (dx : ℝ) :\n    gfd06_eq60 v psi dx ↔ ∀ i j : ℤ, v i j = (psi (i + 1) j - psi i j) / dx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "psi",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_v_6_60",
+            "description": "Streamfunction representation of v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.60"
+    },
+    {
+      "title": "Two-dimensional advection equation",
+      "summary": "Applying zero net source/sink and zero vertical diffusive-flux divergence to equation 6.7 yields c_t + u c_x + v c_y = 0, which is equation 6.61.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.61",
+        "6.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "net_source_sink_zero_6_61",
+          "statement": "S - K c = 0",
+          "explanation": "Removes the source-minus-decay term appearing on the right-hand side of equation 6.7.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.61",
+          "equations": [
+            "6.7"
+          ]
+        },
+        {
+          "key": "vertical_diffusive_flux_divergence_zero_6_61",
+          "statement": "\\frac{\\partial}{\\partial z}\\left(\\kappa \\frac{\\partial c}{\\partial z}\\right) = 0",
+          "explanation": "Removes the vertical diffusion contribution present in equation 6.7, leaving only horizontal advection.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.61",
+          "equations": [
+            "6.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying zero net source/sink and zero vertical diffusive-flux divergence to equation 6.7 yields c_t + u c_x + v c_y = 0, which is equation 6.61.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} = \\frac{\\partial}{\\partial z}\\left(\\kappa \\frac{\\partial c}{\\partial z}\\right) + S - K c",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} = \\frac{\\partial}{\\partial z}\\left(\\kappa \\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "Set the net source/sink term to zero.",
+            "explanation": "The tracer has no net local production or decay.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "net_source_sink_zero_6_61"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} = \\frac{\\partial}{\\partial z}\\left(\\kappa \\frac{\\partial c}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} = 0",
+            "operation": "Set the vertical diffusive-flux divergence to zero.",
+            "explanation": "This eliminates the remaining right-hand side and gives the two-dimensional pure-advection equation 6.61.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_diffusive_flux_divergence_zero_6_61"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text calls 6.61 the continuous equation but does not explicitly cite 6.7 or state the vanishing source and vertical-diffusion conditions; the link is based on their matching two-dimensional advective forms and elimination of 6.7's right-hand-side terms."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_dimensional_advection_6_61",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq61 (c : ℝ → ℝ → ℝ → ℝ) (u v : ℝ) : Prop :=\n  ∀ x y t : ℝ,\n    deriv (fun s : ℝ => c x y s) t\n      + u * deriv (fun x' : ℝ => c x' y t) x\n      + v * deriv (fun y' : ℝ => c x y' t) y = 0",
+        "declarationCode": "theorem two_dimensional_advection_6_61 (c : ℝ → ℝ → ℝ → ℝ) (u v : ℝ) :\n    gfd06_eq61 c u v ↔\n      ∀ x y t : ℝ,\n        deriv (fun s : ℝ => c x y s) t\n          + u * deriv (fun x' : ℝ => c x' y t) x\n          + v * deriv (fun y' : ℝ => c x y' t) y = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_dimensional_advection_6_61",
+            "description": "Two-dimensional advection equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.61"
+    },
+    {
+      "title": "Upwind x-interface flux",
+      "summary": "Starting from the 2D advection conservation form and the face-flux definition q = u c at the face, applying the one-dimensional upwind approximation and selecting the upstream cell according to the sign of utilde_{i-1/2,j} gives the piecewise formula in (6.62a).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.62a",
+        "6.61",
+        "6.57",
+        "6.12",
+        "6.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "upwind_cell_selection_6_62a",
+          "statement": "At the x-face (i-1/2,j), use the left cell i-1 when utilde_{i-1/2,j} > 0 and the right cell i otherwise; at zero velocity either choice gives zero flux.",
+          "explanation": "The term upwind specifies taking the tracer from the cell upstream of the face, but the sign split is not written separately before the piecewise target formula.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.62a",
+          "equations": [
+            "6.61",
+            "6.57",
+            "6.12",
+            "6.32"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the 2D advection conservation form and the face-flux definition q = u c at the face, applying the one-dimensional upwind approximation and selecting the upstream cell according to the sign of utilde_{i-1/2,j} gives the piecewise formula in (6.62a).",
+        "steps": [
+          {
+            "previousExpression": "c_t + u c_x + v c_y = 0 with the finite-volume update in (6.57)",
+            "resultExpression": "ctilde_{i,j}^{n+1} = ctilde_{i,j}^n - (Delta t/Delta x)(qtilde_{x,i+1/2,j} - qtilde_{x,i-1/2,j}) - (Delta t/Delta y)(qtilde_{y,i,j+1/2} - qtilde_{y,i,j-1/2})",
+            "operation": "Use the 2D finite-volume conservation update to identify qtilde_{x,i-1/2,j} as the x-face flux to be approximated.",
+            "explanation": "Equation (6.57) is the discrete advection update obtained from (6.61).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.57",
+              "6.12",
+              "6.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q_x = u c at the face, by (6.12)",
+            "resultExpression": "qtilde_{x,i-1/2,j} = utilde_{i-1/2,j} c_face^n",
+            "operation": "Evaluate the face flux as normal face velocity times the face tracer value at time level n.",
+            "explanation": "The x-flux at face i-1/2,j uses the prescribed normal velocity utilde_{i-1/2,j} and a single upstream tracer value in the first-order upwind approximation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.57",
+              "6.12",
+              "6.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "utilde_{i-1/2,j} > 0",
+            "resultExpression": "qtilde_{x,i-1/2,j} = utilde_{i-1/2,j} ctilde_{i-1,j}^n",
+            "operation": "For positive face velocity, set the face concentration to the upstream left cell ctilde_{i-1,j}^n.",
+            "explanation": "Positive x-velocity carries tracer from cell i-1 toward the face, matching the positive-velocity upwind flux approximation in (6.32).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upwind_cell_selection_6_62a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.57",
+              "6.12",
+              "6.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "utilde_{i-1/2,j} <= 0",
+            "resultExpression": "qtilde_{x,i-1/2,j} = utilde_{i-1/2,j} ctilde_{i,j}^n",
+            "operation": "For nonpositive face velocity, set the face concentration to the upstream right cell ctilde_{i,j}^n.",
+            "explanation": "Nonpositive x-velocity carries tracer from cell i toward the face; when utilde is zero both branch values vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upwind_cell_selection_6_62a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.57",
+              "6.12",
+              "6.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "the two sign-dependent face-flux expressions",
+            "resultExpression": "qtilde_{x,i-1/2,j} = utilde_{i-1/2,j} ctilde_{i-1,j}^n if utilde_{i-1/2,j} > 0, and utilde_{i-1/2,j} ctilde_{i,j}^n otherwise",
+            "operation": "Combine the positive- and nonpositive-velocity branches into one piecewise definition.",
+            "explanation": "This is exactly the piecewise expression displayed as (6.62a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upwind_cell_selection_6_62a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.57",
+              "6.12",
+              "6.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding excerpt does not display the immediately preceding derivation lines; the identification of (6.61), (6.57), (6.12), and (6.32) as the direct premises relies on the candidate equations and the explicit statement that 1D upwind schemes are being generalized to 2D.",
+          "The piecewise if/otherwise is encoded as two implications for the sign of u."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "upwind_x_flux_6_62a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq62a (c : ℕ → ℤ → ℤ → ℝ) (qx : ℕ → ℤ → ℤ → ℝ) (u : ℤ → ℤ → ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    (0 < u i j → qx n i j = u i j * c n (i - 1) j) ∧\n      (¬ 0 < u i j → qx n i j = u i j * c n i j)",
+        "declarationCode": "theorem upwind_x_flux_6_62a (c : ℕ → ℤ → ℤ → ℝ) (qx : ℕ → ℤ → ℤ → ℝ) (u : ℤ → ℤ → ℝ) :\n    gfd06_eq62a c qx u ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        (0 < u i j → qx n i j = u i j * c n (i - 1) j) ∧\n          (¬ 0 < u i j → qx n i j = u i j * c n i j) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qx",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_x_flux_6_62a",
+            "description": "Upwind x-interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.62a"
+    },
+    {
+      "title": "Upwind y-interface flux",
+      "summary": "Permuting x with y, u with v, and i with j in the x-interface upwind rule 6.62a under the stated 2D upwind prescription yields the y-interface flux in 6.62b.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.62b",
+        "6.62a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "upwind_generalized_to_2d_6_62b",
+          "statement": "The upwind flux prescription used in the x direction is also applied in the y direction.",
+          "explanation": "This permits transferring the x-interface upwind rule to a y interface.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.62b",
+          "equations": [
+            "6.62a"
+          ]
+        },
+        {
+          "key": "xy_coordinate_permutation_6_62b",
+          "statement": "Swap x with y, i with j, and u with v in the x-interface upwind rule to obtain the y-interface rule.",
+          "explanation": "Equation 6.62b is the y-direction counterpart of equation 6.62a.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.62b",
+          "equations": [
+            "6.62a"
+          ]
+        },
+        {
+          "key": "normal_velocity_sign_upstream_6_62b",
+          "statement": "At interface j-1/2, select cell j-1 when vtilde_{i,j-1/2}>0 and cell j otherwise.",
+          "explanation": "This is the y-direction application of the upwind sign-selection logic displayed in 6.62a.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.62b",
+          "equations": [
+            "6.62a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Permuting x with y, u with v, and i with j in the x-interface upwind rule 6.62a under the stated 2D upwind prescription yields the y-interface flux in 6.62b.",
+        "steps": [
+          {
+            "previousExpression": "qtilde_{x,i-1/2,j} = utilde_{i-1/2,j} ctilde_{i-1,j}^n if utilde_{i-1/2,j}>0, and utilde_{i-1/2,j} ctilde_{i,j}^n otherwise",
+            "resultExpression": "qtilde_{y,i,j-1/2} = vtilde_{i,j-1/2} ctilde_{i,j-1}^n if vtilde_{i,j-1/2}>0, and vtilde_{i,j-1/2} ctilde_{i,j}^n otherwise",
+            "operation": "Permute coordinates and indices (x->y, i->j, u->v) and retain the upstream sign test.",
+            "explanation": "Constructs the normal y-direction upwind flux from the normal x-direction flux.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upwind_generalized_to_2d_6_62b",
+              "xy_coordinate_permutation_6_62b",
+              "normal_velocity_sign_upstream_6_62b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text presents the upwind flux as a discretization prescription; it does not display an algebraic derivation of this particular upwind choice from an earlier governing equation.",
+          "The piecewise if/otherwise is encoded as two implications for the sign of v."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "upwind_y_flux_6_62b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq62b (c : ℕ → ℤ → ℤ → ℝ) (qy : ℕ → ℤ → ℤ → ℝ) (v : ℤ → ℤ → ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    (0 < v i j → qy n i j = v i j * c n i (j - 1)) ∧\n      (¬ 0 < v i j → qy n i j = v i j * c n i j)",
+        "declarationCode": "theorem upwind_y_flux_6_62b (c : ℕ → ℤ → ℤ → ℝ) (qy : ℕ → ℤ → ℤ → ℝ) (v : ℤ → ℤ → ℝ) :\n    gfd06_eq62b c qy v ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        (0 < v i j → qy n i j = v i j * c n i (j - 1)) ∧\n          (¬ 0 < v i j → qy n i j = v i j * c n i j) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qy",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_y_flux_6_62b",
+            "description": "Upwind y-interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.62b"
+    },
+    {
+      "title": "CTU x-interface flux",
+      "summary": "The donor-cell west-face flux is corrected for transverse transport along the streamline; a midpoint transverse displacement (C_y/2)\\Delta y and linear interpolation between c_{i-1,j}^n and c_{i-1,j-1}^n yield the weighted flux in 6.63a.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.63a",
+        "6.57",
+        "6.61",
+        "6.62a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "u_positive_west_donor_6_63a",
+          "statement": "\\tilde u > 0, so the west face receives advected cell content from column i-1 rather than column i.",
+          "explanation": "Target 6.63a contains only c values at i-1 and no i values, which is the donor choice for positive x velocity.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "v_positive_south_donor_6_63a",
+          "statement": "\\tilde v > 0, so positive transverse displacement draws concentration from the j-1 side for the west-face flux.",
+          "explanation": "The target uses c_{i-1,j-1} with coefficient C_y/2, corresponding to positive y advection.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "uniform_grid_and_frozen_velocity_6_63a",
+          "statement": "The grid spacings \\Delta x,\\Delta y are uniform and the face-normal and transverse velocities are treated as constant over the cell face and time step.",
+          "explanation": "The target suppresses spatial indices on \\tilde u and uses single factors C_y/2, which requires locally constant velocity and grid spacing.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "courant_y_definition_6_63a",
+          "statement": "C_y = \\tilde v\\,\\Delta t/\\Delta y.",
+          "explanation": "This identifies the dimensionless transverse displacement used in the interpolation coefficient.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "along_flow_flux_averaging_6_63a",
+          "statement": "The face flux must be averaged along the inflowing streamline rather than evaluated only along the fixed grid line.",
+          "explanation": "This is the qualitative rule that motivates replacing the donor-cell point value by a transverse flow-following average.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "midpoint_transverse_shift_6_63a",
+          "statement": "Averaging the transverse coordinate over the flux interval gives an effective displacement \\tilde v\\,\\Delta t/2 = (C_y/2)\\Delta y.",
+          "explanation": "This produces the factor C_y/2 multiplying the difference between the j and j-1 concentrations.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "linear_transverse_interpolation_6_63a",
+          "statement": "On the donor column, c is linearly interpolated across [y_{j-1}, y_j] and terms of order (C_y)^2 or higher curvature are neglected.",
+          "explanation": "The interpolation gives weight 1-C_y/2 to c_{i-1,j} and weight C_y/2 to c_{i-1,j-1}.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "frozen_donor_time_level_6_63a",
+          "statement": "The donor concentrations are evaluated at time level n.",
+          "explanation": "The superscript n in both terms of the target follows the forward donor-cell treatment.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63a",
+          "equations": [
+            "6.57",
+            "6.61",
+            "6.62a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The donor-cell west-face flux is corrected for transverse transport along the streamline; a midpoint transverse displacement (C_y/2)\\Delta y and linear interpolation between c_{i-1,j}^n and c_{i-1,j-1}^n yield the weighted flux in 6.63a.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde q^{(0)}_{x,i-1/2,j} = \\tilde u\\,\\tilde c_{i-1,j}^{\\,n} \\quad (\\tilde u>0)",
+            "resultExpression": "\\tilde c_{\\mathrm{face}}^{\\,n} \\simeq \\tilde c_{i-1}^{\\,n}(y_j-\\tilde v\\,\\Delta t/2)",
+            "operation": "use the positive-wind donor flux and shift the sampled streamline to its time-averaged transverse position",
+            "explanation": "Integrating along the flow over the flux interval gives a mean transverse displacement of v Delta t / 2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_positive_west_donor_6_63a",
+              "v_positive_south_donor_6_63a",
+              "along_flow_flux_averaging_6_63a",
+              "midpoint_transverse_shift_6_63a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.61",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_{i-1}^{\\,n}(y_j-\\tilde v\\,\\Delta t/2)",
+            "resultExpression": "\\left(1-\\frac{\\tilde v\\,\\Delta t}{2\\Delta y}\\right)\\tilde c_{i-1,j}^{\\,n}+\\frac{\\tilde v\\,\\Delta t}{2\\Delta y}\\tilde c_{i-1,j-1}^{\\,n}",
+            "operation": "apply linear interpolation between the two donor-column cell centers in y",
+            "explanation": "The dimensionless shift is C_y/2, giving interpolation weights 1-C_y/2 and C_y/2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_and_frozen_velocity_6_63a",
+              "courant_y_definition_6_63a",
+              "linear_transverse_interpolation_6_63a",
+              "frozen_donor_time_level_6_63a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.61",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde q_{x,i-1/2,j} = \\tilde u\\left[\\left(1-\\frac{C_y}{2}\\right)\\tilde c_{i-1,j}^{\\,n}+\\frac{C_y}{2}\\tilde c_{i-1,j-1}^{\\,n}\\right]",
+            "resultExpression": "\\tilde q_{x,i-1/2,j} = \\left(1-\\frac{C_y}{2}\\right)\\tilde u\\,\\tilde c_{i-1,j}^{\\,n}+\\frac{C_y}{2}\\tilde u\\,\\tilde c_{i-1,j-1}^{\\,n}",
+            "operation": "multiply the interpolated donor concentration by the face velocity and distribute the factor",
+            "explanation": "This reproduces target equation 6.63a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_and_frozen_velocity_6_63a",
+              "u_positive_west_donor_6_63a",
+              "courant_y_definition_6_63a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.61",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly display equation 6.62a or define C_y; their use is reconstructed from the candidate equation list and the visible directional Courant-number context.",
+          "The time-averaged displacement v Delta t / 2 and linear interpolation are not written as intermediate equations in the supplied snippet, so they are recorded as implicit approximations.",
+          "The formula is valid as written for the indicated donor directions; the corresponding sign-reversed expressions for negative u or v are not shown in the supplied context."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ctu_x_flux_6_63a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq63a (c : ℕ → ℤ → ℤ → ℝ) (qx : ℕ → ℤ → ℤ → ℝ) (u Cy : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    qx n i j = (1 - Cy / 2) * u * c n (i - 1) j + Cy / 2 * u * c n (i - 1) (j - 1)",
+        "declarationCode": "theorem ctu_x_flux_6_63a (c : ℕ → ℤ → ℤ → ℝ) (qx : ℕ → ℤ → ℤ → ℝ) (u Cy : ℝ) :\n    gfd06_eq63a c qx u Cy ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        qx n i j = (1 - Cy / 2) * u * c n (i - 1) j + Cy / 2 * u * c n (i - 1) (j - 1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qx",
+          "u",
+          "Cy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ctu_x_flux_6_63a",
+            "description": "CTU x-interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.63a"
+    },
+    {
+      "title": "CTU y-interface flux",
+      "summary": "Interchanging the x and y axes in Eq. (6.63a), together with the corresponding velocity, Courant-number, and grid-index relabeling, yields Eq. (6.63b).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.63b",
+        "6.63a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coordinate_interchange_symmetry_6_63b",
+          "statement": "The two-dimensional Cartesian flux construction is symmetric under x <-> y interchange: q_x maps to q_y, u-tilde to v-tilde, C_y to C_x, and the x-face/grid indices map to the corresponding y-face/grid indices.",
+          "explanation": "This symmetry maps the displayed x-direction flux formula of Eq. (6.63a) to the displayed y-direction flux formula in Eq. (6.63b); it is implicit in the paired x/y flux displays and the stated 2D generalization.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.63b",
+          "equations": [
+            "6.63a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Interchanging the x and y axes in Eq. (6.63a), together with the corresponding velocity, Courant-number, and grid-index relabeling, yields Eq. (6.63b).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde {q} _ {x, i - 1 / 2, j}",
+            "resultExpression": "\\tilde {q} _ {y, i, j - 1 / 2}",
+            "operation": "Apply coordinate interchange x <-> y and relabel the dummy grid indices so the old x-face index becomes the new y-face index.",
+            "explanation": "The x-face flux at (i-1/2,j) is the axis-swapped counterpart of the y-face flux at (i,j-1/2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coordinate_interchange_symmetry_6_63b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.63a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(1-\\frac{C_y}{2}\\right)\\tilde u\\,\\tilde c_{i-1,j}^n + \\frac{C_y}{2}\\tilde u\\,\\tilde c_{i-1,j-1}^n",
+            "resultExpression": "\\left(1-\\frac{C_x}{2}\\right)\\tilde v\\,\\tilde c_{i,j-1}^n + \\frac{C_x}{2}\\tilde v\\,\\tilde c_{i-1,j-1}^n",
+            "operation": "Under the same axis interchange, map \\tilde u to \\tilde v, C_y to C_x, c_{i-1,j} to c_{i,j-1}, and c_{i-1,j-1} to c_{i-1,j-1}.",
+            "explanation": "This produces exactly the right-hand side of Eq. (6.63b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coordinate_interchange_symmetry_6_63b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.63a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source does not literally say 'by x-y symmetry'; the interchange is inferred from the paired x- and y-flux displays and the stated 2D generalization. Eq. (6.63a) itself is a discretization ansatz rather than a consequence of the differential advection equation alone."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ctu_y_flux_6_63b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq63b (c : ℕ → ℤ → ℤ → ℝ) (qy : ℕ → ℤ → ℤ → ℝ) (v Cx : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    qy n i j = (1 - Cx / 2) * v * c n i (j - 1) + Cx / 2 * v * c n (i - 1) (j - 1)",
+        "declarationCode": "theorem ctu_y_flux_6_63b (c : ℕ → ℤ → ℤ → ℝ) (qy : ℕ → ℤ → ℤ → ℝ) (v Cx : ℝ) :\n    gfd06_eq63b c qy v Cx ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        qy n i j = (1 - Cx / 2) * v * c n i (j - 1) + Cx / 2 * v * c n (i - 1) (j - 1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qy",
+          "v",
+          "Cx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ctu_y_flux_6_63b",
+            "description": "CTU y-interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.63b"
+    },
+    {
+      "title": "Expanded corner-transport-upstream update",
+      "summary": "Substituting the interpolated face fluxes 6.63a,b and their index-shifted upper-face counterparts into the flux-divergence update 6.57, then using the Courant-number definitions 6.65, expands to 6.64 with the additional C_x C_y cross term.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.64",
+        "6.57",
+        "6.63a",
+        "6.63b",
+        "6.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_face_velocity_6_64",
+          "statement": "The velocities \\tilde u and \\tilde v are uniform across the relevant neighboring faces, so they factor out of the face-flux differences and yield constant C_x and C_y.",
+          "explanation": "The target factors C_x and C_y out of the differences of concentrations; this requires the same velocity on the paired x-faces and paired y-faces.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.64",
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        },
+        {
+          "key": "shifted_face_flux_formula_6_64",
+          "statement": "The face-flux interpolation in 6.63a,b applies equally after shifting from i-1/2 to i+1/2 in x and from j-1/2 to j+1/2 in y.",
+          "explanation": "Equation 6.57 requires fluxes at both sides of each cell, whereas 6.63a,b are stated at the lower faces; the upper-face fluxes are obtained by the shifted index versions.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.64",
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        },
+        {
+          "key": "uniform_rectangular_grid_6_64",
+          "statement": "The grid spacings Δx and Δy are uniform in the x and y directions.",
+          "explanation": "The factors Δt/Δx and Δt/Δy must be common factors when converting the flux differences to C_x and C_y.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.64",
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the interpolated face fluxes 6.63a,b and their index-shifted upper-face counterparts into the flux-divergence update 6.57, then using the Courant-number definitions 6.65, expands to 6.64 with the additional C_x C_y cross term.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j},\\quad \\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}",
+            "resultExpression": "\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}=\\tilde u\\left[(1-C_y/2)(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n)+\\frac{C_y}{2}(\\tilde c_{i,j-1}^n-\\tilde c_{i-1,j-1}^n)\\right],\\quad \\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}=\\tilde v\\left[(1-C_x/2)(\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n)+\\frac{C_x}{2}(\\tilde c_{i-1,j}^n-\\tilde c_{i-1,j-1}^n)\\right]",
+            "operation": "Apply 6.63a,b at the lower faces and their shifted forms at the upper faces, then subtract",
+            "explanation": "Forms the x- and y-face flux differences required by 6.57.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shifted_face_flux_formula_6_64",
+              "uniform_face_velocity_6_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^{n}}{\\Delta t}+\\frac{\\Delta\\tilde q_x}{\\Delta x}+\\frac{\\Delta\\tilde q_y}{\\Delta y}=0",
+            "resultExpression": "\\tilde c_{i,j}^{n+1}=\\tilde c_{i,j}^{n}-C_x\\left[(1-C_y/2)(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n)+\\frac{C_y}{2}(\\tilde c_{i,j-1}^n-\\tilde c_{i-1,j-1}^n)\\right]-C_y\\left[(1-C_x/2)(\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n)+\\frac{C_x}{2}(\\tilde c_{i-1,j}^n-\\tilde c_{i-1,j-1}^n)\\right]",
+            "operation": "Solve 6.57 for \\tilde c^{n+1} and replace \\tilde u\\Delta t/\\Delta x with C_x and \\tilde v\\Delta t/\\Delta y with C_y",
+            "explanation": "Uses the Courant-number definitions and multiplies the flux differences by Δt/Δx and Δt/Δy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_rectangular_grid_6_64",
+              "uniform_face_velocity_6_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_{i,j}^{n}-C_x\\left[(1-C_y/2)A+\\frac{C_y}{2}B\\right]-C_y\\left[(1-C_x/2)D+\\frac{C_x}{2}E\\right]",
+            "resultExpression": "\\tilde c_{i,j}^{n}-C_x(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n)-C_y(\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n)+\\frac{C_xC_y}{2}\\left[(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n)-(\\tilde c_{i,j-1}^n-\\tilde c_{i-1,j-1}^n)+(\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n)-(\\tilde c_{i-1,j}^n-\\tilde c_{i-1,j-1}^n)\\right]",
+            "operation": "Expand the products containing 1-C_x/2 and 1-C_y/2 and collect the C_x C_y terms",
+            "explanation": "Separates the standard single-direction updates from the cross contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{C_xC_y}{2}\\left[(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n)-(\\tilde c_{i,j-1}^n-\\tilde c_{i-1,j-1}^n)+(\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n)-(\\tilde c_{i-1,j}^n-\\tilde c_{i-1,j-1}^n)\\right]",
+            "resultExpression": "C_xC_y\\left(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n-\\tilde c_{i,j-1}^n+\\tilde c_{i-1,j-1}^n\\right)",
+            "operation": "Cancel equal and opposite terms in the cross bracket",
+            "explanation": "Every listed concentration occurs twice with a common sign after factoring the half, giving the cross term displayed with 6.64.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_{i,j}^{n}-C_x(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n)-C_y(\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n)+C_xC_y(\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n-\\tilde c_{i,j-1}^n+\\tilde c_{i-1,j-1}^n)",
+            "resultExpression": "\\tilde {c} _ {i, j} ^ {n + 1} = \\tilde {c} _ {i, j} ^ {n} - C_x (\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n) - C_y (\\tilde c_{i,j}^n-\\tilde c_{i,j-1}^n) + C_x C_y (\\tilde c_{i,j}^n-\\tilde c_{i-1,j}^n-\\tilde c_{i,j-1}^n+\\tilde c_{i-1,j-1}^n)",
+            "operation": "Assemble the terms into the numbered display 6.64",
+            "explanation": "Matches the first line of 6.64 and its continuation term in surroundingText.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target.raw field contains only the first line of the 6.64 display; the C_x C_y continuation shown immediately afterward in surroundingText is required to complete the equation.",
+          "The upper-face flux values require the index-shifted forms of 6.63a,b, which are used as an implicit discretization translation rather than being separately numbered."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ctu_expanded_update_6_64",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq64 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    c (n + 1) i j = c n i j\n      - Cx * (c n i j - c n (i - 1) j)\n      - Cy * (c n i j - c n i (j - 1))\n      + Cx * Cy * (c n i j - c n (i - 1) j - c n i (j - 1) + c n (i - 1) (j - 1))",
+        "declarationCode": "theorem ctu_expanded_update_6_64 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) :\n    gfd06_eq64 c Cx Cy ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        c (n + 1) i j = c n i j\n          - Cx * (c n i j - c n (i - 1) j)\n          - Cy * (c n i j - c n i (j - 1))\n          + Cx * Cy * (c n i j - c n (i - 1) j - c n i (j - 1) + c n (i - 1) (j - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "Cx",
+          "Cy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ctu_expanded_update_6_64",
+            "description": "Expanded corner-transport-upstream update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.64"
+    },
+    {
+      "title": "Directional Courant numbers",
+      "summary": "Starting from the one-dimensional definition C = u Δt/Δx and applying the stated directional construction with the x and y velocity components and grid increments gives Cx = u Δt/Δx and Cy = v Δt/Δy.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.65",
+        "6.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "directional_courant_numbers_6_65",
+          "statement": "A separate Courant number is formed for each coordinate direction from that direction's velocity component and spatial grid increment.",
+          "explanation": "This allows the one-dimensional definition to be specialized separately to the x and y directions.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.65",
+          "equations": [
+            "6.22"
+          ]
+        },
+        {
+          "key": "cartesian_directional_velocity_and_increment_6_65",
+          "statement": "The x direction uses velocity u and increment Δx, while the y direction uses velocity v and increment Δy.",
+          "explanation": "These are the directional velocity components and grid spacings appearing in the two forms of the Courant number.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.65",
+          "equations": [
+            "6.22"
+          ]
+        },
+        {
+          "key": "nonzero_spatial_increments_6_65",
+          "statement": "Δx ≠ 0 and Δy ≠ 0.",
+          "explanation": "Nonzero spatial increments are required for the quotients defining Cx and Cy to be well-defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.65",
+          "equations": [
+            "6.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the one-dimensional definition C = u Δt/Δx and applying the stated directional construction with the x and y velocity components and grid increments gives Cx = u Δt/Δx and Cy = v Δt/Δy.",
+        "steps": [
+          {
+            "previousExpression": "C = \\frac{u \\Delta t}{\\Delta x}",
+            "resultExpression": "C_x = \\frac{u \\Delta t}{\\Delta x}",
+            "operation": "Identify the Courant number in the x direction with the prior one-dimensional definition using u and Δx.",
+            "explanation": "The x-directed component retains the velocity and grid spacing of the one-dimensional definition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "directional_courant_numbers_6_65",
+              "cartesian_directional_velocity_and_increment_6_65",
+              "nonzero_spatial_increments_6_65"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C_x = \\frac{u \\Delta t}{\\Delta x}",
+            "resultExpression": "C_y = \\frac{v \\Delta t}{\\Delta y}",
+            "operation": "Repeat the directional Courant construction in the y direction, replacing u and Δx by v and Δy.",
+            "explanation": "The text explicitly requires one Courant number for each direction, and the y direction uses the corresponding velocity component v and increment Δy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "directional_courant_numbers_6_65",
+              "cartesian_directional_velocity_and_increment_6_65",
+              "nonzero_spatial_increments_6_65"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "courant_numbers_6_65",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq65 (Cx Cy u v dt dx dy : ℝ) : Prop :=\n  Cx = u * dt / dx ∧ Cy = v * dt / dy",
+        "declarationCode": "theorem courant_numbers_6_65 (Cx Cy u v dt dx dy : ℝ) :\n    gfd06_eq65 Cx Cy u v dt dx dy ↔ Cx = u * dt / dx ∧ Cy = v * dt / dy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Cx",
+          "Cy",
+          "u",
+          "v",
+          "dt",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "courant_numbers_6_65",
+            "description": "Directional Courant numbers"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.65"
+    },
+    {
+      "title": "Four-point weighted CTU update",
+      "summary": "Substituting the crosswind-corrected face fluxes 6.63a,b into the finite-volume balance 6.57 and replacing velocity-step/spacing factors by C_x and C_y from 6.65 yields the four-point weighted form 6.66.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.66",
+        "6.57",
+        "6.63a",
+        "6.63b",
+        "6.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shifted_face_flux_rule_6_66",
+          "statement": "The face-flux formulas in 6.63a,b apply also at the adjacent east and north faces after shifting indices: q_{x,i+1/2,j} uses c_{i,j} and c_{i,j-1}, and q_{y,i,j+1/2} uses c_{i,j} and c_{i-1,j}.",
+          "explanation": "Equation 6.57 contains the east and north fluxes, while 6.63a,b explicitly display only the west and south faces; the adjacent-face expressions are obtained by the same grid stencil shifted by one index.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.66",
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        },
+        {
+          "key": "uniform_face_velocity_6_66",
+          "statement": "The x-face velocity has one value u (identified with the displayed tilde u) and the y-face velocity has one value v (identified with the displayed tilde v) on the two opposite faces contributing to the local stencil.",
+          "explanation": "This permits factoring the velocity out of each pair of face fluxes and using single Courant numbers C_x and C_y as defined in 6.65.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.66",
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        },
+        {
+          "key": "uniform_grid_and_time_6_66",
+          "statement": "Delta x, Delta y and Delta t are common over the local four-cell stencil.",
+          "explanation": "Needed to pull Delta t/Delta x and Delta t/Delta y outside the flux differences and to use the unindexed definitions of C_x and C_y.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.66",
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the crosswind-corrected face fluxes 6.63a,b into the finite-volume balance 6.57 and replacing velocity-step/spacing factors by C_x and C_y from 6.65 yields the four-point weighted form 6.66.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^{n}}{\\Delta t}+\\frac{\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}}{\\Delta x}+\\frac{\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}}{\\Delta y}=0",
+            "resultExpression": "\\tilde c_{i,j}^{n+1}=\\tilde c_{i,j}^{n}-\\frac{\\Delta t}{\\Delta x}\\left(\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}\\right)-\\frac{\\Delta t}{\\Delta y}\\left(\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}\\right)",
+            "operation": "multiply the finite-volume equation by Delta t and isolate c_ij^{n+1}",
+            "explanation": "Equation 6.57 is the conservative update in flux-difference form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_and_time_6_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\Delta t}{\\Delta x}\\left(\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}\\right)",
+            "resultExpression": "C_x\\left[(1-C_y/2)\\left(\\tilde c_{i,j}^{n}-\\tilde c_{i-1,j}^{n}\\right)+(C_y/2)\\left(\\tilde c_{i,j-1}^{n}-\\tilde c_{i-1,j-1}^{n}\\right)\\right]",
+            "operation": "insert the index-shifted 6.63a fluxes at i+1/2 and i-1/2 and apply C_x=u Delta t/Delta x",
+            "explanation": "The two x-face fluxes share the local x-velocity; subtracting them produces the displayed differences.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shifted_face_flux_rule_6_66",
+              "uniform_face_velocity_6_66",
+              "uniform_grid_and_time_6_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\Delta t}{\\Delta y}\\left(\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}\\right)",
+            "resultExpression": "C_y\\left[(1-C_x/2)\\left(\\tilde c_{i,j}^{n}-\\tilde c_{i,j-1}^{n}\\right)+(C_x/2)\\left(\\tilde c_{i-1,j}^{n}-\\tilde c_{i-1,j-1}^{n}\\right)\\right]",
+            "operation": "insert the index-shifted 6.63b fluxes at j+1/2 and j-1/2 and apply C_y=v Delta t/Delta y",
+            "explanation": "The two y-face fluxes share the local y-velocity; subtracting them produces the displayed differences.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shifted_face_flux_rule_6_66",
+              "uniform_face_velocity_6_66",
+              "uniform_grid_and_time_6_66"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_{i,j}^{n+1}=\\tilde c_{i,j}^{n}-C_x\\left[(1-C_y/2)\\left(\\tilde c_{i,j}^{n}-\\tilde c_{i-1,j}^{n}\\right)+(C_y/2)\\left(\\tilde c_{i,j-1}^{n}-\\tilde c_{i-1,j-1}^{n}\\right)\\right]-C_y\\left[(1-C_x/2)\\left(\\tilde c_{i,j}^{n}-\\tilde c_{i,j-1}^{n}\\right)+(C_x/2)\\left(\\tilde c_{i-1,j}^{n}-\\tilde c_{i-1,j-1}^{n}\\right)\\right]",
+            "resultExpression": "\\tilde c_{i,j}^{n+1}=(1-C_x)(1-C_y)\\tilde c_{i,j}^{n}+(1-C_y)C_x\\tilde c_{i-1,j}^{n}+(1-C_x)C_y\\tilde c_{i,j-1}^{n}+C_xC_y\\tilde c_{i-1,j-1}^{n}",
+            "operation": "collect the four concentration values and factor their coefficients",
+            "explanation": "The c_ij coefficient is 1-C_x-C_y+C_x C_y=(1-C_x)(1-C_y); the other coefficients are C_x(1-C_y), C_y(1-C_x), and C_x C_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 6.64 as supplied lacks the corner term and the bilinear coefficients of 6.66, so it is not the algebraic parent of 6.66; the derivation instead uses the crosswind flux formulas 6.63a,b with 6.57. The supplied target surrounding text does not explicitly quote 6.57, 6.63a,b, or 6.65, so those citations rest on their displayed formulas and the four-point-weight statement."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ctu_weighted_update_6_66",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq66 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    c (n + 1) i j =\n      (1 - Cx) * (1 - Cy) * c n i j\n      + (1 - Cy) * Cx * c n (i - 1) j\n      + (1 - Cx) * Cy * c n i (j - 1)\n      + Cx * Cy * c n (i - 1) (j - 1)",
+        "declarationCode": "theorem ctu_weighted_update_6_66 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) :\n    gfd06_eq66 c Cx Cy ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        c (n + 1) i j =\n          (1 - Cx) * (1 - Cy) * c n i j\n          + (1 - Cy) * Cx * c n (i - 1) j\n          + (1 - Cx) * Cy * c n i (j - 1)\n          + Cx * Cy * c n (i - 1) (j - 1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "Cx",
+          "Cy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ctu_weighted_update_6_66",
+            "description": "Four-point weighted CTU update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.66"
+    },
+    {
+      "title": "Uniform-tracer test for the 2-D finite-volume flux",
+      "summary": "Applying equation (6.57) to a uniform concentration field and using the required uniform-field face fluxes q_x=uC and q_y=vC gives the target equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.57"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_concentration_distribution_eq064",
+          "statement": "At the source time level, all cell concentrations equal the same constant: \\tilde{c}_{i,j}^{n} = \\mathcal{C}.",
+          "explanation": "This replaces \\tilde{c}_{i,j}^{n} by \\mathcal{C} in (6.57), while leaving the unknown next-step value \\tilde{c}_{i,j}^{n+1} unchanged.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57"
+          ]
+        },
+        {
+          "key": "uniform_face_flux_consistency_eq064",
+          "statement": "For a uniform concentration \\mathcal{C}, the discrete face fluxes reduce to the face-normal velocity times \\mathcal{C}: \\tilde{q}_{x,i\\pm1/2,j}=\\tilde{u}_{i\\pm1/2,j}\\mathcal{C} and \\tilde{q}_{y,i,j\\pm1/2}=\\tilde{v}_{i,j\\pm1/2}\\mathcal{C}.",
+          "explanation": "The stated uniform-field preservation requirement fixes the advective face fluxes used in (6.57) to the corresponding face velocities multiplied by \\mathcal{C}.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying equation (6.57) to a uniform concentration field and using the required uniform-field face fluxes q_x=uC and q_y=vC gives the target equation.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde{c}_{i,j}^{n+1}-\\tilde{c}_{i,j}^{n}}{\\Delta t}+\\frac{\\tilde{q}_{x,i+1/2,j}-\\tilde{q}_{x,i-1/2,j}}{\\Delta x}+\\frac{\\tilde{q}_{y,i,j+1/2}-\\tilde{q}_{y,i,j-1/2}}{\\Delta y}=0",
+            "resultExpression": "\\frac{\\tilde{c}_{i,j}^{n+1}-\\mathcal{C}}{\\Delta t}+\\frac{\\tilde{u}_{i+1/2,j}\\mathcal{C}-\\tilde{u}_{i-1/2,j}\\mathcal{C}}{\\Delta x}+\\frac{\\tilde{v}_{i,j+1/2}\\mathcal{C}-\\tilde{v}_{i,j-1/2}\\mathcal{C}}{\\Delta y}=0",
+            "operation": "Substitute \\tilde{c}_{i,j}^{n}=\\mathcal{C} and replace each uniform-field face flux by face-normal velocity times \\mathcal{C}.",
+            "explanation": "This is the direct specialization of the finite-volume flux balance (6.57) to a uniform tracer field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_concentration_distribution_eq064",
+              "uniform_face_flux_consistency_eq064"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde{c}_{i,j}^{n+1}-\\mathcal{C}}{\\Delta t}+\\frac{\\tilde{u}_{i+1/2,j}\\mathcal{C}-\\tilde{u}_{i-1/2,j}\\mathcal{C}}{\\Delta x}+\\frac{\\tilde{v}_{i,j+1/2}\\mathcal{C}-\\tilde{v}_{i,j-1/2}\\mathcal{C}}{\\Delta y}=0",
+            "resultExpression": "\\frac{\\tilde{c}_{i,j}^{n+1}-\\mathcal{C}}{\\Delta t}+\\frac{\\tilde{u}_{i+1/2,j}-\\tilde{u}_{i-1/2,j}}{\\Delta x}\\mathcal{C}+\\frac{\\tilde{v}_{i,j+1/2}-\\tilde{v}_{i,j-1/2}}{\\Delta y}\\mathcal{C}=0",
+            "operation": "Factor the common scalar \\mathcal{C} out of each face-flux difference.",
+            "explanation": "Uniform concentration is spatially constant, so it multiplies the discrete velocity divergence terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source's script-C is the uniform tracer value Cval; the discrete velocity indices use u i j = u_{i-1/2,j}, v i j = v_{i,j-1/2}."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "uniform_tracer_test_064",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq064 (cnext Cval : ℝ) (u v : ℤ → ℤ → ℝ) (i j : ℤ) (dt dx dy : ℝ) : Prop :=\n  (cnext - Cval) / dt\n    + (u (i + 1) j - u i j) / dx * Cval\n    + (v i (j + 1) - v i j) / dy * Cval = 0",
+        "declarationCode": "theorem uniform_tracer_test_064 (cnext Cval : ℝ) (u v : ℤ → ℤ → ℝ) (i j : ℤ) (dt dx dy : ℝ) :\n    gfd06_eq064 cnext Cval u v i j dt dx dy ↔\n      (cnext - Cval) / dt\n        + (u (i + 1) j - u i j) / dx * Cval\n        + (v i (j + 1) - v i j) / dy * Cval = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cnext",
+          "Cval",
+          "u",
+          "v",
+          "i",
+          "j",
+          "dt",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "uniform_tracer_test_064",
+            "description": "Uniform-tracer test for the 2-D finite-volume flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq064"
+    },
+    {
+      "title": "Cross term in the CTU expansion",
+      "summary": "Solving the finite-volume update (6.57), substituting the shifted transverse-corrected face fluxes (6.63a,b), and using C_x=u Delta t/Delta x and C_y=v Delta t/Delta y yields (6.64) plus the target cross term C_x C_y(c_{i,j}-c_{i-1,j}-c_{i,j-1}+c_{i-1,j-1}).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.57",
+        "6.63a",
+        "6.63b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "courant_number_definitions_eq075",
+          "statement": "C_x = u Delta t / Delta x and C_y = v Delta t / Delta y.",
+          "explanation": "These convert the update factors u Delta t/Delta x and v Delta t/Delta y into C_x and C_y.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b"
+          ]
+        },
+        {
+          "key": "interior_flux_index_shift_eq075",
+          "statement": "For interior faces, the formulas (6.63a,b) apply after shifting i or j by one, with u~ and v~ constant over the stencil.",
+          "explanation": "The updated value needs the fluxes at i+1/2 and j+1/2 as well as those explicitly written at i-1/2 and j-1/2.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving the finite-volume update (6.57), substituting the shifted transverse-corrected face fluxes (6.63a,b), and using C_x=u Delta t/Delta x and C_y=v Delta t/Delta y yields (6.64) plus the target cross term C_x C_y(c_{i,j}-c_{i-1,j}-c_{i,j-1}+c_{i-1,j-1}).",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\tilde {c} _ {i , j} ^ {n + 1} - \\tilde {c} _ {i , j} ^ {n}}{\\Delta t} + \\frac {\\tilde {q} _ {x , i + 1 / 2 , j} - \\tilde {q} _ {x , i - 1 / 2 , j}}{\\Delta x} + \\frac {\\tilde {q} _ {y , i , j + 1 / 2} - \\tilde {q} _ {y , i , j - 1 / 2}}{\\Delta y} = 0",
+            "resultExpression": "\\tilde {c} _ {i,j}^{n+1}=\\tilde {c} _ {i,j}^{n}-\\frac{\\Delta t}{\\Delta x}(\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j})-\\frac{\\Delta t}{\\Delta y}(\\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2})",
+            "operation": "Solve equation (6.57) for the new concentration",
+            "explanation": "Move the two flux differences to the right-hand side and multiply by Delta t.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}, \\quad \\tilde q_{y,i,j+1/2}-\\tilde q_{y,i,j-1/2}",
+            "resultExpression": "\\tilde {c} _ {i,j}^{n}-C_x\\left[\\left(1-\\frac{C_y}{2}\\right)(\\tilde c_{i,j}^{n}-\\tilde c_{i-1,j}^{n})+\\frac{C_y}{2}(\\tilde c_{i,j-1}^{n}-\\tilde c_{i-1,j-1}^{n})\\right]-C_y\\left[\\left(1-\\frac{C_x}{2}\\right)(\\tilde c_{i,j}^{n}-\\tilde c_{i,j-1}^{n})+\\frac{C_x}{2}(\\tilde c_{i-1,j}^{n}-\\tilde c_{i-1,j-1}^{n})\\right]",
+            "operation": "Shift the flux formulas to adjacent faces, substitute into the update, and apply the Courant-number definitions",
+            "explanation": "Shifting (6.63a) from i-1/2 to i+1/2 and (6.63b) from j-1/2 to j+1/2 gives the four face differences; multiplication by Delta t/Delta x or Delta t/Delta y produces C_x or C_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_flux_index_shift_eq075",
+              "courant_number_definitions_eq075"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde {c} _ {i,j}^{n}-C_x\\left[\\left(1-\\frac{C_y}{2}\\right)(A-B)+\\frac{C_y}{2}(C-D)\\right]-C_y\\left[\\left(1-\\frac{C_x}{2}\\right)(A-C)+\\frac{C_x}{2}(B-D)\\right]",
+            "resultExpression": "\\tilde {c} _ {i,j}^{n}-C_x(A-B)-C_y(A-C)+\\frac{C_xC_y}{2}\\left[(A-B)+(A-C)-(C-D)-(B-D)\\right]",
+            "operation": "Distribute the factors 1-C_y/2 and 1-C_x/2",
+            "explanation": "Here A=tilde c_{i,j}, B=tilde c_{i-1,j}, C=tilde c_{i,j-1}, and D=tilde c_{i-1,j-1}; all remaining terms are cross products proportional to C_x C_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde {c} _ {i,j}^{n}-C_x(A-B)-C_y(A-C)+\\frac{C_xC_y}{2}\\left[(A-B)+(A-C)-(C-D)-(B-D)\\right]",
+            "resultExpression": "\\tilde {c} _ {i,j}^{n}-C_x(A-B)-C_y(A-C)+C_xC_y(A-B-C+D)",
+            "operation": "Collect the cross-term bracket",
+            "explanation": "The bracket equals 2(A-B-C+D), so dividing by 2 gives precisely the target cross term; together with the first three terms this is the expanded scheme (6.64) followed by the target line.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This unnumbered entry is the continuation fragment of (6.64), formalized as the named cross-term expression."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ctu_cross_term_075",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_cross075 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) (n : ℕ) (i j : ℤ) : ℝ :=\n  Cx * Cy * (c n i j - c n (i - 1) j - c n i (j - 1) + c n (i - 1) (j - 1))",
+        "declarationCode": "theorem ctu_cross_term_075 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) (n : ℕ) (i j : ℤ) :\n    gfd06_cross075 c Cx Cy n i j =\n      Cx * Cy * (c n i j - c n (i - 1) j - c n i (j - 1) + c n (i - 1) (j - 1)) :=\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "Cx",
+          "Cy",
+          "n",
+          "i",
+          "j"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ctu_cross_term_075",
+            "description": "Cross term in the CTU expansion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq075"
+    },
+    {
+      "title": "Remaining weighted terms in the CTU four-point form",
+      "summary": "Substituting the x and y face fluxes of 6.63a-6.63b, with shifted faces for i+1/2 and j+1/2, into the finite-volume update 6.57 and using the Courant-number definitions 6.65 yields, on collecting coefficients, the three trailing weighted terms that constitute the target continuation line of equation 6.66.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.57",
+        "6.63a",
+        "6.63b",
+        "6.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shifted_face_evaluation_eq078",
+          "statement": "The face-flux formulas 6.63a and 6.63b apply at every interior face by shifting the face index, so the i+1/2 and j+1/2 fluxes are obtained with i -> i+1 and j -> j+1 respectively.",
+          "explanation": "Equation 6.57 uses fluxes at both i+1/2 and i-1/2 and at both j+1/2 and j-1/2, while the supplied candidate formula 6.63a/b explicitly displays the lower faces.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        },
+        {
+          "key": "uniform_advective_velocity_eq078",
+          "statement": "The advecting velocity components u and v are independent of the transverse face index over the four faces used in the update.",
+          "explanation": "This permits the common factors C_x = u Δt/Δx and C_y = v Δt/Δy to be collected in the four-point expression.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        },
+        {
+          "key": "uniform_interior_grid_eq078",
+          "statement": "The cell (i,j) is an interior cell on a uniform grid with spacing Δx and Δy.",
+          "explanation": "Needed to identify the neighboring indices i-1,j, i,j-1 and i-1,j-1 in the finite-volume divergence and Courant-number definitions.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.57",
+            "6.63a",
+            "6.63b",
+            "6.65"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the x and y face fluxes of 6.63a-6.63b, with shifted faces for i+1/2 and j+1/2, into the finite-volume update 6.57 and using the Courant-number definitions 6.65 yields, on collecting coefficients, the three trailing weighted terms that constitute the target continuation line of equation 6.66.",
+        "steps": [
+          {
+            "previousExpression": "(c_{i,j}^{n+1}-c_{i,j}^{n})/Δt + (q_{x,i+1/2,j}-q_{x,i-1/2,j})/Δx + (q_{y,i,j+1/2}-q_{y,i,j-1/2})/Δy = 0",
+            "resultExpression": "c_{i,j}^{n+1} = c_{i,j}^{n} - (Δt/Δx)(q_{x,i+1/2,j}-q_{x,i-1/2,j}) - (Δt/Δy)(q_{y,i,j+1/2}-q_{y,i,j-1/2})",
+            "operation": "Solve equation 6.57 for c_{i,j}^{n+1} and retain the Δt flux-difference factors.",
+            "explanation": "Equation 6.57 gives the finite-volume update in divergence form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_interior_grid_eq078"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q_{x,i-1/2,j} = (1-C_y/2) u c_{i-1,j}^{n} + (C_y/2) u c_{i-1,j-1}^{n}, q_{y,i,j-1/2} = (1-C_x/2) v c_{i,j-1}^{n} + (C_x/2) v c_{i-1,j-1}^{n}",
+            "resultExpression": "q_{x,i+1/2,j}=u[(1-C_y/2)c_{i,j}^{n}+(C_y/2)c_{i,j-1}^{n}], q_{x,i-1/2,j}=u[(1-C_y/2)c_{i-1,j}^{n}+(C_y/2)c_{i-1,j-1}^{n}], q_{y,i,j+1/2}=v[(1-C_x/2)c_{i,j}^{n}+(C_x/2)c_{i-1,j}^{n}], q_{y,i,j-1/2}=v[(1-C_x/2)c_{i,j-1}^{n}+(C_x/2)c_{i-1,j-1}^{n}]",
+            "operation": "Apply the face-flux formulas at both sides of the cell by shifting the face indices.",
+            "explanation": "The upper-face fluxes are translations of the lower-face formulas to faces i+1/2 and j+1/2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shifted_face_evaluation_eq078",
+              "uniform_advective_velocity_eq078"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_{i,j}^{n+1} = c_{i,j}^{n} - (Δt u/Δx)[(1-C_y/2)c_{i,j}^{n}+(C_y/2)c_{i,j-1}^{n}-(1-C_y/2)c_{i-1,j}^{n}-(C_y/2)c_{i-1,j-1}^{n}] - (Δt v/Δy)[(1-C_x/2)c_{i,j}^{n}+(C_x/2)c_{i-1,j}^{n}-(1-C_x/2)c_{i,j-1}^{n}-(C_x/2)c_{i-1,j-1}^{n}]",
+            "resultExpression": "c_{i,j}^{n+1} = c_{i,j}^{n} - C_x[(1-C_y/2)c_{i,j}^{n}+(C_y/2)c_{i,j-1}^{n}-(1-C_y/2)c_{i-1,j}^{n}-(C_y/2)c_{i-1,j-1}^{n}] - C_y[(1-C_x/2)c_{i,j}^{n}+(C_x/2)c_{i-1,j}^{n}-(1-C_x/2)c_{i,j-1}^{n}-(C_x/2)c_{i-1,j-1}^{n}]",
+            "operation": "Insert the shifted face fluxes and identify Δt u/Δx = C_x and Δt v/Δy = C_y.",
+            "explanation": "Equation 6.65 turns the temporal-spatial velocity ratios into the two Courant numbers.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_advective_velocity_eq078"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_{i,j}^{n+1} = c_{i,j}^{n} - C_x[(1-C_y/2)c_{i,j}^{n}+(C_y/2)c_{i,j-1}^{n}-(1-C_y/2)c_{i-1,j}^{n}-(C_y/2)c_{i-1,j-1}^{n}] - C_y[(1-C_x/2)c_{i,j}^{n}+(C_x/2)c_{i-1,j}^{n}-(1-C_x/2)c_{i,j-1}^{n}-(C_x/2)c_{i-1,j-1}^{n}]",
+            "resultExpression": "c_{i,j}^{n+1} = (1-C_x)(1-C_y)c_{i,j}^{n} + (1-C_y)C_x c_{i-1,j}^{n} + (1-C_x)C_y c_{i,j-1}^{n} + C_x C_y c_{i-1,j-1}^{n}",
+            "operation": "Expand and collect coefficients of the four grid points.",
+            "explanation": "The coefficient of c_{i,j}^{n} is 1-C_x(1-C_y/2)-C_y(1-C_x/2)=(1-C_x)(1-C_y); the c_{i-1,j} coefficient is C_x(1-C_y/2)-C_xC_y/2=C_x(1-C_y); the c_{i,j-1} coefficient is -C_xC_y/2+C_y(1-C_x/2)=C_y(1-C_x); and the c_{i-1,j-1} coefficient is C_xC_y/2+C_yC_x/2=C_xC_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(1-C_y)C_x c_{i-1,j}^{n} + (1-C_x)C_y c_{i,j-1}^{n} + C_x C_y c_{i-1,j-1}^{n}",
+            "resultExpression": "+ (1 - \\mathsf {C} _ {y}) \\mathsf {C} _ {x} \\tilde {c} _ {i - 1, j} ^ {n} + (1 - \\mathsf {C} _ {x}) \\mathsf {C} _ {y} \\tilde {c} _ {i, j - 1} ^ {n} + \\mathsf {C} _ {x} \\mathsf {C} _ {y} \\tilde {c} _ {i - 1, j - 1} ^ {n}",
+            "operation": "Restore the source notation and extract the three trailing summands displayed as the target continuation.",
+            "explanation": "These are exactly the three terms after the leading (1-C_x)(1-C_y)c_{i,j}^{n} term in the rewritten scheme 6.66.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.57",
+              "6.63a",
+              "6.63b",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target raw expression is the continuation line of displayed equation 6.66 rather than an independently numbered equation, so targetEquationNumber is null.",
+          "The supplied surroundingText states the rewritten scheme but does not reprint equations 6.57, 6.63a, 6.63b, or 6.65; those formulas are supplied in candidateEquations, and the evidence quotes above are the literal portions of surroundingText associated with the rewrite.",
+          "This unnumbered entry is the continuation fragment of (6.66), formalized as the named tail expression."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ctu_tail_078",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_tail078 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) (n : ℕ) (i j : ℤ) : ℝ :=\n  (1 - Cy) * Cx * c n (i - 1) j\n    + (1 - Cx) * Cy * c n i (j - 1)\n    + Cx * Cy * c n (i - 1) (j - 1)",
+        "declarationCode": "theorem ctu_tail_078 (c : ℕ → ℤ → ℤ → ℝ) (Cx Cy : ℝ) (n : ℕ) (i j : ℤ) :\n    gfd06_tail078 c Cx Cy n i j =\n      (1 - Cy) * Cx * c n (i - 1) j\n        + (1 - Cx) * Cy * c n i (j - 1)\n        + Cx * Cy * c n (i - 1) (j - 1) :=\n  rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "Cx",
+          "Cy",
+          "n",
+          "i",
+          "j"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ctu_tail_078",
+            "description": "Remaining weighted terms in the CTU four-point form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq078"
     }
   ]
 }
