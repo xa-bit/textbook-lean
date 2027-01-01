@@ -1205,3 +1205,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Unnumbered examples: eq006 ← 7.17; eq015,eq016 ← 9.4a,9.7,9.9,9.10,9.11; eq027 ← 2.21; eq047 ← 7.20c,9.36; eq051 ← 9.37c,4.23,1.23,9.35; eq007 derived_from_assumptions only.
 - All 126 inserted derivation-only (no chapter-9 Lean fixtures): derivations 697→823; chapter 9 remains 0/126 verified (formalization=extracted).
 - State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5 56, ch6 85, ch7 104, ch8 91, ch9 126.
+
+
+## 86. Relationship enrichment: chapter 10 (76 equations incl. 10 unnumbered)
+
+- 76/76 proposals on first pass (examples/gfd-ch10-derivation-proposals.json; 66 numbered + 10 unnumbered; no duplicate equation numbers). Classification: 51 derived_from_assumptions_and_equations, 11 genuinely_primitive, 7 derived_from_equations, 7 derived_from_assumptions.
+- Source validation: 0 invalid. All 76 inserted derivation-only (chapter 10 has no Lean fixtures): derivations 823→899; chapter 10 remains 0/76 verified.
+- Unnumbered examples: eq040 ← 10.17; eq043 ← 10.18,10.19; eq044 ← 10.9; eq045 ← 10.19; eq070 ← 10.52,10.55; eq071 ← 10.53b,10.55; eq073 ← 10.55; eq074 ← 10.53b,10.55; eq042 and eq072 genuinely_primitive/assumptions-only. API check eq043: sources 10.18,10.19, 3 steps.
+- State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–10 derivation-only records.
