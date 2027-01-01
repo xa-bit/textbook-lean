@@ -43126,6 +43126,1862 @@
         ],
         "fidelityGaps": []
       }
+    },
+    {
+      "equationNumber": "5.47",
+      "title": "Finite-volume conservation update",
+      "summary": "Integrating the vertical part of the diffusive conservation equation over one grid cell and one time step, then dividing by the cell width and time step and using cell- and time-averaged definitions, produces the finite-volume equation (5.47), consistently with the template (3.37).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.47",
+        "5.14",
+        "5.13c",
+        "3.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "one_dimensional_vertical_diffusion_5_47",
+          "statement": "Horizontal flux divergences vanish, so partial q_x/partial x = partial q_y/partial y = 0 and only the vertical flux remains.",
+          "explanation": "Needed to reduce the three-dimensional conservation relation (5.14) to the vertical one-dimensional balance integrated over z-cell boundaries.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        },
+        {
+          "key": "sufficient_field_regularity_5_47",
+          "statement": "c, q_z, and kappa partial c/partial z are regular enough on each cell and time interval for spatial and temporal integration and the fundamental theorem of calculus to apply.",
+          "explanation": "Justifies interchanging differentiation of the cell average with spatial integration and converting the integrated derivative into boundary fluxes.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        },
+        {
+          "key": "cell_average_definition_5_47",
+          "statement": "bar c_k(t) = (1/Delta z_k) integral from z_{k-1/2} to z_{k+1/2} c(z,t) dz, where Delta z_k = z_{k+1/2} - z_{k-1/2}.",
+          "explanation": "Converts the integrated concentration over a grid cell into the grid-cell average appearing in the target.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        },
+        {
+          "key": "nonzero_variable_grid_and_time_steps_5_47",
+          "statement": "Delta z_k > 0 may vary with k and Delta t_n = t^{n+1}-t^n > 0 may vary with n.",
+          "explanation": "Permits division by Delta z_k and Delta t_n and matches the stated variable grid spacing and single time step.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        },
+        {
+          "key": "time_averaged_interface_flux_5_47",
+          "statement": "hat q_{k+1/2} = (1/Delta t_n) integral from t^n to t^{n+1} q_{k+1/2}(t) dt, and similarly at k-1/2.",
+          "explanation": "Converts the time integral of boundary fluxes into the interface flux terms in the target.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        },
+        {
+          "key": "single_valued_interface_flux_5_47",
+          "statement": "The diffusive flux is single-valued on each cell interface, and the two adjacent cells use the same interface flux.",
+          "explanation": "Ensures flux leaving one cell across an interface equals flux entering the next, as indicated by the use of a single interface flux.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        },
+        {
+          "key": "nonuniform_diffusion_coefficient_5_47",
+          "statement": "kappa may vary spatially, so the vertical diffusion term is written in flux-conservative form partial/partial z (kappa partial c/partial z).",
+          "explanation": "Supports the description of the target as the non-uniform diffusion case rather than constant-kappa diffusion.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.47",
+          "equations": [
+            "5.47",
+            "5.14",
+            "5.13c",
+            "3.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating the vertical part of the diffusive conservation equation over one grid cell and one time step, then dividing by the cell width and time step and using cell- and time-averaged definitions, produces the finite-volume equation (5.47), consistently with the template (3.37).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial q_x}{\\partial x} - \\frac{\\partial q_y}{\\partial y} - \\frac{\\partial q_z}{\\partial z}",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial q_z}{\\partial z}",
+            "operation": "Drop vanishing horizontal flux-divergence terms.",
+            "explanation": "Uses the one-dimensional vertical setting of the cell integration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "one_dimensional_vertical_diffusion_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial q_z}{\\partial z}, \\qquad q_z = -\\kappa\\frac{\\partial c}{\\partial z}",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} = \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "Substitute the vertical diffusive-flux law.",
+            "explanation": "Makes the underlying one-dimensional non-uniform diffusion equation explicit before integration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonuniform_diffusion_coefficient_5_47",
+              "sufficient_field_regularity_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial q_z}{\\partial z}",
+            "resultExpression": "\\int_{z_{k-1/2}}^{z_{k+1/2}} \\frac{\\partial c}{\\partial t}\\,dz = -\\left[q_z(z_{k+1/2},t)-q_z(z_{k-1/2},t)\\right]",
+            "operation": "Integrate over the cell between two consecutive interfaces and apply the fundamental theorem of calculus.",
+            "explanation": "Turns divergence of flux into the difference between interface fluxes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_field_regularity_5_47",
+              "nonzero_variable_grid_and_time_steps_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{z_{k-1/2}}^{z_{k+1/2}} \\frac{\\partial c}{\\partial t}\\,dz = -\\left[q_z(z_{k+1/2},t)-q_z(z_{k-1/2},t)\\right]",
+            "resultExpression": "\\frac{d\\bar c_k}{dt} = -\\frac{q_{k+1/2}(t)-q_{k-1/2}(t)}{\\Delta z_k}",
+            "operation": "Differentiate the cell-average definition and divide by the cell width.",
+            "explanation": "Defines the grid-cell average and expresses its rate of change through boundary fluxes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cell_average_definition_5_47",
+              "sufficient_field_regularity_5_47",
+              "nonzero_variable_grid_and_time_steps_5_47",
+              "single_valued_interface_flux_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\bar c_k}{dt} = -\\frac{q_{k+1/2}(t)-q_{k-1/2}(t)}{\\Delta z_k}",
+            "resultExpression": "\\bar c_k^{n+1}-\\bar c_k^n = -\\frac{\\Delta t_n}{\\Delta z_k}\\left(\\hat q_{k+1/2}-\\hat q_{k-1/2}\\right)",
+            "operation": "Integrate from t^n to t^{n+1} and replace time integrals of the interface fluxes by their time averages.",
+            "explanation": "Produces the exact space-time integrated balance over one cell and one time step.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_averaged_interface_flux_5_47",
+              "nonzero_variable_grid_and_time_steps_5_47",
+              "single_valued_interface_flux_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar c_k^{n+1}-\\bar c_k^n = -\\frac{\\Delta t_n}{\\Delta z_k}\\left(\\hat q_{k+1/2}-\\hat q_{k-1/2}\\right)",
+            "resultExpression": "\\frac{\\bar c_k^{n+1}-\\bar c_k^n}{\\Delta t_n} + \\frac{\\hat q_{k+1/2}-\\hat q_{k-1/2}}{\\Delta z_k} = 0",
+            "operation": "Divide by Delta t_n and move the interface-flux difference to the left side.",
+            "explanation": "Yields the target finite-volume equation exactly, with no flux closure assumed yet.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_variable_grid_and_time_steps_5_47",
+              "time_averaged_interface_flux_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\bar c_k^{n+1}-\\bar c_k^n}{\\Delta t_n} + \\frac{\\hat q_{k+1/2}-\\hat q_{k-1/2}}{\\Delta z_k} = 0",
+            "resultExpression": "\\frac {\\bar {c} _ {k} ^ {n + 1} - \\bar {c} _ {k} ^ {n}}{\\Delta t _ {n}} + \\frac {\\hat {q} _ {k + 1 / 2} - \\hat {q} _ {k - 1 / 2}}{\\Delta z _ {k}} = 0",
+            "operation": "Identify with the analogous finite-volume form (3.37) under T to c, i to k, and x to z.",
+            "explanation": "Confirms the exact structural match with the referenced template equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cell_average_definition_5_47",
+              "time_averaged_interface_flux_5_47",
+              "nonzero_variable_grid_and_time_steps_5_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13c",
+              "3.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "finite_volume_conservation_5_47",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq47 (cbar : ℕ → ℤ → ℝ) (qhat : ℕ → ℤ → ℝ) (dt : ℕ → ℝ) (dz : ℤ → ℝ) : Prop :=\n  ∀ n : ℕ, ∀ k : ℤ,\n    (cbar (n + 1) k - cbar n k) / dt n + (qhat n k - qhat n (k - 1)) / dz k = 0",
+        "declarationCode": "theorem finite_volume_conservation_5_47 (cbar : ℕ → ℤ → ℝ) (qhat : ℕ → ℤ → ℝ)\n    (dt : ℕ → ℝ) (dz : ℤ → ℝ) :\n    gfd05_eq47 cbar qhat dt dz ↔\n      ∀ n : ℕ, ∀ k : ℤ,\n        (cbar (n + 1) k - cbar n k) / dt n + (qhat n k - qhat n (k - 1)) / dz k = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cbar",
+          "qhat",
+          "dt",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "finite_volume_conservation_5_47",
+            "description": "Finite-volume conservation update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.48",
+      "title": "Time-averaged diffusive flux",
+      "summary": "Substituting the vertical diffusive flux from (5.13c) into the time-average definition (3.36) gives the exact interface flux expression (5.48).",
+      "category": "differential_or_integral_equation",
+      "sourceEquationNumbers": [
+        "5.48",
+        "3.36",
+        "5.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "actual_c_in_flux_5_48",
+          "statement": "The c appearing in -\\kappa \\partial c/\\partial z is the unaveraged actual concentration field, not the cell average.",
+          "explanation": "This justifies substituting the exact diffusive flux expression into the exact time average.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.48",
+          "equations": [
+            "5.48",
+            "3.36",
+            "5.13c"
+          ]
+        },
+        {
+          "key": "time_integrability_5_48",
+          "statement": "c(z,t) is sufficiently smooth that \\partial c/\\partial z is integrable on [t^n,t^{n+1}].",
+          "explanation": "Makes the time integral in the flux average well-defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.48",
+          "equations": [
+            "5.48",
+            "3.36",
+            "5.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the vertical diffusive flux from (5.13c) into the time-average definition (3.36) gives the exact interface flux expression (5.48).",
+        "steps": [
+          {
+            "previousExpression": "\\hat{q} = \\frac{1}{\\Delta t_n}\\int_{t^n}^{t^{n+1}} q\\,dt",
+            "resultExpression": "q = -\\kappa\\frac{\\partial c}{\\partial z}",
+            "operation": "identify the generic flux q with the vertical diffusive flux",
+            "explanation": "(3.36) supplies the time-average operator, while (5.13c) supplies the vertical diffusive flux.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "actual_c_in_flux_5_48",
+              "time_integrability_5_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.36",
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\hat{q} = \\frac{1}{\\Delta t_n}\\int_{t^n}^{t^{n+1}} q\\,dt,\\qquad q = -\\kappa\\frac{\\partial c}{\\partial z}",
+            "resultExpression": "\\hat{q} = \\frac{1}{\\Delta t_n}\\int_{t^n}^{t^{n+1}} -\\kappa\\frac{\\partial c}{\\partial z}\\,dt",
+            "operation": "substitute the flux expression into the time integral",
+            "explanation": "This is precisely the displayed formula (5.48).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "actual_c_in_flux_5_48",
+              "time_integrability_5_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.36",
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "time_averaged_flux_5_48",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq48 (c : ℝ → ℝ → ℝ) (qhat κ t0 t1 z : ℝ) : Prop :=\n  qhat = (1 / (t1 - t0)) * ∫ t in t0..t1, -κ * deriv (fun ζ : ℝ => c ζ t) z",
+        "declarationCode": "theorem time_averaged_flux_5_48 (c : ℝ → ℝ → ℝ) (qhat κ t0 t1 z : ℝ) :\n    gfd05_eq48 c qhat κ t0 t1 z ↔\n      qhat = (1 / (t1 - t0)) * ∫ t in t0..t1, -κ * deriv (fun ζ : ℝ => c ζ t) z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qhat",
+          "κ",
+          "t0",
+          "t1",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "time_averaged_flux_5_48",
+            "description": "Time-averaged diffusive flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.49",
+      "title": "Weighted time-averaged interface flux",
+      "summary": "(5.49) follows approximately from the time-averaged diffusive-flux definition (5.48) by freezing interfacial diffusivity in time, applying an alpha-weighted two-time-level approximation, and replacing the interfacial gradient by the adjacent-cell-center difference using c~.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.49",
+        "5.48"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "kappa_interface_constant_in_time_5_49",
+          "statement": "Within the time interval, the diffusivity at the cell interface is approximated by the time-independent value kappa_{k-1/2}.",
+          "explanation": "Allows kappa_{k-1/2} to be taken outside the time integral in (5.48).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.49",
+          "equations": [
+            "5.49",
+            "5.48"
+          ]
+        },
+        {
+          "key": "alpha_implicit_time_weighting_5_49",
+          "statement": "The time-averaged flux is approximated by (1-alpha) times its old-time value plus alpha times its new-time value.",
+          "explanation": "Supplies the two time-level weights (1-alpha) and alpha in (5.49).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.49",
+          "equations": [
+            "5.49",
+            "5.48"
+          ]
+        },
+        {
+          "key": "interface_gradient_finite_difference_5_49",
+          "statement": "The vertical gradient at the interface k-1/2 is approximated by (c_k-c_{k-1})/(z_k-z_{k-1}).",
+          "explanation": "Replaces partial c/partial z at the interface by an adjacent-cell-center finite difference.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.49",
+          "equations": [
+            "5.49",
+            "5.48"
+          ]
+        },
+        {
+          "key": "ctilde_replaces_actual_values_5_49",
+          "statement": "The actual concentration values in the flux approximation are replaced by the numerical estimates c~ at the relevant cell centers and time levels.",
+          "explanation": "Produces the c~_k^n and c~_k^{n+1} factors in (5.49).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.49",
+          "equations": [
+            "5.49",
+            "5.48"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "(5.49) follows approximately from the time-averaged diffusive-flux definition (5.48) by freezing interfacial diffusivity in time, applying an alpha-weighted two-time-level approximation, and replacing the interfacial gradient by the adjacent-cell-center difference using c~.",
+        "steps": [
+          {
+            "previousExpression": "\\hat q_{k-1/2} = \\frac{1}{\\Delta t_n}\\int_{t^n}^{t^{n+1}} -\\kappa \\frac{\\partial c}{\\partial z}\\,dt",
+            "resultExpression": "\\hat q_{k-1/2} \\simeq -\\frac{\\kappa_{k-1/2}}{\\Delta t_n}\\int_{t^n}^{t^{n+1}} \\frac{\\partial c}{\\partial z}\\,dt",
+            "operation": "Hold the interfacial diffusivity constant over the time interval and pull it outside the integral.",
+            "explanation": "Equation (5.48) contains kappa inside the time integral, while (5.49) uses the single interface value kappa_{k-1/2}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "kappa_interface_constant_in_time_5_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\hat q_{k-1/2} \\simeq -\\frac{\\kappa_{k-1/2}}{\\Delta t_n}\\int_{t^n}^{t^{n+1}} \\frac{\\partial c}{\\partial z}\\,dt",
+            "resultExpression": "\\hat q_{k-1/2} \\simeq -\\kappa_{k-1/2}\\left[(1-\\alpha)\\left.\\frac{\\partial c}{\\partial z}\\right|_{t^n}+\\alpha\\left.\\frac{\\partial c}{\\partial z}\\right|_{t^{n+1}}\\right]",
+            "operation": "Approximate the time average by an alpha-weighted combination of the old and new time levels.",
+            "explanation": "This introduces the implicitness factor alpha multiplying the new-time contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alpha_implicit_time_weighting_5_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\hat q_{k-1/2} \\simeq -\\kappa_{k-1/2}\\left[(1-\\alpha)\\left.\\frac{\\partial c}{\\partial z}\\right|_{t^n}+\\alpha\\left.\\frac{\\partial c}{\\partial z}\\right|_{t^{n+1}}\\right]",
+            "resultExpression": "\\hat q_{k-1/2} \\simeq -\\kappa_{k-1/2}\\left[(1-\\alpha)\\frac{c_k^n-c_{k-1}^n}{z_k-z_{k-1}}+\\alpha\\frac{c_k^{n+1}-c_{k-1}^{n+1}}{z_k-z_{k-1}}\\right]",
+            "operation": "Replace each interfacial vertical derivative by the adjacent-center finite difference.",
+            "explanation": "The denominator z_k-z_{k-1} is the distance between the two neighboring cell centers.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interface_gradient_finite_difference_5_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\kappa_{k-1/2}\\left[(1-\\alpha)\\frac{c_k^n-c_{k-1}^n}{z_k-z_{k-1}}+\\alpha\\frac{c_k^{n+1}-c_{k-1}^{n+1}}{z_k-z_{k-1}}\\right]",
+            "resultExpression": "- (1-\\alpha)\\kappa_{k-1/2}\\frac{\\tilde c_k^n-\\tilde c_{k-1}^n}{z_k-z_{k-1}} - \\alpha\\kappa_{k-1/2}\\frac{\\tilde c_k^{n+1}-\\tilde c_{k-1}^{n+1}}{z_k-z_{k-1}}",
+            "operation": "Replace actual concentrations by their numerical spatial-average estimates c~ and distribute the two weighted terms.",
+            "explanation": "This gives the right-hand side of (5.49).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ctilde_replaces_actual_values_5_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (5.49) is an approximation (indicated by the approximately-equal sign), not an exact consequence of (5.48); the adjacent-center difference and linear alpha-weighting are discretization choices not uniquely forced by the flux integral."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "weighted_averaged_flux_5_49",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq49 (qhat α κhalf ck ckm1 ckn ckm1n zk zkm1 : ℝ) : Prop :=\n  qhat = -(1 - α) * κhalf * (ck - ckm1) / (zk - zkm1)\n    - α * κhalf * (ckn - ckm1n) / (zk - zkm1)",
+        "declarationCode": "theorem weighted_averaged_flux_5_49 (qhat α κhalf ck ckm1 ckn ckm1n zk zkm1 : ℝ) :\n    gfd05_eq49 qhat α κhalf ck ckm1 ckn ckm1n zk zkm1 ↔\n      qhat = -(1 - α) * κhalf * (ck - ckm1) / (zk - zkm1)\n        - α * κhalf * (ckn - ckm1n) / (zk - zkm1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "qhat",
+          "α",
+          "κhalf",
+          "ck",
+          "ckm1",
+          "ckn",
+          "ckm1n",
+          "zk",
+          "zkm1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "weighted_averaged_flux_5_49",
+            "description": "Weighted time-averaged interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.50",
+      "title": "Theta-scheme diffusion update on a nonuniform grid",
+      "summary": "Rearranging the conservative finite-volume update (5.47), identifying cell averages with c-tilde, and substituting the weighted interface-flux approximations of (5.49) and its upwind index shift directly yields (5.50).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.50",
+        "5.47",
+        "5.48",
+        "5.49"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "numerical_estimates_identify_cell_averages_5_50",
+          "statement": "\\bar{c}_k^n=\\tilde{c}_k^n; the barred finite-volume cell averages in (5.47) are identified with the numerical spatial-average estimates c-tilde.",
+          "explanation": "This converts the barred averages in the conservative update (5.47) into the c-tilde values used in (5.50).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.50",
+          "equations": [
+            "5.50",
+            "5.47",
+            "5.48",
+            "5.49"
+          ]
+        },
+        {
+          "key": "upper_interface_flux_analog_5_50",
+          "statement": "\\hat{q}_{k+1/2}\\simeq -\\kappa_{k+1/2}\\left[(1-\\alpha)\\frac{\\tilde{c}_{k+1}^n-\\tilde{c}_k^n}{z_{k+1}-z_k}+\\alpha\\frac{\\tilde{c}_{k+1}^{n+1}-\\tilde{c}_k^{n+1}}{z_{k+1}-z_k}\\right], the index-shifted analogue of (5.49) at interface k+1/2.",
+          "explanation": "Eq. (5.49) is displayed for interface k-1/2; the flux at interface k+1/2 is obtained by the same approximation with the cell and interface indices shifted.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.50",
+          "equations": [
+            "5.50",
+            "5.47",
+            "5.48",
+            "5.49"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging the conservative finite-volume update (5.47), identifying cell averages with c-tilde, and substituting the weighted interface-flux approximations of (5.49) and its upwind index shift directly yields (5.50).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\bar{c}_k^{n+1}-\\bar{c}_k^n}{\\Delta t_n}+\\frac{\\hat{q}_{k+1/2}-\\hat{q}_{k-1/2}}{\\Delta z_k}=0",
+            "resultExpression": "\\tilde{c}_k^{n+1}=\\tilde{c}_k^n+\\frac{\\Delta t_n}{\\Delta z_k}\\left(\\hat{q}_{k-1/2}-\\hat{q}_{k+1/2}\\right)",
+            "operation": "multiply by Delta t_n, replace barred cell averages by c-tilde, and rearrange the interface-flux difference",
+            "explanation": "This solves the conservative update for the new numerical cell-average estimate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "numerical_identifies_cell_averages"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.47",
+              "5.48",
+              "5.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\hat{q}_{k-1/2}",
+            "resultExpression": "-(1-\\alpha)\\kappa_{k-1/2}\\frac{\\tilde{c}_k^n-\\tilde{c}_{k-1}^n}{z_k-z_{k-1}}-\\alpha\\kappa_{k-1/2}\\frac{\\tilde{c}_k^{n+1}-\\tilde{c}_{k-1}^{n+1}}{z_k-z_{k-1}}",
+            "operation": "substitute the lower-interface flux approximation from (5.49)",
+            "explanation": "The lower face uses the explicit and implicit differences across z_k-z_{k-1}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.47",
+              "5.48",
+              "5.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\hat{q}_{k+1/2}",
+            "resultExpression": "-(1-\\alpha)\\kappa_{k+1/2}\\frac{\\tilde{c}_{k+1}^n-\\tilde{c}_k^n}{z_{k+1}-z_k}-\\alpha\\kappa_{k+1/2}\\frac{\\tilde{c}_{k+1}^{n+1}-\\tilde{c}_k^{n+1}}{z_{k+1}-z_k}",
+            "operation": "apply the same flux approximation with indices shifted from k-1/2 to k+1/2",
+            "explanation": "The upper face uses the explicit and implicit differences across z_{k+1}-z_k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upper_interface_flux_analog_5_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.47",
+              "5.48",
+              "5.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_k^n+\\frac{\\Delta t_n}{\\Delta z_k}\\left(\\hat{q}_{k-1/2}-\\hat{q}_{k+1/2}\\right)",
+            "resultExpression": "\\tilde{c}_k^{n+1}=\\tilde{c}_k^n+(1-\\alpha)\\frac{\\kappa_{k+1/2}\\Delta t_n}{\\Delta z_k}\\frac{\\tilde{c}_{k+1}^n-\\tilde{c}_k^n}{z_{k+1}-z_k}-(1-\\alpha)\\frac{\\kappa_{k-1/2}\\Delta t_n}{\\Delta z_k}\\frac{\\tilde{c}_k^n-\\tilde{c}_{k-1}^n}{z_k-z_{k-1}}+\\alpha\\frac{\\kappa_{k+1/2}\\Delta t_n}{\\Delta z_k}\\frac{\\tilde{c}_{k+1}^{n+1}-\\tilde{c}_k^{n+1}}{z_{k+1}-z_k}-\\alpha\\frac{\\kappa_{k-1/2}\\Delta t_n}{\\Delta z_k}\\frac{\\tilde{c}_k^{n+1}-\\tilde{c}_{k-1}^{n+1}}{z_k-z_{k-1}}",
+            "operation": "substitute both interface-flux approximations and distribute Delta t_n/Delta z_k with the signs of -q-hat_{k+1/2} and +q-hat_{k-1/2}",
+            "explanation": "This is exactly the displayed theta-weighted finite-volume scheme (5.50).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upper_interface_flux_analog_5_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.47",
+              "5.48",
+              "5.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The upper-interface flux approximation is not separately numbered among the candidates; it is inferred by the standard index shift of (5.49) from k-1/2 to k+1/2.",
+          "The supplied surroundingText does not restate (5.47)-(5.49) or specify the admissible k range/boundary-cell treatment; the quoted portions of those equations are matched against the corresponding terms displayed in (5.50)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "theta_scheme_update_5_50",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq50 (c : ℕ → ℤ → ℝ) (kappa : ℤ → ℝ) (dt : ℕ → ℝ)\n    (dz : ℤ → ℝ) (z : ℤ → ℝ) (alpha : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ k : ℤ,\n    c (n + 1) k = c n k\n      + (1 - alpha) * (kappa k * dt n / dz k) * ((c n (k + 1) - c n k) / (z (k + 1) - z k))\n      - (1 - alpha) * (kappa (k - 1) * dt n / dz k) * ((c n k - c n (k - 1)) / (z k - z (k - 1)))\n      + alpha * (kappa k * dt n / dz k) * ((c (n + 1) (k + 1) - c (n + 1) k) / (z (k + 1) - z k))\n      - alpha * (kappa (k - 1) * dt n / dz k) * ((c (n + 1) k - c (n + 1) (k - 1)) / (z k - z (k - 1)))",
+        "declarationCode": "theorem theta_scheme_update_5_50 (c : ℕ → ℤ → ℝ) (kappa : ℤ → ℝ) (dt : ℕ → ℝ)\n    (dz : ℤ → ℝ) (z : ℤ → ℝ) (alpha : ℝ) :\n    gfd05_eq50 c kappa dt dz z alpha ↔\n      ∀ n : ℕ, ∀ k : ℤ,\n        c (n + 1) k = c n k\n          + (1 - alpha) * (kappa k * dt n / dz k) * ((c n (k + 1) - c n k) / (z (k + 1) - z k))\n          - (1 - alpha) * (kappa (k - 1) * dt n / dz k) * ((c n k - c n (k - 1)) / (z k - z (k - 1)))\n          + alpha * (kappa k * dt n / dz k) * ((c (n + 1) (k + 1) - c (n + 1) k) / (z (k + 1) - z k))\n          - alpha * (kappa (k - 1) * dt n / dz k) * ((c (n + 1) k - c (n + 1) (k - 1)) / (z k - z (k - 1))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "kappa",
+          "dt",
+          "dz",
+          "z",
+          "alpha"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "theta_scheme_update_5_50",
+            "description": "Theta-scheme diffusion update on a nonuniform grid"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.51",
+      "title": "Explicit multidimensional diffusion update",
+      "summary": "Under a uniform Cartesian grid, constant A and kappa, explicit forward time stepping, and centered second differences, equation (5.15) reduces to a three-direction diffusion update whose one-dimensional vertical prototype is (5.27), directly yielding (5.51).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.51",
+        "5.15",
+        "5.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "grid_axis_indices_5_51",
+          "statement": "The grid indices i, j, and k correspond respectively to the x, y, and z directions.",
+          "explanation": "This identifies the neighbor subscripts in the three displayed difference terms.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.51",
+          "equations": [
+            "5.51",
+            "5.15",
+            "5.27"
+          ]
+        },
+        {
+          "key": "explicit_forward_time_discretization_5_51",
+          "statement": "The time update is explicit, with all right-hand-side differences evaluated at time level n.",
+          "explanation": "The text calls these explicit schemes, and the displayed equation evaluates every neighbor term at level n.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.51",
+          "equations": [
+            "5.51",
+            "5.15",
+            "5.27"
+          ]
+        },
+        {
+          "key": "uniform_grid_spacings_5_51",
+          "statement": "The Cartesian grid spacings Delta x, Delta y, and Delta z are uniform in their respective directions.",
+          "explanation": "Constant Delta x, Delta y, and Delta z denominators in (5.51) require a uniform-grid interpretation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.51",
+          "equations": [
+            "5.51",
+            "5.15",
+            "5.27"
+          ]
+        },
+        {
+          "key": "spatially_constant_diffusivities_5_51",
+          "statement": "A and kappa are treated as spatially constant, so derivatives of the coefficients vanish.",
+          "explanation": "This lets the flux-divergence terms in (5.15) be written as A(c_xx + c_yy) + kappa c_zz and then as constant-coefficient difference stencils.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.51",
+          "equations": [
+            "5.51",
+            "5.15",
+            "5.27"
+          ]
+        },
+        {
+          "key": "centered_second_differences_5_51",
+          "statement": "Second derivatives are discretized by centered second differences of the form (c_{i+1} - 2c_i + c_{i-1}) / (Delta x)^2 in each direction.",
+          "explanation": "This supplies the i-/j-/k-neighbor stencils appearing in (5.51).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.51",
+          "equations": [
+            "5.51",
+            "5.15",
+            "5.27"
+          ]
+        },
+        {
+          "key": "suppressed_center_grid_index_5_51",
+          "statement": "The unsubscripted center values tilde c^n and tilde c^{n+1} denote values at the same common grid point (i,j,k) as the surrounding directional stencils.",
+          "explanation": "The displayed equation suppresses the common (i,j,k) index on the center terms while retaining i, j, or k on neighboring terms.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.51",
+          "equations": [
+            "5.51",
+            "5.15",
+            "5.27"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Under a uniform Cartesian grid, constant A and kappa, explicit forward time stepping, and centered second differences, equation (5.15) reduces to a three-direction diffusion update whose one-dimensional vertical prototype is (5.27), directly yielding (5.51).",
+        "steps": [
+          {
+            "previousExpression": "partial c / partial t = partial_x(A partial_x c) + partial_y(A partial_y c) + partial_z(kappa partial_z c)  [equation 5.15]",
+            "resultExpression": "partial c / partial t = A(c_xx + c_yy) + kappa c_zz",
+            "operation": "Expand the spatial derivatives and set derivatives of A and kappa to zero.",
+            "explanation": "Assuming spatially constant diffusivities removes the coefficient-gradient terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spatially_constant_diffusivities_5_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15",
+              "5.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "partial c / partial t = A(c_xx + c_yy) + kappa c_zz",
+            "resultExpression": "(c^{n+1} - c^n) / Delta t = A(c_xx + c_yy)^n + kappa(c_zz)^n",
+            "operation": "Apply forward Euler/explicit time discretization at time level n.",
+            "explanation": "The explicit n-level update is the multidimensional analog of the explicit scheme in (5.27).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_forward_time_discretization_5_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15",
+              "5.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(c^{n+1} - c^n) / Delta t = A(c_xx + c_yy)^n + kappa(c_zz)^n",
+            "resultExpression": "(c^{n+1} - c^n) / Delta t = A (c_{i+1}^n - 2c^n + c_{i-1}^n)/Delta x^2 + A (c_{j+1}^n - 2c^n + c_{j-1}^n)/Delta y^2 + kappa (c_{k+1}^n - 2c^n + c_{k-1}^n)/Delta z^2",
+            "operation": "Replace each second derivative by its centered second difference on the uniform grid.",
+            "explanation": "The i, j, and k subscripts identify neighboring points in x, y, and z, while the center index is suppressed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_axis_indices_5_51",
+              "uniform_grid_spacings_5_51",
+              "centered_second_differences_5_51",
+              "suppressed_center_grid_index_5_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15",
+              "5.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(c^{n+1} - c^n) / Delta t = A (c_{i+1}^n - 2c^n + c_{i-1}^n)/Delta x^2 + A (c_{j+1}^n - 2c^n + c_{j-1}^n)/Delta y^2 + kappa (c_{k+1}^n - 2c^n + c_{k-1}^n)/Delta z^2",
+            "resultExpression": "tilde c^{n+1} = tilde c^n + (A Delta t/Delta x^2)(tilde c_{i+1}^n - 2 tilde c^n + tilde c_{i-1}^n) + (A Delta t/Delta y^2)(tilde c_{j+1}^n - 2 tilde c^n + tilde c_{j-1}^n) + (kappa Delta t/Delta z^2)(tilde c_{k+1}^n - 2 tilde c^n + tilde c_{k-1}^n)",
+            "operation": "Multiply by Delta t, add tilde c^n to both sides, and adopt the discrete-field tilde notation.",
+            "explanation": "This rearrangement is exactly the three-dimensional explicit update displayed as (5.51); the vertical portion matches (5.27) with D = kappa Delta t/(Delta z)^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "suppressed_center_grid_index_5_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15",
+              "5.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The passage does not explicitly restate that A and kappa are spatially uniform; this is inferred from their being pulled outside the directional difference stencils.",
+          "Uniformity of Delta x, Delta y, and Delta z is not explicitly stated in the displayed passage, although constant spacings are used in (5.51).",
+          "The printed center values tilde c^n and tilde c^{n+1} omit the common (i,j,k) grid indices; this notation must be supplied by convention."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "explicit_multidimensional_update_5_51",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq51 (c : ℕ → ℤ → ℤ → ℤ → ℝ) (A κ dt dx dy dz : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j k : ℤ,\n    c (n + 1) i j k = c n i j k\n      + A * dt / dx ^ 2 * (c n (i + 1) j k - 2 * c n i j k + c n (i - 1) j k)\n      + A * dt / dy ^ 2 * (c n i (j + 1) k - 2 * c n i j k + c n i (j - 1) k)\n      + κ * dt / dz ^ 2 * (c n i j (k + 1) - 2 * c n i j k + c n i j (k - 1))",
+        "declarationCode": "theorem explicit_multidimensional_update_5_51 (c : ℕ → ℤ → ℤ → ℤ → ℝ) (A κ dt dx dy dz : ℝ) :\n    gfd05_eq51 c A κ dt dx dy dz ↔\n      ∀ n : ℕ, ∀ i j k : ℤ,\n        c (n + 1) i j k = c n i j k\n          + A * dt / dx ^ 2 * (c n (i + 1) j k - 2 * c n i j k + c n (i - 1) j k)\n          + A * dt / dy ^ 2 * (c n i (j + 1) k - 2 * c n i j k + c n i (j - 1) k)\n          + κ * dt / dz ^ 2 * (c n i j (k + 1) - 2 * c n i j k + c n i j (k - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "κ",
+          "dt",
+          "dx",
+          "dy",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "explicit_multidimensional_update_5_51",
+            "description": "Explicit multidimensional diffusion update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.52",
+      "title": "Multidimensional normal-mode ansatz",
+      "summary": "Equation (5.52) is introduced as the three-dimensional discrete Fourier/amplification-factor trial mode; substituting uniform Cartesian grid positions and splitting the exponential yields its displayed form.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fourier_trial_mode_5_52",
+          "statement": "c_{ijk}^n = A \\varrho^n \\exp[\\mathrm{i}(k_x x_i + k_y y_j + k_z z_k)]",
+          "explanation": "The target is obtained by positing a separable three-dimensional Fourier trial solution for the amplification-factor analysis.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.52",
+          "equations": [
+            "5.52"
+          ]
+        },
+        {
+          "key": "uniform_cartesian_indices_5_52",
+          "statement": "x_i = i \\Delta x, y_j = j \\Delta y, z_k = k \\Delta z",
+          "explanation": "The phase factors in (5.52) use integer spatial indices multiplying constant grid spacings.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.52",
+          "equations": [
+            "5.52"
+          ]
+        },
+        {
+          "key": "single_amplification_factor_5_52",
+          "statement": "The time dependence is the common complex amplification factor \\varrho^n, with amplitude A independent of the spatial indices.",
+          "explanation": "This is the von Neumann amplification-factor ansatz used to test the discrete equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.52",
+          "equations": [
+            "5.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.52) is introduced as the three-dimensional discrete Fourier/amplification-factor trial mode; substituting uniform Cartesian grid positions and splitting the exponential yields its displayed form.",
+        "steps": [
+          {
+            "previousExpression": "c_{ijk}^n = A \\varrho^n \\exp[\\mathrm{i}(k_x x_i + k_y y_j + k_z z_k)]",
+            "resultExpression": "\\tilde{c}^n = A \\varrho^n \\exp[\\mathrm{i}(i k_x \\Delta x + j k_y \\Delta y + k k_z \\Delta z)]",
+            "operation": "Substitute x_i=i\\Delta x, y_j=j\\Delta y, and z_k=k\\Delta z.",
+            "explanation": "Writes the Fourier phase using the discrete grid indices and spacings.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fourier_trial_mode_5_52",
+              "uniform_cartesian_indices_5_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A \\varrho^n \\exp[\\mathrm{i}(i k_x \\Delta x + j k_y \\Delta y + k k_z \\Delta z)]",
+            "resultExpression": "\\tilde{c}^n = A \\varrho^n e^{\\mathrm{i}(i k_x \\Delta x)} e^{\\mathrm{i}(j k_y \\Delta y)} e^{\\mathrm{i}(k k_z \\Delta z)}",
+            "operation": "Use \\exp(a+b+c)=\\exp(a)\\exp(b)\\exp(c).",
+            "explanation": "Separates the x, y, and z Fourier factors exactly as displayed in (5.52).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fourier_trial_mode_5_52",
+              "single_amplification_factor_5_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "multidimensional_normal_mode_5_52",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq52 (c : ℕ → ℤ → ℤ → ℤ → ℂ) (A kx ky kz dx dy dz : ℝ) (rho : ℂ) : Prop :=\n  ∀ n : ℕ, ∀ i j k : ℤ,\n    c n i j k = (A : ℂ) * rho ^ n *\n      Complex.exp (Complex.I * ((kx * dx * (i : ℝ)) : ℂ)) *\n      Complex.exp (Complex.I * ((ky * dy * (j : ℝ)) : ℂ)) *\n      Complex.exp (Complex.I * ((kz * dz * (k : ℝ)) : ℂ))",
+        "declarationCode": "theorem multidimensional_normal_mode_5_52 (c : ℕ → ℤ → ℤ → ℤ → ℂ) (A kx ky kz dx dy dz : ℝ) (rho : ℂ) :\n    gfd05_eq52 c A kx ky kz dx dy dz rho ↔\n      ∀ n : ℕ, ∀ i j k : ℤ,\n        c n i j k = (A : ℂ) * rho ^ n *\n          Complex.exp (Complex.I * ((kx * dx * (i : ℝ)) : ℂ)) *\n          Complex.exp (Complex.I * ((ky * dy * (j : ℝ)) : ℂ)) *\n          Complex.exp (Complex.I * ((kz * dz * (k : ℝ)) : ℂ)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "kx",
+          "ky",
+          "kz",
+          "dx",
+          "dy",
+          "dz",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "multidimensional_normal_mode_5_52",
+            "description": "Multidimensional normal-mode ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.53",
+      "title": "Multidimensional explicit stability condition",
+      "summary": "Substitution of the Fourier ansatz (5.52) into the explicit discrete update (5.51) gives a real amplification factor 1 minus four times a nonnegative sum of sine-squared terms; the von Neumann requirement |rho| <= 1, maximized at the Nyquist modes, yields the three-dimensional bound (5.53).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.53",
+        "5.51",
+        "5.52",
+        "5.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "von_neumann_stability_5_53",
+          "statement": "A Fourier mode is stable only if |\\varrho|\\leq 1 for every admissible wavenumber.",
+          "explanation": "The inequality (5.53) is obtained by requiring the amplification factor of (5.52) in (5.51) not to grow.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.53",
+          "equations": [
+            "5.53",
+            "5.51",
+            "5.52",
+            "5.35"
+          ]
+        },
+        {
+          "key": "real_fourier_wavenumbers_5_53",
+          "statement": "k_x, k_y, k_z are real wavenumbers in the admitted discrete mode range.",
+          "explanation": "Real phases permit the identity e^{ik\\Delta}-2+e^{-ik\\Delta}=-4\\sin^2(k\\Delta/2).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.53",
+          "equations": [
+            "5.53",
+            "5.51",
+            "5.52",
+            "5.35"
+          ]
+        },
+        {
+          "key": "nyquist_modes_admissible_5_53",
+          "statement": "The admissible modes include k_x\\Delta x=k_y\\Delta y=k_z\\Delta z=\\pi modulo 2\\pi, where each \\sin^2 term equals 1.",
+          "explanation": "The worst-case bound is obtained when all three sine-squared factors attain their maximum.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.53",
+          "equations": [
+            "5.53",
+            "5.51",
+            "5.52",
+            "5.35"
+          ]
+        },
+        {
+          "key": "nonnegative_diffusivities_5_53",
+          "statement": "\\mathcal{A}\\geq 0 and \\kappa\\geq 0.",
+          "explanation": "Nonnegative eddy and molecular diffusivities make the three amplification coefficients nonnegative.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.53",
+          "equations": [
+            "5.53",
+            "5.51",
+            "5.52",
+            "5.35"
+          ]
+        },
+        {
+          "key": "positive_grid_parameters_5_53",
+          "statement": "\\Delta t>0 and \\Delta x,\\Delta y,\\Delta z>0.",
+          "explanation": "Grid spacings and time step are positive, so the coefficient signs follow directly.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.53",
+          "equations": [
+            "5.53",
+            "5.51",
+            "5.52",
+            "5.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substitution of the Fourier ansatz (5.52) into the explicit discrete update (5.51) gives a real amplification factor 1 minus four times a nonnegative sum of sine-squared terms; the von Neumann requirement |rho| <= 1, maximized at the Nyquist modes, yields the three-dimensional bound (5.53).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c^{n+1}=\\tilde c^n+\\frac{\\mathcal A\\Delta t}{\\Delta x^2}(\\tilde c_{i+1}^n-2\\tilde c^n+\\tilde c_{i-1}^n)+\\frac{\\mathcal A\\Delta t}{\\Delta y^2}(\\tilde c_{j+1}^n-2\\tilde c^n+\\tilde c_{j-1}^n)+\\frac{\\kappa\\Delta t}{\\Delta z^2}(\\tilde c_{k+1}^n-2\\tilde c^n+\\tilde c_{k-1}^n)",
+            "resultExpression": "\\varrho=1+D_x(e^{ik_x\\Delta x}-2+e^{-ik_x\\Delta x})+D_y(e^{ik_y\\Delta y}-2+e^{-ik_y\\Delta y})+D_z(e^{ik_z\\Delta z}-2+e^{-ik_z\\Delta z}),\\quad D_x=\\frac{\\mathcal A\\Delta t}{\\Delta x^2},\\ D_y=\\frac{\\mathcal A\\Delta t}{\\Delta y^2},\\ D_z=\\frac{\\kappa\\Delta t}{\\Delta z^2}",
+            "operation": "Substitute the single Fourier mode (5.52), divide by the common factor \\tilde c^n, and identify the amplification factor.",
+            "explanation": "Each shifted grid value contributes the corresponding phase factor e^{\\pm i k\\Delta}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_fourier_wavenumbers_5_53"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.52",
+              "5.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho=1+D_x(e^{ik_x\\Delta x}-2+e^{-ik_x\\Delta x})+D_y(e^{ik_y\\Delta y}-2+e^{-ik_y\\Delta y})+D_z(e^{ik_z\\Delta z}-2+e^{-ik_z\\Delta z})",
+            "resultExpression": "\\varrho=1-4\\left[D_x\\sin^2\\!\\left(\\frac{k_x\\Delta x}{2}\\right)+D_y\\sin^2\\!\\left(\\frac{k_y\\Delta y}{2}\\right)+D_z\\sin^2\\!\\left(\\frac{k_z\\Delta z}{2}\\right)\\right]",
+            "operation": "Apply e^{i\\theta}-2+e^{-i\\theta}=-4\\sin^2(\\theta/2) to each coordinate term.",
+            "explanation": "This makes the amplification factor manifestly real and expresses it through nonnegative sine-squared weights.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_fourier_wavenumbers_5_53",
+              "nonnegative_diffusivities_5_53",
+              "positive_grid_parameters_5_53"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.52",
+              "5.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho=1-4S,\\quad S=D_x\\sin^2\\!\\left(\\frac{k_x\\Delta x}{2}\\right)+D_y\\sin^2\\!\\left(\\frac{k_y\\Delta y}{2}\\right)+D_z\\sin^2\\!\\left(\\frac{k_z\\Delta z}{2}\\right)",
+            "resultExpression": "-1\\leq\\varrho\\leq1\\quad\\Longleftrightarrow\\quad S\\leq\\frac{1}{2}",
+            "operation": "Impose the von Neumann condition |\\varrho|\\leq1 and solve the lower bound \\varrho\\geq-1.",
+            "explanation": "Since S\\geq0, the inequality \\varrho=1-4S\\leq1 is automatic; 1-4S\\geq-1 is equivalent to S\\leq1/2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "von_neumann_stability_5_53",
+              "nonnegative_diffusivities_5_53"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.52",
+              "5.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "S=D_x\\sin^2\\!\\left(\\frac{k_x\\Delta x}{2}\\right)+D_y\\sin^2\\!\\left(\\frac{k_y\\Delta y}{2}\\right)+D_z\\sin^2\\!\\left(\\frac{k_z\\Delta z}{2}\\right)\\leq\\frac{1}{2}",
+            "resultExpression": "\\frac{\\mathcal A\\Delta t}{\\Delta x^2}+\\frac{\\mathcal A\\Delta t}{\\Delta y^2}+\\frac{\\kappa\\Delta t}{\\Delta z^2}\\leq\\frac{1}{2}",
+            "operation": "Take the supremum over admissible modes, using \\sin^2\\leq1 with equality for the Nyquist phases.",
+            "explanation": "The condition for all modes is set by the largest possible value S_{\\max}=D_x+D_y+D_z, which is exactly the left side of (5.53).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nyquist_modes_admissible_5_53",
+              "nonnegative_diffusivities_5_53",
+              "positive_grid_parameters_5_53"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.52",
+              "5.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target surroundingText is truncated immediately around (5.53), so it does not restate the von Neumann criterion |rho|<=1 or explicitly quote the introduction to ansatz (5.52); their roles are identified from candidate equations (5.51), (5.52), and the standard stability requirement used for the one-dimensional case (5.35)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "multidimensional_stability_condition_5_53",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq53 (A κ dt dx dy dz : ℝ) : Prop :=\n  A * dt / dx ^ 2 + A * dt / dy ^ 2 + κ * dt / dz ^ 2 ≤ 1 / 2",
+        "declarationCode": "theorem multidimensional_stability_condition_5_53 (A κ dt dx dy dz : ℝ) :\n    gfd05_eq53 A κ dt dx dy dz ↔\n      A * dt / dx ^ 2 + A * dt / dy ^ 2 + κ * dt / dz ^ 2 ≤ 1 / 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "A",
+          "κ",
+          "dt",
+          "dx",
+          "dy",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "multidimensional_stability_condition_5_53",
+            "description": "Multidimensional explicit stability condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The inequality is stated as a predicate; its derivation from the multidimensional amplification factor is not formalized here."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.54",
+      "title": "Matrix linear system",
+      "summary": "Equation (5.54) is introduced as the general matrix representation of any linear system of simultaneous equations, with coefficients, unknowns, and boundary or forcing terms grouped into A, x, and b; it is a definitional premise rather than a result derived from earlier numbered equations.",
+      "category": "mathematical_theorem",
+      "sourceEquationNumbers": [
+        "5.54"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "linear_system_matrix_representation_5_54",
+          "statement": "A linear system of simultaneous equations has its coefficients gathered into a matrix A, its unknowns into a vector x, and any boundary values and external forcing terms into a vector b.",
+          "explanation": "This is the definitional packaging that directly constitutes the target matrix equation rather than a consequence of earlier numbered equations.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.54",
+          "equations": [
+            "5.54"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.54) is introduced as the general matrix representation of any linear system of simultaneous equations, with coefficients, unknowns, and boundary or forcing terms grouped into A, x, and b; it is a definitional premise rather than a result derived from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "linear_system_5_54",
+        "imports": [],
+        "definitionsCode": "abbrev Gfd05Vec54 (n : ℕ) := Fin n → ℝ\n\nnoncomputable def gfd05_eq54 {n : ℕ} (A : Gfd05Vec54 n →ₗ[ℝ] Gfd05Vec54 n) (x b : Gfd05Vec54 n) : Prop :=\n  A x = b",
+        "declarationCode": "theorem linear_system_5_54 (n : ℕ) (A : Gfd05Vec54 n →ₗ[ℝ] Gfd05Vec54 n) (x b : Gfd05Vec54 n) :\n    gfd05_eq54 A x b ↔ A x = b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "A",
+          "x",
+          "b"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_system_5_54",
+            "description": "Matrix linear system"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.55",
+      "title": "Stationary linear iteration",
+      "summary": "Splitting A = B - C in A x = b gives B x = C x + b, and lagging the RHS to the current iterate while assigning the next iterate to the LHS yields B x^{(p+1)} = C x^{(p)} + b.",
+      "category": "mathematical_theorem",
+      "sourceEquationNumbers": [
+        "5.55",
+        "5.54"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "matrix_splitting_5_55",
+          "statement": "A = B - C",
+          "explanation": "This splitting rewrites the original system so that the RHS can be lagged in an iterative step.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.55",
+          "equations": [
+            "5.55",
+            "5.54"
+          ]
+        },
+        {
+          "key": "iterative_sequence_indices_5_55",
+          "statement": "x^{(p+1)} denotes the next iterate and x^{(p)} the current iterate in a repeated application.",
+          "explanation": "The target equation replaces the solution on the LHS by the next iterate and the solution on the RHS by the current iterate.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.55",
+          "equations": [
+            "5.55",
+            "5.54"
+          ]
+        },
+        {
+          "key": "B_invertible_5_55",
+          "statement": "B is invertible/easy to invert.",
+          "explanation": "Invertibility ensures each new iterate is uniquely determined when the matrix equation is advanced.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.55",
+          "equations": [
+            "5.55",
+            "5.54"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Splitting A = B - C in A x = b gives B x = C x + b, and lagging the RHS to the current iterate while assigning the next iterate to the LHS yields B x^{(p+1)} = C x^{(p)} + b.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{A}\\mathbf{x}=\\mathbf{b}",
+            "resultExpression": "(\\mathbf{B}-\\mathbf{C})\\mathbf{x}=\\mathbf{b}",
+            "operation": "substitute the splitting A = B - C",
+            "explanation": "Rewrite equation (5.54) using the chosen matrix split.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "matrix_splitting_5_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\mathbf{B}-\\mathbf{C})\\mathbf{x}=\\mathbf{b}",
+            "resultExpression": "\\mathbf{B}\\mathbf{x}=\\mathbf{C}\\mathbf{x}+\\mathbf{b}",
+            "operation": "move C x to the right-hand side",
+            "explanation": "Place the part chosen for the iterative update on one side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "matrix_splitting_5_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{B}\\mathbf{x}=\\mathbf{C}\\mathbf{x}+\\mathbf{b}",
+            "resultExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)}=\\mathbf{C}\\mathbf{x}^{(p)}+\\mathbf{b}",
+            "operation": "replace the left solution by the next iterate and the right solution by the current iterate",
+            "explanation": "This produces the repeated iterative update stated as (5.55); invertibility of B makes the next iterate unique.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "iterative_sequence_indices_5_55",
+              "B_invertible_5_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "stationary_iteration_5_55",
+        "imports": [],
+        "definitionsCode": "abbrev Gfd05Vec55 (n : ℕ) := Fin n → ℝ\n\nnoncomputable def gfd05_eq55 {n : ℕ} (B C : Gfd05Vec55 n →ₗ[ℝ] Gfd05Vec55 n)\n    (b : Gfd05Vec55 n) (x : ℕ → Gfd05Vec55 n) : Prop :=\n  ∀ p : ℕ, B (x (p + 1)) = C (x p) + b",
+        "declarationCode": "theorem stationary_iteration_5_55 (n : ℕ) (B C : Gfd05Vec55 n →ₗ[ℝ] Gfd05Vec55 n)\n    (b : Gfd05Vec55 n) (x : ℕ → Gfd05Vec55 n) :\n    gfd05_eq55 B C b x ↔ ∀ p : ℕ, B (x (p + 1)) = C (x p) + b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "B",
+          "C",
+          "b",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "stationary_iteration_5_55",
+            "description": "Stationary linear iteration"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.56",
+      "title": "Equivalent residual-correction iteration update",
+      "summary": "Substituting C = B - A into equation 5.55, rearranging, and left-multiplying by the inverse of B yields update formula 5.56.",
+      "category": "mathematical_theorem",
+      "sourceEquationNumbers": [
+        "5.56",
+        "5.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c_equals_b_minus_a_5_56",
+          "statement": "\\mathbf{C} = \\mathbf{B} - \\mathbf{A}",
+          "explanation": "This definition converts the C-based update in equation 5.55 into an expression involving B and the original matrix A.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.56",
+          "equations": [
+            "5.56",
+            "5.55"
+          ]
+        },
+        {
+          "key": "b_is_invertible_5_56",
+          "statement": "\\mathbf{B}^{-1} exists",
+          "explanation": "Left multiplication by B^(-1) is required to isolate x^(p+1).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.56",
+          "equations": [
+            "5.56",
+            "5.55"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting C = B - A into equation 5.55, rearranging, and left-multiplying by the inverse of B yields update formula 5.56.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = \\mathbf{C}\\mathbf{x}^{(p)} + \\mathbf{b}",
+            "resultExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = (\\mathbf{B} - \\mathbf{A})\\mathbf{x}^{(p)} + \\mathbf{b}",
+            "operation": "substitute C = B - A",
+            "explanation": "The source explicitly states that C is defined as B - A.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_equals_b_minus_a_5_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = (\\mathbf{B} - \\mathbf{A})\\mathbf{x}^{(p)} + \\mathbf{b}",
+            "resultExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = \\mathbf{B}\\mathbf{x}^{(p)} - \\mathbf{A}\\mathbf{x}^{(p)} + \\mathbf{b}",
+            "operation": "distribute matrix multiplication over subtraction and addition",
+            "explanation": "Matrix multiplication distributes over addition of matrices acting on the same vector.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = \\mathbf{B}\\mathbf{x}^{(p)} - \\mathbf{A}\\mathbf{x}^{(p)} + \\mathbf{b}",
+            "resultExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = \\mathbf{B}\\mathbf{x}^{(p)} + \\left(\\mathbf{b} - \\mathbf{A}\\mathbf{x}^{(p)}\\right)",
+            "operation": "rearrange and group the additive terms",
+            "explanation": "This isolates the residual b - A x^(p) as a single vector.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{B}\\mathbf{x}^{(p+1)} = \\mathbf{B}\\mathbf{x}^{(p)} + \\left(\\mathbf{b} - \\mathbf{A}\\mathbf{x}^{(p)}\\right)",
+            "resultExpression": "\\mathbf{x}^{(p+1)} = \\mathbf{x}^{(p)} + \\mathbf{B}^{-1}\\left(\\mathbf{b} - \\mathbf{A}\\mathbf{x}^{(p)}\\right)",
+            "operation": "left-multiply by B^(-1)",
+            "explanation": "Using B^(-1)B = I and distributivity gives the stated update formula.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "b_is_invertible_5_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "iteration_update_5_56",
+        "imports": [],
+        "definitionsCode": "abbrev Gfd05Vec56 (n : ℕ) := Fin n → ℝ",
+        "declarationCode": "theorem iteration_update_5_56 (n : ℕ) (B : Gfd05Vec56 n ≃ₗ[ℝ] Gfd05Vec56 n)\n    (A C : Gfd05Vec56 n →ₗ[ℝ] Gfd05Vec56 n) (b : Gfd05Vec56 n) (x : ℕ → Gfd05Vec56 n)\n    (h55 : ∀ p : ℕ, B (x (p + 1)) = C (x p) + b)\n    (hA : A = (B : Gfd05Vec56 n →ₗ[ℝ] Gfd05Vec56 n) - C) :\n    ∀ p : ℕ, x (p + 1) = x p + B.symm (b - A (x p)) := by\n  intro p\n  have hC : C = (B : Gfd05Vec56 n →ₗ[ℝ] Gfd05Vec56 n) - A := by\n    rw [hA]; abel\n  have hres : B (x (p + 1)) = B (x p) + (b - A (x p)) := by\n    rw [h55 p, hC]\n    simp only [LinearMap.add_apply, LinearMap.neg_apply, sub_eq_add_neg]\n    ac_rfl\n  have h2 := congrArg (fun y : Gfd05Vec56 n => B.symm y) hres\n  simp only [map_add, LinearEquiv.symm_apply_apply] at h2\n  exact h2",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "B",
+          "A",
+          "C",
+          "b",
+          "x",
+          "h55",
+          "hA"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "iteration_update_5_56",
+            "description": "Equivalent residual-correction iteration update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine linear-algebra proof from 5.55, A = B - C, and the invertibility of B (represented by a linear equivalence)."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.57",
+      "title": "Partially implicit multidimensional diffusion update",
+      "summary": "Starting from the fully explicit three-dimensional update in 5.51, retain its horizontal difference terms at time level n, and replace its vertical difference term by the implicit vertical stencil from 5.41 using D = κ Δt / Δz² from 5.26, as directed by the stated vertical-implicit/horizontal-explicit discretization assumption.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.57",
+        "5.51",
+        "5.41",
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertical_implicit_horizontal_explicit_5_57",
+          "statement": "Use the implicit time level n+1 only for the vertical diffusion terms and keep the horizontal diffusion terms explicit at level n.",
+          "explanation": "This selects the mixed explicit-horizontal/implicit-vertical update instead of the fully explicit update in 5.51 or a fully implicit multidimensional scheme.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.57",
+          "equations": [
+            "5.57",
+            "5.51",
+            "5.41",
+            "5.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the fully explicit three-dimensional update in 5.51, retain its horizontal difference terms at time level n, and replace its vertical difference term by the implicit vertical stencil from 5.41 using D = κ Δt / Δz² from 5.26, as directed by the stated vertical-implicit/horizontal-explicit discretization assumption.",
+        "steps": [
+          {
+            "previousExpression": "5.51: fully explicit update with vertical differences evaluated at n",
+            "resultExpression": "\\tilde {c} ^ {n + 1} = \\tilde {c} ^ {n} + \\frac {\\mathcal {A} \\Delta t}{\\Delta x ^ {2}} (\\tilde {c} _ {i + 1} ^ {n} - 2 \\tilde {c} ^ {n} + \\tilde {c} _ {i - 1} ^ {n}) + \\frac {\\mathcal {A} \\Delta t}{\\Delta y ^ {2}} (\\tilde {c} _ {j + 1} ^ {n} - 2 \\tilde {c} ^ {n} + \\tilde {c} _ {j - 1} ^ {n}) + V_{\\text{explicit}}^n",
+            "operation": "separate the horizontal explicit terms from the vertical contribution",
+            "explanation": "The textual assumption keeps the horizontal components explicit at level n.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_implicit_horizontal_explicit_5_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.41",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "V_{\\text{explicit}}^n = \\frac {\\kappa \\Delta t}{\\Delta z ^ {2}} (\\tilde {c} _ {k + 1} ^ {n} - 2 \\tilde {c} ^ {n} + \\tilde {c} _ {k - 1} ^ {n})",
+            "resultExpression": "V_{\\text{implicit}}^{n+1} = \\frac {\\kappa \\Delta t}{\\Delta z ^ {2}} (\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1})",
+            "operation": "replace the vertical stencil evaluation time level from n to n+1",
+            "explanation": "Equation 5.41 gives the implicit vertical stencil, and equation 5.26 identifies its D with κ Δt / Δz².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_implicit_horizontal_explicit_5_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.41",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "horizontal-explicit terms + V_{\\text{implicit}}^{n+1}",
+            "resultExpression": "\\tilde {c} ^ {n + 1} = \\tilde {c} ^ {n} + \\frac {\\mathcal {A} \\Delta t}{\\Delta x ^ {2}} (\\tilde {c} _ {i + 1} ^ {n} - 2 \\tilde {c} ^ {n} + \\tilde {c} _ {i - 1} ^ {n}) + \\frac {\\mathcal {A} \\Delta t}{\\Delta y ^ {2}} (\\tilde {c} _ {j + 1} ^ {n} - 2 \\tilde {c} ^ {n} + \\tilde {c} _ {j - 1} ^ {n}) + \\frac {\\kappa \\Delta t}{\\Delta z ^ {2}} (\\tilde {c} _ {k + 1} ^ {n + 1} - 2 \\tilde {c} ^ {n + 1} + \\tilde {c} _ {k - 1} ^ {n + 1})",
+            "operation": "assemble the mixed explicit-horizontal/implicit-vertical update",
+            "explanation": "This is equation 5.57.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_implicit_horizontal_explicit_5_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.51",
+              "5.41",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "partially_implicit_multidimensional_update_5_57",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq57 (c : ℕ → ℤ → ℤ → ℤ → ℝ) (A κ dt dx dy dz : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j k : ℤ,\n    c (n + 1) i j k = c n i j k\n      + A * dt / dx ^ 2 * (c n (i + 1) j k - 2 * c n i j k + c n (i - 1) j k)\n      + A * dt / dy ^ 2 * (c n i (j + 1) k - 2 * c n i j k + c n i (j - 1) k)\n      + κ * dt / dz ^ 2 * (c (n + 1) i j (k + 1) - 2 * c (n + 1) i j k + c (n + 1) i j (k - 1))",
+        "declarationCode": "theorem partially_implicit_multidimensional_update_5_57 (c : ℕ → ℤ → ℤ → ℤ → ℝ)\n    (A κ dt dx dy dz : ℝ) :\n    gfd05_eq57 c A κ dt dx dy dz ↔\n      ∀ n : ℕ, ∀ i j k : ℤ,\n        c (n + 1) i j k = c n i j k\n          + A * dt / dx ^ 2 * (c n (i + 1) j k - 2 * c n i j k + c n (i - 1) j k)\n          + A * dt / dy ^ 2 * (c n i (j + 1) k - 2 * c n i j k + c n i (j - 1) k)\n          + κ * dt / dz ^ 2 * (c (n + 1) i j (k + 1) - 2 * c (n + 1) i j k + c (n + 1) i j (k - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "κ",
+          "dt",
+          "dx",
+          "dy",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "partially_implicit_multidimensional_update_5_57",
+            "description": "Partially implicit multidimensional diffusion update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative equation statement verified by unfolding."
+        ],
+        "fidelityGaps": []
+      }
     }
   ]
 }

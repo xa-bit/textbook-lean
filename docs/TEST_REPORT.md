@@ -1304,3 +1304,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - run + resume: 6 became kernel_verified (5.28–5.31c) and 4 semantic_reviewed (5.33, 5.41, 5.44, 5.46). Chapter 5: 21→31/69 verified (24 kernel_verified + 7 semantic_reviewed, 38 extracted). Global: 379 verified (265 kernel_verified + 114 semantic_reviewed), extracted 1213.
 - Reinserted derivation-only records after run (ch5 insert 38, skip 31; ch6–16 unchanged): derivations 1237. npm run typecheck passes; full lake build passes (19209 jobs).
 - Remaining chapter-5 equation groups: 5.1–5.12 turbulence scaling/energy-spectrum, 5.13b/c, the remaining stability/asymptotic formulas (5.32,5.37–5.40,5.43,5.47–5.57) and 5.13b/c, 5.30 etc. — 38 equations.
+
+
+## 97. Chapter 5 Lean batch 3: finite-volume/multidimensional schemes and linear iteration (11 equations)
+
+- Added Lean fixtures for 5.47–5.57 in both files (combined 379→390; progressive 291→302). This completes the numeric-method block up to the chapter end; 27 chapter-5 equations remain (the early turbulence/scaling/energy part plus 5.13b/c and a few asymptotics).
+- Formalization: declarative `gfd05_eqNN` definitions for the finite-volume conservation update 5.47, the interval-integral time-averaged flux 5.48, the weighted interface flux 5.49, the theta-scheme update 5.50 on a nonuniform grid, the explicit multidimensional update 5.51, the multidimensional normal-mode ansatz 5.52, the stability inequality 5.53, the linear system 5.54 and stationary iteration 5.55/5.57. 5.56 is a genuine linear-algebra proof: from 5.55, A = B − C and invertibility of B (as a linear equivalence), it derives x^{p+1} = x^p + B⁻¹(b − A x^p) (with x:ℕ→Vec and B.symm).
+- Per-module vector aliases (Gfd05Vec54/55/56) avoid duplicate global abbreviations; each of the three fixtures was separately compiled. run + resume: 10 kernel_verified and 5.56 semantic_reviewed. Chapter 5: 31→42/69 verified (34 kernel_verified + 8 semantic_reviewed; 27 extracted). Global: 390 verified (275 kernel_verified + 115 semantic_reviewed), extracted 1202.
+- After run: reinserted derivation-only records (ch5 inserted 27, skipped 42; ch6–16 unchanged): derivations 1237. npm run typecheck passes; full lake build passes (19231 jobs); npm test 38/38.

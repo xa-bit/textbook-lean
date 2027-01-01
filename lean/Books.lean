@@ -282,6 +282,17 @@ import Books.Gfd.Chapter05.Eq_5_42
 import Books.Gfd.Chapter05.Eq_5_44
 import Books.Gfd.Chapter05.Eq_5_45
 import Books.Gfd.Chapter05.Eq_5_46
+import Books.Gfd.Chapter05.Eq_5_47
+import Books.Gfd.Chapter05.Eq_5_48
+import Books.Gfd.Chapter05.Eq_5_49
+import Books.Gfd.Chapter05.Eq_5_50
+import Books.Gfd.Chapter05.Eq_5_51
+import Books.Gfd.Chapter05.Eq_5_52
+import Books.Gfd.Chapter05.Eq_5_53
+import Books.Gfd.Chapter05.Eq_5_54
+import Books.Gfd.Chapter05.Eq_5_55
+import Books.Gfd.Chapter05.Eq_5_56
+import Books.Gfd.Chapter05.Eq_5_57
 import Books.Gfd.Chapter05.Eq_5_7
 import Books.Gfd.Chapter06.Eq_6_10
 import Books.Gfd.Chapter06.Eq_6_11
