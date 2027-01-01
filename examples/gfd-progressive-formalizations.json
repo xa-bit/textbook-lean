@@ -44982,6 +44982,1677 @@
         ],
         "fidelityGaps": []
       }
+    },
+    {
+      "title": "Horizontal y-component of the Fickian eddy flux",
+      "summary": "Equation (5.13b) is directly introduced as the y-component constitutive relation of the three-dimensional concentration flux, so it is treated as a primitive source premise.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.13b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "flux_components_directly_stipulated_5_13b",
+          "statement": "The displayed Cartesian component laws are stipulated directly as the components of the three-dimensional concentration-flux vector, including the y-component q_y = -\\mathcal{A}\\,\\partial c/\\partial y.",
+          "explanation": "The textbook introduces (5.13a)-(5.13c) jointly as the components of the flux vector, rather than deriving the y-component from an earlier equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.13b",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.13b) is directly introduced as the y-component constitutive relation of the three-dimensional concentration flux, so it is treated as a primitive source premise.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No earlier numbered equation is explicitly invoked for q_y. Although (5.13a) has the analogous x-form with the same coefficient, deriving (5.13b) from it would require an additional coordinate-symmetry/horizontal-isotropy assumption not stated in the supplied text; the textbook instead presents all three components together."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fickian_flux_y_5_13b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq13b (c qy : ℝ → ℝ → ℝ → ℝ) (A : ℝ) : Prop :=\n  ∀ x y z : ℝ, qy x y z = -A * deriv (fun y' : ℝ => c x y' z) y",
+        "declarationCode": "theorem fickian_flux_y_5_13b (c qy : ℝ → ℝ → ℝ → ℝ) (A : ℝ) :\n    gfd05_eq13b c qy A ↔\n      ∀ x y z : ℝ, qy x y z = -A * deriv (fun y' : ℝ => c x y' z) y :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qy",
+          "A"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fickian_flux_y_5_13b",
+            "description": "Horizontal y-component of the Fickian eddy flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.13b"
+    },
+    {
+      "title": "Vertical z-component of the Fickian eddy flux",
+      "summary": "Equation 5.13c is introduced as a primitive componentwise constitutive specification of the vertical diffusive flux with diffusivity kappa, not derived from earlier numbered equations in the supplied context.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertical_component_specified_with_kappa_5_13c",
+          "statement": "The vertical concentration flux is specified directly as q_z = -kappa * partial(c)/partial(z) within the componentwise three-dimensional flux vector.",
+          "explanation": "The supplied text introduces the three flux components directly and supplies the vertical component with diffusivity kappa; no derivation of this component from an earlier numbered equation is shown.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.13c",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 5.13c is introduced as a primitive componentwise constitutive specification of the vertical diffusive flux with diffusivity kappa, not derived from earlier numbered equations in the supplied context.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not derive 5.13c from 5.11, 5.12, 5.13a, or 5.13b, and does not explain why the vertical coefficient is kappa rather than the horizontal eddy coefficient."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fickian_flux_z_5_13c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq13c (c qz : ℝ → ℝ → ℝ → ℝ) (κ : ℝ) : Prop :=\n  ∀ x y z : ℝ, qz x y z = -κ * deriv (fun z' : ℝ => c x y z') z",
+        "declarationCode": "theorem fickian_flux_z_5_13c (c qz : ℝ → ℝ → ℝ → ℝ) (κ : ℝ) :\n    gfd05_eq13c c qz κ ↔\n      ∀ x y z : ℝ, qz x y z = -κ * deriv (fun z' : ℝ => c x y z') z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qz",
+          "κ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fickian_flux_z_5_13c",
+            "description": "Vertical z-component of the Fickian eddy flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.13c"
+    },
+    {
+      "title": "Net import of tracer through a rectangular control volume",
+      "summary": "The target is the six-face finite-volume import rate for a rectangular box: treat q_x, q_y, and q_z as signed per-area-per-time fluxes, multiply each opposite-face flux difference by the corresponding face area, and sum the x-, y-, and z-pair contributions.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "per_time_basis_eq020",
+          "statement": "The stated net import is a rate per unit time.",
+          "explanation": "Each q-component is therefore used as a time rate when forming the face contributions.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "box_volume_element_eq020",
+          "statement": "The control volume has coordinate extents dx, dy, and dz and volume dx dy dz.",
+          "explanation": "The three pairs of opposite faces have areas dy dz, dx dz, and dx dy.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "unit_area_flux_definition_eq020",
+          "statement": "q_i is the signed amount transported per unit area normal to the i-direction per unit time.",
+          "explanation": "Multiplying q_i by a face area gives the transport rate through that face.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "positive_flux_direction_eq020",
+          "statement": "q_i is positive in the positive coordinate direction, so it enters through a lower-coordinate face and leaves through an upper-coordinate face.",
+          "explanation": "This fixes the sign of each inflow-minus-outflow bracket.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "uniform_face_flux_approximation_eq020",
+          "statement": "The flux on each small face is represented by q_i evaluated at the stated face coordinate.",
+          "explanation": "Allows replacing the face integral by q_i times the face area; this is the usual infinitesimal-volume approximation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "additive_face_contributions_eq020",
+          "statement": "Net import is the sum of the inflow-minus-outflow contributions from the three pairs of opposite faces.",
+          "explanation": "The six planar faces account for the boundary transport in the control-volume inventory statement.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the six-face finite-volume import rate for a rectangular box: treat q_x, q_y, and q_z as signed per-area-per-time fluxes, multiply each opposite-face flux difference by the corresponding face area, and sum the x-, y-, and z-pair contributions.",
+        "steps": [
+          {
+            "previousExpression": "qx per unit area per time in the x-direction",
+            "resultExpression": "[q_x(x,y,z) - q_x(x+dx,y,z)] dy dz",
+            "operation": "Multiply the inflow-minus-outflow flux difference by the two x-normal face areas dy dz.",
+            "explanation": "Positive qx enters through the face at x and exits through the face at x+dx, each of area dy dz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "per_time_basis_eq020",
+              "box_volume_element_eq020",
+              "unit_area_flux_definition_eq020",
+              "positive_flux_direction_eq020",
+              "uniform_face_flux_approximation_eq020"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "qy per unit area per time in the y-direction",
+            "resultExpression": "[q_y(x,y,z) - q_y(x,y+dy,z)] dx dz",
+            "operation": "Multiply the inflow-minus-outflow flux difference by the two y-normal face areas dx dz.",
+            "explanation": "Positive qy enters through the face at y and exits through the face at y+dy, each of area dx dz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "per_time_basis_eq020",
+              "box_volume_element_eq020",
+              "unit_area_flux_definition_eq020",
+              "positive_flux_direction_eq020",
+              "uniform_face_flux_approximation_eq020"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "qz per unit area per time in the z-direction",
+            "resultExpression": "[q_z(x,y,z) - q_z(x,y,z+dz)] dx dy",
+            "operation": "Multiply the inflow-minus-outflow flux difference by the two z-normal face areas dx dy.",
+            "explanation": "Positive qz enters through the face at z and exits through the face at z+dz, each of area dx dy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "per_time_basis_eq020",
+              "box_volume_element_eq020",
+              "unit_area_flux_definition_eq020",
+              "positive_flux_direction_eq020",
+              "uniform_face_flux_approximation_eq020"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(x-face contribution) + (y-face contribution) + (z-face contribution)",
+            "resultExpression": "[q_x(x,y,z) - q_x(x+dx,y,z)] dy dz + [q_y(x,y,z) - q_y(x,y+dy,z)] dx dz + [q_z(x,y,z) - q_z(x,y,z+dz)] dx dy",
+            "operation": "Sum the three face-pair net import rates.",
+            "explanation": "The boundary contribution to the box inventory is the additive sum over its six faces.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "additive_face_contributions_eq020"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText does not explicitly define q_x, q_y, or q_z; their unit-area-rate interpretation and positive-direction sign convention are treated as implicit standard notation.",
+          "The supplied surroundingText does not include the earlier numbered flux relations, so no numbered equation is cited as a direct source.",
+          "The displayed face expression uses point values rather than face averages; it is understood in the subsequent infinitesimal-volume limit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "net_import_volume_5_020",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_netImport20 (qx qy qz : ℝ → ℝ → ℝ → ℝ) (dx dy dz : ℝ) (x y z : ℝ) : ℝ :=\n  (qx x y z - qx (x + dx) y z) * dy * dz\n    + (qy x y z - qy x (y + dy) z) * dx * dz\n    + (qz x y z - qz x y (z + dz)) * dx * dy\n\nnoncomputable def gfd05_eq020 (qx qy qz : ℝ → ℝ → ℝ → ℝ) (dx dy dz x y z : ℝ) : Prop :=\n  gfd05_netImport20 qx qy qz dx dy dz x y z =\n    (qx x y z - qx (x + dx) y z) * dy * dz\n      + (qy x y z - qy x (y + dy) z) * dx * dz\n      + (qz x y z - qz x y (z + dz)) * dx * dy",
+        "declarationCode": "theorem net_import_volume_5_020 (qx qy qz : ℝ → ℝ → ℝ → ℝ) (dx dy dz x y z : ℝ) :\n    gfd05_eq020 qx qy qz dx dy dz x y z ↔\n      gfd05_netImport20 qx qy qz dx dy dz x y z =\n        (qx x y z - qx (x + dx) y z) * dy * dz\n          + (qy x y z - qy x (y + dy) z) * dx * dz\n          + (qz x y z - qz x y (z + dz)) * dx * dy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "qx",
+          "qy",
+          "qz",
+          "dx",
+          "dy",
+          "dz",
+          "x",
+          "y",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "net_import_volume_5_020",
+            "description": "Net import of tracer through a rectangular control volume"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq020"
+    },
+    {
+      "title": "Tracer conservation for an elementary control volume",
+      "summary": "Integrating tracer conservation over a fixed elementary cell gives the rate of change of its amount equal to net inward boundary flux; identifying the amount as c dx dy dz and the boundary flux as Net import yields the target balance.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "total_amount_in_cell_eq021",
+          "statement": "For a cell of dimensions dx, dy, dz, the amount of tracer in the cell is c*dx*dy*dz.",
+          "explanation": "The source text explicitly identifies c dx dy dz as the amount inside the volume, so the time derivative of this quantity is the rate of change of tracer amount.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "conservative_budget_eq021",
+          "statement": "For the cell, d/dt(amount) = Net import, with no additional internal source or sink term.",
+          "explanation": "The text states that net import increases the amount in the volume on a per-time basis and writes this as equality.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "fixed_control_volume_eq021",
+          "statement": "dx, dy, and dz are fixed during the per-time budget balance, so the time derivative acts on the amount in a fixed cell.",
+          "explanation": "A budget of change inside a specified volume requires the cell dimensions to remain fixed while c changes.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "net_import_definition_eq021",
+          "statement": "Net import means total inward boundary flux minus total outward boundary flux over the cell faces.",
+          "explanation": "This is the boundary-flux content needed for the verbal term Net import in the cell balance.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "smooth_concentration_eq021",
+          "statement": "c is smooth enough that, for an infinitesimal rectangular cell, the integrated amount is c*dx*dy*dz to differential order.",
+          "explanation": "The step from an integral over the cell to c dx dy dz treats c as uniform to leading order in the infinitesimal-cell limit.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating tracer conservation over a fixed elementary cell gives the rate of change of its amount equal to net inward boundary flux; identifying the amount as c dx dy dz and the boundary flux as Net import yields the target balance.",
+        "steps": [
+          {
+            "previousExpression": "d/dt ∫_V c dV",
+            "resultExpression": "dM_V/dt = F_in - F_out",
+            "operation": "apply tracer conservation over a fixed rectangular control volume",
+            "explanation": "The rate of increase of tracer amount in a cell equals net boundary import, under the conservative-budget premise.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_control_volume_eq021",
+              "conservative_budget_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫_V c dV",
+            "resultExpression": "c dx dy dz",
+            "operation": "evaluate the amount in an elementary rectangular cell",
+            "explanation": "For the differential cell, the total amount reduces to concentration times cell volume, as the text states.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "total_amount_in_cell_eq021",
+              "smooth_concentration_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F_in - F_out",
+            "resultExpression": "Net import",
+            "operation": "name the net inward boundary flux",
+            "explanation": "The positive contribution of boundary flux is precisely what the text calls net import.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "net_import_definition_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dt(c dx dy dz) = F_in - F_out",
+            "resultExpression": "d/dt(c dx dy dz) = Net import",
+            "operation": "substitute the cell amount and the net-import definition into the conservative budget",
+            "explanation": "This substitution gives the target equation directly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "total_amount_in_cell_eq021",
+              "conservative_budget_eq021",
+              "net_import_definition_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text does not spell out the face-by-face expression for Net import, and the absence of internal sources or sinks is only implicit in the equality written for the cell balance."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "conservation_balance_5_021",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq021 (dcdt dx dy dz netImport : ℝ) : Prop :=\n  dcdt * dx * dy * dz = netImport",
+        "declarationCode": "theorem conservation_balance_5_021 (dcdt dx dy dz netImport : ℝ) :\n    gfd05_eq021 dcdt dx dy dz netImport ↔ dcdt * dx * dy * dz = netImport :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dcdt",
+          "dx",
+          "dy",
+          "dz",
+          "netImport"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "conservation_balance_5_021",
+            "description": "Tracer conservation for an elementary control volume"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq021"
+    },
+    {
+      "title": "Diffusion time-scale balance",
+      "summary": "The target restates Eq. 5.16 and obtains its second row by replacing the time and vertical diffusion derivatives with the scales \\Delta c/T and \\Delta c/h^2, after which cancelling \\Delta c gives the textbook's T = h^2/\\kappa.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "time_derivative_scale_eq036",
+          "statement": "\\partial c / \\partial t has characteristic scale \\Delta c / T",
+          "explanation": "Replacing the local time derivative by a concentration change over the evolution time T produces the left side of the second row.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "5.16"
+          ]
+        },
+        {
+          "key": "vertical_second_derivative_scale_eq036",
+          "statement": "\\partial^2 c / \\partial z^2 has characteristic scale \\Delta c / h^2",
+          "explanation": "Replacing the second vertical derivative by a concentration contrast over the vertical scale h produces the right side of the second row.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "5.16"
+          ]
+        },
+        {
+          "key": "nonzero_concentration_contrast_eq036",
+          "statement": "\\Delta c \\neq 0",
+          "explanation": "Allows the common amplitude factor \\Delta c to be cancelled when extracting the relation between T and h.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "5.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target restates Eq. 5.16 and obtains its second row by replacing the time and vertical diffusion derivatives with the scales \\Delta c/T and \\Delta c/h^2, after which cancelling \\Delta c gives the textbook's T = h^2/\\kappa.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = \\kappa \\frac{\\partial^2 c}{\\partial z^2}",
+            "resultExpression": "\\frac{\\Delta c}{T} \\sim \\kappa \\frac{\\Delta c}{h^2}",
+            "operation": "Replace each derivative by its characteristic scale and balance the resulting orders of magnitude.",
+            "explanation": "This produces the second row of the target display, whose relation symbol is omitted in the raw OCR.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_derivative_scale_eq036",
+              "vertical_second_derivative_scale_eq036"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\Delta c}{T} \\sim \\kappa \\frac{\\Delta c}{h^2}",
+            "resultExpression": "T \\sim \\frac{h^2}{\\kappa}",
+            "operation": "Cancel the nonzero factor \\Delta c and solve for T.",
+            "explanation": "The following prose drops the scaling symbol and writes T = h^2/\\kappa.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_concentration_contrast_eq036"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The raw target display is missing the proportionality/equality symbol between \\Delta c/T and \\kappa\\Delta c/h^2; the following sentence supports reading it as the scale balance that gives T = h^2/\\kappa."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "diffusion_timescale_5_036",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq036 (dc T κ h : ℝ) : Prop :=\n  dc / T = κ * dc / h ^ 2",
+        "declarationCode": "theorem diffusion_timescale_5_036 (dc T κ h : ℝ) (hdc : dc ≠ 0) (hT : T ≠ 0) (hκ : κ ≠ 0)\n    (hh : h ≠ 0) (hbal : gfd05_eq036 dc T κ h) : T = h ^ 2 / κ := by\n  unfold gfd05_eq036 at hbal\n  field_simp [hdc, hT, hκ, hh] at hbal ⊢\n  linarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dc",
+          "T",
+          "κ",
+          "h",
+          "hdc",
+          "hT",
+          "hκ",
+          "hh",
+          "hbal"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "diffusion_timescale_5_036",
+            "description": "Diffusion time-scale balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine Lean proof from the explicitly stated hypotheses (see hypotheses and proof body)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq036"
+    },
+    {
+      "title": "Weak amplification growth criterion with O(Δt)",
+      "summary": "The discrete growth factor satisfies |rho| = exp(omega_i Delta t), and for bounded physical growth and small Delta t this is 1 + O(Delta t), giving the relaxed criterion |rho| <= 1 + O(Delta t).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.32",
+        "5.31a",
+        "5.31c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "allowed_physical_exponential_growth_5_32",
+          "statement": "The numerical solution may contain a physically growing mode c(t) proportional to exp(omega_i t), so numerical non-growth can be relaxed by physical growth over one step.",
+          "explanation": "This is the stated reason for replacing |rho| <= 1 by a bound allowing O(Delta t) growth.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.32",
+          "equations": [
+            "5.31a",
+            "5.31c"
+          ]
+        },
+        {
+          "key": "finite_physical_growth_rate_5_32",
+          "statement": "omega_i is bounded independently of Delta t on the time step considered.",
+          "explanation": "Bounded omega_i is required for exp(omega_i Delta t) to have a finite-order coefficient O(Delta t).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.32",
+          "equations": [
+            "5.31a",
+            "5.31c"
+          ]
+        },
+        {
+          "key": "small_time_step_asymptotics_5_32",
+          "statement": "Delta t is small enough to use the first-order asymptotic expansion of exp(omega_i Delta t).",
+          "explanation": "The expansion exp(omega_i Delta t) = 1 + omega_i Delta t + O(Delta t^2) and the stated O(Delta t) estimate are asymptotic as Delta t -> 0.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.32",
+          "equations": [
+            "5.31a",
+            "5.31c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The discrete growth factor satisfies |rho| = exp(omega_i Delta t), and for bounded physical growth and small Delta t this is 1 + O(Delta t), giving the relaxed criterion |rho| <= 1 + O(Delta t).",
+        "steps": [
+          {
+            "previousExpression": "tilde c_k^n = A rho^n exp(i(k_z Delta z)k)",
+            "resultExpression": "|tilde c_k^{n+1}| = |rho| |tilde c_k^n|",
+            "operation": "Take moduli of the n and n+1 expressions and use that the spatial exponential has modulus one.",
+            "explanation": "This identifies |rho| as the amplitude ratio over one time step.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega_i = (1/Delta t) ln |rho|",
+            "resultExpression": "|rho| = exp(omega_i Delta t)",
+            "operation": "Exponentiate both sides of equation (5.31c).",
+            "explanation": "Links the modulus of the discrete growth factor to physical exponential growth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|rho| = exp(omega_i Delta t)",
+            "resultExpression": "|rho| = 1 + omega_i Delta t + O(Delta t^2) = 1 + O(Delta t)",
+            "operation": "Expand the exponential for small Delta t and absorb the bounded omega_i Delta t coefficient into O(Delta t).",
+            "explanation": "A finite physical growth rate can change the modulus only by an amount of order Delta t during one step.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "finite_physical_growth_rate_5_32",
+              "small_time_step_asymptotics_5_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|rho| = 1 + O(Delta t)",
+            "resultExpression": "|rho| <= 1 + O(Delta t)",
+            "operation": "Use the upper-bound interpretation of the O(Delta t) remainder, with a positive constant absorbed into the big-O notation.",
+            "explanation": "This is exactly the relaxed stability criterion (5.32), allowing the physical-growth contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "allowed_physical_exponential_growth_5_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source does not specify the constant in O(Delta t); it can depend on the physical growth rate omega_i and no uniform bound over all possible modes is stated here."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "amplification_growth_criterion_5_32",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq32 (rho : ℂ) (dt : ℝ) : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ‖rho‖ ≤ 1 + C * |dt|",
+        "declarationCode": "theorem amplification_growth_criterion_5_32 (rho : ℂ) (dt : ℝ) :\n    gfd05_eq32 rho dt ↔ ∃ C : ℝ, 0 < C ∧ ‖rho‖ ≤ 1 + C * |dt| :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "amplification_growth_criterion_5_32",
+            "description": "Weak amplification growth criterion with O(Δt)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The O(·) term is encoded as an existential positive bound (bounded remainder); no asymptotic limit/filter is formalized."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.32"
+    },
+    {
+      "title": "Numerical damping rate of the explicit scheme",
+      "summary": "The target follows by substituting the amplification factor from 5.34 into the log-amplitude damping-rate definition from 5.31c.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.37",
+        "5.31c",
+        "5.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target follows by substituting the amplification factor from 5.34 into the log-amplitude damping-rate definition from 5.31c.",
+        "steps": [
+          {
+            "previousExpression": "\\omega_i = \\frac{1}{\\Delta t} \\ln |\\varrho|",
+            "resultExpression": "\\tilde{\\omega}_i = \\frac{1}{\\Delta t} \\ln |\\varrho|",
+            "operation": "Use the damping-rate definition for the numerical solution",
+            "explanation": "Equation 5.31c supplies the logarithmic damping-rate formula, and the surrounding text labels this numerical damping rate as the tilde quantity in 5.37.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31c",
+              "5.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{\\omega}_i = \\frac{1}{\\Delta t} \\ln |\\varrho|, \\qquad \\varrho = 1 - 4\\mathrm{D}\\sin^2\\left(\\frac{k_z\\Delta z}{2}\\right)",
+            "resultExpression": "\\tilde{\\omega}_i = \\frac{1}{\\Delta t} \\ln \\left| 1 - 4\\mathrm{D}\\sin^2\\left(\\frac{k_z\\Delta z}{2}\\right) \\right|",
+            "operation": "Substitute the expression for varrho from 5.34",
+            "explanation": "Direct substitution replaces varrho by its explicit discrete amplification factor inside the absolute value and logarithm.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31c",
+              "5.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 5.31c is printed with \\omega_i while 5.37 uses \\tilde{\\omega}_i; the surrounding text identifies 5.37 as the numerical damping rate, so this is treated as the corresponding numerical-rate notation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "numerical_damping_rate_5_37",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem numerical_damping_rate_5_37 (D theta dt rho omega : ℝ)\n    (hrho : rho = 1 - 4 * D * Real.sin theta ^ 2)\n    (homega : omega = (1 / dt) * Real.log |rho|) :\n    omega = (1 / dt) * Real.log |1 - 4 * D * Real.sin theta ^ 2| := by\n  rw [homega, hrho]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "theta",
+          "dt",
+          "rho",
+          "omega",
+          "hrho",
+          "homega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "numerical_damping_rate_5_37",
+            "description": "Numerical damping rate of the explicit scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine Lean proof from the explicitly stated hypotheses (see hypotheses and proof body)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.37"
+    },
+    {
+      "title": "Damping-rate ratio for the explicit scheme",
+      "summary": "Substituting equations 5.37 and 5.36 into \\tau = \\tilde{\\omega}_i/\\omega_i, then using equation 5.26 to replace \\kappa\\Delta t by D\\Delta z^2, yields equation 5.38 by direct algebra.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.38",
+        "5.37",
+        "5.36",
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_parameters_and_log_argument_5_38",
+          "statement": "\\Delta t \\ne 0,\\ \\Delta z \\ne 0,\\ \\kappa \\ne 0,\\ k_z \\ne 0,\\ D \\ne 0,\\ \\text{and } |1-4D\\sin^2(k_z\\Delta z/2)| > 0",
+          "explanation": "These nondegeneracy conditions ensure that D, \\omega_i, the logarithmic damping rate, and the displayed ratio are defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.38",
+          "equations": [
+            "5.37",
+            "5.36",
+            "5.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting equations 5.37 and 5.36 into \\tau = \\tilde{\\omega}_i/\\omega_i, then using equation 5.26 to replace \\kappa\\Delta t by D\\Delta z^2, yields equation 5.38 by direct algebra.",
+        "steps": [
+          {
+            "previousExpression": "\\tau=\\frac{\\tilde{\\omega}_i}{\\omega_i}=\\frac{\\frac{1}{\\Delta t}\\ln\\left|1-4D\\sin^2(k_z\\Delta z/2)\\right|}{-\\kappa k_z^2}",
+            "resultExpression": "\\tau=-\\frac{\\ln\\left|1-4D\\sin^2(k_z\\Delta z/2)\\right|}{\\kappa k_z^2\\Delta t}",
+            "operation": "substitute equations 5.37 and 5.36 and simplify signs",
+            "explanation": "The numerator is the numerical damping rate and the denominator is the physical damping rate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_parameters_and_log_argument_5_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\kappa k_z^2\\Delta t=k_z^2(\\kappa\\Delta t)",
+            "resultExpression": "\\kappa k_z^2\\Delta t=D k_z^2\\Delta z^2",
+            "operation": "use D=\\kappa\\Delta t/\\Delta z^2 from equation 5.26",
+            "explanation": "This converts the denominator to the factor appearing in equation 5.38.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_parameters_and_log_argument_5_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tau=-\\frac{\\ln\\left|1-4D\\sin^2(k_z\\Delta z/2)\\right|}{\\kappa k_z^2\\Delta t}",
+            "resultExpression": "\\tau=-\\frac{\\ln\\left|1-4D\\sin^2(k_z\\Delta z/2)\\right|}{D k_z^2\\Delta z^2}",
+            "operation": "replace the denominator using \\kappa\\Delta t=D\\Delta z^2",
+            "explanation": "This is exactly equation 5.38.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_parameters_and_log_argument_5_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "numerical_to_physical_damping_ratio_5_38",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem numerical_to_physical_damping_ratio_5_38 (D kz dz κ dt τ : ℝ)\n    (hD : D = κ * dt / dz ^ 2) (hdz : dz ≠ 0) (hkz : kz ≠ 0) (hκ : κ ≠ 0) (hdt : dt ≠ 0)\n    (htau : τ = (1 / dt) * Real.log |1 - 4 * D * Real.sin (kz * dz / 2) ^ 2| / (-κ * kz ^ 2)) :\n    τ = - Real.log |1 - 4 * D * Real.sin (kz * dz / 2) ^ 2| / (D * kz ^ 2 * dz ^ 2) := by\n  rw [htau, hD]\n  field_simp [hdz, hkz, hκ, hdt]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "kz",
+          "dz",
+          "κ",
+          "dt",
+          "τ",
+          "hD",
+          "hdz",
+          "hkz",
+          "hκ",
+          "hdt",
+          "htau"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "numerical_to_physical_damping_ratio_5_38",
+            "description": "Damping-rate ratio for the explicit scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine Lean proof from the explicitly stated hypotheses (see hypotheses and proof body)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.38"
+    },
+    {
+      "title": "Small-wavenumber damping-ratio expansion for the explicit scheme",
+      "summary": "Expanding the right-hand side of (5.38) for small k_z Delta z via sin^2 x and ln(1-u) Taylor series gives (5.39).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.39",
+        "5.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_kz_delta_z_5_39",
+          "statement": "k_z Delta z is small, so the mode is numerically well resolved.",
+          "explanation": "This justifies Taylor-expanding sin^2(k_z Delta z/2) and the logarithm and truncating after fourth order in k_z Delta z.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.39",
+          "equations": [
+            "5.38"
+          ]
+        },
+        {
+          "key": "positive_finite_D_5_39",
+          "statement": "0 < D < infinity.",
+          "explanation": "Division by D k_z^2 Delta z^2 in (5.38) requires D nonzero, and for sufficiently small k_z Delta z a finite positive D makes 1 - 4D sin^2(k_z Delta z/2) positive near zero, so the absolute-value sign can be removed locally.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.39",
+          "equations": [
+            "5.38"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the right-hand side of (5.38) for small k_z Delta z via sin^2 x and ln(1-u) Taylor series gives (5.39).",
+        "steps": [
+          {
+            "previousExpression": "tau = - ln|1 - 4 D sin^2(k_z Delta z / 2)| / (D k_z^2 Delta z^2)",
+            "resultExpression": "tau = - ln|1 - 4 D sin^2 x| / (4 D x^2), with x = k_z Delta z / 2",
+            "operation": "Substitute x = k_z Delta z/2 and rewrite D k_z^2 Delta z^2 = 4 D x^2.",
+            "explanation": "Puts (5.38) in terms of the small dimensionless argument x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "sin^2 x",
+            "resultExpression": "sin^2 x = x^2 - x^4/3 + O(x^6)",
+            "operation": "Use the even Taylor expansion of sin x and square it.",
+            "explanation": "Only terms through x^4 are needed because division by x^2 leaves an O(x^4) remainder.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_kz_delta_z_5_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = 4 D sin^2 x",
+            "resultExpression": "u = 4 D x^2 - (4 D / 3) x^4 + O(x^6)",
+            "operation": "Multiply the sine-square expansion by 4D.",
+            "explanation": "This is the argument of the logarithm in (5.38).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_kz_delta_z_5_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ln|1-u|",
+            "resultExpression": "ln(1-u) = -u - u^2/2 + O(u^3) = -4D x^2 + (4D/3 - 8D^2) x^4 + O(x^6)",
+            "operation": "Drop the absolute value locally (1-u > 0 for small x), use ln(1-u) = -u - u^2/2 + O(u^3), and substitute u.",
+            "explanation": "Because u -> 0 as x -> 0 and D is finite, 1-u is positive sufficiently near x = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_kz_delta_z_5_39",
+              "positive_finite_D_5_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tau = - ln|1 - 4D sin^2 x| / (4D x^2)",
+            "resultExpression": "tau = 1 + (2D - 1/3) x^2 + O(x^4)",
+            "operation": "Negate the logarithm expansion and divide by 4D x^2.",
+            "explanation": "The leading term is 4D x^2/(4D x^2)=1 and the next coefficient is -(4D/3 - 8D^2)/(4D) = 2D - 1/3.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_finite_D_5_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tau = 1 + (2D - 1/3) x^2 + O(x^4), x = k_z Delta z / 2",
+            "resultExpression": "tau = 1 + (2D - 1/3) (k_z Delta z / 2)^2 + O((k_z Delta z)^4)",
+            "operation": "Restore x = k_z Delta z/2 and write the remainder in k_z Delta z.",
+            "explanation": "This is exactly equation (5.39).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_kz_delta_z_5_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "damping_ratio_expansion_5_39",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq39 (D : ℝ) (tau : ℝ → ℝ) : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, |tau x - (1 + (2 * D - 1 / 3) * (x / 2) ^ 2)| ≤ C * |x| ^ 4",
+        "declarationCode": "theorem damping_ratio_expansion_5_39 (D : ℝ) (tau : ℝ → ℝ) :\n    gfd05_eq39 D tau ↔\n      ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ,\n        |tau x - (1 + (2 * D - 1 / 3) * (x / 2) ^ 2)| ≤ C * |x| ^ 4 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "tau"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "damping_ratio_expansion_5_39",
+            "description": "Small-wavenumber damping-ratio expansion for the explicit scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The O(·) term is encoded as an existential positive bound (bounded remainder); no asymptotic limit/filter is formalized."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.39"
+    },
+    {
+      "title": "Modified equation for the explicit scheme",
+      "summary": "Expanding the fully discrete forward-Euler equation in time and centered differences in space, then substituting the leading relation c_t = κ c_zz into c_tt and using D = κΔt/Δz^2, gives the target modified equation.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.40",
+        "5.27",
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_grid_interpolant_5_40",
+          "statement": "The grid values match samples of a sufficiently smooth formal function c(z,t), so the required Taylor expansions and commuting mixed derivatives are valid.",
+          "explanation": "The modified-equation calculation replaces discrete grid values by derivatives of a smooth interpolant.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.40",
+          "equations": [
+            "5.27",
+            "5.26"
+          ]
+        },
+        {
+          "key": "small_discretization_parameters_5_40",
+          "statement": "Δt and Δz are treated as asymptotically small so that higher Taylor terms can be collected into the displayed O(Δt^2, Δz^4, Δt Δz^2) remainder.",
+          "explanation": "The modified-equation truncation organizes terms by powers and products of the time and space increments.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.40",
+          "equations": [
+            "5.27",
+            "5.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the fully discrete forward-Euler equation in time and centered differences in space, then substituting the leading relation c_t = κ c_zz into c_tt and using D = κΔt/Δz^2, gives the target modified equation.",
+        "steps": [
+          {
+            "previousExpression": "(\\tilde c_k^{n+1}-\\tilde c_k^n)/\\Delta t = (\\kappa/\\Delta z^2)(\\tilde c_{k+1}^n-2\\tilde c_k^n+\\tilde c_{k-1}^n)",
+            "resultExpression": "\\tilde c_t+\\frac{\\Delta t}{2}\\tilde c_{tt}+\\frac{\\Delta t^2}{6}\\tilde c_{ttt}+\\cdots = \\kappa\\left(\\tilde c_{zz}+\\frac{\\Delta z^2}{12}\\tilde c_{zzzz}+\\frac{\\Delta z^4}{360}\\tilde c_{zzzzzz}+\\cdots\\right)",
+            "operation": "Apply forward Taylor expansion in t and centered second-difference expansion in z on the smooth interpolant.",
+            "explanation": "These are the discretization errors generated by equation 5.27 after division by Δt.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_grid_interpolant_5_40",
+              "small_discretization_parameters_5_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_t+\\frac{\\Delta t}{2}\\tilde c_{tt}+\\frac{\\Delta t^2}{6}\\tilde c_{ttt}+\\cdots = \\kappa\\left(\\tilde c_{zz}+\\frac{\\Delta z^2}{12}\\tilde c_{zzzz}+\\cdots\\right)",
+            "resultExpression": "\\tilde c_t = \\kappa\\tilde c_{zz}+\\frac{\\kappa\\Delta z^2}{12}\\tilde c_{zzzz}-\\frac{\\Delta t}{2}\\tilde c_{tt}-\\frac{\\Delta t^2}{6}\\tilde c_{ttt}+\\mathcal O(\\Delta z^4)",
+            "operation": "Move the higher time derivatives to the right-hand side.",
+            "explanation": "This isolates c_t for iterative elimination of the higher time derivatives.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_grid_interpolant_5_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_t=\\kappa\\tilde c_{zz}+\\mathcal O(\\Delta t,\\Delta z^2)",
+            "resultExpression": "\\tilde c_{tt}=\\kappa^2\\tilde c_{zzzz}+\\mathcal O(\\Delta t,\\Delta z^2)",
+            "operation": "Use the leading order relation and commute time and space derivatives: c_tt = ∂zz(c_t) to leading order.",
+            "explanation": "Only this leading estimate of c_tt is needed because it is multiplied by Δt.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_grid_interpolant_5_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_t = \\kappa\\tilde c_{zz}+\\frac{\\kappa\\Delta z^2}{12}\\tilde c_{zzzz}-\\frac{\\Delta t}{2}\\tilde c_{tt}+\\cdots",
+            "resultExpression": "\\tilde c_t = \\kappa\\tilde c_{zz}+\\left(\\frac{\\kappa\\Delta z^2}{12}-\\frac{\\Delta t\\,\\kappa^2}{2}\\right)\\tilde c_{zzzz}+\\mathcal O(\\Delta t^2,\\Delta z^4,\\Delta t\\Delta z^2)",
+            "operation": "Substitute c_tt = κ^2 c_zzzz + O(Δt, Δz^2) and collect the fourth-derivative terms.",
+            "explanation": "The Δt^2 c_ttt term contributes only at O(Δt^2), while corrections to c_tt contribute at O(Δt^2, Δt Δz^2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_grid_interpolant_5_40",
+              "small_discretization_parameters_5_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\kappa\\Delta z^2}{12}-\\frac{\\Delta t\\,\\kappa^2}{2}",
+            "resultExpression": "\\frac{\\kappa\\Delta z^2(1-6\\mathrm D)}{12}",
+            "operation": "Use D = κΔt/Δz^2, so Δt κ^2 = κ D Δz^2, and factor κΔz^2/12.",
+            "explanation": "This produces the exact fourth-derivative coefficient in equation 5.40.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.27",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The prose explicitly refers to the difference equation as (5.21), but candidate equation 5.21 is semi-discrete and contains no time level or D; the D-dependent target requires the fully discrete 5.25/5.27 together with 5.26. This appears to be a source equation-number reference typo, but the algebra using 5.27 and 5.26 is unambiguous."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modified_diffusion_equation_5_40",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq40 (κ dz D ct c2 c4 : ℝ) : Prop :=\n  ct = κ * c2 + κ * dz ^ 2 * (1 - 6 * D) / 12 * c4",
+        "declarationCode": "theorem modified_diffusion_equation_5_40 (κ dz D ct c2 c4 : ℝ) :\n    gfd05_eq40 κ dz D ct c2 c4 ↔\n      ct = κ * c2 + κ * dz ^ 2 * (1 - 6 * D) / 12 * c4 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "κ",
+          "dz",
+          "D",
+          "ct",
+          "c2",
+          "c4"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modified_diffusion_equation_5_40",
+            "description": "Modified equation for the explicit scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Only the two leading terms are represented; the O(Δt², Δz⁴, Δt Δz²) remainder is not formalized."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.40"
+    },
+    {
+      "title": "Implicit-scheme amplification equation",
+      "summary": "Substituting the Fourier normal mode of equation 5.31a into the implicit scheme 5.41 and using cos(kz dz)=(e^{ikz dz}+e^{-ikz dz})/2 gives the target implicit relation for rho.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.41",
+        "5.31a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the Fourier normal mode of equation 5.31a into the implicit scheme 5.41 and using cos(kz dz)=(e^{ikz dz}+e^{-ikz dz})/2 gives the target implicit relation for rho.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_k^{n+1}=\\tilde{c}_k^n+D(\\tilde{c}_{k+1}^{n+1}-2\\tilde{c}_k^{n+1}+\\tilde{c}_{k-1}^{n+1})",
+            "resultExpression": "A\\varrho^{n+1}e^{i k_z k\\Delta z}=A\\varrho^{n}e^{i k_z k\\Delta z}+D A\\varrho^{n+1}e^{i k_z k\\Delta z}\\left(e^{i k_z\\Delta z}-2+e^{-i k_z\\Delta z}\\right)",
+            "operation": "substitute equation 5.31a for levels n and n+1 and for grid points k, k+1, and k-1",
+            "explanation": "The fixed grid index contributes k_z k Delta z, while neighboring indices shift the exponential by plus or minus i k_z Delta z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A\\varrho^{n+1}e^{i k_z k\\Delta z}=A\\varrho^{n}e^{i k_z k\\Delta z}+D A\\varrho^{n+1}e^{i k_z k\\Delta z}\\left(e^{i k_z\\Delta z}-2+e^{-i k_z\\Delta z}\\right)",
+            "resultExpression": "\\varrho=1+D\\varrho\\left(e^{i k_z\\Delta z}-2+e^{-i k_z\\Delta z}\\right)",
+            "operation": "cancel the common amplitude and phase factor",
+            "explanation": "All terms contain the same spatial factor and powers of the normal-mode amplitude.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho=1+D\\varrho\\left(e^{i k_z\\Delta z}-2+e^{-i k_z\\Delta z}\\right)",
+            "resultExpression": "\\varrho=1-2D\\varrho\\left[1-\\cos(k_z\\Delta z)\\right]",
+            "operation": "apply e^{i\\alpha}+e^{-i\\alpha}=2\\cos\\alpha and simplify",
+            "explanation": "Since e^{i k_z\\Delta z}+e^{-i k_z\\Delta z}-2=2\\cos(k_z\\Delta z)-2=-2[1-\\cos(k_z\\Delta z)], the result is the target amplification-factor relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The printed source has an extra rho factor: rho = 1 - rho 2 D[1 - cos(...)]. This formalization uses the corrected 1 - 2 D[1 - cos(...)] supported by the surrounding text and Eq. 5.34."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "implicit_amplification_factor_5_053",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq053 (rho D theta : ℝ) : Prop :=\n  rho = 1 - 2 * D * (1 - Real.cos theta)",
+        "declarationCode": "theorem implicit_amplification_factor_5_053 (rho D theta : ℝ) :\n    gfd05_eq053 rho D theta ↔ rho = 1 - 2 * D * (1 - Real.cos theta) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "D",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "implicit_amplification_factor_5_053",
+            "description": "Implicit-scheme amplification equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq053"
+    },
+    {
+      "title": "Damping-rate ratio for the implicit scheme",
+      "summary": "Substituting the implicit-scheme amplification factor (5.42) into tilde omega_i=(1/Delta t)ln|varrho| from (5.37), dividing by the exact rate omega_i=-kappa k_z^2 from (5.36), and using D=kappa Delta t/Delta z^2 from (5.26) yields (5.43).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.43",
+        "5.42",
+        "5.37",
+        "5.36",
+        "5.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_diffusivity_timestep_grid_5_43",
+          "statement": "\\kappa>0, \\Delta t>0, and \\Delta z\\neq 0, so D=\\kappa\\Delta t/\\Delta z^{2}>0.",
+          "explanation": "Ensures the implicit amplification-factor denominator is positive and all time-step and grid-spacing ratios are defined.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.43",
+          "equations": [
+            "5.42",
+            "5.37",
+            "5.36",
+            "5.26"
+          ]
+        },
+        {
+          "key": "nonzero_vertical_wavenumber_5_43",
+          "statement": "k_{z}\\neq 0, or the expression is interpreted by its continuous limit at k_z=0.",
+          "explanation": "The exact damping rate \\omega_i=-\\kappa k_z^2 and the displayed ratio must be nonzero to divide by them.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.43",
+          "equations": [
+            "5.42",
+            "5.37",
+            "5.36",
+            "5.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the implicit-scheme amplification factor (5.42) into tilde omega_i=(1/Delta t)ln|varrho| from (5.37), dividing by the exact rate omega_i=-kappa k_z^2 from (5.36), and using D=kappa Delta t/Delta z^2 from (5.26) yields (5.43).",
+        "steps": [
+          {
+            "previousExpression": "\\varrho = \\frac{1}{1+4D\\sin^{2}(k_z\\Delta z/2)}",
+            "resultExpression": "|\\varrho| = \\frac{1}{1+4D\\sin^{2}(k_z\\Delta z/2)}",
+            "operation": "Take absolute value; the denominator is positive when D>0.",
+            "explanation": "Prepares varrho for the logarithmic definition of the numerical damping rate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_diffusivity_timestep_grid_5_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.42",
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{\\omega}_i = \\frac{1}{\\Delta t}\\ln|\\varrho|",
+            "resultExpression": "\\tilde{\\omega}_i = -\\frac{1}{\\Delta t}\\ln\\left(1+4D\\sin^{2}(k_z\\Delta z/2)\\right)",
+            "operation": "Substitute |varrho| and use ln(1/x)=-ln x.",
+            "explanation": "Computes the numerical damping rate for the implicit scheme.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_diffusivity_timestep_grid_5_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.42",
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega_i = -\\kappa k_z^{2}",
+            "resultExpression": "\\omega_i = -\\kappa k_z^{2}",
+            "operation": "Retain the exact damping rate from (5.36).",
+            "explanation": "Supplies the denominator of the error ratio.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_vertical_wavenumber_5_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.42",
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde{\\omega}_i}{\\omega_i} = \\frac{-\\frac{1}{\\Delta t}\\ln(1+4D\\sin^{2}(k_z\\Delta z/2))}{-\\kappa k_z^{2}}",
+            "resultExpression": "\\frac{\\ln(1+4D\\sin^{2}(k_z\\Delta z/2))}{\\kappa k_z^{2}\\Delta t}",
+            "operation": "Divide and cancel the two minus signs.",
+            "explanation": "Forms the ratio of numerical to exact damping.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_vertical_wavenumber_5_43",
+              "positive_diffusivity_timestep_grid_5_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.42",
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D = \\frac{\\kappa\\Delta t}{\\Delta z^{2}}",
+            "resultExpression": "\\kappa k_z^{2}\\Delta t = D k_z^{2}\\Delta z^{2} = 4D\\left(\\frac{k_z\\Delta z}{2}\\right)^{2}",
+            "operation": "Use (5.26) to replace kappa Delta t and rewrite k_z^2 Delta z^2 as 4(k_z Delta z/2)^2; restore the absolute value inside the logarithm to match the displayed target.",
+            "explanation": "Transforms the denominator into exactly the form shown in (5.43).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_diffusivity_timestep_grid_5_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.42",
+              "5.37",
+              "5.36",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText belongs only to equation (5.43); it does not reproduce the full prose surrounding (5.26), (5.36), (5.37), or (5.42). The evidence quotes therefore use matching literal fragments in the supplied (5.43) context, while the source-equation contents are taken from candidateEquations.",
+          "At k_z=0 the displayed ratio is 0/0 unless interpreted by its limiting value; the derivation assumes k_z is nonzero or uses continuity."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "implicit_damping_ratio_5_43",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq43 (D kz dz τ : ℝ) : Prop :=\n  τ = Real.log |1 + 4 * D * Real.sin (kz * dz / 2) ^ 2| / (4 * D * (kz * dz / 2) ^ 2)",
+        "declarationCode": "theorem implicit_damping_ratio_5_43 (D kz dz τ : ℝ) :\n    gfd05_eq43 D kz dz τ ↔\n      τ = Real.log |1 + 4 * D * Real.sin (kz * dz / 2) ^ 2| / (4 * D * (kz * dz / 2) ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "kz",
+          "dz",
+          "τ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "implicit_damping_ratio_5_43",
+            "description": "Damping-rate ratio for the implicit scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.43"
     }
   ]
 }
