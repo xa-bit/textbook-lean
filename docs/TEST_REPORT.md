@@ -1371,3 +1371,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: operator splitting 6.67 and split/trapezoidal steps 6.68–6.70 (L1/L2 linear operators, star intermediate arrays); upwind splitting update 6.69a/b; pseudo-density continuity 6.71 and pseudo-density-weighted tracer budget 6.72; first/second pseudo-density substeps eq089/eq091, tracer-mass substeps 6.73/6.74; uniform-tracer first step eq086; scalar derivative-slice description eq069. Face velocities and derivative values are scalar placeholders where the source indicates interface/index values.
 - Chapter 6 is now fully verified: **92/92** (73 kernel_verified + 19 semantic_reviewed), zero extracted. Global: **502 verified** (370 kernel_verified + 132 semantic_reviewed), extracted 1090. Reinsert: ch6 inserted 0 / skipped 92; derivations 1237. typecheck, lake build (19455 jobs), npm test 38/38 pass.
 - Next chapter in the all-formula Lean sequence: chapter 7 (104 equations, currently 0 extracted→formalized).
+
+
+## 106. Chapter 7 Lean batch 1: geostrophic and primitive equation system (16 equations)
+
+- Added fixtures for 7.1–7.13b and unnumbered eq006 (combined 502→518; progressive 414→430). Results: 15 kernel_verified + 7.7 semantic_reviewed.
+- Genuine proofs: 7.7 derives the geostrophic velocities from h2/h3 by field_simp (f,rho0≠0); 7.11 follows from 7.10 plus 7.9 (w=0); 7.13a/b follow from 7.12a/b plus uz/vz=0. Other entries are declarative, using scalar partial-derivative placeholders (px,py,pz,ux,...). 7.1 encodes ≪ as 0<x<1 representative smallness; the ∂ mixed derivatives pxy/pyx in 7.8 are placeholders.
+- First run produced 3 compile failures (7.11, 7.13a, 7.13b): their proofs referenced predicate constants defined in other per-equation modules. Rewrote their hypotheses to raw equalities and reran; all 16 passed.
+- Chapter 7: 0→16/104 verified (15 kernel_verified + 1 semantic_reviewed; 88 extracted). Global: 518 verified (385 kernel_verified + 133 semantic_reviewed), extracted 1074. Reinsert: ch7 inserted 88 / skipped 16; derivations 1237. typecheck, lake build (19487 jobs), npm test 38/38 pass.

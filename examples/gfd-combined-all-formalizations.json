@@ -76460,6 +76460,2024 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch06-eq086"
+    },
+    {
+      "title": "Geostrophic and Ekman smallness assumptions",
+      "summary": "Equation (7.1) is a directly imposed conjunction of smallness conditions defining a rapidly rotating, homogeneous, nearly frictionless regime; it is not derived algebraically from earlier equations in the supplied context.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "7.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coriolis_dominant_regime_7_1",
+          "statement": "The Coriolis acceleration strongly dominates the other acceleration terms.",
+          "explanation": "This is the motivating regime restriction rather than a consequence of an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.1",
+          "equations": []
+        },
+        {
+          "key": "temporal_rossby_number_small_7_1",
+          "statement": "Ro_T \\ll 1",
+          "explanation": "This smallness condition is imposed directly as part of the regime specification.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.1",
+          "equations": []
+        },
+        {
+          "key": "rossby_number_small_7_1",
+          "statement": "Ro \\ll 1",
+          "explanation": "This smallness condition is imposed directly as part of the regime specification.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.1",
+          "equations": []
+        },
+        {
+          "key": "ekman_number_small_7_1",
+          "statement": "Ek \\ll 1",
+          "explanation": "The small Ekman number formalizes the stated neglect of frictional effects and is imposed directly.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.1",
+          "equations": []
+        },
+        {
+          "key": "homogeneous_no_density_variation_7_1",
+          "statement": "Fluid density variations are neglected; \\rho = 0 is used as the shorthand for no density variation.",
+          "explanation": "This accompanies Eq. (7.1) in defining the homogeneous-fluid regime but is not an algebraic consequence of Eq. (7.1).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.1",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.1) is a directly imposed conjunction of smallness conditions defining a rapidly rotating, homogeneous, nearly frictionless regime; it is not derived algebraically from earlier equations in the supplied context.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text gives no derivation of the three inequalities; '<< 1' here records explicit asymptotic assumptions rather than quantitative implications of earlier equations.",
+          "The ≪ conditions are encoded as 0<x<1 representative smallness predicates, not asymptotic limits."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "homogeneous_geostrophic_scales_7_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_small (x : ℝ) : Prop := 0 < x ∧ x < 1\n\ndef gfd07_eq1 (RoT Ro Ek : ℝ) : Prop :=\n  gfd07_small RoT ∧ gfd07_small Ro ∧ gfd07_small Ek",
+        "declarationCode": "theorem homogeneous_geostrophic_scales_7_1 (RoT Ro Ek : ℝ) :\n    gfd07_eq1 RoT Ro Ek ↔\n      (0 < RoT ∧ RoT < 1) ∧ (0 < Ro ∧ Ro < 1) ∧ (0 < Ek ∧ Ek < 1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "RoT",
+          "Ro",
+          "Ek"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "homogeneous_geostrophic_scales_7_1",
+            "description": "Geostrophic and Ekman smallness assumptions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.1"
+    },
+    {
+      "title": "Geostrophic x-momentum balance",
+      "summary": "At leading order for homogeneous, frictionless, rapidly rotating flow, the material acceleration and viscous terms of the (4.21) x-momentum equation are dropped, leaving the geostrophic x-momentum balance -f v = -rho_0^{-1} partial p/partial x.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.2",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rapid_rotation_low_rossby_7_2",
+          "statement": "The flow is rapidly rotating so that the material acceleration is subdominant to the Coriolis term at leading order (small Rossby number).",
+          "explanation": "Allows dropping partial u/partial t + u partial u/partial x + v partial u/partial y + w partial u/partial z from the x-momentum balance.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.2",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "frictionless_7_2",
+          "statement": "Frictional and eddy-viscous stresses are absent at the retained order.",
+          "explanation": "Allows dropping the horizontal eddy-viscosity and vertical Ekman-viscosity terms in the x-momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.2",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "homogeneous_constant_density_7_2",
+          "statement": "Density variations vanish, so the homogeneous reference density rho_0 is used in the pressure-gradient term.",
+          "explanation": "Supports retaining the homogeneous form with rho_0 rather than a varying density in equation (4.21).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.2",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "At leading order for homogeneous, frictionless, rapidly rotating flow, the material acceleration and viscous terms of the (4.21) x-momentum equation are dropped, leaving the geostrophic x-momentum balance -f v = -rho_0^{-1} partial p/partial x.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}-fv = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}+\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "resultExpression": "-fv = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}+\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "operation": "Retain only the leading-order rapidly rotating terms and omit the local and advective acceleration.",
+            "explanation": "Under small Rossby number the Coriolis and pressure-gradient terms balance at lowest order.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rapid_rotation_low_rossby_7_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-fv = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}+\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "resultExpression": "- f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "operation": "Set the remaining horizontal and vertical friction terms to zero in the frictionless limit.",
+            "explanation": "The homogeneous frictionless approximation removes the stress/viscosity contributions while retaining the constant reference density in the pressure gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "frictionless_7_2",
+              "homogeneous_constant_density_7_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target excerpt identifies (4.21) and calls the result lowest-order but does not restate the explicit Ro and Ek inequalities from (7.1); their role is inferred from the textual descriptions 'lowest-order' and 'rapidly rotating'.",
+          "The partial pressure gradient is the scalar placeholder px."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_x_momentum_7_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq2 (f v rho0 px : ℝ) : Prop :=\n  -f * v = -(1 / rho0) * px",
+        "declarationCode": "theorem geostrophic_x_momentum_7_2 (f v rho0 px : ℝ) :\n    gfd07_eq2 f v rho0 px ↔ -f * v = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "v",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_x_momentum_7_2",
+            "description": "Geostrophic x-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.2"
+    },
+    {
+      "title": "Geostrophic y-momentum balance",
+      "summary": "The y-momentum component of (4.21), with frictional terms removed and the local and advective accelerations dropped in the lowest-order rapid-rotation balance, reduces directly to +f u = -(1/rho0)∂p/∂y.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.3",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "homogeneous_no_density_variation_7_3",
+          "statement": "Density variation vanishes, so the homogeneous-fluid approximation with constant reference density rho0 applies.",
+          "explanation": "This supplies the homogeneous-fluid setting used before the simplified momentum equations are written.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.3",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "frictionless_7_3",
+          "statement": "Frictional and eddy-viscous stress-divergence terms are absent from the momentum balance.",
+          "explanation": "This removes the diffusion terms from the y-momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.3",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "rapid_rotation_lowest_order_7_3",
+          "statement": "For rapid rotation, retain only the lowest-order Coriolis and pressure-gradient balance in the horizontal momentum equations.",
+          "explanation": "The text identifies these as the lowest-order equations for rapidly rotating fluids.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.3",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "neglect_local_and_advective_y_momentum_7_3",
+          "statement": "The local acceleration and advective terms ∂v/∂t, u∂v/∂x, v∂v/∂y, and w∂v/∂z are negligible compared with the retained Coriolis and pressure-gradient terms.",
+          "explanation": "This is the concrete low-Rossby-number consequence of taking the stated lowest-order rapidly rotating balance.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.3",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The y-momentum component of (4.21), with frictional terms removed and the local and advective accelerations dropped in the lowest-order rapid-rotation balance, reduces directly to +f u = -(1/rho0)∂p/∂y.",
+        "steps": [
+          {
+            "previousExpression": "∂v/∂t + u∂v/∂x + v∂v/∂y + w∂v/∂z + f u = - (1/rho0) ∂p/∂y + ∂/∂x(A ∂v/∂x) + ∂/∂y(A ∂v/∂y) + ∂/∂z(ν_E ∂v/∂z)",
+            "resultExpression": "∂v/∂t + u∂v/∂x + v∂v/∂y + w∂v/∂z + f u = - (1/rho0) ∂p/∂y",
+            "operation": "Set the frictional and viscous stress-divergence terms to zero.",
+            "explanation": "The flow is stated to be frictionless, so the y-momentum diffusion terms vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "frictionless_7_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂v/∂t + u∂v/∂x + v∂v/∂y + w∂v/∂z + f u = - (1/rho0) ∂p/∂y",
+            "resultExpression": "f u = - (1/rho0) ∂p/∂y",
+            "operation": "Drop the local and advective acceleration terms in the lowest-order rapid-rotation balance.",
+            "explanation": "Rapid rotation and the lowest-order approximation retain the Coriolis term f u and the pressure-gradient term while omitting the small acceleration terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_no_density_variation_7_3",
+              "rapid_rotation_lowest_order_7_3",
+              "neglect_local_and_advective_y_momentum_7_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The excerpt does not separately display the Rossby-number scaling used to discard ∂v/∂t and the advective terms; that step is inferred from the text's explicit 'lowest-order ... rapidly rotating' qualification.",
+          "The partial pressure gradient is the scalar placeholder py."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_y_momentum_7_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq3 (f u rho0 py : ℝ) : Prop :=\n  f * u = -(1 / rho0) * py",
+        "declarationCode": "theorem geostrophic_y_momentum_7_3 (f u rho0 py : ℝ) :\n    gfd07_eq3 f u rho0 py ↔ f * u = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "u",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_y_momentum_7_3",
+            "description": "Geostrophic y-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.3"
+    },
+    {
+      "title": "Hydrostatic balance",
+      "summary": "Setting the density variation to zero in the z-momentum component of (4.21), and dividing by the nonzero reference density, yields 0 = -(1/rho0) partial p/partial z.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.4",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_density_variation_7_4",
+          "statement": "\\rho = 0 (no density variation)",
+          "explanation": "Removes the rho g term in the z-momentum equation, leaving zero vertical pressure gradient.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.4",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "nonzero_reference_density_7_4",
+          "statement": "\\rho_0 \\neq 0",
+          "explanation": "Needed to divide the vertical momentum equation by the reference density and obtain the displayed coefficient 1/rho0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.4",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting the density variation to zero in the z-momentum component of (4.21), and dividing by the nonzero reference density, yields 0 = -(1/rho0) partial p/partial z.",
+        "steps": [
+          {
+            "previousExpression": "0 = -\\frac{\\partial p}{\\partial z} - \\rho g",
+            "resultExpression": "0 = -\\frac{\\partial p}{\\partial z}",
+            "operation": "substitute the zero density variation rho = 0",
+            "explanation": "The density-variation contribution to vertical momentum vanishes for a homogeneous fluid.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_density_variation_7_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{\\partial p}{\\partial z}",
+            "resultExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "operation": "divide both sides by the nonzero reference density rho0",
+            "explanation": "Division by rho0 produces the reference-density-normalized target form without changing the zero equality.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_reference_density_7_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The partial pressure derivative is the scalar placeholder pz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "hydrostatic_geostrophic_7_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq4 (rho0 pz : ℝ) : Prop :=\n  0 = -(1 / rho0) * pz",
+        "declarationCode": "theorem hydrostatic_geostrophic_7_4 (rho0 pz : ℝ) :\n    gfd07_eq4 rho0 pz ↔ 0 = -(1 / rho0) * pz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "pz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "hydrostatic_geostrophic_7_4",
+            "description": "Hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.4"
+    },
+    {
+      "title": "Incompressibility condition",
+      "summary": "Equation (7.5) is the continuity component (4.21d) of the referenced parent system (4.21), retained unchanged in the lowest-order homogeneous, frictionless, rapidly rotating system.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.5",
+        "4.21d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation (7.5) is the continuity component (4.21d) of the referenced parent system (4.21), retained unchanged in the lowest-order homogeneous, frictionless, rapidly rotating system.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0 \\quad \\text{(continuity component of (4.21))}",
+            "resultExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0",
+            "operation": "Retain the continuity member (4.21d) when forming the simplified system listed as (7.2)-(7.5).",
+            "explanation": "The simplifications of the momentum equations do not alter the already divergence-free continuity equation in (4.21).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "incompressibility_7_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq5 (ux vy wz : ℝ) : Prop := ux + vy + wz = 0",
+        "declarationCode": "theorem incompressibility_7_5 (ux vy wz : ℝ) :\n    gfd07_eq5 ux vy wz ↔ ux + vy + wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "incompressibility_7_5",
+            "description": "Incompressibility condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.5"
+    },
+    {
+      "title": "Vertical derivative of the geostrophic x-momentum balance",
+      "summary": "Vertical differentiation of (7.2), equality of mixed pressure derivatives, and substitution of partial p/partial z = 0 from (7.4) yield the displayed chain ending in zero.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.2",
+        "7.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_z_independent_eq006",
+          "statement": "f is independent of z, so partial(-f v)/partial z = -f partial v/partial z.",
+          "explanation": "Allows f to be pulled outside the vertical derivative when differentiating (7.2).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.2",
+            "7.4"
+          ]
+        },
+        {
+          "key": "reference_density_z_independent_nonzero_eq006",
+          "statement": "rho_0 is nonzero and independent of z, so partial/partial z and multiplication by 1/rho_0 commute, and equation (7.4) implies partial p/partial z = 0.",
+          "explanation": "The reference density is pulled outside the z-derivative and must be nonzero to infer partial p/partial z = 0 from (7.4).",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.2",
+            "7.4"
+          ]
+        },
+        {
+          "key": "pressure_mixed_partials_commute_eq006",
+          "statement": "p is twice continuously differentiable, so partial/partial z(partial p/partial x) = partial/partial x(partial p/partial z).",
+          "explanation": "Supplies the middle equality in the displayed chain by equality of mixed partial derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.2",
+            "7.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Vertical differentiation of (7.2), equality of mixed pressure derivatives, and substitution of partial p/partial z = 0 from (7.4) yield the displayed chain ending in zero.",
+        "steps": [
+          {
+            "previousExpression": "-f v = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "-f\\frac{\\partial v}{\\partial z} = -\\frac{1}{\\rho_0}\\frac{\\partial}{\\partial z}\\left(\\frac{\\partial p}{\\partial x}\\right)",
+            "operation": "Apply partial/partial z to both sides of (7.2), with f and rho_0 independent of z.",
+            "explanation": "Produces the first equality of the target chain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_parameter_z_independent_eq006",
+              "reference_density_z_independent_nonzero_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial}{\\partial z}\\left(\\frac{\\partial p}{\\partial x}\\right)",
+            "resultExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial p}{\\partial z}\\right)",
+            "operation": "Interchange the x- and z-derivatives of p.",
+            "explanation": "Uses equality of mixed second partial derivatives for the smooth pressure field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_mixed_partials_commute_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "resultExpression": "\\frac{\\partial p}{\\partial z} = 0",
+            "operation": "Use equation (7.4) and nonzero rho_0.",
+            "explanation": "Equation (7.4) forces the vertical pressure derivative to vanish identically.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_z_independent_nonzero_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial p}{\\partial z}\\right)",
+            "resultExpression": "0",
+            "operation": "Differentiate partial p/partial z = 0 with respect to x and substitute.",
+            "explanation": "The derivative of the zero field is zero, giving the final zero in the target chain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_mixed_partials_commute_eq006",
+              "reference_density_z_independent_nonzero_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly state the z-independence of f and rho_0 or the C^2 smoothness of p required for equality of mixed partials.",
+          "The chain uses scalar partial-derivative placeholders pxz/pzx."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_shear_chain_006",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq006 (f vz rho0 pxz pzx : ℝ) : Prop :=\n  -f * vz = -(1 / rho0) * pxz ∧\n    -(1 / rho0) * pxz = -(1 / rho0) * pzx ∧\n    -(1 / rho0) * pzx = 0",
+        "declarationCode": "theorem geostrophic_shear_chain_006 (f vz rho0 pxz pzx : ℝ) :\n    gfd07_eq006 f vz rho0 pxz pzx ↔\n      -f * vz = -(1 / rho0) * pxz ∧\n        -(1 / rho0) * pxz = -(1 / rho0) * pzx ∧\n        -(1 / rho0) * pzx = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "vz",
+          "rho0",
+          "pxz",
+          "pzx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_shear_chain_006",
+            "description": "Vertical derivative of the geostrophic x-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq006"
+    },
+    {
+      "title": "Taylor-Proudman theorem",
+      "summary": "Differentiating the two horizontal geostrophic relations (7.2) and (7.3) with respect to z, and using (7.4) to make both vertical derivatives of the horizontal pressure gradients zero, forces ∂v/∂z = 0 and ∂u/∂z = 0 when f is nonzero and z-independent.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.6",
+        "7.2",
+        "7.4",
+        "7.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "f_nonzero_and_z_independent_7_6",
+          "statement": "f is independent of z and f != 0",
+          "explanation": "z-independence allows differentiation without a v∂f/∂z or u∂f/∂z term, and nonvanishing f permits division to conclude that the velocity shears are zero.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.6",
+          "equations": [
+            "7.2",
+            "7.4",
+            "7.3"
+          ]
+        },
+        {
+          "key": "pressure_and_velocity_smooth_7_6",
+          "statement": "p, u, and v are sufficiently smooth for the required z and cross derivatives to exist and mixed partials to commute",
+          "explanation": "This allows replacing ∂z(∂p/∂x) and ∂z(∂p/∂y) by the corresponding z-pressure derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.6",
+          "equations": [
+            "7.2",
+            "7.4",
+            "7.3"
+          ]
+        },
+        {
+          "key": "rho0_constant_nonzero_7_6",
+          "statement": "rho_0 is a finite nonzero reference density independent of z",
+          "explanation": "The reference-density coefficient must be finite and nonzero when clearing it from (7.2) and (7.3).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.6",
+          "equations": [
+            "7.2",
+            "7.4",
+            "7.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the two horizontal geostrophic relations (7.2) and (7.3) with respect to z, and using (7.4) to make both vertical derivatives of the horizontal pressure gradients zero, forces ∂v/∂z = 0 and ∂u/∂z = 0 when f is nonzero and z-independent.",
+        "steps": [
+          {
+            "previousExpression": "-f v = -(1/rho_0) ∂p/∂x   (7.2)",
+            "resultExpression": "-f ∂v/∂z = -(1/rho_0) ∂/∂z(∂p/∂x)",
+            "operation": "Differentiate (7.2) with respect to z",
+            "explanation": "Gives the z-derivative balance governing ∂v/∂z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_and_z_independent_7_6",
+              "pressure_and_velocity_smooth_7_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂z(∂p/∂x)",
+            "resultExpression": "∂/∂x(∂p/∂z) = 0",
+            "operation": "Commute the x and z derivatives and use (7.4)",
+            "explanation": "Equation (7.4) states ∂p/∂z = 0, so its x derivative is zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_and_velocity_smooth_7_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-f ∂v/∂z = 0",
+            "resultExpression": "∂v/∂z = 0",
+            "operation": "Divide by nonzero -f",
+            "explanation": "A nonzero Coriolis parameter isolates the shear component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_and_z_independent_7_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f u = -(1/rho_0) ∂p/∂y   (7.3)",
+            "resultExpression": "f ∂u/∂z = -(1/rho_0) ∂/∂z(∂p/∂y) = 0",
+            "operation": "Differentiate (7.3) with respect to z and use (7.4) with commuting mixed derivatives",
+            "explanation": "The y pressure gradient also has zero z derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_and_z_independent_7_6",
+              "pressure_and_velocity_smooth_7_6",
+              "rho0_constant_nonzero_7_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f ∂u/∂z = 0",
+            "resultExpression": "∂u/∂z = 0",
+            "operation": "Divide by nonzero f",
+            "explanation": "Recovers zero vertical shear of the u component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_and_z_independent_7_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂u/∂z = 0 and ∂v/∂z = 0",
+            "resultExpression": "∂u/∂z = ∂v/∂z = 0",
+            "operation": "Combine the two component results",
+            "explanation": "Yields the target equation, concluding vertical rigidity of the horizontal velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.4",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied fragment refers to the differentiated use of (7.2) only as 'the right-hand side'; its identification with (7.2) follows from the preceding horizontal momentum relation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "taylor_proudman_7_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq6 (uz vz : ℝ) : Prop := uz = 0 ∧ vz = 0",
+        "declarationCode": "theorem taylor_proudman_7_6 (uz vz : ℝ) :\n    gfd07_eq6 uz vz ↔ uz = 0 ∧ vz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "uz",
+          "vz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "taylor_proudman_7_6",
+            "description": "Taylor-Proudman theorem"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.6"
+    },
+    {
+      "title": "Geostrophic velocity from pressure gradients",
+      "summary": "Solving the x- and y-momentum equations 7.2 and 7.3 algebraically, with f and rho_0 nonzero, yields u and v in terms of the pressure gradients as stated in 7.7.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.7",
+        "7.2",
+        "7.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "f_nonzero_7_7",
+          "statement": "f \\ne 0",
+          "explanation": "Division by f is required to isolate v from equation 7.2 and u from equation 7.3.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.7",
+          "equations": [
+            "7.2",
+            "7.3"
+          ]
+        },
+        {
+          "key": "rho0_nonzero_7_7",
+          "statement": "\\rho_0 \\ne 0",
+          "explanation": "The reference density appears in the denominator of the pressure-gradient terms and of the final expressions.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.7",
+          "equations": [
+            "7.2",
+            "7.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving the x- and y-momentum equations 7.2 and 7.3 algebraically, with f and rho_0 nonzero, yields u and v in terms of the pressure gradients as stated in 7.7.",
+        "steps": [
+          {
+            "previousExpression": "- f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "f v = \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "operation": "Multiply both sides of the x-momentum equation by -1.",
+            "explanation": "Eliminates the minus sign from both sides of equation 7.2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f v = \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "v = \\frac{1}{\\rho_0 f} \\frac{\\partial p}{\\partial x}",
+            "operation": "Divide both sides by f and combine \\rho_0 with f in the denominator.",
+            "explanation": "Isolates v and matches the v-part of equation 7.7.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_7_7",
+              "rho0_nonzero_7_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "+ f u = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial y}",
+            "resultExpression": "u = - \\frac{1}{\\rho_0 f} \\frac{\\partial p}{\\partial y}",
+            "operation": "Divide both sides of equation 7.3 by f.",
+            "explanation": "Isolates u and matches the u-part of equation 7.7.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_7_7",
+              "rho0_nonzero_7_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = - \\frac{1}{\\rho_0 f} \\frac{\\partial p}{\\partial y}, \\quad v = \\frac{1}{\\rho_0 f} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "u = \\frac{-1}{\\rho_0 f} \\frac{\\partial p}{\\partial y}, \\quad v = \\frac{+1}{\\rho_0 f} \\frac{\\partial p}{\\partial x}",
+            "operation": "Write the two solved expressions together in the ordering of equation 7.7.",
+            "explanation": "Combines the two independent component solutions into the target pair.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "7.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Genuine field_simp proof from the two momentum-balance hypotheses and f,rho0≠0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_velocities_7_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq7 (u v f rho0 px py : ℝ) : Prop :=\n  u = -(1 / (rho0 * f)) * py ∧ v = (1 / (rho0 * f)) * px",
+        "declarationCode": "theorem geostrophic_velocities_7_7 (u v f rho0 px py : ℝ)\n    (hf : f ≠ 0) (hrho : rho0 ≠ 0)\n    (h2 : -f * v = -(1 / rho0) * px) (h3 : f * u = -(1 / rho0) * py) :\n    gfd07_eq7 u v f rho0 px py := by\n  unfold gfd07_eq7\n  constructor\n  · have h := congrArg (fun z : ℝ => z / f) h3\n    field_simp [hf, hrho] at h\n    field_simp [hf, hrho]\n    linarith\n  · have h := congrArg (fun z : ℝ => -z / f) h2\n    field_simp [hf, hrho] at h\n    field_simp [hf, hrho]\n    linarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "f",
+          "rho0",
+          "px",
+          "py",
+          "hf",
+          "hrho",
+          "h2",
+          "h3"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_velocities_7_7",
+            "description": "Geostrophic velocity from pressure gradients"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.7"
+    },
+    {
+      "title": "Nondivergence of f-plane geostrophic flow",
+      "summary": "Differentiating the geostrophic relations (7.7) gives the two pressure-derivative terms in (7.8); on the f-plane, with constant reference density and a smooth pressure field, the mixed partials cancel so the geostrophic horizontal divergence vanishes.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.8",
+        "7.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_constant_7_8",
+          "statement": "f is taken to be spatially constant on the f-plane.",
+          "explanation": "Needed to move 1/f outside the spatial derivatives so the two mixed pressure derivatives cancel.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.8",
+          "equations": [
+            "7.7"
+          ]
+        },
+        {
+          "key": "reference_density_constant_7_8",
+          "statement": "\\rho_0 is constant.",
+          "explanation": "Needed to factor 1/\\rho_0 out of the spatial derivatives; \\rho_0 denotes the constant reference density in the geostrophic relations.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.8",
+          "equations": [
+            "7.7"
+          ]
+        },
+        {
+          "key": "pressure_smooth_7_8",
+          "statement": "The pressure field p is at least twice continuously differentiable, so \\partial_{x}\\partial_{y}p = \\partial_{y}\\partial_{x}p.",
+          "explanation": "Needed to cancel the two mixed second derivatives of p.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.8",
+          "equations": [
+            "7.7"
+          ]
+        },
+        {
+          "key": "nonzero_coefficient_7_8",
+          "statement": "\\rho_0 f \\neq 0.",
+          "explanation": "The expression 1/(\\rho_0 f) and the source geostrophic relations require division by this coefficient.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.8",
+          "equations": [
+            "7.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the geostrophic relations (7.7) gives the two pressure-derivative terms in (7.8); on the f-plane, with constant reference density and a smooth pressure field, the mixed partials cancel so the geostrophic horizontal divergence vanishes.",
+        "steps": [
+          {
+            "previousExpression": "u = -\\frac{1}{\\rho_0 f}\\frac{\\partial p}{\\partial y}, \\quad v = +\\frac{1}{\\rho_0 f}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y} = -\\frac{\\partial}{\\partial x}\\left(\\frac{1}{\\rho_0 f}\\frac{\\partial p}{\\partial y}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{1}{\\rho_0 f}\\frac{\\partial p}{\\partial x}\\right)",
+            "operation": "Differentiate u with respect to x and v with respect to y, then add.",
+            "explanation": "This is the direct substitution of the geostrophic velocity components into horizontal divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_coefficient_7_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{\\partial}{\\partial x}\\left(\\frac{1}{\\rho_0 f}\\frac{\\partial p}{\\partial y}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{1}{\\rho_0 f}\\frac{\\partial p}{\\partial x}\\right)",
+            "resultExpression": "-\\frac{1}{\\rho_0 f}\\frac{\\partial^2 p}{\\partial x\\partial y} + \\frac{1}{\\rho_0 f}\\frac{\\partial^2 p}{\\partial y\\partial x}",
+            "operation": "Pull the factor 1/(\\rho_0 f) outside both spatial derivatives.",
+            "explanation": "Both f and the reference density \\rho_0 are spatially constant.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_parameter_constant_7_8",
+              "reference_density_constant_7_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0 f}\\frac{\\partial^2 p}{\\partial x\\partial y} + \\frac{1}{\\rho_0 f}\\frac{\\partial^2 p}{\\partial y\\partial x}",
+            "resultExpression": "0",
+            "operation": "Use equality of the mixed second partial derivatives and cancel equal opposite terms.",
+            "explanation": "Smoothness of p gives p_{xy} = p_{yx}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_smooth_7_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The mixed derivatives pxy/pyx are scalar placeholders; no Schwarz theorem is formalized."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_nondivergence_7_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq8 (ux vy rho0 f pxy pyx : ℝ) : Prop :=\n  ux + vy = -(1 / (rho0 * f)) * pxy + (1 / (rho0 * f)) * pyx ∧\n    ux + vy = 0",
+        "declarationCode": "theorem geostrophic_nondivergence_7_8 (ux vy rho0 f pxy pyx : ℝ) :\n    gfd07_eq8 ux vy rho0 f pxy pyx ↔\n      ux + vy = -(1 / (rho0 * f)) * pxy + (1 / (rho0 * f)) * pyx ∧\n        ux + vy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "rho0",
+          "f",
+          "pxy",
+          "pyx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_nondivergence_7_8",
+            "description": "Nondivergence of f-plane geostrophic flow"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.8"
+    },
+    {
+      "title": "Vertical derivative of vertical velocity",
+      "summary": "Substituting the vanishing horizontal divergence from (7.8) into the continuity equation (7.5) leaves ∂w/∂z = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.9",
+        "7.5",
+        "7.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the vanishing horizontal divergence from (7.8) into the continuity equation (7.5) leaves ∂w/∂z = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial w}{\\partial z}=-\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)",
+            "operation": "isolate vertical divergence in equation (7.5)",
+            "explanation": "The continuity equation relates vertical divergence to minus the horizontal divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}=0",
+            "resultExpression": "\\frac{\\partial w}{\\partial z}=0",
+            "operation": "substitute zero horizontal divergence from equation (7.8)",
+            "explanation": "With horizontal nondivergence, the continuity equation forces the vertical derivative of w to vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "vertical_velocity_derivative_7_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq9 (wz : ℝ) : Prop := wz = 0",
+        "declarationCode": "theorem vertical_velocity_derivative_7_9 (wz : ℝ) :\n    gfd07_eq9 wz ↔ wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_velocity_derivative_7_9",
+            "description": "Vertical derivative of vertical velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.9"
+    },
+    {
+      "title": "Bottom kinematic boundary condition",
+      "summary": "Target (7.10) is the direct restatement of the previously derived bottom kinematic boundary condition (4.28), with the phrase 'at the bottom' supplied by the surrounding discussion rather than repeated in the displayed equation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.10",
+        "4.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Target (7.10) is the direct restatement of the previously derived bottom kinematic boundary condition (4.28), with the phrase 'at the bottom' supplied by the surrounding discussion rather than repeated in the displayed equation.",
+        "steps": [
+          {
+            "previousExpression": "w = u \\frac{\\partial b}{\\partial x} + v \\frac{\\partial b}{\\partial y} \\quad \\text{at the bottom} \\qquad (4.28)",
+            "resultExpression": "w = u \\frac{\\partial b}{\\partial x} + v \\frac{\\partial b}{\\partial y} \\qquad (7.10)",
+            "operation": "restate the bottom boundary condition without repeating its qualifier",
+            "explanation": "The surrounding text explicitly invokes (4.28) and describes climbing up or down the bottom, so (7.10) is the same condition in the chapter-7 shallow-water context.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source symbol by is renamed byv to avoid the Lean keyword; derivatives bx,byv are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "bottom_vertical_velocity_7_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq10 (w u bx v byv : ℝ) : Prop :=\n  w = u * bx + v * byv",
+        "declarationCode": "theorem bottom_vertical_velocity_7_10 (w u bx v byv : ℝ) :\n    gfd07_eq10 w u bx v byv ↔ w = u * bx + v * byv :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "u",
+          "bx",
+          "v",
+          "byv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "bottom_vertical_velocity_7_10",
+            "description": "Bottom kinematic boundary condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.10"
+    },
+    {
+      "title": "Flow over a sloping bottom",
+      "summary": "Equation (7.9) makes w vertically constant, the top condition w=0 then forces w=0 at the bottom, and substituting this into the bottom-boundary expression (7.10) gives (7.11).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.11",
+        "7.9",
+        "7.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "top_vertical_velocity_zero_7_11",
+          "statement": "w = 0 at the top boundary of the fluid.",
+          "explanation": "Because w is vertically constant, a zero value at the top forces w to vanish throughout the column, including at the bottom.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.11",
+          "equations": [
+            "7.9",
+            "7.10"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.9) makes w vertically constant, the top condition w=0 then forces w=0 at the bottom, and substituting this into the bottom-boundary expression (7.10) gives (7.11).",
+        "steps": [
+          {
+            "previousExpression": "∂w/∂z = 0",
+            "resultExpression": "w(x,y,z) = w(x,y)",
+            "operation": "integrate the vertical derivative to infer independence of z",
+            "explanation": "The preceding analysis states that w is constant across the entire fluid depth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.9",
+              "7.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w(x,y,z) = w(x,y) and w = 0 at the top",
+            "resultExpression": "w = 0 throughout the depth, in particular at z = b",
+            "operation": "impose the zero top value and propagate it to the bottom",
+            "explanation": "The text states that w must be zero at the top and therefore also at the bottom.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "top_vertical_velocity_zero_7_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.9",
+              "7.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w = u ∂b/∂x + v ∂b/∂y at the bottom, with w = 0 there",
+            "resultExpression": "u ∂b/∂x + v ∂b/∂y = 0",
+            "operation": "substitute w = 0 into the bottom-boundary relation and reorder the equality",
+            "explanation": "This is exactly the target equation (7.11).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "top_vertical_velocity_zero_7_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.9",
+              "7.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Genuine proof from the bottom kinematic condition h10 and w=0 (h9)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "bottom_steering_7_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq11 (u v bx byv : ℝ) : Prop :=\n  u * bx + v * byv = 0",
+        "declarationCode": "theorem bottom_steering_7_11 (u v bx byv w : ℝ)\n    (h10 : w = u * bx + v * byv) (h9 : w = 0) :\n    gfd07_eq11 u v bx byv := by\n  unfold gfd07_eq11\n  rw [← h10, h9]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "bx",
+          "byv",
+          "w",
+          "h10",
+          "h9"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "bottom_steering_7_11",
+            "description": "Flow over a sloping bottom"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.11"
+    },
+    {
+      "title": "Horizontal u-momentum equation",
+      "summary": "Adding the relative material acceleration du/dt to the Coriolis-pressure balance (7.2), expanding du/dt by (3.5), and retaining the explicitly assumed homogeneous, frictionless form gives (7.12a).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.12a",
+        "7.2",
+        "3.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "homogeneous_fluid_7_12a",
+          "statement": "rho = rho_0 is constant, so the momentum equation uses the reference density rho_0.",
+          "explanation": "This retains the homogeneous-fluid form with the constant factor 1/rho_0 multiplying the pressure gradient.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.12a",
+          "equations": [
+            "7.2",
+            "3.5"
+          ]
+        },
+        {
+          "key": "frictionless_fluid_7_12a",
+          "statement": "Viscous and friction terms vanish; no stress-divergence term appears in the momentum equation.",
+          "explanation": "This is why the augmented equation has no viscous or friction term on its right-hand side.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.12a",
+          "equations": [
+            "7.2",
+            "3.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Adding the relative material acceleration du/dt to the Coriolis-pressure balance (7.2), expanding du/dt by (3.5), and retaining the explicitly assumed homogeneous, frictionless form gives (7.12a).",
+        "steps": [
+          {
+            "previousExpression": "- f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{d u}{d t} - f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "operation": "Restore the relative horizontal acceleration term du/dt in the x-momentum balance.",
+            "explanation": "The text states that when Coriolis no longer dwarfs the other accelerations, the momentum equations are augmented by the relative acceleration terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d u}{d t}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} + u \\frac{\\partial u}{\\partial x} + v \\frac{\\partial u}{\\partial y} + w \\frac{\\partial u}{\\partial z}",
+            "operation": "Expand the material derivative using (3.5).",
+            "explanation": "Equation (3.5) defines d/dt as the local time derivative plus three-dimensional advection.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d u}{d t} - f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} + u \\frac{\\partial u}{\\partial x} + v \\frac{\\partial u}{\\partial y} + w \\frac{\\partial u}{\\partial z} - f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "operation": "Substitute the expanded material derivative into the augmented balance.",
+            "explanation": "The homogeneous and frictionless assumptions leave the pressure-gradient term normalized by rho_0 and introduce no frictional stress term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_fluid_7_12a",
+              "frictionless_fluid_7_12a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.2",
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "All partial derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "primitive_u_momentum_7_12a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq12a (ut ux uy uz u v w f rho0 px : ℝ) : Prop :=\n  ut + u * ux + v * uy + w * uz - f * v = -(1 / rho0) * px",
+        "declarationCode": "theorem primitive_u_momentum_7_12a (ut ux uy uz u v w f rho0 px : ℝ) :\n    gfd07_eq12a ut ux uy uz u v w f rho0 px ↔\n      ut + u * ux + v * uy + w * uz - f * v = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "ux",
+          "uy",
+          "uz",
+          "u",
+          "v",
+          "w",
+          "f",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "primitive_u_momentum_7_12a",
+            "description": "Horizontal u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.12a"
+    },
+    {
+      "title": "Horizontal v-momentum equation",
+      "summary": "Under the explicit homogeneous and frictionless suppositions and the restored inertial regime, the y-momentum equation 3.3 loses its density factor and stress divergences, and expanding dv/dt by 3.5 produces equation 7.12b.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.12b",
+        "3.3",
+        "3.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "homogeneous_fluid_7_12b",
+          "statement": "The density is constant at the reference value, rho = rho0.",
+          "explanation": "Allows division of the y-momentum equation by the constant density rho0 and replacement of rho by rho0 in the pressure-gradient term.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.12b",
+          "equations": [
+            "3.3",
+            "3.5"
+          ]
+        },
+        {
+          "key": "frictionless_flow_7_12b",
+          "statement": "The stress tensor vanishes, so all viscous or turbulent stress-divergence terms are zero.",
+          "explanation": "Removes the three stress-divergence terms from equation 3.3, leaving only the pressure gradient on the right-hand side.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.12b",
+          "equations": [
+            "3.3",
+            "3.5"
+          ]
+        },
+        {
+          "key": "retain_relative_acceleration_7_12b",
+          "statement": "The Coriolis acceleration no longer dominates the inertia terms, so dv/dt is retained together with fu rather than using the geostrophic balance.",
+          "explanation": "Justifies restoring the local and advective acceleration terms before constructing the y-momentum equation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.12b",
+          "equations": [
+            "3.3",
+            "3.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Under the explicit homogeneous and frictionless suppositions and the restored inertial regime, the y-momentum equation 3.3 loses its density factor and stress divergences, and expanding dv/dt by 3.5 produces equation 7.12b.",
+        "steps": [
+          {
+            "previousExpression": "\\rho\\left(\\frac{dv}{dt}+fu\\right)=-\\frac{\\partial p}{\\partial y}+\\frac{\\partial\\tau^{xy}}{\\partial x}+\\frac{\\partial\\tau^{yy}}{\\partial y}+\\frac{\\partial\\tau^{yz}}{\\partial z}",
+            "resultExpression": "\\frac{dv}{dt}+fu=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "Set rho = rho0 and set all stress-divergence terms to zero, then divide by rho0.",
+            "explanation": "Homogeneous and frictionless conditions specialize the general y-momentum equation 3.3 to inviscid constant-density form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_fluid_7_12b",
+              "frictionless_flow_7_12b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.3",
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dv}{dt}+fu=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}+w\\frac{\\partial v}{\\partial z}+fu=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "Substitute d/dt = partial/partial t + u partial/partial x + v partial/partial y + w partial/partial z from equation 3.5.",
+            "explanation": "Retaining rather than neglecting relative acceleration gives the local and three advective terms appearing in 7.12b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "retain_relative_acceleration_7_12b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.3",
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "All partial derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "primitive_v_momentum_7_12b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq12b (vt vx vy vz u v w f rho0 py : ℝ) : Prop :=\n  vt + u * vx + v * vy + w * vz + f * u = -(1 / rho0) * py",
+        "declarationCode": "theorem primitive_v_momentum_7_12b (vt vx vy vz u v w f rho0 py : ℝ) :\n    gfd07_eq12b vt vx vy vz u v w f rho0 py ↔\n      vt + u * vx + v * vy + w * vz + f * u = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "vx",
+          "vy",
+          "vz",
+          "u",
+          "v",
+          "w",
+          "f",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "primitive_v_momentum_7_12b",
+            "description": "Horizontal v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.12b"
+    },
+    {
+      "title": "Reduced u-momentum equation",
+      "summary": "Starting from (7.12a), restricting to barotropic flow with ∂u/∂z = 0 removes the term w ∂u/∂z and yields (7.13a).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.13a",
+        "7.12a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "barotropic_horizontal_velocity_z_independent_7_13a",
+          "statement": "The horizontal velocity components are independent of depth: ∂u/∂z = 0 and ∂v/∂z = 0.",
+          "explanation": "This makes the vertical-advection term w ∂u/∂z vanish in the u-momentum equation; it does not require w to vanish.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.13a",
+          "equations": [
+            "7.12a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from (7.12a), restricting to barotropic flow with ∂u/∂z = 0 removes the term w ∂u/∂z and yields (7.13a).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} + u\\frac{\\partial u}{\\partial x} + v\\frac{\\partial u}{\\partial y} + w\\frac{\\partial u}{\\partial z} - f v = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} + u\\frac{\\partial u}{\\partial x} + v\\frac{\\partial u}{\\partial y} - f v = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "operation": "Use ∂u/∂z = 0 to set w ∂u/∂z = 0, then delete that term from (7.12a).",
+            "explanation": "The selected barotropic horizontal flow is z-independent, so the vertical advection of u vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "barotropic_horizontal_velocity_z_independent_7_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Genuine proof from the full u-momentum equation h12 and the Taylor-Proudman hypothesis uz=0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_reduced_u_7_13a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq13a (ut ux uy u v f rho0 px : ℝ) : Prop :=\n  ut + u * ux + v * uy - f * v = -(1 / rho0) * px",
+        "declarationCode": "theorem geostrophic_reduced_u_7_13a (ut ux uy uz u v w f rho0 px : ℝ)\n    (h12 : ut + u * ux + v * uy + w * uz - f * v = -(1 / rho0) * px) (huz : uz = 0) :\n    gfd07_eq13a ut ux uy u v f rho0 px := by\n  unfold gfd07_eq13a\n  rw [huz] at h12\n  linarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "ux",
+          "uy",
+          "uz",
+          "u",
+          "v",
+          "w",
+          "f",
+          "rho0",
+          "px",
+          "h12",
+          "huz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_reduced_u_7_13a",
+            "description": "Reduced u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.13a"
+    },
+    {
+      "title": "Reduced v-momentum equation",
+      "summary": "Applying the barotropic condition \\partial v/\\partial z=0 to the vertical advection term in equation (7.12b) removes w\\partial v/\\partial z and yields equation (7.13b).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.13b",
+        "7.12b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "barotropic_horizontal_velocity_z_independent_7_13b",
+          "statement": "\\frac{\\partial u}{\\partial z}=\\frac{\\partial v}{\\partial z}=0",
+          "explanation": "The barotropic restriction makes the horizontal velocity independent of depth, so the vertical advection term proportional to \\partial v/\\partial z vanishes.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.13b",
+          "equations": [
+            "7.12b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the barotropic condition \\partial v/\\partial z=0 to the vertical advection term in equation (7.12b) removes w\\partial v/\\partial z and yields equation (7.13b).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u \\frac{\\partial v}{\\partial x} + v \\frac{\\partial v}{\\partial y} + w \\frac{\\partial v}{\\partial z} + f u = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial y}",
+            "resultExpression": "w \\frac{\\partial v}{\\partial z}=0",
+            "operation": "substitute \\partial v/\\partial z=0",
+            "explanation": "In a barotropic flow the horizontal velocity has no vertical shear; the factor w need not vanish for the product to vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "barotropic_horizontal_velocity_z_independent_7_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u \\frac{\\partial v}{\\partial x} + v \\frac{\\partial v}{\\partial y} + w \\frac{\\partial v}{\\partial z} + f u = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} + u \\frac{\\partial v}{\\partial x} + v \\frac{\\partial v}{\\partial y} + f u = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial y}",
+            "operation": "remove the term w\\partial v/\\partial z",
+            "explanation": "The zero vertical-advection term disappears, giving equation (7.13b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "barotropic_horizontal_velocity_z_independent_7_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Genuine proof from the full v-momentum equation h12 and vz=0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_reduced_v_7_13b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq13b (vt vx vy u v f rho0 py : ℝ) : Prop :=\n  vt + u * vx + v * vy + f * u = -(1 / rho0) * py",
+        "declarationCode": "theorem geostrophic_reduced_v_7_13b (vt vx vy vz u v w f rho0 py : ℝ)\n    (h12 : vt + u * vx + v * vy + w * vz + f * u = -(1 / rho0) * py) (hvz : vz = 0) :\n    gfd07_eq13b vt vx vy u v f rho0 py := by\n  unfold gfd07_eq13b\n  rw [hvz] at h12\n  linarith",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "vx",
+          "vy",
+          "vz",
+          "u",
+          "v",
+          "w",
+          "f",
+          "rho0",
+          "py",
+          "h12",
+          "hvz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_reduced_v_7_13b",
+            "description": "Reduced v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.13b"
     }
   ]
 }
