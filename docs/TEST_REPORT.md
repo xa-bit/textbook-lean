@@ -1415,3 +1415,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization uses actual `Fin n → ℝ` vectors, `dotProduct`, `Matrix.mulVec`, matrix transpose/inverse: CG objective 7.55, gradient 7.56, steepest-descent step/length 7.57/7.58 and eq086–eq088; direction expansion 7.59, A-conjugacy 7.60, objective expansion 7.61, coefficient formulas 7.62/7.65, updates 7.63/7.66, residual expansion 7.64; initialization eq097, coefficient eq098, iterate update eq099, residual update eq100, norm-squared eq101, direction update eq102; preconditioned system 7.67 (Matrix.inv is total; no invertibility assumed); augmented block system 7.68 decoded into A x = b and Aᵀ y = c.
 - Chapter 7: 81→104/104 verified (91 kernel_verified + 13 semantic_reviewed; 0 extracted). Global: 606 verified (461 kernel_verified + 145 semantic_reviewed), extracted 986. Reinsert: ch7 inserted 0 / skipped 104; derivations 1237. typecheck, lake build (19663 jobs), npm test 38/38 pass.
 - Next chapter in the all-formula Lean sequence: chapter 8 (91 equations, currently 0 formalized).
+
+
+## 112. Chapter 8 Lean batch 1: shear turbulence and Ekman scaling (17 equations)
+
+- Added fixtures for eq001, eq002, 8.1–8.12, eq006, eq011, eq016 (combined 606→623; progressive 518→535). Results: 15 kernel_verified + 8.9/8.10 semantic_reviewed (all 17 verified).
+- Formalization: dimensional velocity profiles eq001/eq002 (function-valued F), friction velocity 8.1, velocity self-similarity 8.2/8.3, logarithmic fit eq006, von Kármán profile 8.4, laminar-sublayer thickness 8.5, rough-wall log profile 8.6, stress-shear relation 8.7 using Real.deriv, stress balance eq011, eddy-viscosity law 8.8, mixing-length relations 8.9/8.10, Ekman number 8.11, and order relations eq016/8.12 encoded via same-order existential constants with Real.sqrt. Declarative statements using Real.log/Real.sqrt/deriv.
+- Chapter 8: 0→17/91 verified (15 kernel_verified + 2 semantic_reviewed; 74 extracted). Global: 623 verified (476 kernel_verified + 147 semantic_reviewed), extracted 969. Reinsert: ch8 inserted 74 / skipped 17; derivations 1237. typecheck, lake build (19697 jobs), npm test 38/38 pass.

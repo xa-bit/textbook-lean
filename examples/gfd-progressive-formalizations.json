@@ -75796,6 +75796,2050 @@
         "fidelityGaps": []
       },
       "equationNumber": "7.68"
+    },
+    {
+      "title": "Velocity profile as a function of bottom stress and fluid properties",
+      "summary": "The target is introduced directly as the functional encoding of an empirical laboratory conclusion about nonrotating smooth-wall turbulent boundary layers, before any dimensional reduction, and it is not derived from earlier numbered equations.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "laboratory_smooth_wall_regime_eq001",
+          "statement": "The flow is a nonrotating turbulent flow along a smooth straight surface under laboratory conditions.",
+          "explanation": "This is the physical regime under which the stated dependence of velocity is inferred.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "governing_variable_dependence_eq001",
+          "statement": "The velocity u at height z above the bottom depends solely on the bottom stress tau_b, molecular viscosity nu, density rho, and height z.",
+          "explanation": "This empirical reduction is exactly what the displayed functional relation encodes.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target is introduced directly as the functional encoding of an empirical laboratory conclusion about nonrotating smooth-wall turbulent boundary layers, before any dimensional reduction, and it is not derived from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "u depends solely on (tau_b, nu, rho, z) at height z above the bottom",
+            "resultExpression": "u(z) = F(tau_b, nu, rho, z)",
+            "operation": "Encode the stated sole dependence as an unspecified function F.",
+            "explanation": "The displayed equation names the function whose arguments are fixed by the empirical conclusion; its detailed form is left undetermined.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "laboratory_smooth_wall_regime_eq001",
+              "governing_variable_dependence_eq001"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Function-valued profile F."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "dimensional_velocity_profile_001",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq001 (u : ℝ → ℝ) (F : ℝ → ℝ → ℝ → ℝ → ℝ) (taub ν rho : ℝ) : Prop :=\n  ∀ z : ℝ, u z = F taub ν rho z",
+        "declarationCode": "theorem dimensional_velocity_profile_001 (u : ℝ → ℝ) (F : ℝ → ℝ → ℝ → ℝ → ℝ) (taub ν rho : ℝ) :\n    gfd08_eq001 u F taub ν rho ↔ ∀ z : ℝ, u z = F taub ν rho z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "F",
+          "taub",
+          "ν",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "dimensional_velocity_profile_001",
+            "description": "Velocity profile as a function of bottom stress and fluid properties"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq001"
+    },
+    {
+      "title": "Reduced dimensional velocity profile",
+      "summary": "Dimensional homogeneity eliminates the shared mass dimension of tau_b and rho, reducing a general dependence u(z)=F0(tau_b,rho,nu,z) to u(z)=F(tau_b/rho,nu,z).",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "base_functional_dependence_eq002",
+          "statement": "Before dimensional reduction, u(z) is taken to depend on the bottom stress tau_b, density rho, kinematic viscosity nu, and height z: u(z)=F0(tau_b,rho,nu,z).",
+          "explanation": "This supplies the set of relevant variables on which dimensional analysis operates.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "shared_mass_dimension_eq002",
+          "statement": "The mass dimension occurs in both tau_b and rho and does not occur in u, nu, or z.",
+          "explanation": "This permits tau_b and rho to enter only through their ratio tau_b/rho when dimensional homogeneity is imposed.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "dimensional_homogeneity_eq002",
+          "statement": "The relation among u(z), tau_b, rho, nu, and z must be dimensionally homogeneous, so dependence on independent combinations with nonzero residual mass dimension is excluded.",
+          "explanation": "Dimensional homogeneity justifies replacing the separate arguments tau_b and rho by their ratio.",
+          "explicitInSource": false,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Dimensional homogeneity eliminates the shared mass dimension of tau_b and rho, reducing a general dependence u(z)=F0(tau_b,rho,nu,z) to u(z)=F(tau_b/rho,nu,z).",
+        "steps": [
+          {
+            "previousExpression": "u(z)=F_0(\\tau_b,\\rho,\\nu,z)",
+            "resultExpression": "u(z)=F\\left(\\frac{\\tau_b}{\\rho},\\nu,z\\right)",
+            "operation": "Group tau_b and rho into the ratio tau_b/rho so that the mass dimension cancels.",
+            "explanation": "No other listed variable carries a mass dimension, so dimensional homogeneity removes the independent mass-bearing arguments and leaves tau_b/rho as their sole combination.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "base_functional_dependence_eq002",
+              "shared_mass_dimension_eq002",
+              "dimensional_homogeneity_eq002"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText prints the left side as '\\nu (z)' whereas the target raw equation uses 'u (z)'; this reconstruction treats it as u(z).",
+          "The general pre-reduction functional dependence is not separately numbered and is reconstructed from the dimensional-analysis setup.",
+          "Function-valued profile F after eliminating the mass dimension."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "dimensional_velocity_profile_002",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq002 (u : ℝ → ℝ) (F : ℝ → ℝ → ℝ → ℝ) (taub ν rho : ℝ) : Prop :=\n  ∀ z : ℝ, u z = F (taub / rho) ν z",
+        "declarationCode": "theorem dimensional_velocity_profile_002 (u : ℝ → ℝ) (F : ℝ → ℝ → ℝ → ℝ) (taub ν rho : ℝ) :\n    gfd08_eq002 u F taub ν rho ↔ ∀ z : ℝ, u z = F (taub / rho) ν z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "F",
+          "taub",
+          "ν",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "dimensional_velocity_profile_002",
+            "description": "Reduced dimensional velocity profile"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq002"
+    },
+    {
+      "title": "Friction velocity definition",
+      "summary": "Equation (8.1) is an explicitly stated definition of the friction velocity from the stress-to-density ratio, not a result derived from earlier equations.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "friction_velocity_definition_8_1",
+          "statement": "The friction velocity is defined as the positive square root u_* = sqrt(tau_b / rho), where tau_b is the bottom stress and rho is density.",
+          "explanation": "The textbook introduces u_* by definition because tau_b/rho has the dimension of velocity squared; it is not obtained from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.1",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.1) is an explicitly stated definition of the friction velocity from the stress-to-density ratio, not a result derived from earlier equations.",
+        "steps": [
+          {
+            "previousExpression": "\\tau_{b} / \\rho",
+            "resultExpression": "u_{*} = \\sqrt{\\tau_{b} / \\rho}",
+            "operation": "Introduce the friction velocity as the square root of the ratio tau_b/rho by definition.",
+            "explanation": "The source explicitly says it is customary to define u_* this way after observing the dimensions of tau_b/rho.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "friction_velocity_definition_8_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "friction_velocity_definition_8_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq1 (ustar taub rho : ℝ) : Prop :=\n  ustar = Real.sqrt (taub / rho)",
+        "declarationCode": "theorem friction_velocity_definition_8_1 (ustar taub rho : ℝ) :\n    gfd08_eq1 ustar taub rho ↔ ustar = Real.sqrt (taub / rho) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ustar",
+          "taub",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "friction_velocity_definition_8_1",
+            "description": "Friction velocity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.1"
+    },
+    {
+      "title": "Velocity self-similarity without rotation",
+      "summary": "Scaling velocity by u_* and imposing zero net dimensions on u_*^a \\nu^b z^c leaves the sole independent dimensionless group u_* z/\\nu, yielding u/u_* = F(u_* z/\\nu).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "starting_functional_relation_8_2",
+          "statement": "u(z) = F(u_*, \\nu, z) for the velocity structure before nondimensional reduction.",
+          "explanation": "This fixes the variables on which the velocity profile may depend in the absence of rotation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.2",
+          "equations": []
+        },
+        {
+          "key": "dimensional_analysis_applies_8_2",
+          "statement": "The relation is dimensionally homogeneous and can be reduced to dimensionless groups by dimensional analysis.",
+          "explanation": "The text explicitly invokes dimensional analysis to reduce the number of independent arguments.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.2",
+          "equations": []
+        },
+        {
+          "key": "velocity_dimensions_8_2",
+          "statement": "[u(z)] = [u_*] = L T^{-1}.",
+          "explanation": "u_* must be a velocity scale so that u/u_* is dimensionless.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.2",
+          "equations": []
+        },
+        {
+          "key": "kinematic_viscosity_dimension_8_2",
+          "statement": "[\\nu] = L^2 T^{-1}.",
+          "explanation": "This is the dimension needed to combine viscosity with velocity and height in a dimensionless group.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.2",
+          "equations": []
+        },
+        {
+          "key": "vertical_coordinate_dimension_8_2",
+          "statement": "[z] = L.",
+          "explanation": "Height supplies the length dimension in the boundary-layer profile.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.2",
+          "equations": []
+        },
+        {
+          "key": "positive_scales_8_2",
+          "statement": "u_* \\ne 0 and \\nu \\ne 0.",
+          "explanation": "Division by u_* and by \\nu, and formation of the ratio u_* z/\\nu, require nonzero scales.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.2",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Scaling velocity by u_* and imposing zero net dimensions on u_*^a \\nu^b z^c leaves the sole independent dimensionless group u_* z/\\nu, yielding u/u_* = F(u_* z/\\nu).",
+        "steps": [
+          {
+            "previousExpression": "u(z) = F(u_*, \\nu, z)",
+            "resultExpression": "[u]=[u_*]=L T^{-1},\\quad [\\nu]=L^2 T^{-1},\\quad [z]=L",
+            "operation": "assign dimensions to the variables in the stated functional relation",
+            "explanation": "Dimensional reduction requires the dimensions of the three arguments and of the velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "velocity_dimensions_8_2",
+              "kinematic_viscosity_dimension_8_2",
+              "vertical_coordinate_dimension_8_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u_*^a \\nu^b z^c",
+            "resultExpression": "(L T^{-1})^a (L^2 T^{-1})^b L^c = L^{a+2b+c} T^{-a-b}",
+            "operation": "form a general monomial and require zero net powers of L and T",
+            "explanation": "A dimensionless combination must satisfy a+2b+c=0 and -a-b=0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_analysis_applies_8_2",
+              "velocity_dimensions_8_2",
+              "kinematic_viscosity_dimension_8_2",
+              "vertical_coordinate_dimension_8_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "a+2b+c=0,\\quad -a-b=0",
+            "resultExpression": "u_*^{-1}\\nu z \\sim \\Pi, \\quad \\text{equivalently } \\Pi = \\frac{u_* z}{\\nu}",
+            "operation": "solve the exponent equations and take the reciprocal of the resulting group",
+            "explanation": "The three dimensional parameters produce only one independent dimensionless group, up to inversion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_analysis_applies_8_2",
+              "positive_scales_8_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{u(z)}{u_*} \\text{ is dimensionless and } \\Pi = \\frac{u_* z}{\\nu}",
+            "resultExpression": "\\frac{u(z)}{u_*} = F\\left(\\frac{u_* z}{\\nu}\\right)",
+            "operation": "scale u by the sole velocity scale u_* and express the remaining dependence through the sole dimensionless group",
+            "explanation": "Renaming the resulting one-variable function as F gives the target relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_analysis_applies_8_2",
+              "velocity_dimensions_8_2",
+              "positive_scales_8_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "velocity_self_similarity_8_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq2 (u : ℝ → ℝ) (F : ℝ → ℝ) (ustar ν : ℝ) : Prop :=\n  ∀ z : ℝ, u z / ustar = F (ustar * z / ν)",
+        "declarationCode": "theorem velocity_self_similarity_8_2 (u : ℝ → ℝ) (F : ℝ → ℝ) (ustar ν : ℝ) :\n    gfd08_eq2 u F ustar ν ↔ ∀ z : ℝ, u z / ustar = F (ustar * z / ν) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "F",
+          "ustar",
+          "ν"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "velocity_self_similarity_8_2",
+            "description": "Velocity self-similarity without rotation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.2"
+    },
+    {
+      "title": "Velocity self-similarity with rotation",
+      "summary": "Starting from Eq. (8.2), rotation adds f as a controlling parameter, so dimensional similarity supplies the second dimensionless group f z/u_* and yields Eq. (8.3).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.3",
+        "8.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_enters_8_3",
+          "statement": "In the presence of rotation, the Coriolis parameter f enters the velocity-profile similarity relation.",
+          "explanation": "This introduces f as an additional controlling parameter beyond those already present in Eq. (8.2).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.3",
+          "equations": [
+            "8.2"
+          ]
+        },
+        {
+          "key": "local_dimensionless_similarity_8_3",
+          "statement": "The normalized velocity u(z)/u_* depends only on independent dimensionless combinations of the controlling local scales u_*, z, nu, and f.",
+          "explanation": "This permits the rotation-free argument u_* z/nu to be supplemented by a second dimensionless combination formed from f and z/u_*.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.3",
+          "equations": [
+            "8.2"
+          ]
+        },
+        {
+          "key": "f_inverse_time_dimension_8_3",
+          "statement": "The Coriolis parameter f has dimensions of inverse time.",
+          "explanation": "Thus f z/u_* is dimensionless because z/u_* has dimensions of time.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.3",
+          "equations": [
+            "8.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from Eq. (8.2), rotation adds f as a controlling parameter, so dimensional similarity supplies the second dimensionless group f z/u_* and yields Eq. (8.3).",
+        "steps": [
+          {
+            "previousExpression": "u(z)/u_* = F(u_* z / nu)",
+            "resultExpression": "u(z)/u_* = F_tilde(u_* z / nu, Pi_f)",
+            "operation": "Introduce an additional dimensionless argument Pi_f to account for the Coriolis parameter f",
+            "explanation": "Eq. (8.2) contains only the viscous-scale argument, while the source states that with rotation the preceding function depends on two variables.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_parameter_enters_8_3",
+              "local_dimensionless_similarity_8_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Pi_f formed from f and z/u_*",
+            "resultExpression": "Pi_f = f z / u_*",
+            "operation": "Multiply the inverse-time parameter f by the time scale z/u_*",
+            "explanation": "The resulting combination is dimensionless and is the second argument shown in Eq. (8.3).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_inverse_time_dimension_8_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(z)/u_* = F_tilde(u_* z / nu, f z / u_*)",
+            "resultExpression": "u(z)/u_* = F(u_* z / nu, f z / u_*)",
+            "operation": "Rename the two-argument function as F",
+            "explanation": "This gives the target equation with the rotation-free argument retained and the rotational argument appended.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text states the two-variable dependence but does not print the dimensional construction of f z/u_*; that construction is supplied by the local similarity and dimensional-homogeneity assumptions above."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rotating_velocity_self_similarity_8_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq3 (u : ℝ → ℝ) (F : ℝ → ℝ → ℝ) (ustar ν f : ℝ) : Prop :=\n  ∀ z : ℝ, u z / ustar = F (ustar * z / ν) (f * z / ustar)",
+        "declarationCode": "theorem rotating_velocity_self_similarity_8_3 (u : ℝ → ℝ) (F : ℝ → ℝ → ℝ) (ustar ν f : ℝ) :\n    gfd08_eq3 u F ustar ν f ↔\n      ∀ z : ℝ, u z / ustar = F (ustar * z / ν) (f * z / ustar) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "F",
+          "ustar",
+          "ν",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rotating_velocity_self_similarity_8_3",
+            "description": "Velocity self-similarity with rotation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.3"
+    },
+    {
+      "title": "Logarithmic velocity fit",
+      "summary": "Starting from the stated assumption that u is affine in the logarithm of distance, division by u_* and rewriting ln z relative to the length scale ν/u_* gives the target form with constants A and B.",
+      "category": "approximation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "logarithmic_linear_profile_eq006",
+          "statement": "Over the relevant portion of the profile, u(z) is affine in ln z: u(z) = a ln z + b.",
+          "explanation": "This conditional assumption directly supplies the logarithmic functional dependence and two arbitrary constants a and b.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "positive_length_and_velocity_scales_eq006",
+          "statement": "u_* > 0, ν > 0, and z > 0, so that u_* z / ν and ln z are real and division by u_* is defined.",
+          "explanation": "Needed to divide by u_* and to rewrite ln z using a positive reference length ν/u_*.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "constants_absorb_reference_scale_eq006",
+          "statement": "A and B may absorb the arbitrary multiplicative and additive constants of the logarithmic expression.",
+          "explanation": "Allows the argument to be written in the nondimensional form u_* z / ν rather than as z alone.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the stated assumption that u is affine in the logarithm of distance, division by u_* and rewriting ln z relative to the length scale ν/u_* gives the target form with constants A and B.",
+        "steps": [
+          {
+            "previousExpression": "u(z) is linearly dependent on ln z",
+            "resultExpression": "u(z) = a ln z + b",
+            "operation": "write the assumed affine logarithmic dependence",
+            "explanation": "The text assumes linear dependence on the logarithm of distance, so two arbitrary constants appear.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "logarithmic_linear_profile_eq006",
+              "positive_length_and_velocity_scales_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(z) = a ln z + b",
+            "resultExpression": "u(z)/u_* = (a/u_*) ln z + b/u_*",
+            "operation": "divide the profile by u_*",
+            "explanation": "This produces the normalized velocity u(z)/u_* appearing on the left of the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_length_and_velocity_scales_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(z)/u_* = (a/u_*) ln z + b/u_*",
+            "resultExpression": "u(z)/u_* = A ln(u_* z / ν) + B, with A = a/u_* and B = b/u_* - A ln(u_*/ν)",
+            "operation": "use ln z = ln(u_* z / ν) - ln(u_*/ν) and rename constants",
+            "explanation": "Rewriting the logarithm relative to the positive scale ν/u_* and absorbing the resulting offset into B gives the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_length_and_velocity_scales_eq006",
+              "constants_absorb_reference_scale_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The logarithmic dependence is a conditional modeling assumption rather than derived from earlier dynamics.",
+          "The constants A and B are not fixed by this derivation; the text subsequently reports empirical values.",
+          "B is the additive constant from the empirical log-law fit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "logarithmic_fit_006",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq006 (u : ℝ → ℝ) (ustar ν A B : ℝ) : Prop :=\n  ∀ z : ℝ, u z / ustar = A * Real.log (ustar * z / ν) + B",
+        "declarationCode": "theorem logarithmic_fit_006 (u : ℝ → ℝ) (ustar ν A B : ℝ) :\n    gfd08_eq006 u ustar ν A B ↔\n      ∀ z : ℝ, u z / ustar = A * Real.log (ustar * z / ν) + B :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ustar",
+          "ν",
+          "A",
+          "B"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "logarithmic_fit_006",
+            "description": "Logarithmic velocity fit"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq006"
+    },
+    {
+      "title": "von Karman logarithmic profile",
+      "summary": "Multiplying the empirical logarithmic wall profile by u_* and substituting A = 1/K and B = 5.2 yields equation (8.4).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "8.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "prior_logarithmic_wall_law_8_4",
+          "statement": "\\frac{u(z)}{u_*} = A \\ln\\left(\\frac{u_* z}{\\nu}\\right) + B",
+          "explanation": "The phrase 'write the function as' and the constants A and B presuppose this prior logarithmic profile; it is needed to rewrite the law in the form of (8.4).",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.4",
+          "equations": []
+        },
+        {
+          "key": "empirical_constants_8_4",
+          "statement": "A = 2.44 and B = 5.2",
+          "explanation": "These experimentally determined constants are substituted into the logarithmic wall law.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.4",
+          "equations": []
+        },
+        {
+          "key": "von_karman_normalization_8_4",
+          "statement": "\\mathcal{K} = 1/A = 0.41",
+          "explanation": "This converts the coefficient A multiplying the logarithm into 1/K.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.4",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the empirical logarithmic wall profile by u_* and substituting A = 1/K and B = 5.2 yields equation (8.4).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{u(z)}{u_*} = A \\ln\\left(\\frac{u_* z}{\\nu}\\right) + B",
+            "resultExpression": "u(z) = u_* \\left[A \\ln\\left(\\frac{u_* z}{\\nu}\\right) + B\\right]",
+            "operation": "Multiply both sides by u_*.",
+            "explanation": "Restores dimensional velocity from the normalized wall profile.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "prior_logarithmic_wall_law_8_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(z) = u_* \\left[A \\ln\\left(\\frac{u_* z}{\\nu}\\right) + B\\right]",
+            "resultExpression": "u(z) = \\frac{u_*}{\\mathcal{K}} \\ln\\left(\\frac{u_* z}{\\nu}\\right) + 5.2u_*",
+            "operation": "Substitute A = 1/\\mathcal{K} and B = 5.2.",
+            "explanation": "Applies the stated von Karman normalization and experimental value of B.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "empirical_constants_8_4",
+              "von_karman_normalization_8_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact preceding unnumbered logarithmic-law formula involving A and B is absent from surroundingText and candidateEquations; it is reconstructed as an implicit empirical wall-law assumption.",
+          "The supplied context states experimental determinations of A and B but does not itself derive the logarithmic functional dependence.",
+          "The empirical constant 5.2 is embedded in the formula."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "von_karman_log_profile_8_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq4 (u : ℝ → ℝ) (ustar K ν : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ustar / K * Real.log (ustar * z / ν) + (5.2 : ℝ) * ustar",
+        "declarationCode": "theorem von_karman_log_profile_8_4 (u : ℝ → ℝ) (ustar K ν : ℝ) :\n    gfd08_eq4 u ustar K ν ↔\n      ∀ z : ℝ, u z = ustar / K * Real.log (ustar * z / ν) + (5.2 : ℝ) * ustar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ustar",
+          "K",
+          "ν"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "von_karman_log_profile_8_4",
+            "description": "von Karman logarithmic profile"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.4"
+    },
+    {
+      "title": "Laminar sublayer thickness",
+      "summary": "Equation (8.5) is a standalone viscous-layer thickness definition or calibration, obtained by setting u_* delta/nu equal to the empirical value 11; the supplied context does not derive that value from an earlier numbered equation.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "8.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "layer_has_strictly_laminar_near_wall_part_8_5",
+          "statement": "The near-wall region to which the thickness scale applies has a strictly laminar velocity profile.",
+          "explanation": "This identifies the relevant near-wall regime as viscosity-dominated, so a viscous length scale proportional to nu/u_* is appropriate.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.5",
+          "equations": []
+        },
+        {
+          "key": "viscous_layer_edge_coordinate_11_8_5",
+          "statement": "The layer thickness is defined or calibrated at the fixed viscous-wall coordinate u_* delta / nu = 11.",
+          "explanation": "Equation (8.5) fixes the dimensionless wall-normal position of the chosen edge at 11; the supplied context gives no derivation of this coefficient.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.5",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.5) is a standalone viscous-layer thickness definition or calibration, obtained by setting u_* delta/nu equal to the empirical value 11; the supplied context does not derive that value from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{u _ {*} \\delta}{\\nu} = 11",
+            "resultExpression": "\\delta = 11\\frac{\\nu}{u _ {*}}",
+            "operation": "Solve the dimensionless wall-coordinate definition for the physical thickness delta.",
+            "explanation": "This is only an algebraic rewriting of the stated chosen layer-edge coordinate, not a derivation of the numerical factor 11.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "layer_has_strictly_laminar_near_wall_part_8_5",
+              "viscous_layer_edge_coordinate_11_8_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not derive the coefficient 11 from any earlier candidate equation; Equation (8.4) is adjacent in numbering but is not explicitly cited, so adjacency is not treated as parentage.",
+          "Equation (8.2) is mentioned in the figure caption and supplies a general nondimensional wall coordinate u_* z/nu through its argument, but its unspecified function F does not determine the constant 11 or justify treating Equation (8.2) as a direct parent."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "laminar_sublayer_thickness_8_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq5 (delta ustar ν : ℝ) : Prop :=\n  delta = 11 * ν / ustar",
+        "declarationCode": "theorem laminar_sublayer_thickness_8_5 (delta ustar ν : ℝ) :\n    gfd08_eq5 delta ustar ν ↔ delta = 11 * ν / ustar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "delta",
+          "ustar",
+          "ν"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "laminar_sublayer_thickness_8_5",
+            "description": "Laminar sublayer thickness"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.5"
+    },
+    {
+      "title": "Rough-wall logarithmic profile",
+      "summary": "The textbook introduces the rough-wall logarithmic velocity profile directly as the roughness-controlled law for z above the bottom asperities; the supplied text provides no equation-by-equation derivation from earlier numbered equations.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "8.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fully_rough_bottom_regime_8_6",
+          "statement": "The bottom asperities control the velocity profile above them; this is the case referred to by 'When this is the case'.",
+          "explanation": "The target profile is stated only for flow above the bottom asperities in this roughness-controlled regime.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.6",
+          "equations": []
+        },
+        {
+          "key": "roughness_height_controls_profile_8_6",
+          "statement": "In the rough regime the profile is independent of molecular viscosity and is parameterized by the roughness height z0.",
+          "explanation": "This is the stated physical basis on which the roughness length replaces the viscous length scale in the profile.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.6",
+          "equations": []
+        },
+        {
+          "key": "z_above_asperities_8_6",
+          "statement": "The evaluation level satisfies z>0 and lies above the bottom asperities, with z0>0 and K different from zero so that the logarithm is defined.",
+          "explanation": "These domain conditions are needed for the logarithmic expression to be well defined; the text only states qualitatively that the profile applies above the asperities.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.6",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The textbook introduces the rough-wall logarithmic velocity profile directly as the roughness-controlled law for z above the bottom asperities; the supplied text provides no equation-by-equation derivation from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The antecedent of 'When this is the case' lies outside the supplied surrounding text, so the precise criterion selecting the rough regime cannot be established from the supplied evidence.",
+          "The supplied text does not perform a manipulation of Eq. (8.4) or another numbered equation to obtain Eq. (8.6); any relation to the smooth-wall profile or to an equivalent viscous length would require additional source text.",
+          "The text characterizes z0 qualitatively as about one tenth of the average bump height, but gives no explicit defining relation or numerical expression for z0 in the supplied context."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rough_wall_log_profile_8_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq6 (u : ℝ → ℝ) (ustar K z0 : ℝ) : Prop :=\n  ∀ z : ℝ, u z = ustar / K * Real.log (z / z0)",
+        "declarationCode": "theorem rough_wall_log_profile_8_6 (u : ℝ → ℝ) (ustar K z0 : ℝ) :\n    gfd08_eq6 u ustar K z0 ↔ ∀ z : ℝ, u z = ustar / K * Real.log (z / z0) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ustar",
+          "K",
+          "z0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rough_wall_log_profile_8_6",
+            "description": "Rough-wall logarithmic profile"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.6"
+    },
+    {
+      "title": "Turbulent stress-shear relation",
+      "summary": "Equation (8.7) is introduced as a constitutive turbulent-stress model obtained by replacing Newtonian molecular viscosity with an effective turbulent viscosity in the shear-stress proportionality; it is not derived algebraically from an earlier numbered equation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "8.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "newtonian_stress_shear_proportionality_8_7",
+          "statement": "Turbulent tangential stress is modeled analogously to Newton's law for viscous fluids: τ is proportional to the velocity shear du/dz, with a viscosity-like proportionality coefficient.",
+          "explanation": "This supplies the constitutive form of the target relation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.7",
+          "equations": []
+        },
+        {
+          "key": "effective_turbulent_viscosity_8_7",
+          "statement": "In the turbulent-flow analogue, the molecular viscosity ν is replaced by an effective turbulent viscosity ν_E, with ρ_0 as the density coefficient.",
+          "explanation": "This fixes the proportionality coefficient to ρ_0 ν_E and hence gives the exact factors appearing in equation (8.7).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.7",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (8.7) is introduced as a constitutive turbulent-stress model obtained by replacing Newtonian molecular viscosity with an effective turbulent viscosity in the shear-stress proportionality; it is not derived algebraically from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "τ is proportional to du/dz with viscosity as proportionality coefficient",
+            "resultExpression": "τ = ρ_0 ν_E du/dz",
+            "operation": "Apply the stated Newtonian analogy to turbulent flow and replace the molecular viscosity by the effective turbulent viscosity ν_E with density factor ρ_0.",
+            "explanation": "The text explicitly writes this turbulent analogue.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "newtonian_stress_shear_proportionality_8_7",
+              "effective_turbulent_viscosity_8_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (8.7) is a model closure introduced by analogy, not a consequence of earlier numbered equations in the supplied context.",
+          "Uses the Lean derivative of the profile u in z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "turbulent_stress_definition_8_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq7 (u : ℝ → ℝ) (tau rho0 nuE : ℝ) : Prop :=\n  ∀ z : ℝ, tau = rho0 * nuE * deriv u z",
+        "declarationCode": "theorem turbulent_stress_definition_8_7 (u : ℝ → ℝ) (tau rho0 nuE : ℝ) :\n    gfd08_eq7 u tau rho0 nuE ↔ ∀ z : ℝ, tau = rho0 * nuE * deriv u z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "tau",
+          "rho0",
+          "nuE"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "turbulent_stress_definition_8_7",
+            "description": "Turbulent stress-shear relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.7"
+    },
+    {
+      "title": "Turbulent stress balance",
+      "summary": "Reordering the friction-velocity definition and applying uniform stress with rho ≈ rho_0 gives tau = rho_0 u_*^2; equating this to tau = rho_0 nu_E du/dz and substituting du/dz = u_*/(K z) from equation 8.6 yields the target equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.6",
+        "8.1",
+        "8.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_boundary_layer_stress_eq011",
+          "statement": "Near the rough boundary the stress is uniform across the flow and equal to the bottom stress: tau = tau_b.",
+          "explanation": "This lets the local turbulent stress relation be equated to the stress expressed through u_*.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.6",
+            "8.1",
+            "8.7"
+          ]
+        },
+        {
+          "key": "reference_density_replacement_eq011",
+          "statement": "The stress relation uses the constant reference density: rho = rho_0 to the required approximation.",
+          "explanation": "The reordered friction-velocity relation contains rho, whereas the target and the eddy-viscosity relation use rho_0; constant-density Boussinesq scaling identifies them.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.6",
+            "8.1",
+            "8.7"
+          ]
+        },
+        {
+          "key": "log_profile_constants_and_positive_z_eq011",
+          "statement": "K and z_0 are constants and z > 0, so d/dz[ln(z/z_0)] = 1/z.",
+          "explanation": "These regularity conditions justify differentiating equation 8.6 to obtain the stated logarithmic-profile shear.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.6",
+            "8.1",
+            "8.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Reordering the friction-velocity definition and applying uniform stress with rho ≈ rho_0 gives tau = rho_0 u_*^2; equating this to tau = rho_0 nu_E du/dz and substituting du/dz = u_*/(K z) from equation 8.6 yields the target equation.",
+        "steps": [
+          {
+            "previousExpression": "u(z) = (u_*/K) ln(z/z_0)",
+            "resultExpression": "du/dz = u_*/(K z)",
+            "operation": "Differentiate the logarithmic profile with respect to z",
+            "explanation": "The derivative of ln(z/z_0) is 1/z, with K and z_0 constant and z > 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "log_profile_constants_and_positive_z_eq011"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.6",
+              "8.1",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u_* = sqrt(tau_b/rho)",
+            "resultExpression": "tau_b = rho u_*^2",
+            "operation": "Square both sides and multiply by rho",
+            "explanation": "This expresses bottom stress in terms of the friction velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.6",
+              "8.1",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tau = tau_b = rho u_*^2",
+            "resultExpression": "tau = rho_0 u_*^2",
+            "operation": "Apply stress uniformity and replace rho by the reference density rho_0",
+            "explanation": "Uniform stress identifies tau with tau_b, and the constant-reference-density approximation replaces rho by rho_0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_boundary_layer_stress_eq011",
+              "reference_density_replacement_eq011"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.6",
+              "8.1",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tau = rho_0 nu_E du/dz",
+            "resultExpression": "tau = rho_0 nu_E u_*/(K z)",
+            "operation": "Substitute du/dz = u_*/(K z)",
+            "explanation": "This evaluates the turbulent stress using the logarithmic-profile shear.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.6",
+              "8.1",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho_0 u_*^2 = tau = rho_0 nu_E u_*/(K z)",
+            "resultExpression": "rho_0 u_*^2 = rho_0 nu_E u_*/(K z)",
+            "operation": "Equate the two expressions for tau",
+            "explanation": "This is the displayed target equation immediately before solving for nu_E in equation 8.8.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_boundary_layer_stress_eq011",
+              "reference_density_replacement_eq011"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.6",
+              "8.1",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text switches from rho in tau_b = rho u_*^2 to rho_0 in the target without explicitly stating the constant-reference-density approximation; it is treated here as an implicit Boussinesq approximation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "turbulent_stress_balance_011",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq011 (rho0 ustar νE K z : ℝ) : Prop :=\n  rho0 * ustar ^ 2 = rho0 * νE * ustar / (K * z)",
+        "declarationCode": "theorem turbulent_stress_balance_011 (rho0 ustar νE K z : ℝ) :\n    gfd08_eq011 rho0 ustar νE K z ↔\n      rho0 * ustar ^ 2 = rho0 * νE * ustar / (K * z) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "ustar",
+          "νE",
+          "K",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "turbulent_stress_balance_011",
+            "description": "Turbulent stress balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq011"
+    },
+    {
+      "title": "Eddy-viscosity logarithmic law",
+      "summary": "Differentiating the logarithmic profile (8.6), inserting the resulting shear into (8.7), and imposing constant bottom stress through (8.1) gives \\nu_E=\\mathcal{K} z u_*.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "8.8",
+        "8.1",
+        "8.6",
+        "8.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_bottom_stress_surface_layer_8_8",
+          "statement": "In the surface layer, the local stress equals the bottom stress: \\tau(z)=\\tau_b.",
+          "explanation": "Equation (8.7) uses local stress \\tau, whereas (8.1) defines u_* from bottom stress \\tau_b; constant stress identifies them.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.8",
+          "equations": [
+            "8.1",
+            "8.6",
+            "8.7"
+          ]
+        },
+        {
+          "key": "reference_density_constant_nonzero_8_8",
+          "statement": "The density is constant and positive, with \\rho=\\rho_0>0.",
+          "explanation": "Allows replacing \\rho in (8.1) by \\rho_0 in (8.7) and cancelling the common density.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.8",
+          "equations": [
+            "8.1",
+            "8.6",
+            "8.7"
+          ]
+        },
+        {
+          "key": "positive_variables_for_cancellation_8_8",
+          "statement": "z>0, u_*>0, and \\mathcal{K}>0.",
+          "explanation": "Necessary for differentiating the logarithm and cancelling the nonzero factors u_* and \\mathcal{K}z.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.8",
+          "equations": [
+            "8.1",
+            "8.6",
+            "8.7"
+          ]
+        },
+        {
+          "key": "friction_velocity_identification_8_8",
+          "statement": "The u_* appearing in (8.1), (8.6), and the target is the friction velocity.",
+          "explanation": "Identifies the velocity scale used across the source equations and the result.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.8",
+          "equations": [
+            "8.1",
+            "8.6",
+            "8.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the logarithmic profile (8.6), inserting the resulting shear into (8.7), and imposing constant bottom stress through (8.1) gives \\nu_E=\\mathcal{K} z u_*.",
+        "steps": [
+          {
+            "previousExpression": "u(z)=\\frac{u_*}{\\mathcal{K}}\\ln\\frac{z}{z_0}",
+            "resultExpression": "\\frac{du}{dz}=\\frac{u_*}{\\mathcal{K}z}",
+            "operation": "Differentiate (8.6) with respect to z.",
+            "explanation": "The derivative of \\ln(z/z_0) is 1/z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_variables_for_cancellation_8_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.1",
+              "8.6",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tau=\\rho_0\\nu_E\\frac{du}{dz}",
+            "resultExpression": "\\tau=\\rho_0\\nu_E\\frac{u_*}{\\mathcal{K}z}",
+            "operation": "Substitute du/dz into (8.7).",
+            "explanation": "Combines the turbulent stress law with the log-profile shear.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_variables_for_cancellation_8_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.1",
+              "8.6",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tau=\\rho_0\\nu_E\\frac{u_*}{\\mathcal{K}z}",
+            "resultExpression": "\\rho_0 u_*^2=\\rho_0\\nu_E\\frac{u_*}{\\mathcal{K}z}",
+            "operation": "Use \\tau=\\tau_b and square (8.1), with \\rho=\\rho_0, to set \\tau_b=\\rho_0 u_*^2.",
+            "explanation": "Constant stress in the surface layer identifies the local stress with the bottom-stress scale u_*.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_bottom_stress_surface_layer_8_8",
+              "reference_density_constant_nonzero_8_8",
+              "friction_velocity_identification_8_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.1",
+              "8.6",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\rho_0 u_*^2=\\rho_0\\nu_E\\frac{u_*}{\\mathcal{K}z}",
+            "resultExpression": "\\nu_E=\\mathcal{K} z u_*",
+            "operation": "Cancel the nonzero factors \\rho_0 and u_*, then multiply by \\mathcal{K}z.",
+            "explanation": "Yields the stated turbulent viscosity (8.8).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_constant_nonzero_8_8",
+              "positive_variables_for_cancellation_8_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.1",
+              "8.6",
+              "8.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target surroundingText contains 'and thus' but not the literal statements of equations (8.1), (8.6), or (8.7); their mathematical content is taken from the supplied candidate equations.",
+          "The constant-stress condition \\tau=\\tau_b and the identification \\rho=\\rho_0 are implicit in the supplied excerpt and are recorded as assumptions rather than explicit source equations."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "eddy_viscosity_log_law_8_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq8 (nuE K z ustar : ℝ) : Prop :=\n  nuE = K * z * ustar",
+        "declarationCode": "theorem eddy_viscosity_log_law_8_8 (nuE K z ustar : ℝ) :\n    gfd08_eq8 nuE K z ustar ↔ nuE = K * z * ustar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "K",
+          "z",
+          "ustar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "eddy_viscosity_log_law_8_8",
+            "description": "Eddy-viscosity logarithmic law"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.8"
+    },
+    {
+      "title": "Mixing-length form of eddy viscosity",
+      "summary": "Substituting the definition l_m = K z from (8.10) into nu_E = K z u_* from (8.8) yields nu_E = l_m u_*.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.9",
+        "8.8",
+        "8.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the definition l_m = K z from (8.10) into nu_E = K z u_* from (8.8) yields nu_E = l_m u_*.",
+        "steps": [
+          {
+            "previousExpression": "\\nu_E = \\mathcal{K} z u_*",
+            "resultExpression": "\\nu_E = l_m u_*",
+            "operation": "replace \\mathcal{K} z by l_m",
+            "explanation": "Equation (8.10) defines l_m = \\mathcal{K} z, so factoring \\mathcal{K} z in (8.8) gives the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.8",
+              "8.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "mixing_length_relation_8_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq9 (nuE lm ustar : ℝ) : Prop :=\n  nuE = lm * ustar",
+        "declarationCode": "theorem mixing_length_relation_8_9 (nuE lm ustar : ℝ) :\n    gfd08_eq9 nuE lm ustar ↔ nuE = lm * ustar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "lm",
+          "ustar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "mixing_length_relation_8_9",
+            "description": "Mixing-length form of eddy viscosity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.9"
+    },
+    {
+      "title": "Mixing-length definition",
+      "summary": "Equating the two expressions for the eddy viscosity, \\nu_E=\\mathcal{K} z u_* and \\nu_E=l_m u_*, and cancelling the assumed nonzero shear velocity gives l_m=\\mathcal{K} z.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.10",
+        "8.8",
+        "8.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_shear_velocity_8_10",
+          "statement": "u_* \\neq 0",
+          "explanation": "A nonzero shear velocity permits cancellation of the common factor u_* in \\mathcal{K} z u_* = l_m u_*; physically this corresponds to nonzero bottom stress in the shear boundary layer.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.10",
+          "equations": [
+            "8.8",
+            "8.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equating the two expressions for the eddy viscosity, \\nu_E=\\mathcal{K} z u_* and \\nu_E=l_m u_*, and cancelling the assumed nonzero shear velocity gives l_m=\\mathcal{K} z.",
+        "steps": [
+          {
+            "previousExpression": "\\nu_E = \\mathcal{K} z u_* \\quad\\text{and}\\quad \\nu_E = l_m u_*",
+            "resultExpression": "\\mathcal{K} z u_* = l_m u_*",
+            "operation": "equate the right-hand sides through the common left-hand side \\nu_E",
+            "explanation": "Equations 8.8 and 8.9 give two formulas for the same eddy viscosity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.8",
+              "8.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathcal{K} z u_* = l_m u_*",
+            "resultExpression": "l_m = \\mathcal{K} z",
+            "operation": "divide both sides by u_*",
+            "explanation": "Cancellation of the common factor u_* yields the stated mixing-length relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_shear_velocity_8_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.8",
+              "8.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target surroundingText does not include the prose immediately preceding equations 8.8 and 8.9; their expressions are quoted directly from candidateEquations."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "mixing_length_definition_8_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq10 (lm K z : ℝ) : Prop :=\n  lm = K * z",
+        "declarationCode": "theorem mixing_length_definition_8_10 (lm K z : ℝ) :\n    gfd08_eq10 lm K z ↔ lm = K * z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lm",
+          "K",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "mixing_length_definition_8_10",
+            "description": "Mixing-length definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.10"
+    },
+    {
+      "title": "Ekman number definition",
+      "summary": "Equation 8.11 is the earlier Ekman-number definition (4.25), obtained by dividing the vertical-friction scale nu_E U/H^2 in (4.17) by the Coriolis scale Omega U and then restating the dimensionless ratio.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "8.11",
+        "4.17",
+        "4.25"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 8.11 is the earlier Ekman-number definition (4.25), obtained by dividing the vertical-friction scale nu_E U/H^2 in (4.17) by the Coriolis scale Omega U and then restating the dimensionless ratio.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\nu_E U}{H^2} \\quad \\text{and} \\quad \\Omega U",
+            "resultExpression": "\\frac{\\nu_E U/H^2}{\\Omega U} = \\frac{\\nu_E}{\\Omega H^2}",
+            "operation": "Divide the vertical-friction velocity scale by the Coriolis velocity scale and cancel U.",
+            "explanation": "The text says each momentum term was compared with the Coriolis term; for vertical friction this ratio is the Ekman number.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.17",
+              "4.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "E k = \\frac{\\nu_E}{\\Omega H^2}",
+            "resultExpression": "E k = \\frac{\\nu_E}{\\Omega H^2}",
+            "operation": "Identify the resulting ratio with the previously defined Ekman number (4.25) and restate it as (8.11).",
+            "explanation": "Equation 4.25 has exactly the same right-hand side, and the surrounding text states that the dimensionless vertical-friction ratio is the Ekman number.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.17",
+              "4.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ekman_number_definition_8_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_eq11 (Ek νE Omega H : ℝ) : Prop :=\n  Ek = νE / (Omega * H ^ 2)",
+        "declarationCode": "theorem ekman_number_definition_8_11 (Ek νE Omega H : ℝ) :\n    gfd08_eq11 Ek νE Omega H ↔ Ek = νE / (Omega * H ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ek",
+          "νE",
+          "Omega",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_number_definition_8_11",
+            "description": "Ekman number definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.11"
+    },
+    {
+      "title": "Ekman-layer thickness balance",
+      "summary": "Using the Ekman-number definition (8.11) with the vertical scale set to the layer thickness d, and imposing the stated order-one Ekman-number condition at that scale, gives nu_E/(Omega d^2) ~ 1.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "8.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "layer_thickness_is_vertical_scale_eq016",
+          "statement": "The relevant vertical scale in the Ekman-number definition is the thin-layer thickness d.",
+          "explanation": "Replaces the generic vertical scale H in equation 8.11 by the layer thickness d.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.11"
+          ]
+        },
+        {
+          "key": "ekman_number_order_one_at_d_eq016",
+          "statement": "The Ekman number evaluated with vertical scale d is of order one: nu_E/(Omega d^2) ~ 1.",
+          "explanation": "The O(1) balance condition stated for the Ekman number gives the target scaling relation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "8.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the Ekman-number definition (8.11) with the vertical scale set to the layer thickness d, and imposing the stated order-one Ekman-number condition at that scale, gives nu_E/(Omega d^2) ~ 1.",
+        "steps": [
+          {
+            "previousExpression": "E_k = \\nu_E/(\\Omega H^2)",
+            "resultExpression": "\\nu_E/(\\Omega d^2)",
+            "operation": "Replace the vertical scale H by the layer thickness d",
+            "explanation": "The layer scale is d rather than the generic depth scale H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "layer_thickness_is_vertical_scale_eq016"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nu_E/(\\Omega d^2)",
+            "resultExpression": "\\nu_E/(\\Omega d^2) \\sim 1",
+            "operation": "Impose the stated order-one condition on the Ekman number at scale d",
+            "explanation": "The text chooses d so that the Ekman number is O(1), allowing friction to be leading order.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ekman_number_order_one_at_d_eq016"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ~1 relation is encoded as same_order with an existential positive proportionality constant."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_layer_thickness_order_016",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_same_order16 (a b : ℝ) : Prop :=\n  ∃ c : ℝ, 0 < c ∧ a = c * b\n\nnoncomputable def gfd08_eq016 (nuE Omega d : ℝ) : Prop :=\n  gfd08_same_order16 (nuE / (Omega * d ^ 2)) 1",
+        "declarationCode": "theorem ekman_layer_thickness_order_016 (nuE Omega d : ℝ) :\n    gfd08_eq016 nuE Omega d ↔\n      ∃ c : ℝ, 0 < c ∧ nuE / (Omega * d ^ 2) = c * 1 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "Omega",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_layer_thickness_order_016",
+            "description": "Ekman-layer thickness balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch08-eq016"
+    },
+    {
+      "title": "Ekman-layer depth scale",
+      "summary": "Applying the Ekman-number definition (8.11) to the boundary-layer depth d and requiring that local Ekman number to be order unity gives ν_E/(Ω d²) ~ 1, hence d ~ sqrt(ν_E/Ω).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "8.12",
+        "8.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "boundary_depth_scale_8_12",
+          "statement": "The relevant boundary-layer depth d replaces the characteristic depth H in the local Ekman number: Ek_d = ν_E/(Ω d²).",
+          "explanation": "Equation (8.11) is formulated with H; identifying d as the vertical scale of the rotational-viscous boundary layer lets the same Ekman-number definition be applied locally.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.12",
+          "equations": [
+            "8.11"
+          ]
+        },
+        {
+          "key": "ekman_number_order_one_8_12",
+          "statement": "At the edge of the boundary layer, ν_E/(Ω d²) ~ 1.",
+          "explanation": "The boundary-layer thickness is the scale at which vertical viscous effects become comparable with rotational effects, which is the balancing condition that fixes d.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.12",
+          "equations": [
+            "8.11"
+          ]
+        },
+        {
+          "key": "order_one_factors_absorbed_8_12",
+          "statement": "Order-one factors, including the precise Coriolis coefficient relative to Ω, are absorbed by the scaling symbol ~.",
+          "explanation": "The target is only an order-of-magnitude scaling, so constants of order unity do not change the stated relation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "8.12",
+          "equations": [
+            "8.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the Ekman-number definition (8.11) to the boundary-layer depth d and requiring that local Ekman number to be order unity gives ν_E/(Ω d²) ~ 1, hence d ~ sqrt(ν_E/Ω).",
+        "steps": [
+          {
+            "previousExpression": "E k = \\frac {\\nu_ {E}}{\\Omega H ^ {2}}",
+            "resultExpression": "E k _ {d} = \\frac {\\nu_ {E}}{\\Omega d ^ {2}}",
+            "operation": "Replace the characteristic vertical scale H by the boundary-layer depth d.",
+            "explanation": "The same rotational-viscous Ekman scaling (8.11) is evaluated at the vertical scale of the boundary layer.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_depth_scale_8_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "E k _ {d} = \\frac {\\nu_ {E}}{\\Omega d ^ {2}}",
+            "resultExpression": "\\frac {\\nu_ {E}}{\\Omega d ^ {2}} \\sim 1",
+            "operation": "Impose that the boundary layer occurs where the local Ekman number is order unity.",
+            "explanation": "This is the balance between Coriolis and vertical viscous effects that defines the boundary-layer depth scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ekman_number_order_one_8_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {\\nu_ {E}}{\\Omega d ^ {2}} \\sim 1",
+            "resultExpression": "d ^ {2} \\sim \\frac {\\nu_ {E}}{\\Omega}",
+            "operation": "Multiply by d² and divide by the order-one scale.",
+            "explanation": "Rearranging isolates the square of the boundary-layer thickness.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ekman_number_order_one_8_12",
+              "order_one_factors_absorbed_8_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d ^ {2} \\sim \\frac {\\nu_ {E}}{\\Omega}",
+            "resultExpression": "d \\sim \\sqrt {\\frac {\\nu_ {E}}{\\Omega}}",
+            "operation": "Take the positive square root under the order-of-magnitude scaling.",
+            "explanation": "This gives the stated boundary-layer depth scaling (8.12).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "order_one_factors_absorbed_8_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "8.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The scaling determines only the order of magnitude; the order-one coefficient is not fixed by (8.12).",
+          "The immediate supplied excerpt contains only the final clause 'which leads to'; the intermediate identification Ek_d ~ 1 is reconstructed from (8.11) and the scaling interpretation.",
+          "The ~ relation is encoded as same_order; the square-root depth scale is explicit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ekman_depth_scale_8_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd08_same_order12 (a b : ℝ) : Prop :=\n  ∃ c : ℝ, 0 < c ∧ a = c * b\n\nnoncomputable def gfd08_eq12 (d nuE Omega : ℝ) : Prop :=\n  gfd08_same_order12 d (Real.sqrt (nuE / Omega))",
+        "declarationCode": "theorem ekman_depth_scale_8_12 (d nuE Omega : ℝ) :\n    gfd08_eq12 d nuE Omega ↔\n      ∃ c : ℝ, 0 < c ∧ d = c * Real.sqrt (nuE / Omega) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d",
+          "nuE",
+          "Omega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ekman_depth_scale_8_12",
+            "description": "Ekman-layer depth scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "8.12"
     }
   ]
 }
