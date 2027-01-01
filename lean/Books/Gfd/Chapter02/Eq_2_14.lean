@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.3 (chapter 2)
 Target equation: (2.14)
-Source equations used: (2.14)
+Source equations used: (2.14), (2.13a), (2.13b)
 Formalization provenance: curated_fixture
 Theorem: inertial_circle_2_14
 Imports: Mathlib

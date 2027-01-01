@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (2.1b)
-Source equations used: (2.1b)
+Source equations used: (2.1b), (2.1a)
 Formalization provenance: curated_fixture
 Theorem: rotating_basis_j_2_1b
 Imports: Mathlib

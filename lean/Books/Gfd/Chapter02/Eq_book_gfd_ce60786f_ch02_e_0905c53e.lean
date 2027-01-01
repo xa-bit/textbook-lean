@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.6 (chapter 2)
 Target equation: (unnumbered)
-Source equations used: none
+Source equations used: (1.9), (2.12), (2.32a), (2.32b)
 Formalization provenance: curated_fixture
 Theorem: oscillatory_solution_u_59
 Imports: Mathlib

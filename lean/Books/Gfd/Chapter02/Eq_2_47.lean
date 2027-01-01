@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.8 (chapter 2)
 Target equation: (2.47)
-Source equations used: (2.47)
+Source equations used: (2.47), (2.44), (2.45), (2.46)
 Formalization provenance: curated_fixture
 Theorem: general_theta_scheme_definition_2_47
 Imports: Mathlib

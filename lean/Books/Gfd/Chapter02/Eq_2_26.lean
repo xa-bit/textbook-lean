@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.6 (chapter 2)
 Target equation: (2.26)
-Source equations used: (2.26)
+Source equations used: (2.26), (2.24b)
 Formalization provenance: curated_fixture
 Theorem: forward_euler_first_step_v_2_26
 Imports: Mathlib

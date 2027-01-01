@@ -87,7 +87,7 @@ async function main() {
       try {
         const completion = await client.complete("chain_extractor", messages, JSON.stringify({ prompt: "gfd-derivation-extractor-v1", userPayload }));
         const parsed = parseModelJson(completion.text, (v) => v as any) as any;
-        if (parsed.targetEquationNumber && parsed.targetEquationNumber !== num) throw new Error(`target mismatch ${parsed.targetEquationNumber}`);
+        if (num !== null && parsed.targetEquationNumber && parsed.targetEquationNumber !== num) throw new Error(`target mismatch ${parsed.targetEquationNumber}`);
         proposals[key] = {
           ok: true, equationNumber: num, equationId: target.id, ...parsed,
           sourceEquations: Array.isArray(parsed.sourceEquations) ? parsed.sourceEquations : [],

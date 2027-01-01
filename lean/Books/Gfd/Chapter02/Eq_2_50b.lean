@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.8 (chapter 2)
 Target equation: (2.50b)
-Source equations used: (2.50b)
+Source equations used: (2.50b), (2.50a)
 Formalization provenance: curated_fixture
 Theorem: midpoint_corrector_2_50b
 Imports: Mathlib

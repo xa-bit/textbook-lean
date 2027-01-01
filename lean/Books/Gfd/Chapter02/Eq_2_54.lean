@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.9 (chapter 2)
 Target equation: (2.54)
-Source equations used: (2.54)
+Source equations used: (2.54), (1.9), (2.43), (2.48)
 Formalization provenance: curated_fixture
 Theorem: adams_bashforth_definition_2_54
 Imports: Mathlib

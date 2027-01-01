@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.9 (chapter 2)
 Target equation: (2.53)
-Source equations used: (2.53)
+Source equations used: (2.53), (1.9), (1.22), (2.43)
 Formalization provenance: curated_fixture
 Theorem: leapfrog_scheme_definition_2_53
 Imports: Mathlib

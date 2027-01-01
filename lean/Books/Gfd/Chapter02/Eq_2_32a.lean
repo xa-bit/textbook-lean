@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.6 (chapter 2)
 Target equation: (2.32a)
-Source equations used: (2.32a)
+Source equations used: (2.32a), (2.24a), (2.30a)
 Formalization provenance: curated_fixture
 Theorem: alpha_scheme_u_relation_definition_2_32a
 Imports: Mathlib

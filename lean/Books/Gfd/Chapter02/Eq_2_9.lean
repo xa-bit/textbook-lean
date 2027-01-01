@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (2.9)
-Source equations used: (2.9)
+Source equations used: (2.9), (2.8a), (2.8b), (2.7)
 Formalization provenance: curated_fixture
 Theorem: absolute_acceleration_from_relative_2_9
 Imports: Mathlib

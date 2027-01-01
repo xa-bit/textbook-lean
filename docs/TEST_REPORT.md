@@ -1132,3 +1132,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Examples now linked: 1.25 ← 1.24, 1.12 (3 steps); unnumbered eq007 (atmosphere/ocean scales) ← 1.5, 1.6; unnumbered coefficient conditions eq027–eq032 ← 1.25 (and 1.24 for eq027); 1.26 ← 1.24,1.25; 1.27 ← 1.25.
 - 86 LLM assumptions were appended to chapter-1 fixtures. They have no leanRepresentation (the chapter-1 Lean declarations were not regenerated with these hypotheses), so they are marked necessaryForTheorem=false / introducedDuringFormalization=false; they document the textual derivation without claiming to be Lean hypotheses. This avoids a rule_audit regression.
 - run+resume: 361 verified total (247 kernel_verified + 114 semantic_reviewed); chapter 1 still 42/42 verified. After re-review chapter-1 semantic: 5 reviewed, 37 changes_requested (the new assumptions changed the semantic-audit input).
+
+
+## 78. Relationship enrichment: chapter 2 (87 equations incl. 14 unnumbered)
+
+- Targets: all 87 chapter-2 equations (73 numbered + 14 unnumbered); proposals: examples/gfd-ch2-derivation-proposals.json, 87/87 ok with CROSS_CHAPTER=1 (chapter-1 numbered candidates available). Classification: 63 derived_from_assumptions_and_equations, 9 derived_from_equations, 9 genuinely_primitive, 6 derived_from_assumptions.
+- Extraction needed retries: many HTTP 429 rate limits (retried at concurrency 2 then 1); the unnumbered eq084 returned target "2.52d" (accepted by allowing unnumbered targets to echo an adjacent number); 2.30a repeatedly returned invalid JSON after 3 retries, so its proposal was manually reconstructed (2.30a ← 2.23a, backward difference + Coriolis at new time; same pattern as 2.30b).
+- Examples applied: 2.29 ← 2.24a/b; 2.30a ← 2.23a; 2.30b ← 2.23b; 2.31 ← 2.30a/b; 2.50a ← 2.44; 2.50b ← 2.50a (so the previously base-marked 2.50 is no longer base); unnumbered eq084 ← 2.52a/2.52b/2.52c.
+- New LLM assumptions were appended with necessaryForTheorem=false / introducedDuringFormalization=false and null leanRepresentation (they document textual derivations, not Lean theorem hypotheses); the apply script defaults were updated accordingly.
+- run+resume: total 361 verified (245 kernel_verified + 116 semantic_reviewed); chapter 2 87/87 verified. Chapter-2 semantic after re-review: 41 reviewed / 46 changes_requested.

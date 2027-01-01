@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.8 (chapter 2)
 Target equation: (2.48)
-Source equations used: (2.48)
+Source equations used: (2.48), (2.43)
 Formalization provenance: curated_fixture
 Theorem: integral_form_2_48
 Imports: Mathlib

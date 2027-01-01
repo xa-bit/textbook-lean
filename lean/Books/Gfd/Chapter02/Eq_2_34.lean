@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.6 (chapter 2)
 Target equation: (2.34)
-Source equations used: (2.34)
+Source equations used: (2.34), (2.33), (2.32a), (2.32b)
 Formalization provenance: curated_fixture
 Theorem: effective_frequency_definition_2_34
 Imports: Mathlib

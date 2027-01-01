@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.9 (chapter 2)
 Target equation: (2.52c)
-Source equations used: (2.52c)
+Source equations used: (2.52c), (2.52b), (2.51b)
 Formalization provenance: curated_fixture
 Theorem: rk4_star_2_52c
 Imports: Mathlib

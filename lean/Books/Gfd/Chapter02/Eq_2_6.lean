@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (2.6)
-Source equations used: (2.6)
+Source equations used: (2.6), (2.2a), (2.2b)
 Formalization provenance: curated_fixture
 Theorem: absolute_velocity_components_2_6
 Imports: Mathlib

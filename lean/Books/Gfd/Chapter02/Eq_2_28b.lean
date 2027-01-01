@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.6 (chapter 2)
 Target equation: (2.28b)
-Source equations used: (2.28b)
+Source equations used: (2.28b), (2.27b), (2.27a)
 Formalization provenance: curated_fixture
 Theorem: truncation_balance_28b_definition
 Imports: Mathlib

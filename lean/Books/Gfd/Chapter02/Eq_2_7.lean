@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (2.7)
-Source equations used: (2.7)
+Source equations used: (2.7), (2.4a), (2.4b), (2.5), (2.6)
 Formalization provenance: curated_fixture
 Theorem: rotating_velocity_definition_2_7
 Imports: Mathlib

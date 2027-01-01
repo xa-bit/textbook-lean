@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (unnumbered)
-Source equations used: none
+Source equations used: (2.7)
 Formalization provenance: curated_fixture
 Theorem: velocity_vector_transform_2_7
 Imports: Mathlib

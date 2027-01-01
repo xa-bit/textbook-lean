@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (2.4a)
-Source equations used: (2.4a)
+Source equations used: (2.4a), (2.3a), (2.3b)
 Formalization provenance: curated_fixture
 Theorem: rotating_x_derivative_2_4a
 Imports: Mathlib

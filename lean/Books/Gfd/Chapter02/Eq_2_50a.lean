@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.8 (chapter 2)
 Target equation: (2.50a)
-Source equations used: (2.50a)
+Source equations used: (2.50a), (2.44)
 Formalization provenance: curated_fixture
 Theorem: midpoint_predictor_2_50a
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.3 (chapter 2)
 Target equation: (2.13a)
-Source equations used: (2.13a)
+Source equations used: (2.13a), (2.12)
 Formalization provenance: curated_fixture
 Theorem: inertial_x_2_13a
 Imports: Mathlib

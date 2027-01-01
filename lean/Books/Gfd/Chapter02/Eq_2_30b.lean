@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.6 (chapter 2)
 Target equation: (2.30b)
-Source equations used: (2.30b)
+Source equations used: (2.30b), (2.23b)
 Formalization provenance: curated_fixture
 Theorem: backward_euler_v_relation_definition_2_30b
 Imports: Mathlib

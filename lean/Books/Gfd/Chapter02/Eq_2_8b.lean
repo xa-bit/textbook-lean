@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.1 (chapter 2)
 Target equation: (2.8b)
-Source equations used: (2.8b)
+Source equations used: (2.8b), (2.3b), (2.6)
 Formalization provenance: curated_fixture
 Theorem: second_derivative_y_2_8b
 Imports: Mathlib

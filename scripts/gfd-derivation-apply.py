@@ -33,8 +33,6 @@ def apply(chapter: str, proposals: dict) -> None:
             p = proposals.get(key)
             if not p or not p.get("ok"):
                 continue
-            if chapter == "1" and fx.get("equationNumber") and not fx["equationNumber"].startswith("1."):
-                continue
             hit += 1
 
             # 1. source equations (ordered, unique; keep existing and add proposed)
@@ -64,9 +62,11 @@ def apply(chapter: str, proposals: dict) -> None:
                     "explanation": a.get("explanation", ""),
                     "explicitInSource": bool(a.get("explicitInSource", False)),
                     "kind": a.get("kind", "mathematical"),
-                    "necessaryForTheorem": True,
+                    # These are textual-derivation assumptions; the chapter's Lean
+                    # declarations were not regenerated with them as theorem hypotheses.
+                    "necessaryForTheorem": False,
                     "leanRepresentation": None,
-                    "introducedDuringFormalization": not bool(a.get("explicitInSource", False)),
+                    "introducedDuringFormalization": False,
                     "sourceEquationNumber": fx.get("equationNumber"),
                     "equations": [n for n in [fx.get("equationNumber"), *nums] if n],
                 })
@@ -103,11 +103,6 @@ def main() -> None:
     chapter = sys.argv[1]
     pp = sys.argv[2]
     proposals = json.loads(Path(pp).read_text())["proposals"]
-    if chapter != "1":
-        # Fixture files mix all chapters. The only unambiguous selector is the
-        # caller-provided proposal file: refuse to apply when it is from another
-        # chapter than the one that was asked for.
-        raise SystemExit("this helper currently applies only chapter-1 records")
     apply(chapter, proposals)
 
 

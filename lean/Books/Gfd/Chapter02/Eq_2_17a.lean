@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.4 (chapter 2)
 Target equation: (2.17a)
-Source equations used: (2.17a)
+Source equations used: (2.17a), (2.16)
 Formalization provenance: curated_fixture
 Theorem: pendulum_solution_x_2_17a
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.7 (chapter 2)
 Target equation: (2.37)
-Source equations used: (2.37)
+Source equations used: (2.37), (2.36)
 Formalization provenance: curated_fixture
 Theorem: implicit_euler_limit_2_37
 Imports: Mathlib

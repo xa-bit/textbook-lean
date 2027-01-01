@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 2.5 (chapter 2)
 Target equation: (2.20c)
-Source equations used: (2.20c)
+Source equations used: (2.20c), (2.10), (2.19)
 Formalization provenance: curated_fixture
 Theorem: coriolis_z_component_2_20c
 Imports: Mathlib
