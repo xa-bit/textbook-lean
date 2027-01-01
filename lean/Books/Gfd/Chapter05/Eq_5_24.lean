@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.3 (chapter 5)
 Target equation: (5.24)
-Source equations used: (5.24)
+Source equations used: (5.24), (5.23)
 Formalization provenance: curated_fixture
 Theorem: decay_factor_satisfies_5_23
 Imports: Mathlib

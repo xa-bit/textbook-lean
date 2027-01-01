@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.5 (chapter 5)
 Target equation: (5.45)
-Source equations used: (5.45), (5.44)
+Source equations used: (5.45), (5.44), (5.29)
 Formalization provenance: curated_fixture
 Theorem: leapfrog_amplification_factor_5_45
 Imports: Mathlib

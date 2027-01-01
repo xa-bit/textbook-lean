@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.3 (chapter 5)
 Target equation: (5.19)
-Source equations used: (5.16), (5.18), (5.19)
+Source equations used: (5.16), (5.18), (5.19), (5.17)
 Formalization provenance: curated_fixture
 Theorem: diffusion_solution_satisfies_5_16
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.2 (chapter 5)
 Target equation: (5.13a)
-Source equations used: (5.13a)
+Source equations used: (5.13a), (5.11), (5.12)
 Formalization provenance: curated_fixture
 Theorem: fickian_flux_definition_5_13a
 Imports: Mathlib

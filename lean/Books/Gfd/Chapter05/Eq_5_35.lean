@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.4 (chapter 5)
 Target equation: (5.35)
-Source equations used: (5.35)
+Source equations used: (5.35), (5.34), (5.26)
 Formalization provenance: curated_fixture
 Theorem: explicit_scheme_stability_5_35
 Imports: Mathlib

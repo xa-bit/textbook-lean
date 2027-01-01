@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.5 (chapter 5)
 Target equation: (5.42)
-Source equations used: (5.42)
+Source equations used: (5.42), (5.41), (5.31a)
 Formalization provenance: curated_fixture
 Theorem: implicit_scheme_damping_5_42
 Imports: Mathlib

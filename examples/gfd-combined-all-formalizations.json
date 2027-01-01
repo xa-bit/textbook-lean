@@ -22605,36 +22605,144 @@
       "summary": "Definitional Lean theorem for (5.13a/b/c): the three Fickian eddy flux components qx=−Μcx, qy=−Μcy, qz=−κcz. Direct ancestors of the chapter-15 flux definitions (3.32-ancestor (15.32) and moving-mesh flux (15.67)).",
       "category": "definition",
       "sourceEquationNumbers": [
-        "5.13a"
+        "5.13a",
+        "5.11",
+        "5.12"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "three_dimensional_concentration_field_5_13a",
+          "statement": "The concentration is a three-dimensional field c(x,y,z,t), so an x-directed flux uses the partial derivative ∂c/∂x at fixed y and z.",
+          "explanation": "Converts the one-dimensional derivative in equation 5.11 into the partial x-derivative appearing in equation 5.13a.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.13a",
+          "equations": [
+            "5.13a",
+            "5.11",
+            "5.12"
+          ]
+        },
+        {
+          "key": "x_direction_embedding_5_13a",
+          "statement": "The coordinate x in the one-dimensional flux law is the x-coordinate of the three-dimensional Cartesian system.",
+          "explanation": "Allows equation 5.11 to be read as the x-directed component of the three-dimensional diffusive flux.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.13a",
+          "equations": [
+            "5.13a",
+            "5.11",
+            "5.12"
+          ]
+        },
+        {
+          "key": "smooth_concentration_gradient_5_13a",
+          "statement": "The concentration field possesses the required partial derivative ∂c/∂x.",
+          "explanation": "Makes the differential flux expression well-defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.13a",
+          "equations": [
+            "5.13a",
+            "5.11",
+            "5.12"
+          ]
+        },
+        {
+          "key": "horizontal_coefficient_identification_5_13a",
+          "statement": "The horizontal eddy-diffusion coefficient \\mathcal{A} in the x-component is identified with the analogous one-dimensional diffusion coefficient D from equations 5.11-5.12.",
+          "explanation": "Equation 5.11 uses D while equation 5.13a uses \\mathcal{A}; this identification is required before direct substitution.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.13a",
+          "equations": [
+            "5.13a",
+            "5.11",
+            "5.12"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (5.13a/b/c): the three Fickian eddy flux components qx=−Μcx, qy=−Μcy, qz=−κcz. Direct ancestors of the chapter-15 flux definitions (3.32-ancestor (15.32) and moving-mesh flux (15.67)).",
+        "summary": "Equation 5.13a follows by embedding the one-dimensional Fickian flux law (5.11) in a three-dimensional concentration field and replacing its eddy-diffusion coefficient D, characterized by (5.12), with the horizontal diffusivity \\mathcal{A}.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.13a)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd05_qx"
+            "previousExpression": "q = -D \\frac{d c}{d x}",
+            "resultExpression": "q_x = -D \\frac{\\partial c}{\\partial x}",
+            "operation": "Embed the one-dimensional x-directed flux in a three-dimensional field and reinterpret d/dx as the partial derivative with respect to x at fixed y,z.",
+            "explanation": "The one-dimensional gradient becomes a partial x-gradient once c = c(x,y,z,t).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "three_dimensional_concentration_field_5_13a",
+              "x_direction_embedding_5_13a",
+              "smooth_concentration_gradient_5_13a"
             ],
+            "definitionsUsed": [],
             "sourceRefs": [
-              "5.13a"
+              "5.11",
+              "5.12"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D = \\mathring{u}(\\Delta x)\\Delta x = A\\epsilon^{1/3}\\Delta x^{4/3}",
+            "resultExpression": "\\mathcal{A} \\equiv D",
+            "operation": "Identify the horizontal eddy-diffusion coefficient with the eddy diffusion coefficient D.",
+            "explanation": "The target uses \\mathcal{A}, whereas equations 5.11-5.12 use D.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_coefficient_identification_5_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.11",
+              "5.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q_x = -D \\frac{\\partial c}{\\partial x}, \\qquad \\mathcal{A} = D",
+            "resultExpression": "q_x = -\\mathcal{A} \\frac{\\partial c}{\\partial x}",
+            "operation": "Substitute \\mathcal{A} for D.",
+            "explanation": "This yields the displayed x-component of the three-dimensional flux vector.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_coefficient_identification_5_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.11",
+              "5.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
+          "The supplied surroundingText for equation 5.13a begins only at the 5.13 block and does not explicitly display or state the identification between D in equations 5.11-5.12 and \\mathcal{A} in equation 5.13a; that identification is therefore recorded as an implicit assumption.",
+          "Equation 5.12 contains a scale-dependent estimate for D involving \\Delta x; the supplied context does not state which eddy scale, if any, is selected when using \\mathcal{A} in the continuum flux expression.",
+          "Literal quotes for source equations 5.11 and 5.12 are taken from their supplied candidate-equation records because those displayed equations lie outside the target's supplied surroundingText window."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "fickian_flux_definition_5_13a",
@@ -22675,32 +22783,106 @@
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "infinitesimal_cartesian_volume_5_14",
+          "statement": "The Cartesian control-volume increments dx, dy, and dz tend to zero around a point.",
+          "explanation": "Allows the finite-difference face-flux balance to be replaced by spatial derivatives.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.14",
+          "equations": [
+            "5.14"
+          ]
+        },
+        {
+          "key": "tracer_mass_conservation_without_internal_source_5_14",
+          "statement": "For a fixed control volume, the time rate of increase of tracer content equals the net influx of tracer through its faces; there is no distributed internal source or sink term.",
+          "explanation": "Supplies the finite-volume balance to which the infinitesimal-volume limit is applied.",
+          "explicitInSource": false,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.14",
+          "equations": [
+            "5.14"
+          ]
+        },
+        {
+          "key": "c_is_volumetric_tracer_content_and_q_is_flux_density_5_14",
+          "statement": "c is tracer content per unit volume, and q_x, q_y, and q_z are the Cartesian components of area- and time-specific tracer flux, positive in the positive coordinate directions.",
+          "explanation": "Fixes the signs and dimensions in the face-efflux balance.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.14",
+          "equations": [
+            "5.14"
+          ]
+        },
+        {
+          "key": "smooth_tracer_and_flux_fields_5_14",
+          "statement": "The average tracer content over the shrinking volume approaches c at the point, and q_x, q_y, and q_z have the spatial derivatives used in the final limit.",
+          "explanation": "Permits localization and replacement of each face difference by a partial derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.14",
+          "equations": [
+            "5.14"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean predicate for (5.14): ∂c/∂t = −∂qx/∂x − ∂qy/∂y − ∂qz/∂z. Direct ancestor of the chapter-15 advection–diffusion equation (15.61).",
+        "summary": "Localizing the tracer budget of a fixed infinitesimal Cartesian box gives the net face-flux balance, and taking dx, dy, and dz to zero converts the three face differences into negative partial derivatives of q_x, q_y, and q_z, yielding (5.14).",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.14)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd05_eq14"
+            "previousExpression": "d/dt (c Δx Δy Δz) = [q_x(x)-q_x(x+Δx)] Δy Δz + [q_y(y)-q_y(y+Δy)] Δx Δz + [q_z(z)-q_z(z+Δz)] Δx Δy",
+            "resultExpression": "∂c/∂t = - [q_x(x+Δx)-q_x(x)]/Δx - [q_y(y+Δy)-q_y(y)]/Δy - [q_z(z+Δz)-q_z(z)]/Δz",
+            "operation": "Write the net tracer inflow through the lower and upper faces of the fixed box and divide by Δx Δy Δz.",
+            "explanation": "Each component contributes lower-face inflow minus upper-face outflow; the tracer content in the infinitesimal box tends to c Δx Δy Δz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "tracer_mass_conservation_without_internal_source_5_14",
+              "c_is_volumetric_tracer_content_and_q_is_flux_density_5_14"
             ],
-            "sourceRefs": [
-              "5.14"
-            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂c/∂t = - [q_x(x+Δx)-q_x(x)]/Δx - [q_y(y+Δy)-q_y(y)]/Δy - [q_z(z+Δz)-q_z(z)]/Δz",
+            "resultExpression": "∂c/∂t = - ∂q_x/∂x - ∂q_y/∂y - ∂q_z/∂z",
+            "operation": "Take the limits Δx, Δy, Δz → 0, replacing the three difference quotients by spatial partial derivatives.",
+            "explanation": "The infinitesimal-volume limit localizes the face balance at a point, provided the fields have the required smoothness.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "infinitesimal_cartesian_volume_5_14",
+              "smooth_tracer_and_flux_fields_5_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
+          "The supplied surrounding text and candidate list do not include the finite-volume balance display that precedes (5.14), so that balance is reconstructed from the implicit tracer-conservation assumption rather than cited as a numbered equation.",
+          "Equation (5.13) is mentioned only after (5.14) as the substitution used to obtain (5.15); it is not a premise for (5.14).",
+          "The absence of an internal tracer source or sink is not stated explicitly in the supplied window."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "local_tracer_conservation_definition_5_14",
@@ -22738,7 +22920,8 @@
       "sourceEquationNumbers": [
         "5.16",
         "5.18",
-        "5.19"
+        "5.19",
+        "5.17"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -22756,36 +22939,222 @@
           "equations": [
             "5.19"
           ]
+        },
+        {
+          "key": "j_integer_5_19",
+          "statement": "j is an integer.",
+          "explanation": "This makes sin(jπ z/h) vanish at z = h, hence enforces the boundary condition at the upper boundary.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.19",
+          "equations": [
+            "5.19",
+            "5.16",
+            "5.17",
+            "5.18"
+          ]
+        },
+        {
+          "key": "constant_parameters_5_19",
+          "statement": "C_0 and C_1 are constants in z and t; h > 0 and κ is the constant diffusivity.",
+          "explanation": "The constant term has zero space and time derivatives; h appears as a denominator, and the PDE uses a single κ.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.19",
+          "equations": [
+            "5.19",
+            "5.16",
+            "5.17",
+            "5.18"
+          ]
+        },
+        {
+          "key": "separation_ansatz_5_19",
+          "statement": "The nonconstant part of the solution is separable as C_1 cos(jπ z/h) T(t), with T(0) = 1.",
+          "explanation": "This extracts the spatial mode supplied by (5.18) and reduces the PDE to an ODE for T; it is the mode used by the candidate solution (5.19).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.19",
+          "equations": [
+            "5.19",
+            "5.16",
+            "5.17",
+            "5.18"
+          ]
+        },
+        {
+          "key": "regular_solution_5_19",
+          "statement": "The candidate is sufficiently differentiable on z ∈ [0,h], t ≥ 0.",
+          "explanation": "The verification differentiates it once in time and twice in z and evaluates it at the endpoints.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.19",
+          "equations": [
+            "5.19",
+            "5.16",
+            "5.17",
+            "5.18"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Differentiate c in t (the exponential contributes the factor −β with β=j²π²κ/h²) and twice in z (each cosine derivative contributes ±jπ/h); both derivatives equal −β·C1cos(jπz/h)e^{−βt}, so the PDE holds.",
+        "summary": "The cosine mode in initial condition (5.18), compatible with boundary condition (5.17) for integer j, inserted into PDE (5.16) gives T'(t) = −κ(jπ/h)²T with T(0)=1, whose solution yields the exponential factor in (5.19).",
         "steps": [
           {
-            "previousExpression": "the profile of (5.19)",
-            "resultExpression": "∂c/∂t = κ∂²c/∂z²",
-            "operation": "Compute ∂c/∂t and ∂²c/∂z² with HasDerivAt chain rules and equate.",
-            "explanation": "Genuine verification that the separated solution satisfies the diffusion equation; uniqueness and the boundary conditions (5.17) are separate obligations.",
-            "validity": "Kernel-checked derivative computations in Lean.",
+            "previousExpression": "c(z, t=0) = C_0 + C_1 cos(jπ z/h)",
+            "resultExpression": "c(z,t) = C_0 + C_1 cos(jπ z/h) T(t), with T(0)=1",
+            "operation": "Separate the prescribed cosine spatial mode from an initially unit time factor.",
+            "explanation": "The constant part has no derivatives, while the cos(jπz/h) part is the nonconstant initial mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_depth_5_19"
+              "constant_parameters_5_19",
+              "separation_ansatz_5_19"
             ],
-            "definitionsUsed": [
-              "gfd05_c19"
-            ],
+            "definitionsUsed": [],
             "sourceRefs": [
               "5.16",
-              "5.19"
+              "5.17",
+              "5.18"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(z,t) = C_0 + C_1 cos(jπ z/h) T(t)",
+            "resultExpression": "∂c/∂t = C_1 cos(jπ z/h) T'(t),  ∂²c/∂z² = -(jπ/h)^2 C_1 cos(jπ z/h) T(t)",
+            "operation": "Differentiate once in time and twice in z.",
+            "explanation": "C_0 vanishes under either differentiation; each z-derivative brings down a factor jπ/h with a sign and turns cosine into sine or minus cosine.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_parameters_5_19",
+              "regular_solution_5_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.17",
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂c/∂t = κ ∂²c/∂z²",
+            "resultExpression": "T'(t) = -κ (jπ/h)^2 T(t)",
+            "operation": "Substitute the derivatives and match the cosine-mode coefficient.",
+            "explanation": "This is the modal form of PDE (5.16).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_5_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.17",
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "T'(t) = -κ (jπ/h)^2 T(t),  T(0)=1",
+            "resultExpression": "T(t) = exp[-κ (jπ/h)^2 t] = exp[-j^2 π^2 κ t / h^2]",
+            "operation": "Integrate the first-order constant-coefficient ODE with unit initial value.",
+            "explanation": "The exponential is the unique solution of this scalar initial-value problem.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_parameters_5_19",
+              "separation_ansatz_5_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.17",
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(z,t) = C_0 + C_1 cos(jπ z/h) T(t)",
+            "resultExpression": "c(z,t) = C_0 + C_1 cos(jπ z/h) exp[-j^2 π^2 κ t/h^2]",
+            "operation": "Insert T(t) into the separated expression.",
+            "explanation": "This gives equation (5.19).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_parameters_5_19",
+              "separation_ansatz_5_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.17",
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂c/∂z = -C_1 (jπ/h) sin(jπ z/h) T(t)",
+            "resultExpression": "q_z = -κ ∂c/∂z = 0 at z=0 and z=h",
+            "operation": "Evaluate the z derivative at the two boundaries and apply the flux condition.",
+            "explanation": "sin(0)=0 and sin(jπ)=0 for integer j, so (5.17) holds.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "j_integer_5_19",
+              "regular_solution_5_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.17",
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(z,t) = C_0 + C_1 cos(jπ z/h) exp[-j^2 π^2 κ t/h^2]",
+            "resultExpression": "c(z,0) = C_0 + C_1 cos(jπ z/h)",
+            "operation": "Set t = 0 and use exp(0)=1.",
+            "explanation": "This recovers initial condition (5.18).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_5_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.17",
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "The initial-condition match (5.18) and uniqueness of the solution are not formalized here."
+          "The supplied passage verifies that (5.19) satisfies (5.16)-(5.18), but it does not quote a separate uniqueness theorem for the initial-boundary-value problem; the phrase 'exact solution' therefore relies on the standard uniqueness property of this linear parabolic problem."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "diffusion_solution_satisfies_5_16",
@@ -22831,31 +23200,146 @@
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "uniform_grid_spacing_5_20",
+          "statement": "\\Delta z = h/(m-2) and there are m grid points",
+          "explanation": "Fixes the uniform spacing used to express every node location in terms of \\Delta z.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.20",
+          "equations": [
+            "5.20"
+          ]
+        },
+        {
+          "key": "end_nodes_surround_boundaries_5_20",
+          "statement": "The end grid points are placed beyond, rather than on, the two boundaries because the boundary condition is Neumann.",
+          "explanation": "Determines that the first node lies outside the lower boundary instead of at it.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.20",
+          "equations": [
+            "5.20"
+          ]
+        },
+        {
+          "key": "ghost_points_half_spacing_beyond_5_20",
+          "statement": "The first and last grid points are ghost points a distance \\Delta z/2 beyond the respective boundaries.",
+          "explanation": "Fixes the first ghost-node coordinate as -\\Delta z/2 and the last as h+\\Delta z/2.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.20",
+          "equations": [
+            "5.20"
+          ]
+        },
+        {
+          "key": "boundary_domain_0_to_h_5_20",
+          "statement": "The lower and upper boundaries are at z=0 and z=h.",
+          "explanation": "Needed to place the lower ghost point at z_1=-\\Delta z/2 and verify the upper ghost point at h+\\Delta z/2.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.20",
+          "equations": [
+            "5.20"
+          ]
+        },
+        {
+          "key": "nodes_indexed_upward_consecutively_5_20",
+          "statement": "Nodes are indexed consecutively upward from the lower ghost point with increment \\Delta z.",
+          "explanation": "Turns the uniform grid placement into the index relation z_k = z_1 + (k-1)\\Delta z.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.20",
+          "equations": [
+            "5.20"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (5.20): the k-th grid level is z_k=(k−3/2)Δz for k=1,…,m.",
+        "summary": "Placing m uniformly spaced nodes with spacing \\Delta z=h/(m-2), with consecutive indexing upward from a first ghost node at -\\Delta z/2, yields z_k=-\\Delta z/2+(k-1)\\Delta z=(k-3/2)\\Delta z.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.20)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd05_z20"
+            "previousExpression": "Lower boundary z=0 and first ghost point a distance \\Delta z/2 beyond it",
+            "resultExpression": "z_1 = -\\Delta z/2",
+            "operation": "Place the first ghost node outside the lower boundary",
+            "explanation": "The end points surround the boundaries rather than coinciding with them.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_domain_0_to_h_5_20",
+              "end_nodes_surround_boundaries_5_20",
+              "ghost_points_half_spacing_beyond_5_20"
             ],
-            "sourceRefs": [
-              "5.20"
-            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "z_1 = -\\Delta z/2 and uniform spacing \\Delta z",
+            "resultExpression": "z_k = z_1 + (k-1)\\Delta z = -\\Delta z/2 + (k-1)\\Delta z",
+            "operation": "Advance k-1 equal grid intervals upward",
+            "explanation": "Consecutive node indexing from the lower end gives the kth coordinate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_spacing_5_20",
+              "nodes_indexed_upward_consecutively_5_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\Delta z/2 + (k-1)\\Delta z",
+            "resultExpression": "(k-\\tfrac{3}{2})\\Delta z",
+            "operation": "Combine the \\Delta z terms",
+            "explanation": "Algebraic simplification produces the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "z_m = (m-\\tfrac{3}{2})\\Delta z with \\Delta z = h/(m-2)",
+            "resultExpression": "z_m = h + \\Delta z/2",
+            "operation": "Substitute the grid-spacing definition",
+            "explanation": "The last node is indeed the ghost point a distance \\Delta z/2 beyond z=h, confirming consistency.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_spacing_5_20",
+              "ghost_points_half_spacing_beyond_5_20",
+              "boundary_domain_0_to_h_5_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -22890,7 +23374,8 @@
       "summary": "Genuine Lean proof of (5.24): the factor a(t)=exp(-4sin2phi*kappa*t/dz2) satisfies the mode-amplitude equation (5.23), da/dt = -4sin2phi*(kappa/dz2)*a(t), by direct differentiation of the exponential.",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
-        "5.24"
+        "5.24",
+        "5.23"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -22908,33 +23393,97 @@
           "equations": [
             "5.24"
           ]
+        },
+        {
+          "key": "constant_parameters_during_integration_5_24",
+          "statement": "κ, Δz, and φ = j π Δz/(2h) are independent of t during the time integration.",
+          "explanation": "The ODE in 5.23 can be integrated as a constant-coefficient linear equation only when its coefficient 4κ sin²φ/Δz² does not depend on time.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.24",
+          "equations": [
+            "5.24",
+            "5.23"
+          ]
+        },
+        {
+          "key": "unit_initial_amplitude_5_24",
+          "statement": "a(0) = 1.",
+          "explanation": "The general solution contains a multiplicative integration constant; setting a(0)=1 removes the prefactor and yields the stated dimensionless amplitude in 5.24.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.24",
+          "equations": [
+            "5.24",
+            "5.23"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Genuine Lean proof of (5.24): the factor a(t)=exp(-4sin2phi*kappa*t/dz2) satisfies the mode-amplitude equation (5.23), da/dt = -4sin2phi*(kappa/dz2)*a(t), by direct differentiation of the exponential.",
+        "summary": "Equation 5.24 follows by solving the linear ODE in 5.23 and fixing its integration constant through a(0)=1.",
         "steps": [
           {
-            "previousExpression": "the exponential factor of the separated solution",
-            "resultExpression": "the displayed derivative relation (5.24)",
-            "operation": "Differentiate the exponential via HasDerivAt.exp.",
-            "explanation": "Genuine derivative computation; no approximation involved.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "da/dt = -4 a κ sin²φ / Δz²",
+            "resultExpression": "d/dt [a(t) exp(4 κ sin²φ t / Δz²)] = 0",
+            "operation": "Multiply the linear ODE by the integrating factor exp(4κ sin²φ t/Δz²).",
+            "explanation": "This converts the left-hand side into a total time derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_grid_spacing_5_24"
+              "constant_parameters_during_integration_5_24"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.24"
+              "5.23"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dt [a(t) exp(4 κ sin²φ t / Δz²)] = 0",
+            "resultExpression": "a(t) = a(0) exp(-4 κ sin²φ t / Δz²)",
+            "operation": "Integrate with respect to t and solve for a(t).",
+            "explanation": "The integration constant equals the amplitude at t=0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_parameters_during_integration_5_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "a(t) = a(0) exp(-4 κ sin²φ t / Δz²)",
+            "resultExpression": "a(t) = exp(-4 sin²φ κ t / Δz²)",
+            "operation": "Set a(0)=1 and commute the scalar factors in the exponent.",
+            "explanation": "This gives the normalization and the form displayed in equation 5.24.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unit_initial_amplitude_5_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "Discrete-versus-continuous rate comparisons are future work."
+          "The supplied surrounding text does not explicitly state a(0)=1; this normalization must come from the earlier representation of the discrete solution or its initial condition."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "decay_factor_satisfies_5_23",
@@ -22991,34 +23540,42 @@
           "equations": [
             "5.26"
           ]
+        },
+        {
+          "key": "diffusion_number_definition_5_26",
+          "statement": "D := \\kappa \\Delta t / \\Delta z^{2} is introduced as a dimensionless convenient grouping.",
+          "explanation": "The text explicitly introduces D by definition rather than deriving it from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.26",
+          "equations": [
+            "5.26"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (5.26): D = κΔt/Δz², with Δz≠0. Direct ancestor of the diffusion number used in the chapter-15 diffusion-number discussion.",
+        "summary": "Equation 5.26 is an explicitly introduced definition of the dimensionless number D, not a consequence derived from earlier numbered equations.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.26)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "",
+            "resultExpression": "\\mathrm{D} = \\frac{\\kappa \\Delta t}{\\Delta z^{2}}",
+            "operation": "Introduce the definition of D.",
+            "explanation": "The surrounding text states that D is defined for convenience; no earlier equation is cited or used to derive it.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_grid_spacing_5_26"
+              "diffusion_number_definition_5_26"
             ],
-            "definitionsUsed": [
-              "gfd05_D26"
-            ],
-            "sourceRefs": [
-              "5.26"
-            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -23057,35 +23614,66 @@
       "summary": "Definitional Lean theorem for (5.27): c_k^{n+1} = c_k^n + D(c_{k+1}^n − 2c_k^n + c_{k−1}^n), the forward-time centered-space explicit diffusion update.",
       "category": "definition",
       "sourceEquationNumbers": [
-        "5.27"
+        "5.27",
+        "5.25",
+        "5.26"
       ],
       "dependsOn": [],
       "symbols": [],
       "assumptions": [],
       "derivation": {
-        "summary": "Definitional Lean theorem for (5.27): c_k^{n+1} = c_k^n + D(c_{k+1}^n − 2c_k^n + c_{k−1}^n), the forward-time centered-space explicit diffusion update.",
+        "summary": "Multiplying the discretized equation 5.25 by Δt, substituting D = κ Δt/Δz^2 from 5.26, and moving c_k^n to the right gives equation 5.27.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.27)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\frac{\\tilde{c}_k^{n+1}-\\tilde{c}_k^n}{\\Delta t} = \\frac{\\kappa}{\\Delta z^2}\\left(\\tilde{c}_{k+1}^n-2\\tilde{c}_k^n+\\tilde{c}_{k-1}^n\\right),\\quad k=2,\\ldots,m-1",
+            "resultExpression": "\\tilde{c}_k^{n+1}-\\tilde{c}_k^n = \\frac{\\kappa\\Delta t}{\\Delta z^2}\\left(\\tilde{c}_{k+1}^n-2\\tilde{c}_k^n+\\tilde{c}_{k-1}^n\\right)",
+            "operation": "Multiply both sides by Δt",
+            "explanation": "Clears the denominator in the time-difference quotient of 5.25.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd05_c27"
-            ],
+            "definitionsUsed": [],
             "sourceRefs": [
-              "5.27"
+              "5.25",
+              "5.26"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\kappa\\Delta t}{\\Delta z^2}",
+            "resultExpression": "D",
+            "operation": "Substitute the definition D = κ Δt / Δz^2 from equation 5.26",
+            "explanation": "The factor multiplying the centered second difference is exactly the definition of D.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.25",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_k^{n+1}-\\tilde{c}_k^n = D\\left(\\tilde{c}_{k+1}^n-2\\tilde{c}_k^n+\\tilde{c}_{k-1}^n\\right)",
+            "resultExpression": "\\tilde{c}_k^{n+1} = \\tilde{c}_k^n + D\\left(\\tilde{c}_{k+1}^n-2\\tilde{c}_k^n+\\tilde{c}_{k-1}^n\\right),\\quad k=2,\\ldots,m-1",
+            "operation": "Add c_k^n to both sides and preserve the index range k=2,...,m-1",
+            "explanation": "This is the update form stated as equation 5.27.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.25",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -23122,7 +23710,8 @@
       "summary": "Genuine Lean proof of the von Neumann amplification factor (5.34): the complex exponential identity ρ = 1 + D(e^{ix}−2+e^{−ix}) = 1 − 2D(1−cos x) = 1 − 4D sin²(x/2), proved via the real-part decomposition of the complex exponential and the half-angle cosine identity.",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
-        "5.34"
+        "5.34",
+        "5.33"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -23143,29 +23732,55 @@
         }
       ],
       "derivation": {
-        "summary": "Genuine Lean proof of the von Neumann amplification factor (5.34): the complex exponential identity ρ = 1 + D(e^{ix}−2+e^{−ix}) = 1 − 2D(1−cos x) = 1 − 4D sin²(x/2), proved via the real-part decomposition of the complex exponential and the half-angle cosine identity.",
+        "summary": "Equation (5.34) follows by simplifying the amplification factor in (5.33) using e^{i theta}+e^{-i theta}=2 cos(theta) and 1-cos(theta)=2 sin^2(theta/2).",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.34)",
-            "operation": "Prove the relation in Lean.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [
-              "real_part_interpretation_5_34"
-            ],
+            "previousExpression": "\\varrho = 1 + \\mathrm{D}\\left[e^{+\\mathrm{i}k_z\\Delta z} - 2 + e^{-\\mathrm{i}k_z\\Delta z}\\right]",
+            "resultExpression": "\\varrho = 1 + \\mathrm{D}\\left[2\\cos(k_z\\Delta z) - 2\\right]",
+            "operation": "Apply Euler's identity e^{+i theta}+e^{-i theta}=2 cos(theta) with theta=k_z Delta z.",
+            "explanation": "The two complex exponentials combine into twice the cosine.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.34"
+              "5.33"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho = 1 + \\mathrm{D}\\left[2\\cos(k_z\\Delta z) - 2\\right]",
+            "resultExpression": "\\varrho = 1 - 2\\mathrm{D}\\left[1-\\cos(k_z\\Delta z)\\right]",
+            "operation": "Factor 2cos(theta)-2 as -2[1-cos(theta)].",
+            "explanation": "This gives the first equality displayed in (5.34).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho = 1 - 2\\mathrm{D}\\left[1-\\cos(k_z\\Delta z)\\right]",
+            "resultExpression": "\\varrho = 1 - 4\\mathrm{D}\\sin^2\\left(\\frac{k_z\\Delta z}{2}\\right)",
+            "operation": "Use the half-angle identity 1-cos(theta)=2 sin^2(theta/2).",
+            "explanation": "Substitution yields the second equality displayed in (5.34).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -23200,7 +23815,9 @@
       "summary": "Genuine Lean proof of the stability criterion (5.35): if 0 ≤ D ≤ 1/2 then |1 − 4D sin²θ| ≤ 1 for every phase θ, i.e. the explicit FTCS diffusion scheme is stable exactly when D ≤ 1/2. The proof bounds sin²θ by 1 via sin²+cos²=1 and multiplies the Courant-type bound.",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
-        "5.35"
+        "5.35",
+        "5.34",
+        "5.26"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -23218,33 +23835,150 @@
           "equations": [
             "5.35"
           ]
+        },
+        {
+          "key": "real_growth_factor_stability_interval_5_35",
+          "statement": "When rho is real, stability requires -1 ≤ rho ≤ 1.",
+          "explanation": "Supplies the lower inequality leading to 4D sin^2(kz Δz/2) ≤ 2.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.35",
+          "equations": [
+            "5.35",
+            "5.34",
+            "5.26"
+          ]
+        },
+        {
+          "key": "all_wavenumbers_stable_5_35",
+          "statement": "The stability condition must hold for every admissible vertical wavenumber kz.",
+          "explanation": "Allows the strongest case over kz to be imposed.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.35",
+          "equations": [
+            "5.35",
+            "5.34",
+            "5.26"
+          ]
+        },
+        {
+          "key": "sawtooth_mode_maximizes_sine_squared_5_35",
+          "statement": "max_{kz} sin^2(kz Δz/2) = 1, attained at kz = π/Δz.",
+          "explanation": "Identifies the most restrictive mode and gives the factor 1 in 4D sin^2 ≤ 2.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.35",
+          "equations": [
+            "5.35",
+            "5.34",
+            "5.26"
+          ]
+        },
+        {
+          "key": "nonnegative_diffusion_parameter_5_35",
+          "statement": "κ > 0, Δt > 0 and Δz ≠ 0, so D = κ Δt / Δz^2 ≥ 0.",
+          "explanation": "Ensures D is nonnegative so that the largest value of 4D sin^2(kz Δz/2) occurs at the maximum of sin^2, and that rho is real.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.35",
+          "equations": [
+            "5.35",
+            "5.34",
+            "5.26"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Genuine Lean proof of the stability criterion (5.35): if 0 ≤ D ≤ 1/2 then |1 − 4D sin²θ| ≤ 1 for every phase θ, i.e. the explicit FTCS diffusion scheme is stable exactly when D ≤ 1/2. The proof bounds sin²θ by 1 via sin²+cos²=1 and multiplies the Courant-type bound.",
+        "summary": "Using 5.34 and the real-growth-factor stability requirement -1 ≤ rho ≤ 1 gives 4D sin^2(kz Δz/2) ≤ 2; maximizing over wavenumbers gives 4D ≤ 2, hence D ≤ 1/2, with D defined by 5.26 and the target equation.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.35)",
-            "operation": "Prove the relation in Lean.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "rho = 1 - 4D sin^2(kz Δz / 2)",
+            "resultExpression": "4D sin^2(kz Δz / 2) ≤ 2",
+            "operation": "Insert 5.34 into the lower stability bound -1 ≤ rho and rearrange.",
+            "explanation": "-1 ≤ 1 - 4D sin^2(kz Δz / 2) is equivalent to 4D sin^2(kz Δz / 2) ≤ 2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "diffusion_number_range_5_35"
+              "real_growth_factor_stability_interval_5_35"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.35"
+              "5.34",
+              "5.26"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "4D sin^2(kz Δz / 2) ≤ 2 for all kz",
+            "resultExpression": "4D · 1 ≤ 2",
+            "operation": "Evaluate the inequality at the most restrictive wavenumber kz = π/Δz, where sin^2(kz Δz/2) = 1.",
+            "explanation": "Because D ≥ 0, the largest left-hand side occurs where sin^2 is maximal.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "all_wavenumbers_stable_5_35",
+              "sawtooth_mode_maximizes_sine_squared_5_35",
+              "nonnegative_diffusion_parameter_5_35"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.34",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "4D ≤ 2",
+            "resultExpression": "D ≤ 1/2",
+            "operation": "Divide by 4.",
+            "explanation": "Direct algebraic rearrangement gives the stability restriction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.34",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D = κ Δt / Δz² and D ≤ 1/2",
+            "resultExpression": "κ Δt / Δz² ≤ 1/2",
+            "operation": "Substitute the definition of D from 5.26.",
+            "explanation": "Restores the dimensional form shown in 5.35.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.34",
+              "5.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
+          "The surrounding text's OCR renders the growth-factor symbol as '%' in two places; 5.34 and the stability context identify it as rho."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "explicit_scheme_stability_5_35",
@@ -23280,33 +24014,159 @@
       "summary": "Genuine Lean proof of the rate statement behind (5.36): a mode c(t)=exp(-kappa k2 t) satisfies dc/dt = -kappa k2 * c(t), so the continuous decay rate is omega_i = -kappa k2. This is the benchmark against which the discrete rates of (5.37)/(5.38) are compared.",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
-        "5.36"
+        "5.36",
+        "5.16",
+        "5.19"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "modal_wavenumber_identification_5_36",
+          "statement": "The vertical wavenumber of the j-th mode in (5.19) is k_z = j*pi/h.",
+          "explanation": "Equation (5.36) is stated in terms of k_z, whereas (5.19) contains j*pi/h; identifying them converts the modal decay exponent into -kappa*k_z^2.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.36",
+          "equations": [
+            "5.36",
+            "5.16",
+            "5.19"
+          ]
+        },
+        {
+          "key": "signed_growth_rate_convention_5_36",
+          "statement": "A modal amplitude proportional to exp(omega_i*t) has signed exponential rate omega_i, positive for growth and negative for damping.",
+          "explanation": "The target writes the diffusion damping rate as omega_i; comparing the time factor in (5.19) with exp(omega_i*t) fixes its sign and value.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.36",
+          "equations": [
+            "5.36",
+            "5.16",
+            "5.19"
+          ]
+        },
+        {
+          "key": "nontrivial_harmonic_mode_5_36",
+          "statement": "For the decay-rate relation, the harmonic amplitude is nonzero so that the common modal factor can be cancelled.",
+          "explanation": "Cancellation of the modal exponential and spatial cosine is valid for a nonzero harmonic mode; the constant C_0 part is neutral.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.36",
+          "equations": [
+            "5.36",
+            "5.16",
+            "5.19"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Genuine Lean proof of the rate statement behind (5.36): a mode c(t)=exp(-kappa k2 t) satisfies dc/dt = -kappa k2 * c(t), so the continuous decay rate is omega_i = -kappa k2. This is the benchmark against which the discrete rates of (5.37)/(5.38) are compared.",
+        "summary": "Equation (5.19) provides the vertical cosine eigenmode and exponential decay of the exact diffusion equation (5.16); identifying its modal wavenumber j*pi/h with k_z and its exponential coefficient with omega_i gives omega_i = -kappa*k_z^2.",
         "steps": [
           {
-            "previousExpression": "the exponential factor of the separated solution",
-            "resultExpression": "the displayed derivative relation (5.36)",
-            "operation": "Differentiate the exponential via HasDerivAt.exp.",
-            "explanation": "Genuine derivative computation; no approximation involved.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "c = C_0 + C_1 cos(j*pi*z/h) exp(-j^2*pi^2*kappa*t/h^2)",
+            "resultExpression": "c - C_0 proportional to cos(j*pi*z/h) exp(-j^2*pi^2*kappa*t/h^2)",
+            "operation": "isolate the nonconstant vertical mode from (5.19)",
+            "explanation": "The constant C_0 is a neutral background; the damping relation concerns the harmonic component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nontrivial_harmonic_mode_5_36"
+            ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.36"
+              "5.16",
+              "5.19"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "j*pi/h",
+            "resultExpression": "k_z",
+            "operation": "identify the modal wavenumber",
+            "explanation": "This rewrites the vertical structure of the j-th mode in the wavenumber notation used by the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "modal_wavenumber_identification_5_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "partial^2 [cos(k_z*z)] / partial z^2",
+            "resultExpression": "-k_z^2 cos(k_z*z)",
+            "operation": "differentiate the vertical cosine mode twice in equation (5.16)",
+            "explanation": "The diffusion operator on this mode has eigenvalue -kappa*k_z^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "modal_wavenumber_identification_5_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c - C_0 proportional to cos(k_z*z) exp(omega_i*t)",
+            "resultExpression": "omega_i cos(k_z*z) exp(omega_i*t) = -kappa*k_z^2 cos(k_z*z) exp(omega_i*t)",
+            "operation": "substitute the separated mode into the diffusion equation (5.16)",
+            "explanation": "The time derivative produces the signed rate omega_i and the vertical second derivative produces -k_z^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "signed_growth_rate_convention_5_36",
+              "modal_wavenumber_identification_5_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega_i cos(k_z*z) exp(omega_i*t) = -kappa*k_z^2 cos(k_z*z) exp(omega_i*t)",
+            "resultExpression": "omega_i = -kappa*k_z^2",
+            "operation": "cancel the common nonzero modal factor",
+            "explanation": "This is the damping-rate relation (5.36).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nontrivial_harmonic_mode_5_36",
+              "signed_growth_rate_convention_5_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16",
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Discrete-versus-continuous rate comparisons are future work."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -23342,7 +24202,9 @@
       "summary": "Genuine Lean proof of (5.42): for the implicit (backward) diffusion scheme with D ≥ 0, the amplification factor ρ = 1/(1+4D sin²θ) ≤ 1 for every phase θ — the implicit scheme is unconditionally stable, in contrast with the explicit criterion of (5.35).",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
-        "5.42"
+        "5.42",
+        "5.41",
+        "5.31a"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -23360,32 +24222,168 @@
           "equations": [
             "5.42"
           ]
+        },
+        {
+          "key": "nonzero_mode_amplitude_5_42",
+          "statement": "For a nontrivial Fourier mode, A is nonzero and the common factor A rho^n e^{i k_z Delta z k} may be cancelled.",
+          "explanation": "Needed to divide the substituted equation by the common factor; the zero mode is trivial.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.42",
+          "equations": [
+            "5.42",
+            "5.41",
+            "5.31a"
+          ]
+        },
+        {
+          "key": "real_wavenumber_grid_5_42",
+          "statement": "k_z and Delta z are real, so theta = k_z Delta z is real and sin^2(theta/2) is nonnegative.",
+          "explanation": "Ensures the denominator is real and that the half-angle sine squared is nonnegative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.42",
+          "equations": [
+            "5.42",
+            "5.41",
+            "5.31a"
+          ]
+        },
+        {
+          "key": "nonnegative_finite_D_5_42",
+          "statement": "The coefficient D occurring in (5.41) is real, finite and satisfies D >= 0.",
+          "explanation": "Needed to ensure the denominator 1 + 4 D sin^2(theta/2) is positive and at least one, hence rho is real and rho <= 1.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.42",
+          "equations": [
+            "5.42",
+            "5.41",
+            "5.31a"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Genuine Lean proof of (5.42): for the implicit (backward) diffusion scheme with D ≥ 0, the amplification factor ρ = 1/(1+4D sin²θ) ≤ 1 for every phase θ — the implicit scheme is unconditionally stable, in contrast with the explicit criterion of (5.35).",
+        "summary": "Substituting the normal-mode form (5.31a) into the implicit scheme (5.41), cancelling the common mode factor, using the cosine/half-angle identities, and solving for rho gives rho = 1/[1 + 4 D sin^2(k_z Delta z/2)]; nonnegative D then gives rho <= 1.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.42)",
-            "operation": "Prove the relation in Lean.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "tilde c_k^{n+1} = tilde c_k^n + D(tilde c_{k+1}^{n+1} - 2 tilde c_k^{n+1} + tilde c_{k-1}^{n+1})",
+            "resultExpression": "A rho^{n+1} e^{i theta k} = A rho^n e^{i theta k} + D[A rho^{n+1} e^{i theta(k+1)} - 2 A rho^{n+1} e^{i theta k} + A rho^{n+1} e^{i theta(k-1)}]",
+            "operation": "Substitute equation (5.31a) for every time level and let theta = k_z Delta z.",
+            "explanation": "This is the discrete implicit equation evaluated on the Fourier normal mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonnegative_diffusion_number_5_42"
+              "real_wavenumber_grid_5_42"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.42"
+              "5.41",
+              "5.31a"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A rho^{n+1} e^{i theta k} = A rho^n e^{i theta k} + D[A rho^{n+1} e^{i theta(k+1)} - 2 A rho^{n+1} e^{i theta k} + A rho^{n+1} e^{i theta(k-1)}]",
+            "resultExpression": "rho = 1 + D rho (e^{i theta} - 2 + e^{-i theta})",
+            "operation": "Cancel the common nonzero factor A rho^n e^{i theta k}.",
+            "explanation": "Removes the spatial index k and the time power n, leaving an equation for the amplification factor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_mode_amplitude_5_42"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho = 1 + D rho (e^{i theta} - 2 + e^{-i theta})",
+            "resultExpression": "rho = 1 + D rho (2 cos theta - 2) = 1 - 4 D rho sin^2(theta/2)",
+            "operation": "Use e^{i theta} + e^{-i theta} = 2 cos theta and 1 - cos theta = 2 sin^2(theta/2).",
+            "explanation": "Converts the exponent sum into a real half-angle sine squared.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_wavenumber_grid_5_42"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho = 1 - 4 D rho sin^2(theta/2)",
+            "resultExpression": "rho [1 + 4 D sin^2(theta/2)] = 1",
+            "operation": "Collect the terms containing rho on one side.",
+            "explanation": "Prepares the linear equation for rho.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho [1 + 4 D sin^2(theta/2)] = 1",
+            "resultExpression": "rho = 1 / [1 + 4 D sin^2(theta/2)]",
+            "operation": "Divide by the denominator and substitute theta = k_z Delta z.",
+            "explanation": "The nonnegative finite D assumption makes the denominator positive and nonzero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonnegative_finite_D_5_42"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho = 1 / [1 + 4 D sin^2(k_z Delta z / 2)]",
+            "resultExpression": "varrho = 1 / [1 + 4 D sin^2(k_z Delta z / 2)] <= 1",
+            "operation": "Use D >= 0 and sin^2(...) >= 0 so the denominator is at least one and positive.",
+            "explanation": "The reciprocal of a positive quantity at least one is real and no larger than one.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonnegative_finite_D_5_42",
+              "real_wavenumber_grid_5_42"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.41",
+              "5.31a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -23422,7 +24420,8 @@
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
         "5.45",
-        "5.44"
+        "5.44",
+        "5.29"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -23455,44 +24454,110 @@
           "equations": [
             "5.45"
           ]
+        },
+        {
+          "key": "amplification_factor_definition_5_45",
+          "statement": "\\varrho := e^{-\\mathrm{i}\\omega\\Delta t}, so that the mode of (5.29) has temporal factor \\varrho^n.",
+          "explanation": "Converts the exponential temporal dependence in (5.29) into the amplification-factor form needed for the stability calculation.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.45",
+          "equations": [
+            "5.45",
+            "5.29",
+            "5.44"
+          ]
+        },
+        {
+          "key": "nonzero_fourier_mode_5_45",
+          "statement": "A\\varrho^n e^{\\mathrm{i}k_z k\\Delta z} \\neq 0, or equivalently \\varrho \\neq 0, when dividing by the Fourier mode.",
+          "explanation": "Allows division by the substituted Fourier mode and by its temporal factor.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.45",
+          "equations": [
+            "5.45",
+            "5.29",
+            "5.44"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Lean derivation of (5.45): after substituting the Fourier mode into the leapfrog scheme (5.44) the amplification factor ρ satisfies ρ² = 1 + 2Dρ(e^{iθ}−2+e^{−iθ}); using e^{iθ}+e^{−iθ}=2cosθ and cosθ=1−2sin²(θ/2) gives ρ = 1/ρ − 8D sin²(θ/2) for ρ ≠ 0 (θ = k_z Δz).",
+        "summary": "Substituting the Fourier mode (5.29), with amplification factor varrho, into the leapfrog equation (5.44), dividing by the mode, and applying a trigonometric identity yields (5.45).",
         "steps": [
           {
-            "previousExpression": "c̃_k^{n+1} = c̃_k^{n−1} + 2D(c̃_{k+1}^n − 2c̃_k^n + c̃_{k−1}^n) (5.44), with c̃_k^n = ϱ^n e^{i k_z z_k}",
-            "resultExpression": "ϱ² = 1 + 2Dϱ(e^{iθ} − 2 + e^{−iθ}), θ = k_z Δz",
-            "operation": "Substitute the Fourier mode into 5.44 and divide by ϱ^{n−1}e^{ik_z z_k}.",
-            "explanation": "The time factors give ϱ² on the left and 1 + 2Dϱ(...) on the right; the spatial exponentials give e^{±iθ}.",
-            "validity": "Proven in Lean as the hypothesis hsub (the substitution is recorded as a premise).",
+            "previousExpression": "\\tilde{c}_k^n = A e^{\\mathrm{i}(k_z k\\Delta z-\\omega n\\Delta t)} \\quad (5.29)",
+            "resultExpression": "\\tilde{c}_k^n = A\\varrho^n e^{\\mathrm{i}k_z k\\Delta z}, \\quad \\varrho := e^{-\\mathrm{i}\\omega\\Delta t}",
+            "operation": "Factor the temporal exponential and define the one-step amplification factor.",
+            "explanation": "This expresses the Fourier mode in the amplification-factor form used for substitution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "leapfrog_fourier_substitution_5_45"
+              "amplification_factor_definition_5_45"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.44",
-              "5.45"
+              "5.29",
+              "5.44"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           },
           {
-            "previousExpression": "ϱ² = 1 + 2Dϱ(e^{iθ} − 2 + e^{−iθ})",
-            "resultExpression": "ϱ = 1/ϱ − 8D sin²(θ/2)",
-            "operation": "Use e^{iθ}+e^{−iθ}=2cosθ and cosθ=1−2sin²(θ/2) to get ϱ² = 1−8Dϱsin²(θ/2), then divide by ϱ ≠ 0.",
-            "explanation": "Lean: exp_sum via Complex.exp_mul_I; sin_sq_eq_half_sub; field_simp [hrho]; linear_combination hquad.",
-            "validity": "Kernel-checked in Lean (theorem leapfrog_amplification_factor_5_45).",
+            "previousExpression": "\\tilde{c}_k^{n+1} = \\tilde{c}_k^{n-1} + 2D\\left(\\tilde{c}_{k+1}^n - 2\\tilde{c}_k^n + \\tilde{c}_{k-1}^n\\right) \\quad (5.44), with \\tilde{c}_k^n = A\\varrho^n e^{\\mathrm{i}k_z k\\Delta z}",
+            "resultExpression": "\\varrho = \\varrho^{-1} + 2D\\left(e^{\\mathrm{i}k_z\\Delta z}-2+e^{-\\mathrm{i}k_z\\Delta z}\\right)",
+            "operation": "Substitute the Fourier mode, use neighbor factors e^{\\pm\\mathrm{i}k_z\\Delta z}, and divide every term by A\\varrho^n e^{\\mathrm{i}k_z k\\Delta z}.",
+            "explanation": "The neighbor terms reduce to exponential factors, leaving an algebraic relation for varrho.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_leapfrog_amplification_5_45"
+              "amplification_factor_definition_5_45",
+              "nonzero_fourier_mode_5_45"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "5.45"
+              "5.29",
+              "5.44"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e^{\\mathrm{i}k_z\\Delta z}-2+e^{-\\mathrm{i}k_z\\Delta z}",
+            "resultExpression": "2\\cos(k_z\\Delta z)-2 = -4\\sin^2\\left(\\frac{k_z\\Delta z}{2}\\right)",
+            "operation": "Apply Euler's formula and the half-angle trigonometric identity.",
+            "explanation": "Replaces the symmetric exponential sum by a sine-squared term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29",
+              "5.44"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\varrho = \\varrho^{-1} + 2D\\left[-4\\sin^2\\left(\\frac{k_z\\Delta z}{2}\\right)\\right]",
+            "resultExpression": "\\varrho = \\frac{1}{\\varrho} - 8D\\sin^2\\left(\\frac{k_z\\Delta z}{2}\\right)",
+            "operation": "Multiply 2D by -4 sin^2 and simplify.",
+            "explanation": "This is exactly equation (5.45).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.29",
+              "5.44"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
@@ -23552,34 +24617,86 @@
           "equations": [
             "5.7"
           ]
+        },
+        {
+          "key": "eddy_diameter_half_wavelength_5_7",
+          "statement": "wavelength = 2*d, where d is the eddy diameter",
+          "explanation": "This convention lets the wavelength in the wavenumber definition be replaced by twice the eddy diameter.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.7",
+          "equations": [
+            "5.7"
+          ]
+        },
+        {
+          "key": "angular_wavenumber_definition_5_7",
+          "statement": "k = 2*pi / wavelength",
+          "explanation": "The target uses the standard angular wavenumber definition, introduced where the text says a wavenumber must be defined.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.7",
+          "equations": [
+            "5.7"
+          ]
+        },
+        {
+          "key": "nonzero_eddy_diameter_5_7",
+          "statement": "d > 0",
+          "explanation": "Division by d and cancellation of the factor 2 require d to be nonzero; d is an eddy diameter, so physically it is positive.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.7",
+          "equations": [
+            "5.7"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (5.7): k = π/d, with d≠0.",
+        "summary": "Using the definition k = 2*pi/wavelength together with the stated convention that an eddy diameter d is half the wavelength yields k = 2*pi/(2*d) = pi/d.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (5.7)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "k = 2*pi / wavelength",
+            "resultExpression": "k = 2*pi / (2*d)",
+            "operation": "substitute wavelength = 2*d",
+            "explanation": "The text specifies that the eddy diameter d is half the wavelength.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_eddy_size_5_7"
+              "angular_wavenumber_definition_5_7",
+              "eddy_diameter_half_wavelength_5_7"
             ],
-            "definitionsUsed": [
-              "gfd05_k7"
-            ],
-            "sourceRefs": [
-              "5.7"
-            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "k = 2*pi / (2*d)",
+            "resultExpression": "k = pi / d",
+            "operation": "cancel the common factor 2",
+            "explanation": "Simplifying the ratio and using d > 0 gives pi/d.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_eddy_diameter_5_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {

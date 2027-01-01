@@ -1159,3 +1159,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - eq076 (the a=−… formula after 4.54) is no longer a base: sources 4.54,4.50, 3 steps; its summary notes the sign conflict with 4.50 (opposite-sign error convention u−ũ_qΔt = a(qΔt)^m).
 - The proposal cited 4.21a (not an extracted equation: the x/y/z momenta were grouped as 4.21c); replaced 4.21a→4.21c in eq032's sourceEquations, sourceEquationNumbers, step sourceRefs and assumption.equations; then run succeeded.
 - run+resume: 361 verified total (251 kernel_verified + 110 semantic_reviewed). Chapter-4 semantic after re-review: 6 reviewed / 70 changes_requested.
+
+
+## 81. Relationship enrichment: chapter 5; derivation-only records for unformalized equations
+
+- 69/69 chapter-5 targets produced ok proposals (examples/gfd-ch5-derivation-proposals.json), including 8 unnumbered (classification: 38 derived_from_assumptions_and_equations, 13 derived_from_assumptions, 10 derived_from_equations, 8 genuinely_primitive).
+- Only 13 chapter-5 equations have Lean formalization fixtures. Applying the proposals to fixtures covers these 13 after run; a new script `scripts/gfd-derivation-insert.py` writes derivations / derivation_steps / assumptions directly for the other 56 equations (no Lean declaration exists). It sets equations.derivation_id, assumption links, source links and leaves formalization_status = extracted.
+- Use: `python3 scripts/gfd-derivation-insert.py 5 examples/gfd-ch5-derivation-proposals.json` AFTER `run` (run deletes/recreates all derivations). After insertion: derivations 361→417; chapter 5 has 69 derivations, 56 provenance=model_generated.
+- Examples for unformalized (derivation-only) equations: 5.10 ← 5.3,5.5,5.7,5.8,5.9; 5.15 ← 5.14,5.13a,5.13b,5.13c; 5.43 ← 5.42,5.37,5.36,5.26; 5.50 ← 5.47,5.48,5.49; 5.2 ← 5.1.
+- run+resume state: 361 verified (251 kernel_verified + 110 semantic_reviewed); chapter 5 still 13/69 verified. Derivatives: 417 total; ch5 69 (13 curated_fixture + 56 model_generated).

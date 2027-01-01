@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 5.4 (chapter 5)
 Target equation: (5.36)
-Source equations used: (5.36)
+Source equations used: (5.36), (5.16), (5.19)
 Formalization provenance: curated_fixture
 Theorem: continuous_decay_rate_5_36
 Imports: Mathlib
