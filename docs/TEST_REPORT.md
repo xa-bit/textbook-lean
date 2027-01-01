@@ -1379,3 +1379,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Genuine proofs: 7.7 derives the geostrophic velocities from h2/h3 by field_simp (f,rho0≠0); 7.11 follows from 7.10 plus 7.9 (w=0); 7.13a/b follow from 7.12a/b plus uz/vz=0. Other entries are declarative, using scalar partial-derivative placeholders (px,py,pz,ux,...). 7.1 encodes ≪ as 0<x<1 representative smallness; the ∂ mixed derivatives pxy/pyx in 7.8 are placeholders.
 - First run produced 3 compile failures (7.11, 7.13a, 7.13b): their proofs referenced predicate constants defined in other per-equation modules. Rewrote their hypotheses to raw equalities and reran; all 16 passed.
 - Chapter 7: 0→16/104 verified (15 kernel_verified + 1 semantic_reviewed; 88 extracted). Global: 518 verified (385 kernel_verified + 133 semantic_reviewed), extracted 1074. Reinsert: ch7 inserted 88 / skipped 16; derivations 1237. typecheck, lake build (19487 jobs), npm test 38/38 pass.
+
+
+## 107. Chapter 7 Lean batch 2: free-surface / shallow-water equations and vorticity (16 equations)
+
+- Added fixtures for eq017, 7.14–7.22 and eq020, eq031 (combined 518→534; progressive 430→446). All 16 became kernel_verified.
+- Formalization: depth-integrated continuity 7.14 (∫dz = h shorthand), surface kinematic condition 7.15, eta derivative continuation eq020, bottom kinematic condition 7.16, free-surface continuity 7.17/7.19c, surface pressure 7.18, shallow-water u/v momentum 7.19a/b and 7.20a/b, depth continuity 7.20c, vorticity equation 7.21, relative vorticity 7.22, material-derivative definition eq031, incompressibility eq017. All derivative terms are scalar placeholders; equations are declarative `Iff.rfl` statements (no deep PDE proof).
+- Chapter 7: 16→32/104 verified (31 kernel_verified + 1 semantic_reviewed; 72 extracted). Global: 534 verified (401 kernel_verified + 133 semantic_reviewed), extracted 1058. Reinsert: ch7 inserted 72 / skipped 32; derivations 1237. typecheck, lake build (19519 jobs), npm test 38/38 pass.

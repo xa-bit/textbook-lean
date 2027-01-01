@@ -63509,6 +63509,1936 @@
         "fidelityGaps": []
       },
       "equationNumber": "7.13b"
+    },
+    {
+      "title": "Incompressibility condition (repeated)",
+      "summary": "The target display is an unnumbered restatement of continuity equation (7.5).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target display is an unnumbered restatement of continuity equation (7.5).",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y} + \\frac {\\partial w}{\\partial z} = 0",
+            "resultExpression": "\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y} + \\frac {\\partial w}{\\partial z} = 0",
+            "operation": "Cite and reproduce equation (7.5) verbatim",
+            "explanation": "The surrounding text explicitly refers back to continuity equation (7.5), whose displayed form is identical to the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target display is unnumbered; its identification with (7.5) follows from the explicit reference immediately before it.",
+          "Velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "incompressibility_017",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq017 (ux vy wz : ℝ) : Prop := ux + vy + wz = 0",
+        "declarationCode": "theorem incompressibility_017 (ux vy wz : ℝ) :\n    gfd07_eq017 ux vy wz ↔ ux + vy + wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "incompressibility_017",
+            "description": "Incompressibility condition (repeated)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq017"
+    },
+    {
+      "title": "Depth-integrated continuity equation",
+      "summary": "Integrating continuity equation 7.5 from z=b to z=b+h and factoring the z-independent horizontal divergence using 7.6 gives equation 7.14.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.14",
+        "7.5",
+        "7.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Integrating continuity equation 7.5 from z=b to z=b+h and factoring the z-independent horizontal divergence using 7.6 gives equation 7.14.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\int_b^{b+h}\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}\\right)\\,dz=0",
+            "operation": "integrate over the fluid depth",
+            "explanation": "The text explicitly says the preceding equation is integrated over the entire fluid depth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_b^{b+h}\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)\\,dz+\\int_b^{b+h}\\frac{\\partial w}{\\partial z}\\,dz=0",
+            "resultExpression": "\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)\\int_b^{b+h}dz+\\int_b^{b+h}\\frac{\\partial w}{\\partial z}\\,dz=0",
+            "operation": "factor the horizontal-divergence terms out of the integral",
+            "explanation": "Equation 7.6 makes u and v independent of z, hence ∂u/∂x and ∂v/∂y can be treated as constant with respect to the depth integration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_b^{b+h}\\frac{\\partial w}{\\partial z}\\,dz",
+            "resultExpression": "[w]_b^{b+h}",
+            "operation": "apply the fundamental theorem of calculus in z",
+            "explanation": "The integral of ∂w/∂z over the layer equals the top-minus-bottom endpoint difference of w.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.5",
+              "7.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The depth integral of dz is replaced by the layer thickness h; velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "depth_integrated_continuity_7_14",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq14 (ux vy wtop wbot h : ℝ) : Prop :=\n  (ux + vy) * h + (wtop - wbot) = 0",
+        "declarationCode": "theorem depth_integrated_continuity_7_14 (ux vy wtop wbot h : ℝ) :\n    gfd07_eq14 ux vy wtop wbot h ↔ (ux + vy) * h + (wtop - wbot) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wtop",
+          "wbot",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "depth_integrated_continuity_7_14",
+            "description": "Depth-integrated continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.14"
+    },
+    {
+      "title": "Surface kinematic boundary condition",
+      "summary": "Applying the material free-surface kinematic condition (4.31) to the free-surface height S=b+h gives w(z=b+h)=∂t(b+h)+u∂x(b+h)+v∂y(b+h), which is (7.15).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.15",
+        "4.31"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "surface_height_b_plus_h_7_15",
+          "statement": "The free-surface height is S(x,y,t)=b(x,y,t)+h(x,y,t).",
+          "explanation": "The bottom elevation plus the local fluid-layer thickness locates the free surface at z=b+h.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.15",
+          "equations": [
+            "4.31"
+          ]
+        },
+        {
+          "key": "material_free_surface_7_15",
+          "statement": "Fluid particles on the free surface remain on the free surface, so d(z-S)/dt=0 there.",
+          "explanation": "This is the kinematic boundary condition that produces (4.31), with w= S_t+u S_x+v S_y on z=S.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.15",
+          "equations": [
+            "4.31"
+          ]
+        },
+        {
+          "key": "smooth_single_valued_surface_7_15",
+          "statement": "The free surface is a smooth, single-valued graph z=S(x,y,t), so its partial derivatives exist and the chain rule applies.",
+          "explanation": "Allows the total derivative of z-S along a particle path to be expanded as w-S_t-uS_x-vS_y.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.15",
+          "equations": [
+            "4.31"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the material free-surface kinematic condition (4.31) to the free-surface height S=b+h gives w(z=b+h)=∂t(b+h)+u∂x(b+h)+v∂y(b+h), which is (7.15).",
+        "steps": [
+          {
+            "previousExpression": "w(z=\\eta)=\\frac{\\partial \\eta}{\\partial t}+u\\frac{\\partial \\eta}{\\partial x}+v\\frac{\\partial \\eta}{\\partial y}",
+            "resultExpression": "w(z=b+h)=\\frac{\\partial (b+h)}{\\partial t}+u\\frac{\\partial (b+h)}{\\partial x}+v\\frac{\\partial (b+h)}{\\partial y}",
+            "operation": "Replace the free-surface height η in the kinematic condition (4.31) by the current free-surface height S=b+h, and evaluate the condition at z=S.",
+            "explanation": "The surface of the layer is z=b+h; the no-crossing condition makes it a material surface, whose vertical velocity is its material derivative S_t+uS_x+vS_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_height_b_plus_h_7_15",
+              "material_free_surface_7_15",
+              "smooth_single_valued_surface_7_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.31"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source symbol by is renamed byv to avoid the Lean keyword; derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "surface_kinematic_condition_7_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq15 (wtop bt ht bx hx byv hy u v : ℝ) : Prop :=\n  wtop = bt + ht + u * (bx + hx) + v * (byv + hy)",
+        "declarationCode": "theorem surface_kinematic_condition_7_15 (wtop bt ht bx hx byv hy u v : ℝ) :\n    gfd07_eq15 wtop bt ht bx hx byv hy u v ↔\n      wtop = bt + ht + u * (bx + hx) + v * (byv + hy) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wtop",
+          "bt",
+          "ht",
+          "bx",
+          "hx",
+          "byv",
+          "hy",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "surface_kinematic_condition_7_15",
+            "description": "Surface kinematic boundary condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.15"
+    },
+    {
+      "title": "Eta material-derivative expression",
+      "summary": "Equation (7.15) expresses w at z=b+h in terms of derivatives of b+h; substituting b+h=eta+H and using constant H cancels all H derivatives and yields the target eta-derivative expression.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "eta_definition_eq020",
+          "statement": "\\eta = b + h - H, so b + h = \\eta + H.",
+          "explanation": "Converts the derivatives of the free-surface height b+h in (7.15) into derivatives of eta.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.15"
+          ]
+        },
+        {
+          "key": "constant_reference_H_eq020",
+          "statement": "H is a time- and space-independent reference depth.",
+          "explanation": "Needed so that partial derivatives of H vanish and derivatives of b+h equal the corresponding derivatives of eta.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (7.15) expresses w at z=b+h in terms of derivatives of b+h; substituting b+h=eta+H and using constant H cancels all H derivatives and yields the target eta-derivative expression.",
+        "steps": [
+          {
+            "previousExpression": "w(z=b+h) = \\frac{\\partial}{\\partial t}(b+h) + u\\frac{\\partial}{\\partial x}(b+h) + v\\frac{\\partial}{\\partial y}(b+h)",
+            "resultExpression": "w(z=b+h) = \\frac{\\partial}{\\partial t}(\\eta+H) + u\\frac{\\partial}{\\partial x}(\\eta+H) + v\\frac{\\partial}{\\partial y}(\\eta+H)",
+            "operation": "substitute b+h = \\eta+H from \\eta=b+h-H",
+            "explanation": "Rewrites each occurrence of b+h in (7.15) in terms of the surface elevation eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eta_definition_eq020"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w(z=b+h) = \\frac{\\partial}{\\partial t}(\\eta+H) + u\\frac{\\partial}{\\partial x}(\\eta+H) + v\\frac{\\partial}{\\partial y}(\\eta+H)",
+            "resultExpression": "= \\frac{\\partial \\eta}{\\partial t} + u \\frac{\\partial \\eta}{\\partial x} + v \\frac{\\partial \\eta}{\\partial y}",
+            "operation": "differentiate eta+H and drop derivatives of the constant H",
+            "explanation": "Since H is constant, its time and horizontal derivatives are zero, leaving derivatives of eta alone.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_reference_H_eq020"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The excerpt does not explicitly state that H is constant; this is recorded as an implicit reference-depth assumption.",
+          "This is the right-hand-side continuation fragment of 7.15, encoded as a named expression equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "eta_material_derivative_020",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq020 (expr et ex ey u v : ℝ) : Prop :=\n  expr = et + u * ex + v * ey",
+        "declarationCode": "theorem eta_material_derivative_020 (expr et ex ey u v : ℝ) :\n    gfd07_eq020 expr et ex ey u v ↔ expr = et + u * ex + v * ey :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "expr",
+          "et",
+          "ex",
+          "ey",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "eta_material_derivative_020",
+            "description": "Eta material-derivative expression"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq020"
+    },
+    {
+      "title": "Bottom kinematic boundary condition",
+      "summary": "The target equation is the bottom-level form of (4.28), written explicitly as the value of w at z = b.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.16",
+        "4.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target equation is the bottom-level form of (4.28), written explicitly as the value of w at z = b.",
+        "steps": [
+          {
+            "previousExpression": "w = u \\frac{\\partial b}{\\partial x} + v \\frac{\\partial b}{\\partial y} \\quad \\text{at the bottom.}",
+            "resultExpression": "w(z = b) = u \\frac{\\partial b}{\\partial x} + v \\frac{\\partial b}{\\partial y}.",
+            "operation": "evaluate the bottom boundary relation at the bottom surface z=b",
+            "explanation": "Equation (4.28) gives the vertical velocity at the bottom, and the bottom is located at z=b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source symbol by is renamed byv; derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "bottom_kinematic_condition_7_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq16 (wbot u bx v byv : ℝ) : Prop :=\n  wbot = u * bx + v * byv",
+        "declarationCode": "theorem bottom_kinematic_condition_7_16 (wbot u bx v byv : ℝ) :\n    gfd07_eq16 wbot u bx v byv ↔ wbot = u * bx + v * byv :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wbot",
+          "u",
+          "bx",
+          "v",
+          "byv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "bottom_kinematic_condition_7_16",
+            "description": "Bottom kinematic boundary condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.16"
+    },
+    {
+      "title": "Free-surface continuity equation",
+      "summary": "Evaluating the integral and boundary jump in (7.14), substituting the kinematic boundary values (7.15) and (7.16), cancelling the bottom-gradient terms, applying the product rule, and using eta=b+h-H with constant H gives (7.17).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.17",
+        "7.14",
+        "7.15",
+        "7.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "eta_definition_7_17",
+          "statement": "\\eta = b + h - H",
+          "explanation": "Defines the surface elevation so that b+h = eta+H in the time derivative.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.17",
+          "equations": [
+            "7.14",
+            "7.15",
+            "7.16"
+          ]
+        },
+        {
+          "key": "H_time_independent_7_17",
+          "statement": "\\frac{\\partial H}{\\partial t} = 0",
+          "explanation": "H is the constant reference level; therefore the time derivative of b+h equals the time derivative of eta.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.17",
+          "equations": [
+            "7.14",
+            "7.15",
+            "7.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating the integral and boundary jump in (7.14), substituting the kinematic boundary values (7.15) and (7.16), cancelling the bottom-gradient terms, applying the product rule, and using eta=b+h-H with constant H gives (7.17).",
+        "steps": [
+          {
+            "previousExpression": "\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)\\int_{b}^{b+h} dz + [w]_{b}^{b+h}=0",
+            "resultExpression": "h\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)+w(z=b+h)-w(z=b)=0",
+            "operation": "Evaluate the vertical integral and the boundary bracket.",
+            "explanation": "\\int_b^{b+h} dz=(b+h)-b=h and [w]_b^{b+h}=w(b+h)-w(b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.14",
+              "7.15",
+              "7.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)+w(z=b+h)-w(z=b)=0",
+            "resultExpression": "h\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)+\\frac{\\partial}{\\partial t}(b+h)+u\\frac{\\partial}{\\partial x}(b+h)+v\\frac{\\partial}{\\partial y}(b+h)-u\\frac{\\partial b}{\\partial x}-v\\frac{\\partial b}{\\partial y}=0",
+            "operation": "Substitute the upper and lower boundary values of w.",
+            "explanation": "Use (7.15) for w(z=b+h) and (7.16) for w(z=b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.14",
+              "7.15",
+              "7.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)+\\frac{\\partial}{\\partial t}(b+h)+u\\frac{\\partial}{\\partial x}(b+h)+v\\frac{\\partial}{\\partial y}(b+h)-u\\frac{\\partial b}{\\partial x}-v\\frac{\\partial b}{\\partial y}=0",
+            "resultExpression": "\\frac{\\partial}{\\partial t}(b+h)+h\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)+u\\frac{\\partial h}{\\partial x}+v\\frac{\\partial h}{\\partial y}=0",
+            "operation": "Cancel the identical bottom-gradient terms and expand the derivatives of b+h.",
+            "explanation": "The contributions u b_x and v b_y from the surface boundary value cancel the prescribed bottom vertical velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.14",
+              "7.15",
+              "7.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}(b+h)+h\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}\\right)+u\\frac{\\partial h}{\\partial x}+v\\frac{\\partial h}{\\partial y}=0",
+            "resultExpression": "\\frac{\\partial}{\\partial t}(b+h)+\\frac{\\partial}{\\partial x}(hu)+\\frac{\\partial}{\\partial y}(hv)=0",
+            "operation": "Apply the product rule to combine thickness divergence and thickness advection.",
+            "explanation": "h u_x+u h_x=∂_x(hu) and h v_y+v h_y=∂_y(hv).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.14",
+              "7.15",
+              "7.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}(b+h)+\\frac{\\partial}{\\partial x}(hu)+\\frac{\\partial}{\\partial y}(hv)=0",
+            "resultExpression": "\\frac{\\partial\\eta}{\\partial t}+\\frac{\\partial}{\\partial x}(hu)+\\frac{\\partial}{\\partial y}(hv)=0",
+            "operation": "Replace b+h by eta+H and differentiate in time.",
+            "explanation": "Since eta=b+h-H and H has zero time derivative, ∂_t(b+h)=∂_t eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eta_definition_7_17",
+              "H_time_independent_7_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.14",
+              "7.15",
+              "7.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "free_surface_continuity_7_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq17 (et hux hvy : ℝ) : Prop :=\n  et + hux + hvy = 0",
+        "declarationCode": "theorem free_surface_continuity_7_17 (et hux hvy : ℝ) :\n    gfd07_eq17 et hux hvy ↔ et + hux + hvy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "et",
+          "hux",
+          "hvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "free_surface_continuity_7_17",
+            "description": "Free-surface continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.17"
+    },
+    {
+      "title": "Surface pressure relation",
+      "summary": "Hydrostatic balance for a homogeneous layer makes the dynamic pressure independent of depth, so its value at the reference level, rho0 g eta from (4.33) with uniform atmospheric pressure removed, holds throughout the layer and gives (7.18).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.18",
+        "7.4",
+        "4.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "homogeneous_fluid_7_18",
+          "statement": "The fluid has constant reference density rho0 and the reduced field is homogeneous.",
+          "explanation": "Permits the constant-density hydrostatic balance and removes any depth-dependent density contribution.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.18",
+          "equations": [
+            "7.4",
+            "4.33"
+          ]
+        },
+        {
+          "key": "uniform_pressure_above_surface_7_18",
+          "statement": "The pressure above the free surface has no spatial or temporal variation over the region considered.",
+          "explanation": "Allows the surface/reference pressure anomaly to be identified with the dynamic pressure rho0 g eta, without additional atmospheric pressure variations.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.18",
+          "equations": [
+            "7.4",
+            "4.33"
+          ]
+        },
+        {
+          "key": "dynamic_pressure_excludes_atmospheric_reference_7_18",
+          "statement": "The variable p denotes dynamic pressure relative to the uniform atmospheric reference pressure.",
+          "explanation": "The additive atmospheric pressure appearing in (4.33) is omitted in the dynamic-pressure expression.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.18",
+          "equations": [
+            "7.4",
+            "4.33"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Hydrostatic balance for a homogeneous layer makes the dynamic pressure independent of depth, so its value at the reference level, rho0 g eta from (4.33) with uniform atmospheric pressure removed, holds throughout the layer and gives (7.18).",
+        "steps": [
+          {
+            "previousExpression": "0 = - (1 / rho0) partial p / partial z",
+            "resultExpression": "partial p / partial z = 0",
+            "operation": "Multiply by -rho0",
+            "explanation": "Equation (7.4) states zero vertical pressure gradient in the reduced homogeneous system.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_fluid_7_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.4",
+              "4.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "partial p / partial z = 0",
+            "resultExpression": "p(x,y,z,t) = p(x,y,0,t)",
+            "operation": "Integrate vertically between z = 0 and arbitrary z",
+            "explanation": "A vanishing vertical derivative makes p independent of depth, matching the displayed statement.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_fluid_7_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.4",
+              "4.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p_sea(z = 0) = p_atm_at_sea_level + rho0 g eta",
+            "resultExpression": "p_dynamic(x,y,0,t) = rho0 g eta(x,y,t)",
+            "operation": "Subtract the uniform atmospheric reference",
+            "explanation": "Equation (4.33) supplies the variable pressure at the reference level; with uniform external pressure its dynamic part is rho0 g eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_pressure_above_surface_7_18",
+              "dynamic_pressure_excludes_atmospheric_reference_7_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.4",
+              "4.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p(x,y,z,t) = p(x,y,0,t) and p(x,y,0,t) = rho0 g eta(x,y,t)",
+            "resultExpression": "p = rho0 g eta",
+            "operation": "Substitute the reference-level value into the vertically constant pressure field",
+            "explanation": "The depth-independent dynamic pressure equals its reference-level value, yielding equation (7.18).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_fluid_7_18",
+              "uniform_pressure_above_surface_7_18",
+              "dynamic_pressure_excludes_atmospheric_reference_7_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.4",
+              "4.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "surface_pressure_7_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq18 (p rho0 g eta : ℝ) : Prop := p = rho0 * g * eta",
+        "declarationCode": "theorem surface_pressure_7_18 (p rho0 g eta : ℝ) :\n    gfd07_eq18 p rho0 g eta ↔ p = rho0 * g * eta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "rho0",
+          "g",
+          "eta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "surface_pressure_7_18",
+            "description": "Surface pressure relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.18"
+    },
+    {
+      "title": "Shallow-water u-momentum equation",
+      "summary": "Substituting the surface-pressure relation p = rho_0 g eta into the pressure-gradient term of 7.13a and differentiating with rho_0 and g horizontally constant gives 7.19a.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.19a",
+        "7.13a",
+        "7.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "horizontally_constant_rho0_and_g_7_19a",
+          "statement": "The reference density rho_0 and gravitational acceleration g are independent of horizontal position, so partial rho_0/partial x = 0 and partial g/partial x = 0.",
+          "explanation": "This allows differentiation of p = rho_0 g eta with respect to x to give partial p/partial x = rho_0 g partial eta/partial x.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.19a",
+          "equations": [
+            "7.13a",
+            "7.18"
+          ]
+        },
+        {
+          "key": "reference_density_nonzero_7_19a",
+          "statement": "rho_0 != 0.",
+          "explanation": "Required to cancel the factor rho_0 when replacing -(1/rho_0) partial p/partial x by -g partial eta/partial x.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.19a",
+          "equations": [
+            "7.13a",
+            "7.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the surface-pressure relation p = rho_0 g eta into the pressure-gradient term of 7.13a and differentiating with rho_0 and g horizontally constant gives 7.19a.",
+        "steps": [
+          {
+            "previousExpression": "7.13a: \\frac{\\partial u}{\\partial t} + u \\frac{\\partial u}{\\partial x} + v \\frac{\\partial u}{\\partial y} - f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} + u \\frac{\\partial u}{\\partial x} + v \\frac{\\partial u}{\\partial y} - f v = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial x}",
+            "operation": "Take equation (7.13a) as the x-momentum equation to be transformed.",
+            "explanation": "The left-hand side already matches the target; only the pressure-gradient term must be expressed using eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p = \\rho_0 g \\eta",
+            "resultExpression": "\\frac{\\partial p}{\\partial x} = \\rho_0 g \\frac{\\partial \\eta}{\\partial x}",
+            "operation": "Differentiate equation (7.18) with respect to x, treating rho_0 and g as horizontally constant.",
+            "explanation": "This replaces the horizontal pressure gradient by the surface-elevation gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontally_constant_rho0_and_g_7_19a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} + u \\frac{\\partial u}{\\partial x} + v \\frac{\\partial u}{\\partial y} - f v = - \\frac{1}{\\rho_0} \\left(\\rho_0 g \\frac{\\partial \\eta}{\\partial x}\\right)",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} + u \\frac{\\partial u}{\\partial x} + v \\frac{\\partial u}{\\partial y} - f v = - g \\frac{\\partial \\eta}{\\partial x}",
+            "operation": "Substitute the differentiated pressure relation into (7.13a) and cancel rho_0.",
+            "explanation": "Cancellation uses rho_0 != 0 and yields equation (7.19a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_nonzero_7_19a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The horizontal constancy of rho_0 and g and the nonzero value of rho_0 are standard but are not stated explicitly in the quoted passage.",
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shallow_water_u_7_19a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq19a (ut ux uy etax u v f g : ℝ) : Prop :=\n  ut + u * ux + v * uy - f * v = -g * etax",
+        "declarationCode": "theorem shallow_water_u_7_19a (ut ux uy etax u v f g : ℝ) :\n    gfd07_eq19a ut ux uy etax u v f g ↔\n      ut + u * ux + v * uy - f * v = -g * etax :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "ux",
+          "uy",
+          "etax",
+          "u",
+          "v",
+          "f",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shallow_water_u_7_19a",
+            "description": "Shallow-water u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.19a"
+    },
+    {
+      "title": "Shallow-water v-momentum equation",
+      "summary": "Substituting p = rho_0 g eta from (7.18) into the y-momentum equation (7.13b) and differentiating with rho_0 and g constant gives (7.19b).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.19b",
+        "7.13b",
+        "7.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rho0_nonzero_7_19b",
+          "statement": "rho_0 != 0",
+          "explanation": "Allows cancellation of the factor 1/rho_0 after substituting p.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.19b",
+          "equations": [
+            "7.13b",
+            "7.18"
+          ]
+        },
+        {
+          "key": "rho0_independent_of_y_7_19b",
+          "statement": "∂rho_0/∂y = 0",
+          "explanation": "The reference density is constant, so it can be moved through the y derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.19b",
+          "equations": [
+            "7.13b",
+            "7.18"
+          ]
+        },
+        {
+          "key": "g_independent_of_y_7_19b",
+          "statement": "∂g/∂y = 0",
+          "explanation": "The gravitational acceleration is treated as spatially constant in the horizontal derivative.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.19b",
+          "equations": [
+            "7.13b",
+            "7.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting p = rho_0 g eta from (7.18) into the y-momentum equation (7.13b) and differentiating with rho_0 and g constant gives (7.19b).",
+        "steps": [
+          {
+            "previousExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -(1/rho_0) ∂p/∂y",
+            "resultExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -(1/rho_0) ∂(rho_0 g eta)/∂y",
+            "operation": "substitute p = rho_0 g eta into the right-hand side of (7.13b)",
+            "explanation": "Equation (7.18) supplies the pressure as a function of eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -(1/rho_0) ∂(rho_0 g eta)/∂y",
+            "resultExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -g ∂eta/∂y",
+            "operation": "apply ∂/∂y, factor out constant rho_0 g, and cancel rho_0",
+            "explanation": "Since rho_0 and g are independent of y and rho_0 is nonzero, the right-hand side reduces to -g ∂eta/∂y, which is the right-hand side of (7.19b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho0_nonzero_7_19b",
+              "rho0_independent_of_y_7_19b",
+              "g_independent_of_y_7_19b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shallow_water_v_7_19b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq19b (vt vx vy etay u v f g : ℝ) : Prop :=\n  vt + u * vx + v * vy + f * u = -g * etay",
+        "declarationCode": "theorem shallow_water_v_7_19b (vt vx vy etay u v f g : ℝ) :\n    gfd07_eq19b vt vx vy etay u v f g ↔\n      vt + u * vx + v * vy + f * u = -g * etay :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "vx",
+          "vy",
+          "etay",
+          "u",
+          "v",
+          "f",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shallow_water_v_7_19b",
+            "description": "Shallow-water v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.19b"
+    },
+    {
+      "title": "Shallow-water continuity equation",
+      "summary": "Equation (7.19c) follows directly by restating equation (7.17) unchanged as the continuity component of the (7.19) system.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.19c",
+        "7.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation (7.19c) follows directly by restating equation (7.17) unchanged as the continuity component of the (7.19) system.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\eta}{\\partial t} + \\frac{\\partial}{\\partial x}(h u) + \\frac{\\partial}{\\partial y}(h v) = 0 \\quad (7.17)",
+            "resultExpression": "\\frac{\\partial \\eta}{\\partial t} + \\frac{\\partial}{\\partial x}(h u) + \\frac{\\partial}{\\partial y}(h v) = 0 \\quad (7.19c)",
+            "operation": "Restate equation (7.17) unchanged as the third equation of the system (7.19).",
+            "explanation": "The surrounding text identifies (7.13) and (7.17) as the components of the 3-by-3 system, and the displayed (7.19c) is identical to (7.17).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "free_surface_continuity_7_19c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq19c (et hux hvy : ℝ) : Prop :=\n  et + hux + hvy = 0",
+        "declarationCode": "theorem free_surface_continuity_7_19c (et hux hvy : ℝ) :\n    gfd07_eq19c et hux hvy ↔ et + hux + hvy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "et",
+          "hux",
+          "hvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "free_surface_continuity_7_19c",
+            "description": "Shallow-water continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.19c"
+    },
+    {
+      "title": "Reduced shallow-water u-momentum equation",
+      "summary": "Starting from the x-momentum equation 7.19a and using η = b + h with a flat bottom (∂b/∂x = 0) gives ∂η/∂x = ∂h/∂x, producing equation 7.20a.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.20a",
+        "7.19a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "flat_bottom_7_20a",
+          "statement": "b is independent of x and y, so in particular ∂b/∂x = 0.",
+          "explanation": "A flat bottom removes the horizontal derivative of b, so the x-gradient of the free-surface elevation equals the x-gradient of the layer thickness.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20a",
+          "equations": [
+            "7.19a"
+          ]
+        },
+        {
+          "key": "surface_depth_definition_7_20a",
+          "statement": "η = b + h, or equivalently h = η − b, where h is the layer thickness above the bottom b.",
+          "explanation": "This identifies the free-surface elevation η and the depth h appearing in the shallow-water formulation.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20a",
+          "equations": [
+            "7.19a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the x-momentum equation 7.19a and using η = b + h with a flat bottom (∂b/∂x = 0) gives ∂η/∂x = ∂h/∂x, producing equation 7.20a.",
+        "steps": [
+          {
+            "previousExpression": "∂u/∂t + u ∂u/∂x + v ∂u/∂y − f v = −g ∂η/∂x",
+            "resultExpression": "∂u/∂t + u ∂u/∂x + v ∂u/∂y − f v = −g ∂η/∂x",
+            "operation": "Start from equation 7.19a",
+            "explanation": "Equation 7.19a already contains the unchanged advective and Coriolis terms of 7.20a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "η = b + h, with ∂b/∂x = 0",
+            "resultExpression": "∂η/∂x = ∂h/∂x",
+            "operation": "Differentiate η = b + h in x",
+            "explanation": "The flat-bottom condition makes the x-derivative of b vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_depth_definition_7_20a",
+              "flat_bottom_7_20a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂u/∂t + u ∂u/∂x + v ∂u/∂y − f v = −g ∂η/∂x",
+            "resultExpression": "∂u/∂t + u ∂u/∂x + v ∂u/∂y − f v = −g ∂h/∂x",
+            "operation": "Substitute ∂η/∂x = ∂h/∂x",
+            "explanation": "This yields the target x-momentum equation under a flat bottom.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_depth_definition_7_20a",
+              "flat_bottom_7_20a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shallow_water_u_7_20a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq20a (ut ux uy hx u v f g : ℝ) : Prop :=\n  ut + u * ux + v * uy - f * v = -g * hx",
+        "declarationCode": "theorem shallow_water_u_7_20a (ut ux uy hx u v f g : ℝ) :\n    gfd07_eq20a ut ux uy hx u v f g ↔\n      ut + u * ux + v * uy - f * v = -g * hx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "ux",
+          "uy",
+          "hx",
+          "u",
+          "v",
+          "f",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shallow_water_u_7_20a",
+            "description": "Reduced shallow-water u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.20a"
+    },
+    {
+      "title": "Reduced shallow-water v-momentum equation",
+      "summary": "Equation 7.20b follows from the y-momentum equation 7.19b by writing η = b + h and using the flat-bottom condition ∂b/∂y = 0, so that ∂η/∂y = ∂h/∂y.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.20b",
+        "7.19b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "flat_bottom_7_20b",
+          "statement": "\\partial b/\\partial x = \\partial b/\\partial y = 0 (the bottom elevation b is horizontally constant)",
+          "explanation": "A flat bottom makes the free-surface elevation gradient equal the layer-depth gradient in both horizontal directions.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20b",
+          "equations": [
+            "7.19b"
+          ]
+        },
+        {
+          "key": "free_surface_depth_relation_7_20b",
+          "statement": "\\eta = b + h, equivalently h = \\eta - b",
+          "explanation": "Relates the free-surface elevation η appearing in 7.19b to the layer thickness h used in 7.20b.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20b",
+          "equations": [
+            "7.19b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 7.20b follows from the y-momentum equation 7.19b by writing η = b + h and using the flat-bottom condition ∂b/∂y = 0, so that ∂η/∂y = ∂h/∂y.",
+        "steps": [
+          {
+            "previousExpression": "\\eta = b + h",
+            "resultExpression": "\\frac{\\partial \\eta}{\\partial y} = \\frac{\\partial h}{\\partial y} + \\frac{\\partial b}{\\partial y} = \\frac{\\partial h}{\\partial y}",
+            "operation": "differentiate the depth relation with respect to y and set the flat-bottom slope ∂b/∂y to zero",
+            "explanation": "Eliminates the bottom-elevation contribution to the y pressure gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "free_surface_depth_relation_7_20b",
+              "flat_bottom_7_20b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {\\partial v}{\\partial t} + u \\frac {\\partial v}{\\partial x} + v \\frac {\\partial v}{\\partial y} + f u = - g \\frac {\\partial \\eta}{\\partial y}",
+            "resultExpression": "\\frac {\\partial v}{\\partial t} + u \\frac {\\partial v}{\\partial x} + v \\frac {\\partial v}{\\partial y} + f u = - g \\frac {\\partial h}{\\partial y}",
+            "operation": "substitute ∂η/∂y = ∂h/∂y into 7.19b",
+            "explanation": "Yields the stated flat-bottom y-momentum equation 7.20b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "free_surface_depth_relation_7_20b",
+              "flat_bottom_7_20b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target excerpt states the flat-bottom reduction but does not explicitly restate the definition η = b + h; this relation is inferred from the shallow-water layer geometry.",
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shallow_water_v_7_20b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq20b (vt vx vy hy u v f g : ℝ) : Prop :=\n  vt + u * vx + v * vy + f * u = -g * hy",
+        "declarationCode": "theorem shallow_water_v_7_20b (vt vx vy hy u v f g : ℝ) :\n    gfd07_eq20b vt vx vy hy u v f g ↔\n      vt + u * vx + v * vy + f * u = -g * hy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "vx",
+          "vy",
+          "hy",
+          "u",
+          "v",
+          "f",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shallow_water_v_7_20b",
+            "description": "Reduced shallow-water v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.20b"
+    },
+    {
+      "title": "Depth continuity equation",
+      "summary": "Starting from the continuity equation 7.19c and using h = η - b with an immobile, flat bottom gives ∂η/∂t = ∂h/∂t, yielding equation 7.20c.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.20c",
+        "7.19c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "layer_thickness_definition_7_20c",
+          "statement": "h = η - b, where b is bottom elevation and η is free-surface elevation.",
+          "explanation": "Converts the time derivative of η in 7.19c into the time derivative of layer thickness h.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20c",
+          "equations": [
+            "7.19c"
+          ]
+        },
+        {
+          "key": "stationary_bottom_7_20c",
+          "statement": "∂b/∂t = 0.",
+          "explanation": "Removes the bottom-elevation time derivative when differentiating h = η - b.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20c",
+          "equations": [
+            "7.19c"
+          ]
+        },
+        {
+          "key": "flat_bottom_7_20c",
+          "statement": "∂b/∂x = ∂b/∂y = 0.",
+          "explanation": "The textbook explicitly invokes a flat bottom for the reduction from the η-form to the h-form system. For continuity it makes the additive bottom elevation spatially constant; the companion momentum equations also replace ∇η by ∇h.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.20c",
+          "equations": [
+            "7.19c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the continuity equation 7.19c and using h = η - b with an immobile, flat bottom gives ∂η/∂t = ∂h/∂t, yielding equation 7.20c.",
+        "steps": [
+          {
+            "previousExpression": "∂η/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0",
+            "resultExpression": "∂η/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0",
+            "operation": "take the supplied continuity equation 7.19c as the starting equation",
+            "explanation": "Equation 7.19c already has the depth-integrated flux terms h u and h v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "η = h + b",
+            "resultExpression": "∂η/∂t = ∂h/∂t + ∂b/∂t",
+            "operation": "differentiate the layer-thickness relation with respect to time",
+            "explanation": "This connects the time derivative appearing in 7.19c to the time derivative of h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "layer_thickness_definition_7_20c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t = ∂h/∂t + ∂b/∂t",
+            "resultExpression": "∂η/∂t = ∂h/∂t",
+            "operation": "set ∂b/∂t to zero for an immobile bottom",
+            "explanation": "The bottom elevation does not change with time; flatness makes its horizontal part a constant, so η and h differ only by a constant offset.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stationary_bottom_7_20c",
+              "flat_bottom_7_20c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0",
+            "resultExpression": "∂h/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0",
+            "operation": "substitute ∂η/∂t = ∂h/∂t into equation 7.19c",
+            "explanation": "This is exactly equation 7.20c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "layer_thickness_definition_7_20c",
+              "stationary_bottom_7_20c",
+              "flat_bottom_7_20c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.19c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "depth_continuity_7_20c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq20c (ht hux hvy : ℝ) : Prop :=\n  ht + hux + hvy = 0",
+        "declarationCode": "theorem depth_continuity_7_20c (ht hux hvy : ℝ) :\n    gfd07_eq20c ht hux hvy ↔ ht + hux + hvy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ht",
+          "hux",
+          "hvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "depth_continuity_7_20c",
+            "description": "Depth continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.20c"
+    },
+    {
+      "title": "Vorticity equation",
+      "summary": "Taking the x-derivative of (7.13b) minus the y-derivative of (7.13a), cancelling the pressure derivatives, and regrouping with ζ = v_x - u_y and D = u_x + v_y gives d(f+ζ)/dt + D(f+ζ)=0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.21",
+        "7.13a",
+        "7.13b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "horizontal_material_derivative_definition_7_21",
+          "statement": "\\frac{d}{dt} = \\frac{\\partial}{\\partial t} + u\\frac{\\partial}{\\partial x} + v\\frac{\\partial}{\\partial y}",
+          "explanation": "This horizontal material derivative is used to combine the time derivative and horizontal advection of absolute vorticity.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.21",
+          "equations": [
+            "7.13a",
+            "7.13b"
+          ]
+        },
+        {
+          "key": "variable_coriolis_position_7_21",
+          "statement": "The Coriolis parameter may vary with horizontal position, f=f(x,y).",
+          "explanation": "Spatial derivatives f_x and f_y then occur when differentiating the Coriolis terms.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.21",
+          "equations": [
+            "7.13a",
+            "7.13b"
+          ]
+        },
+        {
+          "key": "coriolis_no_explicit_time_7_21",
+          "statement": "\\frac{\\partial f}{\\partial t}=0.",
+          "explanation": "The textbook describes f as varying with position, not explicitly with time; this permits combining the ζ and f derivatives under the material derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.21",
+          "equations": [
+            "7.13a",
+            "7.13b"
+          ]
+        },
+        {
+          "key": "fields_are_sufficiently_smooth_7_21",
+          "statement": "u, v, f, and p are sufficiently smooth that mixed spatial and time derivatives commute, in particular p_{xy}=p_{yx} and u_{ty}=u_{yt}.",
+          "explanation": "Mixed-partial equality cancels the pressure-gradient terms, and derivative commutation lets the vorticity terms be regrouped.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.21",
+          "equations": [
+            "7.13a",
+            "7.13b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the x-derivative of (7.13b) minus the y-derivative of (7.13a), cancelling the pressure derivatives, and regrouping with ζ = v_x - u_y and D = u_x + v_y gives d(f+ζ)/dt + D(f+ζ)=0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}(7.13b)-\\frac{\\partial}{\\partial y}(7.13a)",
+            "resultExpression": "(v_{xt}-u_{yt}) + u(v_{xx}-u_{xy}) + v(v_{xy}-u_{yy}) + u_x(v_x-u_y) + v_y(v_x-u_y) + u f_x + v f_y + f(u_x+v_y) = -\\frac{1}{\\rho_0}(p_{yx}-p_{xy})",
+            "operation": "Differentiate (7.13b) with respect to x, differentiate (7.13a) with respect to y, and subtract.",
+            "explanation": "This is exactly the operation specified in the text; it generates the relative-vorticity, divergence, and variable-f terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fields_are_sufficiently_smooth_7_21",
+              "variable_coriolis_position_7_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0}(p_{yx}-p_{xy})",
+            "resultExpression": "0",
+            "operation": "Use equality of mixed partial derivatives, p_{yx}=p_{xy}.",
+            "explanation": "The pressure-gradient terms cancel in the two-dimensional curl operation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fields_are_sufficiently_smooth_7_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(v_{xt}-u_{yt}) + u(v_{xx}-u_{xy}) + v(v_{xy}-u_{yy}) + u_x(v_x-u_y) + v_y(v_x-u_y) + u f_x + v f_y + f(u_x+v_y)=0",
+            "resultExpression": "\\zeta_t + u\\zeta_x + v\\zeta_y + u f_x + v f_y + D\\zeta + fD = 0",
+            "operation": "Substitute \\zeta = v_x-u_y and D = u_x+v_y and collect terms.",
+            "explanation": "The derivative terms become the horizontal advection of relative vorticity, while the velocity-gradient terms factor through D.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fields_are_sufficiently_smooth_7_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\zeta_t + u\\zeta_x + v\\zeta_y + u f_x + v f_y + D\\zeta + fD = 0",
+            "resultExpression": "\\frac{d}{dt}(f+\\zeta) + D(f+\\zeta)=0",
+            "operation": "Use ∂f/∂t=0 and the horizontal material derivative, then factor Dζ+fD as D(f+ζ).",
+            "explanation": "Since d(f+ζ)/dt = ζ_t+uζ_x+vζ_y+u f_x+v f_y when f_t=0, the equation takes the absolute-vorticity form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_no_explicit_time_7_21",
+              "horizontal_material_derivative_definition_7_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d}{dt}(f+\\zeta) + D(f+\\zeta)=0",
+            "resultExpression": "\\frac {d}{d t} \\left(f + \\frac {\\partial v}{\\partial x} - \\frac {\\partial u}{\\partial y}\\right) + \\left(\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y}\\right) \\left(f + \\frac {\\partial v}{\\partial x} - \\frac {\\partial u}{\\partial y}\\right) = 0",
+            "operation": "Substitute the definitions \\zeta=v_x-u_y and D=u_x+v_y.",
+            "explanation": "This restores the displayed form of (7.21).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The total time derivative is a scalar placeholder dvort."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vorticity_equation_7_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq21 (dvort ux vy f dvx duy : ℝ) : Prop :=\n  dvort + (ux + vy) * (f + dvx - duy) = 0",
+        "declarationCode": "theorem vorticity_equation_7_21 (dvort ux vy f dvx duy : ℝ) :\n    gfd07_eq21 dvort ux vy f dvx duy ↔\n      dvort + (ux + vy) * (f + dvx - duy) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvort",
+          "ux",
+          "vy",
+          "f",
+          "dvx",
+          "duy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vorticity_equation_7_21",
+            "description": "Vorticity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.21"
+    },
+    {
+      "title": "Relative vorticity definition",
+      "summary": "Equation 7.22 is a definitional grouping obtained by substituting the textbook's definition of relative vorticity into f + \\partial v/\\partial x - \\partial u/\\partial y.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "relative_vorticity_definition_7_22",
+          "statement": "\\zeta := \\frac{\\partial v}{\\partial x} - \\frac{\\partial u}{\\partial y}",
+          "explanation": "The text explicitly defines relative vorticity as the horizontal derivative grouping used in the target.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.22",
+          "equations": []
+        },
+        {
+          "key": "ambient_vorticity_identification_7_22",
+          "statement": "f denotes the ambient vorticity in this grouping",
+          "explanation": "The text identifies f as the ambient vorticity with which relative vorticity is paired.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.22",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 7.22 is a definitional grouping obtained by substituting the textbook's definition of relative vorticity into f + \\partial v/\\partial x - \\partial u/\\partial y.",
+        "steps": [
+          {
+            "previousExpression": "f + \\frac{\\partial v}{\\partial x} - \\frac{\\partial u}{\\partial y}",
+            "resultExpression": "f + \\zeta",
+            "operation": "substitute \\zeta = \\partial v/\\partial x - \\partial u/\\partial y",
+            "explanation": "Replacing the relative-vorticity derivative grouping by its defined symbol gives the right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "relative_vorticity_definition_7_22",
+              "ambient_vorticity_identification_7_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The partial derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "relative_vorticity_7_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq22 (f dvx duy zeta : ℝ) : Prop :=\n  f + dvx - duy = f + zeta",
+        "declarationCode": "theorem relative_vorticity_7_22 (f dvx duy zeta : ℝ) :\n    gfd07_eq22 f dvx duy zeta ↔ f + dvx - duy = f + zeta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "dvx",
+          "duy",
+          "zeta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "relative_vorticity_7_22",
+            "description": "Relative vorticity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.22"
+    },
+    {
+      "title": "Material derivative definition",
+      "summary": "The textbook explicitly defines the two-dimensional material time derivative; therefore the target is a direct definitional premise rather than a result derived from earlier numbered equations.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "definition_of_material_time_derivative_2d_eq031",
+          "statement": "\\frac{d}{dt} := \\frac{\\partial}{\\partial t} + u\\frac{\\partial}{\\partial x} + v\\frac{\\partial}{\\partial y}",
+          "explanation": "The target expression is directly introduced by the textbook as the definition of the two-dimensional material time derivative in this reduced model; no earlier numbered equation is cited or used in the supplied context.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The textbook explicitly defines the two-dimensional material time derivative; therefore the target is a direct definitional premise rather than a result derived from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d}{dt}",
+            "resultExpression": "\\frac{\\partial}{\\partial t} + u\\frac{\\partial}{\\partial x} + v\\frac{\\partial}{\\partial y}",
+            "operation": "introduce the operator by definition",
+            "explanation": "The source presents this equality as the definition used in the chapter rather than deriving it from a prior numbered equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "definition_of_material_time_derivative_2d_eq031"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The material-derivative operator is encoded by scalar placeholder values."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "material_derivative_031",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq031 (D dt u dx v dy : ℝ) : Prop :=\n  D = dt + u * dx + v * dy",
+        "declarationCode": "theorem material_derivative_031 (D dt u dx v dy : ℝ) :\n    gfd07_eq031 D dt u dx v dy ↔ D = dt + u * dx + v * dy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "dt",
+          "u",
+          "dx",
+          "v",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "material_derivative_031",
+            "description": "Material derivative definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq031"
     }
   ]
 }
