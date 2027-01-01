@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.2 (chapter 4)
 Target equation: (unnumbered)
-Source equations used: none
+Source equations used: (4.7a), (4.7b), (4.7c)
 Formalization provenance: curated_fixture
 Theorem: density_budget_lhs_011
 Imports: Mathlib

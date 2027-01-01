@@ -23,4 +23,4 @@ theorem boundary_point_temperature_4_38
     (Ttm Tb Txb : ℝ) (hnode : Ttm = Txb) (hbc : Txb = Tb) :
     gfd04_eq38 Ttm Tb := by
   show Ttm = Tb
-  linarith
+  exact hnode.trans hbc

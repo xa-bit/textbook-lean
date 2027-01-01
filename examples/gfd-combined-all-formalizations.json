@@ -36717,29 +36717,84 @@
       "title": "Reynolds-stress augmented x,y,z diffusive-flux terms (unnumbered)",
       "summary": "Definitional Lean statement of the three flux combinations after (4.4): ν∂⟨u⟩/∂x − ⟨u′u′⟩, ν∂⟨u⟩/∂y − ⟨u′v′⟩, ν∂⟨u⟩/∂z − ⟨u′w′⟩.",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.4"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "nu_spatially_uniform_eq005",
+          "statement": "ν is independent of x, y, and z, so ν ∂²⟨u⟩/∂x² = ∂/∂x(ν ∂⟨u⟩/∂x), and similarly in y and z.",
+          "explanation": "This permits the viscous coefficient ν to be placed inside each coordinate derivative before combining it with the corresponding Reynolds-stress derivative.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.4"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the three flux combinations after (4.4): ν∂⟨u⟩/∂x − ⟨u′u′⟩, ν∂⟨u⟩/∂y − ⟨u′v′⟩, ν∂⟨u⟩/∂z − ⟨u′w′⟩.",
+        "summary": "Expanding ν∇²⟨u⟩ in equation 4.4 and, assuming spatially uniform ν, placing ν inside each coordinate derivative lets its viscous and Reynolds-stress terms be grouped direction-by-direction into the three expressions displayed as the target.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\nu \\nabla^2\\langle u\\rangle - \\frac{\\partial\\langle u'u'\\rangle}{\\partial x} - \\frac{\\partial\\langle u'v'\\rangle}{\\partial y} - \\frac{\\partial\\langle u'w'\\rangle}{\\partial z}",
+            "resultExpression": "\\nu\\frac{\\partial^2\\langle u\\rangle}{\\partial x^2} + \\nu\\frac{\\partial^2\\langle u\\rangle}{\\partial y^2} + \\nu\\frac{\\partial^2\\langle u\\rangle}{\\partial z^2} - \\frac{\\partial\\langle u'u'\\rangle}{\\partial x} - \\frac{\\partial\\langle u'v'\\rangle}{\\partial y} - \\frac{\\partial\\langle u'w'\\rangle}{\\partial z}",
+            "operation": "Expand the Laplacian into its three coordinate second derivatives",
+            "explanation": "These are the viscous and Reynolds-stress terms on the right-hand side of equation 4.4.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.4"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nu\\frac{\\partial^2\\langle u\\rangle}{\\partial x^2} + \\nu\\frac{\\partial^2\\langle u\\rangle}{\\partial y^2} + \\nu\\frac{\\partial^2\\langle u\\rangle}{\\partial z^2} - \\frac{\\partial\\langle u'u'\\rangle}{\\partial x} - \\frac{\\partial\\langle u'v'\\rangle}{\\partial y} - \\frac{\\partial\\langle u'w'\\rangle}{\\partial z}",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial x} - \\langle u'u'\\rangle\\right) + \\frac{\\partial}{\\partial y}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial y} - \\langle u'v'\\rangle\\right) + \\frac{\\partial}{\\partial z}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial z} - \\langle u'w'\\rangle\\right)",
+            "operation": "Move ν inside the corresponding derivatives and combine same-direction terms",
+            "explanation": "With spatially uniform ν, each viscous and Reynolds derivative along a coordinate can be written as one derivative of their difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nu_spatially_uniform_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial x} - \\langle u'u'\\rangle\\right) + \\frac{\\partial}{\\partial y}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial y} - \\langle u'v'\\rangle\\right) + \\frac{\\partial}{\\partial z}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial z} - \\langle u'w'\\rangle\\right)",
+            "resultExpression": "\\left(\\frac{\\partial}{\\partial x}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial x} - \\langle u'u'\\rangle\\right),\\; \\frac{\\partial}{\\partial y}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial y} - \\langle u'v'\\rangle\\right),\\; \\frac{\\partial}{\\partial z}\\!\\left(\\nu\\frac{\\partial\\langle u\\rangle}{\\partial z} - \\langle u'w'\\rangle\\right)\\right)",
+            "operation": "List the three combined directional contributions as in the source display",
+            "explanation": "The textbook presents these three grouped terms separated by commas as the combined frictional and turbulent contributions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nu_spatially_uniform_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The source does not explicitly state the spatial uniformity of ν at this location; it is inferred from the ν∇²⟨u⟩ form of equation 4.4 and the requested placement of ν inside the coordinate derivatives."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "reynolds_stress_flux_terms_005",
@@ -37816,29 +37871,147 @@
       "title": "Density-budget left-hand side (first half of the eddy-diffusivity energy equation)",
       "summary": "Definitional Lean expression for the left-hand side of the eddy-diffusivity density equation (the line ending in \"=\" before (4.8)): ∂ρ/∂t + u∂ρ/∂x + v∂ρ/∂y + w∂ρ/∂z.",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.7a",
+        "4.7b",
+        "4.7c"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "preclosure_energy_equation_advective_form_eq011",
+          "statement": "Before turbulent closure, the energy (density) equation has the advective left side partial_t rho + u partial_x rho + v partial_y rho + w partial_z rho and molecular diffusion on the right side.",
+          "explanation": "This is the equation being adapted; the supplied context refers to it but does not quote or number its full form.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a",
+            "4.7b",
+            "4.7c"
+          ]
+        },
+        {
+          "key": "replace_molecular_by_turbulent_dispersion_eq011",
+          "statement": "Molecular diffusion of heat and salt is replaced by the divergence of unresolved turbulent/sub-grid diffusive fluxes.",
+          "explanation": "This determines that the right-hand diffusive terms of the pre-closure equation are replaced by turbulent dispersion terms.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a",
+            "4.7b",
+            "4.7c"
+          ]
+        },
+        {
+          "key": "same_horizontal_A_as_momentum_eq011",
+          "statement": "The horizontal eddy diffusion coefficient for density is the same A used in the horizontal momentum equations.",
+          "explanation": "It fixes the horizontal coefficients in partial_x(A partial_x rho) and partial_y(A partial_y rho).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a",
+            "4.7b",
+            "4.7c"
+          ]
+        },
+        {
+          "key": "vertical_kappa_E_distinct_eq011",
+          "statement": "The vertical density flux uses an eddy diffusivity kappa_E that differs from the vertical momentum eddy viscosity nu_E.",
+          "explanation": "It fixes the coefficient in partial_z(kappa_E partial_z rho) and explains why nu_E from the momentum equation is not retained.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a",
+            "4.7b",
+            "4.7c"
+          ]
+        },
+        {
+          "key": "gradient_diffusion_flux_closure_eq011",
+          "statement": "The unresolved turbulent density flux is closed as F_turb = -(A partial_x rho, A partial_y rho, kappa_E partial_z rho).",
+          "explanation": "A gradient-diffusion (eddy-diffusivity) closure is needed to turn the verbal replacement into the exact divergence-form terms of Eq. 4.8.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a",
+            "4.7b",
+            "4.7c"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean expression for the left-hand side of the eddy-diffusivity density equation (the line ending in \"=\" before (4.8)): ∂ρ/∂t + u∂ρ/∂x + v∂ρ/∂y + w∂ρ/∂z.",
+        "summary": "The density equation retains its material-advection left side and replaces molecular diffusion by a gradient-diffusion turbulent closure, using the momentum-equation horizontal coefficient A and a distinct vertical diffusivity kappa_E.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "\\mathbf{F}_{\\mathrm{turb}} = -\\left(A\\partial_x\\rho,\\,A\\partial_y\\rho,\\,\\kappa_E\\partial_z\\rho\\right)",
+            "resultExpression": "-\\nabla\\cdot\\mathbf{F}_{\\mathrm{turb}} = \\partial_x\\left(A\\partial_x\\rho\\right)+\\partial_y\\left(A\\partial_y\\rho\\right)+\\partial_z\\left(\\kappa_E\\partial_z\\rho\\right)",
+            "operation": "take the convergence of the downgradient turbulent diffusive flux",
+            "explanation": "Converts the turbulent flux closure into the divergence-form right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gradient_diffusion_flux_closure_eq011",
+              "same_horizontal_A_as_momentum_eq011",
+              "vertical_kappa_E_distinct_eq011"
+            ],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.7a",
+              "4.7b",
+              "4.7c"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_t\\rho+u\\partial_x\\rho+v\\partial_y\\rho+w\\partial_z\\rho=D_{\\mathrm{mol}}(\\rho)",
+            "resultExpression": "\\frac{\\partial\\rho}{\\partial t}+u\\frac{\\partial\\rho}{\\partial x}+v\\frac{\\partial\\rho}{\\partial y}+w\\frac{\\partial\\rho}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(A\\frac{\\partial\\rho}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(A\\frac{\\partial\\rho}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa_E\\frac{\\partial\\rho}{\\partial z}\\right)",
+            "operation": "replace the molecular-diffusion right side by the turbulent flux convergence while leaving the advective left side unchanged",
+            "explanation": "This produces the energy (density) equation tagged 4.8; its left side is the raw target line ending in '='.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "preclosure_energy_equation_advective_form_eq011",
+              "replace_molecular_by_turbulent_dispersion_eq011",
+              "gradient_diffusion_flux_closure_eq011"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a",
+              "4.7b",
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The pre-closure molecular energy (density) equation is referred to but not quoted or numbered among the supplied candidate equations, so its advective left side is an implicit source-premise assumption.",
+          "The target raw line ends at '='; the right-hand side is the separate next split equation tagged 4.8.",
+          "No supplied context derives the advective form from a conservative density equation using continuity."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "density_budget_lhs_011",
@@ -38477,29 +38650,159 @@
       "title": "Aspect-ratio scale terms U/L, U/L, W/H",
       "summary": "Definitional Lean statement of the three scale ratios displayed after (4.13): U/L, U/L and W/H.",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.9"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "horizontal_velocity_scale_eq018",
+          "statement": "u and v both have characteristic scale O(U).",
+          "explanation": "This makes both horizontal derivative terms the same order U/L.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "horizontal_variation_scale_eq018",
+          "statement": "Horizontal variations in x and y have characteristic length scale O(L).",
+          "explanation": "This gives the denominator L in the horizontal derivative estimates.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "vertical_velocity_scale_eq018",
+          "statement": "The vertical velocity w has characteristic scale O(W).",
+          "explanation": "This supplies the numerator in the vertical derivative estimate.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "vertical_variation_scale_eq018",
+          "statement": "Vertical variations in z have characteristic length scale O(H).",
+          "explanation": "This supplies the denominator in the estimate ∂w/∂z ∼ W/H.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "derivative_scale_rule_eq018",
+          "statement": "For a smooth field varying on a scale S over coordinate length D, its derivative has order O(S/D).",
+          "explanation": "This converts the field and length scales into order estimates for each spatial derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.9"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the three scale ratios displayed after (4.13): U/L, U/L and W/H.",
+        "summary": "Applying characteristic horizontal and vertical field and length scales to the three derivative terms of continuity equation (4.9) gives the orders U/L, U/L, and W/H.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0",
+            "resultExpression": "\\frac{\\partial u}{\\partial x},\\quad \\frac{\\partial v}{\\partial y},\\quad \\frac{\\partial w}{\\partial z}",
+            "operation": "Identify the three terms of reduced continuity equation (4.9).",
+            "explanation": "These are the terms whose respective orders are requested.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.9"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u \\sim U,\\ v \\sim U,\\ x \\sim L,\\ y \\sim L",
+            "resultExpression": "\\frac{\\partial u}{\\partial x} \\sim \\frac{U}{L},\\quad \\frac{\\partial v}{\\partial y} \\sim \\frac{U}{L}",
+            "operation": "Scale each horizontal derivative as field scale divided by horizontal length scale.",
+            "explanation": "Both horizontal velocity components use U and both horizontal coordinates use L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scale_eq018",
+              "horizontal_variation_scale_eq018",
+              "derivative_scale_rule_eq018"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w \\sim W,\\ z \\sim H",
+            "resultExpression": "\\frac{\\partial w}{\\partial z} \\sim \\frac{W}{H}",
+            "operation": "Scale the vertical derivative as vertical velocity scale divided by vertical length scale.",
+            "explanation": "The vertical derivative compares W with the vertical depth scale H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_scale_eq018",
+              "vertical_variation_scale_eq018",
+              "derivative_scale_rule_eq018"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}\\sim\\frac{U}{L},\\quad \\frac{\\partial v}{\\partial y}\\sim\\frac{U}{L},\\quad \\frac{\\partial w}{\\partial z}\\sim\\frac{W}{H}",
+            "resultExpression": "\\frac{U}{L},\\quad \\frac{U}{L},\\quad \\frac{W}{H}",
+            "operation": "Collect the three derivative order estimates in their equation order.",
+            "explanation": "This reproduces the displayed order-of-magnitude list.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied surrounding text refers to the terms' orders but does not explicitly define the scales U, L, W, and H; those scale assumptions are inferred from the notation and marked as implicit."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "aspect_ratio_scale_terms_018",
@@ -38861,29 +39164,286 @@
       "title": "Horizontal-momentum scale terms (unnumbered)",
       "summary": "Definitional Lean statement of the ten horizontal-momentum scale terms of the x-momentum budget.",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.7a"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "differential_scale_substitution_eq021",
+          "statement": "Each spatial derivative is estimated by the reciprocal of its characteristic length scale and each time derivative by the reciprocal of the characteristic time scale.",
+          "explanation": "This produces the scale of every individual term from Eq. (4.7a).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "horizontal_velocity_scales_eq021",
+          "statement": "The horizontal velocity components satisfy |u| ~ |v| ~ U.",
+          "explanation": "Needed for the scales of u∂u/∂x, v∂u/∂y, and the Coriolis term f v.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "horizontal_length_scale_eq021",
+          "statement": "Horizontal variations in x and y are characterized by the length scale L.",
+          "explanation": "Gives ∂/∂x, ∂/∂y ~ 1/L and hence U^2/L and A U/L^2.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "vertical_velocity_and_length_scales_eq021",
+          "statement": "Vertical velocity scales as W and vertical variations as z ~ H.",
+          "explanation": "Gives w∂u/∂z ~ WU/H and ν_E ∂^2/∂z^2 ~ ν_E/H^2.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "time_scale_eq021",
+          "statement": "Temporal variations are characterized by the time scale T.",
+          "explanation": "Gives ∂u/∂t ~ U/T.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "coriolis_frequency_scale_eq021",
+          "statement": "The Coriolis parameters f and f_* are of characteristic magnitude Ω.",
+          "explanation": "Gives f_* w ~ ΩW and f v ~ ΩU.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "pressure_scale_and_reference_density_eq021",
+          "statement": "The pressure anomaly scales as P and ρ0 is a nonzero reference density.",
+          "explanation": "Gives (1/ρ0)∂p/∂x ~ P/(ρ0 L).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "coefficient_slow_variation_eq021",
+          "statement": "The eddy coefficients A and ν_E vary on no shorter scale than the corresponding L or H, so differentiating the products leaves the leading scale unchanged.",
+          "explanation": "Gives ∂x(A∂x u) ~ A U/L^2, ∂y(A∂y u) ~ A U/L^2, and ∂z(ν_E∂z u) ~ ν_E U/H^2.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7a"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the ten horizontal-momentum scale terms of the x-momentum budget.",
+        "summary": "Substituting the characteristic time, horizontal and vertical length, velocity, Coriolis, pressure, and eddy-viscosity scales term by term into the x-momentum equation (4.7a) yields the displayed sequence.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "∂u/∂t",
+            "resultExpression": "U/T",
+            "operation": "replace u by U and ∂/∂t by 1/T",
+            "explanation": "Time-derivative scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_scale_eq021",
+              "horizontal_velocity_scales_eq021",
+              "differential_scale_substitution_eq021"
+            ],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u ∂u/∂x, v ∂u/∂y",
+            "resultExpression": "U^2/L, U^2/L",
+            "operation": "replace u and v by U and ∂/∂x, ∂/∂y by 1/L",
+            "explanation": "Horizontal nonlinear advection scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scales_eq021",
+              "horizontal_length_scale_eq021",
+              "differential_scale_substitution_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w ∂u/∂z",
+            "resultExpression": "W U/H",
+            "operation": "replace w by W, ∂u/∂z by U/H",
+            "explanation": "Vertical advection scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_and_length_scales_eq021",
+              "horizontal_velocity_scales_eq021",
+              "differential_scale_substitution_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_* w, f v",
+            "resultExpression": "Ω W, Ω U",
+            "operation": "replace f_* and f by Ω, w by W, and v by U",
+            "explanation": "Coriolis terms occur in this order in Eq. (4.7a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_frequency_scale_eq021",
+              "vertical_velocity_and_length_scales_eq021",
+              "horizontal_velocity_scales_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- (1/ρ0) ∂p/∂x",
+            "resultExpression": "P/(ρ0 L)",
+            "operation": "replace p by P and ∂/∂x by 1/L, with ρ0 fixed",
+            "explanation": "Pressure-gradient scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_scale_and_reference_density_eq021",
+              "horizontal_length_scale_eq021",
+              "differential_scale_substitution_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂x(A ∂u/∂x), ∂/∂y(A ∂u/∂y)",
+            "resultExpression": "A U/L^2, A U/L^2",
+            "operation": "differentiate once by 1/L and the velocity gradient by 1/L, retaining A as its scale",
+            "explanation": "Horizontal turbulent diffusion terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coefficient_slow_variation_eq021",
+              "horizontal_length_scale_eq021",
+              "horizontal_velocity_scales_eq021",
+              "differential_scale_substitution_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂z(ν_E ∂u/∂z)",
+            "resultExpression": "ν_E U/H^2",
+            "operation": "differentiate once by 1/H and the velocity gradient by 1/H, retaining ν_E as its scale",
+            "explanation": "Vertical turbulent diffusion term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coefficient_slow_variation_eq021",
+              "vertical_velocity_and_length_scales_eq021",
+              "horizontal_velocity_scales_eq021",
+              "differential_scale_substitution_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U/T, U^2/L, U^2/L, WU/H, ΩW, ΩU, P/(ρ0 L), A U/L^2, A U/L^2, ν_E U/H^2",
+            "resultExpression": "\\frac{U}{T}, \\frac{U^{2}}{L}, \\frac{U^{2}}{L}, \\frac{WU}{H}, \\Omega W, \\Omega U, \\frac{P}{\\rho_{0}L}, \\frac{\\mathcal{A}U}{L^{2}}, \\frac{\\mathcal{A}U}{L^{2}}, \\frac{\\nu_{E}U}{H^{2}}",
+            "operation": "collect the ten termwise estimates in Eq. (4.7a) order",
+            "explanation": "This is the target scale sequence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differential_scale_substitution_eq021"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied paragraph does not restate the definitions of U, L, H, W, T, P, Ω, A, or ν_E; they are taken as the scaling quantities used in the surrounding textbook development.",
+          "The estimate treats A and ν_E as slowly varying coefficients, so derivative terms acting on those coefficients are not separately enumerated."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "horizontal_momentum_scale_terms_021",
@@ -39240,29 +39800,332 @@
       "title": "Vertical-momentum scale terms (unnumbered)",
       "summary": "Definitional Lean statement of the ten vertical-momentum scale terms of the z-momentum budget.",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.7c"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "horizontal_length_scale_L_eq024",
+          "statement": "Horizontal derivatives have characteristic scale 1/L: |∂/∂x|, |∂/∂y| ~ 1/L.",
+          "explanation": "Converts horizontal derivatives of w or viscosity terms to factors of 1/L.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "vertical_length_scale_H_eq024",
+          "statement": "Vertical derivatives have characteristic scale 1/H: |∂/∂z| ~ 1/H.",
+          "explanation": "Converts vertical derivatives and the pressure and vertical friction terms to factors of 1/H.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "horizontal_velocity_scale_U_eq024",
+          "statement": "The horizontal velocity components have characteristic scale U: |u|, |v| ~ U.",
+          "explanation": "Scales the horizontal advective terms and the Coriolis term in (4.7c).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "vertical_velocity_scale_W_eq024",
+          "statement": "The vertical velocity has characteristic scale W: |w| ~ W.",
+          "explanation": "Scales each term in (4.7c) containing w or its derivatives.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "time_scale_T_eq024",
+          "statement": "Time variation has characteristic timescale T: |∂/∂t| ~ 1/T.",
+          "explanation": "Scales the local acceleration term ∂w/∂t.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "coriolis_scale_Omega_eq024",
+          "statement": "The effective Coriolis parameter has characteristic scale Ω: |f_*| ~ Ω.",
+          "explanation": "Scales |f_*u| as ΩU, suppressing an order-unity factor.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "pressure_scale_P_eq024",
+          "statement": "Pressure has characteristic variation P, so |∂p/∂z| ~ P/H.",
+          "explanation": "Scales the vertical pressure-gradient term as P/(ρ0 H).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "density_anomaly_scale_Delta_rho_eq024",
+          "statement": "The density variation entering the buoyancy term has characteristic magnitude Δρ: |ρ| ~ Δρ.",
+          "explanation": "Scales the gravitational term -gρ/ρ0 as gΔρ/ρ0.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        },
+        {
+          "key": "eddy_viscosity_scales_eq024",
+          "statement": "The horizontal and vertical eddy viscosities have representative scales A and ν_E, with weak enough variation that each diffusion term scales by its derivative factors.",
+          "explanation": "Scales ∂x(A∂xw) and ∂y(A∂yw) by AW/L², and ∂z(ν_E∂zw) by ν_E W/H².",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.7c"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the ten vertical-momentum scale terms of the z-momentum budget.",
+        "summary": "Applying the characteristic length, time, velocity, pressure, rotation, density, and eddy-viscosity scales term by term to equation (4.7c) produces the displayed sequence of ten scale estimates.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "\\partial w/\\partial t",
+            "resultExpression": "W/T",
+            "operation": "scale_time_derivative",
+            "explanation": "Use |w|~W and |∂/∂t|~1/T.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_scale_W_eq024",
+              "time_scale_T_eq024"
+            ],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u\\partial w/\\partial x",
+            "resultExpression": "U W/L",
+            "operation": "scale_zonal_advection",
+            "explanation": "Use |u|~U and |∂/∂x|~1/L on w~W.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scale_U_eq024",
+              "horizontal_length_scale_L_eq024",
+              "vertical_velocity_scale_W_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v\\partial w/\\partial y",
+            "resultExpression": "U W/L",
+            "operation": "scale_meridional_advection",
+            "explanation": "Use |v|~U and |∂/∂y|~1/L on w~W.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scale_U_eq024",
+              "horizontal_length_scale_L_eq024",
+              "vertical_velocity_scale_W_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w\\partial w/\\partial z",
+            "resultExpression": "W^2/H",
+            "operation": "scale_vertical_advection",
+            "explanation": "Use w~W for both factors and |∂/∂z|~1/H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_scale_W_eq024",
+              "vertical_length_scale_H_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-f_*u",
+            "resultExpression": "\\Omega U",
+            "operation": "scale_coriolis_acceleration",
+            "explanation": "Use |f_*|~Ω and |u|~U.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_scale_Omega_eq024",
+              "horizontal_velocity_scale_U_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}",
+            "resultExpression": "\\frac{P}{\\rho_0 H}",
+            "operation": "scale_vertical_pressure_gradient",
+            "explanation": "Use |∂p/∂z|~P/H and retain ρ0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_scale_P_eq024",
+              "vertical_length_scale_H_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{g\\rho}{\\rho_0}",
+            "resultExpression": "\\frac{g\\Delta\\rho}{\\rho_0}",
+            "operation": "scale_buoyancy",
+            "explanation": "Use |ρ|~Δρ in the buoyancy term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "density_anomaly_scale_Delta_rho_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial w}{\\partial x}\\right)",
+            "resultExpression": "\\frac{\\mathcal{A} W}{L^2}",
+            "operation": "scale_horizontal_x_diffusion",
+            "explanation": "Each horizontal derivative contributes 1/L, giving A W/L².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eddy_viscosity_scales_eq024",
+              "horizontal_length_scale_L_eq024",
+              "vertical_velocity_scale_W_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial w}{\\partial y}\\right)",
+            "resultExpression": "\\frac{\\mathcal{A} W}{L^2}",
+            "operation": "scale_horizontal_y_diffusion",
+            "explanation": "Each horizontal derivative contributes 1/L, giving A W/L².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eddy_viscosity_scales_eq024",
+              "horizontal_length_scale_L_eq024",
+              "vertical_velocity_scale_W_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial w}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\nu_E W}{H^2}",
+            "operation": "scale_vertical_diffusion",
+            "explanation": "Each vertical derivative contributes 1/H, giving ν_E W/H².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eddy_viscosity_scales_eq024",
+              "vertical_length_scale_H_eq024",
+              "vertical_velocity_scale_W_eq024"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied surroundingText does not explicitly define U, L, H, W, T, P, Δρ, A, or νE; their use as characteristic scales is reconstructed as implicit scaling assumptions.",
+          "Order-unity factors such as a factor of two in the Coriolis coefficient are suppressed, consistent with the displayed scale estimates."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "vertical_momentum_scale_terms_024",
@@ -39315,24 +40178,43 @@
       "title": "Vertical pressure-scale relation ρ0 Ω H U / P ∼ H / L",
       "summary": "Definitional Lean statement of the vertical pressure-scale relation after (4.22): ρ0 Ω H U / P ∼ H/L, encoded as a positive-ratio same-order relation.",
       "category": "approximation",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.16"
+      ],
       "dependsOn": [],
       "symbols": [],
       "assumptions": [],
       "derivation": {
-        "summary": "Definitional Lean statement of the vertical pressure-scale relation after (4.22): ρ0 Ω H U / P ∼ H/L, encoded as a positive-ratio same-order relation.",
+        "summary": "The ratio follows directly by substituting the pressure scale P = rho_0 Omega L U from (4.16) and cancelling the common factor rho_0 Omega U.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "P = \\rho_0 \\Omega L U",
+            "resultExpression": "\\frac{\\rho_0 \\Omega H U}{P} = \\frac{\\rho_0 \\Omega H U}{\\rho_0 \\Omega L U}",
+            "operation": "substitute the expression for P from (4.16)",
+            "explanation": "Equation (4.16) gives the pressure scale entering the denominator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.16"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\rho_0 \\Omega H U}{\\rho_0 \\Omega L U}",
+            "resultExpression": "\\frac{H}{L}",
+            "operation": "cancel the common factor \\rho_0 \\Omega U",
+            "explanation": "The remaining ratio is H/L, yielding the stated scaling relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
@@ -39849,29 +40731,89 @@
       "title": "Flux-form x-momentum left-hand side (4.22a)",
       "summary": "Definitional Lean expression for the left-hand side of the flux-form x-momentum equation (first line of (4.22a)).",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.21c",
+        "4.21d"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "smooth_velocity_field_eq032",
+          "statement": "The velocity components u, v, and w are sufficiently smooth for the product rule to apply in the cartesian coordinates (x,y,z).",
+          "explanation": "Needed to rewrite each derivative of a velocity product as advective terms plus a velocity-times-divergence term.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c",
+            "4.21d"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean expression for the left-hand side of the flux-form x-momentum equation (first line of (4.22a)).",
+        "summary": "Expanding the conservative flux terms, using continuity 4.21d, and substituting back into the nonconservative x-momentum equation 4.21a yields the target conservative left-hand side.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\frac{\\partial (u u)}{\\partial x}+\\frac{\\partial (v u)}{\\partial y}+\\frac{\\partial (w u)}{\\partial z}",
+            "resultExpression": "u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}+u\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}\\right)",
+            "operation": "Apply the product rule to the three conservative flux derivatives and collect the advective part plus u times the velocity divergence.",
+            "explanation": "This identifies the difference between the conservative and nonconservative forms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_velocity_field_eq032"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}\\right)",
+            "resultExpression": "0",
+            "operation": "Substitute the incompressible continuity equation 4.21d.",
+            "explanation": "The velocity divergence vanishes, so the conservative flux divergence reduces to the advective terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}-f v",
+            "resultExpression": "\\frac{\\partial u}{\\partial t}+\\frac{\\partial (u u)}{\\partial x}+\\frac{\\partial (v u)}{\\partial y}+\\frac{\\partial (w u)}{\\partial z}-f v",
+            "operation": "Replace the x-momentum advective terms in 4.21a by the equivalent conservative flux divergence using the two preceding identities.",
+            "explanation": "The Coriolis term -fv and the time derivative are unchanged, yielding the target left-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_velocity_field_eq032"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied surroundingText confirms that the equation is written in conservative form, but it does not quote equations 4.21a or 4.21d verbatim; their identification relies on the supplied candidate equations."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "x_momentum_flux_lhs_032",
@@ -40023,29 +40965,85 @@
       "title": "Flux-form y-momentum left-hand side (4.22b)",
       "summary": "Definitional Lean expression for the left-hand side of the flux-form y-momentum equation (first line of (4.22b)).",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.21c",
+        "4.21d"
+      ],
       "dependsOn": [],
       "symbols": [],
       "assumptions": [],
       "derivation": {
-        "summary": "Definitional Lean expression for the left-hand side of the flux-form y-momentum equation (first line of (4.22b)).",
+        "summary": "Expanding the three conservative y-momentum flux derivatives produces the nonconservative advection terms plus v times the velocity divergence, which continuity 4.21d sets to zero and thereby recovers the left-hand side of the y-momentum equation 4.21c in conservative form.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "∂(u v)/∂x + ∂(v v)/∂y + ∂(w v)/∂z",
+            "resultExpression": "v(∂u/∂x + ∂v/∂y + ∂w/∂z) + u∂v/∂x + v∂v/∂y + w∂v/∂z",
+            "operation": "expand the flux derivatives using the product rule",
+            "explanation": "Each derivative of a product gives a velocity times a derivative of v plus v times a derivative of the other velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(∂u/∂x + ∂v/∂y + ∂w/∂z)",
+            "resultExpression": "0",
+            "operation": "substitute the continuity equation 4.21d",
+            "explanation": "Continuity states that ∂u/∂x + ∂v/∂y + ∂w/∂z = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂(u v)/∂x + ∂(v v)/∂y + ∂(w v)/∂z",
+            "resultExpression": "u∂v/∂x + v∂v/∂y + w∂v/∂z",
+            "operation": "combine the product-rule expansion with continuity",
+            "explanation": "The divergence contribution vanishes, leaving exactly the nonconservative advective derivative of v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂v/∂t + u∂v/∂x + v∂v/∂y + w∂v/∂z + f u = RHS(4.21c)",
+            "resultExpression": "∂v/∂t + ∂(u v)/∂x + ∂(v v)/∂y + ∂(w v)/∂z + f u = RHS(4.21c)",
+            "operation": "replace the nonconservative advective terms by the equivalent flux divergence",
+            "explanation": "This is precisely the target expression as the left-hand side of conservative y-momentum equation 4.22b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The target's local surroundingText contains only the phrase establishing the conservative rewrite and the displayed conservative equations; the full text of source equations 4.21c and 4.21d is supplied in candidateEquations rather than in surroundingText."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "y_momentum_flux_lhs_034",
@@ -40196,29 +41194,89 @@
       "title": "Flux-form density-equation left-hand side (4.22c)",
       "summary": "Definitional Lean expression for the left-hand side of the flux-form density equation (first line of (4.22c)).",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.21e",
+        "4.21d"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "differentiable_velocity_and_density_eq036",
+          "statement": "u, v, w, and \\rho are sufficiently smooth in x, y, z for the spatial product rule to apply.",
+          "explanation": "The identity d(u rho)/dx = u d rho/dx + rho du/dx, and similarly for y and z, requires differentiability of velocity components and density.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21e",
+            "4.21d"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean expression for the left-hand side of the flux-form density equation (first line of (4.22c)).",
+        "summary": "Expanding the conservative density fluxes by the product rule and using the zero velocity divergence in 4.21d rewrites the non-conservative density equation 4.21e into the conservative left-hand side of 4.22c.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\frac{\\partial(u\\rho)}{\\partial x}+\\frac{\\partial(v\\rho)}{\\partial y}+\\frac{\\partial(w\\rho)}{\\partial z}",
+            "resultExpression": "u\\frac{\\partial\\rho}{\\partial x}+v\\frac{\\partial\\rho}{\\partial y}+w\\frac{\\partial\\rho}{\\partial z}+\\rho\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}\\right)",
+            "operation": "expand each density flux derivative with the product rule",
+            "explanation": "Relates conservative flux divergence to the scalar advection terms plus rho times velocity divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differentiable_velocity_and_density_eq036"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21e",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\rho\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}\\right)",
+            "resultExpression": "0",
+            "operation": "substitute equation 4.21d",
+            "explanation": "The continuity equation gives zero velocity divergence, so the product-rule remainder vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.21e",
+              "4.21d"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\rho}{\\partial t}+u\\frac{\\partial\\rho}{\\partial x}+v\\frac{\\partial\\rho}{\\partial y}+w\\frac{\\partial\\rho}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial\\rho}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial\\rho}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa_{E}\\frac{\\partial\\rho}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial\\rho}{\\partial t}+\\frac{\\partial(u\\rho)}{\\partial x}+\\frac{\\partial(v\\rho)}{\\partial y}+\\frac{\\partial(w\\rho)}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial\\rho}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial\\rho}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa_{E}\\frac{\\partial\\rho}{\\partial z}\\right)",
+            "operation": "replace the advective terms using the flux expansion and the continuity result",
+            "explanation": "This produces the conservative density balance carried by the extracted target left-hand side and its RHS continuation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differentiable_velocity_and_density_eq036"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21e",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The target extraction ends at the equals sign; its right-hand side is the separately extracted continuation tagged 4.22c."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "density_flux_lhs_036",
@@ -40386,29 +41444,302 @@
       "title": "Dimensionless horizontal-momentum ratios (unnumbered)",
       "summary": "Definitional Lean statement of the dimensionless horizontal-momentum scale ratios: U/T, U²/L, U²/L, WU/H, ΩU, P/(ρ0 L), A U/L² and ν_E U/H².",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.21c"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "horizontal_velocity_scale_eq038",
+          "statement": "u and v are of characteristic magnitude U",
+          "explanation": "Needed to scale the horizontal velocity components and products of two horizontal velocities.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "vertical_velocity_scale_eq038",
+          "statement": "w is of characteristic magnitude W",
+          "explanation": "Needed to scale the vertical-advection term w u_z.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "time_scale_eq038",
+          "statement": "time variations are of characteristic timescale T, so ∂/∂t ~ 1/T",
+          "explanation": "Needed to scale the local time derivative.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "horizontal_length_scale_eq038",
+          "statement": "horizontal variations are of characteristic length L, so ∂/∂x, ∂/∂y ~ 1/L",
+          "explanation": "Needed to scale horizontal advection and horizontal diffusion.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "vertical_length_scale_eq038",
+          "statement": "vertical variations are of characteristic depth or height H, so ∂/∂z ~ 1/H",
+          "explanation": "Needed to scale vertical advection and vertical diffusion.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "pressure_scale_eq038",
+          "statement": "pressure variations are of characteristic magnitude P",
+          "explanation": "Needed to scale the horizontal pressure-gradient terms.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "coriolis_scale_eq038",
+          "statement": "the Coriolis parameter has characteristic magnitude |f| ~ Omega",
+          "explanation": "Needed to scale the Coriolis terms -f v and +f u as Omega U.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "horizontal_diffusivity_scale_eq038",
+          "statement": "the horizontal eddy viscosity has characteristic magnitude mathcal{A} and varies on scale L",
+          "explanation": "Needed to scale the horizontal diffusion terms.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "vertical_diffusivity_scale_eq038",
+          "statement": "the vertical eddy viscosity has characteristic magnitude nu_E and varies on scale H",
+          "explanation": "Needed to scale the vertical diffusion terms.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the dimensionless horizontal-momentum scale ratios: U/T, U²/L, U²/L, WU/H, ΩU, P/(ρ0 L), A U/L² and ν_E U/H².",
+        "summary": "Scaling each term of the horizontal momentum equations (4.21a,b), as contained in 4.21c, with the characteristic scales U, W, T, L, H, P, Omega, mathcal{A}, and nu_E produces the target sequence.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "∂u/∂t in 4.21a",
+            "resultExpression": "U/T",
+            "operation": "replace u by U and ∂/∂t by 1/T",
+            "explanation": "The local acceleration scales as a velocity divided by the timescale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scale_eq038",
+              "time_scale_eq038"
+            ],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u ∂u/∂x and v ∂u/∂y in 4.21a (similarly for v in 4.21b)",
+            "resultExpression": "U^2/L, U^2/L",
+            "operation": "replace both horizontal velocities by U and ∂/∂x, ∂/∂y by 1/L",
+            "explanation": "Each horizontal advection term is a velocity times a horizontal derivative of a velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scale_eq038",
+              "horizontal_length_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w ∂u/∂z in 4.21a (similarly w ∂v/∂z in 4.21b)",
+            "resultExpression": "W U/H",
+            "operation": "replace w by W, u by U, and ∂/∂z by 1/H",
+            "explanation": "This is vertical advection of horizontal momentum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_scale_eq038",
+              "horizontal_velocity_scale_eq038",
+              "vertical_length_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-f v in 4.21a and +f u in 4.21b",
+            "resultExpression": "Omega U",
+            "operation": "replace f by Omega and horizontal velocity by U",
+            "explanation": "Both horizontal Coriolis components have the same characteristic scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_scale_eq038",
+              "horizontal_velocity_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-1/rho_0 ∂p/∂x in 4.21a and -1/rho_0 ∂p/∂y in 4.21b",
+            "resultExpression": "P/(rho_0 L)",
+            "operation": "replace p variations by P and horizontal derivative by 1/L, retaining rho_0",
+            "explanation": "The horizontal pressure-gradient acceleration scales as pressure over density and length.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_scale_eq038",
+              "horizontal_length_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂x(mathcal{A} ∂u/∂x) + ∂/∂y(mathcal{A} ∂u/∂y), and the analogous v-terms",
+            "resultExpression": "mathcal{A} U/L^2",
+            "operation": "replace mathcal{A} by its scale and each horizontal derivative by 1/L",
+            "explanation": "Both horizontal diffusion components have the same scale, represented by one entry in the sequence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_diffusivity_scale_eq038",
+              "horizontal_velocity_scale_eq038",
+              "horizontal_length_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂z(nu_E ∂u/∂z), and the analogous v-term",
+            "resultExpression": "nu_E U/H^2",
+            "operation": "replace nu_E by its scale and each vertical derivative by 1/H",
+            "explanation": "The vertical diffusion term involves two vertical derivatives.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_diffusivity_scale_eq038",
+              "horizontal_velocity_scale_eq038",
+              "vertical_length_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(U/T, U^2/L, U^2/L, WU/H, Omega U, P/(rho_0 L), mathcal{A}U/L^2, nu_E U/H^2)",
+            "resultExpression": "the listed target sequence",
+            "operation": "assemble the scaled terms in the order stated by the source",
+            "explanation": "This matches the text's statement that the terms scale sequentially in precisely this sequence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_scale_eq038",
+              "vertical_velocity_scale_eq038",
+              "time_scale_eq038",
+              "horizontal_length_scale_eq038",
+              "vertical_length_scale_eq038",
+              "pressure_scale_eq038",
+              "coriolis_scale_eq038",
+              "horizontal_diffusivity_scale_eq038",
+              "vertical_diffusivity_scale_eq038"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly define the characteristic scales U, T, L, W, H, P, mathcal{A}, nu_E or the approximation |f| ~ Omega; these are treated as implicit standard scaling assumptions.",
+          "The two horizontal diffusion terms share the single scale mathcal{A}U/L^2 in the displayed sequence."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "dimensionless_horizontal_ratios_038",
@@ -40457,29 +41788,206 @@
       "title": "Dimensionless ratios obtained by division (unnumbered)",
       "summary": "Definitional Lean statement of the dimensionless ratios after dividing by ΩU: 1/(ΩT), U/(ΩL), U/(ΩL), (WL/UH)(U/ΩL), 1, P/(ρ0 Ω L U), A/(Ω L²) and ν_E/(Ω H²).",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.21c"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "nonzero_scales_eq039",
+          "statement": "$T>0,\\ U>0,\\ L>0,\\ H>0,\\ \\Omega>0,\\ \\rho_0\\neq 0$.",
+          "explanation": "The divisions by ΩU, L, H, T, and ρ0 require nonzero characteristic scales.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "derivative_scales_eq039",
+          "statement": "$\\partial/\\partial x\\sim\\partial/\\partial y\\sim 1/L$ and $\\partial/\\partial z\\sim 1/H$.",
+          "explanation": "Used to estimate advective and viscous terms in the horizontal momentum equation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "velocity_scales_eq039",
+          "statement": "$|u|,|v|\\sim U$ and $|w|\\sim W$.",
+          "explanation": "Used to replace the velocity factors in advection and viscous terms by characteristic scales.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "temporal_scale_eq039",
+          "statement": "$\\partial u/\\partial t\\sim U/T$.",
+          "explanation": "Produces the local-acceleration scale U/T.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "pressure_gradient_scale_eq039",
+          "statement": "$\\rho_0^{-1}\\partial p/\\partial x\\sim P/(\\rho_0 L)$.",
+          "explanation": "Produces the pressure-gradient scale.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "viscosity_scales_eq039",
+          "statement": "Horizontal viscosity scales as $\\mathcal{A}U/L^2$ and vertical viscosity as $\\nu_E U/H^2$.",
+          "explanation": "Produces the final two diffusive ratios.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "coriolis_parameter_scale_eq039",
+          "statement": "$|f|\\sim\\Omega$, so the horizontal Coriolis acceleration has scale $\\Omega U$.",
+          "explanation": "Makes the Coriolis term the normalizing scale and gives the ratio 1.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "rotation_is_important_eq039",
+          "statement": "Rotation is an important factor in the motions under consideration.",
+          "explanation": "Justifies selecting the Coriolis acceleration as a central scale.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "normalization_by_omega_u_eq039",
+          "statement": "Divide every term of the horizontally scaled momentum sequence by $\\Omega U$.",
+          "explanation": "This division directly generates the dimensionless ratios in the target.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the dimensionless ratios after dividing by ΩU: 1/(ΩT), U/(ΩL), U/(ΩL), (WL/UH)(U/ΩL), 1, P/(ρ0 Ω L U), A/(Ω L²) and ν_E/(Ω H²).",
+        "summary": "Scaling the x-momentum terms of 4.21c by characteristic temporal, spatial, velocity, pressure, Coriolis, and viscosity scales and dividing the resulting term sequence by ΩU yields exactly the listed sequence of dimensionless ratios.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "\\frac{\\partial u}{\\partial t},\\quad u\\frac{\\partial u}{\\partial x},\\quad v\\frac{\\partial u}{\\partial y},\\quad w\\frac{\\partial u}{\\partial z},\\quad fv,\\quad \\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x},\\quad \\frac{\\partial}{\\partial x}\\!\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\!\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right),\\quad \\frac{\\partial}{\\partial z}\\!\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "resultExpression": "\\frac{U}{T},\\quad \\frac{U^2}{L},\\quad \\frac{U^2}{L},\\quad \\frac{UW}{H},\\quad \\Omega U,\\quad \\frac{P}{\\rho_0 L},\\quad \\frac{\\mathcal{A}U}{L^2},\\quad \\frac{\\nu_E U}{H^2}",
+            "operation": "Replace each field and derivative by its characteristic scale",
+            "explanation": "The eight momentum-term groups have these characteristic magnitudes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "derivative_scales_eq039",
+              "velocity_scales_eq039",
+              "temporal_scale_eq039",
+              "pressure_gradient_scale_eq039",
+              "viscosity_scales_eq039",
+              "coriolis_parameter_scale_eq039",
+              "rotation_is_important_eq039"
+            ],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{U}{T},\\quad \\frac{U^2}{L},\\quad \\frac{U^2}{L},\\quad \\frac{UW}{H},\\quad \\Omega U,\\quad \\frac{P}{\\rho_0 L},\\quad \\frac{\\mathcal{A}U}{L^2},\\quad \\frac{\\nu_E U}{H^2}",
+            "resultExpression": "\\frac{1}{\\Omega T},\\quad \\frac{U}{\\Omega L},\\quad \\frac{U}{\\Omega L},\\quad \\frac{W}{\\Omega H},\\quad 1,\\quad \\frac{P}{\\rho_0\\Omega L U},\\quad \\frac{\\mathcal{A}}{\\Omega L^2},\\quad \\frac{\\nu_E}{\\Omega H^2}",
+            "operation": "Divide every scale by $\\Omega U$ and cancel common factors",
+            "explanation": "This measures each term relative to the Coriolis acceleration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "normalization_by_omega_u_eq039",
+              "nonzero_scales_eq039"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{W}{\\Omega H}",
+            "resultExpression": "\\left(\\frac{WL}{UH}\\right)\\frac{U}{\\Omega L}",
+            "operation": "Multiply and divide by $U/L$ and rearrange the factors",
+            "explanation": "This is the algebraic rearrangement appearing as the fourth entry of the target sequence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_scales_eq039"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied surroundingText states only that the preceding sequence is divided by ΩU; it does not explicitly name 4.21c as that preceding equation. The identification of 4.21c is inferred from its term content, including the absence of the non-traditional Coriolis term present in 4.7a.",
+          "The target is an order-of-magnitude scaling sequence rather than an exact algebraic identity from the momentum equation; the ∼ scale relations are implicit."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "dimensionless_ratios_039",
@@ -40528,29 +42036,122 @@
       "title": "Pressure and buoyancy scale terms (unnumbered)",
       "summary": "Definitional Lean statement of the two scale terms P/H and gΔρ displayed before the Richardson number.",
       "category": "definition",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.16",
+        "4.21c"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "vertical_pressure_scale_H_eq044",
+          "statement": "The perturbation pressure has characteristic magnitude P and varies vertically over a characteristic depth H, so |partial p/partial z| ~ P/H.",
+          "explanation": "Scaling a vertical derivative by pressure amplitude divided by vertical length scale gives the first term scale P/H.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "density_anomaly_scale_Delta_rho_eq044",
+          "statement": "The density entering the reduced hydrostatic balance is the density anomaly or density contrast, with characteristic magnitude Delta rho, so |rho g| ~ g Delta rho.",
+          "explanation": "The buoyancy term rho g is scaled by the density-anomaly scale Delta rho rather than by the reference density rho_0.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.16",
+            "4.21c"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the two scale terms P/H and gΔρ displayed before the Richardson number.",
+        "summary": "Scaling the vertical hydrostatic balance (4.21c) with the pressure magnitude supplied by (4.16), a vertical depth H, and density-anomaly scale Delta rho gives the two term scales P/H and g Delta rho.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\frac{P}{\\rho_0 L} = \\Omega U",
+            "resultExpression": "P = \\rho_0 \\Omega L U",
+            "operation": "multiply by rho_0 L",
+            "explanation": "Equation (4.16) supplies the characteristic pressure magnitude P.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.16",
+              "4.21c"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{\\partial p}{\\partial z} - \\rho g",
+            "resultExpression": "\\frac{\\partial p}{\\partial z} = -\\rho g",
+            "operation": "rearrange the hydrostatic balance (4.21c)",
+            "explanation": "This identifies the two terms to be scaled: the vertical pressure gradient and rho g.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial p}{\\partial z},\\quad \\rho g",
+            "resultExpression": "\\left|\\frac{\\partial p}{\\partial z}\\right| \\sim \\frac{P}{H},\\quad |\\rho g| \\sim g\\Delta\\rho",
+            "operation": "replace each term by its characteristic magnitude",
+            "explanation": "The vertical pressure gradient scales as pressure magnitude over depth H, and the buoyancy term scales with the density-anomaly magnitude Delta rho.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_pressure_scale_H_eq044",
+              "density_anomaly_scale_Delta_rho_eq044"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left|\\frac{\\partial p}{\\partial z}\\right| \\sim \\frac{P}{H},\\quad |\\rho g| \\sim g\\Delta\\rho",
+            "resultExpression": "\\frac{P}{H},\\quad g\\Delta\\rho",
+            "operation": "list the characteristic term scales in the order of (4.21c)",
+            "explanation": "These are precisely the two displayed term scales after using the pressure scale from (4.16).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_pressure_scale_H_eq044",
+              "density_anomaly_scale_Delta_rho_eq044"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The source text does not state H and Delta rho explicitly as characteristic scales in this sentence; the derivation treats them as the standard local scaling inferred from the displayed result."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "pressure_buoyancy_scale_terms_044",
@@ -40587,29 +42188,69 @@
       "title": "Richardson-number normalization chain (unnumbered)",
       "summary": "Definitional Lean statement of the equality chain expressing gHΔρ/(ρ0 Ω L U) as Ro · Ri.",
       "category": "algebraic_identity",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.16",
+        "4.24"
+      ],
       "dependsOn": [],
       "symbols": [],
       "assumptions": [],
       "derivation": {
-        "summary": "Definitional Lean statement of the equality chain expressing gHΔρ/(ρ0 Ω L U) as Ro · Ri.",
+        "summary": "Substituting the pressure scale from (4.16), factoring the resulting denominator, and then substituting Ro = U/(Omega L) from (4.24) gives the displayed identity.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\frac{g H \\Delta \\rho}{P}",
+            "resultExpression": "\\frac{g H \\Delta \\rho}{\\rho_0 \\Omega L U}",
+            "operation": "Replace P by rho0 Omega L U from (4.16).",
+            "explanation": "Equation (4.16) identifies the pressure scale as P = rho0 Omega L U.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.16",
+              "4.24"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{g H \\Delta \\rho}{\\rho_0 \\Omega L U}",
+            "resultExpression": "\\frac{U}{\\Omega L} \\cdot \\frac{g H \\Delta \\rho}{\\rho_0 U^2}",
+            "operation": "Rewrite 1/(Omega L U) as [U/(Omega L)]/(U^2).",
+            "explanation": "This factors out the velocity-to-Coriolis scale ratio while retaining a density-variation denominator scaled by U^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "4.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{U}{\\Omega L} \\cdot \\frac{g H \\Delta \\rho}{\\rho_0 U^2}",
+            "resultExpression": "Ro \\cdot \\frac{g H \\Delta \\rho}{\\rho_0 U^2}",
+            "operation": "Substitute Ro = U/(Omega L) from (4.24).",
+            "explanation": "The factored ratio U/(Omega L) is exactly the Rossby number defined in (4.24).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.16",
+              "4.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied target surroundingText shows the substitutions in the displayed equation but does not include the prose or displays of (4.16) and (4.24) themselves; their forms are taken from the supplied candidate-equation list."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "richardson_number_normalization_chain_045",
@@ -43589,29 +45230,117 @@
       "title": "Error equation for the u-component of inertial oscillations",
       "summary": "Definitional Lean statement of the u-error equation q066: dε_u/dt − f ε_v = f²(Δt/2)ũ + O(Δt²), with the O(Δt²) term encoded by Mathlib big-O in the dt → 0 filter.",
       "category": "differential_or_integral_equation",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.46"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "exact_continuous_u_equation_eq066",
+          "statement": "\\frac{du}{dt} - f v = 0",
+          "explanation": "The u-component of the exact continuous equation (2.23) for inertial oscillations, which is subtracted from the modified equation; the supplied excerpt names (2.23) but does not display its component form.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.46"
+          ]
+        },
+        {
+          "key": "modified_u_equation_eq066",
+          "statement": "\\frac{d\\tilde{u}}{dt} - f\\tilde{v} = \\frac{f^2\\Delta t}{2}\\tilde{u} + \\mathcal{O}(\\Delta t^2)",
+          "explanation": "Leading-order u-component of the modified equation (2.28) corresponding to the explicit discretization (2.24) of inertial oscillations; the excerpt describes this subtraction but does not display (2.28).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.46"
+          ]
+        },
+        {
+          "key": "v_component_error_definition_eq066",
+          "statement": "\\epsilon_v = \\tilde{v} - v",
+          "explanation": "The v-component counterpart of the error definition in equation 4.46, needed to form epsilon_v on the left-hand side.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.46"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the u-error equation q066: dε_u/dt − f ε_v = f²(Δt/2)ũ + O(Δt²), with the O(Δt²) term encoded by Mathlib big-O in the dt → 0 filter.",
+        "summary": "Subtracting the exact continuous inertial-oscillation equation from its leading-order modified equation and substituting the component error definitions gives the displayed error equation.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "\\frac{d\\tilde{u}}{dt} - f\\tilde{v} = \\frac{f^2\\Delta t}{2}\\tilde{u} + \\mathcal{O}(\\Delta t^2), \\qquad \\frac{du}{dt} - f v = 0",
+            "resultExpression": "\\left(\\frac{d\\tilde{u}}{dt} - f\\tilde{v}\\right) - \\left(\\frac{du}{dt} - f v\\right) = \\frac{f^2\\Delta t}{2}\\tilde{u} + \\mathcal{O}(\\Delta t^2)",
+            "operation": "subtract the exact continuous equation from the leading-order modified equation",
+            "explanation": "This is the subtraction described immediately before the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "exact_continuous_u_equation_eq066",
+              "modified_u_equation_eq066"
+            ],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.46"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{d\\tilde{u}}{dt} - \\frac{du}{dt}\\right) - f\\left(\\tilde{v} - v\\right)",
+            "resultExpression": "\\frac{d\\epsilon_u}{dt} - f\\epsilon_v",
+            "operation": "group differences and substitute epsilon_u = tilde u - u and epsilon_v = tilde v - v",
+            "explanation": "Equation 4.46 defines the u-error, and the same difference definition applies to the v-component error.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "v_component_error_definition_eq066"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\epsilon_u}{dt} - f\\epsilon_v = \\frac{f^2\\Delta t}{2}\\tilde{u} + \\mathcal{O}(\\Delta t^2)",
+            "resultExpression": "\\frac{d\\epsilon_u}{dt} - f\\epsilon_v = \\frac{f^2\\Delta t}{2}\\tilde{u} + \\mathcal{O}(\\Delta t^2)",
+            "operation": "retain the leading-order source term and the stated second-order remainder",
+            "explanation": "This is exactly the target expression after substitution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "modified_u_equation_eq066"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The supplied context references equations (2.23), (2.24), and (2.28) but does not display their component formulas; those leading-order u-component formulas are represented as assumptions.",
+          "Equation 4.46 explicitly defines epsilon_u; epsilon_v = tilde v - v is inferred as the analogous v-component error.",
+          "The literal surrounding text does not display equation 4.46 itself; the quote about differential equations for the errors is the available support for using the error variables."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "inertial_oscillation_error_equation_u_066",
@@ -43649,26 +45378,122 @@
       "sourceEquationNumbers": [],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "explicit_discretization_eq067",
+          "statement": "The inertial-oscillation system is discretized with the explicit scheme (2.24).",
+          "explanation": "This determines the modified equation whose v-component supplies the O(Delta_t) source term.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "exact_continuous_v_component_eq067",
+          "statement": "dv/dt + f*u = 0",
+          "explanation": "The v-component of the referenced exact continuous inertial-oscillation equation (2.23); its displayed form is not supplied among candidateEquations.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "modified_v_component_eq067",
+          "statement": "d(tilde v)/dt + f*tilde u = (f^2*Delta_t/2)*tilde v + O(Delta_t^2)",
+          "explanation": "The v-component of the referenced modified equations (2.28); it is reconstructed here because equation (2.28) is not in candidateEquations.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "error_definition_eq067",
+          "statement": "epsilon_u = tilde u - u and epsilon_v = tilde v - v",
+          "explanation": "Converts differences between modified-equation and exact velocities into the displayed error components.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "leading_order_retention_eq067",
+          "statement": "Only the leading O(Delta_t) source terms are retained, with O(Delta_t^2) remainder.",
+          "explanation": "Justifies dropping higher-order modified-equation terms in the target.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "subtract_modified_from_exact_eq067",
+          "statement": "Error differential equations are formed by subtracting the modified equations (2.28) from the exact continuous equation (2.23).",
+          "explanation": "The textbook states this subtraction procedure; using epsilon=tilde-exact requires taking the negative of the exact-minus-modified difference.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the v-error equation q067: dε_v/dt + f ε_u = f²(Δt/2)ṽ + O(Δt²), with the O(Δt²) term encoded by Mathlib big-O.",
+        "summary": "Taking the reconstructed v-components of the referenced exact and modified inertial-oscillation equations and subtracting the exact equation yields d(tilde v-v)/dt + f(tilde u-u) = f^2*Delta_t/2*tilde v + O(Delta_t^2), which becomes the target upon inserting the error definitions.",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "d(tilde v)/dt + f*tilde u = (f^2*Delta_t/2)*tilde v + O(Delta_t^2);  dv/dt + f*u = 0",
+            "resultExpression": "d(tilde v-v)/dt + f*(tilde u-u) = (f^2*Delta_t/2)*tilde v + O(Delta_t^2)",
+            "operation": "Subtract the exact equation from the modified equation (equivalently, negate the textbook's exact-minus-modified difference).",
+            "explanation": "Linearity of the time derivative and cancellation of the f*u terms leave the error combination and the modified-equation source term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "exact_continuous_v_component_eq067",
+              "modified_v_component_eq067",
+              "leading_order_retention_eq067",
+              "subtract_modified_from_exact_eq067"
+            ],
             "definitionsUsed": [],
             "sourceRefs": [],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d(tilde v-v)/dt + f*(tilde u-u) = (f^2*Delta_t/2)*tilde v + O(Delta_t^2)",
+            "resultExpression": "d(epsilon_v)/dt + f*epsilon_u = (f^2*Delta_t/2)*tilde v + O(Delta_t^2)",
+            "operation": "Substitute epsilon_v = tilde v - v and epsilon_u = tilde u - u.",
+            "explanation": "This converts velocity differences into the displayed error components.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "error_definition_eq067"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The prose cites exact continuous equation (2.23) and modified equation (2.28), but neither is among candidateEquations, so sourceEquations is empty and the required v-components were represented as reconstructed assumptions.",
+          "No candidate equation defines epsilon_v; equation 4.46 defines only epsilon_u, and its content is not contained verbatim in this target's surroundingText."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "inertial_oscillation_error_equation_v_067",
@@ -44939,29 +46764,121 @@
       "title": "Error coefficient with the sign convention of (4.54)",
       "summary": "Definitional Lean statement of the unnumbered a formula after (4.54): a = −(ũ_{2Δt} − ũ_{Δt})/((2^m − 1) Δt^m).",
       "category": "algebraic_identity",
-      "sourceEquationNumbers": [],
+      "sourceEquationNumbers": [
+        "4.54",
+        "4.50"
+      ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "asymptotic_error_model_opposite_sign_eq076",
+          "statement": "u - \\tilde{u}_{q\\Delta t} = a (q\\Delta t)^m for q=1,2 and sufficiently small \\Delta t.",
+          "explanation": "This opposite-sign error convention is required to make the final fraction negative; it is not explicitly stated in the immediate surrounding text and conflicts with the positive convention in candidate equation (4.48).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.54",
+            "4.50"
+          ]
+        },
+        {
+          "key": "constant_leading_coefficient_eq076",
+          "statement": "The leading error coefficient a and the truncation order m are independent of the step-size multiplier q for the compared numerical solutions.",
+          "explanation": "Independence of q allows the equations for Δt and 2Δt to be subtracted while cancelling the exact solution u.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.54",
+            "4.50"
+          ]
+        },
+        {
+          "key": "nonzero_step_and_order_eq076",
+          "statement": "\\Delta t \\neq 0 and 2^m - 1 \\neq 0; for a conventional positive truncation order, m>0.",
+          "explanation": "Needed to divide by (2^m-1)\\Delta t^m.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "4.54",
+            "4.50"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean statement of the unnumbered a formula after (4.54): a = −(ũ_{2Δt} − ũ_{Δt})/((2^m − 1) Δt^m).",
+        "summary": "Under the opposite-sign error convention u - \\tilde{u}_{q\\Delta t}=a(q\\Delta t)^m, subtracting the q=1 relation from the q=2 relation and using m estimated from (4.54) gives the target formula, although its minus sign conflicts with the positive formula in candidate (4.50).",
         "steps": [
           {
-            "previousExpression": "the primitive quantities in the displayed relation",
-            "resultExpression": "the displayed relation",
-            "operation": "Verify the definition in Lean.",
-            "explanation": "Chapter-4 governing-equation / scale analysis fixture.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "u - \\tilde{u}_{2\\Delta t} = a(2\\Delta t)^m, \\quad u - \\tilde{u}_{\\Delta t} = a\\Delta t^m",
+            "resultExpression": "\\tilde{u}_{\\Delta t} - \\tilde{u}_{2\\Delta t} = a(2^m-1)\\Delta t^m",
+            "operation": "Subtract the q=1 error relation from the q=2 error relation and cancel u.",
+            "explanation": "The exact solution cancels, leaving the difference of numerical solutions proportional to a(2^m-1)Δt^m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "asymptotic_error_model_opposite_sign_eq076",
+              "constant_leading_coefficient_eq076"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.54",
+              "4.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{u}_{\\Delta t} - \\tilde{u}_{2\\Delta t} = a(2^m-1)\\Delta t^m",
+            "resultExpression": "a = \\frac{\\tilde{u}_{\\Delta t} - \\tilde{u}_{2\\Delta t}}{(2^m-1)\\Delta t^m} = -\\frac{\\tilde{u}_{2\\Delta t} - \\tilde{u}_{\\Delta t}}{(2^m-1)\\Delta t^m}",
+            "operation": "Solve for a and reverse the numerator sign.",
+            "explanation": "This yields the target expression with its negative sign.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_step_and_order_eq076"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.54",
+              "4.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "m\\ \\text{unknown}",
+            "resultExpression": "m = \\frac{1}{\\log 2}\\log\\left(\\frac{\\tilde{u}_{4\\Delta t}-\\tilde{u}_{2\\Delta t}}{\\tilde{u}_{2\\Delta t}-\\tilde{u}_{\\Delta t}}\\right)",
+            "operation": "Estimate m from the third evaluation with time step 4Δt using (4.54), then insert it into the coefficient formula.",
+            "explanation": "The text states that the quadruple-step evaluation estimates both m and a, so (4.54) supplies the value of m appearing in the target denominator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
-            "sourceRefs": [],
+            "sourceRefs": [
+              "4.54",
+              "4.50"
+            ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [],
-        "unresolved": false
+        "unresolvedQuestions": [
+          "The target's minus sign is inconsistent with candidate equations (4.48)-(4.50), which use \\tilde{u}-u=a\\Delta t^m and give a=+(\\tilde{u}_{2\\Delta t}-\\tilde{u}_{\\Delta t})/((2^m-1)\\Delta t^m). The target follows only under the opposite convention u-\\tilde{u}_{q\\Delta t}=a(q\\Delta t)^m, which the immediate text does not state; this may be a sign error or typo.",
+          "The immediate surrounding text explicitly displays only equation (4.54); the relation to the earlier coefficient formula is evidenced by the prose cue about estimating “the coefficient a of the discretization error” and by formula structure rather than by a displayed repetition of (4.50)."
+        ],
+        "unresolved": true
       },
       "lean": {
         "theoremName": "error_coefficient_negative_076",

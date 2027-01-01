@@ -1150,3 +1150,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Numbered examples: 3.2 ← 2.20a,2.21,2.22; 3.22 ← 3.3,3.18,3.19,3.20; 3.38 ← 3.33.
 - Applied with scripts/gfd-derivation-apply.py (LLM assumptions appended as textual, non-Lean-necessary/non-introduced, null leanRepresentation).
 - run+resume: total 361 verified (250 kernel_verified + 111 semantic_reviewed). Chapter 3: 48/48 verified; semantic 14 reviewed / 34 changes_requested.
+
+
+## 80. Relationship enrichment: chapter 4 unnumbered equations (16)
+
+- Chapter 4 previously had LLM derivations only for its 60 numbered equations. Ran the generalized extractor without CROSS_CHAPTER on the 16 unnumbered equations (keys = equationId); all 16 succeeded. gfd-ch4-derivation-proposals.json now has 76 entries (60 numbered + 16 unnumbered).
+- Source examples: eq018 (aspect-ratio scale terms) ← 4.9; eq005 (Reynolds-stress diffusive flux terms) ← 4.4; eq021 ← 4.7a; eq024 ← 4.7c; eq025 ← 4.16; eq032 (x-momentum flux LHS) ← 4.21c,4.21d; eq034 ← 4.21c,4.21d; eq038 ← 4.21c; eq044 ← 4.16,4.21c; eq045 ← 4.16,4.24; eq066 ← 4.46; eq076 ← 4.54,4.50; eq067 derived_from_assumptions only (no source equation).
+- eq076 (the a=−… formula after 4.54) is no longer a base: sources 4.54,4.50, 3 steps; its summary notes the sign conflict with 4.50 (opposite-sign error convention u−ũ_qΔt = a(qΔt)^m).
+- The proposal cited 4.21a (not an extracted equation: the x/y/z momenta were grouped as 4.21c); replaced 4.21a→4.21c in eq032's sourceEquations, sourceEquationNumbers, step sourceRefs and assumption.equations; then run succeeded.
+- run+resume: 361 verified total (251 kernel_verified + 110 semantic_reviewed). Chapter-4 semantic after re-review: 6 reviewed / 70 changes_requested.

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 4.3 (chapter 4)
 Target equation: (unnumbered)
-Source equations used: none
+Source equations used: (4.9)
 Formalization provenance: curated_fixture
 Theorem: aspect_ratio_scale_terms_018
 Imports: Mathlib
