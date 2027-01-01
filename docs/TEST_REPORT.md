@@ -1221,3 +1221,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Source validation: 0 invalid. All 34 inserted derivation-only (chapter 11 has no Lean fixtures): derivations 899→933; chapter 11 remains 0/34 verified.
 - Unnumbered examples: eq001 derived_from_assumptions only; eq003 ← 11.1; eq012 ← 11.8,11.5; eq013 ← 11.4,11.9; eq016 ← 11.6; eq027 ← 7.7,11.17; eq029 ← 11.18,11.22. API check eq003: source 11.1, 2 steps.
 - State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–11 derivation-only records.
+
+
+## 88. Relationship enrichment: chapter 12 (53 equations incl. 11 unnumbered)
+
+- Chapter-12 target set: 53 equations (42 numbered + 11 unnumbered). OpenCode Go weekly quota was exhausted after only 8/53 LLM proposals (HTTP 429; reset quoted 2d13h later). The remaining 45 proposals were reconstructed manually from the textbook text: summaries, sourceEquations, assumptions and step chains were added by editing examples/gfd-ch12-derivation-proposals.json with provider=manual. Final classification: 27 derived_from_equations, 11 derived_from_assumptions, 11 derived_from_assumptions_and_equations, 4 genuinely_primitive.
+- Note: equations 12.18 and 12.19a–c are present in the textbook but were not extracted into the corpus at all (not among the 53 rows); this is a pre-existing extraction gap, recorded here.
+- Source examples: 12.7 ← 3.5,12.6,12.1,12.2; 12.8a/b ← 4.21c,12.4,12.7,12.1; 12.9 ← 4.21d,12.1,12.2,12.6,12.10; 12.13 ← 12.4,12.5; 12.14 ← 12.5; eq018 ← 12.11,12.12,12.13; eq019/eq020 ← 12.11–12.15; 12.16 ← 12.12,12.13,12.14; rigid-lid eq023–eq025 ← 12.12,12.14,12.15,12.16; 12.17 ← 12.15; 12.21 ← 12.20,12.10; 12.23 ← 12.22,12.15; 12.25 ← 12.24,12.26; 12.30 ← 12.14,12.29; 12.31 ← 12.26,12.27,12.30; 12.36 ← 12.8a,12.9,12.31,12.34,12.35; 12.41 ← 12.37,12.40. eq037/eq038 note the printed recurrence omits the g factor present in 12.14.
+- All 53 inserted derivation-only (chapter 12 had no Lean fixtures): derivations 933→986; chapter 12 remains 0/53 verified.
+- State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–12 derivation-only records.

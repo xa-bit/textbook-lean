@@ -1,0 +1,2551 @@
+{
+  "proposals": {
+    "12.3": {
+      "ok": true,
+      "equationNumber": "12.3",
+      "equationId": "book_gfd_ce60786f-ch12-eq004",
+      "targetEquationNumber": "12.3",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "4.19",
+          "relation": "solve for p_z and substitute into the vertical-coordinate transformation",
+          "rationale": "Equation (4.19) is the hydrostatic balance 0 = -p_z/rho0 - g rho/rho0, hence p_z = -rho g.",
+          "evidenceQuote": "The hydrostatic equation (4.19) readily becomes"
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "density_is_vertical_coordinate_at_fixed_horizontal_position",
+          "statement": "At fixed horizontal coordinates and time, z and rho are interchangeable vertical coordinates, with z = z(x,y,rho,t).",
+          "kind": "definitional",
+          "explicitInSource": false,
+          "explanation": "This permits differentiating p as p(x,y,z(x,y,rho,t),t) with respect to rho at fixed x,y,t."
+        },
+        {
+          "key": "smooth_coordinate_change",
+          "statement": "The fields and the map z(x,y,rho,t) are sufficiently smooth for the chain rule to apply, with the needed derivatives defined.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "The chain-rule relation between partial derivatives with respect to z and rho requires differentiability."
+        }
+      ],
+      "summary": "Multiplying the hydrostatic equation (4.19) by rho0 gives p_z = -rho g, and changing the vertical coordinate from z to rho gives p_rho = p_z z_rho = -rho g z_rho.",
+      "steps": [
+        {
+          "previousExpression": "0 = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z} - \\frac{g\\rho}{\\rho_0}",
+          "resultExpression": "\\frac{\\partial p}{\\partial z} = -\\rho g",
+          "operation": "Multiply by rho0 and solve for the vertical pressure derivative.",
+          "explanation": "This eliminates the reference-density factor and gives the hydrostatic pressure gradient in terms of the local density.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "\\frac{\\partial p}{\\partial z} = -\\rho g",
+          "resultExpression": "\\frac{\\partial p}{\\partial \\rho} = -\\rho g\\,\\frac{\\partial z}{\\partial \\rho}",
+          "operation": "Apply the chain rule in density coordinates, using (partial p/partial rho)|x,y,t = (partial p/partial z)|x,y,t (partial z/partial rho)|x,y,t, and substitute p_z = -rho g.",
+          "explanation": "The hydrostatic derivative with respect to z is converted to the corresponding derivative in the density-coordinate system.",
+          "assumptionKeys": [
+            "density_is_vertical_coordinate_at_fixed_horizontal_position",
+            "smooth_coordinate_change"
+          ]
+        }
+      ],
+      "unresolved": [],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "33348d73935f9504367b4153a9188a21b3c41f51250cac3296d676de26f4eb85"
+    },
+    "book_gfd_ce60786f-ch12-eq001": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq001",
+      "targetEquationNumber": null,
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "composite_field_structure",
+          "statement": "$a = a(x,y,\\rho (x,y,z,t),t)$ with $a$ an arbitrary dependent variable and $\\rho$ a function of $x,y,z,t$.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "This composition determines where each independent coordinate enters $a$, both explicitly and indirectly through $\\rho$.",
+          "evidenceQuote": "$a = a(x,y,\\rho (x,y,z,t),t)$"
+        },
+        {
+          "key": "fixed_coordinate_partial_notation",
+          "statement": "Derivatives with a vertical bar and subscript, such as $|_z$ or $|_\\rho$, hold the indicated variable fixed, together with the other independent coordinates.",
+          "kind": "definitional",
+          "explicitInSource": false,
+          "explanation": "This fixes the meaning of the left and right partial derivatives in the chain-rule identities."
+        },
+        {
+          "key": "first_derivative_regularity",
+          "statement": "$a$ and $\\rho$ possess the first partial derivatives required by the multivariable chain rule.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "The source invokes differentiation directly, so the ordinary chain rule is applicable."
+        }
+      ],
+      "summary": "Applying the multivariable chain rule to $a=a(x,y,\\rho(x,y,z,t),t)$ along each coordinate direction produces all four displayed change-of-variable rules.",
+      "steps": [
+        {
+          "previousExpression": "$a = a(x,y,\\rho (x,y,z,t),t)$",
+          "resultExpression": "$\\left. \\frac{\\partial a}{\\partial x} \\right| _ {z} = \\left. \\frac{\\partial a}{\\partial x} \\right| _ {\\rho} + \\frac{\\partial a}{\\partial \\rho} \\left. \\frac{\\partial \\rho}{\\partial x} \\right| _ {z}$",
+          "operation": "Differentiate with respect to $x$ while holding $y,z,t$ fixed.",
+          "explanation": "At fixed $z$, changing $x$ affects $a$ both through its explicit $x$-argument and through $\\rho(x,y,z,t)$.",
+          "assumptionKeys": [
+            "composite_field_structure",
+            "fixed_coordinate_partial_notation",
+            "first_derivative_regularity"
+          ]
+        },
+        {
+          "previousExpression": "$a = a(x,y,\\rho (x,y,z,t),t)$",
+          "resultExpression": "$\\left. \\frac{\\partial a}{\\partial y} \\right| _ {z} = \\left. \\frac{\\partial a}{\\partial y} \\right| _ {\\rho} + \\frac{\\partial a}{\\partial \\rho} \\left. \\frac{\\partial \\rho}{\\partial y} \\right| _ {z}$",
+          "operation": "Differentiate with respect to $y$ while holding $x,z,t$ fixed.",
+          "explanation": "At fixed $z$, changing $y$ affects $a$ explicitly and through the $y$-dependence of $\\rho$.",
+          "assumptionKeys": [
+            "composite_field_structure",
+            "fixed_coordinate_partial_notation",
+            "first_derivative_regularity"
+          ]
+        },
+        {
+          "previousExpression": "$a = a(x,y,\\rho (x,y,z,t),t)$",
+          "resultExpression": "$\\frac{\\partial a}{\\partial z} = \\frac{\\partial a}{\\partial \\rho} \\frac{\\partial \\rho}{\\partial z}$",
+          "operation": "Differentiate with respect to $z$ while holding $x,y,t$ fixed.",
+          "explanation": "$z$ enters $a$ only through $\\rho(x,y,z,t)$, so no explicit $z$-argument survives.",
+          "assumptionKeys": [
+            "composite_field_structure",
+            "fixed_coordinate_partial_notation",
+            "first_derivative_regularity"
+          ]
+        },
+        {
+          "previousExpression": "$a = a(x,y,\\rho (x,y,z,t),t)$",
+          "resultExpression": "$\\left. \\frac{\\partial a}{\\partial t} \\right| _ {z} = \\left. \\frac{\\partial a}{\\partial t} \\right| _ {\\rho} + \\frac{\\partial a}{\\partial \\rho} \\left. \\frac{\\partial \\rho}{\\partial t} \\right| _ {z}$",
+          "operation": "Differentiate with respect to $t$ while holding $x,y,z$ fixed.",
+          "explanation": "At fixed $z$, $t$ enters both explicitly in the last argument of $a$ and indirectly through $\\rho$.",
+          "assumptionKeys": [
+            "composite_field_structure",
+            "fixed_coordinate_partial_notation",
+            "first_derivative_regularity"
+          ]
+        }
+      ],
+      "unresolved": [],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "230f7a3ac4753c6db00e5ec60cc1f54737eee0f6c1178c68fd82c4d6efba7985"
+    },
+    "12.1": {
+      "ok": true,
+      "equationNumber": "12.1",
+      "equationId": "book_gfd_ce60786f-ch12-eq002",
+      "targetEquationNumber": "12.1",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "subscript_notation",
+          "statement": "Subscripts such as z_x, z_ρ, and ρ_x denote partial derivatives.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "This fixes the meaning of the derivatives used in the derivation and in the target equation.",
+          "evidenceQuote": "where a subscript indicates a derivative"
+        },
+        {
+          "key": "coordinate_derivative_relation",
+          "statement": "Applying the derivative rule to the coordinate z gives 0 = z_x + z_ρ ρ_x, with derivatives evaluated at constant z where indicated.",
+          "kind": "source-premise",
+          "explicitInSource": true,
+          "explanation": "This unnumbered relation is the starting point for expressing the x-derivative of ρ at constant z in terms of derivatives of z at constant ρ.",
+          "evidenceQuote": "Then, application to $a = z$ gives $0 = z_{x} + z_{\\rho}\\rho_{x}, 1 = z_{\\rho}\\rho_{z},$ etc."
+        },
+        {
+          "key": "nonzero_z_rho",
+          "statement": "z_ρ ≠ 0.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "Division by z_ρ is required to isolate ρ_x|_z = -z_x/z_ρ and hence to obtain the target equation.",
+          "evidenceQuote": ""
+        },
+        {
+          "key": "differentiability",
+          "statement": "The coordinate transformation between (x,z) and (x,ρ) and the field a are sufficiently smooth for the chain rule to apply.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "The derivation differentiates the coordinate identity and applies the multivariable chain rule to a.",
+          "evidenceQuote": ""
+        },
+        {
+          "key": "a_as_function_of_rho_coordinate",
+          "statement": "The field a can be represented as a function of x and ρ after the coordinate change ρ = ρ(x,z), so a = a(x,ρ(x,z)).",
+          "kind": "definitional",
+          "explicitInSource": false,
+          "explanation": "This representation is needed to write the chain-rule expansion of the x-derivative of a at constant z.",
+          "evidenceQuote": ""
+        }
+      ],
+      "summary": "Differentiating the coordinate identity at constant z gives ρ_x|_z = -z_x/z_ρ, and applying the chain rule to a(x,ρ(x,z)) then yields (∂a/∂x)|_z = (∂a/∂x)|_ρ - (z_x/z_ρ)(∂a/∂ρ).",
+      "steps": [
+        {
+          "previousExpression": "0 = z_x + z_\\rho \\rho_x",
+          "resultExpression": "\\left.\\frac{\\partial \\rho}{\\partial x}\\right|_z = -\\frac{z_x}{z_\\rho}",
+          "operation": "Isolate the x-derivative of ρ at constant z.",
+          "explanation": "The relation obtained from the coordinate identity is solved for ρ_x|_z, using z_ρ ≠ 0.",
+          "assumptionKeys": [
+            "coordinate_derivative_relation",
+            "nonzero_z_rho",
+            "subscript_notation"
+          ]
+        },
+        {
+          "previousExpression": "a = a(x,\\rho(x,z))",
+          "resultExpression": "\\left.\\frac{\\partial a}{\\partial x}\\right|_z = \\left.\\frac{\\partial a}{\\partial x}\\right|_\\rho + \\frac{\\partial a}{\\partial \\rho}\\left.\\frac{\\partial \\rho}{\\partial x}\\right|_z",
+          "operation": "Apply the chain rule at constant z.",
+          "explanation": "Changing x at fixed z changes both the explicit x-coordinate dependence of a and its dependence through ρ(x,z).",
+          "assumptionKeys": [
+            "a_as_function_of_rho_coordinate",
+            "differentiability",
+            "subscript_notation"
+          ]
+        },
+        {
+          "previousExpression": "\\left.\\frac{\\partial a}{\\partial x}\\right|_z = \\left.\\frac{\\partial a}{\\partial x}\\right|_\\rho + \\frac{\\partial a}{\\partial \\rho}\\left(-\\frac{z_x}{z_\\rho}\\right)",
+          "resultExpression": "\\left.\\frac{\\partial a}{\\partial x}\\right|_z = \\left.\\frac{\\partial a}{\\partial x}\\right|_\\rho - \\frac{z_x}{z_\\rho}\\frac{\\partial a}{\\partial \\rho}",
+          "operation": "Substitute the expression for ρ_x|_z and simplify.",
+          "explanation": "This substitution produces equation (12.1).",
+          "assumptionKeys": [
+            "nonzero_z_rho"
+          ]
+        }
+      ],
+      "unresolved": [
+        "The auxiliary relation 0 = z_x + z_ρ ρ_x is stated in surroundingText but is not numbered in the candidate equations, so it is represented as an explicit source-premise assumption rather than a sourceEquation.",
+        "Differentiability and z_ρ ≠ 0 are not explicitly stated in the surrounding excerpt and are inferred as necessary regularity conditions."
+      ],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "79e83433542d69c114a385f77531602f41975b2f8e5c4298e90a65ec3d97f4fa"
+    },
+    "12.4": {
+      "ok": true,
+      "equationNumber": "12.4",
+      "equationId": "book_gfd_ce60786f-ch12-eq006",
+      "targetEquationNumber": "12.4",
+      "classification": "genuinely_primitive",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "montgomery_potential_definition",
+          "statement": "Introduce P as the density-coordinate pressure-like function defined by P = p + rho*g*z.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "The textbook explicitly introduces Eq. (12.4) as the definition of P rather than deriving it from an earlier equation.",
+          "evidenceQuote": "The new function P, which plays the role of pressure in the density-coordinate system, is defined as"
+        }
+      ],
+      "summary": "Equation (12.4) is an explicit definition of the Montgomery potential P rather than a consequence of earlier numbered equations.",
+      "steps": [
+        {
+          "previousExpression": "existing fields p, rho, g, z",
+          "resultExpression": "P = p + rho*g*z",
+          "operation": "define the new function P",
+          "explanation": "The source states directly that the new pressure-role function P is defined this way.",
+          "assumptionKeys": [
+            "montgomery_potential_definition"
+          ]
+        }
+      ],
+      "unresolved": [],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "038fa23040be6fd8a0aa8bf8d8180bc0331197f15480afd1026c8e9d74b30fbe"
+    },
+    "12.2": {
+      "ok": true,
+      "equationNumber": "12.2",
+      "equationId": "book_gfd_ce60786f-ch12-eq003",
+      "targetEquationNumber": "12.2",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "coordinate_map_rho_to_z",
+          "statement": "At fixed horizontal coordinates and time, the transformed vertical coordinate is a smooth invertible map z = z(..., rho, ...), with local derivative z_rho != 0.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "The map is needed to change a derivative with respect to rho into one with respect to z; invertibility permits division by z_rho."
+        },
+        {
+          "key": "fixed_horizontal_time_partials",
+          "statement": "The partial derivatives with respect to z and rho are taken while holding the remaining independent coordinates, including the horizontal coordinates and time, fixed.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "This makes the vertical coordinate relation one-dimensional along fixed horizontal position and time."
+        },
+        {
+          "key": "differentiable_fields_chain_rule",
+          "statement": "The field a and the coordinate map z are differentiable enough for the ordinary chain rule to apply.",
+          "kind": "first-principle",
+          "explicitInSource": false,
+          "explanation": "The chain rule converts the rho derivative of a into the z derivative multiplied by z_rho."
+        },
+        {
+          "key": "subscript_derivative_notation",
+          "statement": "Subscripts denote derivatives, so z_rho = partial z / partial rho and a_rho = partial a / partial rho.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "This identifies the symbols appearing in the target equation.",
+          "evidenceQuote": "Here, subscripts denote derivatives."
+        }
+      ],
+      "summary": "Holding horizontal coordinates and time fixed, the chain rule gives a_rho = (partial a / partial z) z_rho; dividing by the implicitly nonzero transformation derivative z_rho yields equation 12.2.",
+      "steps": [
+        {
+          "previousExpression": "a = A(x, y, rho, t) = a(x, y, z(x, y, rho, t), t)",
+          "resultExpression": "a_rho at fixed x, y, t = (partial a / partial z at fixed x, y, t) * z_rho",
+          "operation": "Apply the chain rule to variations of rho while holding x, y, and t fixed.",
+          "explanation": "At fixed horizontal position and time, rho affects a only through the corresponding change in z.",
+          "assumptionKeys": [
+            "coordinate_map_rho_to_z",
+            "fixed_horizontal_time_partials",
+            "differentiable_fields_chain_rule",
+            "subscript_derivative_notation"
+          ]
+        },
+        {
+          "previousExpression": "a_rho = (partial a / partial z) * z_rho",
+          "resultExpression": "partial a / partial z = (1 / z_rho) * a_rho = (1 / z_rho) * (partial a / partial rho)",
+          "operation": "Divide both sides by the nonzero local derivative z_rho and restore derivative notation.",
+          "explanation": "Invertibility of the rho-to-z map justifies division by z_rho and produces the coefficient 1/z_rho in equation 12.2.",
+          "assumptionKeys": [
+            "coordinate_map_rho_to_z",
+            "subscript_derivative_notation"
+          ]
+        }
+      ],
+      "unresolved": [
+        "The supplied text does not explicitly write the coordinate map z = z(x, y, rho, t), state smoothness, or state z_rho != 0; these are implicit standard coordinate-transformation assumptions.",
+        "No candidate equation is mathematically substituted in this derivation; equation 12.2 follows directly from the coordinate-change chain rule and the notation convention."
+      ],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "88dbedecdc6e0fb544f95cabe2ad9d1e3639dba26c63b4c272651a1e919f91d5"
+    },
+    "12.7": {
+      "ok": true,
+      "equationNumber": "12.7",
+      "equationId": "book_gfd_ce60786f-ch12-eq009",
+      "targetEquationNumber": "12.7",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "3.5",
+          "relation": "material derivative in Cartesian coordinates",
+          "rationale": "3.5 contains w ∂a/∂z; this is the term eliminated using 12.6.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.6",
+          "relation": "vertical velocity on a density surface",
+          "rationale": "Substituting 12.6 removes the vertical advection term.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.1",
+          "relation": "horizontal derivative change of variables",
+          "rationale": "Rewrites constant-z derivatives as constant-density derivatives.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.2",
+          "relation": "vertical derivative change of variables",
+          "rationale": "Converts ∂/∂z to (1/z_ρ) ∂/∂ρ and completes the cancellation.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "isopycnals_material",
+          "statement": "Dρ/Dt = 0, so density surfaces are material and w is given by (12.6).",
+          "kind": "physical",
+          "explicitInSource": true,
+          "explanation": "Equation 12.6 enforces Dρ/Dt = 0."
+        }
+      ],
+      "summary": "Substituting w from (12.6) into the material derivative (3.5) and using the change-of-variable rules (12.1)-(12.2) cancels the vertical derivatives and leaves horizontal advection at constant density.",
+      "steps": [
+        {
+          "previousExpression": "D a/Dt = ∂a/∂t + u ∂a/∂x + v ∂a/∂y + w ∂a/∂z (3.5)",
+          "resultExpression": "D a/Dt = ∂a/∂t + u ∂a/∂x + v ∂a/∂y + (z_t + u z_x + v z_y) ∂a/∂z",
+          "operation": "Substitute w from (12.6) into the material derivative (3.5).",
+          "explanation": "This is the vertical velocity required for a parcel to remain on its density surface.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "Use 12.1 and 12.2 at constant ρ",
+          "resultExpression": "d/dt = ∂/∂t + u ∂/∂x + v ∂/∂y (derivatives at constant ρ)",
+          "operation": "Apply the density-coordinate derivative rules; the z-derivative terms cancel.",
+          "explanation": "The third spatial advection term disappears because there is no motion across density surfaces.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.8a": {
+      "ok": true,
+      "equationNumber": "12.8a",
+      "equationId": "book_gfd_ce60786f-ch12-eq010",
+      "targetEquationNumber": "12.8a",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "4.21c",
+          "relation": "recapitulated horizontal momentum equations",
+          "rationale": "Supplies the pressure-gradient and Coriolis terms before the density-coordinate transformation.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.4",
+          "relation": "definition of the Montgomery potential P = p + ρgz",
+          "rationale": "Replaces the pressure gradient at constant z by the gradient of P at constant ρ.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.7",
+          "relation": "material derivative at constant ρ",
+          "rationale": "Replaces the Cartesian material derivative in the momentum equation.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.1",
+          "relation": "horizontal derivative change of variables",
+          "rationale": "Shows ∂p/∂x|_z = ∂P/∂x|_ρ.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "frictionless_flow",
+          "statement": "Bottom stress, wind stress, and viscous friction are neglected in this set of equations.",
+          "kind": "physical",
+          "explicitInSource": true,
+          "explanation": "The text says 'in the absence of friction'."
+        }
+      ],
+      "summary": "Setting friction to zero in the x-=u component of (4.21c), replacing p by the Montgomery potential (12.4) via (12.1), and using the density-coordinate material derivative (12.7) gives (12.8a).",
+      "steps": [
+        {
+          "previousExpression": "Du/Dt − f v = −(1/ρ0) ∂p/∂x (x- or y-component of 4.21c)",
+          "resultExpression": "Du/Dt − f v = −(1/ρ0) ∂P/∂x|_ρ",
+          "operation": "Use 12.1 and 12.4 to replace the pressure gradient by the Montgomery-potential gradient at constant density.",
+          "explanation": "The friction terms are absent under the stated inviscid, frictionless assumption.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "Du/Dt = ∂u/∂t + u ∂u/∂x + v ∂u/∂y",
+          "resultExpression": "∂u/∂t + u ∂u/∂x + v ∂u/∂y − f v = −(1/ρ0) ∂P/∂x",
+          "operation": "Substitute the density-coordinate material derivative 12.7.",
+          "explanation": "Derivatives are now taken at constant ρ; u and v remain the true horizontal velocity components.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.8b": {
+      "ok": true,
+      "equationNumber": "12.8b",
+      "equationId": "book_gfd_ce60786f-ch12-eq011",
+      "targetEquationNumber": "12.8b",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "4.21c",
+          "relation": "recapitulated horizontal momentum equations",
+          "rationale": "Supplies the pressure-gradient and Coriolis terms before the density-coordinate transformation.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.4",
+          "relation": "definition of the Montgomery potential P = p + ρgz",
+          "rationale": "Replaces the pressure gradient at constant z by the gradient of P at constant ρ.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.7",
+          "relation": "material derivative at constant ρ",
+          "rationale": "Replaces the Cartesian material derivative in the momentum equation.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.1",
+          "relation": "horizontal derivative change of variables",
+          "rationale": "Shows ∂p/∂x|_z = ∂P/∂x|_ρ.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "frictionless_flow",
+          "statement": "Bottom stress, wind stress, and viscous friction are neglected in this set of equations.",
+          "kind": "physical",
+          "explicitInSource": true,
+          "explanation": "The text says 'in the absence of friction'."
+        }
+      ],
+      "summary": "Setting friction to zero in the x-=v component of (4.21c), replacing p by the Montgomery potential (12.4) via (12.1), and using the density-coordinate material derivative (12.7) gives (12.8b).",
+      "steps": [
+        {
+          "previousExpression": "Dv/Dt + f u = −(1/ρ0) ∂p/∂x (x- or y-component of 4.21c)",
+          "resultExpression": "Dv/Dt + f u = −(1/ρ0) ∂P/∂x|_ρ",
+          "operation": "Use 12.1 and 12.4 to replace the pressure gradient by the Montgomery-potential gradient at constant density.",
+          "explanation": "The friction terms are absent under the stated inviscid, frictionless assumption.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "Dv/Dt = ∂v/∂t + u ∂v/∂x + v ∂v/∂y",
+          "resultExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = −(1/ρ0) ∂P/∂x",
+          "operation": "Substitute the density-coordinate material derivative 12.7.",
+          "explanation": "Derivatives are now taken at constant ρ; u and v remain the true horizontal velocity components.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.5": {
+      "ok": true,
+      "equationNumber": "12.5",
+      "equationId": "book_gfd_ce60786f-ch12-eq007",
+      "targetEquationNumber": "12.5",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.4",
+          "relation": "defines_P",
+          "rationale": "Equation (12.4) defines the Montgomery potential as P = p + ρ g z, which supplies the expression to differentiate with respect to density.",
+          "evidenceQuote": "called the Montgomery potential"
+        },
+        {
+          "equationNumber": "12.3",
+          "relation": "substitutes_hydrostatic_derivative",
+          "rationale": "Equation (12.3) gives ∂p/∂ρ = -ρ g ∂z/∂ρ; inserting this cancels the product-rule term ρ g ∂z/∂ρ.",
+          "evidenceQuote": "the hydrostatic balance, (12.3), now takes a more compact form"
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "gravity_independent_of_density",
+          "statement": "g is independent of ρ when ∂/∂ρ is applied to ρ g z.",
+          "kind": "physical",
+          "explicitInSource": false,
+          "explanation": "Otherwise differentiating g z would produce an additional z ∂g/∂ρ term and the stated cancellation would not by itself yield g z."
+        },
+        {
+          "key": "density_partial_at_fixed_horizontal_position",
+          "statement": "∂/∂ρ is taken at fixed x and y in the isopycnal coordinate system.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "This specifies the coordinate direction in which the sum and product are differentiated.",
+          "evidenceQuote": "when density is the vertical coordinate"
+        },
+        {
+          "key": "fields_differentiable",
+          "statement": "p, z and P are differentiable functions of the coordinates to the order used by the first partial derivative.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "Allows differentiating P = p + ρ g z and applying the product rule and the supplied partial derivatives."
+        }
+      ],
+      "summary": "Differentiating P = p + ρ g z with respect to density and substituting ∂p/∂ρ = -ρ g ∂z/∂ρ from (12.3) cancels the product-rule term and leaves ∂P/∂ρ = g z.",
+      "steps": [
+        {
+          "previousExpression": "P = p + ρ g z",
+          "resultExpression": "∂P/∂ρ = ∂p/∂ρ + g z + ρ g ∂z/∂ρ",
+          "operation": "Differentiate (12.4) with respect to ρ at fixed x and y, applying the product rule to ρ z and treating g as independent of ρ.",
+          "explanation": "Expands the density derivative of the Montgomery potential into the pressure derivative plus the derivative of ρ g z.",
+          "assumptionKeys": [
+            "density_partial_at_fixed_horizontal_position",
+            "gravity_independent_of_density",
+            "fields_differentiable"
+          ]
+        },
+        {
+          "previousExpression": "∂P/∂ρ = ∂p/∂ρ + g z + ρ g ∂z/∂ρ",
+          "resultExpression": "∂P/∂ρ = -ρ g ∂z/∂ρ + g z + ρ g ∂z/∂ρ",
+          "operation": "Substitute equation (12.3), ∂p/∂ρ = -ρ g ∂z/∂ρ.",
+          "explanation": "Uses the hydrostatic balance expressed with density as the vertical coordinate.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "∂P/∂ρ = -ρ g ∂z/∂ρ + g z + ρ g ∂z/∂ρ",
+          "resultExpression": "∂P/∂ρ = g z",
+          "operation": "Cancel -ρ g ∂z/∂ρ with +ρ g ∂z/∂ρ.",
+          "explanation": "The pressure-density derivative exactly cancels the product-rule contribution from ρ g z.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "62f56272e1fe2a39d6041ce030ff0bb41bbf59d33240a9825e0e3efddfbc1919"
+    },
+    "book_gfd_ce60786f-ch12-eq005": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq005",
+      "targetEquationNumber": null,
+      "targetEquationId": "book_gfd_ce60786f-ch12-eq005",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.1",
+          "relation": "coordinate transformation",
+          "rationale": "With a = p, equation 12.1 converts the x-derivative at fixed z to one at fixed density plus a correction involving z_x, z_ρ, and ∂p/∂ρ.",
+          "evidenceQuote": "and leads to the following horizontal pressure gradient:"
+        },
+        {
+          "equationNumber": "12.3",
+          "relation": "substituted for ∂p/∂ρ",
+          "rationale": "Equation 12.3 gives ∂p/∂ρ = -ρ g ∂z/∂ρ, which replaces the last term of the coordinate transformation by +ρ g ∂z/∂x at constant density.",
+          "evidenceQuote": "With P replacing pressure, the hydrostatic balance, (12.3), now takes a more compact form:"
+        },
+        {
+          "equationNumber": "12.4",
+          "relation": "definition of P at constant density",
+          "rationale": "The definition P = p + ρ g z implies ∂P/∂x at constant ρ equals ∂p/∂x at constant ρ plus ρ g ∂z/∂x at constant ρ.",
+          "evidenceQuote": "The new function P, which plays the role of pressure in the density-coordinate system, is defined as"
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "nonzero_z_rho",
+          "statement": "z_rho != 0, and the required partial derivatives of p and z exist, so density may be used as a coordinate and the quotient can be cancelled.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "The coordinate transformation contains z_x/z_ρ and the substitution cancels z_ρ; nonvanishing z_ρ is needed for division and for using ρ as an independent coordinate."
+        }
+      ],
+      "summary": "Apply the density-coordinate derivative transformation 12.1 to pressure, substitute the hydrostatic relation 12.3 and cancel z_ρ, then use the definition P = p + ρgz of 12.4 differentiated at constant density.",
+      "steps": [
+        {
+          "previousExpression": "∂p/∂x|_z",
+          "resultExpression": "∂p/∂x|_ρ - (z_x/z_ρ) ∂p/∂ρ",
+          "operation": "Apply the coordinate transformation 12.1 with a = p.",
+          "explanation": "Converts a horizontal derivative at fixed z to density coordinates, where z_x and z_ρ are the corresponding derivatives of z.",
+          "assumptionKeys": [
+            "nonzero_z_rho"
+          ]
+        },
+        {
+          "previousExpression": "∂p/∂x|_ρ - (z_x/z_ρ) ∂p/∂ρ",
+          "resultExpression": "∂p/∂x|_ρ + ρ g ∂z/∂x|_ρ",
+          "operation": "Substitute ∂p/∂ρ = -ρ g z_ρ from 12.3 and cancel z_ρ.",
+          "explanation": "The two minus signs produce the positive term ρ g z_x, with z_x evaluated at constant density.",
+          "assumptionKeys": [
+            "nonzero_z_rho"
+          ]
+        },
+        {
+          "previousExpression": "∂p/∂x|_ρ + ρ g ∂z/∂x|_ρ",
+          "resultExpression": "∂P/∂x|_ρ",
+          "operation": "Differentiate P = p + ρ g z with respect to x at constant ρ.",
+          "explanation": "Because ρ is held constant, differentiating 12.4 gives ∂P/∂x|_ρ = ∂p/∂x|_ρ + ρ g ∂z/∂x|_ρ.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "533676374101729a47359a5e65ced2aba3f57036d5d3d0e6874020ccf505dc4f"
+    },
+    "12.9": {
+      "ok": true,
+      "equationNumber": "12.9",
+      "equationId": "book_gfd_ce60786f-ch12-eq012",
+      "targetEquationNumber": "12.9",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "4.21d",
+          "relation": "continuity equation in Cartesian coordinates",
+          "rationale": "The equation being transformed.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.1",
+          "relation": "horizontal derivative change of variables",
+          "rationale": "Converts ∂/∂x and ∂/∂y.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.2",
+          "relation": "vertical derivative change of variables",
+          "rationale": "Converts ∂(ρw)/∂z into a density derivative.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.6",
+          "relation": "vertical velocity in density coordinates",
+          "rationale": "Eliminates w.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.10",
+          "relation": "layer-thickness definition h = −Δρ z_ρ",
+          "rationale": "Replaces z_ρ by h/Δρ.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "density_conserving_flow",
+          "statement": "Dρ/Dt = 0, so the flow is along isopycnals.",
+          "kind": "physical",
+          "explicitInSource": true,
+          "explanation": "Underlies the transformation."
+        }
+      ],
+      "summary": "Transforming the continuity equation (4.21d) with (12.1)-(12.2), eliminating w with (12.6), and introducing h by (12.10) yields the depth-coordinate continuity equation (12.9).",
+      "steps": [
+        {
+          "previousExpression": "∂ρ/∂t + ∂(ρu)/∂x + ∂(ρv)/∂y + ∂(ρw)/∂z = 0 (4.21d)",
+          "resultExpression": "∂ρ/∂t + ∂(ρu)/∂x + ∂(ρv)/∂y + ∂(ρw)/∂ρ · ∂ρ/∂z = 0",
+          "operation": "Apply 12.1-12.2 to the continuity equation.",
+          "explanation": "All derivatives are now at constant density.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "Substitute w = z_t + u z_x + v z_y (12.6) and h = −Δρ z_ρ",
+          "resultExpression": "∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y = 0",
+          "operation": "Use 12.6 to eliminate w and collect terms with the definition 12.10 of h.",
+          "explanation": "This is the layer-thickness conservation form 12.9.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.10": {
+      "ok": true,
+      "equationNumber": "12.10",
+      "equationId": "book_gfd_ce60786f-ch12-eq013",
+      "targetEquationNumber": "12.10",
+      "classification": "genuinely_primitive",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "constant_density_increment",
+          "statement": "Δρ is an arbitrary constant density difference until layers are defined; then it is the density jump between adjacent layers.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "Stated immediately after 12.10."
+        }
+      ],
+      "summary": "Equation 12.10 introduces h = −Δρ ∂z/∂ρ as a convenient layer-thickness measure; it is a definition, not a consequence of an earlier equation.",
+      "steps": [
+        {
+          "previousExpression": "∂z/∂ρ (the depth change per density change)",
+          "resultExpression": "h = −Δρ ∂z/∂ρ",
+          "operation": "Define h as minus Δρ times the depth derivative with respect to density.",
+          "explanation": "The minus sign makes h positive upward/downward as a conventional layer thickness; Δρ is an arbitrary constant density increment.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.11": {
+      "ok": true,
+      "equationNumber": "12.11",
+      "equationId": "book_gfd_ce60786f-ch12-eq014",
+      "targetEquationNumber": "12.11",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "bottom_topography_defined",
+          "statement": "The depth of the bottom below a reference level is b(x,y).",
+          "kind": "physical",
+          "explicitInSource": true,
+          "explanation": "The bottom elevation is part of the model geometry."
+        }
+      ],
+      "summary": "The bottom of the deepest layer is placed at the topographic elevation z_m = b.",
+      "steps": [
+        {
+          "previousExpression": "the bottom interface is at elevation b",
+          "resultExpression": "z_m = b",
+          "operation": "Impose the bottom boundary z = b on the deepest interface.",
+          "explanation": "This fixes the absolute vertical reference for the recurrence.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.12": {
+      "ok": true,
+      "equationNumber": "12.12",
+      "equationId": "book_gfd_ce60786f-ch12-eq015",
+      "targetEquationNumber": "12.12",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.10",
+          "relation": "definition of layer thickness from ∂z/∂ρ",
+          "rationale": "12.12 is the discretized layer-thickness relation analogous to 12.10.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "The interfaces are built upward from the bottom: z_{k−1} = z_k + h_k, the layer-thickness definition for layer k.",
+      "steps": [
+        {
+          "previousExpression": "h_k is the thickness of layer k between its lower interface z_k and upper interface z_{k−1}",
+          "resultExpression": "z_{k−1} = z_k + h_k",
+          "operation": "Add the thickness h_k to the lower-interface elevation z_k.",
+          "explanation": "Apply for k = m, ..., 1 to build all interfaces upward from 12.11.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.13": {
+      "ok": true,
+      "equationNumber": "12.13",
+      "equationId": "book_gfd_ce60786f-ch12-eq016",
+      "targetEquationNumber": "12.13",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.4",
+          "relation": "definition of Montgomery potential",
+          "rationale": "Evaluate P = p + ρgz at the top surface.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.5",
+          "relation": "hydrostatic relation in density coordinates",
+          "rationale": "The layered potential recurrence follows from the same hydrostatic balance.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "surface_pressure_known",
+          "statement": "The pressure at the top is the atmospheric pressure p_atm.",
+          "kind": "boundary_condition",
+          "explicitInSource": true,
+          "explanation": "Stated before 12.13."
+        }
+      ],
+      "summary": "At the top of the uppermost layer, P = p + ρgz becomes P_1 = p_atm + ρ0 g z0 using the free-surface pressure and reference density.",
+      "steps": [
+        {
+          "previousExpression": "At the top surface: p = p_atm and z = z0; P = p + ρ0 g z",
+          "resultExpression": "P_1 = p_atm + ρ0 g z0",
+          "operation": "Evaluate the Montgomery-potential definition 12.4 at the uppermost layer boundary.",
+          "explanation": "The uppermost density is selected as the reference density ρ0.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.14": {
+      "ok": true,
+      "equationNumber": "12.14",
+      "equationId": "book_gfd_ce60786f-ch12-eq017",
+      "targetEquationNumber": "12.14",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.5",
+          "relation": "∂P/∂ρ = gz in density coordinates",
+          "rationale": "Its finite difference over a constant-density layer is 12.14.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Discretizing the hydrostatic relation 12.5 over one layer gives P_{k+1} − P_k = Δρ g z_k, i.e. (12.14).",
+      "steps": [
+        {
+          "previousExpression": "∂P/∂ρ = g z (12.5)",
+          "resultExpression": "P_{k+1} − P_k = ∫ g z dρ ≈ g z_k Δρ",
+          "operation": "Approximate the derivative over layer k by a finite difference with density increment Δρ.",
+          "explanation": "z_k is the interface depth at the lower boundary of layer k.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "P_{k+1} − P_k = Δρ g z_k",
+          "resultExpression": "P_{k+1} = P_k + Δρ g z_k",
+          "operation": "Rearrange to the downward recursion.",
+          "explanation": "Use from k=1 downward once P_1 is known from 12.13.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq018": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq018",
+      "targetEquationNumber": null,
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.11",
+          "relation": "bottom level z_m=b",
+          "rationale": "with m=1 this fixes z1=b.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.12",
+          "relation": "interface recursion",
+          "rationale": "gives z0=z1+h1.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.13",
+          "relation": "top potential P1=p_atm+ρ0 g z0",
+          "rationale": "gives P1=ρ0 g(h1+b) after dropping the constant p_atm.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "atmospheric_pressure_constant",
+          "statement": "The atmospheric pressure p_atm is spatially constant, so its gradient vanishes and it is omitted from P1.",
+          "kind": "physical",
+          "explicitInSource": false,
+          "explanation": "The text says its gradients rarely matter and the contribution is usually omitted."
+        }
+      ],
+      "summary": "One-layer entry of Table 12.1: substituting m=1 into the interface recursion 12.12 and the potential recursion 12.13 gives z0=h1+b, z1=b and P1=ρ0 g(h1+b).",
+      "steps": [
+        {
+          "previousExpression": "m=1: z1=b from 12.11 and z0=z1+h1 from 12.12",
+          "resultExpression": "z0=h1+b, z1=b",
+          "operation": "Set m=1 in the interface recursion.",
+          "explanation": "One active layer resting on the bottom b.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "P1 = p_atm + ρ0 g z0",
+          "resultExpression": "P1 = ρ0 g(h1+b)",
+          "operation": "Insert z0=h1+b and omit the spatially constant p_atm contribution.",
+          "explanation": "Gives the Table 12.1 one-layer entry.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq020": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq020",
+      "targetEquationNumber": null,
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.11",
+          "relation": "bottom z3=b",
+          "rationale": "Anchors the three-layer recursion.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.12",
+          "relation": "interface recursion",
+          "rationale": "Produces z2=h3+b, z1=h2+h3+b, z0=h1+h2+h3+b.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.13",
+          "relation": "surface potential",
+          "rationale": "Produces P1.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.14",
+          "relation": "potential recursion",
+          "rationale": "Produces P2 and P3.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.15",
+          "relation": "reduced gravity",
+          "rationale": "Used to express the potentials with g+g′ and g+2g′.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "atmospheric_pressure_constant",
+          "statement": "Atmospheric pressure is spatially constant and omitted from P1.",
+          "kind": "physical",
+          "explicitInSource": false,
+          "explanation": "Standard simplification in Table 12.1."
+        }
+      ],
+      "summary": "Three-layer entry of Table 12.1: repeating the interface and potential recursions for m=3 produces the three depths and Montgomery potentials.",
+      "steps": [
+        {
+          "previousExpression": "z3=b; z2=z3+h3; z1=z2+h2; z0=z1+h1",
+          "resultExpression": "z0=h1+h2+h3+b; z1=h2+h3+b; z2=h3+b",
+          "operation": "Apply 12.12 upward with m=3.",
+          "explanation": "Three active layers.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "P1=ρ0g z0; P2=P1+Δρg z1; P3=P2+Δρg z2",
+          "resultExpression": "P1=ρ0g(h1+h2+h3+b); P2=ρ0gh1+ρ0(g+g′)(h2+h3+b); P3=ρ0gh1+ρ0(g+g′)h2+ρ0(g+2g′)(h3+b)",
+          "operation": "Apply 12.14 and 12.15 repeatedly.",
+          "explanation": "Gives the Table 12.1 three-layer entries.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq019": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq019",
+      "targetEquationNumber": null,
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.11",
+          "relation": "bottom z2=b",
+          "rationale": "With m=2 this anchors the recursion.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.12",
+          "relation": "interface recursion",
+          "rationale": "Gives z1=h2+b and z0=h1+h2+b.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.13",
+          "relation": "surface potential",
+          "rationale": "Gives P1=ρ0 g z0.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.14",
+          "relation": "potential recursion",
+          "rationale": "Gives P2=P1+Δρ g z1.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.15",
+          "relation": "reduced gravity g′",
+          "rationale": "Rewrites P2 in terms of g and g′.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "atmospheric_pressure_constant",
+          "statement": "Atmospheric pressure is spatially constant and omitted from P1.",
+          "kind": "physical",
+          "explicitInSource": false,
+          "explanation": "Standard simplification in Table 12.1."
+        }
+      ],
+      "summary": "Two-layer entry of Table 12.1: recursively applying z_{k−1}=z_k+h_k and P_{k+1}=P_k+Δρ g z_k gives the two interface depths and two Montgomery potentials.",
+      "steps": [
+        {
+          "previousExpression": "z2=b; z1=z2+h2; z0=z1+h1",
+          "resultExpression": "z0=h1+h2+b, z1=h2+b",
+          "operation": "Apply 12.12 upward with m=2.",
+          "explanation": "Two active layers above bottom b.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "P1=ρ0 g z0; P2=P1+Δρ g z1",
+          "resultExpression": "P1=ρ0 g(h1+h2+b); P2=ρ0 g h1+ρ0(g+g′)(h2+b)",
+          "operation": "Apply 12.13-12.14 and substitute g′=Δρ g/ρ0.",
+          "explanation": "Gives the Table 12.1 two-layer potentials.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.15": {
+      "ok": true,
+      "equationNumber": "12.15",
+      "equationId": "book_gfd_ce60786f-ch12-eq021",
+      "targetEquationNumber": "12.15",
+      "classification": "genuinely_primitive",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "reference_density_nonzero",
+          "statement": "ρ0 > 0 is the density of the uppermost layer.",
+          "kind": "mathematical",
+          "explicitInSource": true,
+          "explanation": "Needed for the definition."
+        }
+      ],
+      "summary": "Equation 12.15 defines the reduced gravity g′ = (Δρ/ρ0) g as a notational convenience for layered models.",
+      "steps": [
+        {
+          "previousExpression": "density jump Δρ and reference density ρ0",
+          "resultExpression": "g′ = Δρ g / ρ0",
+          "operation": "Define the reduced gravity.",
+          "explanation": "It replaces g in the buoyancy/pressure terms of layered equations.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.16": {
+      "ok": true,
+      "equationNumber": "12.16",
+      "equationId": "book_gfd_ce60786f-ch12-eq022",
+      "targetEquationNumber": "12.16",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.12",
+          "relation": "z0 = z1 + h1",
+          "rationale": "Relates the surface elevation to the interface depth and layer thickness.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.13",
+          "relation": "P1 = p_atm + ρ0 g z0",
+          "rationale": "Relates P1 to z0.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.14",
+          "relation": "P2 = P1 + Δρg z1",
+          "rationale": "With P2=0 gives P1=−Δρg z1.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "motionless_abyss",
+          "statement": "The lowest layer is infinitely deep and at rest, so P_{m+1}=0.",
+          "kind": "physical",
+          "explicitInSource": true,
+          "explanation": "Figure 12-3 and the text preceding 12.16."
+        }
+      ],
+      "summary": "For a single reduced-gravity layer over a motionless abyss (P2=0), the layer recursions give P1=−Δρg z1=ρ0g z0.",
+      "steps": [
+        {
+          "previousExpression": "P2=0 and P2=P1+Δρg z1 (12.14)",
+          "resultExpression": "P1=−Δρg z1",
+          "operation": "Set the abyssal Montgomery potential to zero.",
+          "explanation": "The deep layer is motionless and infinitely deep, so its potential is an arbitrary constant set to zero.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "P1=−Δρg z1 and P1=ρ0g z0 (12.13)",
+          "resultExpression": "−Δρg z1 = ρ0g z0, i.e. P1=−Δρg z1=ρ0g z0",
+          "operation": "Equate the two expressions for P1.",
+          "explanation": "This is 12.16.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq023": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq023",
+      "targetEquationNumber": null,
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.12",
+          "relation": "z0=z1+h1",
+          "rationale": "With z0=0 gives z1=−h1.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.16",
+          "relation": "relation between P1 and z1",
+          "rationale": "Determines the remaining potential relation.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "rigid_lid",
+          "statement": "z0=0, so the free surface is absent; there are m−1 independent thicknesses.",
+          "kind": "approximation",
+          "explicitInSource": true,
+          "explanation": "Definition of the rigid-lid approximation in section 12.2."
+        }
+      ],
+      "summary": "One-layer rigid-lid entry of Table 12.2: z0=0 and h1=h fixed give z1=−h1; P1 remains the independent pressure variable.",
+      "steps": [
+        {
+          "previousExpression": "Rigid lid z0=0 and 12.12 with m=1",
+          "resultExpression": "z1=−h1; h1=h fixed",
+          "operation": "Set the surface displacement to zero and fix the layer thickness.",
+          "explanation": "Rigid-lid models remove surface gravity waves.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "One-layer hydrostatic relation",
+          "resultExpression": "P1 variable",
+          "operation": "The rigid lid eliminates the surface-degree-of-freedom constraint; P1 is solved from the momentum equations.",
+          "explanation": "See Table 12.2.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq024": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq024",
+      "targetEquationNumber": null,
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.12",
+          "relation": "interface recursion",
+          "rationale": "With z0=0 gives z1=−h1 and z2=−h1−h2.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.14",
+          "relation": "P2=P1+Δρg z1",
+          "rationale": "Substitute z1=−h1 to obtain P1=P2+ρ0g′h1.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.15",
+          "relation": "g′=Δρg/ρ0",
+          "rationale": "Converts Δρg to ρ0g′.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "rigid_lid",
+          "statement": "z0=0 and h1+h2=h is fixed.",
+          "kind": "approximation",
+          "explicitInSource": true,
+          "explanation": "Rigid-lid assumption."
+        }
+      ],
+      "summary": "Two-layer rigid-lid entry of Table 12.2: with z0=0 the interface recursion fixes z1=−h1, z2=−h1−h2, h1+h2=h, while 12.14 and 12.15 give P1=P2+ρ0g′h1.",
+      "steps": [
+        {
+          "previousExpression": "z0=0; z1=z2+h2; z0=z1+h1",
+          "resultExpression": "z1=−h1, z2=−h1−h2, h1+h2=h",
+          "operation": "Apply 12.12 with z0=0 and m=2.",
+          "explanation": "The total depth h is fixed under the rigid lid.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "P1=P2+Δρg h1",
+          "resultExpression": "P1=P2+ρ0 g′ h1",
+          "operation": "Use 12.14 with z1=−h1 and 12.15.",
+          "explanation": "Table 12.2 two-layer entry.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq025": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq025",
+      "targetEquationNumber": null,
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.12",
+          "relation": "interface recursion",
+          "rationale": "With z0=0 gives z1, z2, z3.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.14",
+          "relation": "potential recursion",
+          "rationale": "Produces P2, P3 relations.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.15",
+          "relation": "reduced gravity",
+          "rationale": "Expresses increments as 2g′h1+g′h2 etc.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "rigid_lid",
+          "statement": "z0=0 and total thickness h is fixed.",
+          "kind": "approximation",
+          "explicitInSource": true,
+          "explanation": "Rigid-lid assumption."
+        }
+      ],
+      "summary": "Three-layer rigid-lid entry of Table 12.2: z0=0 fixes the interface depths by 12.12; repeated application of 12.14 with g′ gives the three Montgomery-potential relations.",
+      "steps": [
+        {
+          "previousExpression": "z0=0 and m=3 in 12.12",
+          "resultExpression": "z1=−h1, z2=−h1−h2, z3=−h1−h2−h3, h1+h2+h3=h",
+          "operation": "Solve the interface recursions downward from the rigid lid.",
+          "explanation": "Total depth fixed.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "Apply 12.14 successively at z1 and z2",
+          "resultExpression": "P1=P3+ρ0g′(2h1+h2), P2=P3+ρ0g′(h1+h2), P3 variable",
+          "operation": "Substitute z1,z2 and use 12.15.",
+          "explanation": "Gives the Table 12.2 three-layer entries.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.17": {
+      "ok": true,
+      "equationNumber": "12.17",
+      "equationId": "book_gfd_ce60786f-ch12-eq026",
+      "targetEquationNumber": "12.17",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.15",
+          "relation": "g′ = Δρg/ρ0",
+          "rationale": "Identifies g′ with the buoyancy jump across a layer.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "uniform_density_gradient",
+          "statement": "The density change Δρ occurs over a typical layer thickness H.",
+          "kind": "approximation",
+          "explicitInSource": true,
+          "explanation": "The text says 'an approximate expression'."
+        }
+      ],
+      "summary": "The buoyancy frequency N² = −(g/ρ0)dρ/dz is approximated over a layer of thickness H by g′/H.",
+      "steps": [
+        {
+          "previousExpression": "N² = −(g/ρ0) dρ/dz",
+          "resultExpression": "N² ≈ (g/ρ0) Δρ/H",
+          "operation": "Replace the density gradient by the finite difference Δρ/H across a layer.",
+          "explanation": "H is a typical layer thickness.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "N² ≈ (g/ρ0)Δρ/H",
+          "resultExpression": "N² = g′/H",
+          "operation": "Use 12.15.",
+          "explanation": "This is the layered analogue of the stratification frequency squared.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.20": {
+      "ok": true,
+      "equationNumber": "12.20",
+      "equationId": "book_gfd_ce60786f-ch12-eq027",
+      "targetEquationNumber": "12.20",
+      "classification": "genuinely_primitive",
+      "sourceEquations": [],
+      "assumptions": [],
+      "summary": "Equation 12.20 defines the relative vorticity ζ = ∂v/∂x − ∂u/∂y.",
+      "steps": [
+        {
+          "previousExpression": "the horizontal velocity components u and v",
+          "resultExpression": "ζ = ∂v/∂x − ∂u/∂y",
+          "operation": "Define the relative vorticity from the horizontal velocity gradient.",
+          "explanation": "This is the conventional vertical component of the curl.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.21": {
+      "ok": true,
+      "equationNumber": "12.21",
+      "equationId": "book_gfd_ce60786f-ch12-eq028",
+      "targetEquationNumber": "12.21",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.20",
+          "relation": "definition of relative vorticity",
+          "rationale": "Supplies ζ in the numerator.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.10",
+          "relation": "h as the differential layer thickness",
+          "rationale": "Supplies the denominator h.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "constant_rotation_and_layer_thickness",
+          "statement": "f and h are well-defined fields in the layer.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "Notation."
+        }
+      ],
+      "summary": "Substituting the definition of ζ into (f+ζ)/h gives q = (f + ∂v/∂x − ∂u/∂y)/h, the layered potential vorticity.",
+      "steps": [
+        {
+          "previousExpression": "q = (f+ζ)/h",
+          "resultExpression": "q = (f + ∂v/∂x − ∂u/∂y)/h",
+          "operation": "Use ζ = ∂v/∂x − ∂u/∂y from 12.20.",
+          "explanation": "h is the layer thickness defined via 12.10.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.22": {
+      "ok": true,
+      "equationNumber": "12.22",
+      "equationId": "book_gfd_ce60786f-ch12-eq029",
+      "targetEquationNumber": "12.22",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "explicit_shallow_water_scheme",
+          "statement": "The surface gravity-wave terms are advanced explicitly on a horizontal grid with spacing Δx and step Δt.",
+          "kind": "numerical",
+          "explicitInSource": true,
+          "explanation": "The text refers to Section 9.7."
+        }
+      ],
+      "summary": "Explicit shallow-water gravity waves travel at c = √(gh), so stability of an explicit scheme requires the Courant-type constraint √(gh) Δt / Δx ≤ O(1).",
+      "steps": [
+        {
+          "previousExpression": "linear shallow-water gravity-wave speed c = √(gh)",
+          "resultExpression": "c Δt / Δx ≤ O(1)",
+          "operation": "Apply the CFL condition to the fastest surface gravity wave.",
+          "explanation": "The O(1) constant depends on the chosen discretization.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "c = √(gh)",
+          "resultExpression": "√(gh) Δt / Δx ≤ O(1)",
+          "operation": "Substitute c.",
+          "explanation": "Equation 12.22.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.6": {
+      "ok": true,
+      "equationNumber": "12.6",
+      "equationId": "book_gfd_ce60786f-ch12-eq008",
+      "targetEquationNumber": "12.6",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "4.21e",
+          "relation": "Set its diffusion terms to zero to obtain Dρ/Dt = 0 in Cartesian coordinates.",
+          "rationale": "This is the density-conservation equation solved for the vertical velocity w.",
+          "evidenceQuote": "the density-conservation equation, (4.21e) in the absence of diffusion"
+        },
+        {
+          "equationNumber": "12.1",
+          "relation": "Apply with a = ρ and evaluate ∂ρ/∂x at constant ρ.",
+          "rationale": "Converts the Cartesian horizontal density derivative at constant z into a derivative of the density-surface height z.",
+          "evidenceQuote": "With the use of (12.1)–(12.3)"
+        },
+        {
+          "equationNumber": "12.2",
+          "relation": "Apply with a = ρ to convert ∂ρ/∂z into 1/z_ρ.",
+          "rationale": "Expresses the vertical Cartesian density derivative in terms of the derivative of z with respect to ρ.",
+          "evidenceQuote": "With the use of (12.1)–(12.3)"
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "no_diffusion",
+          "statement": "The diffusive flux terms on the right-hand side of (4.21e) vanish.",
+          "kind": "approximation",
+          "explicitInSource": true,
+          "explanation": "Without this, density conservation would not read Dρ/Dt = 0 and could not be solved directly for w in the stated form.",
+          "evidenceQuote": "the density-conservation equation, (4.21e) in the absence of diffusion"
+        },
+        {
+          "key": "rho_coordinate_independence_x",
+          "statement": "At fixed ρ, ρ is independent of x: ∂ρ/∂x|_ρ = 0.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "This removes the constant-ρ derivative in the application of (12.1) to a = ρ.",
+          "evidenceQuote": "$\\partial\\rho/\\partial x|_{\\rho}=0$"
+        },
+        {
+          "key": "rho_coordinate_independence_y_t",
+          "statement": "As a coordinate, ρ is also independent of y and t at fixed ρ: ∂ρ/∂y|_ρ = ∂ρ/∂t|_ρ = 0.",
+          "kind": "definitional",
+          "explicitInSource": false,
+          "explanation": "The source states the x-independence explicitly; the y- and t-independences are needed analogously."
+        },
+        {
+          "key": "density_coordinate_chart_regularity",
+          "statement": "Locally z = z(x,y,ρ,t) is a smooth graph with z_ρ ≠ 0, and the x-coordinate transformation rule (12.1) applies analogously in y and t.",
+          "kind": "mathematical",
+          "explicitInSource": false,
+          "explanation": "This permits division by z_ρ and supplies the y- and time analogues of the transformation used for the Cartesian density derivatives."
+        },
+        {
+          "key": "constant_rho_partials",
+          "statement": "The derivatives of z in (12.6) are evaluated at constant ρ.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "Fixes the independent coordinates in the resulting expression for w.",
+          "evidenceQuote": "where the derivatives are now taken at constant ρ."
+        }
+      ],
+      "summary": "With diffusion absent, density conservation Dρ/Dt = 0 is rewritten using the constant-ρ coordinate transformation identities for ∂ρ/∂x, ∂ρ/∂y, ∂ρ/∂t, and ∂ρ/∂z; multiplying by z_ρ yields w = z_t + u z_x + v z_y.",
+      "steps": [
+        {
+          "previousExpression": "4.21e with the diffusive right-hand side",
+          "resultExpression": "∂ρ/∂t|_z + u ∂ρ/∂x|_z + v ∂ρ/∂y|_z + w ∂ρ/∂z|x,y = 0",
+          "operation": "Set the diffusion terms to zero",
+          "explanation": "In the absence of diffusion, density is conserved materially and the equation can be solved algebraically for w.",
+          "assumptionKeys": [
+            "no_diffusion"
+          ]
+        },
+        {
+          "previousExpression": "∂ρ/∂z = (1/z_ρ) ∂ρ/∂ρ",
+          "resultExpression": "∂ρ/∂z = 1/z_ρ",
+          "operation": "Apply (12.2) with a = ρ",
+          "explanation": "The derivative of ρ with respect to itself is one; the inverse relation requires z_ρ ≠ 0.",
+          "assumptionKeys": [
+            "density_coordinate_chart_regularity"
+          ]
+        },
+        {
+          "previousExpression": "∂ρ/∂x|_z = ∂ρ/∂x|_ρ - (z_x/z_ρ) ∂ρ/∂ρ",
+          "resultExpression": "∂ρ/∂x|_z = -z_x/z_ρ",
+          "operation": "Apply (12.1) with a = ρ and use ∂ρ/∂x|_ρ = 0",
+          "explanation": "Here z_x = ∂z/∂x|_ρ; this expresses the Cartesian density slope in terms of the density-surface height.",
+          "assumptionKeys": [
+            "rho_coordinate_independence_x",
+            "density_coordinate_chart_regularity"
+          ]
+        },
+        {
+          "previousExpression": "y-analogue of (12.1) applied to a = ρ",
+          "resultExpression": "∂ρ/∂y|_z = -z_y/z_ρ",
+          "operation": "Use the corresponding y-coordinate derivative",
+          "explanation": "The same transformation holds for the second horizontal coordinate, with z_y = ∂z/∂y|_ρ and ∂ρ/∂y|_ρ = 0.",
+          "assumptionKeys": [
+            "rho_coordinate_independence_y_t",
+            "density_coordinate_chart_regularity"
+          ]
+        },
+        {
+          "previousExpression": "z(x,y,ρ(x,y,z,t),t) = z",
+          "resultExpression": "∂ρ/∂t|_z = -z_t/z_ρ",
+          "operation": "Differentiate the identity with respect to t at fixed x,y,z",
+          "explanation": "This gives z_t + z_ρ ∂ρ/∂t|_z = 0, so the Cartesian time derivative is -z_t/z_ρ.",
+          "assumptionKeys": [
+            "rho_coordinate_independence_y_t",
+            "density_coordinate_chart_regularity"
+          ]
+        },
+        {
+          "previousExpression": "(-z_t/z_ρ) + u(-z_x/z_ρ) + v(-z_y/z_ρ) + w(1/z_ρ) = 0",
+          "resultExpression": "w = z_t + u z_x + v z_y = ∂z/∂t + u ∂z/∂x + v ∂z/∂y",
+          "operation": "Substitute the four density derivatives, multiply by z_ρ, and rearrange",
+          "explanation": "The derivatives of z are taken at fixed ρ, producing (12.6).",
+          "assumptionKeys": [
+            "constant_rho_partials",
+            "density_coordinate_chart_regularity"
+          ]
+        }
+      ],
+      "unresolved": [
+        "The source text groups (12.1)–(12.3) together, but (12.3) is not algebraically required to solve the diffusion-free density equation for w.",
+        "Only the x-coordinate form (12.1) is explicitly displayed; the y- and time-coordinate analogues used above are inferred from the smooth inverse coordinate chart."
+      ],
+      "provider": "openai_compatible",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "source-chain-extractor-v1",
+      "inputHash": "4811f73cc2001f97bcba130b7b9f70da49df7b285de1fa21e80804398d8e256e"
+    },
+    "12.24": {
+      "ok": true,
+      "equationNumber": "12.24",
+      "equationId": "book_gfd_ce60786f-ch12-eq031",
+      "targetEquationNumber": "12.24",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.9",
+          "relation": "layer continuity",
+          "rationale": "Summed over layers.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.27",
+          "relation": "definition of Ũ",
+          "rationale": "Collects the sum of hu terms.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.28",
+          "relation": "definition of Ṽ",
+          "rationale": "Collects the sum of hv terms.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Summing the layer continuity equations 12.9 over all m layers gives a total-depth divergence equation for h and the transports Ũ, Ṽ (as printed, 12.24).",
+      "steps": [
+        {
+          "previousExpression": "∂h_k/∂t + ∂(h_k u_k)/∂x + ∂(h_k v_k)/∂y = 0 for k=1..m",
+          "resultExpression": "∂h/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0",
+          "operation": "Sum 12.9 over all layers and introduce 12.27-12.28.",
+          "explanation": "This is the total-depth equation, obtained before using 12.26.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.23": {
+      "ok": true,
+      "equationNumber": "12.23",
+      "equationId": "book_gfd_ce60786f-ch12-eq030",
+      "targetEquationNumber": "12.23",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.22",
+          "relation": "√(gh) Δt/Δx ≤ O(1)",
+          "rationale": "The gravity-wave condition for the full-gravity model.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.15",
+          "relation": "g′ = Δρg/ρ0",
+          "rationale": "Replaces g in a reduced-gravity model.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Replacing g by the reduced gravity g′ in the shallow-water stability condition (12.22) gives the reduced-gravity CFL condition √(g′h) Δt/Δx ≤ O(1).",
+      "steps": [
+        {
+          "previousExpression": "√(g h) Δt/Δx ≤ O(1)",
+          "resultExpression": "√(g′ h) Δt/Δx ≤ O(1)",
+          "operation": "Use reduced gravity g′ in place of g.",
+          "explanation": "The reduced-gravity model no longer supports the fast surface gravity waves.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.25": {
+      "ok": true,
+      "equationNumber": "12.25",
+      "equationId": "book_gfd_ce60786f-ch12-eq032",
+      "targetEquationNumber": "12.25",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.24",
+          "relation": "total-depth continuity",
+          "rationale": "Supplies ∂h/∂t.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.26",
+          "relation": "h = H − b + η",
+          "rationale": "Gives ∂h/∂t = ∂η/∂t for fixed b.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Using h = H − b + η (12.26) in the total-depth divergence equation 12.24 gives ∂η/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0 when the bottom b is time-independent.",
+      "steps": [
+        {
+          "previousExpression": "∂h/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0 (12.24)",
+          "resultExpression": "∂η/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0",
+          "operation": "Differentiate 12.26 in time: ∂h/∂t = ∂η/∂t, since H and b are time-independent.",
+          "explanation": "This is the external (barotropic) mode continuity equation 12.25.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.26": {
+      "ok": true,
+      "equationNumber": "12.26",
+      "equationId": "book_gfd_ce60786f-ch12-eq033",
+      "targetEquationNumber": "12.26",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.12",
+          "relation": "interface recursion",
+          "rationale": "The sum of layer thicknesses telescopes to z0−zm.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "bottom_time_independent",
+          "statement": "b(x,y) is fixed in time.",
+          "kind": "mathematical",
+          "explicitInSource": true,
+          "explanation": "Geometry of the layered domain."
+        }
+      ],
+      "summary": "The total layer depth equals the sum of the layer thicknesses and, geometrically, the mean depth H minus bottom elevation b plus the free-surface displacement η.",
+      "steps": [
+        {
+          "previousExpression": "h = h1+h2+...+hm; z0=η; z_m=b",
+          "resultExpression": "h = H − b + η",
+          "operation": "Sum z_{k−1}=z_k+h_k over k=1..m and identify the mean depth H with the z0=0 reference.",
+          "explanation": "The depth representation 12.26.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.27": {
+      "ok": true,
+      "equationNumber": "12.27",
+      "equationId": "book_gfd_ce60786f-ch12-eq034",
+      "targetEquationNumber": "12.27",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [],
+      "summary": "Equation 12.27 defines the depth-integrated zonal transport Ũ = ∑ h_k u_k.",
+      "steps": [
+        {
+          "previousExpression": "layer thicknesses h_k and zonal velocities u_k",
+          "resultExpression": "Ũ = h1 u1 + h2 u2 + ... + hm um",
+          "operation": "Define the sum of layer zonal transports.",
+          "explanation": "This is the vertically integrated zonal mass flux per unit density.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.28": {
+      "ok": true,
+      "equationNumber": "12.28",
+      "equationId": "book_gfd_ce60786f-ch12-eq035",
+      "targetEquationNumber": "12.28",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [],
+      "summary": "Equation 12.28 defines the depth-integrated meridional transport Ṽ = ∑ h_k v_k.",
+      "steps": [
+        {
+          "previousExpression": "layer thicknesses h_k and meridional velocities v_k",
+          "resultExpression": "Ṽ = h1 v1 + h2 v2 + ... + hm vm",
+          "operation": "Define the sum of layer meridional transports.",
+          "explanation": "This is the vertically integrated meridional mass flux per unit density.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.29": {
+      "ok": true,
+      "equationNumber": "12.29",
+      "equationId": "book_gfd_ce60786f-ch12-eq036",
+      "targetEquationNumber": "12.29",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.13",
+          "relation": "P1 = p_atm + ρ0 g z0",
+          "rationale": "Set z0 = η.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "With the free-surface height z0 = η, the top value (12.13) of the Montgomery potential becomes P1 = p_atm + ρ0 g η.",
+      "steps": [
+        {
+          "previousExpression": "P1 = p_atm + ρ0 g z0 (12.13)",
+          "resultExpression": "P1 = p_atm + ρ0 g η",
+          "operation": "Identify z0 with the surface elevation η.",
+          "explanation": "Equation 12.29.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq037": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq037",
+      "targetEquationNumber": null,
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.14",
+          "relation": "P_{k+1} = P_k + Δρ g z_k",
+          "rationale": "Shift k by one to get the form for P_k.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.29",
+          "relation": "P1 = p_atm + ρ0 g η",
+          "rationale": "Provides the starting value for the recursion.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "The unnumbered recursion P_k = P_{k−1} + Δρ g z_{k−1} is a reindexed form of 12.14 (as printed without the factor g in the extract).",
+      "steps": [
+        {
+          "previousExpression": "P_{k-1+1} = P_{k-1} + Δρ g z_{k-1}",
+          "resultExpression": "P_k = P_{k-1} + Δρ g z_{k-1}",
+          "operation": "Reindex 12.14 with k→k−1.",
+          "explanation": "The displayed line in the extract omits the g; compare 12.14.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [
+        "The printed line (12.37-like unnumbered line) omits g where 12.14 has Δρ g z_k; the recurrence is recorded as printed but the g factor should be verified."
+      ],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq038": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq038",
+      "targetEquationNumber": null,
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.14",
+          "relation": "potential recursion",
+          "rationale": "Telescopes the sum of z_j.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.29",
+          "relation": "top value P1",
+          "rationale": "Starting value of the iteration.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Iterating the potential recursion from P1 yields P_k = P1 + Δρ g(z1+...+z_{k−1}).",
+      "steps": [
+        {
+          "previousExpression": "P2=P1+Δρ g z1, P3=P2+Δρ g z2, ...",
+          "resultExpression": "P_k = P1 + Δρ g (z1+z2+...+z_{k−1})",
+          "operation": "Sum 12.14 from layer 1 to k−1.",
+          "explanation": "This is the unnumbered expansion preceding 12.30; as printed the extract omits g.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [
+        "Same missing-g presentation as the preceding unnumbered line; compare 12.14."
+      ],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.30": {
+      "ok": true,
+      "equationNumber": "12.30",
+      "equationId": "book_gfd_ce60786f-ch12-eq039",
+      "targetEquationNumber": "12.30",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.14",
+          "relation": "potential recursion",
+          "rationale": "Produces the telescoping sum.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.29",
+          "relation": "top value P1",
+          "rationale": "Starting value.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Defining 𝒫_k = Δρ g(z1+...+z_{k−1}) rewrites the potential as P_k = P1 + 𝒫_k.",
+      "steps": [
+        {
+          "previousExpression": "P_k = P1 + Δρ g(z1+...+z_{k−1})",
+          "resultExpression": "P_k = P1 + 𝒫_k with 𝒫_k defined as the sum",
+          "operation": "Introduce the notation 𝒫_k for the density-variation contribution.",
+          "explanation": "Equation 12.30.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "book_gfd_ce60786f-ch12-eq040": {
+      "ok": true,
+      "equationNumber": null,
+      "equationId": "book_gfd_ce60786f-ch12-eq040",
+      "targetEquationNumber": null,
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.29",
+          "relation": "P1=p_atm+ρ0gη",
+          "rationale": "The common surface-pressure part.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.30",
+          "relation": "P_k=P1+𝒫_k",
+          "rationale": "Expresses each layer pressure as a common part plus a baroclinic part.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Replacing each P_k by P1+𝒫_k in the depth-weighted horizontal pressure-gradient sum yields (12.40), the pressure-gradient contribution to the transport equation.",
+      "steps": [
+        {
+          "previousExpression": "Σ_{k=1}^m h_k ∂P_k/∂x",
+          "resultExpression": "Σ h_k ∂(P1+𝒫_k)/∂x = h ∂P1/∂x + Σ h_k ∂𝒫_k/∂x",
+          "operation": "Substitute P_k=P1+𝒫_k and use Σ h_k = h.",
+          "explanation": "Equation 12.40 displays the unreduced sum before defining G_x.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.31": {
+      "ok": true,
+      "equationNumber": "12.31",
+      "equationId": "book_gfd_ce60786f-ch12-eq041",
+      "targetEquationNumber": "12.31",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.29",
+          "relation": "P1=p_atm+ρ0gη",
+          "rationale": "Common part of P_k.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.30",
+          "relation": "P_k=P1+𝒫_k",
+          "rationale": "Layer potential decomposition.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.26",
+          "relation": "h = Σ h_k",
+          "rationale": "The common pressure-gradient term multiplies the total depth.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Collecting the common P1 gradient in (12.40) gives h ∂P1/∂x + G_x, with G_x = Σ h_k ∂𝒫_k/∂x; this is the depth-integrated pressure-gradient term used in 12.36.",
+      "steps": [
+        {
+          "previousExpression": "Σ h_k ∂P_k/∂x = Σ h_k ∂(P1+𝒫_k)/∂x",
+          "resultExpression": "h ∂P1/∂x + G_x",
+          "operation": "Move h=Σh_k outside the P1 derivative and define G_x=Σ h_k∂𝒫_k/∂x.",
+          "explanation": "Equation 12.31.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.32": {
+      "ok": true,
+      "equationNumber": "12.32",
+      "equationId": "book_gfd_ce60786f-ch12-eq042",
+      "targetEquationNumber": "12.32",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.8a",
+          "relation": "layer x-momentum equation",
+          "rationale": "Supplies the advective fluxes.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.8b",
+          "relation": "layer y-momentum equation",
+          "rationale": "Supplies the v flux terms.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.9",
+          "relation": "layer continuity",
+          "rationale": "Provides the conservative form (h_k u_k)_t + ∂(h_k u_k u_k)/∂x + ...",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Summing the conservative-form horizontal advection terms of the layer momentum equations gives the transport advection A_x displayed in 12.32.",
+      "steps": [
+        {
+          "previousExpression": "Σ_k [∂(h_k u_k u_k)/∂x + ∂(h_k u_k v_k)/∂y]",
+          "resultExpression": "A_x as displayed in 12.32",
+          "operation": "Collect the nonlinear advective flux terms over all layers.",
+          "explanation": "This is the full (not barotropic-separated) advection sum.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.33": {
+      "ok": true,
+      "equationNumber": "12.33",
+      "equationId": "book_gfd_ce60786f-ch12-eq043",
+      "targetEquationNumber": "12.33",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.32",
+          "relation": "sum of layer advective fluxes",
+          "rationale": "Under u_k=u, v_k=v the sums factor.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "If all layer velocities equal a common velocity, the summed flux in 12.32 collapses to ∂(huu)/∂x + ∂(huv)/∂y.",
+      "steps": [
+        {
+          "previousExpression": "A_x = Σ ∂(h_k u_k u_k)/∂x + Σ ∂(h_k u_k v_k)/∂y",
+          "resultExpression": "∂(h u u)/∂x + ∂(h u v)/∂y",
+          "operation": "Set u_k=u and v_k=v independent of k and use Σ h_k = h.",
+          "explanation": "Equation 12.33.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.34": {
+      "ok": true,
+      "equationNumber": "12.34",
+      "equationId": "book_gfd_ce60786f-ch12-eq044",
+      "targetEquationNumber": "12.34",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.32",
+          "relation": "full advective flux sum A_x",
+          "rationale": "The sum from which the barotropic part is removed.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.33",
+          "relation": "barotropic advective flux",
+          "rationale": "Subtracted from A_x.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "velocity_decomposition",
+          "statement": "u_k = ū + u′_k and v_k = v̄ + v′_k with ū = Ũ/h and v̄ = Ṽ/h.",
+          "kind": "definitional",
+          "explicitInSource": true,
+          "explanation": "Text following 12.33."
+        }
+      ],
+      "summary": "Writing u_k=ū+u′_k and v_k=v̄+v′_k and subtracting the barotropic part from A_x leaves the shear-flux term B_x in 12.34.",
+      "steps": [
+        {
+          "previousExpression": "A_x = Σ ∂(h_k u_k u_k)/∂x + ∂(h_k u_k v_k)/∂y",
+          "resultExpression": "B_x = Σ ∂(h_k u′_k u′_k)/∂x + Σ ∂(h_k u′_k v′_k)/∂y",
+          "operation": "Split each layer velocity into depth-mean plus perturbation; the cross terms vanish by definition of the mean and the barotropic part is 12.33.",
+          "explanation": "Equation 12.34.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.35": {
+      "ok": true,
+      "equationNumber": "12.35",
+      "equationId": "book_gfd_ce60786f-ch12-eq045",
+      "targetEquationNumber": "12.35",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.33",
+          "relation": "common-velocity advection flux",
+          "rationale": "This is 12.33 evaluated at the mean velocity.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "The barotropic part of the vertically integrated x-momentum advection is (huu)_x + (huv)_y, with depth-mean velocities.",
+      "steps": [
+        {
+          "previousExpression": "∂(h u u)/∂x + ∂(h u v)/∂y from 12.33 with u=ū, v=v̄",
+          "resultExpression": "∂(h ū ū)/∂x + ∂(h ū v̄)/∂y",
+          "operation": "Identify u and v with the depth means ū=Ũ/h and v̄=Ṽ/h.",
+          "explanation": "Equation 12.35 is the part to be added back to the shear term.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.36": {
+      "ok": true,
+      "equationNumber": "12.36",
+      "equationId": "book_gfd_ce60786f-ch12-eq046",
+      "targetEquationNumber": "12.36",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.8a",
+          "relation": "x-momentum equation in each layer",
+          "rationale": "Base momentum balance.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.9",
+          "relation": "layer continuity",
+          "rationale": "Puts the momentum equation in conservative transport form.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.31",
+          "relation": "h ∂P1/∂x + G_x",
+          "rationale": "Integrated pressure-gradient term.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.34",
+          "relation": "B_x",
+          "rationale": "Shear advection contribution.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.35",
+          "relation": "barotropic advection",
+          "rationale": "Restores the mean-flow advection.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "Combining the depth-integrated x-momentum equation with the continuity equation and the pressure decomposition and shear flux gives the transport equation 12.36.",
+      "steps": [
+        {
+          "previousExpression": "∂(h ū)/∂t + A_x − f h v̄ = −(h/ρ0) ∂P1/∂x + ...",
+          "resultExpression": "∂(h ū)/∂t + ∂(h ū ū)/∂x + ∂(h ū v̄)/∂y − f h v̄ = −(h/ρ0) ∂P1/∂x + G_x + B_x",
+          "operation": "Sum the conservative x-momentum equations and insert 12.31, 12.34, 12.35.",
+          "explanation": "Equation 12.36; the y-component follows similarly.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.37": {
+      "ok": true,
+      "equationNumber": "12.37",
+      "equationId": "book_gfd_ce60786f-ch12-eq047",
+      "targetEquationNumber": "12.37",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.7",
+          "relation": "material derivative at constant density",
+          "rationale": "Gives the advective form of tracer conservation.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [],
+      "summary": "A material tracer with no sources satisfies dc/dt = 0 along a trajectory.",
+      "steps": [
+        {
+          "previousExpression": "tracer conservation for a material parcel",
+          "resultExpression": "dc/dt = 0",
+          "operation": "Set the material derivative of the concentration c to zero.",
+          "explanation": "The tracer is conserved following the flow.",
+          "assumptionKeys": []
+        },
+        {
+          "previousExpression": "dc/dt = ∂c/∂t + u∂c/∂x + v∂c/∂y",
+          "resultExpression": "∂c/∂t + u∂c/∂x + v∂c/∂y = 0",
+          "operation": "Expand with 12.7.",
+          "explanation": "The Lagrangian statement becomes an Eulerian advection equation.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.38a": {
+      "ok": true,
+      "equationNumber": "12.38a",
+      "equationId": "book_gfd_ce60786f-ch12-eq048",
+      "targetEquationNumber": "12.38a",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [],
+      "summary": "Equation 12.38a defines the x-component trajectory equation dx/dt = u: it is the kinematic definition of velocity for a tagged parcel.",
+      "steps": [
+        {
+          "previousExpression": "A tagged parcel moves with velocity component u(x,y,z,t)",
+          "resultExpression": "dx/dt = u(x(t),y(t),z(t),t)",
+          "operation": "Integrate the definition of velocity to obtain the trajectory component dx/dt.",
+          "explanation": "The three ODEs 12.38a–c describe the parcel path.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.38b": {
+      "ok": true,
+      "equationNumber": "12.38b",
+      "equationId": "book_gfd_ce60786f-ch12-eq049",
+      "targetEquationNumber": "12.38b",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [],
+      "summary": "Equation 12.38b defines the y-component trajectory equation dy/dt = v: it is the kinematic definition of velocity for a tagged parcel.",
+      "steps": [
+        {
+          "previousExpression": "A tagged parcel moves with velocity component v(x,y,z,t)",
+          "resultExpression": "dy/dt = v(x(t),y(t),z(t),t)",
+          "operation": "Integrate the definition of velocity to obtain the trajectory component dy/dt.",
+          "explanation": "The three ODEs 12.38a–c describe the parcel path.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.38c": {
+      "ok": true,
+      "equationNumber": "12.38c",
+      "equationId": "book_gfd_ce60786f-ch12-eq050",
+      "targetEquationNumber": "12.38c",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [],
+      "summary": "Equation 12.38c defines the z-component trajectory equation dz/dt = w: it is the kinematic definition of velocity for a tagged parcel.",
+      "steps": [
+        {
+          "previousExpression": "A tagged parcel moves with velocity component w(x,y,z,t)",
+          "resultExpression": "dz/dt = w(x(t),y(t),z(t),t)",
+          "operation": "Integrate the definition of velocity to obtain the trajectory component dz/dt.",
+          "explanation": "The three ODEs 12.38a–c describe the parcel path.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.39": {
+      "ok": true,
+      "equationNumber": "12.39",
+      "equationId": "book_gfd_ce60786f-ch12-eq051",
+      "targetEquationNumber": "12.39",
+      "classification": "derived_from_assumptions",
+      "sourceEquations": [],
+      "assumptions": [
+        {
+          "key": "characteristic_velocity_and_length",
+          "statement": "U and L are the characteristic velocity and the horizontal length scale of the current.",
+          "kind": "numerical",
+          "explicitInSource": true,
+          "explanation": "Stated immediately before 12.39."
+        }
+      ],
+      "summary": "To resolve the spatial variation of the velocity field while integrating trajectories, the displacement in one time step must not exceed the velocity length scale: U Δt ≤ L.",
+      "steps": [
+        {
+          "previousExpression": "displacement over one step is U Δt; the velocity varies on scale L",
+          "resultExpression": "U Δt ≤ L",
+          "operation": "Require the numerical trajectory step to stay within the region where the velocity field is resolved.",
+          "explanation": "This accuracy criterion is equation 12.39.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.40": {
+      "ok": true,
+      "equationNumber": "12.40",
+      "equationId": "book_gfd_ce60786f-ch12-eq052",
+      "targetEquationNumber": "12.40",
+      "classification": "derived_from_assumptions_and_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.38a",
+          "relation": "x-component trajectory equation",
+          "rationale": "Its time integral is the advective displacement.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.41",
+          "relation": "advection-diffusion equation for the concentration",
+          "rationale": "The random-walk term is chosen so that the particle density satisfies this equation.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "gaussian_random_displacement",
+          "statement": "ξ is a zero-mean, unit-variance Gaussian random variable.",
+          "kind": "numerical",
+          "explicitInSource": true,
+          "explanation": "Stated just after equation 12.40."
+        },
+        {
+          "key": "random_walk_diffusivity",
+          "statement": "The particle displacement variance is 2𝒜Δt and the drift is ∂𝒜/∂x.",
+          "kind": "numerical",
+          "explicitInSource": true,
+          "explanation": "Standard random-walk construction."
+        }
+      ],
+      "summary": "Adding a Gaussian random displacement to the integrated trajectory equation yields the stochastic random-walk update 12.40 for particle positions.",
+      "steps": [
+        {
+          "previousExpression": "x^{n+1} = x^n + ∫ u dt (from 12.38a)",
+          "resultExpression": "x^{n+1} = x^n + ∫ [u + ∂𝒜/∂x] dt + √(2 Δt 𝒜) ξ",
+          "operation": "Add the diffusive drift ∂𝒜/∂x and the Gaussian displacement √(2Δt𝒜)ξ.",
+          "explanation": "This stochastic equation describes particle trajectories including mixing.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    },
+    "12.41": {
+      "ok": true,
+      "equationNumber": "12.41",
+      "equationId": "book_gfd_ce60786f-ch12-eq053",
+      "targetEquationNumber": "12.41",
+      "classification": "derived_from_equations",
+      "sourceEquations": [
+        {
+          "equationNumber": "12.37",
+          "relation": "dc/dt=0 for conserved tracer",
+          "rationale": "Starting point of tracer conservation.",
+          "evidenceQuote": ""
+        },
+        {
+          "equationNumber": "12.40",
+          "relation": "stochastic particle update",
+          "rationale": "Its ensemble density gives the advection-diffusion equation.",
+          "evidenceQuote": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "key": "particle_ensemble_limit",
+          "statement": "The number of particles is large enough that their density approximates the concentration field.",
+          "kind": "approximation",
+          "explicitInSource": true,
+          "explanation": "Text: 'A large number of particles ... mimic the concentration evolution'."
+        }
+      ],
+      "summary": "A cloud of particles moved by 12.40 has a concentration obeying the advection-diffusion equation 12.41.",
+      "steps": [
+        {
+          "previousExpression": "Ensemble of particles following 12.40; tracer density c(x,t)",
+          "resultExpression": "∂c/∂t + u ∂c/∂x = ∂/∂x(𝒜 ∂c/∂x)",
+          "operation": "Take the forward Kolmogorov/Fokker-Planck equation for the random-walk particle density (or expand the moment equations).",
+          "explanation": "A large number of particles reproduces the Eulerian concentration equation 12.41.",
+          "assumptionKeys": []
+        }
+      ],
+      "unresolved": [],
+      "provider": "manual",
+      "model": "manual-reconstruction",
+      "promptVersion": "manual-ch12",
+      "inputHash": null
+    }
+  }
+}
