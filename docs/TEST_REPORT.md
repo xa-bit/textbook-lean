@@ -1436,3 +1436,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 8.20a/b, 8.21, 8.22, 8.23a/b, 8.24a/b, 8.25, 8.26, 8.27, 8.28, 8.29, 8.30a/b and eq050 (combined 640→656; progressive 552→568). All 16 kernel_verified.
 - Formalization: background-removed equations 8.20a/b; general solutions 8.21/8.22 and profiles 8.23a/b (Real.exp/cos/sin); Ekman transports 8.24a/b; transport divergence 8.25 and interior w 8.26; Ekman pumping chain 8.27; sloping-bottom conditions 8.28/8.29, profiles 8.30a/b, and the full ∂w/∂z expression eq050 with scalar placeholders for derivatives (vort, bx, byv=∂b/∂y renamed to avoid the keyword). Declarative statements.
 - Chapter 8: 34→50/91 verified (47 kernel_verified + 3 semantic_reviewed; 41 extracted). Global: 656 verified (508 kernel_verified + 148 semantic_reviewed), extracted 936. Reinsert: ch8 inserted 41 / skipped 50; derivations 1237. typecheck, lake build (19763 jobs), npm test 38/38 pass.
+
+
+## 115. Chapter 8 Lean batch 4: surface Ekman layer, pumping and scaling (18 equations)
+
+- Added fixtures for 8.31–8.39c and eq061/eq062/eq065 (combined 656→674; progressive 568→586). All 18 kernel_verified.
+- Formalization: sloping-bottom pumping 8.31; surface Ekman equations 8.32a/b, stress conditions 8.32c (dudz/dvdz placeholders), interior matching 8.32d; profiles 8.33a/b with Real.exp/cos/sin and Real.pi; transports 8.34a/b; pumping eq061/eq062 and divergence 8.35; depth/viscosity estimates 8.37/8.38 and scaling chain eq065 via same-order existential constants; time-dependent variable-viscosity momentum 8.39a/b and hydrostatic 8.39c. Complex derivative blocks are scalar placeholders; declarative statements.
+- Chapter 8: 50→68/91 verified (65 kernel_verified + 3 semantic_reviewed; 23 extracted). Global: 674 verified (526 kernel_verified + 148 semantic_reviewed), extracted 918. Reinsert: ch8 inserted 23 / skipped 68; derivations 1237. typecheck, lake build (19799 jobs), npm test 38/38 pass.
