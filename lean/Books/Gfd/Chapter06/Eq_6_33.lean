@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 6.4 (chapter 6)
 Target equation: (6.33)
-Source equations used: (6.33)
+Source equations used: (6.33), (6.31), (6.32), (6.22)
 Formalization provenance: curated_fixture
 Theorem: upwind_update_definition_6_33
 Imports: Mathlib

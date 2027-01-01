@@ -24733,36 +24733,101 @@
       "summary": "Definitional Lean predicate for (6.10): ∂c/∂t + u∂c/∂x = 0, the one-dimensional advection equation studied in chapter 6 and used as the model problem for the chapter-15 advection schemes.",
       "category": "definition",
       "sourceEquationNumbers": [
-        "6.10"
+        "6.10",
+        "6.3"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "neglect_diffusion_6_10",
+          "statement": "Set the diffusive flux contribution to zero in the pure-advection limit.",
+          "explanation": "The source states that advection dominates diffusion and chooses the pure-advection case.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.10",
+          "equations": [
+            "6.10",
+            "6.3"
+          ]
+        },
+        {
+          "key": "one_dimensional_x_transport_6_10",
+          "statement": "Restrict the tracer concentration to a function of x and t transported in the x-direction.",
+          "explanation": "This selects the one-dimensional x-advection balance rather than the full three-dimensional transport equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.10",
+          "equations": [
+            "6.10",
+            "6.3"
+          ]
+        },
+        {
+          "key": "no_sources_or_sinks_6_10",
+          "statement": "Set S = 0 and K c = 0 in the pure-advection tracer balance.",
+          "explanation": "The stated pure-advection case retains only advective transport, leaving no source or sink term.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.10",
+          "equations": [
+            "6.10",
+            "6.3"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean predicate for (6.10): ∂c/∂t + u∂c/∂x = 0, the one-dimensional advection equation studied in chapter 6 and used as the model problem for the chapter-15 advection schemes.",
+        "summary": "Setting the diffusive, source, and sink terms of the one-dimensional equation (6.3) to zero under the stated pure-advection assumption yields (6.10).",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (6.10)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd06_eq10"
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} = \\mathcal{A} \\frac{\\partial^2 c}{\\partial x^2} + S - K c",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} = S - K c",
+            "operation": "Drop the diffusive term \\mathcal{A}\\,\\partial^2 c/\\partial x^2.",
+            "explanation": "The pure-advection approximation neglects diffusion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "neglect_diffusion_6_10",
+              "one_dimensional_x_transport_6_10"
             ],
+            "definitionsUsed": [],
             "sourceRefs": [
-              "6.10"
+              "6.3"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} = S - K c",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} = 0",
+            "operation": "Set the source and sink contributions to zero.",
+            "explanation": "Pure advection of the tracer excludes production and removal terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_sources_or_sinks_6_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
+          "The textbook does not explicitly write the algebraic simplification from (6.3) to (6.10); equation (6.3) is used as the direct one-dimensional parent, with S and K removed because the text specifies the pure-advection case."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "pure_advection_definition_6_10",
@@ -24797,33 +24862,150 @@
       "summary": "Genuine Lean proof of (6.11): the translated profile c(x,t)=c0(x−ut) satisfies the advection equation (6.10), i.e. ∂c/∂t + u∂c/∂x = 0, by the chain rule applied to the differentiable initial profile c0.",
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
-        "6.11"
+        "6.11",
+        "6.10"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "constant_velocity_u_6_11",
+          "statement": "u is constant (and positive by convention), so the characteristic speed is uniform in x and t.",
+          "explanation": "Constant u permits the characteristic variable xi=x-u t with partial_t xi=-u and partial_x xi=1.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.11",
+          "equations": [
+            "6.11",
+            "6.10"
+          ]
+        },
+        {
+          "key": "initial_distribution_6_11",
+          "statement": "At t=0, c(x,0)=c_0(x).",
+          "explanation": "This fixes the otherwise arbitrary characteristic function F to be c_0.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.11",
+          "equations": [
+            "6.11",
+            "6.10"
+          ]
+        },
+        {
+          "key": "differentiability_for_chain_rule_6_11",
+          "statement": "c_0 and the characteristic function F are differentiable so that the chain rule may be applied.",
+          "explanation": "Needed to calculate partial_t F(x-u t) and partial_x F(x-u t) in the classical solution.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.11",
+          "equations": [
+            "6.11",
+            "6.10"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Genuine Lean proof of (6.11): the translated profile c(x,t)=c0(x−ut) satisfies the advection equation (6.10), i.e. ∂c/∂t + u∂c/∂x = 0, by the chain rule applied to the differentiable initial profile c0.",
+        "summary": "With constant u, substituting c(x,t)=F(x-u t) into equation (6.10) gives identically zero, and the initial condition identifies F with c_0, yielding c(x,t)=c_0(x-u t).",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (6.11)",
-            "operation": "Prove the relation in Lean.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
+            "previousExpression": "∂c/∂t + u ∂c/∂x = 0",
+            "resultExpression": "ξ = x - u t; c(x,t) = F(ξ)",
+            "operation": "Introduce the characteristic coordinate and an arbitrary characteristic profile",
+            "explanation": "Constant u makes the lines x-u t=constant invariant for the advection operator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_velocity_u_6_11"
+            ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "6.11"
+              "6.10"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(x,t) = F(x - u t)",
+            "resultExpression": "∂c/∂t = -u F'(x - u t),   ∂c/∂x = F'(x - u t)",
+            "operation": "Apply the chain rule",
+            "explanation": "Differentiate F with respect to its argument while holding x or t fixed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differentiability_for_chain_rule_6_11",
+              "constant_velocity_u_6_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂c/∂t + u ∂c/∂x = -u F'(x - u t) + u F'(x - u t)",
+            "resultExpression": "0",
+            "operation": "Substitute the partial derivatives into equation (6.10)",
+            "explanation": "Every profile F(x-u t) satisfies the constant-speed advection equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_velocity_u_6_11",
+              "differentiability_for_chain_rule_6_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(x,0) = F(x)",
+            "resultExpression": "F(x) = c_0(x)",
+            "operation": "Impose the initial condition at t=0",
+            "explanation": "This determines the arbitrary characteristic profile.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "initial_distribution_6_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(x,t) = F(x - u t)",
+            "resultExpression": "c(x,t) = c_0(x - u t)",
+            "operation": "Replace F by c_0",
+            "explanation": "Gives the target solution using the identified initial profile.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "initial_distribution_6_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -24861,35 +25043,67 @@
       "summary": "Definitional Lean theorem for (6.13): the centered interface flux q = u(c̄_i + c̄_{i−1})/2. Direct ancestor of the centered and limited fluxes used in the chapter-15 schemes (15.32, 15.75).",
       "category": "definition",
       "sourceEquationNumbers": [
-        "6.13"
+        "6.13",
+        "6.12"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "interface_mean_closure_6_13",
+          "statement": "c|_{i-1/2} = (c_bar_i + c_bar_{i-1})/2",
+          "explanation": "The unknown local tracer concentration at the interface is approximated by the arithmetic mean of the two adjacent cell averages.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.13",
+          "equations": [
+            "6.13",
+            "6.12"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (6.13): the centered interface flux q = u(c̄_i + c̄_{i−1})/2. Direct ancestor of the centered and limited fluxes used in the chapter-15 schemes (15.32, 15.75).",
+        "summary": "Substituting the assumed centered interfacial concentration into the flux relation in (6.12) yields the interpolated flux in (6.13).",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (6.13)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd06_q13"
+            "previousExpression": "c|_{i-1/2}",
+            "resultExpression": "(c_bar_i + c_bar_{i-1})/2",
+            "operation": "replace the unknown interfacial concentration by the centered mean of adjacent cell averages",
+            "explanation": "This is the explicit numerical closure introduced in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interface_mean_closure_6_13"
             ],
+            "definitionsUsed": [],
             "sourceRefs": [
-              "6.13"
+              "6.12"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q_{i-1/2} = u c|_{i-1/2}",
+            "resultExpression": "q_tilde_{i-1/2} = u ((c_bar_i + c_bar_{i-1}) / 2)",
+            "operation": "substitute the centered interfacial concentration into the flux relation from (6.12), denoting the approximate flux by q_tilde",
+            "explanation": "The velocity factor u in (6.12) multiplies the interpolated concentration directly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interface_mean_closure_6_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -24943,34 +25157,42 @@
           "equations": [
             "6.22"
           ]
+        },
+        {
+          "key": "courant_coefficient_definition_6_22",
+          "statement": "C := u \\Delta t / \\Delta x",
+          "explanation": "The text explicitly introduces C as the abbreviation for the coefficient u Δt/Δx.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.22",
+          "equations": [
+            "6.22"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (6.22): C = uΔt/Δx, with Δx≠0. The Courant number C is the central stability parameter reused throughout the chapter-15 TVD analysis (15.73–15.84).",
+        "summary": "Equation (6.22) explicitly defines C as u Δt/Δx, so it is a primitive definitional premise rather than an equation derived from the earlier relations in the supplied surrounding text.",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (6.22)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "u \\Delta t / \\Delta x",
+            "resultExpression": "C",
+            "operation": "Introduce C as shorthand for the coefficient u Δt/Δx",
+            "explanation": "The surrounding sentence states that C is being defined by the displayed quotient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_grid_spacing_6_22"
+              "courant_coefficient_definition_6_22"
             ],
-            "definitionsUsed": [
-              "gfd06_C22"
-            ],
-            "sourceRefs": [
-              "6.22"
-            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -25010,7 +25232,8 @@
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
         "6.21",
-        "6.27"
+        "6.27",
+        "6.26"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -25028,52 +25251,129 @@
           "equations": [
             "6.27"
           ]
+        },
+        {
+          "key": "nonzero_amplitude_6_27",
+          "statement": "A \\ne 0, so the common factor A e^{i(k_x i\\Delta x-\\tilde\\omega n\\Delta t)} can be cancelled.",
+          "explanation": "Without a nonzero mode amplitude, substitution only gives the trivial identity 0 = 0 rather than a dispersion relation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.27",
+          "equations": [
+            "6.27",
+            "6.21",
+            "6.26"
+          ]
+        },
+        {
+          "key": "complex_frequency_allowed_6_27",
+          "statement": "\\tilde\\omega may be complex; the trigonometric exponential identities apply by analytic continuation.",
+          "explanation": "The trial frequency is allowed to be complex when analyzing growth or decay.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.27",
+          "equations": [
+            "6.27",
+            "6.21",
+            "6.26"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Lean proof of the leapfrog numerical dispersion relation (6.27): expand the complex exponentials of the substitution relation with Euler's formula, take imaginary parts, and cancel the common factor 2.",
+        "summary": "Substituting the Fourier trial solution (6.26) into the difference equation (6.21), cancelling the common nonzero factor, and applying the complex exponential form of the sine function yields sin(\\tilde\\omega \\Delta t) = C sin(k_x \\Delta x).",
         "steps": [
           {
-            "previousExpression": "complex dispersion relation from substituting the Fourier mode into (6.21)",
-            "resultExpression": "sin(ω̃Δt) = C sin(kxΔx)",
-            "operation": "Expand both complex exponentials (Euler), equate imaginary parts, cancel a factor 2.",
-            "explanation": "Real dispersion relation (6.27).",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "\\tilde c_i^{n+1} = \\tilde c_i^{n-1} - C\\left(\\tilde c_{i+1}^{n}-\\tilde c_{i-1}^{n}\\right), \\qquad \\tilde c_i^n=A e^{i(k_x i\\Delta x-\\tilde\\omega n\\Delta t)}",
+            "resultExpression": "e^{-i\\tilde\\omega\\Delta t}=e^{i\\tilde\\omega\\Delta t}-C\\left(e^{ik_x\\Delta x}-e^{-ik_x\\Delta x}\\right)",
+            "operation": "insert the trial solution and cancel the common exponential/amplitude factor",
+            "explanation": "Shifting n by +1 or -1 and i by +1 or -1 multiplies the trial mode by the corresponding exponential factors.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "complex_dispersion_relation_6_27"
+              "nonzero_amplitude_6_27"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "6.27",
-              "6.21"
+              "6.21",
+              "6.26"
             ],
-            "leanHelperNames": [
-              "complex_exp_cos_sin"
-            ],
-            "provenance": "reconstructed",
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           },
           {
-            "previousExpression": "complex exponential relation with z : ℂ",
-            "resultExpression": "Complex.sin z = C · Complex.sin (kx Δx)",
-            "operation": "Unfold Complex.sin = (e^{-iz}−e^{iz})·i/2 and cancel −2i.",
-            "explanation": "Complex-frequency form covering the textbook's tilde-omega that may be complex.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "e^{ik_x\\Delta x}-e^{-ik_x\\Delta x}",
+            "resultExpression": "2i\\sin(k_x\\Delta x)",
+            "operation": "apply the exponential representation of the sine function",
+            "explanation": "The spatial difference of the two neighboring modes reduces to a sine.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.21",
+              "6.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e^{-i\\tilde\\omega\\Delta t}=e^{i\\tilde\\omega\\Delta t}-2iC\\sin(k_x\\Delta x)",
+            "resultExpression": "e^{i\\tilde\\omega\\Delta t}-e^{-i\\tilde\\omega\\Delta t}=2iC\\sin(k_x\\Delta x)",
+            "operation": "rearrange the exponential terms",
+            "explanation": "Moves the temporal exponentials to one side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.21",
+              "6.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e^{i\\tilde\\omega\\Delta t}-e^{-i\\tilde\\omega\\Delta t}",
+            "resultExpression": "2i\\sin(\\tilde\\omega\\Delta t)",
+            "operation": "apply the complex exponential representation of sine",
+            "explanation": "The identity remains valid when the frequency is complex.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "complex_dispersion_relation_6_27"
+              "complex_frequency_allowed_6_27"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "6.27"
+              "6.21",
+              "6.26"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "2i\\sin(\\tilde\\omega\\Delta t)=2iC\\sin(k_x\\Delta x)",
+            "resultExpression": "\\sin(\\tilde\\omega\\Delta t)=C\\sin(k_x\\Delta x)",
+            "operation": "divide both sides by the nonzero factor 2i",
+            "explanation": "Yields the numerical dispersion relation (6.27).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.21",
+              "6.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
-        "unresolvedQuestions": [
-          "The substitution into the difference equation (6.21) itself is recorded as the explicit complex hypothesis, not derived here."
-        ],
+        "unresolvedQuestions": [],
         "unresolved": false
       },
       "lean": {
@@ -25116,7 +25416,8 @@
       "category": "mathematical_derivation",
       "sourceEquationNumbers": [
         "6.22",
-        "6.29"
+        "6.29",
+        "6.10"
       ],
       "dependsOn": [],
       "symbols": [],
@@ -25162,51 +25463,134 @@
           "equations": [
             "6.29"
           ]
+        },
+        {
+          "key": "linear_constant_speed_advection_6_29",
+          "statement": "The exact comparison mode is governed by the linear one-dimensional advection equation with constant speed u.",
+          "explanation": "This permits the constant-coefficient plane-wave relation omega = u k_x.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.29",
+          "equations": [
+            "6.29",
+            "6.10",
+            "6.22"
+          ]
+        },
+        {
+          "key": "continuous_plane_wave_mode_6_29",
+          "statement": "c(x,t) = A exp[i(k_x x - omega t)] with constant k_x and omega.",
+          "explanation": "The exact mode is the continuous counterpart of the discrete waveform introduced later; substituting it into (6.10) yields the exact dispersion relation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.29",
+          "equations": [
+            "6.29",
+            "6.10",
+            "6.22"
+          ]
+        },
+        {
+          "key": "nonzero_mode_amplitude_6_29",
+          "statement": "A is nonzero for the mode being compared.",
+          "explanation": "Allows cancelling the common exponential and amplitude when deriving omega = u k_x.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.29",
+          "equations": [
+            "6.29",
+            "6.10",
+            "6.22"
+          ]
         }
       ],
       "derivation": {
-        "summary": "Lean proof of (6.29) from C = uΔt/Δx and ω = u kx, plus verification that sin(kx x − u kx t) solves the advection equation with frequency u kx.",
+        "summary": "Substituting a continuous plane wave into the exact advection equation (6.10) gives omega = u k_x; multiplying by Delta t and using the Courant-number definition (6.22), u Delta t = C Delta x, yields (6.29).",
         "steps": [
           {
-            "previousExpression": "C = uΔt/Δx (6.22) and ω = u kx",
-            "resultExpression": "ωΔt = C kx Δx",
-            "operation": "Substitute and clear the nonzero Δx.",
-            "explanation": "(6.29) in discrete parameters.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "c = A exp[i(k_x x - omega t)] in \\partial c/\\partial t + u \\partial c/\\partial x = 0",
+            "resultExpression": "-i omega c + i u k_x c = 0, hence omega = u k_x",
+            "operation": "differentiate the plane-wave mode and substitute into the advection equation",
+            "explanation": "For a nonzero wave mode, cancellation of i c gives the exact frequency-speed relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [
-              "nonzero_grid_spacing_6_29",
-              "courant_number_6_29",
-              "exact_dispersion_relation_6_29"
+              "linear_constant_speed_advection_6_29",
+              "continuous_plane_wave_mode_6_29",
+              "nonzero_mode_amplitude_6_29"
             ],
             "definitionsUsed": [],
             "sourceRefs": [
-              "6.29",
+              "6.10",
               "6.22"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           },
           {
-            "previousExpression": "sin(kx x − u kx t)",
-            "resultExpression": "∂t sin(...) + u ∂x sin(...) = 0",
-            "operation": "Chain rule in t and x, ring.",
-            "explanation": "Verifies that the exact dispersion ω = u kx corresponds to a traveling wave solution.",
-            "validity": "Kernel-checked in Lean.",
+            "previousExpression": "omega = u k_x",
+            "resultExpression": "omega Delta t = u k_x Delta t",
+            "operation": "multiply both sides by Delta t",
+            "explanation": "Converts the frequency relation into discrete time and space increments.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "continuous_plane_wave_mode_6_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C = u Delta t/Delta x",
+            "resultExpression": "u Delta t = C Delta x",
+            "operation": "rearrange the Courant-number definition",
+            "explanation": "Equation (6.22) expresses u Delta t directly in terms of C and Delta x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
             "assumptionKeys": [],
             "definitionsUsed": [],
             "sourceRefs": [
-              "6.29"
+              "6.10",
+              "6.22"
             ],
             "leanHelperNames": [],
-            "provenance": "reconstructed",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega Delta t = u k_x Delta t and u Delta t = C Delta x",
+            "resultExpression": "omega Delta t = C k_x Delta x",
+            "operation": "substitute u Delta t = C Delta x",
+            "explanation": "This is the exact dispersion relation rewritten in discrete parameters, matching (6.29).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "The comparison with the discrete root and the origin of the π/Δt spurious mode are discussed in the text but not formalized here."
+          "The continuous plane-wave ansatz is not numbered in the supplied earlier equations; it is an implicit exact-mode assumption. The evidence quotes for (6.10) and (6.22) are taken from the supplied candidate-equation text rather than the short target-specific surroundingText span."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "exact_dispersion_discrete_6_29",
@@ -25253,36 +25637,132 @@
       "summary": "Definitional Lean theorem for (6.33): the upwind update c_i^{n+1} = c_i^n − C(c_i^n − c_{i−1}^n). Direct ancestor of the chapter-15 upwind updates (15.72), (15.77) and the TVD analysis built on them.",
       "category": "definition",
       "sourceEquationNumbers": [
-        "6.33"
+        "6.33",
+        "6.31",
+        "6.32",
+        "6.22"
       ],
       "dependsOn": [],
       "symbols": [],
-      "assumptions": [],
+      "assumptions": [
+        {
+          "key": "uniform_velocity_and_grid_6_33",
+          "statement": "u and \\Delta x are constant over the local faces i-1/2 and i+1/2.",
+          "explanation": "Allows the same u and \\Delta x in (6.32) and its index-shifted counterpart to be factored from the flux difference.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.33",
+          "equations": [
+            "6.33",
+            "6.31",
+            "6.32",
+            "6.22"
+          ]
+        },
+        {
+          "key": "identify_barred_and_tilde_concentrations_6_33",
+          "statement": "\\bar c_i^n and \\tilde c_i^n denote the same discrete concentration at the step where the finite-volume update is written as (6.33).",
+          "explanation": "(6.31) uses \\bar c, whereas (6.32) and the target use \\tilde c; the algebraic update requires identifying these discrete concentration symbols.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.33",
+          "equations": [
+            "6.33",
+            "6.31",
+            "6.32",
+            "6.22"
+          ]
+        }
+      ],
       "derivation": {
-        "summary": "Definitional Lean theorem for (6.33): the upwind update c_i^{n+1} = c_i^n − C(c_i^n − c_{i−1}^n). Direct ancestor of the chapter-15 upwind updates (15.72), (15.77) and the TVD analysis built on them.",
+        "summary": "Substituting the index-shifted upwind flux approximations from (6.32) into (6.31), then using C = u Delta t / Delta x from (6.22) and identifying the barred and tilde concentration notation, yields (6.33).",
         "steps": [
           {
-            "previousExpression": "the quantities named in the definition or premise",
-            "resultExpression": "the displayed relation (6.33)",
-            "operation": "Define the relation as a Lean predicate.",
-            "explanation": "Formalized with explicit assumptions; recorded as an ancestor of the chapter-15/16 chains where applicable.",
-            "validity": "Kernel-checked in Lean.",
-            "assumptionKeys": [],
-            "definitionsUsed": [
-              "gfd06_c33"
+            "previousExpression": "\\hat {q} _ {i + 1 / 2} - \\hat {q} _ {i - 1 / 2}",
+            "resultExpression": "u \\tilde {c} _ {i} ^ {n} - u \\tilde {c} _ {i - 1} ^ {n} = u \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "operation": "Apply (6.32) at i-1/2 and its index-shifted copy at i+1/2.",
+            "explanation": "The one-sided face-flux approximation expresses both fluxes in terms of the upstream cell concentrations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_velocity_and_grid_6_33"
             ],
+            "definitionsUsed": [],
             "sourceRefs": [
-              "6.33"
+              "6.31",
+              "6.32",
+              "6.22"
             ],
             "leanHelperNames": [],
-            "provenance": "explicit",
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar {c} _ {i} ^ {n + 1} = \\bar {c} _ {i} ^ {n} - \\frac {\\Delta t}{\\Delta x} \\left(\\hat {q} _ {i + 1 / 2} - \\hat {q} _ {i - 1 / 2}\\right)",
+            "resultExpression": "\\bar {c} _ {i} ^ {n + 1} = \\bar {c} _ {i} ^ {n} - \\frac {u \\Delta t}{\\Delta x} \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "operation": "Substitute the approximated flux difference into (6.31) and factor out u Delta t / Delta x.",
+            "explanation": "This is the discrete upwind update before replacing the coefficient by C.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_velocity_and_grid_6_33"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.31",
+              "6.32",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar {c} _ {i} ^ {n + 1} = \\bar {c} _ {i} ^ {n} - \\frac {u \\Delta t}{\\Delta x} \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "resultExpression": "\\bar {c} _ {i} ^ {n + 1} = \\bar {c} _ {i} ^ {n} - C \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "operation": "Replace u Delta t / Delta x by C using (6.22).",
+            "explanation": "Introduces the Courant number appearing in the target scheme.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.31",
+              "6.32",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar {c} _ {i} ^ {n + 1} = \\bar {c} _ {i} ^ {n} - C \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "resultExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n} - \\mathsf {C} \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "operation": "Identify the barred and tilde discrete concentrations and write C in the target notation.",
+            "explanation": "Produces exactly equation (6.33).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "identify_barred_and_tilde_concentrations_6_33"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.31",
+              "6.32",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
             "verificationStatus": "not_started"
           }
         ],
         "unresolvedQuestions": [
-          "Derivations from earlier equations are future work where noted."
+          "The supplied surroundingText for (6.33) does not itself reproduce (6.22), (6.31), or (6.32); the source-equation evidence quotes above are verbatim from the corresponding candidate equation raw fields.",
+          "The supplied target context does not explicitly state that \\bar c and \\tilde c are identified; that identification is recorded as an implicit discretization/notation assumption and is reflected in the classification."
         ],
-        "unresolved": false
+        "unresolved": true
       },
       "lean": {
         "theoremName": "upwind_update_definition_6_33",

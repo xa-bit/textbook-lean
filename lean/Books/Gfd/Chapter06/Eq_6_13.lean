@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 6.4 (chapter 6)
 Target equation: (6.13)
-Source equations used: (6.13)
+Source equations used: (6.13), (6.12)
 Formalization provenance: curated_fixture
 Theorem: centered_flux_definition_6_13
 Imports: Mathlib

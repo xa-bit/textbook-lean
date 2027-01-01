@@ -1168,3 +1168,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Use: `python3 scripts/gfd-derivation-insert.py 5 examples/gfd-ch5-derivation-proposals.json` AFTER `run` (run deletes/recreates all derivations). After insertion: derivations 361→417; chapter 5 has 69 derivations, 56 provenance=model_generated.
 - Examples for unformalized (derivation-only) equations: 5.10 ← 5.3,5.5,5.7,5.8,5.9; 5.15 ← 5.14,5.13a,5.13b,5.13c; 5.43 ← 5.42,5.37,5.36,5.26; 5.50 ← 5.47,5.48,5.49; 5.2 ← 5.1.
 - run+resume state: 361 verified (251 kernel_verified + 110 semantic_reviewed); chapter 5 still 13/69 verified. Derivatives: 417 total; ch5 69 (13 curated_fixture + 56 model_generated).
+
+
+## 82. Relationship enrichment: chapter 6 (92 equations incl. 13 unnumbered)
+
+- 92/92 proposals on first pass (examples/gfd-ch6-derivation-proposals.json; 79 numbered + 13 unnumbered). Classification: 73 derived_from_assumptions_and_equations, 8 derived_from_equations, 6 genuinely_primitive, 5 derived_from_assumptions.
+- 7 chapter-6 equations have Lean fixtures and were updated via the fixture path; the other 85 got derivation-only records via scripts/gfd-derivation-insert.py after run (run wipes all derivations). After resume+reinsert: derivations 502 total; ch6 92 (7 curated_fixture + 85 model_generated); ch5 remains 69 (56 derivation-only reinserted).
+- Unnumbered examples: eq004,eq005 ← 6.2; eq018 ← 6.14; eq043 ← 6.38; eq064 ← 6.57; eq069 ← 6.61; eq075 ← 6.57,6.63a,6.63b; eq078 ← 6.57,6.63a,6.63b,6.65; eq089 ← 6.71; eq086 ← 6.68a,6.57,6.62a; eq091 ← 6.68b,6.73,6.62b; eq008 and eq053 derived_from_assumptions (no source equation).
+- run+resume: 361 verified total (252 kernel_verified + 109 semantic_reviewed); chapter 6 7/92 verified. Chapter-6 semantic: 4 reviewed / 3 changes_requested / 85 not_started.

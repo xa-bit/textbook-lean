@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 6.4 (chapter 6)
 Target equation: (6.29)
-Source equations used: (6.22), (6.29)
+Source equations used: (6.22), (6.29), (6.10)
 Formalization provenance: curated_fixture
 Theorem: exact_dispersion_discrete_6_29
 Imports: Mathlib
