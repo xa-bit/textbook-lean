@@ -1230,3 +1230,13 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Source examples: 12.7 ← 3.5,12.6,12.1,12.2; 12.8a/b ← 4.21c,12.4,12.7,12.1; 12.9 ← 4.21d,12.1,12.2,12.6,12.10; 12.13 ← 12.4,12.5; 12.14 ← 12.5; eq018 ← 12.11,12.12,12.13; eq019/eq020 ← 12.11–12.15; 12.16 ← 12.12,12.13,12.14; rigid-lid eq023–eq025 ← 12.12,12.14,12.15,12.16; 12.17 ← 12.15; 12.21 ← 12.20,12.10; 12.23 ← 12.22,12.15; 12.25 ← 12.24,12.26; 12.30 ← 12.14,12.29; 12.31 ← 12.26,12.27,12.30; 12.36 ← 12.8a,12.9,12.31,12.34,12.35; 12.41 ← 12.37,12.40. eq037/eq038 note the printed recurrence omits the g factor present in 12.14.
 - All 53 inserted derivation-only (chapter 12 had no Lean fixtures): derivations 933→986; chapter 12 remains 0/53 verified.
 - State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–12 derivation-only records.
+
+
+## 89. Relationship enrichment: chapter 13 (73 equations incl. 6 unnumbered)
+
+- OpenCode Go REST quota still exhausted, so 4 subagents reconstructed chapter-13 proposals in parallel from the textbook text and DB context (parts: 19+18+18+18 = 73 keys). All target equations covered; 73/73 ok; source numbers all exist; assumptionKeys resolve.
+- Classification: 38 derived_from_equations, 25 derived_from_assumptions_and_equations, 7 derived_from_assumptions, 3 genuinely_primitive.
+- Examples: 13.2a–c ← 4.7a–c; 13.2e ← 4.21e,13.1; 13.3 ← 11.3; 13.4 ← 13.2a–e,13.3; 13.8 ← 13.7d; 13.9/13.10 ← 13.4; 13.15 ← 13.14c,13.14d; 13.16 ← 13.14d; 13.20 ← 13.18,13.19; 13.25 ← 13.17,13.24,13.23; eq049 ← 13.18,13.19; 13.36 ← 13.37; 13.39 ← 13.38,13.36,13.37; 13.40a–d ← 13.7a–d,13.39,13.4; 13.46 ← 13.41; eq067 is the drag expression from 13.40a–b.
+- Unresolved discrepancies flagged in proposals: printed 13.12b has +fu on the RHS (standard sign is −fu as in 4.21c/13.14b); printed 13.22 numerator is N²+f² while direct algebra gives N²−f². These are recorded rather than silently altered.
+- All 73 inserted derivation-only (chapter 13 has no Lean fixtures): derivations 986→1059; chapter 13 remains 0/73 verified.
+- State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5–13 derivation-only records.
