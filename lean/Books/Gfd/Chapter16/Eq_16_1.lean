@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 16.1 (chapter 16)
 Target equation: (16.1)
-Source equations used: (16.1)
+Source equations used: (16.1), (4.23)
 Formalization provenance: curated_fixture
 Theorem: temporal_rossby_16_1
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 16.1 (chapter 16)
 Target equation: (16.3)
-Source equations used: (16.3)
+Source equations used: (16.3), (4.25)
 Formalization provenance: curated_fixture
 Theorem: ekman_number_16_3
 Imports: Mathlib
