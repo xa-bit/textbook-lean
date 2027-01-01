@@ -1363,3 +1363,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 6.55–6.66 and unnumbered eq064/eq075/eq078 (combined 470→487; progressive 382→399). Results: 10 kernel_verified and 7 semantic_reviewed.
 - Formalization: general linear stencil 6.55 (Finset.Icc sum), grid Peclet inequality 6.56, 2-D finite-volume budget 6.57, discrete continuity 6.58, streamfunction velocity relations 6.59/6.60, 2-D advection PDE 6.61, signed upwind fluxes 6.62a/b (piecewise implications), CTU fluxes 6.63a/b and cross term 6.64, directional Courant numbers 6.65, four-point weighted CTU update 6.66, the uniform-tracer test eq064, plus the continuation fragments eq075/eq078 as named expression equalities.
 - Chapter 6: 60→77/92 verified (58 kernel_verified + 19 semantic_reviewed; 15 extracted). Global: 487 verified (355 kernel_verified + 132 semantic_reviewed), extracted 1105. Reinsert: ch6 inserted 15 / skipped 77; derivations 1237. typecheck, lake build (19425 jobs), npm test 38/38 pass.
+
+
+## 105. Chapter 6 Lean complete: operator splitting, pseudo-density and variable-density transport (15 equations)
+
+- Added the final 15 chapter-6 fixtures: 6.67, 6.68a/b, 6.69a/b, 6.70a/b, 6.71–6.74, plus unnumbered eq069, eq086, eq089, eq091 (combined 487→502; progressive 399→414). All 15 are kernel_verified.
+- Formalization: operator splitting 6.67 and split/trapezoidal steps 6.68–6.70 (L1/L2 linear operators, star intermediate arrays); upwind splitting update 6.69a/b; pseudo-density continuity 6.71 and pseudo-density-weighted tracer budget 6.72; first/second pseudo-density substeps eq089/eq091, tracer-mass substeps 6.73/6.74; uniform-tracer first step eq086; scalar derivative-slice description eq069. Face velocities and derivative values are scalar placeholders where the source indicates interface/index values.
+- Chapter 6 is now fully verified: **92/92** (73 kernel_verified + 19 semantic_reviewed), zero extracted. Global: **502 verified** (370 kernel_verified + 132 semantic_reviewed), extracted 1090. Reinsert: ch6 inserted 0 / skipped 92; derivations 1237. typecheck, lake build (19455 jobs), npm test 38/38 pass.
+- Next chapter in the all-formula Lean sequence: chapter 7 (104 equations, currently 0 extracted→formalized).

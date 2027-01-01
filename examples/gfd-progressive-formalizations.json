@@ -59348,6 +59348,2149 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch06-eq078"
+    },
+    {
+      "title": "Grid-point advection operator",
+      "summary": "The target is the nodal, non-conservative discretization of the local two-dimensional advection equation 6.61, with the advective velocity evaluated at each grid point and the spatial derivatives represented by consistent discrete operators.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.61"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nodal_gridpoint_representation_eq069",
+          "statement": "The continuous fields c, u, v are represented for this scheme by gridpoint values tilde c_{i,j}(t), u_{i,j}, v_{i,j} at the same grid location (i,j).",
+          "explanation": "The target evaluates both advective coefficients and tracer at the single grid location (i,j), rather than using staggered flux points.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.61"
+          ]
+        },
+        {
+          "key": "semi_discrete_in_space_eq069",
+          "statement": "Time remains continuous while the spatial derivatives are replaced by a discretized spatial derivative operator evaluated at (i,j).",
+          "explanation": "The target retains partial tilde c_{i,j}/partial t while displaying spatial derivatives evaluated at (i,j).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.61"
+          ]
+        },
+        {
+          "key": "consistent_constant_preserving_derivative_eq069",
+          "statement": "The discrete spatial derivative operators return zero for a spatially uniform tracer distribution.",
+          "explanation": "This consistency condition is what allows the resulting discretization to preserve uniform tracers; the text explicitly notes it does not determine the detailed stencil.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.61"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the nodal, non-conservative discretization of the local two-dimensional advection equation 6.61, with the advective velocity evaluated at each grid point and the spatial derivatives represented by consistent discrete operators.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial c}{\\partial t} + u \\frac {\\partial c}{\\partial x} + v \\frac {\\partial c}{\\partial y} = 0",
+            "resultExpression": "\\frac {\\partial \\tilde c_{i,j}}{\\partial t} + u_{i,j} D_x[\\tilde c]_{i,j} + v_{i,j} D_y[\\tilde c]_{i,j} = 0",
+            "operation": "Restrict the continuum advection equation to the nodal unknown tilde c_{i,j} and evaluate the advective velocities at (i,j).",
+            "explanation": "This replaces the continuous fields locally by gridpoint values while keeping the equation pointwise at (i,j).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nodal_gridpoint_representation_eq069",
+              "semi_discrete_in_space_eq069"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {\\partial \\tilde c_{i,j}}{\\partial t} + u_{i,j} D_x[\\tilde c]_{i,j} + v_{i,j} D_y[\\tilde c]_{i,j} = 0",
+            "resultExpression": "\\frac {\\partial \\tilde {c} _ {i , j}}{\\partial t} + u _ {i, j} \\left. \\frac {\\partial \\tilde {c}}{\\partial x} \\right| _ {i, j} + v _ {i, j} \\left. \\frac {\\partial \\tilde {c}}{\\partial y} \\right| _ {i, j} = 0",
+            "operation": "Identify D_x and D_y with the displayed discrete derivative operators evaluated at (i,j).",
+            "explanation": "This yields the target form and leaves the precise finite-difference stencil unspecified.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "consistent_constant_preserving_derivative_eq069"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact finite-difference or finite-volume stencil used for the spatial derivatives is not specified in the supplied immediate surrounding text.",
+          "The source display appears to be unnumbered or its number is not present in the supplied metadata; it falls between equations 6.61 and 6.62a.",
+          "How the nodal velocities u_{i,j}, v_{i,j} are related to the staggered interface velocities of equations 6.58-6.60 is not stated in the supplied text.",
+          "The partial-derivative terms are scalar placeholders ct, cx, cy; uij/vij are grid-point velocities."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "grid_advection_operator_069",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq069 (ct cx cy uij vij : ℝ) : Prop :=\n  ct + uij * cx + vij * cy = 0",
+        "declarationCode": "theorem grid_advection_operator_069 (ct cx cy uij vij : ℝ) :\n    gfd06_eq069 ct cx cy uij vij ↔ ct + uij * cx + vij * cy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "cx",
+          "cy",
+          "uij",
+          "vij"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "grid_advection_operator_069",
+            "description": "Grid-point advection operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq069"
+    },
+    {
+      "title": "Semi-discrete operator-splitting equation",
+      "summary": "Equation 6.67 is the spatially semi-discretized form of the two-dimensional advection equation 6.61, in which the x- and y-advection derivatives are replaced by discrete operators \\mathcal{L}_1 and \\mathcal{L}_2 acting on grid values \\tilde{c}_i, following the operator notation already used in 6.15 and the two-directional flux-divergence form of 6.57.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.67",
+        "6.61",
+        "6.15",
+        "6.57"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "semi_discrete_grid_values_6_67",
+          "statement": "c is represented by spatially discretized grid values \\tilde{c}_i while time remains continuous (semi-discretization in space only).",
+          "explanation": "Justifies replacing c by \\tilde{c}_i and writing the time derivative as an ordinary d/dt, which is exactly what makes the equation 'semi-discrete'.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.67",
+          "equations": [
+            "6.61",
+            "6.15",
+            "6.57"
+          ]
+        },
+        {
+          "key": "advection_operators_L1_L2_6_67",
+          "statement": "\\mathcal{L}_1 and \\mathcal{L}_2 are discrete operators standing for the advection operators along x and y respectively.",
+          "explanation": "Identifies the two operator terms appearing in 6.67 with the x- and y-advection terms of the continuous advection equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.67",
+          "equations": [
+            "6.61",
+            "6.15",
+            "6.57"
+          ]
+        },
+        {
+          "key": "pure_advection_no_sources_6_67",
+          "statement": "The governing problem contains only advection (no diffusion, sources, or decay terms) so the semi-discrete equation sums to zero.",
+          "explanation": "The right-hand side of 6.67 is zero because both operators are advection operators and no other terms are present.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.67",
+          "equations": [
+            "6.61",
+            "6.15",
+            "6.57"
+          ]
+        },
+        {
+          "key": "uniform_grid_and_prescribed_velocity_6_67",
+          "statement": "The spatial grid spacing in x and y is uniform and the velocity components u, v are prescribed fields at the grid.",
+          "explanation": "Needed for the directional advection terms to be expressible as fixed discrete operators \\mathcal{L}_1, \\mathcal{L}_2 independent of the time level.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.67",
+          "equations": [
+            "6.61",
+            "6.15",
+            "6.57"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 6.67 is the spatially semi-discretized form of the two-dimensional advection equation 6.61, in which the x- and y-advection derivatives are replaced by discrete operators \\mathcal{L}_1 and \\mathcal{L}_2 acting on grid values \\tilde{c}_i, following the operator notation already used in 6.15 and the two-directional flux-divergence form of 6.57.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} = 0",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + \\left(u \\frac{\\partial c}{\\partial x}\\right) + \\left(v \\frac{\\partial c}{\\partial y}\\right) = 0",
+            "operation": "group the transport terms by coordinate direction",
+            "explanation": "The 2D advection equation contains one advective term per coordinate direction, matching the two discrete operators that follow.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pure_advection_no_sources_6_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.15",
+              "6.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + \\left(u \\frac{\\partial c}{\\partial x}\\right) + \\left(v \\frac{\\partial c}{\\partial y}\\right) = 0",
+            "resultExpression": "\\frac{d \\tilde{c}_i}{d t} + \\mathcal{L}_1(\\tilde{c}_i) + \\mathcal{L}_2(\\tilde{c}_i) = 0",
+            "operation": "replace the x- and y-advection derivative operators by discrete advection operators acting on grid values, keeping the time derivative continuous",
+            "explanation": "Spatial semi-discretization turns each directional derivative into a discrete operator \\mathcal{L}_1, \\mathcal{L}_2 on \\tilde{c}_i (as in 6.15), so the time derivative of the grid value is balanced by the sum of the two discrete advective tendencies.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "semi_discrete_grid_values_6_67",
+              "advection_operators_L1_L2_6_67",
+              "uniform_grid_and_prescribed_velocity_6_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.15",
+              "6.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact spatial stencil (centered, upwind, or higher order) behind \\mathcal{L}_1 and \\mathcal{L}_2 is not fixed in the quoted passage; 6.67 is stated there as the starting point for the time-splitting scheme (6.68a,b), and the particular advection discretizations appear elsewhere in the chapter."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "operator_splitting_equation_6_67",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq67 (c : ℤ → ℝ → ℝ) (L1 L2 : (ℤ → ℝ) → (ℤ → ℝ)) : Prop :=\n  ∀ i : ℤ, ∀ t : ℝ,\n    deriv (fun τ : ℝ => c i τ) t + L1 (fun j => c j t) i + L2 (fun j => c j t) i = 0",
+        "declarationCode": "theorem operator_splitting_equation_6_67 (c : ℤ → ℝ → ℝ) (L1 L2 : (ℤ → ℝ) → (ℤ → ℝ)) :\n    gfd06_eq67 c L1 L2 ↔\n      ∀ i : ℤ, ∀ t : ℝ,\n        deriv (fun τ : ℝ => c i τ) t + L1 (fun j => c j t) i + L2 (fun j => c j t) i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "L1",
+          "L2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "operator_splitting_equation_6_67",
+            "description": "Semi-discrete operator-splitting equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.67"
+    },
+    {
+      "title": "Operator-splitting first step",
+      "summary": "Splitting the two-operator equation 6.67 into sequential substeps and applying an explicit forward-Euler step to the L1 substep gives (c_i^star - c_i^n)/Delta t + L1(c_i^n) = 0.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.68a",
+        "6.67"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "operator_time_splitting_6_68a",
+          "statement": "The combined L1+L2 evolution is advanced by sequential fractional steps rather than by discretizing both operators simultaneously.",
+          "explanation": "This permits isolating the L1 contribution in the first fractional substep.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.68a",
+          "equations": [
+            "6.67"
+          ]
+        },
+        {
+          "key": "first_substep_only_L1_6_68a",
+          "statement": "The first fractional substep retains only L1 and produces the intermediate state c_i^star; L2 is applied afterward using that updated intermediate state.",
+          "explanation": "This is why the first substep equation contains L1 and not L2.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.68a",
+          "equations": [
+            "6.67"
+          ]
+        },
+        {
+          "key": "forward_euler_first_substep_6_68a",
+          "statement": "On the first fractional substep, (c_i^star - c_i^n)/Delta t approximates d c_i/dt, and L1 is evaluated explicitly at c_i^n.",
+          "explanation": "The displayed target uses a forward time difference over Delta t and evaluates L1 at the known level n, so this temporal rule is inferred from the target rather than named separately in the prose.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.68a",
+          "equations": [
+            "6.67"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Splitting the two-operator equation 6.67 into sequential substeps and applying an explicit forward-Euler step to the L1 substep gives (c_i^star - c_i^n)/Delta t + L1(c_i^n) = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\tilde{c}_i}{dt}+\\mathcal{L}_1(\\tilde{c}_i)+\\mathcal{L}_2(\\tilde{c}_i)=0",
+            "resultExpression": "\\frac{d\\tilde{c}_i}{dt}+\\mathcal{L}_1(\\tilde{c}_i)=0 \\quad \\text{on the first fractional substep}",
+            "operation": "Split the combined evolution into sequential operator steps and retain only L1 for the first substep.",
+            "explanation": "The second operator is applied only after the first operator has produced its updated intermediate value.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "operator_time_splitting_6_68a",
+              "first_substep_only_L1_6_68a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.67"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\tilde{c}_i}{dt}+\\mathcal{L}_1(\\tilde{c}_i)=0",
+            "resultExpression": "\\frac{\\tilde{c}_i^{\\star}-\\tilde{c}_i^{n}}{\\Delta t}+\\mathcal{L}_1(\\tilde{c}_i^{n})=0",
+            "operation": "Replace the time derivative by a forward difference over Delta t and evaluate L1 explicitly at level n.",
+            "explanation": "This produces equation 6.68a with the intermediate state marked by a star.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "forward_euler_first_substep_6_68a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.67"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding prose does not explicitly call the substep rule forward Euler; explicit evaluation at level n is inferred from the displayed equation 6.68a.",
+          "The splitting error and consistency of the sequential scheme are not established by this reconstruction."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "splitting_step_one_6_68a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq68a (c cstar : ℕ → ℤ → ℝ) (L1 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ,\n    (cstar n i - c n i) / dt + L1 (fun j => c n j) i = 0",
+        "declarationCode": "theorem splitting_step_one_6_68a (c cstar : ℕ → ℤ → ℝ) (L1 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) :\n    gfd06_eq68a c cstar L1 dt ↔\n      ∀ n : ℕ, ∀ i : ℤ,\n        (cstar n i - c n i) / dt + L1 (fun j => c n j) i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cstar",
+          "L1",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "splitting_step_one_6_68a",
+            "description": "Operator-splitting first step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.68a"
+    },
+    {
+      "title": "Operator-splitting second step",
+      "summary": "Applying sequential time splitting to the evolution equation 6.67, first advancing with L1 to define $\\tilde{c}_i^{\\star}$ as in 6.68a, and then advancing with L2 using that updated intermediate value yields 6.68b.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.68b",
+        "6.67",
+        "6.68a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "sequential_time_splitting_6_68b",
+          "statement": "The evolution over one time step is replaced by two sequential operator substeps of length Delta t.",
+          "explanation": "This permits the combined operator evolution to be replaced by separate L1 and L2 updates.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.68b",
+          "equations": [
+            "6.67",
+            "6.68a"
+          ]
+        },
+        {
+          "key": "second_operator_uses_updated_intermediate_6_68b",
+          "statement": "The second operator substep is evaluated using the already updated intermediate value $\\tilde{c}_i^{\\star}$ rather than $\\tilde{c}_i^{n}$.",
+          "explanation": "This choice fixes the argument of $\\mathcal{L}_2$ in the second substep and gives the asymmetric splitting formula in 6.68b.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.68b",
+          "equations": [
+            "6.67",
+            "6.68a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying sequential time splitting to the evolution equation 6.67, first advancing with L1 to define $\\tilde{c}_i^{\\star}$ as in 6.68a, and then advancing with L2 using that updated intermediate value yields 6.68b.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\tilde{c}_i}{dt}+\\mathcal{L}_1(\\tilde{c}_i)+\\mathcal{L}_2(\\tilde{c}_i)=0",
+            "resultExpression": "\\text{advance first with }\\mathcal{L}_1\\text{ to obtain }\\tilde{c}_i^{\\star},\\text{ then advance with }\\mathcal{L}_2",
+            "operation": "Replace the combined evolution over the time step by two sequential operator substeps.",
+            "explanation": "This is the operator time-splitting construction announced immediately before 6.68a-6.68b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sequential_time_splitting_6_68b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.67",
+              "6.68a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_i^{n}\\xrightarrow{\\mathcal{L}_1\\text{ substep}}\\tilde{c}_i^{\\star}",
+            "resultExpression": "\\frac{\\tilde{c}_i^{\\star}-\\tilde{c}_i^{n}}{\\Delta t}+\\mathcal{L}_1\\left(\\tilde{c}_i^{n}\\right)=0",
+            "operation": "Discretize the first split substep with a forward Euler time difference.",
+            "explanation": "This is equation 6.68a and provides the provisional state used in the following substep.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sequential_time_splitting_6_68b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.67",
+              "6.68a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_i^{\\star}\\xrightarrow{\\mathcal{L}_2\\text{ substep}}\\tilde{c}_i^{n+1}",
+            "resultExpression": "\\frac{\\tilde{c}_i^{n+1}-\\tilde{c}_i^{\\star}}{\\Delta t}+\\mathcal{L}_2\\left(\\tilde{c}_i^{\\star}\\right)=0",
+            "operation": "Apply the second split substep over Delta t, evaluating L2 at the already updated intermediate state.",
+            "explanation": "The advance from $\\tilde{c}_i^{\\star}$ to $\\tilde{c}_i^{n+1}$ with $\\mathcal{L}_2(\\tilde{c}_i^{\\star})$ is precisely the target equation 6.68b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "second_operator_uses_updated_intermediate_6_68b",
+              "sequential_time_splitting_6_68b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.67",
+              "6.68a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "splitting_step_two_6_68b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq68b (c cstar : ℕ → ℤ → ℝ) (L2 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ,\n    (c (n + 1) i - cstar n i) / dt + L2 (fun j => cstar n j) i = 0",
+        "declarationCode": "theorem splitting_step_two_6_68b (c cstar : ℕ → ℤ → ℝ) (L2 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) :\n    gfd06_eq68b c cstar L2 dt ↔\n      ∀ n : ℕ, ∀ i : ℤ,\n        (c (n + 1) i - cstar n i) / dt + L2 (fun j => cstar n j) i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cstar",
+          "L2",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "splitting_step_two_6_68b",
+            "description": "Operator-splitting second step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.68b"
+    },
+    {
+      "title": "Upwind splitting predictor",
+      "summary": "Applying the first split substep to the positive-velocity x-upwind flux divergence gives c-star = c^n - (u dt/dx)(c_{i,j}^n - c_{i-1,j}^n), which is the target after inserting C_x = u dt/dx.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.69a",
+        "6.68a",
+        "6.57",
+        "6.62a",
+        "6.65"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_positive_u_6_69a",
+          "statement": "\\tilde{u}_{i-1/2,j}=\\tilde{u}_{i+1/2,j}=u>0",
+          "explanation": "Positivity selects the upwind branch, and uniformity makes the face velocity independent of position and equal to u.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.69a",
+          "equations": [
+            "6.68a",
+            "6.57",
+            "6.62a",
+            "6.65"
+          ]
+        },
+        {
+          "key": "first_split_x_only_6_69a",
+          "statement": "The first split substep updates only the x-direction flux divergence, with j held fixed as a passive transverse index.",
+          "explanation": "This turns the first abstract split equation into a one-dimensional x sweep at each row j, so no y flux appears in the intermediate state.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.69a",
+          "equations": [
+            "6.68a",
+            "6.57",
+            "6.62a",
+            "6.65"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the first split substep to the positive-velocity x-upwind flux divergence gives c-star = c^n - (u dt/dx)(c_{i,j}^n - c_{i-1,j}^n), which is the target after inserting C_x = u dt/dx.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde{c}_{i,j}^{\\star}-\\tilde{c}_{i,j}^{n}}{\\Delta t}+\\mathcal{L}_1(\\tilde{c}_{i,j}^{n})=0",
+            "resultExpression": "\\frac{\\tilde{c}_{i,j}^{\\star}-\\tilde{c}_{i,j}^{n}}{\\Delta t}+\\frac{\\tilde{q}_{x,i+1/2,j}-\\tilde{q}_{x,i-1/2,j}}{\\Delta x}=0",
+            "operation": "write the first split operator as the x-direction face-flux divergence",
+            "explanation": "Equation 6.68a supplies the first split substep; during this x sweep the y flux in 6.57 is omitted and j is fixed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "first_split_x_only_6_69a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{q}_{x,i+1/2,j}-\\tilde{q}_{x,i-1/2,j}",
+            "resultExpression": "u\\tilde{c}_{i,j}^{n}-u\\tilde{c}_{i-1,j}^{n}=u\\left(\\tilde{c}_{i,j}^{n}-\\tilde{c}_{i-1,j}^{n}\\right)",
+            "operation": "insert the positive-velocity upwind face fluxes",
+            "explanation": "Equation 6.62a gives q_{x,i-1/2,j}=u c_{i-1,j}^n for positive u; shifting i to i+1 gives q_{x,i+1/2,j}=u c_{i,j}^n, and uniform velocity makes both face speeds equal to u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_positive_u_6_69a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde{c}_{i,j}^{\\star}-\\tilde{c}_{i,j}^{n}}{\\Delta t}+\\frac{u\\left(\\tilde{c}_{i,j}^{n}-\\tilde{c}_{i-1,j}^{n}\\right)}{\\Delta x}=0",
+            "resultExpression": "\\tilde{c}_{i,j}^{\\star}=\\tilde{c}_{i,j}^{n}-\\frac{u\\Delta t}{\\Delta x}\\left(\\tilde{c}_{i,j}^{n}-\\tilde{c}_{i-1,j}^{n}\\right)",
+            "operation": "substitute the upwind flux difference and rearrange for the intermediate value",
+            "explanation": "Multiplying the update by dt and isolating c-star gives the unsplit upwind update with dt/dx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_{i,j}^{\\star}=\\tilde{c}_{i,j}^{n}-\\frac{u\\Delta t}{\\Delta x}\\left(\\tilde{c}_{i,j}^{n}-\\tilde{c}_{i-1,j}^{n}\\right)",
+            "resultExpression": "\\tilde{c}_{i,j}^{\\star}=\\tilde{c}_{i,j}^{n}-\\mathrm{C}_x\\left(\\tilde{c}_{i,j}^{n}-\\tilde{c}_{i-1,j}^{n}\\right)",
+            "operation": "replace u dt/dx by C_x",
+            "explanation": "Equation 6.65 defines the x-direction Courant number as C_x = u dt/dx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a",
+              "6.65"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "upwind_splitting_predictor_6_69a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq69a (c cstar : ℕ → ℤ → ℤ → ℝ) (Cx : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    cstar n i j = c n i j - Cx * (c n i j - c n (i - 1) j)",
+        "declarationCode": "theorem upwind_splitting_predictor_6_69a (c cstar : ℕ → ℤ → ℤ → ℝ) (Cx : ℝ) :\n    gfd06_eq69a c cstar Cx ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        cstar n i j = c n i j - Cx * (c n i j - c n (i - 1) j) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cstar",
+          "Cx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_splitting_predictor_6_69a",
+            "description": "Upwind splitting predictor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.69a"
+    },
+    {
+      "title": "Upwind splitting corrector",
+      "summary": "Applying the y-direction one-dimensional positive-velocity upwind update to the intermediate star state, and using C_y = v Δt / Δy, yields equation 6.69b.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.69b",
+        "6.68b",
+        "6.33",
+        "6.65",
+        "6.69a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_uniform_y_velocity_6_69b",
+          "statement": "v > 0 and v is uniform in space, so the y-direction upwind neighbor is j-1.",
+          "explanation": "Determines the donor-cell indexing in the y sweep and permits a single Courant coefficient C_y.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.69b",
+          "equations": [
+            "6.68b",
+            "6.33",
+            "6.65",
+            "6.69a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the y-direction one-dimensional positive-velocity upwind update to the intermediate star state, and using C_y = v Δt / Δy, yields equation 6.69b.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^{\\star}}{\\Delta t}+\\mathcal L_2(\\tilde c_{i,j}^{\\star})=0",
+            "resultExpression": "\\mathcal L_2(\\tilde c_{i,j}^{\\star})=\\frac{v}{\\Delta y}\\left(\\tilde c_{i,j}^{\\star}-\\tilde c_{i,j-1}^{\\star}\\right)",
+            "operation": "Specialize the second split operator to the y-direction 1D upwind scheme with v > 0.",
+            "explanation": "For positive v, the upwind flux in the y sweep uses the j-1 neighbor, as in the one-dimensional upwind update with the indices replaced by y-direction indices.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_uniform_y_velocity_6_69b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.33",
+              "6.65",
+              "6.69a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{n+1}-\\tilde c_{i,j}^{\\star}}{\\Delta t}+\\frac{v}{\\Delta y}\\left(\\tilde c_{i,j}^{\\star}-\\tilde c_{i,j-1}^{\\star}\\right)=0",
+            "resultExpression": "\\tilde c_{i,j}^{n+1}=\\tilde c_{i,j}^{\\star}-\\frac{v\\Delta t}{\\Delta y}\\left(\\tilde c_{i,j}^{\\star}-\\tilde c_{i,j-1}^{\\star}\\right)",
+            "operation": "Multiply by Δt and rearrange.",
+            "explanation": "Isolates the updated n+1 field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.33",
+              "6.65",
+              "6.69a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_{i,j}^{n+1}=\\tilde c_{i,j}^{\\star}-\\frac{v\\Delta t}{\\Delta y}\\left(\\tilde c_{i,j}^{\\star}-\\tilde c_{i,j-1}^{\\star}\\right)",
+            "resultExpression": "\\tilde {c} _ {i, j} ^ {n + 1} = \\tilde {c} _ {i, j} ^ {\\star} - \\mathrm{C} _ {y} (\\tilde {c} _ {i, j} ^ {\\star} - \\tilde {c} _ {i, j - 1} ^ {\\star})",
+            "operation": "Substitute the definition C_y = v Δt / Δy.",
+            "explanation": "This matches the target equation exactly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.33",
+              "6.65",
+              "6.69a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "upwind_splitting_corrector_6_69b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq69b (c cstar : ℕ → ℤ → ℤ → ℝ) (Cy : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i j : ℤ,\n    c (n + 1) i j = cstar n i j - Cy * (cstar n i j - cstar n i (j - 1))",
+        "declarationCode": "theorem upwind_splitting_corrector_6_69b (c cstar : ℕ → ℤ → ℤ → ℝ) (Cy : ℝ) :\n    gfd06_eq69b c cstar Cy ↔\n      ∀ n : ℕ, ∀ i j : ℤ,\n        c (n + 1) i j = cstar n i j - Cy * (cstar n i j - cstar n i (j - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cstar",
+          "Cy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_splitting_corrector_6_69b",
+            "description": "Upwind splitting corrector"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.69b"
+    },
+    {
+      "title": "Alternating-order splitting first step",
+      "summary": "After completing a (6.68) step at level n+1, alternating the operator order makes the first substep use the 6.68a forward-split form with L2 in place of L1 and the completed n+1 field in place of n, yielding (6.70a).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.70a",
+        "6.68a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "alternate_operator_order_6_70a",
+          "statement": "After a split step using (6.68), the next split step applies L2 before L1.",
+          "explanation": "This selects L2 for the first substep of the reversed splitting sequence.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.70a",
+          "equations": [
+            "6.68a"
+          ]
+        },
+        {
+          "key": "reversed_step_starts_model_n_plus_1_6_70a",
+          "statement": "The reversed-order step begins from the completed field tilde c_i^{n+1} obtained after the previous (6.68) step.",
+          "explanation": "This sets the old-time field in the first reversed substep and therefore the n+1 argument of L2.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.70a",
+          "equations": [
+            "6.68a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "After completing a (6.68) step at level n+1, alternating the operator order makes the first substep use the 6.68a forward-split form with L2 in place of L1 and the completed n+1 field in place of n, yielding (6.70a).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde c_i^{\\star}-\\tilde c_i^{n}}{\\Delta t}+\\mathcal L_1(\\tilde c_i^{n})=0",
+            "resultExpression": "\\frac{\\tilde c_i^{\\star}-\\tilde c_i^{n+1}}{\\Delta t}+\\mathcal L_2(\\tilde c_i^{n+1})=0",
+            "operation": "Swap L1 with L2 and replace the old level n by the completed level n+1 in the first-substep template.",
+            "explanation": "This implements the reversed operator order for the first substep after the (6.68) step.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alternate_operator_order_6_70a",
+              "reversed_step_starts_model_n_plus_1_6_70a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alternating_split_first_6_70a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq70a (c cstar : ℕ → ℤ → ℝ) (L2 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ,\n    (cstar n i - c (n + 1) i) / dt + L2 (fun j => c (n + 1) j) i = 0",
+        "declarationCode": "theorem alternating_split_first_6_70a (c cstar : ℕ → ℤ → ℝ) (L2 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) :\n    gfd06_eq70a c cstar L2 dt ↔\n      ∀ n : ℕ, ∀ i : ℤ,\n        (cstar n i - c (n + 1) i) / dt + L2 (fun j => c (n + 1) j) i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cstar",
+          "L2",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "alternating_split_first_6_70a",
+            "description": "Alternating-order splitting first step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.70a"
+    },
+    {
+      "title": "Alternating-order splitting second step",
+      "summary": "After the preceding L1-then-L2 step, alternating the split puts L2 first in equation 6.70a, defining c-star, and applies the remaining operator L1 to c-star in a second fractional update, yielding equation 6.70b.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.70b",
+        "6.68a",
+        "6.68b",
+        "6.70a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "alternating_operator_order_6_70b",
+          "statement": "The order of the directional splitting operators is alternated from one time step to the next.",
+          "explanation": "This reverses the prior L1-then-L2 ordering to L2-then-L1 for the next step.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.70b",
+          "equations": [
+            "6.68a",
+            "6.68b",
+            "6.70a"
+          ]
+        },
+        {
+          "key": "fractional_stage_form_6_70b",
+          "statement": "Each switched operator sweep advances the intermediate field through the forward-difference fractional update (c_new - c_old)/Delta t + L(c_old) = 0.",
+          "explanation": "This is the common form of the displayed two-stage switched step: 6.70a handles L2, and the remaining L1 sweep then defines the target equation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.70b",
+          "equations": [
+            "6.68a",
+            "6.68b",
+            "6.70a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "After the preceding L1-then-L2 step, alternating the split puts L2 first in equation 6.70a, defining c-star, and applies the remaining operator L1 to c-star in a second fractional update, yielding equation 6.70b.",
+        "steps": [
+          {
+            "previousExpression": "6.68a-6.68b: L1 then L2 over the preceding time step",
+            "resultExpression": "next step ordered as L2 then L1 from time level n+1 to n+2",
+            "operation": "reverse the operator order for the next time step",
+            "explanation": "The text explicitly alternates the order of the directional operators to preserve symmetry between the dimensions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alternating_operator_order_6_70b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.68b",
+              "6.70a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\tilde c_i^{\\star}-\\tilde c_i^{n+1})/\\Delta t+\\mathcal L_2(\\tilde c_i^{n+1})=0",
+            "resultExpression": "\\tilde c_i^{\\star}=\\tilde c_i^{n+1}-\\Delta t\\,\\mathcal L_2(\\tilde c_i^{n+1})",
+            "operation": "apply the first switched operator L2 and define the intermediate state c-star",
+            "explanation": "Equation 6.70a is the first stage of the switched-order pair.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alternating_operator_order_6_70b",
+              "fractional_stage_form_6_70b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.68b",
+              "6.70a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_i^{\\star} = \\tilde c_i^{n+1}-\\Delta t\\,\\mathcal L_2(\\tilde c_i^{n+1})",
+            "resultExpression": "(\\tilde c_i^{n+2}-\\tilde c_i^{\\star})/\\Delta t+\\mathcal L_1(\\tilde c_i^{\\star})=0",
+            "operation": "apply the remaining operator L1 to the intermediate state in the second fractional update",
+            "explanation": "Reversing L1-then-L2 leaves L1 as the second operator, which acts on the already computed intermediate field c-star to produce equation 6.70b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "alternating_operator_order_6_70b",
+              "fractional_stage_form_6_70b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.68b",
+              "6.70a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alternating_split_second_6_70b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq70b (c cstar : ℕ → ℤ → ℝ) (L1 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ,\n    (c (n + 2) i - cstar n i) / dt + L1 (fun j => cstar n j) i = 0",
+        "declarationCode": "theorem alternating_split_second_6_70b (c cstar : ℕ → ℤ → ℝ) (L1 : (ℤ → ℝ) → (ℤ → ℝ)) (dt : ℝ) :\n    gfd06_eq70b c cstar L1 dt ↔\n      ∀ n : ℕ, ∀ i : ℤ,\n        (c (n + 2) i - cstar n i) / dt + L1 (fun j => cstar n j) i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cstar",
+          "L1",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "alternating_split_second_6_70b",
+            "description": "Alternating-order splitting second step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.70b"
+    },
+    {
+      "title": "Pseudo-density conservation equation",
+      "summary": "Equation (6.71) is a newly introduced governing postulate for a density-like variable in the pseudo-compressible method, not a consequence of earlier numbered equations.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.71"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "pseudo_compressible_density_variable_6_71",
+          "statement": "A density-like variable rho is introduced solely for the pseudo-compressible approach.",
+          "explanation": "The textbook explicitly introduces rho as a density-like variable rather than identifying it with the physical fluid density.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.71",
+          "equations": []
+        },
+        {
+          "key": "two_dimensional_pseudo_mass_conservation_6_71",
+          "statement": "Local conservation of pseudo-mass is imposed in the two-dimensional x-y plane with flux components rho*u and rho*v.",
+          "explanation": "Equation (6.71) is directly introduced as the pseudo-mass conservation law for the pseudo-compressible formulation; the text does not derive it from earlier numbered equations.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.71",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.71) is a newly introduced governing postulate for a density-like variable in the pseudo-compressible method, not a consequence of earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "Pseudo-compressible approach with a density-like variable rho",
+            "resultExpression": "\\frac{\\partial}{\\partial t}(\\rho)+\\frac{\\partial}{\\partial x}(\\rho u)+\\frac{\\partial}{\\partial y}(\\rho v)=0",
+            "operation": "introduce local two-dimensional pseudo-mass balance",
+            "explanation": "The text directly writes this equation as the pseudo-mass conservation statement for the pseudo-compressible formulation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pseudo_compressible_density_variable_6_71",
+              "two_dimensional_pseudo_mass_conservation_6_71"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pseudo_density_conservation_6_71",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq71 (rho u v : ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ x y t : ℝ,\n    deriv (fun s : ℝ => rho x y s) t\n      + deriv (fun x' : ℝ => rho x' y t * u x' y t) x\n      + deriv (fun y' : ℝ => rho x y' t * v x y' t) y = 0",
+        "declarationCode": "theorem pseudo_density_conservation_6_71 (rho u v : ℝ → ℝ → ℝ → ℝ) :\n    gfd06_eq71 rho u v ↔\n      ∀ x y t : ℝ,\n        deriv (fun s : ℝ => rho x y s) t\n          + deriv (fun x' : ℝ => rho x' y t * u x' y t) x\n          + deriv (fun y' : ℝ => rho x y' t * v x y' t) y = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pseudo_density_conservation_6_71",
+            "description": "Pseudo-density conservation equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.71"
+    },
+    {
+      "title": "Pseudo-density-weighted tracer budget",
+      "summary": "Multiplying the two-dimensional tracer equation (6.61) by rho, adding c times the two-dimensional mass-continuity equation (6.71), and using the product rule yields the conservative tracer budget (6.72).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.72",
+        "6.61",
+        "6.71"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "sufficient_smoothness_6_72",
+          "statement": "rho, c, u, and v are sufficiently differentiable that the ordinary product rule applies to their products and derivatives.",
+          "explanation": "The derivation expands derivatives of rho*c, rho*u*c, and rho*v*c using the product rule.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.72",
+          "equations": [
+            "6.61",
+            "6.71"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the two-dimensional tracer equation (6.61) by rho, adding c times the two-dimensional mass-continuity equation (6.71), and using the product rule yields the conservative tracer budget (6.72).",
+        "steps": [
+          {
+            "previousExpression": "c_t + u c_x + v c_y = 0",
+            "resultExpression": "rho c_t + rho u c_x + rho v c_y = 0",
+            "operation": "multiply equation 6.61 by rho",
+            "explanation": "Prepares the rho-weighted tracer material derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.71"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho_t + (rho u)_x + (rho v)_y = 0",
+            "resultExpression": "c rho_t + c (rho u)_x + c (rho v)_y = 0",
+            "operation": "multiply equation 6.71 by c",
+            "explanation": "Supplies the density-continuity contribution needed in the conservative combination.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.71"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[rho c_t + rho u c_x + rho v c_y] + [c rho_t + c (rho u)_x + c (rho v)_y] = 0",
+            "resultExpression": "(rho c)_t + (rho u c)_x + (rho v c)_y = 0",
+            "operation": "add the two multiplied equations and regroup by the product rule",
+            "explanation": "Each grouped pair is the x-, y-, or t-derivative of the corresponding product.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_smoothness_6_72"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.61",
+              "6.71"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not show an explicit written derivation of 6.72; the source use is reconstructed algebraically from 6.61 and 6.71.",
+          "The supplied local text does not explicitly restate that c is the mass-specific tracer quantity whose volumetric inventory is rho*c; this is inferred from the form of the stated tracer budget."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pseudo_density_tracer_6_72",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq72 (rho c u v : ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ x y t : ℝ,\n    deriv (fun s : ℝ => rho x y s * c x y s) t\n      + deriv (fun x' : ℝ => rho x' y t * u x' y t * c x' y t) x\n      + deriv (fun y' : ℝ => rho x y' t * v x y' t * c x y' t) y = 0",
+        "declarationCode": "theorem pseudo_density_tracer_6_72 (rho c u v : ℝ → ℝ → ℝ → ℝ) :\n    gfd06_eq72 rho c u v ↔\n      ∀ x y t : ℝ,\n        deriv (fun s : ℝ => rho x y s * c x y s) t\n          + deriv (fun x' : ℝ => rho x' y t * u x' y t * c x' y t) x\n          + deriv (fun y' : ℝ => rho x y' t * v x y' t * c x y' t) y = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "c",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pseudo_density_tracer_6_72",
+            "description": "Pseudo-density-weighted tracer budget"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.72"
+    },
+    {
+      "title": "Pseudo-density first-substep update",
+      "summary": "The target is the first x-direction split and staggered-grid discretization of the continuity equation 6.71, with rho held constant so that it factors out of the x-flux difference.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.71"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_rho_first_substep_eq089",
+          "statement": "During the first substep, rho is held constant and factors out of the x-flux operator.",
+          "explanation": "This permits replacing ∂(ρu)/∂x by ρ ∂u/∂x before discretization.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.71"
+          ]
+        },
+        {
+          "key": "x_direction_first_split_eq089",
+          "statement": "The first split substep advances only the x-direction contribution and defers the y-direction flux.",
+          "explanation": "The target contains only the difference of u at the x-interfaces.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.71"
+          ]
+        },
+        {
+          "key": "staggered_cell_discretization_eq089",
+          "statement": "Use a cell-centered rho update over Δt and face velocities u_{i±1/2,j} with flux difference divided by Δx.",
+          "explanation": "This converts the continuous time and x derivatives into the finite-difference terms shown in the target.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.71"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the first x-direction split and staggered-grid discretization of the continuity equation 6.71, with rho held constant so that it factors out of the x-flux difference.",
+        "steps": [
+          {
+            "previousExpression": "∂ρ/∂t + ∂(ρu)/∂x + ∂(ρv)/∂y = 0",
+            "resultExpression": "∂ρ/∂t + ∂(ρu)/∂x = 0",
+            "operation": "Apply the first directional split and retain only the x-flux contribution.",
+            "explanation": "The y-flux term is deferred to a later substep.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "x_direction_first_split_eq089"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.71"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂ρ/∂t + ∂(ρu)/∂x = 0",
+            "resultExpression": "∂ρ/∂t + ρ ∂u/∂x = 0",
+            "operation": "Factor the constant density out of the x flux.",
+            "explanation": "The textbook states that rho is a multiplicative constant during this substep.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_rho_first_substep_eq089"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.71"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂ρ/∂t + ρ ∂u/∂x = 0",
+            "resultExpression": "(ρ* - ρ)/Δt + (u~_{i+1/2,j} - u~_{i-1/2,j})/Δx · ρ = 0",
+            "operation": "Discretize the time derivative over Δt and the x derivative with face velocities separated by Δx.",
+            "explanation": "Evaluating rho at the cell center and u at the staggered x faces yields the displayed pseudomass equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_cell_discretization_eq089"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.71"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target display is unnumbered in the source and lies between equations 6.72 and 6.73.",
+          "The face velocities are scalar placeholders uplus/uminus."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pseudo_density_step1_089",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq089 (rhostar rho uplus uminus dx dt : ℝ) : Prop :=\n  (rhostar - rho) / dt + (uplus - uminus) / dx * rho = 0",
+        "declarationCode": "theorem pseudo_density_step1_089 (rhostar rho uplus uminus dx dt : ℝ) :\n    gfd06_eq089 rhostar rho uplus uminus dx dt ↔\n      (rhostar - rho) / dt + (uplus - uminus) / dx * rho = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhostar",
+          "rho",
+          "uplus",
+          "uminus",
+          "dx",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pseudo_density_step1_089",
+            "description": "Pseudo-density first-substep update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq089"
+    },
+    {
+      "title": "Tracer mass first-substep update",
+      "summary": "The target is the conservative-product first fractional step: discretizing (6.72) in the L1 substep gives the rho^*c^* minus rho c^n time change, and the stated constancy of rho lets the advective contribution be written as rho L1(tilde c_i^n).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.73",
+        "6.68a",
+        "6.72"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_rho_factors_out_of_L1_6_73",
+          "statement": "The constant rho is a multiplicative factor and can be taken outside the advection operator L1.",
+          "explanation": "This converts the x-advection contribution to the conserved product into rho times L1 applied directly to the concentration.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.73",
+          "equations": [
+            "6.68a",
+            "6.72"
+          ]
+        },
+        {
+          "key": "first_substep_L1_old_time_6_73",
+          "statement": "The first fractional substep uses only the L1 x-advection contribution evaluated at the old time level; the L2 contribution and pseudo-density adjustment are deferred.",
+          "explanation": "Equation (6.72) contains both x and y transport, while the target retains only the L1 term and uses an intermediate state denoted by a star.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.73",
+          "equations": [
+            "6.68a",
+            "6.72"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the conservative-product first fractional step: discretizing (6.72) in the L1 substep gives the rho^*c^* minus rho c^n time change, and the stated constancy of rho lets the advective contribution be written as rho L1(tilde c_i^n).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial(\\rho c)}{\\partial t} + \\frac{\\partial(\\rho u c)}{\\partial x} + \\frac{\\partial(\\rho v c)}{\\partial y}=0 \\quad (6.72)",
+            "resultExpression": "\\frac{\\rho^{\\star}\\tilde c_i^{\\star}-\\rho\\tilde c_i^{n}}{\\Delta t} + (\\text{x-advection contribution evaluated at time }n)=0",
+            "operation": "Apply the first fractional substep in the x direction to the conserved product rho c, using the intermediate product rho^* tilde c_i^* and omitting the L2 contribution from this substep.",
+            "explanation": "This mirrors the L1 first-substep discretization of (6.68a) while retaining the density-weighted conserved variable appearing in (6.72).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "first_substep_L1_old_time_6_73"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\rho^{\\star}\\tilde c_i^{\\star}-\\rho\\tilde c_i^{n}}{\\Delta t} + (\\text{x-advection contribution evaluated at time }n)=0",
+            "resultExpression": "\\frac{\\rho^{\\star}\\tilde c_i^{\\star}-\\rho\\tilde c_i^{n}}{\\Delta t}+\\rho\\,\\mathcal{L}_{1}(\\tilde c_i^{n})=0",
+            "operation": "Identify the x-advection contribution with rho times L1(tilde c_i^n) and factor the constant rho outside the operator.",
+            "explanation": "The source explicitly states that constant rho is multiplicative and may be removed from the advection operator L1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_rho_factors_out_of_L1_6_73"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No separate first-substep equation for the intermediate pseudo-density rho^* is displayed; the reconstruction therefore retains rho^* tilde c_i^* directly as the conserved predicted product.",
+          "The x-operator value is the scalar placeholder L1cn."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tracer_mass_step1_73",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq73 (rhoStar rho cStar cn L1cn dt : ℝ) : Prop :=\n  (rhoStar * cStar - rho * cn) / dt + rho * L1cn = 0",
+        "declarationCode": "theorem tracer_mass_step1_73 (rhoStar rho cStar cn L1cn dt : ℝ) :\n    gfd06_eq73 rhoStar rho cStar cn L1cn dt ↔\n      (rhoStar * cStar - rho * cn) / dt + rho * L1cn = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoStar",
+          "rho",
+          "cStar",
+          "cn",
+          "L1cn",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tracer_mass_step1_73",
+            "description": "Tracer mass first-substep update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.73"
+    },
+    {
+      "title": "Pseudo-density second-substep update",
+      "summary": "The target is the second split-substep pseudo-density update obtained by applying the y-face upwind flux operator to a constant unit test tracer, cancelling the tracer and the constant reference density factor.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.68b",
+        "6.73",
+        "6.62b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rho_multiplicative_outside_l2_eq091",
+          "statement": "The unadorned reference density ρ is constant in space and time and multiplies the directional operator from outside.",
+          "explanation": "Allows the y-face flux divergence to be multiplied by ρ while the pseudo-density difference remains outside the operator.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68b",
+            "6.73",
+            "6.62b"
+          ]
+        },
+        {
+          "key": "second_substep_y_operator_eq091",
+          "statement": "The displayed pair is the second split substep and its density-sector flux divergence is in the y direction only, with L2 denoting the y-direction operator.",
+          "explanation": "Explains why only the j+1/2 minus j-1/2 y flux appears while the x-direction belongs to the first substep.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68b",
+            "6.73",
+            "6.62b"
+          ]
+        },
+        {
+          "key": "weighted_second_substep_eq091",
+          "statement": "The pseudo-density-weighted second substep has the form (ρ^{n+1} c^{n+1} - ρ^* c^*)/Δy? No: (ρ^{n+1} c^{n+1} - ρ^* c^*)/Δt + ρ L2(c^*) = 0.",
+          "explanation": "This is the second-substep analogue of the weighted first-substep form in 6.73; it is the structural equation from which the density update is obtained by taking a constant test tracer.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68b",
+            "6.73",
+            "6.62b"
+          ]
+        },
+        {
+          "key": "constant_test_tracer_eq091",
+          "statement": "Take a spatially constant unit test tracer c_i^* = c_i^{n+1} = 1 so the tracer factors cancel from the weighted update.",
+          "explanation": "A constant tracer does not change under pure advection, so its weighted second-substep equation isolates the pseudo-density update.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68b",
+            "6.73",
+            "6.62b"
+          ]
+        },
+        {
+          "key": "uniform_y_grid_eq091",
+          "statement": "The y grid spacing is Δy and scalar values are indexed at cell centers while y velocities are at faces j±1/2.",
+          "explanation": "Needed to express the y flux divergence as a difference of face fluxes divided by Δy.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68b",
+            "6.73",
+            "6.62b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the second split-substep pseudo-density update obtained by applying the y-face upwind flux operator to a constant unit test tracer, cancelling the tracer and the constant reference density factor.",
+        "steps": [
+          {
+            "previousExpression": "(c_i^{n+1} - c_i^*)/Δt + L2(c_i^*) = 0",
+            "resultExpression": "(ρ^{n+1} c_i^{n+1} - ρ^* c_i^*)/Δt + ρ L2(c_i^*) = 0",
+            "operation": "Insert the pseudo-density weights and factor the constant reference ρ outside the second-substep operator.",
+            "explanation": "Uses the second-substep structure of 6.68b together with the pseudo-density weighting pattern of 6.73 and the constant-prefactor convention.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "weighted_second_substep_eq091",
+              "rho_multiplicative_outside_l2_eq091",
+              "second_substep_y_operator_eq091"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.73",
+              "6.62b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(ρ^{n+1} c_i^{n+1} - ρ^* c_i^*)/Δt + ρ L2(c_i^*) = 0 with c_i^{n+1} = c_i^* = 1",
+            "resultExpression": "(ρ^{n+1} - ρ^*)/Δt + ρ L2(1) = 0",
+            "operation": "Set the test tracer equal to the constant value 1 and cancel it term by term.",
+            "explanation": "Constant-tracer invariance isolates the pseudo-density correction from the transported tracer value.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_test_tracer_eq091"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.73",
+              "6.62b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L2(1) = (q_{y,i,j+1/2} - q_{y,i,j-1/2})/Δy",
+            "resultExpression": "L2(1) = (\\tilde v_{i,j+1/2} - \\tilde v_{i,j-1/2})/Δy",
+            "operation": "Apply the upwind y-face flux of 6.62b to the unit tracer.",
+            "explanation": "When the tracer equals 1, both the positive and otherwise branches of the upwind flux reduce to tilde v times 1, so only the face velocities remain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_y_grid_eq091"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.73",
+              "6.62b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(ρ^{n+1} - ρ^*)/Δt + ρ (\\tilde v_{i,j+1/2} - \\tilde v_{i,j-1/2})/Δy = 0",
+            "resultExpression": "\\frac{\\rho^{n+1}-\\rho^{\\star}}{\\Delta t} + \\frac{\\tilde v_{i,j+1/2}-\\tilde v_{i,j-1/2}}{\\Delta y}\\rho = 0",
+            "operation": "Substitute the constant-tracer reduction of L2(1) into the pseudo-density update.",
+            "explanation": "This is the requested target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho_multiplicative_outside_l2_eq091",
+              "uniform_y_grid_eq091"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68b",
+              "6.73",
+              "6.62b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The face velocities are scalar placeholders vplus/vminus."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pseudo_density_step2_091",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq091 (rhoNext rhoStar vplus vminus dy dt rho : ℝ) : Prop :=\n  (rhoNext - rhoStar) / dt + (vplus - vminus) / dy * rho = 0",
+        "declarationCode": "theorem pseudo_density_step2_091 (rhoNext rhoStar vplus vminus dy dt rho : ℝ) :\n    gfd06_eq091 rhoNext rhoStar vplus vminus dy dt rho ↔\n      (rhoNext - rhoStar) / dt + (vplus - vminus) / dy * rho = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoNext",
+          "rhoStar",
+          "vplus",
+          "vminus",
+          "dy",
+          "dt",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pseudo_density_step2_091",
+            "description": "Pseudo-density second-substep update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq091"
+    },
+    {
+      "title": "Tracer mass second-substep update",
+      "summary": "Splitting the conservative species equation into an L2 substep and using (6.73)'s pseudo-density-weighted-difference construction, with constant ρ factored outside L2, yields the target second-substep equation.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.74",
+        "6.72",
+        "6.73",
+        "6.68b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_rho_factors_outside_l2_6_74",
+          "statement": "ρ is constant within the spatial operator, so L2(ρ f)=ρ L2(f).",
+          "explanation": "This permits the advective flux-divergence part to be written as ρ L2(c*) rather than L2(ρ c*).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.74",
+          "equations": [
+            "6.72",
+            "6.73",
+            "6.68b"
+          ]
+        },
+        {
+          "key": "second_l2_fractional_substep_6_74",
+          "statement": "The update is the second operator-split substep, advancing over Δt using L2 and starting from the intermediate star state.",
+          "explanation": "This fixes the time difference and requires evaluation of L2 at the intermediate state c*.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.74",
+          "equations": [
+            "6.72",
+            "6.73",
+            "6.68b"
+          ]
+        },
+        {
+          "key": "pseudo_density_weighted_species_amount_6_74",
+          "statement": "The intermediate and updated conserved species amounts are represented by ρ* c* and ρ^{n+1} c^{n+1}, respectively.",
+          "explanation": "This is the pseudo-density analogue of the conservative product ρc in (6.72) and of the weighted difference already used in (6.73); it is needed to pass from the constant-density form to the target.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.74",
+          "equations": [
+            "6.72",
+            "6.73",
+            "6.68b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Splitting the conservative species equation into an L2 substep and using (6.73)'s pseudo-density-weighted-difference construction, with constant ρ factored outside L2, yields the target second-substep equation.",
+        "steps": [
+          {
+            "previousExpression": "(\\tilde{c}_i^{n+1}-\\tilde{c}_i^{\\star})/\\Delta t + \\mathcal{L}_2(\\tilde{c}_i^{\\star})=0 \\quad \\text{(from 6.68b)}",
+            "resultExpression": "(\\rho\\tilde{c}_i^{n+1}-\\rho\\tilde{c}_i^{\\star})/\\Delta t + \\rho\\mathcal{L}_2(\\tilde{c}_i^{\\star})=0",
+            "operation": "multiply the second substep by the constant ρ and factor ρ outside L2",
+            "explanation": "The constant ρ is a multiplier and is used in both spatial operators.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "second_l2_fractional_substep_6_74",
+              "constant_rho_factors_outside_l2_6_74"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.72",
+              "6.73",
+              "6.68b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\rho\\tilde{c}_i^{\\star} \\quad\\text{and}\\quad \\rho\\tilde{c}_i^{n+1}",
+            "resultExpression": "\\rho^{\\star}\\tilde{c}_i^{\\star} \\quad\\text{and}\\quad \\rho^{n+1}\\tilde{c}_i^{n+1}",
+            "operation": "replace the constant-density species products by the pseudo-density-weighted species amounts",
+            "explanation": "This mirrors the conservative product in (6.72) and the first-substep pseudo-density construction in (6.73); the context also calls ρ^{n+1} the pseudo-density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pseudo_density_weighted_species_amount_6_74"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.72",
+              "6.73",
+              "6.68b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\rho^{n+1}\\tilde{c}_i^{n+1}-\\rho^{\\star}\\tilde{c}_i^{\\star})/\\Delta t + \\rho\\mathcal{L}_2(\\tilde{c}_i^{\\star})",
+            "resultExpression": "(\\rho^{n+1}\\tilde{c}_i^{n+1}-\\rho^{\\star}\\tilde{c}_i^{\\star})/\\Delta t + \\rho\\mathcal{L}_2(\\tilde{c}_i^{\\star})=0",
+            "operation": "equate the pseudo-density-weighted time difference to minus the constant-ρ L2 flux divergence",
+            "explanation": "This is the stated second substep corresponding to the L2 part of the split conservative transport equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pseudo_density_weighted_species_amount_6_74",
+              "constant_rho_factors_outside_l2_6_74",
+              "second_l2_fractional_substep_6_74"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.72",
+              "6.73",
+              "6.68b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed pseudo-density update between (6.73) and (6.74) has no candidate equation number, so it is used only as context and is not listed in sourceEquations.",
+          "No candidate equation explicitly defines L2 itself in this subsection; the derivation treats L2 as the second split operator specified by (6.67)-(6.68b) and the target context.",
+          "The replacement of ρc by ρ* c* or ρ^{n+1} c^{n+1} is a discretization choice for the pseudo-density formulation rather than an algebraic consequence of (6.68b) alone.",
+          "The y-operator value is the scalar placeholder L2cStar."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tracer_mass_step2_74",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq74 (rhoNext cNext rhoStar cStar L2cStar dt rho : ℝ) : Prop :=\n  (rhoNext * cNext - rhoStar * cStar) / dt + rho * L2cStar = 0",
+        "declarationCode": "theorem tracer_mass_step2_74 (rhoNext cNext rhoStar cStar L2cStar dt rho : ℝ) :\n    gfd06_eq74 rhoNext cNext rhoStar cStar L2cStar dt rho ↔\n      (rhoNext * cNext - rhoStar * cStar) / dt + rho * L2cStar = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoNext",
+          "cNext",
+          "rhoStar",
+          "cStar",
+          "L2cStar",
+          "dt",
+          "rho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tracer_mass_step2_74",
+            "description": "Tracer mass second-substep update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.74"
+    },
+    {
+      "title": "Uniform-tracer first-substep test",
+      "summary": "The target follows by applying the first x-direction substep of (6.68a) and (6.57) to an initially uniform tracer, then collapsing the donor-cell fluxes of (6.62a) to u_face times C; the surviving x-face velocity difference yields the displayed equation and a value of c-star different from C.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.68a",
+        "6.57",
+        "6.62a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_tracer_field_eq086",
+          "statement": "At the start of the first substep, \\tilde c_{i,j}^{n}=\\mathcal{C} for every grid cell (i,j).",
+          "explanation": "This gives the constant numerator term and collapses both branches of the donor-cell flux to u_face times C.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68a",
+            "6.57",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "nonuniform_substep_velocity_eq086",
+          "statement": "During the substep, the one-dimensional face velocities need not satisfy \\tilde u_{i+1/2,j}=\\tilde u_{i-1/2,j}.",
+          "explanation": "A nonzero face-velocity difference leaves a flux-divergence term and changes the intermediate tracer value from C.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68a",
+            "6.57",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "x_directed_1d_substep_eq086",
+          "statement": "The first substep retains only the x-direction flux divergence.",
+          "explanation": "This removes the y-flux term and leaves only the two x-face velocities shown in the target.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68a",
+            "6.57",
+            "6.62a"
+          ]
+        },
+        {
+          "key": "positive_discrete_steps_eq086",
+          "statement": "The time step and x-grid spacing are nonzero: \\Delta t>0 and \\Delta x>0.",
+          "explanation": "Nonzero step sizes are required to divide by Delta t and Delta x in the substep and flux-divergence expressions.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.68a",
+            "6.57",
+            "6.62a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target follows by applying the first x-direction substep of (6.68a) and (6.57) to an initially uniform tracer, then collapsing the donor-cell fluxes of (6.62a) to u_face times C; the surviving x-face velocity difference yields the displayed equation and a value of c-star different from C.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{\\star}-\\tilde c_{i,j}^{n}}{\\Delta t}+\\mathcal{L}_{1}(\\tilde c^{n})=0",
+            "resultExpression": "\\frac{\\tilde c_{i,j}^{\\star}-\\mathcal{C}}{\\Delta t}+\\mathcal{L}_{1}(\\mathcal{C})=0",
+            "operation": "Impose the uniform starting field and use the first split substep.",
+            "explanation": "Equation (6.68a) supplies the substep update, and the stated uniform field replaces the old tracer value by C everywhere.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_tracer_field_eq086",
+              "x_directed_1d_substep_eq086"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathcal{L}_{1}(\\mathcal{C})",
+            "resultExpression": "\\frac{\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}}{\\Delta x}",
+            "operation": "Write the one-dimensional advection operator as an x-face flux divergence.",
+            "explanation": "This is the x-only part of the conservative finite-volume update in (6.57).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "x_directed_1d_substep_eq086"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde q_{x,i-1/2,j}=\\begin{cases}\\tilde u_{i-1/2,j}\\tilde c_{i-1,j}^{n},&\\tilde u_{i-1/2,j}>0,\\\\ \\tilde u_{i-1/2,j}\\tilde c_{i,j}^{n},&\\text{otherwise}\\end{cases}",
+            "resultExpression": "\\tilde q_{x,i-1/2,j}=\\tilde u_{i-1/2,j}\\mathcal{C},\\qquad \\tilde q_{x,i+1/2,j}=\\tilde u_{i+1/2,j}\\mathcal{C}",
+            "operation": "Collapse both donor-cell branches using c_{i-1,j}=c_{i,j}=C, then shift the face index to i+1/2 for the other face.",
+            "explanation": "The upwind tracer value equals C on either side, so the flux sign or velocity direction no longer changes the tracer factor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_tracer_field_eq086"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathcal{L}_{1}(\\mathcal{C})=\\frac{\\tilde q_{x,i+1/2,j}-\\tilde q_{x,i-1/2,j}}{\\Delta x}",
+            "resultExpression": "\\mathcal{L}_{1}(\\mathcal{C})=\\frac{\\tilde u_{i+1/2,j}-\\tilde u_{i-1/2,j}}{\\Delta x}\\,\\mathcal{C}",
+            "operation": "Substitute the two face fluxes and factor out C.",
+            "explanation": "The remaining term is the one-dimensional velocity divergence acting on the constant tracer.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_tracer_field_eq086",
+              "nonuniform_substep_velocity_eq086"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_{i,j}^{\\star}-\\mathcal{C}}{\\Delta t}+\\mathcal{L}_{1}(\\mathcal{C})=0",
+            "resultExpression": "\\frac{\\tilde c_{i,j}^{\\star}-\\mathcal{C}}{\\Delta t}+\\frac{\\tilde u_{i+1/2,j}-\\tilde u_{i-1/2,j}}{\\Delta x}\\,\\mathcal{C}=0",
+            "operation": "Substitute the evaluated x-face flux divergence into the first-substep update.",
+            "explanation": "This gives exactly the displayed target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_tracer_field_eq086",
+              "x_directed_1d_substep_eq086"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.68a",
+              "6.57",
+              "6.62a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No numbered equation explicitly identifies L1 in (6.68a) with the face-flux expression from (6.57) and the donor-cell flux (6.62a); that identification is reconstructed from the one-dimensional split context and the displayed substep equation.",
+          "The face velocities are scalar placeholders uplus/uminus."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "uniform_tracer_step1_086",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq086 (cstar C uplus uminus dx dt : ℝ) : Prop :=\n  (cstar - C) / dt + (uplus - uminus) / dx * C = 0",
+        "declarationCode": "theorem uniform_tracer_step1_086 (cstar C uplus uminus dx dt : ℝ) :\n    gfd06_eq086 cstar C uplus uminus dx dt ↔\n      (cstar - C) / dt + (uplus - uminus) / dx * C = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cstar",
+          "C",
+          "uplus",
+          "uminus",
+          "dx",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "uniform_tracer_step1_086",
+            "description": "Uniform-tracer first-substep test"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq086"
     }
   ]
 }
