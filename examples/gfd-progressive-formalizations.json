@@ -67345,6 +67345,2319 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch07-eq045"
+    },
+    {
+      "title": "Rigid-lid u-transport tendency",
+      "summary": "Multiplying the shallow-water x-momentum equation by prescribed h and using the divergence-free constraint to rewrite the advective terms as flux divergences yields the transport form with F_x.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.36a",
+        "7.13a",
+        "7.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "h_prescribed_time_independent_7_36a",
+          "statement": "h = H - b = h(x,y), so ∂h/∂t = 0.",
+          "explanation": "Allows ∂(hu)/∂t to be replaced by h ∂u/∂t and reflects the prescribed depth after neglecting surface-elevation variation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.36a",
+          "equations": [
+            "7.13a",
+            "7.35"
+          ]
+        },
+        {
+          "key": "smooth_fields_7_36a",
+          "statement": "h, u, and v are sufficiently differentiable for the product and chain rules.",
+          "explanation": "Needed to expand derivatives of hu, hu u, and hv u.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.36a",
+          "equations": [
+            "7.13a",
+            "7.35"
+          ]
+        },
+        {
+          "key": "f_x_definition_7_36a",
+          "statement": "F_x = -∂(hu u)/∂x - ∂(hv u)/∂y + f h v.",
+          "explanation": "Identifies the grouped nonlinear and Coriolis terms as F_x in the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.36a",
+          "equations": [
+            "7.13a",
+            "7.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the shallow-water x-momentum equation by prescribed h and using the divergence-free constraint to rewrite the advective terms as flux divergences yields the transport form with F_x.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}-fv=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "h\\frac{\\partial u}{\\partial t}+hu\\frac{\\partial u}{\\partial x}+hv\\frac{\\partial u}{\\partial y}-fhv=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "operation": "Multiply equation (7.13a) by h",
+            "explanation": "Introduces the depth factor in every momentum term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h\\frac{\\partial u}{\\partial t}+hu\\frac{\\partial u}{\\partial x}+hv\\frac{\\partial u}{\\partial y}-fhv=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "h\\frac{\\partial u}{\\partial t}=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}+fhv-hu\\frac{\\partial u}{\\partial x}-hv\\frac{\\partial u}{\\partial y}",
+            "operation": "Rearrange terms",
+            "explanation": "Isolates the time derivative term for comparison with ∂(hu)/∂t.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u\\left[\\frac{\\partial(hu)}{\\partial x}+\\frac{\\partial(hv)}{\\partial y}\\right]+hu\\frac{\\partial u}{\\partial x}+hv\\frac{\\partial u}{\\partial y}=\\frac{\\partial(hu u)}{\\partial x}+\\frac{\\partial(hv u)}{\\partial y}",
+            "resultExpression": "hu\\frac{\\partial u}{\\partial x}+hv\\frac{\\partial u}{\\partial y}=\\frac{\\partial(hu u)}{\\partial x}+\\frac{\\partial(hv u)}{\\partial y}",
+            "operation": "Apply the product rule and constraint (7.35)",
+            "explanation": "The coefficient of u is ∂(hu)/∂x + ∂(hv)/∂y = 0 by (7.35).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_7_36a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h\\frac{\\partial u}{\\partial t}=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}+fhv-hu\\frac{\\partial u}{\\partial x}-hv\\frac{\\partial u}{\\partial y}",
+            "resultExpression": "h\\frac{\\partial u}{\\partial t}=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}+fhv-\\frac{\\partial(hu u)}{\\partial x}-\\frac{\\partial(hv u)}{\\partial y}",
+            "operation": "Substitute the flux-divergence identity",
+            "explanation": "Converts the nonlinear advection terms into transport-form flux divergences.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_7_36a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h\\frac{\\partial u}{\\partial t}=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}-\\frac{\\partial(hu u)}{\\partial x}-\\frac{\\partial(hv u)}{\\partial y}+fhv",
+            "resultExpression": "\\frac{\\partial}{\\partial t}(hu)=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}+F_x",
+            "operation": "Use ∂h/∂t = 0 and the definition of F_x",
+            "explanation": "Since h is time independent, ∂(hu)/∂t = h ∂u/∂t, and the grouped terms are F_x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_prescribed_time_independent_7_36a",
+              "f_x_definition_7_36a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "hut means ∂t(hu); derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rigid_lid_u_tendency_7_36a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq36a (hut h rho0 px Fx : ℝ) : Prop :=\n  hut = -(h / rho0) * px + Fx",
+        "declarationCode": "theorem rigid_lid_u_tendency_7_36a (hut h rho0 px Fx : ℝ) :\n    gfd07_eq36a hut h rho0 px Fx ↔ hut = -(h / rho0) * px + Fx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hut",
+          "h",
+          "rho0",
+          "px",
+          "Fx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rigid_lid_u_tendency_7_36a",
+            "description": "Rigid-lid u-transport tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.36a"
+    },
+    {
+      "title": "x-momentum forcing Fx definition",
+      "summary": "Multiplying the horizontal momentum equation by h and applying the depth-continuity equation gives the momentum transport equation, whose non-pressure, non-Coriolis flux terms are exactly the displayed F_x.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.13a",
+        "7.20c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Multiplying the horizontal momentum equation by h and applying the depth-continuity equation gives the momentum transport equation, whose non-pressure, non-Coriolis flux terms are exactly the displayed F_x.",
+        "steps": [
+          {
+            "previousExpression": "∂_t u + u ∂_x u + v ∂_y u - f v = - 1/ρ_0 ∂_x p",
+            "resultExpression": "h ∂_t u + h u ∂_x u + h v ∂_y u - f h v = - (h/ρ_0) ∂_x p",
+            "operation": "multiply equation 7.13a by layer thickness h",
+            "explanation": "Places the x-momentum equation in thickness-weighted form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h (∂_t u + u ∂_x u + v ∂_y u)",
+            "resultExpression": "∂_t (h u) + ∂_x (h u u) + ∂_y (h v u)",
+            "operation": "apply product and divergence rules using 7.20c",
+            "explanation": "The difference is u[∂_t h + ∂_x(hu) + ∂_y(hv)], which vanishes by depth continuity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂_t (h u) + ∂_x (h u u) + ∂_y (h v u) - f h v = - (h/ρ_0) ∂_x p",
+            "resultExpression": "∂_t (h u) = - (h/ρ_0) ∂_x p - ∂_x (h u u) - ∂_y (h v u) + f h v",
+            "operation": "move the momentum-flux divergence and Coriolis term to the other side",
+            "explanation": "Matches the structure of equation 7.36a with the pressure term separated out.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "RHS contributions other than - (h/ρ_0) ∂_x p",
+            "resultExpression": "F_x = - ∂_x (h u u) - ∂_y (h v u) + f h v",
+            "operation": "identify the residual transport terms with F_x",
+            "explanation": "This is the target subsidiary expression defining F_x in 7.36a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13a",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The transport-divergence terms huxx=∂x(huu), hvuy=∂y(hvu) are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "x_forcing_definition_049",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq049 (Fx huxx hvuy f h v : ℝ) : Prop :=\n  Fx = -huxx - hvuy + f * h * v",
+        "declarationCode": "theorem x_forcing_definition_049 (Fx huxx hvuy f h v : ℝ) :\n    gfd07_eq049 Fx huxx hvuy f h v ↔ Fx = -huxx - hvuy + f * h * v :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Fx",
+          "huxx",
+          "hvuy",
+          "f",
+          "h",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "x_forcing_definition_049",
+            "description": "x-momentum forcing Fx definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq049"
+    },
+    {
+      "title": "Rigid-lid v-transport tendency",
+      "summary": "Multiplying the shallow-water y-momentum equation 7.13b by h and using the depth continuity equation 7.20c turns the advective terms into flux divergences and gives equation 7.36b with F_y = -∂(h u v)/∂x - ∂(h v v)/∂y - f h u.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.36b",
+        "7.13b",
+        "7.20c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_fields_7_36b",
+          "statement": "h, u, v, and the products hu, hv, huv, and h v v are differentiable in space and time, so the product rule may be applied.",
+          "explanation": "Differentiation of hv and rearrangement into flux form require sufficient regularity; this is left implicit in the textbook manipulation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.36b",
+          "equations": [
+            "7.13b",
+            "7.20c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the shallow-water y-momentum equation 7.13b by h and using the depth continuity equation 7.20c turns the advective terms into flux divergences and gives equation 7.36b with F_y = -∂(h u v)/∂x - ∂(h v v)/∂y - f h u.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}+fu=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "h\\frac{\\partial v}{\\partial t}+hu\\frac{\\partial v}{\\partial x}+hv\\frac{\\partial v}{\\partial y}+fhu=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "Multiply equation (7.13b) by h.",
+            "explanation": "This prepares the equation for combination with continuity and flux-form derivatives.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial(hv)}{\\partial t}+\\frac{\\partial(huv)}{\\partial x}+\\frac{\\partial(hvv)}{\\partial y}=h\\left(\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}\\right)+v\\left[\\frac{\\partial h}{\\partial t}+\\frac{\\partial(hu)}{\\partial x}+\\frac{\\partial(hv)}{\\partial y}\\right]",
+            "resultExpression": "\\frac{\\partial(hv)}{\\partial t}+\\frac{\\partial(huv)}{\\partial x}+\\frac{\\partial(hvv)}{\\partial y}+fhu=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "Expand the product derivatives, substitute continuity (7.20c) for the bracket multiplying v, and use the h-multiplied momentum balance.",
+            "explanation": "The continuity bracket vanishes, leaving the material derivative of v multiplied by h, which equals the pressure-gradient and Coriolis terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_7_36b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial(hv)}{\\partial t}+\\frac{\\partial(huv)}{\\partial x}+\\frac{\\partial(hvv)}{\\partial y}+fhu=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial(hv)}{\\partial t}=-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}-\\frac{\\partial(huv)}{\\partial x}-\\frac{\\partial(hvv)}{\\partial y}-fhu",
+            "operation": "Move the flux-divergence and Coriolis terms to the right-hand side.",
+            "explanation": "This isolates the time derivative of the y transport hv as in the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}-\\frac{\\partial(huv)}{\\partial x}-\\frac{\\partial(hvv)}{\\partial y}-fhu",
+            "resultExpression": "-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}+F_y,\\quad F_y=-\\frac{\\partial(huv)}{\\partial x}-\\frac{\\partial(hvv)}{\\partial y}-fhu",
+            "operation": "Use the displayed definition of F_y from the surrounding text.",
+            "explanation": "This yields equation (7.36b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.20c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText states that the shallow-water momentum equations are recast in transport form but does not explicitly quote equations 7.13b and 7.20c by number; those candidate equations are identified as the algebraic premises needed to reproduce the displayed target.",
+          "hvt means ∂t(hv); derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rigid_lid_v_tendency_7_36b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq36b (hvt h rho0 py Fy : ℝ) : Prop :=\n  hvt = -(h / rho0) * py + Fy",
+        "declarationCode": "theorem rigid_lid_v_tendency_7_36b (hvt h rho0 py Fy : ℝ) :\n    gfd07_eq36b hvt h rho0 py Fy ↔ hvt = -(h / rho0) * py + Fy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hvt",
+          "h",
+          "rho0",
+          "py",
+          "Fy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rigid_lid_v_tendency_7_36b",
+            "description": "Rigid-lid v-transport tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.36b"
+    },
+    {
+      "title": "y-momentum forcing Fy definition",
+      "summary": "Multiplying the shallow-water y-momentum equation by h and using h_t = 0 together with the divergence-free transport constraint turns the advective acceleration into ∂t(hv) + ∂x(huv) + ∂y(hv^2), so comparison with 7.36b identifies F_y as -∂x(huv) - ∂y(hv^2) - fhu.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "7.13b",
+        "7.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "h_time_independent_eq051",
+          "statement": "∂h/∂t = 0 because h = H - b is a known function of x and y only",
+          "explanation": "This removes the h_t term when product differentiation is applied, so that equation 7.35 alone makes the remainder vanish.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.13b",
+            "7.35"
+          ]
+        },
+        {
+          "key": "smooth_fields_eq051",
+          "statement": "h, u, and v are sufficiently differentiable in x, y, and t to apply product and divergence rules",
+          "explanation": "Needed to expand ∂t(hv), ∂x(huv), and ∂y(hv^2) and interchange products with derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.13b",
+            "7.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the shallow-water y-momentum equation by h and using h_t = 0 together with the divergence-free transport constraint turns the advective acceleration into ∂t(hv) + ∂x(huv) + ∂y(hv^2), so comparison with 7.36b identifies F_y as -∂x(huv) - ∂y(hv^2) - fhu.",
+        "steps": [
+          {
+            "previousExpression": "∂v/∂t + u ∂v/∂x + v ∂v/∂y + f u = -(1/ρ0) ∂p/∂y",
+            "resultExpression": "h ∂v/∂t + h u ∂v/∂x + h v ∂v/∂y + f h u = -(h/ρ0) ∂p/∂y",
+            "operation": "multiply the y-momentum balance 7.13b by the layer thickness h",
+            "explanation": "Creates the momentum-per-area transport terms needed in 7.36b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_eq051"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂t(hv) + ∂x(h u v) + ∂y(h v^2)",
+            "resultExpression": "h ∂v/∂t + h u ∂v/∂x + h v ∂v/∂y + v[∂h/∂t + ∂x(hu) + ∂y(hv)]",
+            "operation": "expand all products by the product rule",
+            "explanation": "The difference between the conservative combination and the advective terms is the factor v multiplying the continuity expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_eq051"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v[∂h/∂t + ∂x(hu) + ∂y(hv)]",
+            "resultExpression": "0",
+            "operation": "substitute ∂h/∂t = 0 and 7.35, ∂x(hu) + ∂y(hv) = 0",
+            "explanation": "The product-rule remainder vanishes under the prescribed h and divergence-free transport constraint.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_time_independent_eq051"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂t(hv) + ∂x(h u v) + ∂y(h v^2) + f h u = -(h/ρ0) ∂p/∂y",
+            "resultExpression": "∂t(hv) = -(h/ρ0) ∂p/∂y - ∂x(h u v) - ∂y(h v^2) - f h u",
+            "operation": "replace the advective terms by the conservative combination and rearrange",
+            "explanation": "Produces the flux form whose non-pressure remainder is F_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "h_time_independent_eq051",
+              "smooth_fields_eq051"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂t(hv) = -(h/ρ0) ∂p/∂y + F_y",
+            "resultExpression": "F_y = -∂x(h u v) - ∂y(h v v) - f h u",
+            "operation": "compare with equation 7.36b and identify the remainder",
+            "explanation": "Matches the displayed definition of F_y in the target equation, with v v = v^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.13b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The transport-divergence terms huvx=∂x(huv), hvvy=∂y(hvv) are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "y_forcing_definition_051",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq051 (Fy huvx hvvy f h u : ℝ) : Prop :=\n  Fy = -huvx - hvvy - f * h * u",
+        "declarationCode": "theorem y_forcing_definition_051 (Fy huvx hvvy f h u : ℝ) :\n    gfd07_eq051 Fy huvx hvvy f h u ↔ Fy = -huvx - hvvy - f * h * u :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Fy",
+          "huvx",
+          "hvvy",
+          "f",
+          "h",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "y_forcing_definition_051",
+            "description": "y-momentum forcing Fy definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq051"
+    },
+    {
+      "title": "Elliptic pressure equation",
+      "summary": "Adding the x-derivative of (7.36a) to the y-derivative of (7.36b), commuting time and space derivatives, using (7.35) to set the resulting time derivative to zero, and moving the pressure terms to the left yields (7.37).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.37",
+        "7.36a",
+        "7.36b",
+        "7.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "commuting_spatial_time_derivatives_7_37",
+          "statement": "The fields h, u and v are sufficiently smooth that mixed partial derivatives commute, so ∂/∂t commutes with ∂/∂x and ∂/∂y.",
+          "explanation": "Needed to factor ∂/∂t outside the sum ∂(hu)/∂x + ∂(hv)/∂y before applying equation (7.35).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.37",
+          "equations": [
+            "7.36a",
+            "7.36b",
+            "7.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Adding the x-derivative of (7.36a) to the y-derivative of (7.36b), commuting time and space derivatives, using (7.35) to set the resulting time derivative to zero, and moving the pressure terms to the left yields (7.37).",
+        "steps": [
+          {
+            "previousExpression": "∂(hu)/∂t = -(h/ρ0) ∂p/∂x + F_x;  ∂(hv)/∂t = -(h/ρ0) ∂p/∂y + F_y",
+            "resultExpression": "∂/∂x[∂(hu)/∂t] + ∂/∂y[∂(hv)/∂t] = -∂/∂x[(h/ρ0) ∂p/∂x] - ∂/∂y[(h/ρ0) ∂p/∂y] + ∂F_x/∂x + ∂F_y/∂y",
+            "operation": "Differentiate (7.36a) with respect to x, differentiate (7.36b) with respect to y, and add.",
+            "explanation": "This combines the two momentum equations as directed in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂x[∂(hu)/∂t] + ∂/∂y[∂(hv)/∂t] = -∂/∂x[(h/ρ0) ∂p/∂x] - ∂/∂y[(h/ρ0) ∂p/∂y] + ∂F_x/∂x + ∂F_y/∂y",
+            "resultExpression": "∂/∂t[∂(hu)/∂x + ∂(hv)/∂y] = -∂/∂x[(h/ρ0) ∂p/∂x] - ∂/∂y[(h/ρ0) ∂p/∂y] + ∂F_x/∂x + ∂F_y/∂y",
+            "operation": "Commute the time derivative with the x- and y-derivatives and factor ∂/∂t.",
+            "explanation": "Groups the two momentum time derivatives into the time derivative of the depth-integrated divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "commuting_spatial_time_derivatives_7_37"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂t[∂(hu)/∂x + ∂(hv)/∂y] = -∂/∂x[(h/ρ0) ∂p/∂x] - ∂/∂y[(h/ρ0) ∂p/∂y] + ∂F_x/∂x + ∂F_y/∂y",
+            "resultExpression": "0 = -∂/∂x[(h/ρ0) ∂p/∂x] - ∂/∂y[(h/ρ0) ∂p/∂y] + ∂F_x/∂x + ∂F_y/∂y",
+            "operation": "Apply equation (7.35), ∂(hu)/∂x + ∂(hv)/∂y = 0, at every time.",
+            "explanation": "The time derivative of the vanishing divergence is zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -∂/∂x[(h/ρ0) ∂p/∂x] - ∂/∂y[(h/ρ0) ∂p/∂y] + ∂F_x/∂x + ∂F_y/∂y",
+            "resultExpression": "∂/∂x[(h/ρ0) ∂p/∂x] + ∂/∂y[(h/ρ0) ∂p/∂y] = ∂F_x/∂x + ∂F_y/∂y",
+            "operation": "Move the two pressure-derivative terms to the left-hand side.",
+            "explanation": "This is the stated rearrangement of the pressure equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The four derivative terms are aggregated scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_poisson_7_37",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq37 (dphx dphy dfx dfy : ℝ) : Prop :=\n  dphx + dphy = dfx + dfy",
+        "declarationCode": "theorem pressure_poisson_7_37 (dphx dphy dfx dfy : ℝ) :\n    gfd07_eq37 dphx dphy dfx dfy ↔ dphx + dphy = dfx + dfy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dphx",
+          "dphy",
+          "dfx",
+          "dfy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_poisson_7_37",
+            "description": "Elliptic pressure equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.37"
+    },
+    {
+      "title": "Right-hand side of the elliptic pressure equation",
+      "summary": "Adding the x-derivative of (7.36a) to the y-derivative of (7.36b), using (7.35) to remove the time derivative, and moving the pressure terms left gives the right-hand side of (7.37), which the continuation names Q.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.36a",
+        "7.36b",
+        "7.35",
+        "7.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_fields_mixed_partials_eq053",
+          "statement": "The fields hu, hv and their derivatives are sufficiently smooth that the mixed time-space partial derivatives commute.",
+          "explanation": "Needed to combine the spatial derivatives of ∂(hu)/∂t and ∂(hv)/∂t into the time derivative of the horizontal divergence.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36a",
+            "7.36b",
+            "7.35",
+            "7.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Adding the x-derivative of (7.36a) to the y-derivative of (7.36b), using (7.35) to remove the time derivative, and moving the pressure terms left gives the right-hand side of (7.37), which the continuation names Q.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}(hu) = -\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x} + F_x",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial(hu)}{\\partial t}\\right) = \\frac{\\partial}{\\partial x}\\left(-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x} + F_x\\right)",
+            "operation": "Differentiate (7.36a) with respect to x",
+            "explanation": "Constructs the x-derivative contribution specified by the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35",
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}(hv) = -\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y} + F_y",
+            "resultExpression": "\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial(hv)}{\\partial t}\\right) = \\frac{\\partial}{\\partial y}\\left(-\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y} + F_y\\right)",
+            "operation": "Differentiate (7.36b) with respect to y",
+            "explanation": "Constructs the y-derivative contribution specified by the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35",
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial(hu)}{\\partial t}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{\\partial(hv)}{\\partial t}\\right)",
+            "resultExpression": "\\frac{\\partial}{\\partial t}\\left[\\frac{\\partial(hu)}{\\partial x} + \\frac{\\partial(hv)}{\\partial y}\\right] = -\\frac{\\partial}{\\partial x}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}\\right) -\\frac{\\partial}{\\partial y}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}\\right) + \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}",
+            "operation": "Add the two differentiated equations and commute spatial and time derivatives",
+            "explanation": "The two time-derivative terms combine into the time derivative of horizontal flux divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_mixed_partials_eq053"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35",
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\frac{\\partial(hu)}{\\partial x} + \\frac{\\partial(hv)}{\\partial y}\\right]",
+            "resultExpression": "0 = -\\frac{\\partial}{\\partial x}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}\\right) -\\frac{\\partial}{\\partial y}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}\\right) + \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}",
+            "operation": "Apply (7.35) to set the bracketed divergence to zero",
+            "explanation": "Equation (7.35) makes the time derivative of the horizontal divergence vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35",
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{\\partial}{\\partial x}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}\\right) -\\frac{\\partial}{\\partial y}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}\\right) + \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}\\right) = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}",
+            "operation": "Move the pressure-flux terms to the left",
+            "explanation": "This is exactly equation (7.37) as described by the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35",
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}",
+            "resultExpression": "Q = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}",
+            "operation": "Name the right-hand side Q",
+            "explanation": "The displayed continuation '= Q.' identifies Q with the right-hand side of (7.37).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a",
+              "7.36b",
+              "7.35",
+              "7.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied extraction gives '= Q.' as an untagged continuation of (7.37), not as a separately numbered equation; no independent prior definition of Q appears in the supplied context.",
+          "This is the continuation fragment `= Q` of 7.37, formalized as lhs=Q."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_poisson_rhs_053",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq053 (lhs Q : ℝ) : Prop := lhs = Q",
+        "declarationCode": "theorem pressure_poisson_rhs_053 (lhs Q : ℝ) :\n    gfd07_eq053 lhs Q ↔ lhs = Q :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lhs",
+          "Q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_poisson_rhs_053",
+            "description": "Right-hand side of the elliptic pressure equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq053"
+    },
+    {
+      "title": "Normal pressure-gradient boundary condition (x)",
+      "summary": "On the fixed impermeable boundary x=x_0, hu vanishes for all time, so the time-derivative term in equation 7.36a vanishes, giving the normal-pressure-gradient balance 7.38.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.38",
+        "7.36a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "boundary_x_equals_x0_parallel_y_axis_7_38",
+          "statement": "The boundary is the fixed line x = x_0, parallel to the y-axis.",
+          "explanation": "Identifies the boundary on which the x-momentum balance is evaluated.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.38",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "impermeable_boundary_no_x_transport_7_38",
+          "statement": "hu = 0 at x = x_0.",
+          "explanation": "Impermeability imposes zero normal volume transport across the boundary.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.38",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "boundary_condition_holds_for_all_time_7_38",
+          "statement": "hu(x_0,y,t)=0 for all y and t, so \\partial_t(hu)|_{x=x_0}=0.",
+          "explanation": "The impermeability condition on a fixed boundary holds at every time; differentiating it in time gives a zero time derivative on the boundary.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.38",
+          "equations": [
+            "7.36a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "On the fixed impermeable boundary x=x_0, hu vanishes for all time, so the time-derivative term in equation 7.36a vanishes, giving the normal-pressure-gradient balance 7.38.",
+        "steps": [
+          {
+            "previousExpression": "hu = 0 \\quad \\text{at } x=x_0",
+            "resultExpression": "\\left.\\frac{\\partial}{\\partial t}(hu)\\right|_{x=x_0} = 0",
+            "operation": "Differentiate the impermeability condition with respect to time on the fixed boundary.",
+            "explanation": "The boundary is fixed and hu=0 there for all time.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_x_equals_x0_parallel_y_axis_7_38",
+              "impermeable_boundary_no_x_transport_7_38",
+              "boundary_condition_holds_for_all_time_7_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}(hu) = -\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x} + F_x",
+            "resultExpression": "0 = -\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x} + F_x",
+            "operation": "Substitute the boundary value of the time derivative into the x-momentum equation in transport form (7.36a).",
+            "explanation": "The equation is evaluated on x=x_0, where the time derivative vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_x_equals_x0_parallel_y_axis_7_38",
+              "boundary_condition_holds_for_all_time_7_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x} + F_x",
+            "resultExpression": "\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial x} = F_x",
+            "operation": "Move the pressure-gradient term to the other side.",
+            "explanation": "This rearrangement yields equation 7.38.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "px is a scalar placeholder for ∂p/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "normal_pressure_gradient_x_7_38",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq38 (h rho0 px Fx : ℝ) : Prop :=\n  h / rho0 * px = Fx",
+        "declarationCode": "theorem normal_pressure_gradient_x_7_38 (h rho0 px Fx : ℝ) :\n    gfd07_eq38 h rho0 px Fx ↔ h / rho0 * px = Fx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "h",
+          "rho0",
+          "px",
+          "Fx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "normal_pressure_gradient_x_7_38",
+            "description": "Normal pressure-gradient boundary condition (x)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.38"
+    },
+    {
+      "title": "Normal pressure-gradient boundary condition (y)",
+      "summary": "At the fixed impermeable boundary y = y0, imposing h v = 0 for all time makes the time derivative in the y-momentum equation 7.36b vanish, leaving 0 = -h/rho0 ∂p/∂y + F_y, which rearranges to equation 7.39.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.39",
+        "7.36b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_normal_transport_on_impermeable_boundary_7_39",
+          "statement": "h v = 0 on the impermeable boundary y = y0 (printed as h\\nu = 0 in the source text).",
+          "explanation": "The normal flux/transport through the boundary vanishes, so the left-hand side of the y-momentum equation is zero at the boundary.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.39",
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "boundary_condition_holds_for_all_time_7_39",
+          "statement": "The boundary y = y0 is fixed and h v = 0 there for all time, hence partial_t(h v) = 0 at y = y0.",
+          "explanation": "A boundary condition imposed on a fixed impermeable boundary must hold at every time, making its partial time derivative at that boundary vanish.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.39",
+          "equations": [
+            "7.36b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "At the fixed impermeable boundary y = y0, imposing h v = 0 for all time makes the time derivative in the y-momentum equation 7.36b vanish, leaving 0 = -h/rho0 ∂p/∂y + F_y, which rearranges to equation 7.39.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}(h v) = -\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y} + F_y",
+            "resultExpression": "\\left.\\frac{\\partial}{\\partial t}(h v)\\right|_{y=y_0} = -\\left.\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}\\right|_{y=y_0} + \\left.F_y\\right|_{y=y_0}",
+            "operation": "restrict y-momentum equation 7.36b to the boundary y = y0",
+            "explanation": "The boundary is parallel to the x-axis, so its normal coordinate is y and the y-momentum equation is the relevant normal-momentum relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_normal_transport_on_impermeable_boundary_7_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h v|_{y=y_0} = 0 \\quad \\text{for all } t",
+            "resultExpression": "\\left.\\frac{\\partial}{\\partial t}(h v)\\right|_{y=y_0} = 0",
+            "operation": "differentiate the identically imposed boundary condition with respect to time at the fixed boundary",
+            "explanation": "Since h v remains zero at y = y0 for every time, its time derivative evaluated there is zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_normal_transport_on_impermeable_boundary_7_39",
+              "boundary_condition_holds_for_all_time_7_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -\\left.\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y}\\right|_{y=y_0} + \\left.F_y\\right|_{y=y_0}",
+            "resultExpression": "\\frac{h}{\\rho_0}\\frac{\\partial p}{\\partial y} = F_y",
+            "operation": "substitute the zero time derivative and rearrange",
+            "explanation": "Moving the pressure-gradient term to the other side gives target equation 7.39 along y = y0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_normal_transport_on_impermeable_boundary_7_39",
+              "boundary_condition_holds_for_all_time_7_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source text prints $h\\nu = 0$; in the y-momentum boundary context this is interpreted as the vanishing normal transport h v = 0.",
+          "py is a scalar placeholder for ∂p/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "normal_pressure_gradient_y_7_39",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq39 (h rho0 py Fy : ℝ) : Prop :=\n  h / rho0 * py = Fy",
+        "declarationCode": "theorem normal_pressure_gradient_y_7_39 (h rho0 py Fy : ℝ) :\n    gfd07_eq39 h rho0 py Fy ↔ h / rho0 * py = Fy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "h",
+          "rho0",
+          "py",
+          "Fy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "normal_pressure_gradient_y_7_39",
+            "description": "Normal pressure-gradient boundary condition (y)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.39"
+    },
+    {
+      "title": "Discrete no-divergence constraint",
+      "summary": "Discretizing the zero-divergence layer-transport equation 7.35 by centered differences of face fluxes on a finite-volume staggered grid, and requiring the discrete transport to be nondivergent at every time, yields 7.41 (apart from the displayed u in the final y-flux term, which should be v for consistency).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.41",
+        "7.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "discrete_nondivergence_7_41",
+          "statement": "The discrete layer-transport field is required to be nondivergent in every finite-volume cell at every time.",
+          "explanation": "This supplies the right-hand side zero in the discrete volume balance.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.41",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "face_centered_fluxes_7_41",
+          "statement": "Layer transports are represented by face quantities: h_{i+1/2} u_{i+1/2}, h_{i-1/2} u_{i-1/2}, h_{j+1/2} v_{j+1/2}, and h_{j-1/2} v_{j-1/2}.",
+          "explanation": "The half-integer subscripts and finite-volume wording require a staggered face representation, although the exact stencil is not spelled out in the surrounding sentence.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.41",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "uniform_grid_spacings_7_41",
+          "statement": "The x- and y-direction mesh spacings are uniform, denoted by Δx and Δy.",
+          "explanation": "The absence of cell-dependent indices on Δx and Δy allows the face differences to be divided by these constants.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.41",
+          "equations": [
+            "7.35"
+          ]
+        },
+        {
+          "key": "finite_volume_divergence_7_41",
+          "statement": "The discrete divergence is the difference between opposing face transport fluxes divided by the corresponding mesh spacing, summed over the x and y directions.",
+          "explanation": "This is the finite-volume analogue of ∂(hu)/∂x + ∂(hv)/∂y.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.41",
+          "equations": [
+            "7.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Discretizing the zero-divergence layer-transport equation 7.35 by centered differences of face fluxes on a finite-volume staggered grid, and requiring the discrete transport to be nondivergent at every time, yields 7.41 (apart from the displayed u in the final y-flux term, which should be v for consistency).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}(h u)+\\frac{\\partial}{\\partial y}(h v)=0",
+            "resultExpression": "\\frac{F^{x}_{i+1/2}-F^{x}_{i-1/2}}{\\Delta x}+\\frac{F^{y}_{j+1/2}-F^{y}_{j-1/2}}{\\Delta y}=0",
+            "operation": "Apply the finite-volume divergence operator to the continuous layer-transport condition and set the discrete divergence to zero.",
+            "explanation": "Equation 7.35 identifies the transport divergence that must vanish; finite-volume differencing expresses it as opposing face-flux differences.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "discrete_nondivergence_7_41",
+              "finite_volume_divergence_7_41"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{F^{x}_{i+1/2}-F^{x}_{i-1/2}}{\\Delta x}+\\frac{F^{y}_{j+1/2}-F^{y}_{j-1/2}}{\\Delta y}=0",
+            "resultExpression": "\\frac{h_{i+1/2}\\tilde u_{i+1/2}-h_{i-1/2}\\tilde u_{i-1/2}}{\\Delta x}+\\frac{h_{j+1/2}\\tilde v_{j+1/2}-h_{j-1/2}\\tilde v_{j-1/2}}{\\Delta y}=0",
+            "operation": "Substitute the face transports F^{x}_{i±1/2}=h_{i±1/2}\\tilde u_{i±1/2} and F^{y}_{j±1/2}=h_{j±1/2}\\tilde v_{j±1/2}.",
+            "explanation": "On a staggered finite-volume mesh the layer thickness multiplies the face velocity; x-faces carry u and y-faces carry v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "face_centered_fluxes_7_41",
+              "uniform_grid_spacings_7_41"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed raw 7.41 has \\tilde u_{j-1/2} in the final y-direction numerator term, whereas consistency with the y transport h v and with step 2 requires \\tilde v_{j-1/2}; this appears to be a typographical or transcription error (a similar u appears in the later displayed 7.43).",
+          "The surrounding prose does not explicitly define the staggered-grid locations of h and the tilde velocity components; their face positions are inferred from the half-integer subscripts and finite-volume description.",
+          "hup,hum,hvp,hvm stand for the four face transports."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_no_divergence_7_41",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq41 (hup hum hvp hvm dx dy : ℝ) : Prop :=\n  (hup - hum) / dx + (hvp - hvm) / dy = 0",
+        "declarationCode": "theorem discrete_no_divergence_7_41 (hup hum hvp hvm dx dy : ℝ) :\n    gfd07_eq41 hup hum hvp hvm dx dy ↔\n      (hup - hum) / dx + (hvp - hvm) / dy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hup",
+          "hum",
+          "hvp",
+          "hvm",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_no_divergence_7_41",
+            "description": "Discrete no-divergence constraint"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.41"
+    },
+    {
+      "title": "Staggered leapfrog u-transport update",
+      "summary": "Applying leapfrog time differencing to (7.36a), representing ∂p/∂x at velocity interface i+1/2 by a centered difference of cell-center pressures, and multiplying by 2Δt gives equation (7.42a).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.42a",
+        "7.36a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_time_discretization_7_42a",
+          "statement": "For a time-dependent quantity q, ∂q/∂t at time level n is approximated by (q^{n+1} - q^{n-1})/(2Δt), with the right-hand side evaluated at level n.",
+          "explanation": "This produces the n+1 and n-1 velocity levels and the factor 2Δt in the target equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.42a",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "u_at_right_interface_7_42a",
+          "statement": "The u component is located at the middle of the left/right cell interfaces, so the relevant u value is u_{i+1/2}.",
+          "explanation": "Places the u-velocity at index i+1/2 in the staggered grid.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.42a",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "pressure_at_cell_centers_7_42a",
+          "statement": "The pressure variable p is stored at cell centers.",
+          "explanation": "The neighboring pressures p_{i+1} and p_i can then be differenced across the interface i+1/2.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.42a",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "centered_pressure_gradient_7_42a",
+          "statement": "(∂p/∂x)_{i+1/2} is approximated by (\\tilde p_{i+1} - \\tilde p_i)/Δx.",
+          "explanation": "This centered difference between adjacent cell-center pressures yields the pressure term in (7.42a).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.42a",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "h_fixed_over_time_difference_7_42a",
+          "statement": "The interface depth factor h_{i+1/2} is unchanged between the leapfrog time levels, allowing h_{i+1/2} u to be differenced as h_{i+1/2}(u^{n+1}-u^{n-1}).",
+          "explanation": "Equation (7.36a) differentiates h u, while (7.42a) factors a single h_{i+1/2} out of the two time levels.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.42a",
+          "equations": [
+            "7.36a"
+          ]
+        },
+        {
+          "key": "omitted_obvious_indices_7_42a",
+          "statement": "Dependence on the other horizontal and time indices is omitted where obvious; for example, p means the pressure at cell center (i,j).",
+          "explanation": "Clarifies the unsubscripted pressure \\tilde p in the target.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.42a",
+          "equations": [
+            "7.36a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying leapfrog time differencing to (7.36a), representing ∂p/∂x at velocity interface i+1/2 by a centered difference of cell-center pressures, and multiplying by 2Δt gives equation (7.42a).",
+        "steps": [
+          {
+            "previousExpression": "∂(h u)/∂t = -h/ρ0 ∂p/∂x + F_x",
+            "resultExpression": "(h_{i+1/2} \\tilde u_{i+1/2}^{n+1} - h_{i+1/2} \\tilde u_{i+1/2}^{n-1})/(2Δt) = -h_{i+1/2}/ρ0 (∂\\tilde p/∂x)_{i+1/2} + F_{x,i+1/2}",
+            "operation": "Apply leapfrog time differencing at time level n and locate u and h at interface i+1/2.",
+            "explanation": "Leapfrog replaces the time derivative by a centered difference between levels n+1 and n-1; the right-hand side is taken at level n.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_7_42a",
+              "u_at_right_interface_7_42a",
+              "h_fixed_over_time_difference_7_42a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-h_{i+1/2}/ρ0 (∂\\tilde p/∂x)_{i+1/2}",
+            "resultExpression": "-h_{i+1/2}/ρ0 (\\tilde p_{i+1} - \\tilde p_i)/Δx",
+            "operation": "Replace the pressure gradient at the interface by a centered difference of the two neighboring cell-center pressures.",
+            "explanation": "In the staggered arrangement, cell centers i and i+1 lie on either side of interface i+1/2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "pressure_at_cell_centers_7_42a",
+              "centered_pressure_gradient_7_42a",
+              "omitted_obvious_indices_7_42a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(h_{i+1/2} \\tilde u_{i+1/2}^{n+1} - h_{i+1/2} \\tilde u_{i+1/2}^{n-1})/(2Δt) = -h_{i+1/2}/ρ0 (\\tilde p_{i+1} - \\tilde p_i)/Δx + F_{x,i+1/2}",
+            "resultExpression": "h_{i+1/2} \\tilde u_{i+1/2}^{n+1} = h_{i+1/2} \\tilde u_{i+1/2}^{n-1} + 2Δt F_{x,i+1/2} - 2Δt h_{i+1/2} (\\tilde p_{i+1} - \\tilde p_i)/(ρ0 Δx)",
+            "operation": "Multiply through by 2Δt and solve for the level n+1 term.",
+            "explanation": "Moving the n-1 term to the right gives equation (7.42a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_7_42a",
+              "h_fixed_over_time_difference_7_42a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "staggered_leapfrog_u_7_42a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq42a (huNext huPrev h Fx pNext p rho0 dx dt : ℝ) : Prop :=\n  huNext = huPrev + 2 * dt * Fx - 2 * dt * h * (pNext - p) / (rho0 * dx)",
+        "declarationCode": "theorem staggered_leapfrog_u_7_42a (huNext huPrev h Fx pNext p rho0 dx dt : ℝ) :\n    gfd07_eq42a huNext huPrev h Fx pNext p rho0 dx dt ↔\n      huNext = huPrev + 2 * dt * Fx - 2 * dt * h * (pNext - p) / (rho0 * dx) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "huNext",
+          "huPrev",
+          "h",
+          "Fx",
+          "pNext",
+          "p",
+          "rho0",
+          "dx",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "staggered_leapfrog_u_7_42a",
+            "description": "Staggered leapfrog u-transport update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.42a"
+    },
+    {
+      "title": "Staggered leapfrog v-transport update",
+      "summary": "Applying leapfrog time differencing to (7.36b), centering the y-pressure gradient at the staggered v-location, and rearranging yields (7.42b).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.36b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_time_discretization_eq060",
+          "statement": "(∂q/∂t)^n is approximated by (q^{n+1} - q^{n-1})/(2Δt).",
+          "explanation": "Gives the two-time-level difference and the factors of 2Δt appearing in the target.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "staggered_grid_placement_eq060",
+          "statement": "The v component is stored at y-interfaces indexed by j+1/2, while pressure is stored at cell centers.",
+          "explanation": "Places v at y_{j+1/2}, so the pressure gradient is naturally centered between the adjacent cell-center pressures.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "pressure_at_cell_centers_eq060",
+          "statement": "The pressure variable used in the momentum update is co-located at cell centers.",
+          "explanation": "Makes the difference between pressures at j+1 and j the appropriate y-direction difference around the j+1/2 interface.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "centered_pressure_gradient_eq060",
+          "statement": "(∂p/∂y) at the j+1/2 interface is approximated by (p_{j+1} - p_j)/Δy.",
+          "explanation": "This centered difference generates the term (\\tilde p_{j+1} - \\tilde p_j)/(ρ0 Δy) in the target.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "time_independent_h_eq060",
+          "statement": "h_{j+1/2} is treated as prescribed in time, so (h v)^{n+1} - (h v)^{n-1} = h(v^{n+1} - v^{n-1}).",
+          "explanation": "The target carries h without an n time index and uses the same h at levels n+1 and n-1.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "forcing_at_v_interface_eq060",
+          "statement": "The y-direction forcing is evaluated at the v-velocity interface, denoted F_{y_{j+1/2}}.",
+          "explanation": "Matches the interface location of \\tilde v_{j+1/2} and the source notation F_y.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        },
+        {
+          "key": "omitted_obvious_indices_eq060",
+          "statement": "The displayed equation suppresses the obvious i, j, and n indices, so \\tilde p denotes the cell-center value at the relevant j index.",
+          "explanation": "Explains why the final target writes \\tilde p rather than \\tilde p_j and omits explicit time superscripts on p and F.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying leapfrog time differencing to (7.36b), centering the y-pressure gradient at the staggered v-location, and rearranging yields (7.42b).",
+        "steps": [
+          {
+            "previousExpression": "∂(h v)/∂t = -(h/ρ0) ∂p/∂y + F_y",
+            "resultExpression": "[(h \\tilde v)^{n+1} - (h \\tilde v)^{n-1}]/(2Δt) = -h/ρ0 (∂\\tilde p/∂y) + F_y",
+            "operation": "Apply the leapfrog approximation to the time derivative at level n.",
+            "explanation": "Replaces ∂(hv)/∂t by the centered two-step time difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_eq060"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(∂\\tilde p/∂y) at the v interface j+1/2",
+            "resultExpression": "(\\tilde p_{j+1} - \\tilde p_j)/Δy",
+            "operation": "Center the pressure difference between adjacent cell centers around the interface j+1/2.",
+            "explanation": "Velocity is stored at interfaces while pressure is stored at cell centers.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_grid_placement_eq060",
+              "pressure_at_cell_centers_eq060",
+              "centered_pressure_gradient_eq060"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[(h \\tilde v)^{n+1} - (h \\tilde v)^{n-1}]/(2Δt) = -(h/ρ0)(\\tilde p_{j+1}-\\tilde p_j)/Δy + F_y",
+            "resultExpression": "[h_{j+1/2}\\tilde v_{j+1/2}^{n+1} - h_{j+1/2}\\tilde v_{j+1/2}^{n-1}]/(2Δt) = -h_{j+1/2}/ρ0 (\\tilde p_{j+1}-\\tilde p_j)/Δy + F_{y_{j+1/2}}",
+            "operation": "Place each variable on the staggered grid and use time-independent h_{j+1/2}.",
+            "explanation": "The velocity and forcing are evaluated at the y-interface j+1/2, and h factors unchanged through the time levels.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_grid_placement_eq060",
+              "time_independent_h_eq060",
+              "forcing_at_v_interface_eq060"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[h_{j+1/2}\\tilde v_{j+1/2}^{n+1} - h_{j+1/2}\\tilde v_{j+1/2}^{n-1}]/(2Δt) = -h_{j+1/2}/ρ0 (\\tilde p_{j+1}-\\tilde p_j)/Δy + F_{y_{j+1/2}}",
+            "resultExpression": "h_{j+1/2}\\tilde v_{j+1/2}^{n+1} = h_{j+1/2}\\tilde v_{j+1/2}^{n-1} + 2Δt F_{y_{j+1/2}} - 2Δt h_{j+1/2}(\\tilde p_{j+1}-\\tilde p_j)/(ρ0 Δy)",
+            "operation": "Multiply by 2Δt and add the old-time transport to both sides.",
+            "explanation": "Direct algebraic rearrangement isolates the n+1 transport.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h_{j+1/2}\\tilde v_{j+1/2}^{n+1} = h_{j+1/2}\\tilde v_{j+1/2}^{n-1} + 2Δt F_{y_{j+1/2}} - 2Δt h_{j+1/2}(\\tilde p_{j+1}-\\tilde p_j)/(ρ0 Δy)",
+            "resultExpression": "h_{j+1/2}\\tilde v_{j+1/2}^{n+1} = h_{j+1/2}\\tilde v_{j+1/2}^{n-1} + 2Δt F_{y_{j+1/2}} - 2Δt h_{j+1/2}(\\tilde p_{j+1}-\\tilde p)/(ρ_{0}\\Delta y)",
+            "operation": "Suppress the obvious i,j,n indices as stated by the text.",
+            "explanation": "Makes the notation coincide with the displayed target 7.42b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "omitted_obvious_indices_eq060"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed target suppresses time superscripts on pressure and forcing; the supplied snippet states that n indices are omitted but does not explicitly state their individual time levels."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "staggered_leapfrog_v_060",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq060 (hvNext hvPrev h Fy pNext p rho0 dy dt : ℝ) : Prop :=\n  hvNext = hvPrev + 2 * dt * Fy - 2 * dt * h * (pNext - p) / (rho0 * dy)",
+        "declarationCode": "theorem staggered_leapfrog_v_060 (hvNext hvPrev h Fy pNext p rho0 dy dt : ℝ) :\n    gfd07_eq060 hvNext hvPrev h Fy pNext p rho0 dy dt ↔\n      hvNext = hvPrev + 2 * dt * Fy - 2 * dt * h * (pNext - p) / (rho0 * dy) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hvNext",
+          "hvPrev",
+          "h",
+          "Fy",
+          "pNext",
+          "p",
+          "rho0",
+          "dy",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "staggered_leapfrog_v_060",
+            "description": "Staggered leapfrog v-transport update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq060"
+    },
+    {
+      "title": "Discrete pressure equation",
+      "summary": "Evaluating 7.41 at n+1, substituting the velocity updates of 7.42 and their symmetric x- and y-flux companions, and isolating the pressure-divergence terms yields 7.43.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.43",
+        "7.41",
+        "7.42a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nondivergence_at_n_plus_one_7_43",
+          "statement": "The discretized flux divergence (7.41) vanishes at time level n+1.",
+          "explanation": "This is the condition imposed before eliminating the n+1 velocities.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.43",
+          "equations": [
+            "7.41",
+            "7.42a"
+          ]
+        },
+        {
+          "key": "symmetric_flux_updates_7_43",
+          "statement": "The i-1/2 x-flux and j±1/2 y-flux updates have the same 2Δt form as 7.42a, with forcing and pressure-gradient terms in the corresponding direction.",
+          "explanation": "The candidate list supplies only 7.42a, while the surrounding text refers to plural equations (7.42); the companion updates follow from the symmetric staggered-grid stencil.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.43",
+          "equations": [
+            "7.41",
+            "7.42a"
+          ]
+        },
+        {
+          "key": "nonzero_discretization_parameters_7_43",
+          "statement": "Δt ≠ 0, Δx ≠ 0, Δy ≠ 0, and ρ0 ≠ 0.",
+          "explanation": "These quantities are divided out when isolating the pressure-divergence operator.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "7.43",
+          "equations": [
+            "7.41",
+            "7.42a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating 7.41 at n+1, substituting the velocity updates of 7.42 and their symmetric x- and y-flux companions, and isolating the pressure-divergence terms yields 7.43.",
+        "steps": [
+          {
+            "previousExpression": "(h_{i+1/2} u~_{i+1/2} - h_{i-1/2} u~_{i-1/2})/Δx + (h_{j+1/2} v~_{j+1/2} - h_{j-1/2} u~_{j-1/2})/Δy = 0 [7.41]",
+            "resultExpression": "(h_{i+1/2} u~_{i+1/2}^{n+1} - h_{i-1/2} u~_{i-1/2}^{n+1})/Δx + (h_{j+1/2} v~_{j+1/2}^{n+1} - h_{j-1/2} u~_{j-1/2}^{n+1})/Δy = 0",
+            "operation": "Evaluate the non-divergence constraint at time level n+1.",
+            "explanation": "The sought pressure equation enforces continuity at the new time level.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nondivergence_at_n_plus_one_7_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.41",
+              "7.42a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h_{i+1/2} u~_{i+1/2}^{n+1} = h_{i+1/2} u~_{i+1/2}^{n-1} + 2Δt F_{x i+1/2} - 2Δt h_{i+1/2}(p~_{i+1} - p~)/(ρ0 Δx), together with the i-1/2 and j±1/2 companion updates",
+            "resultExpression": "0 = D^{n-1} + 2Δt[(F_{x i+1/2} - F_{x i-1/2})/Δx + (F_{y j+1/2} - F_{y j-1/2})/Δy] - (2Δt/ρ0) P",
+            "operation": "Substitute the updated x- and y-fluxes into the n+1 non-divergence equation and group terms.",
+            "explanation": "Here P denotes the pressure-divergence operator on the left of 7.43, and D^{n-1} denotes the n-1 flux divergence; the printed symbol u_{j-1/2} is retained in that y-flux slot.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "symmetric_flux_updates_7_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.41",
+              "7.42a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = D^{n-1} + 2Δt G - (2Δt/ρ0) P, where G = (F_{x i+1/2} - F_{x i-1/2})/Δx + (F_{y j+1/2} - F_{y j-1/2})/Δy",
+            "resultExpression": "P = ρ0 G + (ρ0/(2Δt)) D^{n-1}",
+            "operation": "Move the pressure term to the left and multiply by ρ0/(2Δt).",
+            "explanation": "This isolates the pressure-divergence operator and produces the forcing term and the n-1 velocity-flux term seen in 7.43.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_discretization_parameters_7_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.41",
+              "7.42a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P = ρ0[(F_{x i+1/2} - F_{x i-1/2})/Δx + (F_{y j+1/2} - F_{y j-1/2})/Δy] + ρ0/(2Δt) D^{n-1}",
+            "resultExpression": "(1/Δx)[h_{i+1/2}(p~_{i+1} - p~)/Δx - h_{i-1/2}(p~ - p~_{i-1})/Δx] + (1/Δy)[h_{j+1/2}(p~_{j+1} - p~)/Δy - h_{j-1/2}(p~ - p~_{j-1})/Δy] = ρ0[(F_{x i+1/2} - F_{x i-1/2})/Δx + (F_{y j+1/2} - F_{y j-1/2})/Δy] + ρ0/(2Δt)[(h_{i+1/2} u~_{i+1/2}^{n-1} - h_{i-1/2} u~_{i-1/2}^{n-1})/Δx + (h_{j+1/2} v~_{j+1/2}^{n-1} - h_{j-1/2} u~_{j-1/2}^{n-1})/Δy]",
+            "operation": "Expand P, G, and D^{n-1}.",
+            "explanation": "The expanded expression is equation 7.43 as printed, with the source's lower y-flux symbol retained.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.41",
+              "7.42a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The candidate list includes only 7.42a, not the i-1/2 x-flux or j±1/2 y-flux counterparts; those are supplied by the stated symmetric stencil assumption.",
+          "Both 7.41 and 7.43 print u~_{j-1/2} in the lower j-flux term where v~_{j-1/2} is dimensionally and physically expected; the derivation preserves the printed symbol rather than silently changing it.",
+          "lx,ly aggregate the two discrete pressure-gradient blocks. The source's last divergence term prints u where v is expected; this statement uses the symmetric v-slot hvpPrev."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_pressure_equation_7_43",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq43 (lx ly Fxp Fxm Fyp Fym hupPrev humPrev hvpPrev hvmPrev rho0 dx dy dt : ℝ) : Prop :=\n  lx + ly = rho0 * ((Fxp - Fxm) / dx + (Fyp - Fym) / dy) +\n    rho0 / (2 * dt) * ((hupPrev - humPrev) / dx + (hvpPrev - hvmPrev) / dy)",
+        "declarationCode": "theorem discrete_pressure_equation_7_43 (lx ly Fxp Fxm Fyp Fym hupPrev humPrev hvpPrev hvmPrev rho0 dx dy dt : ℝ) :\n    gfd07_eq43 lx ly Fxp Fxm Fyp Fym hupPrev humPrev hvpPrev hvmPrev rho0 dx dy dt ↔\n      lx + ly = rho0 * ((Fxp - Fxm) / dx + (Fyp - Fym) / dy) +\n        rho0 / (2 * dt) * ((hupPrev - humPrev) / dx + (hvpPrev - hvmPrev) / dy) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lx",
+          "ly",
+          "Fxp",
+          "Fxm",
+          "Fyp",
+          "Fym",
+          "hupPrev",
+          "humPrev",
+          "hvpPrev",
+          "hvmPrev",
+          "rho0",
+          "dx",
+          "dy",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_pressure_equation_7_43",
+            "description": "Discrete pressure equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "7.43"
+    },
+    {
+      "title": "Volume-conservation divergence constraint",
+      "summary": "The target equation is equation (7.35), restated unchanged with its x- and y-derivatives marked for consistent discretization.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target equation is equation (7.35), restated unchanged with its x- and y-derivatives marked for consistent discretization.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}(h u)+\\frac{\\partial}{\\partial y}(h v)=0",
+            "resultExpression": "\\underbrace {\\frac {\\partial}{\\partial x}} _ {(1)} (h u) + \\underbrace {\\frac {\\partial}{\\partial y}} _ {(2)} (h v) = 0",
+            "operation": "Repeat the depth-integrated continuity equation and label the two derivative operators as (1) and (2).",
+            "explanation": "The mathematical equation is unchanged; only the displayed derivative annotations are added to impose consistent discretization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "hux,hvy are scalar placeholders for ∂x(hu),∂y(hv)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "divergence_constraint_062",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq062 (hux hvy : ℝ) : Prop := hux + hvy = 0",
+        "declarationCode": "theorem divergence_constraint_062 (hux hvy : ℝ) :\n    gfd07_eq062 hux hvy ↔ hux + hvy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hux",
+          "hvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "divergence_constraint_062",
+            "description": "Volume-conservation divergence constraint"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq062"
+    },
+    {
+      "title": "Transport h u momentum equation",
+      "summary": "The target is the earlier flux-form x-momentum equation 7.36a reproduced in the consistency summary with ∂p/∂x annotated by the label (3).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.36a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "label_3_is_bookkeeping_eq063",
+          "statement": "The underbrace label (3) marks the derivative ∂p/∂x for matching discretization and does not alter the equation.",
+          "explanation": "The surrounding text says similarly labeled derivatives must be discretized in identical ways, so the underbrace is an identification label rather than a mathematical modification.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.36a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the earlier flux-form x-momentum equation 7.36a reproduced in the consistency summary with ∂p/∂x annotated by the label (3).",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial}{\\partial t} (h u) = - \\frac {h}{\\rho_ {0}} \\frac {\\partial p}{\\partial x} + F _ {x}",
+            "resultExpression": "\\frac {\\partial}{\\partial t} (h u) = - \\frac {h}{\\rho_ {0}} \\underbrace {\\frac {\\partial p}{\\partial x}} _ {(3)} + F _ {x}",
+            "operation": "copy equation 7.36a unchanged and add underbrace label (3) to the pressure-gradient derivative",
+            "explanation": "The summarizing display repeats the previously numbered momentum equation while marking the derivative whose discretization must match elsewhere.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "label_3_is_bookkeeping_eq063"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "hut is ∂t(hu); px is ∂p/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "momentum_transport_u_063",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq063 (hut h rho0 px Fx : ℝ) : Prop :=\n  hut = -(h / rho0) * px + Fx",
+        "declarationCode": "theorem momentum_transport_u_063 (hut h rho0 px Fx : ℝ) :\n    gfd07_eq063 hut h rho0 px Fx ↔ hut = -(h / rho0) * px + Fx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hut",
+          "h",
+          "rho0",
+          "px",
+          "Fx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "momentum_transport_u_063",
+            "description": "Transport h u momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq063"
+    },
+    {
+      "title": "Transport h v momentum equation",
+      "summary": "The target is a restatement of earlier equation 7.36b with the y pressure-gradient derivative annotated by the label (4) used in the discretization-consistency summary.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.36b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target is a restatement of earlier equation 7.36b with the y pressure-gradient derivative annotated by the label (4) used in the discretization-consistency summary.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial}{\\partial t} (h v) \\quad = \\quad - \\frac {h}{\\rho_ {0}} \\frac {\\partial p}{\\partial y} + F _ {y}",
+            "resultExpression": "\\frac {\\partial}{\\partial t} (h v) = - \\frac {h}{\\rho_ {0}} \\underbrace {\\frac {\\partial p}{\\partial y}} _ {(4)} + F _ {y}",
+            "operation": "Copy the prior y-momentum equation and add the underbrace label (4) to ∂p/∂y",
+            "explanation": "The left-hand side, coefficient h/ρ0, pressure derivative and F_y are unchanged; only the summary notation (4) is added to mark the derivative to be discretized consistently with the other occurrences of label (4).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target equation number is null in the supplied input; equationId identifies it as book_gfd_ce60786f-ch07-eq064.",
+          "No independent derivation from the momentum and continuity equations is needed because candidate equation 7.36b is already mathematically identical apart from the underbrace annotation.",
+          "hvt is ∂t(hv); py is ∂p/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "momentum_transport_v_064",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq064 (hvt h rho0 py Fy : ℝ) : Prop :=\n  hvt = -(h / rho0) * py + Fy",
+        "declarationCode": "theorem momentum_transport_v_064 (hvt h rho0 py Fy : ℝ) :\n    gfd07_eq064 hvt h rho0 py Fy ↔ hvt = -(h / rho0) * py + Fy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hvt",
+          "h",
+          "rho0",
+          "py",
+          "Fy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "momentum_transport_v_064",
+            "description": "Transport h v momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq064"
+    },
+    {
+      "title": "Consistent discretization of pressure derivatives",
+      "summary": "Differentiating the continuity equation 7.35 with respect to time, substituting the two momentum relations 7.36a and 7.36b, and rearranging gives the target equation; its underbrace labels annotate derivative types but do not alter the identity.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "7.35",
+        "7.36a",
+        "7.36b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smoothness_for_mixed_partials_eq065",
+          "statement": "h u and h v are sufficiently smooth in (x, y, t) that spatial derivatives of their time derivatives equal the time derivatives of their spatial derivatives, and the resulting terms are differentiable.",
+          "explanation": "This permits differentiating the continuity identity with respect to time and commuting ∂/∂t with ∂/∂x and ∂/∂y.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.35",
+            "7.36a",
+            "7.36b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the continuity equation 7.35 with respect to time, substituting the two momentum relations 7.36a and 7.36b, and rearranging gives the target equation; its underbrace labels annotate derivative types but do not alter the identity.",
+        "steps": [
+          {
+            "previousExpression": "∂/∂x(h u) + ∂/∂y(h v) = 0",
+            "resultExpression": "∂/∂x[∂/∂t(h u)] + ∂/∂y[∂/∂t(h v)] = 0",
+            "operation": "Differentiate 7.35 with respect to time and commute time and space derivatives",
+            "explanation": "Since 7.35 holds as an identity in time, its time derivative vanishes; smoothness permits the mixed derivatives to be interchanged.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smoothness_for_mixed_partials_eq065"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.36a",
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂x[∂/∂t(h u)] + ∂/∂y[∂/∂t(h v)] = 0",
+            "resultExpression": "∂/∂x[-h/ρ_0 ∂p/∂x + F_x] + ∂/∂y[-h/ρ_0 ∂p/∂y + F_y] = 0",
+            "operation": "Substitute the expressions for ∂(h u)/∂t and ∂(h v)/∂t from 7.36a and 7.36b",
+            "explanation": "Both time derivatives in the differentiated continuity identity are replaced by the corresponding momentum balances.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.36a",
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂/∂x[-h/ρ_0 ∂p/∂x + F_x] + ∂/∂y[-h/ρ_0 ∂p/∂y + F_y] = 0",
+            "resultExpression": "-∂/∂x(h/ρ_0 ∂p/∂x) - ∂/∂y(h/ρ_0 ∂p/∂y) + ∂F_x/∂x + ∂F_y/∂y = 0",
+            "operation": "Apply linearity of the spatial derivatives and distribute the signs",
+            "explanation": "The derivative acts separately on the pressure-gradient and forcing terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.36a",
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-∂/∂x(h/ρ_0 ∂p/∂x) - ∂/∂y(h/ρ_0 ∂p/∂y) + ∂F_x/∂x + ∂F_y/∂y = 0",
+            "resultExpression": "∂/∂x(h/ρ_0 ∂p/∂x) + ∂/∂y(h/ρ_0 ∂p/∂y) = ∂F_x/∂x + ∂F_y/∂y",
+            "operation": "Move the pressure-divergence terms to the right-hand side and add the underbrace derivative labels",
+            "explanation": "This is the required relation; the labels (1)-(4) merely indicate which derivatives must receive matching discretizations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.35",
+              "7.36a",
+              "7.36b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The derivative terms are aggregated scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "consistent_pressure_derivatives_065",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd07_eq065 (dphx dphy dfx dfy : ℝ) : Prop :=\n  dphx + dphy = dfx + dfy",
+        "declarationCode": "theorem consistent_pressure_derivatives_065 (dphx dphy dfx dfy : ℝ) :\n    gfd07_eq065 dphx dphy dfx dfy ↔ dphx + dphy = dfx + dfy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dphx",
+          "dphy",
+          "dfx",
+          "dfy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "consistent_pressure_derivatives_065",
+            "description": "Consistent discretization of pressure derivatives"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch07-eq065"
     }
   ]
 }
