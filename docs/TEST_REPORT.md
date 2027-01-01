@@ -1328,3 +1328,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalizations: integer dimension-exponent tuple algebra for 5.1 (by decide) and eq004; Real.rpow/same_order scaling statements for 5.2/5.4–5.6 (same_order uses an existential positive constant; per-module aliases gfd05_same_order4/5/6 avoid conflicts); spectrum/integral statements for 5.8–5.10 (5.9 uses ∫ over Set.Ioi kmin); derivative/Real.rpow relation for 5.11–5.12; eq009 definition. eq013 and eq014 are genuine algebraic proofs from hypotheses (ring and field_simp) and passed semantic_reviewed. 5.10 remains a stated relation without the integration derivation.
 - After run+resume: global 417 verified (300 kernel_verified + 117 semantic_reviewed), extracted 1175. Reinsert: ch5 inserted 0 / skipped 69, so derivations stay 1237. npm run typecheck passes; full lake build passes (19285 jobs); npm test 38/38.
 - Next chapter in the all-formula Lean sequence: chapter 6, currently 7/92 verified (85 extracted).
+
+
+## 100. Chapter 6 Lean batch 1: advection-diffusion and conservation budgets (12 equations)
+
+- Added fixtures for 6.1–6.9 and the unnumbered eq004/eq005/eq008 (combined 417→429; progressive 329→341). All 12 became kernel_verified.
+- Formalization: `gfd06_eq1/eq2/eq3/eq7` are derivative-slice PDE statements (3-D with anisotropic A/κ, source and decay terms; 1-D reduction; 2-D horizontal advection + vertical diffusion), with scalar velocity components and scalar S/K. The volume-integration budget equations eq004/eq005/6.4/6.5 are stated with scalar integral placeholders; 6.6 is the Péclet number Pe=UL/D; 6.8 is the steady ODE predicate; 6.9 is the exponential profile predicate C0+C1 exp(u x/A). eq008 is an algebraic proof by field_simp from Δc,L,D≠0.
+- run+resume: chapter 6 goes 7→19/92 verified (15 kernel_verified + 4 semantic_reviewed; 73 extracted). Global: 429 verified (312 kernel_verified + 117 semantic_reviewed), extracted 1163. Reinsert: ch6 inserted 73 / skipped 19; all other chapters unchanged; derivations 1237. typecheck, lake build (19309 jobs), npm test 38/38 pass.

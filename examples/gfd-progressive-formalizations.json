@@ -48855,6 +48855,1886 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch05-eq014"
+    },
+    {
+      "title": "Three-dimensional advection-diffusion equation",
+      "summary": "The generic scalar balance of the earlier heat, salt, humidity, and density equations is written in material-derivative form using 3.5 and given the anisotropic horizontal-vertical diffusive divergence displayed in 5.15 and 4.8, yielding 6.1 with variable c.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.1",
+        "3.5",
+        "3.25",
+        "3.16",
+        "3.17",
+        "4.8",
+        "5.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "generic_scalar_c_6_1",
+          "statement": "c is a generic scalar that may represent temperature, salinity, humidity, density, or an embedded substance.",
+          "explanation": "This licenses replacing the named variables in the earlier constituent equations by one generic field c.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.1",
+          "equations": [
+            "3.5",
+            "3.25",
+            "3.16",
+            "3.17",
+            "4.8",
+            "5.15"
+          ]
+        },
+        {
+          "key": "material_derivative_balance_6_1",
+          "statement": "The scalar balance is expressed with the material derivative d/dt on the left, so advection is represented by u∂c/∂x+v∂c/∂y+w∂c/∂z.",
+          "explanation": "This identifies the three velocity-spatial-derivative terms as advection and permits expansion of d c/dt.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.1",
+          "equations": [
+            "3.5",
+            "3.25",
+            "3.16",
+            "3.17",
+            "4.8",
+            "5.15"
+          ]
+        },
+        {
+          "key": "anisotropic_diffusion_6_1",
+          "statement": "Horizontal diffusion uses A in the x and y directions, while vertical diffusion uses κ in the z direction, with A generally much larger than κ.",
+          "explanation": "This determines the anisotropic form of the right-hand diffusion operator rather than an isotropic Laplacian.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.1",
+          "equations": [
+            "3.5",
+            "3.25",
+            "3.16",
+            "3.17",
+            "4.8",
+            "5.15"
+          ]
+        },
+        {
+          "key": "smooth_fields_6_1",
+          "statement": "c, u, v, and w are sufficiently smooth for the first- and second-order derivatives displayed in 6.1 to exist.",
+          "explanation": "Writing the advective form and the divergence of A∇c and κc_z requires ordinary differentiability of the fields.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.1",
+          "equations": [
+            "3.5",
+            "3.25",
+            "3.16",
+            "3.17",
+            "4.8",
+            "5.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The generic scalar balance of the earlier heat, salt, humidity, and density equations is written in material-derivative form using 3.5 and given the anisotropic horizontal-vertical diffusive divergence displayed in 5.15 and 4.8, yielding 6.1 with variable c.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d}{dt}=\\frac{\\partial}{\\partial t}+u\\frac{\\partial}{\\partial x}+v\\frac{\\partial}{\\partial y}+w\\frac{\\partial}{\\partial z}",
+            "resultExpression": "\\frac{d c}{d t}=\\frac{\\partial c}{\\partial t}+u\\frac{\\partial c}{\\partial x}+v\\frac{\\partial c}{\\partial y}+w\\frac{\\partial c}{\\partial z}",
+            "operation": "Apply the material derivative operator 3.5 to the generic scalar c.",
+            "explanation": "This produces the time derivative plus the three advective terms appearing on the left of 6.1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "generic_scalar_c_6_1",
+              "smooth_fields_6_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.5",
+              "3.25",
+              "3.16",
+              "3.17",
+              "4.8",
+              "5.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dT}{dt}=\\kappa_T\\nabla^2T,\\quad \\frac{dS}{dt}=\\kappa_S\\nabla^2S,\\quad \\frac{dq}{dt}=\\kappa_q\\nabla^2q",
+            "resultExpression": "\\frac{d c}{d t}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "Generalize the material-derivative diffusion balances to c and replace isotropic diffusion by the anisotropic divergence displayed in 5.15 and 4.8.",
+            "explanation": "The textbook states a generic formulation is sought and explicitly identifies horizontal A and vertical κ as distinct diffusivities.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "generic_scalar_c_6_1",
+              "material_derivative_balance_6_1",
+              "anisotropic_diffusion_6_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.5",
+              "3.25",
+              "3.16",
+              "3.17",
+              "4.8",
+              "5.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d c}{d t}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial c}{\\partial t}+u\\frac{\\partial c}{\\partial x}+v\\frac{\\partial c}{\\partial y}+w\\frac{\\partial c}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "Substitute the expanded material derivative from the first step on the left-hand side.",
+            "explanation": "This gives the target generic advection-diffusion equation 6.1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_6_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.5",
+              "3.25",
+              "3.16",
+              "3.17",
+              "4.8",
+              "5.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text introduces 6.1 as an 'equation of the type' and a generic formulation, rather than deriving it algebraically from one specific preceding numbered equation.",
+          "The replacement of the isotropic Laplacians in 3.16, 3.17, and 3.25 by the anisotropic operator of 4.8 and 5.15 is a generic modeling/closure step supported by the discussion, not an explicitly displayed algebraic manipulation.",
+          "The candidate expression 4.8 uses vertical coefficient κ_E whereas 6.1 uses κ; no explicit renaming statement is present in the supplied text."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_3d_6_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq1 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (A : ℝ → ℝ → ℝ → ℝ → ℝ)\n    (u v w κ : ℝ) : Prop :=\n  ∀ x y z t : ℝ,\n    deriv (fun s : ℝ => c x y z s) t\n      + u * deriv (fun x' : ℝ => c x' y z t) x\n      + v * deriv (fun y' : ℝ => c x y' z t) y\n      + w * deriv (fun z' : ℝ => c x y z' t) z\n    = deriv (fun x' : ℝ => A x' y z t * deriv (fun x'' : ℝ => c x'' y z t) x') x\n      + deriv (fun y' : ℝ => A x y' z t * deriv (fun y'' : ℝ => c x y'' z t) y') y\n      + deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z",
+        "declarationCode": "theorem advection_diffusion_3d_6_1 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (A : ℝ → ℝ → ℝ → ℝ → ℝ)\n    (u v w κ : ℝ) :\n    gfd06_eq1 c A u v w κ ↔\n      ∀ x y z t : ℝ,\n        deriv (fun s : ℝ => c x y z s) t\n          + u * deriv (fun x' : ℝ => c x' y z t) x\n          + v * deriv (fun y' : ℝ => c x y' z t) y\n          + w * deriv (fun z' : ℝ => c x y z' t) z\n        = deriv (fun x' : ℝ => A x' y z t * deriv (fun x'' : ℝ => c x'' y z t) x') x\n          + deriv (fun y' : ℝ => A x y' z t * deriv (fun y'' : ℝ => c x y'' z t) y') y\n          + deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "u",
+          "v",
+          "w",
+          "κ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "advection_diffusion_3d_6_1",
+            "description": "Three-dimensional advection-diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The statement uses one-variable derivative slices; A/κ and S/K are scalar parameters (not general space-time fields)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.1"
+    },
+    {
+      "title": "Advection-diffusion equation with source and decay",
+      "summary": "Adding the stated source S and decay sink -Kc to the right-hand side of the advection-diffusion equation (6.1) gives equation (6.2).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.2",
+        "6.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "source_term_S_6_2",
+          "statement": "Add a source term S to the right-hand side.",
+          "explanation": "The textbook introduces S to represent the relevant formation or source process.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.2",
+          "equations": [
+            "6.1"
+          ]
+        },
+        {
+          "key": "decay_term_minus_Kc_6_2",
+          "statement": "Add a sink term -K c to the right-hand side, with decay coefficient K.",
+          "explanation": "The textbook introduces K as a coefficient controlling loss of the substance, yielding the term -K c.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.2",
+          "equations": [
+            "6.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Adding the stated source S and decay sink -Kc to the right-hand side of the advection-diffusion equation (6.1) gives equation (6.2).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} + w \\frac{\\partial c}{\\partial z} = \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} + w \\frac{\\partial c}{\\partial z} = \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right) + S",
+            "operation": "Add the source term S to the right-hand side of (6.1).",
+            "explanation": "This incorporates the substance source as specified in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "source_term_S_6_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} + w \\frac{\\partial c}{\\partial z} = \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right) + S",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} + v \\frac{\\partial c}{\\partial y} + w \\frac{\\partial c}{\\partial z} = \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right) + S - K c",
+            "operation": "Add the decay sink term -Kc to the right-hand side.",
+            "explanation": "This accounts for the substance loss described by the decay coefficient K.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "decay_term_minus_Kc_6_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_source_6_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq2 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (A : ℝ → ℝ → ℝ → ℝ → ℝ)\n    (u v w κ S K : ℝ) : Prop :=\n  ∀ x y z t : ℝ,\n    deriv (fun s : ℝ => c x y z s) t\n      + u * deriv (fun x' : ℝ => c x' y z t) x\n      + v * deriv (fun y' : ℝ => c x y' z t) y\n      + w * deriv (fun z' : ℝ => c x y z' t) z\n    = deriv (fun x' : ℝ => A x' y z t * deriv (fun x'' : ℝ => c x'' y z t) x') x\n      + deriv (fun y' : ℝ => A x y' z t * deriv (fun y'' : ℝ => c x y'' z t) y') y\n      + deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z\n      + S - K * c x y z t",
+        "declarationCode": "theorem advection_diffusion_source_6_2 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (A : ℝ → ℝ → ℝ → ℝ → ℝ)\n    (u v w κ S K : ℝ) :\n    gfd06_eq2 c A u v w κ S K ↔\n      ∀ x y z t : ℝ,\n        deriv (fun s : ℝ => c x y z s) t\n          + u * deriv (fun x' : ℝ => c x' y z t) x\n          + v * deriv (fun y' : ℝ => c x y' z t) y\n          + w * deriv (fun z' : ℝ => c x y z' t) z\n        = deriv (fun x' : ℝ => A x' y z t * deriv (fun x'' : ℝ => c x'' y z t) x') x\n          + deriv (fun y' : ℝ => A x y' z t * deriv (fun y'' : ℝ => c x y'' z t) y') y\n          + deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z\n          + S - K * c x y z t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "u",
+          "v",
+          "w",
+          "κ",
+          "S",
+          "K"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "advection_diffusion_source_6_2",
+            "description": "Advection-diffusion equation with source and decay"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The statement uses one-variable derivative slices; A/κ and S/K are scalar parameters (not general space-time fields)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.2"
+    },
+    {
+      "title": "One-dimensional advection-diffusion equation with source and decay",
+      "summary": "Equation (6.3) follows from (6.2) by restricting the concentration to x-dependence and assuming A is constant in x, leaving the advection, x-diffusion, source, and sink terms.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.3",
+        "6.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "one_dimensional_x_dependence_6_3",
+          "statement": "c = c(x,t), so ∂c/∂y = ∂c/∂z = 0.",
+          "explanation": "This removes the y and z advection terms v∂c/∂y and w∂c/∂z, as well as the y and z diffusion terms, from (6.2).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.3",
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "constant_horizontal_diffusivity_in_x_6_3",
+          "statement": "∂A/∂x = 0.",
+          "explanation": "Allows ∂/∂x(A ∂c/∂x) to be replaced by A ∂²c/∂x², as written in the target.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.3",
+          "equations": [
+            "6.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.3) follows from (6.2) by restricting the concentration to x-dependence and assuming A is constant in x, leaving the advection, x-diffusion, source, and sink terms.",
+        "steps": [
+          {
+            "previousExpression": "∂c/∂t + u∂c/∂x + v∂c/∂y + w∂c/∂z = ∂x(A∂x c) + ∂y(A∂y c) + ∂z(κ∂z c) + S - Kc",
+            "resultExpression": "∂c/∂t + u∂c/∂x = ∂x(A∂x c) + S - Kc",
+            "operation": "Set y and z derivatives of c to zero, removing v∂c/∂y, w∂c/∂z, and the y and z diffusive terms.",
+            "explanation": "The restriction c = c(x,t) eliminates transport and diffusion contributions in y and z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "one_dimensional_x_dependence_6_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂c/∂t + u∂c/∂x = ∂x(A∂x c) + S - Kc",
+            "resultExpression": "∂c/∂t + u∂c/∂x = A∂²c/∂x² + S - Kc",
+            "operation": "Pull A outside the x derivative using ∂A/∂x = 0.",
+            "explanation": "With A independent of x, the flux-form x-diffusion term becomes A times the second x derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_horizontal_diffusivity_in_x_6_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context only states 'reduces to:'; it does not explicitly spell out the one-dimensional restriction or the constancy of A, which are inferred to make the reduction exact."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_1d_6_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq3 (c : ℝ → ℝ → ℝ) (u A S K : ℝ) : Prop :=\n  ∀ x t : ℝ,\n    deriv (fun s : ℝ => c x s) t + u * deriv (fun x' : ℝ => c x' t) x\n      = A * deriv (fun x' : ℝ => deriv (fun x'' : ℝ => c x'' t) x') x + S - K * c x t",
+        "declarationCode": "theorem advection_diffusion_1d_6_3 (c : ℝ → ℝ → ℝ) (u A S K : ℝ) :\n    gfd06_eq3 c u A S K ↔\n      ∀ x t : ℝ,\n        deriv (fun s : ℝ => c x s) t + u * deriv (fun x' : ℝ => c x' t) x\n          = A * deriv (fun x' : ℝ => deriv (fun x'' : ℝ => c x'' t) x') x + S - K * c x t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "u",
+          "A",
+          "S",
+          "K"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "advection_diffusion_1d_6_3",
+            "description": "One-dimensional advection-diffusion equation with source and decay"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The statement uses one-variable derivative slices; A/κ and S/K are scalar parameters (not general space-time fields)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.3"
+    },
+    {
+      "title": "Total-mass budget after continuity",
+      "summary": "Integrating (6.2) over a fixed volume, decomposing the advection by continuity (4.21d), and setting the advective and diffusive boundary fluxes to zero gives (6.4).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.4",
+        "6.2",
+        "4.21d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "no_boundary_diffusive_flux_or_advection_6_4",
+          "statement": "On ∂V, the diffusive flux has zero normal component and the advective normal velocity is zero: q_diff·n = 0 and u·n = 0.",
+          "explanation": "These conditions make both the diffusive and advective surface terms vanish, leaving only the interior source and sink integrals.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.4",
+          "equations": [
+            "6.2",
+            "4.21d"
+          ]
+        },
+        {
+          "key": "fixed_control_volume_6_4",
+          "statement": "The control volume V is independent of time.",
+          "explanation": "A fixed V permits d/dt of the volume integral to be written as the integral of ∂c/∂t.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.4",
+          "equations": [
+            "6.2",
+            "4.21d"
+          ]
+        },
+        {
+          "key": "sufficient_smoothness_and_integrability_6_4",
+          "statement": "c, the velocity field, and the diffusion coefficients are sufficiently smooth on V so that differentiation under the integral and the divergence theorem apply; S and K c are integrable on V.",
+          "explanation": "These regularity conditions justify the product rule, divergence theorem, and integral manipulations used to pass from (6.2) to (6.4).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.4",
+          "equations": [
+            "6.2",
+            "4.21d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating (6.2) over a fixed volume, decomposing the advection by continuity (4.21d), and setting the advective and diffusive boundary fluxes to zero gives (6.4).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t}+u\\frac{\\partial c}{\\partial x}+v\\frac{\\partial c}{\\partial y}+w\\frac{\\partial c}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(\\mathcal A\\frac{\\partial c}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal A\\frac{\\partial c}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)+S-Kc",
+            "resultExpression": "\\frac{d}{dt}\\int_{\\mathcal V}c\\,dV+\\int_{\\mathcal V}\\left(u c_x+v c_y+w c_z\\right)dV=\\int_{\\mathcal V}\\left[\\partial_x(\\mathcal A c_x)+\\partial_y(\\mathcal A c_y)+\\partial_z(\\kappa c_z)\\right]dV+\\int_{\\mathcal V}S\\,dV-\\int_{\\mathcal V}Kc\\,dV",
+            "operation": "integrate (6.2) over the fixed volume V and move d/dt outside the first term",
+            "explanation": "Turns the local concentration balance into a volume balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_control_volume_6_4",
+              "sufficient_smoothness_and_integrability_6_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u c_x+v c_y+w c_z",
+            "resultExpression": "\\nabla\\cdot(c\\mathbf u)-c\\left(\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}\\right)",
+            "operation": "apply the product rule to div(cu)",
+            "explanation": "Separates the conservative advective flux from the velocity-divergence correction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_smoothness_and_integrability_6_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal V}\\left(u c_x+v c_y+w c_z\\right)dV",
+            "resultExpression": "\\int_{\\partial\\mathcal V}c\\mathbf u\\cdot\\mathbf n\\,dS=0",
+            "operation": "use continuity (4.21d), then the divergence theorem and the no-advection boundary condition",
+            "explanation": "Continuity removes the c div(u) term; the remaining volume integral is a boundary flux that vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_boundary_diffusive_flux_or_advection_6_4",
+              "sufficient_smoothness_and_integrability_6_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal V}\\left[\\frac{\\partial}{\\partial x}\\left(\\mathcal A\\frac{\\partial c}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal A\\frac{\\partial c}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)\\right]dV",
+            "resultExpression": "0",
+            "operation": "convert the diffusion integral to its boundary normal flux and impose zero flux",
+            "explanation": "The divergence theorem gives the diffusive flux through the boundary, which is zero under the stated no-flux condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_boundary_diffusive_flux_or_advection_6_4",
+              "sufficient_smoothness_and_integrability_6_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d}{dt}\\int_{\\mathcal V}c\\,dV+0=0+\\int_{\\mathcal V}S\\,dV-\\int_{\\mathcal V}Kc\\,dV",
+            "resultExpression": "\\frac{d}{dt}\\int_{\\mathcal V}c\\,dV=\\int_{\\mathcal V}S\\,dV-\\int_{\\mathcal V}Kc\\,dV",
+            "operation": "collect the surviving interior source and sink integrals",
+            "explanation": "This is exactly equation (6.4).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_boundary_diffusive_flux_or_advection_6_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2",
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText does not display the pre-(6.4) integrated intermediate equation or explicitly name (6.2); its use as the local balance is inferred from the matching diffusion terms and S-Kc and from the candidate list.",
+          "The surroundingText mentions continuity (4.21d) and the boundary conditions but leaves fixed-V integration and smoothness implicit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "total_mass_conservation_6_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq4 (dInt sInt kInt : ℝ) : Prop :=\n  dInt = sInt - kInt",
+        "declarationCode": "theorem total_mass_conservation_6_4 (dInt sInt kInt : ℝ) :\n    gfd06_eq4 dInt sInt kInt ↔ dInt = sInt - kInt :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dInt",
+          "sInt",
+          "kInt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "total_mass_conservation_6_4",
+            "description": "Total-mass budget after continuity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.4"
+    },
+    {
+      "title": "Variance budget for advection-diffusion",
+      "summary": "Multiplying Equation (6.2) by c, integrating over a fixed volume, using divergence-free flow and zero boundary flux to eliminate the advective boundary term, and integrating the diffusion terms by parts yields Equation (6.5).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.5",
+        "6.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_boundary_flux_6_5",
+          "statement": "Normal advective and diffusive tracer fluxes vanish at every boundary, so all boundary integrals generated by the divergence theorem and integration by parts are zero.",
+          "explanation": "This removes the boundary terms from both the advective and diffusive contributions to the variance budget.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.5",
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "divergence_free_velocity_6_5",
+          "statement": "\\nabla\\cdot(u,v,w)=0.",
+          "explanation": "Divergence-free flow makes c(u\\partial_x c+v\\partial_y c+w\\partial_z c) a pure divergence, so after the volume integration only the vanishing boundary flux remains.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.5",
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "fixed_integration_domain_6_5",
+          "statement": "The integration volume \\mathcal{V} is independent of time.",
+          "explanation": "This allows the time derivative to be taken outside the integral and gives c\\partial c/\\partial t=\\frac12\\partial c^2/\\partial t inside the fixed domain.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.5",
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "sufficient_regularity_6_5",
+          "statement": "c and the diffusivities \\mathcal{A}, \\kappa are sufficiently smooth for differentiation under the integral and integration by parts.",
+          "explanation": "Justifies applying the product rule, Leibniz rule, and the divergence theorem.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.5",
+          "equations": [
+            "6.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying Equation (6.2) by c, integrating over a fixed volume, using divergence-free flow and zero boundary flux to eliminate the advective boundary term, and integrating the diffusion terms by parts yields Equation (6.5).",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t c+u\\partial_x c+v\\partial_y c+w\\partial_z c=\\partial_x(\\mathcal{A}\\partial_x c)+\\partial_y(\\mathcal{A}\\partial_y c)+\\partial_z(\\kappa\\partial_z c)+S-Kc",
+            "resultExpression": "\\int_{\\mathcal{V}}c\\,\\partial_t c\\,dV+\\int_{\\mathcal{V}}c(u\\partial_x c+v\\partial_y c+w\\partial_z c)\\,dV=\\int_{\\mathcal{V}}c\\,[\\partial_x(\\mathcal{A}\\partial_x c)+\\partial_y(\\mathcal{A}\\partial_y c)+\\partial_z(\\kappa\\partial_z c)]\\,dV+\\int_{\\mathcal{V}}(Sc-Kc^2)\\,dV",
+            "operation": "Multiply Equation (6.2) by c and integrate over \\mathcal{V}.",
+            "explanation": "Starts the variance budget from the stated source equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_regularity_6_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal{V}}c\\,\\partial_t c\\,dV",
+            "resultExpression": "\\frac12\\frac{d}{dt}\\int_{\\mathcal{V}}c^2\\,dV",
+            "operation": "Use c\\partial_t c=\\frac12\\partial_t(c^2) and move d/dt outside the fixed-domain integral.",
+            "explanation": "Produces the left-hand side of Equation (6.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_integration_domain_6_5",
+              "sufficient_regularity_6_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal{V}}c(u\\partial_x c+v\\partial_y c+w\\partial_z c)\\,dV",
+            "resultExpression": "\\frac12\\int_{\\mathcal{V}}\\nabla\\cdot\\bigl((u,v,w)c^2\\bigr)\\,dV=\\frac12\\int_{\\partial\\mathcal{V}}c^2(u,v,w)\\cdot n\\,dS=0",
+            "operation": "Use divergence-free flow to write c\\,u\\cdot\\nabla c=\\frac12\\nabla\\cdot(u c^2), then apply the divergence theorem and the zero-flux boundary condition.",
+            "explanation": "Eliminates the advective term from the integrated budget.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "divergence_free_velocity_6_5",
+              "zero_boundary_flux_6_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal{V}}c\\,\\partial_x(\\mathcal{A}\\partial_x c)\\,dV+\\int_{\\mathcal{V}}c\\,\\partial_y(\\mathcal{A}\\partial_y c)\\,dV+\\int_{\\mathcal{V}}c\\,\\partial_z(\\kappa\\partial_z c)\\,dV",
+            "resultExpression": "-\\int_{\\mathcal{V}}\\left[\\mathcal{A}\\left(\\frac{\\partial c}{\\partial x}\\right)^2+\\mathcal{A}\\left(\\frac{\\partial c}{\\partial y}\\right)^2+\\kappa\\left(\\frac{\\partial c}{\\partial z}\\right)^2\\right]dV",
+            "operation": "Integrate by parts in x, y and z; for example, c\\partial_x(\\mathcal{A}c_x)=\\partial_x(c\\mathcal{A}c_x)-\\mathcal{A}c_x^2, and discard the boundary term because the normal flux is zero.",
+            "explanation": "Gives the negative diffusion integral in Equation (6.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_boundary_flux_6_5",
+              "sufficient_regularity_6_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac12\\frac{d}{dt}\\int_{\\mathcal{V}}c^2\\,dV = -\\int_{\\mathcal{V}}\\left[\\mathcal{A}\\left(\\frac{\\partial c}{\\partial x}\\right)^2+\\mathcal{A}\\left(\\frac{\\partial c}{\\partial y}\\right)^2+\\kappa\\left(\\frac{\\partial c}{\\partial z}\\right)^2\\right]dV+\\int_{\\mathcal{V}}(Sc-Kc^2)\\,dV",
+            "resultExpression": "\\frac12\\frac{d}{dt}\\int_{\\mathcal{V}}c^2\\,dV=-\\int_{\\mathcal{V}}\\left[\\mathcal{A}\\left(\\frac{\\partial c}{\\partial x}\\right)^2+\\mathcal{A}\\left(\\frac{\\partial c}{\\partial y}\\right)^2+\\kappa\\left(\\frac{\\partial c}{\\partial z}\\right)^2\\right]dV+\\int_{\\mathcal{V}}Sc\\,dV-\\int_{\\mathcal{V}}Kc^2\\,dV",
+            "operation": "Collect the time, diffusion, source, and sink contributions.",
+            "explanation": "This is Equation (6.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The immediate text states only that 'the flux is again zero at all boundaries'; it does not separately restate that the normal velocity and diffusive flux vanish individually. Divergence-free velocity is likewise used implicitly rather than quoted in the supplied surrounding text."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "variance_budget_6_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq5 (halfVarDiss dissInt scInt kc2Int : ℝ) : Prop :=\n  halfVarDiss = -dissInt + scInt - kc2Int",
+        "declarationCode": "theorem variance_budget_6_5 (halfVarDiss dissInt scInt kc2Int : ℝ) :\n    gfd06_eq5 halfVarDiss dissInt scInt kc2Int ↔\n      halfVarDiss = -dissInt + scInt - kc2Int :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "halfVarDiss",
+          "dissInt",
+          "scInt",
+          "kc2Int"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "variance_budget_6_5",
+            "description": "Variance budget for advection-diffusion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.5"
+    },
+    {
+      "title": "Peclet number",
+      "summary": "Equation (6.6) is a definitional specification of the Peclet number as the dimensionless scale ratio U L / D, with U, L and D selected consistently from horizontal or vertical scales; it is not derived from an earlier numbered equation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "6.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "dimensionless_scale_ratio_6_6",
+          "statement": "The ratio U L / D is dimensionless by construction and is defined to be the Peclet number Pe.",
+          "explanation": "Equation (6.6) introduces a dimensionless number by naming the already-constructed scale ratio; it is not obtained by manipulating an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.6",
+          "equations": []
+        },
+        {
+          "key": "consistent_horizontal_or_vertical_scales_6_6",
+          "statement": "U, L and D are chosen as scales from either the horizontal variables (u, v, x, y and A) or the vertical variables (w, z and κ), without mixing orientations.",
+          "explanation": "This fixes the meaning and admissibility of the scales appearing in the definition of Pe.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.6",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.6) is a definitional specification of the Peclet number as the dimensionless scale ratio U L / D, with U, L and D selected consistently from horizontal or vertical scales; it is not derived from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "U L / D",
+            "resultExpression": "Pe = U L / D",
+            "operation": "assign the symbol Pe to the dimensionless ratio of advective scale U L to diffusion scale D",
+            "explanation": "The textbook states that this ratio is dimensionless by construction and names it the Peclet number.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensionless_scale_ratio_6_6",
+              "consistent_horizontal_or_vertical_scales_6_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "peclet_number_6_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq6 (Pe U L D : ℝ) : Prop := Pe = U * L / D",
+        "declarationCode": "theorem peclet_number_6_6 (Pe U L D : ℝ) :\n    gfd06_eq6 Pe U L D ↔ Pe = U * L / D :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pe",
+          "U",
+          "L",
+          "D"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "peclet_number_6_6",
+            "description": "Peclet number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.6"
+    },
+    {
+      "title": "Advection in two horizontal directions with vertical diffusion",
+      "summary": "Starting from equation 6.2 and neglecting horizontal diffusion under high horizontal Peclet number, together with an implicit neglect of vertical advection, leaves horizontal advection, vertical diffusion, and the source-sink terms exactly as in equation 6.7.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.7",
+        "6.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "high_horizontal_peclet_6_7",
+          "statement": "Horizontal advection is sufficiently high, i.e. the horizontal Peclet number is large, so that x- and y-diffusion are negligible.",
+          "explanation": "This permits dropping the horizontal diffusion terms from equation 6.2 while keeping horizontal advection.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.7",
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "vertical_diffusion_retained_6_7",
+          "statement": "Vertical diffusion remains non-negligible even when horizontal advection dominates.",
+          "explanation": "This supports retaining the vertical diffusion term present in equation 6.2.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.7",
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "vertical_advection_negligible_6_7",
+          "statement": "The vertical advective term w ∂c/∂z is neglected in the reduced model.",
+          "explanation": "Equation 6.2 contains w∂c/∂z, whereas the target equation does not. The supplied surrounding text does not explicitly justify dropping this term.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.7",
+          "equations": [
+            "6.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from equation 6.2 and neglecting horizontal diffusion under high horizontal Peclet number, together with an implicit neglect of vertical advection, leaves horizontal advection, vertical diffusion, and the source-sink terms exactly as in equation 6.7.",
+        "steps": [
+          {
+            "previousExpression": "∂c/∂t + u ∂c/∂x + v ∂c/∂y + w ∂c/∂z = ∂/∂x(A ∂c/∂x) + ∂/∂y(A ∂c/∂y) + ∂/∂z(κ ∂c/∂z) + S - Kc",
+            "resultExpression": "∂c/∂t + u ∂c/∂x + v ∂c/∂y + w ∂c/∂z = ∂/∂z(κ ∂c/∂z) + S - Kc",
+            "operation": "Drop the horizontal diffusion terms ∂/∂x(A∂c/∂x) and ∂/∂y(A∂c/∂y), while retaining horizontal advection, vertical diffusion, and S - Kc.",
+            "explanation": "High horizontal Peclet number makes horizontal diffusion negligible, whereas vertical diffusion is not thereby made negligible.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "high_horizontal_peclet_6_7",
+              "vertical_diffusion_retained_6_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂c/∂t + u ∂c/∂x + v ∂c/∂y + w ∂c/∂z = ∂/∂z(κ ∂c/∂z) + S - Kc",
+            "resultExpression": "∂c/∂t + u ∂c/∂x + v ∂c/∂y = ∂/∂z(κ ∂c/∂z) + S - Kc",
+            "operation": "Drop the vertical advective term w∂c/∂z.",
+            "explanation": "The target equation has no vertical advection term, so this term must be treated as negligible in the reduced model.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_advection_negligible_6_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text explicitly discusses neglect of diffusion in highly advective directions, but it does not explicitly justify the absence of the vertical advection term w∂c/∂z; this remains an implicit model assumption."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "advection_2d_vertical_diffusion_6_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq7 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (u v κ S K : ℝ) : Prop :=\n  ∀ x y z t : ℝ,\n    deriv (fun s : ℝ => c x y z s) t\n      + u * deriv (fun x' : ℝ => c x' y z t) x\n      + v * deriv (fun y' : ℝ => c x y' z t) y\n    = deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z\n      + S - K * c x y z t",
+        "declarationCode": "theorem advection_2d_vertical_diffusion_6_7 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (u v κ S K : ℝ) :\n    gfd06_eq7 c u v κ S K ↔\n      ∀ x y z t : ℝ,\n        deriv (fun s : ℝ => c x y z s) t\n          + u * deriv (fun x' : ℝ => c x' y z t) x\n          + v * deriv (fun y' : ℝ => c x y' z t) y\n        = deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z\n          + S - K * c x y z t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "u",
+          "v",
+          "κ",
+          "S",
+          "K"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "advection_2d_vertical_diffusion_6_7",
+            "description": "Advection in two horizontal directions with vertical diffusion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.7"
+    },
+    {
+      "title": "Steady one-dimensional advection-diffusion equation",
+      "summary": "Starting from equation 6.3, imposing steady, one-dimensional, source-free conditions with constant u and diffusivity removes ∂c/∂t and S-Kc and replaces partial x-derivatives by ordinary derivatives, yielding u dc/dx = A d²c/dx².",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "6.8",
+        "6.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "one_dimensional_x_6_8",
+          "statement": "The concentration depends spatially only on x; there are no y- or z-gradient contributions.",
+          "explanation": "Reduces the problem to the x-direction already represented in equation 6.3.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.8",
+          "equations": [
+            "6.3"
+          ]
+        },
+        {
+          "key": "steady_state_6_8",
+          "statement": "∂c/∂t = 0",
+          "explanation": "Eliminates the time derivative from equation 6.3.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.8",
+          "equations": [
+            "6.3"
+          ]
+        },
+        {
+          "key": "no_source_or_sink_6_8",
+          "statement": "S = 0 and K = 0 (equivalently S - K c = 0)",
+          "explanation": "Eliminates the source and sink terms from equation 6.3.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.8",
+          "equations": [
+            "6.3"
+          ]
+        },
+        {
+          "key": "constant_velocity_6_8",
+          "statement": "u is constant in the x-direction",
+          "explanation": "Allows the advective term to remain u ∂c/∂x and permits writing u dc/dx in the steady one-dimensional form.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.8",
+          "equations": [
+            "6.3"
+          ]
+        },
+        {
+          "key": "constant_diffusivity_6_8",
+          "statement": "A (the x-direction diffusivity) is constant",
+          "explanation": "Keeps the diffusive term as A ∂²c/∂x², or A d²c/dx² in the steady one-dimensional case.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.8",
+          "equations": [
+            "6.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from equation 6.3, imposing steady, one-dimensional, source-free conditions with constant u and diffusivity removes ∂c/∂t and S-Kc and replaces partial x-derivatives by ordinary derivatives, yielding u dc/dx = A d²c/dx².",
+        "steps": [
+          {
+            "previousExpression": "∂c/∂t + u ∂c/∂x = A ∂²c/∂x² + S - K c",
+            "resultExpression": "u ∂c/∂x = A ∂²c/∂x²",
+            "operation": "Set ∂c/∂t = 0, S = 0, and K = 0",
+            "explanation": "Applies the stated steady and source-free conditions to equation 6.3.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "steady_state_6_8",
+              "no_source_or_sink_6_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u ∂c/∂x = A ∂²c/∂x²",
+            "resultExpression": "u dc/dx = A d²c/dx²",
+            "operation": "Replace partial derivatives with ordinary derivatives for steady one-dimensional c = c(x)",
+            "explanation": "Since c is steady and depends spatially only on x, ∂c/∂x and ∂²c/∂x² become dc/dx and d²c/dx²; constant u and A preserve the coefficients.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "one_dimensional_x_6_8",
+              "steady_state_6_8",
+              "constant_velocity_6_8",
+              "constant_diffusivity_6_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "steady_advection_diffusion_equation_6_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq8 (c : ℝ → ℝ) (u A : ℝ) : Prop :=\n  ∀ x : ℝ, u * deriv c x = A * deriv (fun y : ℝ => deriv c y) x",
+        "declarationCode": "theorem steady_advection_diffusion_equation_6_8 (c : ℝ → ℝ) (u A : ℝ) :\n    gfd06_eq8 c u A ↔ ∀ x : ℝ, u * deriv c x = A * deriv (fun y : ℝ => deriv c y) x :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "u",
+          "A"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "steady_advection_diffusion_equation_6_8",
+            "description": "Steady one-dimensional advection-diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The statement uses one-variable derivative slices; A/κ and S/K are scalar parameters (not general space-time fields)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.8"
+    },
+    {
+      "title": "Exponential profile of the steady advection-diffusion equation",
+      "summary": "Solving the constant-coefficient second-order ODE u c' = \\mathcal{A} c'' from (6.8), with u > 0 and \\mathcal{A} nonzero, gives roots 0 and u/\\mathcal{A} and therefore c(x)=C_0+C_1 e^{ux/\\mathcal{A}}.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.9",
+        "6.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "u_positive_6_9",
+          "statement": "u > 0",
+          "explanation": "This makes u/A nonzero when A is nonzero, so the two characteristic roots are distinct and the downstream boundary-layer discussion applies.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.9",
+          "equations": [
+            "6.8"
+          ]
+        },
+        {
+          "key": "A_nonzero_6_9",
+          "statement": "\\mathcal{A} \\ne 0",
+          "explanation": "Needed to divide (6.8) by \\mathcal{A} and form the characteristic equation with coefficient u/\\mathcal{A}.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.9",
+          "equations": [
+            "6.8"
+          ]
+        },
+        {
+          "key": "constant_coefficients_6_9",
+          "statement": "u and \\mathcal{A} are constant with respect to x",
+          "explanation": "Constant coefficients yield the characteristic roots 0 and u/\\mathcal{A} and hence the stated exponential form.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.9",
+          "equations": [
+            "6.8"
+          ]
+        },
+        {
+          "key": "c_twice_differentiable_6_9",
+          "statement": "c(x) is twice differentiable on the considered domain",
+          "explanation": "Needed to use the second-order ordinary differential equation (6.8) and the standard linear ODE solution form.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.9",
+          "equations": [
+            "6.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving the constant-coefficient second-order ODE u c' = \\mathcal{A} c'' from (6.8), with u > 0 and \\mathcal{A} nonzero, gives roots 0 and u/\\mathcal{A} and therefore c(x)=C_0+C_1 e^{ux/\\mathcal{A}}.",
+        "steps": [
+          {
+            "previousExpression": "u \\frac{dc}{dx} = \\mathcal{A}\\frac{d^2c}{dx^2}",
+            "resultExpression": "\\frac{d^2c}{dx^2} - \\frac{u}{\\mathcal{A}}\\frac{dc}{dx}=0",
+            "operation": "Divide by \\mathcal{A} and rearrange.",
+            "explanation": "This puts (6.8) into homogeneous constant-coefficient form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_nonzero_6_9",
+              "constant_coefficients_6_9",
+              "c_twice_differentiable_6_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d^2c}{dx^2} - \\frac{u}{\\mathcal{A}}\\frac{dc}{dx}=0",
+            "resultExpression": "r^2 - \\frac{u}{\\mathcal{A}}r = r\\left(r-\\frac{u}{\\mathcal{A}}\\right)=0",
+            "operation": "Substitute the exponential characteristic ansatz c \\propto e^{rx}.",
+            "explanation": "The characteristic equation gives the admissible exponential rates.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_coefficients_6_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "r\\left(r-\\frac{u}{\\mathcal{A}}\\right)=0",
+            "resultExpression": "r=0 \\quad\\text{or}\\quad r=\\frac{u}{\\mathcal{A}}",
+            "operation": "Factor and solve the characteristic equation.",
+            "explanation": "The roots are distinct because u>0 and \\mathcal{A}\\ne 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_positive_6_9",
+              "A_nonzero_6_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "r=0,\\quad r=\\frac{u}{\\mathcal{A}}",
+            "resultExpression": "c(x)=C_0 e^{0\\cdot x}+C_1 e^{(u/\\mathcal{A})x}=C_0+C_1 e^{u x/\\mathcal{A}}",
+            "operation": "Form the general linear combination of the two independent solutions.",
+            "explanation": "For two distinct roots the general solution is the sum with arbitrary constants C_0 and C_1, yielding (6.9).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_positive_6_9",
+              "A_nonzero_6_9",
+              "c_twice_differentiable_6_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "steady_exponential_profile_6_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq9 (c : ℝ → ℝ) (C0 C1 u A : ℝ) : Prop :=\n  ∀ x : ℝ, c x = C0 + C1 * Real.exp (u * x / A)",
+        "declarationCode": "theorem steady_exponential_profile_6_9 (c : ℝ → ℝ) (C0 C1 u A : ℝ) :\n    gfd06_eq9 c C0 C1 u A ↔\n      ∀ x : ℝ, c x = C0 + C1 * Real.exp (u * x / A) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "C0",
+          "C1",
+          "u",
+          "A"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "steady_exponential_profile_6_9",
+            "description": "Exponential profile of the steady advection-diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The statement uses one-variable derivative slices; A/κ and S/K are scalar parameters (not general space-time fields)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.9"
+    },
+    {
+      "title": "Volume-integrated mass budget before integration by parts",
+      "summary": "Integrating equation (6.2) over a fixed domain, using the divergence theorem and zero diffusive flux at all boundaries, and rearranging yields the target equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fixed_control_volume_eq004",
+          "statement": "The domain \\mathcal{V} is independent of time, so integration and d/dt may be interchanged.",
+          "explanation": "Needed to replace \\int_{\\mathcal{V}} \\partial c/\\partial t\\,d\\mathcal{V} by d/dt \\int_{\\mathcal{V}} c\\,d\\mathcal{V}.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "smooth_integrands_eq004",
+          "statement": "c, the velocity components, and the diffusive fluxes are sufficiently smooth for volume integration and the divergence theorem.",
+          "explanation": "Needed to convert the volume integral of the diffusion divergence into a boundary flux and interchange differentiation and integration.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "zero_diffusive_boundary_flux_eq004",
+          "statement": "The total diffusive flux across every boundary of \\mathcal{V} is zero.",
+          "explanation": "Makes the integrated diffusion terms vanish after applying the divergence theorem.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating equation (6.2) over a fixed domain, using the divergence theorem and zero diffusive flux at all boundaries, and rearranging yields the target equation.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t c + u c_x + v c_y + w c_z = \\partial_x(\\mathcal{A}c_x)+\\partial_y(\\mathcal{A}c_y)+\\partial_z(\\kappa c_z)+S-Kc",
+            "resultExpression": "\\int_{\\mathcal{V}}\\partial_t c\\,d\\mathcal{V} + \\int_{\\mathcal{V}}(u c_x+v c_y+w c_z)\\,d\\mathcal{V} = \\int_{\\mathcal{V}}[\\partial_x(\\mathcal{A}c_x)+\\partial_y(\\mathcal{A}c_y)+\\partial_z(\\kappa c_z)]\\,d\\mathcal{V} + \\int_{\\mathcal{V}}S\\,d\\mathcal{V} - \\int_{\\mathcal{V}}Kc\\,d\\mathcal{V}",
+            "operation": "Integrate equation (6.2) over \\mathcal{V}",
+            "explanation": "Follows the stated instruction to integrate equation (6.2) over the domain volume.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_integrands_eq004"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal{V}} \\partial_t c\\,d\\mathcal{V}",
+            "resultExpression": "\\frac{d}{dt}\\int_{\\mathcal{V}} c\\,d\\mathcal{V}",
+            "operation": "Differentiate under the volume integral",
+            "explanation": "The control volume is fixed in time and the integrand is smooth.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_control_volume_eq004",
+              "smooth_integrands_eq004"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{\\mathcal{V}}[\\partial_x(\\mathcal{A}c_x)+\\partial_y(\\mathcal{A}c_y)+\\partial_z(\\kappa c_z)]\\,d\\mathcal{V}",
+            "resultExpression": "0",
+            "operation": "Apply the divergence theorem; the boundary flux is zero",
+            "explanation": "The boundary integral of the diffusive flux vanishes by the zero-flux condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_integrands_eq004",
+              "zero_diffusive_boundary_flux_eq004"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d}{dt}\\int_{\\mathcal{V}} c\\,d\\mathcal{V} + \\int_{\\mathcal{V}}(u c_x+v c_y+w c_z)\\,d\\mathcal{V} = \\int_{\\mathcal{V}}S\\,d\\mathcal{V} - \\int_{\\mathcal{V}}Kc\\,d\\mathcal{V}",
+            "resultExpression": "\\frac{d}{dt}\\int_{\\mathcal{V}} c\\,d\\mathcal{V} = -\\int_{\\mathcal{V}}(u c_x+v c_y+w c_z)\\,d\\mathcal{V} + \\int_{\\mathcal{V}}S\\,d\\mathcal{V} - \\int_{\\mathcal{V}}Kc\\,d\\mathcal{V}",
+            "operation": "Move the advective integral to the right-hand side",
+            "explanation": "Direct rearrangement gives the target balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "total_mass_budget_006_004",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq004 (dInt advInt sInt kInt : ℝ) : Prop :=\n  dInt = -advInt + sInt - kInt",
+        "declarationCode": "theorem total_mass_budget_006_004 (dInt advInt sInt kInt : ℝ) :\n    gfd06_eq004 dInt advInt sInt kInt ↔ dInt = -advInt + sInt - kInt :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dInt",
+          "advInt",
+          "sInt",
+          "kInt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "total_mass_budget_006_004",
+            "description": "Volume-integrated mass budget before integration by parts"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq004"
+    },
+    {
+      "title": "Volume-integrated mass budget after integration by parts",
+      "summary": "Integrating Eq. (6.2) over a fixed volume, rewriting the advective terms by the product rule and divergence theorem, and imposing the stated zero boundary advection and flux condition produces the target balance.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "no_boundary_advection_or_flux_eq005",
+          "statement": "The boundary integrals of the advective flux c u and of the diffusive flux (A c_x, A c_y, kappa c_z) vanish on the boundary of V.",
+          "explanation": "These boundary contributions must vanish for the divergence-theorem terms to disappear and leave only the volume integrals in the target.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "fixed_control_volume_eq005",
+          "statement": "V is a fixed control volume, so d/dt of the volume integral equals the volume integral of the partial time derivative.",
+          "explanation": "This permits commuting d/dt and the volume integration without an additional moving-boundary term.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.2"
+          ]
+        },
+        {
+          "key": "smooth_fields_eq005",
+          "statement": "c, u, v, w, A, kappa, S, and K are sufficiently smooth on V to justify the product rule and divergence theorem.",
+          "explanation": "The integration by parts and conversion of boundary flux integrals require sufficient regularity.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating Eq. (6.2) over a fixed volume, rewriting the advective terms by the product rule and divergence theorem, and imposing the stated zero boundary advection and flux condition produces the target balance.",
+        "steps": [
+          {
+            "previousExpression": "Eq. (6.2): c_t + u c_x + v c_y + w c_z = (A c_x)_x + (A c_y)_y + (kappa c_z)_z + S - K c",
+            "resultExpression": "integral_V c_t dV + integral_V (u c_x + v c_y + w c_z) dV = integral_V div D dV + integral_V S dV - integral_V K c dV",
+            "operation": "integrate every term over V and set D = (A c_x, A c_y, kappa c_z)",
+            "explanation": "Equation (6.2) is the local balance being integrated over the control volume.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u c_x + v c_y + w c_z",
+            "resultExpression": "partial_x(c u) + partial_y(c v) + partial_z(c w) - c (u_x + v_y + w_z)",
+            "operation": "product rule",
+            "explanation": "This separates the advective term into a divergence and a term proportional to the divergence of velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "integral_V c_t dV + integral_V div(c u) dV - integral_V c div u dV = integral_V div D dV + integral_V S dV - integral_V K c dV",
+            "resultExpression": "integral_V c_t dV - integral_V c div u dV = integral_V S dV - integral_V K c dV",
+            "operation": "apply the divergence theorem and impose zero boundary advection and flux",
+            "explanation": "The integrals of div(c u) and div D become boundary fluxes, which vanish by assumption.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_eq005",
+              "no_boundary_advection_or_flux_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "integral_V c_t dV - integral_V c div u dV = integral_V S dV - integral_V K c dV",
+            "resultExpression": "d/dt integral_V c dV = integral_V c div u dV + integral_V S dV - integral_V K c dV",
+            "operation": "move the velocity-divergence term to the right and commute d/dt with integration over the fixed volume",
+            "explanation": "This yields the displayed target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_control_volume_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook states the boundary condition verbally but leaves the fixed-control-volume and smoothness assumptions implicit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "total_mass_after_parts_006_005",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq005 (dInt divInt sInt kInt : ℝ) : Prop :=\n  dInt = divInt + sInt - kInt",
+        "declarationCode": "theorem total_mass_after_parts_006_005 (dInt divInt sInt kInt : ℝ) :\n    gfd06_eq005 dInt divInt sInt kInt ↔ dInt = divInt + sInt - kInt :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dInt",
+          "divInt",
+          "sInt",
+          "kInt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "total_mass_after_parts_006_005",
+            "description": "Volume-integrated mass budget after integration by parts"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq005"
+    },
+    {
+      "title": "Advection-to-diffusion scale ratio",
+      "summary": "The unnumbered ratio is obtained directly by dividing the stated characteristic advective scale U Δc/L by the characteristic diffusive scale D Δc/L^2 and cancelling the common Δc and one factor of L, giving UL/D.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "advective_scale_eq008",
+          "statement": "The advective contribution scales as U \\Delta c / L.",
+          "explanation": "This supplies the numerator in the displayed advection-to-diffusion ratio.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "diffusive_scale_eq008",
+          "statement": "The diffusive contribution scales as D \\Delta c / L ^ {2}.",
+          "explanation": "This supplies the denominator of the displayed ratio.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "common_nonzero_concentration_scale_eq008",
+          "statement": "The same nonzero concentration variation scale \\Delta c characterizes numerator and denominator and may be cancelled.",
+          "explanation": "The algebraic cancellation from the displayed ratio to U L / D requires a common nonzero \\Delta c scale.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "nonzero_length_scale_eq008",
+          "statement": "L is a nonzero length scale, so one power of L cancels between L^{-1} and L^{-2}.",
+          "explanation": "This permits simplification of the ratio of length factors.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "consistent_component_scales_eq008",
+          "statement": "U, L and D are the appropriate scales for one component, either horizontal or vertical, and are not mixed.",
+          "explanation": "This identifies the scales used in the ratio and their admissibility.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "dimensionless_construction_eq008",
+          "statement": "The ratio is constructed to be dimensionless.",
+          "explanation": "The text explicitly describes the ratio as dimensionless before naming it the Peclet number.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The unnumbered ratio is obtained directly by dividing the stated characteristic advective scale U Δc/L by the characteristic diffusive scale D Δc/L^2 and cancelling the common Δc and one factor of L, giving UL/D.",
+        "steps": [
+          {
+            "previousExpression": "\\text{advection} \\sim U \\Delta c / L",
+            "resultExpression": "\\text{advection scale} = U \\Delta c / L",
+            "operation": "Represent the advective contribution using the characteristic velocity, concentration-variation and length scales",
+            "explanation": "This is the numerator shown in the target display.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "advective_scale_eq008"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\text{diffusion} \\sim D \\Delta c / L ^ {2}",
+            "resultExpression": "\\text{diffusion scale} = D \\Delta c / L ^ {2}",
+            "operation": "Represent the diffusive contribution using the diffusivity and the concentration second-derivative scale",
+            "explanation": "This is the denominator shown in the target display.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "diffusive_scale_eq008"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(U \\Delta c / L)/(D \\Delta c / L ^ {2})",
+            "resultExpression": "(U \\Delta c / L)(L ^ {2}/(D \\Delta c))",
+            "operation": "Divide by the diffusive scale by multiplying by its reciprocal",
+            "explanation": "Prepares the common factors for cancellation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "common_nonzero_concentration_scale_eq008",
+              "diffusive_scale_eq008"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(U \\Delta c / L)(L ^ {2}/(D \\Delta c))",
+            "resultExpression": "U L / D",
+            "operation": "Cancel the common factor \\Delta c and one factor of L",
+            "explanation": "The remaining ratio is exactly the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "common_nonzero_concentration_scale_eq008",
+              "nonzero_length_scale_eq008"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly quote a numbered source PDE for the two component scales; they are taken directly from the target display, so no source equation is cited."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_scale_ratio_008",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq008 (U Δc L D : ℝ) : Prop :=\n  (U * Δc / L) / (D * Δc / L ^ 2) = U * L / D",
+        "declarationCode": "theorem advection_diffusion_scale_ratio_008 (U Δc L D : ℝ)\n    (hΔc : Δc ≠ 0) (hL : L ≠ 0) (hD : D ≠ 0) : gfd06_eq008 U Δc L D := by\n  unfold gfd06_eq008\n  field_simp [hΔc, hL, hD]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "Δc",
+          "L",
+          "D",
+          "hΔc",
+          "hL",
+          "hD"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "advection_diffusion_scale_ratio_008",
+            "description": "Advection-to-diffusion scale ratio"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine field_simp algebraic proof from Δc≠0, L≠0, D≠0.",
+          "The statement uses one-variable derivative slices; A/κ and S/K are scalar parameters (not general space-time fields)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq008"
     }
   ]
 }
