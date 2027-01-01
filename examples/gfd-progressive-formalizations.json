@@ -40884,6 +40884,1078 @@
         ]
       },
       "equationId": "book_gfd_ce60786f-ch04-eq076"
+    },
+    {
+      "equationNumber": "5.15",
+      "title": "Three-dimensional anisotropic diffusion equation",
+      "summary": "Substituting the three flux expressions (5.13a-c) into the conservation balance (5.14) and cancelling the resulting minus signs yields the diffusion equation (5.15).",
+      "category": "differential_or_integral_equation",
+      "sourceEquationNumbers": [
+        "5.15",
+        "5.14",
+        "5.13a",
+        "5.13b",
+        "5.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "sufficiently_smooth_fields_5_15",
+          "statement": "The field c and the eddy diffusivities A and κ are sufficiently smooth that the first spatial derivatives of the flux components appearing in (5.14) exist.",
+          "explanation": "Allows the flux components -A ∂c/∂x, -A ∂c/∂y and -κ ∂c/∂z to be differentiated with respect to x, y and z.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.15",
+          "equations": [
+            "5.15",
+            "5.14",
+            "5.13a",
+            "5.13b",
+            "5.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the three flux expressions (5.13a-c) into the conservation balance (5.14) and cancelling the resulting minus signs yields the diffusion equation (5.15).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial q_x}{\\partial x} - \\frac{\\partial q_y}{\\partial y} - \\frac{\\partial q_z}{\\partial z}",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial}{\\partial x}\\left(-\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) - \\frac{\\partial}{\\partial y}\\left(-\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) - \\frac{\\partial}{\\partial z}\\left(-\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "Substitute q_x, q_y and q_z by their expressions from (5.13a), (5.13b) and (5.13c).",
+            "explanation": "The boundary or balance equation (5.14) expresses the local rate of change as the negative divergence of the flux vector.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficiently_smooth_fields_5_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13a",
+              "5.13b",
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = -\\frac{\\partial}{\\partial x}\\left(-\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) - \\frac{\\partial}{\\partial y}\\left(-\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) - \\frac{\\partial}{\\partial z}\\left(-\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} = \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "Cancel the outer minus sign against the minus sign in each substituted flux expression.",
+            "explanation": "Each flux was defined with a minus sign, while (5.14) also contains a minus sign before each flux divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.14",
+              "5.13a",
+              "5.13b",
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "anisotropic_diffusion_5_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq15 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (A κ : ℝ) : Prop :=\n  ∀ x y z t : ℝ,\n    deriv (fun s : ℝ => c x y z s) t =\n      deriv (fun x' : ℝ => A * deriv (fun x'' : ℝ => c x'' y z t) x') x\n      + deriv (fun y' : ℝ => A * deriv (fun y'' : ℝ => c x y'' z t) y') y\n      + deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z",
+        "declarationCode": "theorem anisotropic_diffusion_5_15 (c : ℝ → ℝ → ℝ → ℝ → ℝ) (A κ : ℝ) :\n    gfd05_eq15 c A κ ↔\n      ∀ x y z t : ℝ,\n        deriv (fun s : ℝ => c x y z s) t =\n          deriv (fun x' : ℝ => A * deriv (fun x'' : ℝ => c x'' y z t) x') x\n          + deriv (fun y' : ℝ => A * deriv (fun y'' : ℝ => c x y'' z t) y') y\n          + deriv (fun z' : ℝ => κ * deriv (fun z'' : ℝ => c x y z'' t) z') z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "κ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "anisotropic_diffusion_5_15",
+            "description": "Three-dimensional anisotropic diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative unfolding of the PDE statement only; no existence/uniqueness or regularity theorem is proved."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.16",
+      "title": "One-dimensional diffusion equation",
+      "summary": "Starting from the three-dimensional diffusion equation 5.15, horizontal homogeneity eliminates the x- and y-derivatives, and constant vertical diffusivity moves κ outside the remaining z-derivative, yielding the one-dimensional equation 5.16.",
+      "category": "differential_or_integral_equation",
+      "sourceEquationNumbers": [
+        "5.16",
+        "5.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "horizontal_homogeneity_5_16",
+          "statement": "The concentration is horizontally homogeneous, so c = c(z,t) and ∂c/∂x = ∂c/∂y = 0.",
+          "explanation": "This removes the horizontal x- and y-divergence terms from equation 5.15.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.16",
+          "equations": [
+            "5.16",
+            "5.15"
+          ]
+        },
+        {
+          "key": "constant_vertical_diffusivity_5_16",
+          "statement": "The vertical diffusivity κ is constant, so ∂κ/∂z = 0.",
+          "explanation": "This allows ∂(κ ∂c/∂z)/∂z to simplify to κ ∂²c/∂z².",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.16",
+          "equations": [
+            "5.16",
+            "5.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the three-dimensional diffusion equation 5.15, horizontal homogeneity eliminates the x- and y-derivatives, and constant vertical diffusivity moves κ outside the remaining z-derivative, yielding the one-dimensional equation 5.16.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial c}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} = \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "operation": "set ∂c/∂x = ∂c/∂y = 0",
+            "explanation": "Horizontal homogeneity makes both horizontal divergence terms vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_homogeneity_5_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = \\frac{\\partial}{\\partial z}\\left(\\kappa\\frac{\\partial c}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial c}{\\partial t} = \\kappa\\frac{\\partial^{2}c}{\\partial z^{2}}",
+            "operation": "take constant κ outside the z-derivative",
+            "explanation": "With ∂κ/∂z = 0, differentiating κ ∂c/∂z gives κ ∂²c/∂z².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_vertical_diffusivity_5_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "one_dimensional_diffusion_5_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq16 (c : ℝ → ℝ → ℝ) (κ : ℝ) : Prop :=\n  ∀ z t : ℝ, deriv (fun s : ℝ => c z s) t =\n    κ * deriv (fun z' : ℝ => deriv (fun z'' : ℝ => c z'' t) z') z",
+        "declarationCode": "theorem one_dimensional_diffusion_5_16 (c : ℝ → ℝ → ℝ) (κ : ℝ) :\n    gfd05_eq16 c κ ↔\n      ∀ z t : ℝ, deriv (fun s : ℝ => c z s) t =\n        κ * deriv (fun z' : ℝ => deriv (fun z'' : ℝ => c z'' t) z') z :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "κ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "one_dimensional_diffusion_5_16",
+            "description": "One-dimensional diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative unfolding of the 1-D diffusion PDE; no analytic solution existence is asserted."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.17",
+      "title": "Zero diffusive flux at both boundaries",
+      "summary": "Substituting q_z = 0 at z = 0 and z = h into the vertical flux relation q_z = -kappa partial c/partial z yields the boundary condition in equation 5.17.",
+      "category": "boundary_or_initial_condition",
+      "sourceEquationNumbers": [
+        "5.17",
+        "5.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_vertical_flux_at_bottom_5_17",
+          "statement": "q_z = 0 at the bottom boundary z = 0",
+          "explanation": "The textbook explicitly imposes a no-flux condition at the bottom boundary.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.17",
+          "equations": [
+            "5.17",
+            "5.13c"
+          ]
+        },
+        {
+          "key": "zero_vertical_flux_at_top_5_17",
+          "statement": "q_z = 0 at the top boundary z = h",
+          "explanation": "The textbook explicitly imposes a no-flux condition at the top boundary.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.17",
+          "equations": [
+            "5.17",
+            "5.13c"
+          ]
+        },
+        {
+          "key": "top_boundary_at_domain_thickness_h_5_17",
+          "statement": "the upper boundary is located at z = h, where h is the domain thickness",
+          "explanation": "This fixes the location at which the upper no-flux condition is applied.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.17",
+          "equations": [
+            "5.17",
+            "5.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting q_z = 0 at z = 0 and z = h into the vertical flux relation q_z = -kappa partial c/partial z yields the boundary condition in equation 5.17.",
+        "steps": [
+          {
+            "previousExpression": "q_z = -\\kappa \\frac{\\partial c}{\\partial z}",
+            "resultExpression": "-\\kappa \\frac{\\partial c}{\\partial z} = 0 \\quad \\text{at} \\quad z=0",
+            "operation": "impose q_z(0) = 0 at the bottom boundary",
+            "explanation": "The bottom boundary is impermeable to diffusive flux by the stated no-flux condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_vertical_flux_at_bottom_5_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q_z = -\\kappa \\frac{\\partial c}{\\partial z}",
+            "resultExpression": "-\\kappa \\frac{\\partial c}{\\partial z} = 0 \\quad \\text{at} \\quad z=h",
+            "operation": "impose q_z(h) = 0 at the top boundary",
+            "explanation": "The top boundary is also impermeable to diffusive flux and is located at z = h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_vertical_flux_at_top_5_17",
+              "top_boundary_at_domain_thickness_h_5_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q_z = -\\kappa \\frac{\\partial c}{\\partial z}, \\quad q_z(0)=q_z(h)=0",
+            "resultExpression": "-\\kappa \\frac{\\partial c}{\\partial z} = 0 \\quad \\text{at} \\quad z=0 \\text{ and } z=h",
+            "operation": "combine the flux relation with the two boundary conditions",
+            "explanation": "This is precisely the stated boundary condition 5.17.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_vertical_flux_at_bottom_5_17",
+              "zero_vertical_flux_at_top_5_17",
+              "top_boundary_at_domain_thickness_h_5_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "diffusion_insulated_boundary_5_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq17 (c : ℝ → ℝ → ℝ) (κ h : ℝ) : Prop :=\n  ∀ t : ℝ,\n    -κ * deriv (fun z : ℝ => c z t) 0 = 0 ∧\n    -κ * deriv (fun z : ℝ => c z t) h = 0",
+        "declarationCode": "theorem diffusion_insulated_boundary_5_17 (c : ℝ → ℝ → ℝ) (κ h : ℝ) :\n    gfd05_eq17 c κ h ↔\n      ∀ t : ℝ,\n        -κ * deriv (fun z : ℝ => c z t) 0 = 0 ∧\n        -κ * deriv (fun z : ℝ => c z t) h = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "κ",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "diffusion_insulated_boundary_5_17",
+            "description": "Zero diffusive flux at both boundaries"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "States the two boundary conditions as a predicate; the physical insulation assumption is not derived."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.18",
+      "title": "Cosine initial condition",
+      "summary": "Equation (5.18) is not derived from earlier numbered equations; it is directly prescribed in the text as the problem's initial condition, with C1 <= C0 and integer j.",
+      "category": "boundary_or_initial_condition",
+      "sourceEquationNumbers": [
+        "5.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "initial_condition_is_prescribed_5_18",
+          "statement": "The initial condition at t = 0 is prescribed as a constant C0 plus a cosine function of amplitude C1.",
+          "explanation": "The target equation is introduced directly as the initial condition for the diffusion problem rather than derived from earlier equations.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.18",
+          "equations": [
+            "5.18"
+          ]
+        },
+        {
+          "key": "amplitude_nonnegative_and_bounded_5_18",
+          "statement": "C1 <= C0.",
+          "explanation": "This inequality is imposed alongside the prescribed cosine initial profile.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.18",
+          "equations": [
+            "5.18"
+          ]
+        },
+        {
+          "key": "j_is_integer_5_18",
+          "statement": "j is an integer.",
+          "explanation": "The wavenumber parameter j in the cosine argument is specified to be an integer.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.18",
+          "equations": [
+            "5.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.18) is not derived from earlier numbered equations; it is directly prescribed in the text as the problem's initial condition, with C1 <= C0 and integer j.",
+        "steps": [
+          {
+            "previousExpression": "t = 0, initial concentration field unspecified",
+            "resultExpression": "c(z,0) = C0 + C1 cos(j*pi*z/h)",
+            "operation": "Prescribe the initial condition as a single cosine mode about C0.",
+            "explanation": "This is directly imposed at t=0 and is not derived from an earlier numbered equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "initial_condition_is_prescribed_5_18",
+              "amplitude_nonnegative_and_bounded_5_18",
+              "j_is_integer_5_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "diffusion_initial_condition_5_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq18 (c : ℝ → ℝ → ℝ) (C0 C1 j h : ℝ) : Prop :=\n  ∀ z : ℝ, c z 0 = C0 + C1 * Real.cos (j * Real.pi * z / h)",
+        "declarationCode": "theorem diffusion_initial_condition_5_18 (c : ℝ → ℝ → ℝ) (C0 C1 j h : ℝ) :\n    gfd05_eq18 c C0 C1 j h ↔\n      ∀ z : ℝ, c z 0 = C0 + C1 * Real.cos (j * Real.pi * z / h) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "C0",
+          "C1",
+          "j",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "diffusion_initial_condition_5_18",
+            "description": "Cosine initial condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative initial condition; C1 <= C0 and integer j are recorded as assumptions but not enforced in the Lean binder."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.21",
+      "title": "Semi-discrete centered diffusion equation",
+      "summary": "Equation (5.16), evaluated on nodal unknowns and with its second vertical derivative replaced by the explicitly stated three-point centered scheme, yields equation (5.21) for the m-2 interior nodes before time discretization.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.21",
+        "5.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "three_point_centered_scheme_5_21",
+          "statement": "At an interior node z_k, the vertical second derivative is replaced by (\\tilde c_{k+1}-2\\tilde c_k+\\tilde c_{k-1})/\\Delta z^2 using the three-point centered stencil with spacing \\Delta z.",
+          "explanation": "This supplies the discrete spatial operator appearing on the right-hand side of (5.21).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.21",
+          "equations": [
+            "5.21",
+            "5.16"
+          ]
+        },
+        {
+          "key": "semi_discrete_time_continuous_5_21",
+          "statement": "Time is not yet discretized, so the time derivative remains \\partial\\tilde c_k/\\partial t.",
+          "explanation": "The text explicitly says the spatial discretization is performed before time discretization.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.21",
+          "equations": [
+            "5.21",
+            "5.16"
+          ]
+        },
+        {
+          "key": "nodal_unknowns_5_21",
+          "statement": "The symbols \\tilde c_k(t) denote discrete nodal unknowns approximating c(z_k,t) at neighboring vertical grid nodes k-1,k,k+1.",
+          "explanation": "These nodal values are needed to replace the continuous field in the centered stencil.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.21",
+          "equations": [
+            "5.21",
+            "5.16"
+          ]
+        },
+        {
+          "key": "smooth_vertical_field_5_21",
+          "statement": "The continuous concentration field c(z,t) is sufficiently smooth in z for the centered three-point approximation to be applied; the formal truncation error is \\mathcal{O}(\\Delta z^2).",
+          "explanation": "Smoothness underlies interpretation of the centered difference as an approximation to the second derivative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.21",
+          "equations": [
+            "5.21",
+            "5.16"
+          ]
+        },
+        {
+          "key": "interior_nodes_only_5_21",
+          "statement": "The stencil is applied only at k=2,\\ldots,m-1, because k=1 and k=m do not both have neighbors k-1 and k+1.",
+          "explanation": "This produces the stated index range and the m-2 interior unknowns.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.21",
+          "equations": [
+            "5.21",
+            "5.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.16), evaluated on nodal unknowns and with its second vertical derivative replaced by the explicitly stated three-point centered scheme, yields equation (5.21) for the m-2 interior nodes before time discretization.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = \\kappa \\frac{\\partial^2 c}{\\partial z^2}",
+            "resultExpression": "\\tilde c_k(t) \\approx c(z_k,t)",
+            "operation": "evaluate the field at vertical grid nodes and introduce nodal unknowns",
+            "explanation": "The continuous field is represented by nodal values so that the spatial derivative can be discretized.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nodal_unknowns_5_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left.\\frac{\\partial^2 c}{\\partial z^2}\\right|_{z=z_k}",
+            "resultExpression": "\\frac{\\tilde c_{k+1}-2\\tilde c_k+\\tilde c_{k-1}}{\\Delta z^2}",
+            "operation": "apply the three-point centered difference",
+            "explanation": "The three-point centered stencil approximates the second vertical derivative at an interior node.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "three_point_centered_scheme_5_21",
+              "smooth_vertical_field_5_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} = \\kappa \\frac{\\partial^2 c}{\\partial z^2}",
+            "resultExpression": "\\frac{\\partial \\tilde c_k}{\\partial t} = \\frac{\\kappa}{\\Delta z^2}\\left(\\tilde c_{k+1}-2\\tilde c_k+\\tilde c_{k-1}\\right)",
+            "operation": "substitute the centered approximation into the diffusion equation",
+            "explanation": "Replacing the right-hand second derivative while retaining the continuous time derivative gives the semi-discrete equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nodal_unknowns_5_21",
+              "three_point_centered_scheme_5_21",
+              "semi_discrete_time_continuous_5_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "k=1,\\ldots,m",
+            "resultExpression": "k=2,\\ldots,m-1",
+            "operation": "restrict the centered stencil to nodes having both neighbors",
+            "explanation": "The two endpoint nodes are excluded, leaving m-2 coupled equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_nodes_only_5_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "semi_discrete_diffusion_5_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq21 (u : ℤ → ℝ → ℝ) (κ dz m : ℝ) : Prop :=\n  ∀ k : ℤ, 2 ≤ k → k ≤ m - 1 → ∀ t : ℝ,\n    deriv (fun s : ℝ => u k s) t =\n      κ / dz ^ 2 * (u (k + 1) t - 2 * u k t + u (k - 1) t)",
+        "declarationCode": "theorem semi_discrete_diffusion_5_21 (u : ℤ → ℝ → ℝ) (κ dz m : ℝ) :\n    gfd05_eq21 u κ dz m ↔\n      ∀ k : ℤ, 2 ≤ k → k ≤ m - 1 → ∀ t : ℝ,\n        deriv (fun s : ℝ => u k s) t =\n          κ / dz ^ 2 * (u (k + 1) t - 2 * u k t + u (k - 1) t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "κ",
+          "dz",
+          "m"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "semi_discrete_diffusion_5_21",
+            "description": "Semi-discrete centered diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement of the discrete equation; the index boundary convention is encoded as 2 ≤ k ≤ m−1."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.22",
+      "title": "Discrete separated-mode ansatz",
+      "summary": "Sampling the exact single-mode solution (5.19) at z=z_k and replacing its exponential time factor by an unknown scalar amplitude a(t) under the stated trial assumption yields equation (5.22).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "5.22",
+        "5.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "modal_trial_solution_5_22",
+          "statement": "Try a discrete solution with the exact-solution cosine shape and with the temporal evolution of the cosine part represented by an unknown amplitude a(t).",
+          "explanation": "Equation (5.22) is introduced as a trial form for estimating the semi-discrete numerical error; it is not algebraically obtained from equation (5.21).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.22",
+          "equations": [
+            "5.22",
+            "5.19"
+          ]
+        },
+        {
+          "key": "gridpoint_evaluation_5_22",
+          "statement": "Evaluate the spatial cosine at the vertical grid locations z_k used by the semi-discrete representation.",
+          "explanation": "The trial replaces the continuum coordinate z in the cosine factor by the discrete coordinate z_k.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.22",
+          "equations": [
+            "5.22",
+            "5.19"
+          ]
+        },
+        {
+          "key": "single_time_amplitude_5_22",
+          "statement": "All time dependence of the perturbed cosine component is carried by the scalar amplitude a(t), independent of the vertical index k.",
+          "explanation": "This permits writing one common amplitude a(t) outside the cosine factor at every z_k.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.22",
+          "equations": [
+            "5.22",
+            "5.19"
+          ]
+        },
+        {
+          "key": "constant_offset_mode_independent_5_22",
+          "statement": "C0 is a constant offset and C1 is a fixed modal coefficient in the trial solution.",
+          "explanation": "The displayed trial form keeps C0 and C1 unchanged and places the unknown time dependence only in a(t).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.22",
+          "equations": [
+            "5.22",
+            "5.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Sampling the exact single-mode solution (5.19) at z=z_k and replacing its exponential time factor by an unknown scalar amplitude a(t) under the stated trial assumption yields equation (5.22).",
+        "steps": [
+          {
+            "previousExpression": "c(z,t) = C0 + C1*cos(j*pi*z/h)*exp(-j^2*pi^2*kappa*t/h^2)",
+            "resultExpression": "C0 + C1*cos(j*pi*z/h)*E(t), with E(t) = exp(-j^2*pi^2*kappa*t/h^2)",
+            "operation": "Separate the spatial cosine factor from the exponential temporal factor in the exact solution",
+            "explanation": "Equation (5.19) supplies the constant-plus-cosine spatial structure and a single multiplicative time factor for the cosine part.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C0 + C1*cos(j*pi*z/h)*E(t)",
+            "resultExpression": "C0 + C1*cos(j*pi*z_k/h)*E(t)",
+            "operation": "Evaluate the spatial factor at the discrete grid coordinate z = z_k",
+            "explanation": "The semi-discrete unknown is located at z_k, so the trial solution samples the cosine there.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gridpoint_evaluation_5_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C0 + C1*cos(j*pi*z_k/h)*E(t)",
+            "resultExpression": "\\tilde c_k = C0 + C1*cos(j*pi*z_k/h)*a(t)",
+            "operation": "Replace the exact exponential temporal factor E(t) by the unknown scalar amplitude a(t) and identify the result as the trial discrete field",
+            "explanation": "This is the trial solution 'similar to the exact solution' that is then substituted into the semi-discrete equation to obtain the evolution equation for a(t).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "modal_trial_solution_5_22",
+              "single_time_amplitude_5_22",
+              "constant_offset_mode_independent_5_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (5.22) is a proposed trial ansatz rather than an algebraic consequence of equation (5.21); the subsequent equation (5.23) is where substitution into the semi-discrete dynamics determines a(t)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_mode_ansatz_5_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq22 (u : ℤ → ℝ → ℝ) (zk : ℤ → ℝ) (a : ℝ → ℝ) (C0 C1 j h : ℝ) : Prop :=\n  ∀ k : ℤ, ∀ t : ℝ,\n    u k t = C0 + C1 * Real.cos (j * Real.pi * zk k / h) * a t",
+        "declarationCode": "theorem discrete_mode_ansatz_5_22 (u : ℤ → ℝ → ℝ) (zk : ℤ → ℝ) (a : ℝ → ℝ) (C0 C1 j h : ℝ) :\n    gfd05_eq22 u zk a C0 C1 j h ↔\n      ∀ k : ℤ, ∀ t : ℝ,\n        u k t = C0 + C1 * Real.cos (j * Real.pi * zk k / h) * a t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "zk",
+          "a",
+          "C0",
+          "C1",
+          "j",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_mode_ansatz_5_22",
+            "description": "Discrete separated-mode ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The separated-mode form is an ansatz, not a consequence of a preceding theorem."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.23",
+      "title": "Amplitude equation for the discrete mode",
+      "summary": "Substituting the discrete modal form (5.22) into the centered evolution equation (5.21), using the uniform node spacing from (5.20), reduces the spatial difference to -4 sin^2(phi) times the cosine mode, and cancelling the nonzero modal factor gives (5.23).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.23",
+        "5.20",
+        "5.21",
+        "5.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nontrivial_interior_mode_5_23",
+          "statement": "The interior modal coefficient C_1 cos(j*pi*z_k/h) is nonzero for at least one k in 2,...,m-1, so the common factor can be cancelled.",
+          "explanation": "Cancellation is needed to pass from equality of the full nodal expressions to the scalar amplitude equation; if the mode vanished identically, it would impose no condition on a(t).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.23",
+          "equations": [
+            "5.23",
+            "5.20",
+            "5.21",
+            "5.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the discrete modal form (5.22) into the centered evolution equation (5.21), using the uniform node spacing from (5.20), reduces the spatial difference to -4 sin^2(phi) times the cosine mode, and cancelling the nonzero modal factor gives (5.23).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_k=C_0+C_1\\cos(j\\pi z_k/h)a(t)",
+            "resultExpression": "C_1\\cos(j\\pi z_k/h)\\frac{da}{dt}=\\frac{\\kappa}{\\Delta z^2}\\left[\\tilde{c}_{k+1}-2\\tilde{c}_k+\\tilde{c}_{k-1}\\right]",
+            "operation": "Differentiate (5.22) in time and substitute it into (5.21).",
+            "explanation": "Only a(t) depends on time; the constant C_0 drops out of the centered spatial difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.20",
+              "5.21",
+              "5.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\cos\\!\\left(j\\pi\\frac{z_{k+1}}{h}\\right)+\\cos\\!\\left(j\\pi\\frac{z_{k-1}}{h}\\right)-2\\cos\\!\\left(j\\pi\\frac{z_k}{h}\\right)",
+            "resultExpression": "\\cos(\\theta+\\delta)+\\cos(\\theta-\\delta)-2\\cos\\theta",
+            "operation": "Use z_{k±1}=z_k±Δz from (5.20) and set θ=jπz_k/h, δ=jπΔz/h.",
+            "explanation": "The two neighboring grid values shift the cosine argument by ±δ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.20",
+              "5.21",
+              "5.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\cos(\\theta+\\delta)+\\cos(\\theta-\\delta)-2\\cos\\theta",
+            "resultExpression": "2\\cos\\theta\\cos\\delta-2\\cos\\theta=-4\\sin^2(\\delta/2)\\cos\\theta",
+            "operation": "Apply the sum-to-product identity and 1-cosδ=2sin²(δ/2).",
+            "explanation": "This is the trigonometric simplification referred to in the text and isolates the modal cosine factor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.20",
+              "5.21",
+              "5.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\delta/2=\\frac{j\\pi\\Delta z}{2h}",
+            "resultExpression": "\\delta/2=\\phi=\\frac{j\\pi\\Delta z}{2h}",
+            "operation": "Identify δ/2 with the angle phi appearing in the target.",
+            "explanation": "The target explicitly defines phi by this expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.20",
+              "5.21",
+              "5.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C_1\\cos\\theta\\frac{da}{dt}=-4C_1\\cos\\theta\\,\\frac{\\kappa}{\\Delta z^2}\\sin^2\\phi\\,a",
+            "resultExpression": "\\frac{da}{dt}=-4a\\frac{\\kappa}{\\Delta z^2}\\sin^2\\phi",
+            "operation": "Divide by the nonzero common modal factor C_1 cosθ.",
+            "explanation": "Replacing the nodal equation by the amplitude equation for a nontrivial mode yields (5.23).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nontrivial_interior_mode_5_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.20",
+              "5.21",
+              "5.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "mode_amplitude_ode_5_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq23 (a : ℝ → ℝ) (κ dz φ : ℝ) : Prop :=\n  ∀ t : ℝ, deriv a t = -4 * a t * κ / dz ^ 2 * Real.sin φ ^ 2",
+        "declarationCode": "theorem mode_amplitude_ode_5_23 (a : ℝ → ℝ) (κ dz φ : ℝ) :\n    gfd05_eq23 a κ dz φ ↔\n      ∀ t : ℝ, deriv a t = -4 * a t * κ / dz ^ 2 * Real.sin φ ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "κ",
+          "dz",
+          "φ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "mode_amplitude_ode_5_23",
+            "description": "Amplitude equation for the discrete mode"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative ODE; φ is a parameter here, with the definition φ = jπΔz/(2h) recorded via assumptions."
+        ],
+        "fidelityGaps": []
+      }
+    },
+    {
+      "equationNumber": "5.25",
+      "title": "Explicit FTCS diffusion update",
+      "summary": "Applying explicit Euler time discretization to the semi-discrete equation 5.21 yields equation 5.25, with the new time value on the left and the old time level n in the spatial second-difference operator.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "5.25",
+        "5.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "explicit_euler_time_discretization_5_25",
+          "statement": "Approximate the time derivative at time level n by (\\tilde{c}_k^{n+1}-\\tilde{c}_k^{n})/\\Delta t and evaluate the spatially discretized right-hand side explicitly at time level n.",
+          "explanation": "The target equation is the forward-time, explicit-Euler update of the semi-discrete equation 5.21.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.25",
+          "equations": [
+            "5.25",
+            "5.21"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying explicit Euler time discretization to the semi-discrete equation 5.21 yields equation 5.25, with the new time value on the left and the old time level n in the spatial second-difference operator.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\tilde{c}_k}{\\partial t} = \\frac{\\kappa}{\\Delta z^2}\\left(\\tilde{c}_{k+1}-2\\tilde{c}_k+\\tilde{c}_{k-1}\\right),\\quad k=2,\\dots,m-1",
+            "resultExpression": "\\frac{\\tilde{c}_k^{n+1}-\\tilde{c}_k^{n}}{\\Delta t} = \\frac{\\kappa}{\\Delta z^2}\\left(\\tilde{c}_{k+1}^{n}-2\\tilde{c}_k^{n}+\\tilde{c}_{k-1}^{n}\\right),\\quad k=2,\\dots,m-1",
+            "operation": "Replace the time derivative by its forward difference from n to n+1 and evaluate the entire spatial second-difference at time level n.",
+            "explanation": "This is exactly the explicit Euler discretization named in the source text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_euler_time_discretization_5_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "ftcs_diffusion_update_5_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq25 (u : ℕ → ℤ → ℝ) (κ dz dt m : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ k : ℤ, 2 ≤ k → k ≤ m - 1 →\n    (u (n + 1) k - u n k) / dt =\n      κ / dz ^ 2 * (u n (k + 1) - 2 * u n k + u n (k - 1))",
+        "declarationCode": "theorem ftcs_diffusion_update_5_25 (u : ℕ → ℤ → ℝ) (κ dz dt m : ℝ) :\n    gfd05_eq25 u κ dz dt m ↔\n      ∀ n : ℕ, ∀ k : ℤ, 2 ≤ k → k ≤ m - 1 →\n        (u (n + 1) k - u n k) / dt =\n          κ / dz ^ 2 * (u n (k + 1) - 2 * u n k + u n (k - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "κ",
+          "dz",
+          "dt",
+          "m"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ftcs_diffusion_update_5_25",
+            "description": "Explicit FTCS diffusion update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement of the explicit scheme; no consistency or convergence theorem is proved here."
+        ],
+        "fidelityGaps": []
+      }
     }
   ]
 }
