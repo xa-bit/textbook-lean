@@ -252,6 +252,10 @@ import Books.Gfd.Chapter04.Eq_book_gfd_ce60786f_ch04_e_a8037709
 import Books.Gfd.Chapter04.Eq_book_gfd_ce60786f_ch04_e_df00a751
 import Books.Gfd.Chapter04.Eq_book_gfd_ce60786f_ch04_e_ea2e7982
 import Books.Gfd.Chapter04.Eq_book_gfd_ce60786f_ch04_e_f9fa32a2
+import Books.Gfd.Chapter05.Eq_5_1
+import Books.Gfd.Chapter05.Eq_5_10
+import Books.Gfd.Chapter05.Eq_5_11
+import Books.Gfd.Chapter05.Eq_5_12
 import Books.Gfd.Chapter05.Eq_5_13a
 import Books.Gfd.Chapter05.Eq_5_13b
 import Books.Gfd.Chapter05.Eq_5_13c
@@ -261,6 +265,7 @@ import Books.Gfd.Chapter05.Eq_5_16
 import Books.Gfd.Chapter05.Eq_5_17
 import Books.Gfd.Chapter05.Eq_5_18
 import Books.Gfd.Chapter05.Eq_5_19
+import Books.Gfd.Chapter05.Eq_5_2
 import Books.Gfd.Chapter05.Eq_5_20
 import Books.Gfd.Chapter05.Eq_5_21
 import Books.Gfd.Chapter05.Eq_5_22
@@ -271,6 +276,7 @@ import Books.Gfd.Chapter05.Eq_5_26
 import Books.Gfd.Chapter05.Eq_5_27
 import Books.Gfd.Chapter05.Eq_5_28
 import Books.Gfd.Chapter05.Eq_5_29
+import Books.Gfd.Chapter05.Eq_5_3
 import Books.Gfd.Chapter05.Eq_5_30
 import Books.Gfd.Chapter05.Eq_5_31a
 import Books.Gfd.Chapter05.Eq_5_31b
@@ -283,6 +289,7 @@ import Books.Gfd.Chapter05.Eq_5_36
 import Books.Gfd.Chapter05.Eq_5_37
 import Books.Gfd.Chapter05.Eq_5_38
 import Books.Gfd.Chapter05.Eq_5_39
+import Books.Gfd.Chapter05.Eq_5_4
 import Books.Gfd.Chapter05.Eq_5_40
 import Books.Gfd.Chapter05.Eq_5_41
 import Books.Gfd.Chapter05.Eq_5_42
@@ -293,6 +300,7 @@ import Books.Gfd.Chapter05.Eq_5_46
 import Books.Gfd.Chapter05.Eq_5_47
 import Books.Gfd.Chapter05.Eq_5_48
 import Books.Gfd.Chapter05.Eq_5_49
+import Books.Gfd.Chapter05.Eq_5_5
 import Books.Gfd.Chapter05.Eq_5_50
 import Books.Gfd.Chapter05.Eq_5_51
 import Books.Gfd.Chapter05.Eq_5_52
@@ -301,11 +309,18 @@ import Books.Gfd.Chapter05.Eq_5_54
 import Books.Gfd.Chapter05.Eq_5_55
 import Books.Gfd.Chapter05.Eq_5_56
 import Books.Gfd.Chapter05.Eq_5_57
+import Books.Gfd.Chapter05.Eq_5_6
 import Books.Gfd.Chapter05.Eq_5_7
+import Books.Gfd.Chapter05.Eq_5_8
+import Books.Gfd.Chapter05.Eq_5_9
+import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_0a8f6dd7
 import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_1406fe82
 import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_194206cd
+import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_52d03a9a
 import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_62a47b1d
 import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_8f8f0448
+import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_a3ac04b9
+import Books.Gfd.Chapter05.Eq_book_gfd_ce60786f_ch05_e_c34d7140
 import Books.Gfd.Chapter06.Eq_6_10
 import Books.Gfd.Chapter06.Eq_6_11
 import Books.Gfd.Chapter06.Eq_6_13

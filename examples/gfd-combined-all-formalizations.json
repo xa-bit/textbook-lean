@@ -61622,6 +61622,2208 @@
         "fidelityGaps": []
       },
       "equationNumber": "5.43"
+    },
+    {
+      "title": "Dimensions of the turbulent energy dissipation rate",
+      "summary": "The dimensions of epsilon follow directly by dividing the dimensions of energy, M L^2 T^{-2}, by mass and time, then cancelling M and one factor of T.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "5.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "epsilon_is_energy_cascade_rate_5_1",
+          "statement": "\\epsilon is the energy cascade rate governing the turbulent eddy cascade.",
+          "explanation": "Identifies the quantity whose dimensions are being evaluated.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.1",
+          "equations": []
+        },
+        {
+          "key": "cascade_rate_per_mass_per_time_5_1",
+          "statement": "The energy cascade rate is measured as energy per unit mass per unit time.",
+          "explanation": "Supplies the denominator M T in the dimensional expression.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.1",
+          "equations": []
+        },
+        {
+          "key": "energy_dimensions_5_1",
+          "statement": "Mechanical energy has dimensions M L^2 T^{-2}.",
+          "explanation": "Energy is mass times velocity squared, with velocity dimensions L T^{-1}.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.1",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The dimensions of epsilon follow directly by dividing the dimensions of energy, M L^2 T^{-2}, by mass and time, then cancelling M and one factor of T.",
+        "steps": [
+          {
+            "previousExpression": "\\text{energy}",
+            "resultExpression": "[E] = M L^2 T^{-2}",
+            "operation": "Use the dimensions of mechanical energy",
+            "explanation": "Energy has dimensions of mass times velocity squared.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "energy_dimensions_5_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[\\epsilon]",
+            "resultExpression": "\\frac{[E]}{M T}",
+            "operation": "Divide energy by unit mass and unit time",
+            "explanation": "The cascade rate is energy per unit mass per unit time.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "epsilon_is_energy_cascade_rate_5_1",
+              "cascade_rate_per_mass_per_time_5_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{M L^2 T^{-2}}{M T}",
+            "resultExpression": "L^2 T^{-3}",
+            "operation": "Cancel M and T",
+            "explanation": "M cancels, and T^{-2}/T = T^{-3}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "energy_dimensions_5_1",
+              "cascade_rate_per_mass_per_time_5_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "energy_rate_dimensions_5_1",
+        "imports": [],
+        "definitionsCode": "def gfd05_dimSub (a b : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ :=\n  (a.1 - b.1, a.2.1 - b.2.1, a.2.2 - b.2.2)",
+        "declarationCode": "theorem energy_rate_dimensions_5_1 :\n    gfd05_dimSub (1, 2, -2) (1, 0, 1) = (0, 2, -3) := by decide",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_rate_dimensions_5_1",
+            "description": "Dimensions of the turbulent energy dissipation rate"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Dimension is represented by integer exponents (mass, length, time)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.1"
+    },
+    {
+      "title": "Dimensions of kinematic viscosity",
+      "summary": "The target dimensional relation is stated directly as a premise for molecular viscosity ν and is not derived from any earlier numbered equation in the supplied context.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "molecular_viscosity_dimensions_eq004",
+          "statement": "\\left[\\nu\\right] = L^{2} T^{-1}",
+          "explanation": "The source directly assigns dimensions to the molecular viscosity ν rather than deriving them from an earlier numbered equation; this dimensional fact is then used for scaling.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target dimensional relation is stated directly as a premise for molecular viscosity ν and is not derived from any earlier numbered equation in the supplied context.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Footnote 1 attached to the dimensional statement is referenced but not included in the supplied context."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kinematic_viscosity_dimensions_004",
+        "imports": [],
+        "definitionsCode": "def gfd05_dimKinematicViscosity : ℤ × ℤ × ℤ := (0, 2, -1)",
+        "declarationCode": "theorem kinematic_viscosity_dimensions_004 : gfd05_dimKinematicViscosity = (0, 2, -1) := by rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [],
+        "expectedPatterns": [
+          {
+            "pattern": "kinematic_viscosity_dimensions_004",
+            "description": "Dimensions of kinematic viscosity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Dimension is represented by integer exponents (mass, length, time)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq004"
+    },
+    {
+      "title": "Kolmogorov velocity scale",
+      "summary": "Using the Kolmogorov sole-dependence assumption, the stated dimensions of mathring{u} and d, and equation 5.1 giving [epsilon] = L^2 T^-3, dimensional homogeneity uniquely gives mathring{u} proportional to (epsilon d)^{1/3}, with an arbitrary dimensionless constant A.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.2",
+        "5.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "eddy_velocity_depends_only_on_d_and_epsilon_5_2",
+          "statement": "\\mathring{u} = F(d, \\epsilon), i.e. the characteristic eddy velocity depends solely on eddy scale d and energy cascade rate \\epsilon.",
+          "explanation": "This restricts the dimensional variables available for the velocity scale; without it, additional dimensional parameters could appear.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.2",
+          "equations": [
+            "5.1"
+          ]
+        },
+        {
+          "key": "dimensions_of_velocity_and_scale_5_2",
+          "statement": "[\\mathring{u}] = LT^{-1} and [d] = L.",
+          "explanation": "These dimensions must be reproduced by the combination of d and epsilon.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.2",
+          "equations": [
+            "5.1"
+          ]
+        },
+        {
+          "key": "dimensional_homogeneity_5_2",
+          "statement": "The relation must be dimensionally homogeneous, so it must use a dimensionally acceptable combination of the available dimensional quantities.",
+          "explanation": "This converts the functional dependence into matching powers of L and T.",
+          "explicitInSource": true,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.2",
+          "equations": [
+            "5.1"
+          ]
+        },
+        {
+          "key": "dimensionless_coefficient_A_5_2",
+          "statement": "A is a dimensionless constant.",
+          "explanation": "A dimensionless multiplicative constant does not affect the dimensional matching and is therefore undetermined by dimensional analysis.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.2",
+          "equations": [
+            "5.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the Kolmogorov sole-dependence assumption, the stated dimensions of mathring{u} and d, and equation 5.1 giving [epsilon] = L^2 T^-3, dimensional homogeneity uniquely gives mathring{u} proportional to (epsilon d)^{1/3}, with an arbitrary dimensionless constant A.",
+        "steps": [
+          {
+            "previousExpression": "\\mathring{u} = F(d,\\epsilon)",
+            "resultExpression": "\\mathring{u} = A d^{a}\\epsilon^{b}",
+            "operation": "seek the dimensionally homogeneous monomial in the only available dimensional variables",
+            "explanation": "With no additional parameters allowed, dimensional matching of LT^{-1} by d and epsilon leaves only a dimensionless multiplicative coefficient and powers a, b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eddy_velocity_depends_only_on_d_and_epsilon_5_2",
+              "dimensional_homogeneity_5_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathring{u} = A d^{a}\\epsilon^{b}",
+            "resultExpression": "LT^{-1} = L^{a}(L^{2}T^{-3})^{b} = L^{a+2b}T^{-3b}",
+            "operation": "substitute the dimensions of d and epsilon from equation 5.1",
+            "explanation": "Dimensional homogeneity requires the powers of L and T on both sides to agree.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensions_of_velocity_and_scale_5_2",
+              "dimensional_homogeneity_5_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L^{1}T^{-1} = L^{a+2b}T^{-3b}",
+            "resultExpression": "-3b = -1, \\quad a+2b = 1, \\quad b=\\frac{1}{3}, \\quad a=\\frac{1}{3}",
+            "operation": "equate the length and time exponents and solve",
+            "explanation": "Equation 5.1 supplies the time exponent -3 for epsilon and the length exponent 2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathring{u} = A d^{1/3}\\epsilon^{1/3}",
+            "resultExpression": "\\mathring{u}(d) = A(\\epsilon d)^{1/3}",
+            "operation": "combine equal powers into one factor",
+            "explanation": "The dimensionless coefficient A is retained as stated in the text, giving equation (5.2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensionless_coefficient_A_5_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "kolmogorov_velocity_5_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq2 (u : ℝ → ℝ) (A ε d : ℝ) : Prop :=\n  u d = A * Real.rpow (ε * d) (1 / 3)",
+        "declarationCode": "theorem kolmogorov_velocity_5_2 (u : ℝ → ℝ) (A ε d : ℝ) :\n    gfd05_eq2 u A ε d ↔ u d = A * Real.rpow (ε * d) (1 / 3) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "A",
+          "ε",
+          "d"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kolmogorov_velocity_5_2",
+            "description": "Kolmogorov velocity scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.2"
+    },
+    {
+      "title": "Largest eddy diameter",
+      "summary": "If the largest eddies span from boundary to opposite boundary, their size equals the system dimension L, giving d_max = L.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "largest_eddies_span_system_5_3",
+          "statement": "The largest possible turbulent eddies extend across the entire system, from one boundary to the opposite boundary.",
+          "explanation": "This fixes the maximum eddy size by the system's full extent; the text describes it as typical rather than as a consequence of an earlier equation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.3",
+          "equations": []
+        },
+        {
+          "key": "L_is_system_dimension_5_3",
+          "statement": "L is the geometrical dimension of the system, such as its width or the cube root of its volume.",
+          "explanation": "Identifies the boundary-to-boundary size of a system-spanning eddy with the symbol L.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.3",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "If the largest eddies span from boundary to opposite boundary, their size equals the system dimension L, giving d_max = L.",
+        "steps": [
+          {
+            "previousExpression": "diameter of the largest eddy = boundary-to-boundary extent of the system",
+            "resultExpression": "d_max = L",
+            "operation": "replace the system-spanning extent with its geometric dimension L",
+            "explanation": "A boundary-to-boundary eddy has size equal to the stated geometrical dimension L of the domain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "largest_eddies_span_system_5_3",
+              "L_is_system_dimension_5_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source states boundary-to-boundary eddy size only as typical and does not select a unique L when the horizontal and vertical dimensions differ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "largest_eddy_scale_5_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq3 (dmax L : ℝ) : Prop := dmax = L",
+        "declarationCode": "theorem largest_eddy_scale_5_3 (dmax L : ℝ) : gfd05_eq3 dmax L ↔ dmax = L :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dmax",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "largest_eddy_scale_5_3",
+            "description": "Largest eddy diameter"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.3"
+    },
+    {
+      "title": "Kolmogorov length scale",
+      "summary": "Using [epsilon] = L^2 T^-3 from equation 5.1, [nu] = L^2 T^-1, and the assumption that d_min ~ epsilon^a nu^b, matching the dimensions of length yields a = -1/4 and b = 3/4.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.4",
+        "5.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "depends_only_on_epsilon_and_nu_5_4",
+          "statement": "d_min depends only on epsilon and nu.",
+          "explanation": "This restricts the dimensional-analysis argument to the two specified dimensional parameters.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.4",
+          "equations": [
+            "5.1"
+          ]
+        },
+        {
+          "key": "dimensional_power_law_5_4",
+          "statement": "The dimensionally acceptable relation has the monomial-power form d_min ~ epsilon^a nu^b.",
+          "explanation": "Dimensional homogeneity with only two independent dimensional variables determines the powers of epsilon and nu.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.4",
+          "equations": [
+            "5.1"
+          ]
+        },
+        {
+          "key": "d_min_has_length_dimension_5_4",
+          "statement": "[d_min] = L.",
+          "explanation": "d_min is a length scale, as also indicated by its description as being on the order of millimeters.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.4",
+          "equations": [
+            "5.1"
+          ]
+        },
+        {
+          "key": "nu_has_kinematic_viscosity_dimensions_5_4",
+          "statement": "[nu] = L^2 T^-1.",
+          "explanation": "nu enters as the kinematic viscosity felt by the eddies, so its dimensions are length squared per time.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.4",
+          "equations": [
+            "5.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using [epsilon] = L^2 T^-3 from equation 5.1, [nu] = L^2 T^-1, and the assumption that d_min ~ epsilon^a nu^b, matching the dimensions of length yields a = -1/4 and b = 3/4.",
+        "steps": [
+          {
+            "previousExpression": "d_min = f(epsilon, nu)",
+            "resultExpression": "d_min ~ epsilon^a nu^b",
+            "operation": "Restrict the dependence to a dimensionally homogeneous monomial power law.",
+            "explanation": "The assumed dependence involves only epsilon and nu.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "depends_only_on_epsilon_and_nu_5_4",
+              "dimensional_power_law_5_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d_min ~ epsilon^a nu^b",
+            "resultExpression": "L ~ (L^2 T^-3)^a (L^2 T^-1)^b",
+            "operation": "Substitute the dimensions of d_min, epsilon, and nu.",
+            "explanation": "Equation 5.1 supplies [epsilon] = L^2 T^-3; d_min and nu have dimensions L and L^2 T^-1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "d_min_has_length_dimension_5_4",
+              "nu_has_kinematic_viscosity_dimensions_5_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "T^{-3a-b} = T^0",
+            "resultExpression": "-3a - b = 0",
+            "operation": "Equate the time exponents.",
+            "explanation": "The right-hand side has no explicit time dimension.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_power_law_5_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L^{2a+2b} = L^1",
+            "resultExpression": "2a + 2b = 1",
+            "operation": "Equate the length exponents.",
+            "explanation": "d_min has dimension L^1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "d_min_has_length_dimension_5_4",
+              "dimensional_power_law_5_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "b = -3a, 2a + 2b = 1",
+            "resultExpression": "a = -1/4, b = 3/4",
+            "operation": "Solve the two linear exponent equations.",
+            "explanation": "Substituting b = -3a gives 2a - 6a = 1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_power_law_5_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d_min ~ epsilon^a nu^b",
+            "resultExpression": "d_min ~ nu^{3/4} epsilon^{-1/4}",
+            "operation": "Substitute the solved exponents and reorder factors.",
+            "explanation": "This is the unique dimensional scaling allowed by the stated dependencies.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "depends_only_on_epsilon_and_nu_5_4",
+              "dimensional_power_law_5_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "kolmogorov_scale_5_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_same_order4 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\nnoncomputable def gfd05_eq4 (dmin ν ε : ℝ) : Prop :=\n  gfd05_same_order4 dmin (Real.rpow ν (3 / 4) * Real.rpow ε (-1 / 4))",
+        "declarationCode": "theorem kolmogorov_scale_5_4 (dmin ν ε : ℝ) :\n    gfd05_eq4 dmin ν ε ↔\n      ∃ k : ℝ, 0 < k ∧ dmin = k * (Real.rpow ν (3 / 4) * Real.rpow ε (-1 / 4)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dmin",
+          "ν",
+          "ε"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kolmogorov_scale_5_4",
+            "description": "Kolmogorov length scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The ~ relation is encoded as same_order (exists k>0, a=k*b), not as an asymptotic limit."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.4"
+    },
+    {
+      "title": "Energy dissipation rate from largest-eddy scales",
+      "summary": "Evaluating equation 5.2 at d=dmax=L and identifying that velocity with U gives $U=A(\\epsilon L)^{1/3}$; cubing and dividing yields equation 5.5, and omitting the order-unity factor $A^3$ gives the stated scaling $\\epsilon\\sim U^3/L$.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.5",
+        "5.2",
+        "5.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "U_is_velocity_at_largest_eddy_scale_5_5",
+          "statement": "$U = \\mathring{u}(d_{\\max})$",
+          "explanation": "The largest velocity scale is defined as the orbital velocity of the largest eddies.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.5",
+          "equations": [
+            "5.2",
+            "5.3"
+          ]
+        },
+        {
+          "key": "A_order_unity_5_5",
+          "statement": "$A^3 = \\mathcal{O}(1)$ (or $A \\sim 1$), so the prefactor is omitted in an order-of-magnitude relation",
+          "explanation": "The replacement of $U^3/(A^3L)$ by the order relation $\\sim U^3/L$ requires the nondimensional coefficient $A$ to be of order unity.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.5",
+          "equations": [
+            "5.2",
+            "5.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating equation 5.2 at d=dmax=L and identifying that velocity with U gives $U=A(\\epsilon L)^{1/3}$; cubing and dividing yields equation 5.5, and omitting the order-unity factor $A^3$ gives the stated scaling $\\epsilon\\sim U^3/L$.",
+        "steps": [
+          {
+            "previousExpression": "$\\mathring{u}(d_{\\max})=A(\\epsilon d_{\\max})^{1/3}$, $d_{\\max}=L$, $U=\\mathring{u}(d_{\\max})$",
+            "resultExpression": "$U=A(\\epsilon L)^{1/3}$",
+            "operation": "substitute $d_{\\max}=L$ and $U=\\mathring{u}(d_{\\max})$",
+            "explanation": "Combines the eddy-velocity relation with the largest-eddy scale and velocity definitions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "U_is_velocity_at_largest_eddy_scale_5_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$U=A(\\epsilon L)^{1/3}$",
+            "resultExpression": "$U^3=A^3\\epsilon L$",
+            "operation": "cube both sides",
+            "explanation": "Removes the cube root in the epsilon relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$U^3=A^3\\epsilon L$",
+            "resultExpression": "$\\epsilon=\\dfrac{U^3}{A^3L}$",
+            "operation": "divide both sides by $A^3L$",
+            "explanation": "Rearranges for the energy supply/dissipation rate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$\\epsilon=\\dfrac{U^3}{A^3L}$",
+            "resultExpression": "$\\epsilon\\sim\\dfrac{U^3}{L}$",
+            "operation": "drop the order-unity factor $A^3$ in an order-of-magnitude relation",
+            "explanation": "This produces the scaling stated in equation 5.5.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "A_order_unity_5_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt does not explicitly state the value or order of A; the final $\\sim$ step treats $A^3$ as $\\mathcal{O}(1)$."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "energy_dissipation_rate_5_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_same_order5 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\nnoncomputable def gfd05_eq5 (ε U A L : ℝ) : Prop :=\n  ε = U ^ 3 / (A ^ 3 * L) ∧ gfd05_same_order5 ε (U ^ 3 / L)",
+        "declarationCode": "theorem energy_dissipation_rate_5_5 (ε U A L : ℝ) :\n    gfd05_eq5 ε U A L ↔\n      ε = U ^ 3 / (A ^ 3 * L) ∧ ∃ k : ℝ, 0 < k ∧ ε = k * (U ^ 3 / L) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ε",
+          "U",
+          "A",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_dissipation_rate_5_5",
+            "description": "Energy dissipation rate from largest-eddy scales"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The ~ relation is encoded as same_order (exists k>0, a=k*b), not as an asymptotic limit."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.5"
+    },
+    {
+      "title": "Length-scale span and Reynolds number",
+      "summary": "Substituting the minimum eddy scale from 5.4 and the dissipation estimate from 5.5 into L/d_min yields (UL/ν)^{3/4}, which is Re^{3/4} by the defined Reynolds number.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.6",
+        "5.4",
+        "5.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reynolds_number_definition_5_6",
+          "statement": "Re = U L / \\nu",
+          "explanation": "This definition converts the final expression (U L / \\nu)^{3/4} into Re^{3/4}.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.6",
+          "equations": [
+            "5.4",
+            "5.5"
+          ]
+        },
+        {
+          "key": "asymptotic_proportionality_algebra_5_6",
+          "statement": "Asymptotic proportionalities are preserved under substitution, multiplication, division, and absorption of order-unity constants.",
+          "explanation": "The symbol \\sim is manipulated algebraically to combine and simplify the proportionalities in equations 5.4 and 5.5.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.6",
+          "equations": [
+            "5.4",
+            "5.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the minimum eddy scale from 5.4 and the dissipation estimate from 5.5 into L/d_min yields (UL/ν)^{3/4}, which is Re^{3/4} by the defined Reynolds number.",
+        "steps": [
+          {
+            "previousExpression": "d_{\\mathrm{min}} \\sim \\nu^{3/4}\\epsilon^{-1/4}",
+            "resultExpression": "\\frac{L}{d_{\\mathrm{min}}} \\sim \\frac{L}{\\nu^{3/4}\\epsilon^{-1/4}}",
+            "operation": "Divide L by the expression for d_min.",
+            "explanation": "Forms the first ratio displayed in equation 5.6.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.4",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\epsilon \\sim \\frac{U^3}{L} \\quad\\Longrightarrow\\quad \\epsilon^{-1/4} \\sim U^{-3/4}L^{1/4}",
+            "resultExpression": "\\frac{L}{d_{\\mathrm{min}}} \\sim \\frac{L}{\\nu^{3/4}(U^{-3/4}L^{1/4})} = \\frac{L U^{3/4}}{\\nu^{3/4}L^{1/4}}",
+            "operation": "Raise the proportionality in 5.5 to the power -1/4 and substitute it.",
+            "explanation": "Produces the second expression in equation 5.6.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "asymptotic_proportionality_algebra_5_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.4",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{L U^{3/4}}{\\nu^{3/4}L^{1/4}}",
+            "resultExpression": "\\frac{L^{3/4}U^{3/4}}{\\nu^{3/4}} = \\left(\\frac{UL}{\\nu}\\right)^{3/4}",
+            "operation": "Cancel one power of L^{1/4} and collect the common 3/4 power.",
+            "explanation": "Combines the remaining length, velocity, and viscosity factors into the 3/4 power of UL/ν.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "asymptotic_proportionality_algebra_5_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.4",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{UL}{\\nu}\\right)^{3/4}",
+            "resultExpression": "Re^{3/4}",
+            "operation": "Apply the definition Re = UL/ν.",
+            "explanation": "Gives the final expression in equation 5.6.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reynolds_number_definition_5_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.4",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "scale_span_reynolds_5_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_same_order6 (a b : ℝ) : Prop := ∃ k : ℝ, 0 < k ∧ a = k * b\n\nnoncomputable def gfd05_eq6 (L dmin ν ε U : ℝ) : Prop :=\n  gfd05_same_order6 (L / dmin) (L / (Real.rpow ν (3 / 4) * Real.rpow ε (-1 / 4))) ∧\n  gfd05_same_order6 (L / (Real.rpow ν (3 / 4) * Real.rpow ε (-1 / 4)))\n    (L * Real.rpow U (3 / 4) / (Real.rpow ν (3 / 4) * Real.rpow L (1 / 4))) ∧\n  gfd05_same_order6 (L * Real.rpow U (3 / 4) / (Real.rpow ν (3 / 4) * Real.rpow L (1 / 4)))\n    (Real.rpow (U * L / ν) (3 / 4))",
+        "declarationCode": "theorem scale_span_reynolds_5_6 (L dmin ν ε U : ℝ) :\n    gfd05_eq6 L dmin ν ε U ↔\n      gfd05_same_order6 (L / dmin) (L / (Real.rpow ν (3 / 4) * Real.rpow ε (-1 / 4))) ∧\n      gfd05_same_order6 (L / (Real.rpow ν (3 / 4) * Real.rpow ε (-1 / 4)))\n        (L * Real.rpow U (3 / 4) / (Real.rpow ν (3 / 4) * Real.rpow L (1 / 4))) ∧\n      gfd05_same_order6 (L * Real.rpow U (3 / 4) / (Real.rpow ν (3 / 4) * Real.rpow L (1 / 4)))\n        (Real.rpow (U * L / ν) (3 / 4)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "L",
+          "dmin",
+          "ν",
+          "ε",
+          "U"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "scale_span_reynolds_5_6",
+            "description": "Length-scale span and Reynolds number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "The ~ relation is encoded as same_order (exists k>0, a=k*b), not as an asymptotic limit."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.6"
+    },
+    {
+      "title": "Kolmogorov energy spectrum",
+      "summary": "Dimensional analysis of E_k = B epsilon^a k^b, using the stated dimension of E_k together with [epsilon] = L^2 T^-3 from equation (5.1) and [k] = L^-1 from equation (5.7), yields a = 2/3 and b = -5/3, hence equation (5.8).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.8",
+        "5.1",
+        "5.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "spectrum_dimension_5_8",
+          "statement": "[E_k] = L^3 T^{-2}",
+          "explanation": "The dimension of the energy spectrum per unit wavenumber is stated immediately before the target equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.8",
+          "equations": [
+            "5.1",
+            "5.7"
+          ]
+        },
+        {
+          "key": "universal_dependence_on_epsilon_and_k_5_8",
+          "statement": "In the relevant scale range, E_k is determined solely by the dissipation rate epsilon and the wavenumber k, apart from a dimensionless coefficient.",
+          "explanation": "This dependence is the premise of the stated dimensional-analysis prescription; the excerpt does not spell it out separately.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.8",
+          "equations": [
+            "5.1",
+            "5.7"
+          ]
+        },
+        {
+          "key": "B_is_dimensionless_5_8",
+          "statement": "B is a dimensionless constant independent of L and T.",
+          "explanation": "A dimensionless coefficient can be carried without changing the dimensional matching.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.8",
+          "equations": [
+            "5.1",
+            "5.7"
+          ]
+        },
+        {
+          "key": "dimensional_homogeneity_5_8",
+          "statement": "The proposed expression must have the same L and T exponents as E_k, and matching of each independent dimension determines the powers of epsilon and k.",
+          "explanation": "The use of dimensional analysis to prescribe the equation requires dimensional homogeneity.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.8",
+          "equations": [
+            "5.1",
+            "5.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dimensional analysis of E_k = B epsilon^a k^b, using the stated dimension of E_k together with [epsilon] = L^2 T^-3 from equation (5.1) and [k] = L^-1 from equation (5.7), yields a = 2/3 and b = -5/3, hence equation (5.8).",
+        "steps": [
+          {
+            "previousExpression": "E_k = E_k(epsilon, k)",
+            "resultExpression": "E_k = B epsilon^a k^b",
+            "operation": "Write the spectrum as a power-product of epsilon and k with a dimensionless coefficient B",
+            "explanation": "This is the dimensionless monomial form implied by the dimensional-analysis prescription.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "universal_dependence_on_epsilon_and_k_5_8",
+              "B_is_dimensionless_5_8",
+              "dimensional_homogeneity_5_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1",
+              "5.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[E_k] = L^3 T^{-2}, [epsilon] = L^2 T^{-3}, [k] = L^{-1}",
+            "resultExpression": "L^3 T^{-2} = (L^2 T^{-3})^a (L^{-1})^b",
+            "operation": "Substitute the dimensions into B epsilon^a k^b and omit the dimensionless B",
+            "explanation": "Dimensional homogeneity equates the L and T exponents on both sides.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spectrum_dimension_5_8",
+              "B_is_dimensionless_5_8",
+              "dimensional_homogeneity_5_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1",
+              "5.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "T: -2 = -3a",
+            "resultExpression": "a = 2/3",
+            "operation": "Match the time exponents and solve for a",
+            "explanation": "The time dimension fixes the power of epsilon.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_homogeneity_5_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1",
+              "5.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L: 3 = 2a - b with a = 2/3",
+            "resultExpression": "b = 2(2/3) - 3 = -5/3",
+            "operation": "Match the length exponents and solve for b",
+            "explanation": "The length dimension fixes the power of k once a is known.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dimensional_homogeneity_5_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1",
+              "5.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "E_k = B epsilon^a k^b with a = 2/3 and b = -5/3",
+            "resultExpression": "E_k(k) = B epsilon^{2/3} k^{-5/3}",
+            "operation": "Substitute the exponents into the monomial form",
+            "explanation": "This gives the target equation (5.8).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "universal_dependence_on_epsilon_and_k_5_8",
+              "B_is_dimensionless_5_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.1",
+              "5.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The explicit restriction to a universal inertial range depending only on epsilon and k is only implicit in the phrase 'dimensional analysis prescribes'; it is not fully stated in the supplied surroundingText.",
+          "The value of B is not fixed by dimensional analysis and is determined only later from the total-energy relation.",
+          "The target surroundingText does not reproduce equations (5.1) or (5.7) themselves; those source equations are identified from the supplied candidate-equation list."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kolmogorov_energy_spectrum_5_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq8 (E : ℝ → ℝ) (B ε : ℝ) : Prop :=\n  ∀ k : ℝ, E k = B * Real.rpow ε (2 / 3) * Real.rpow k (-5 / 3)",
+        "declarationCode": "theorem kolmogorov_energy_spectrum_5_8 (E : ℝ → ℝ) (B ε : ℝ) :\n    gfd05_eq8 E B ε ↔\n      ∀ k : ℝ, E k = B * Real.rpow ε (2 / 3) * Real.rpow k (-5 / 3) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "E",
+          "B",
+          "ε"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kolmogorov_energy_spectrum_5_8",
+            "description": "Kolmogorov energy spectrum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.8"
+    },
+    {
+      "title": "Total kinetic energy from the spectrum integral",
+      "summary": "Equation (5.9) is an approximate spectral-energy closure obtained by identifying the k-integral of E_k with the total energy per unit mass, taking k_max ~ infinity, and approximating that total by the largest-eddy energy U^2/2.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "spectral_integral_total_energy_5_9",
+          "statement": "The wavenumber integral of E_k(k) over the resolved eddy range equals the total energy per unit mass of the system.",
+          "explanation": "This identifies the integral on the left of (5.9) with the system's total energy per unit mass.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.9",
+          "equations": []
+        },
+        {
+          "key": "largest_eddies_energy_5_9",
+          "statement": "The total energy per unit mass is approximately U^2/2, the energy assigned to the largest eddies.",
+          "explanation": "This supplies the right-hand side of (5.9).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.9",
+          "equations": []
+        },
+        {
+          "key": "upper_wavenumber_infinite_5_9",
+          "statement": "The upper wavenumber k_max is taken asymptotically as infinity.",
+          "explanation": "This permits replacing the finite upper spectral limit by infinity in (5.9).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.9",
+          "equations": []
+        },
+        {
+          "key": "wavenumber_integration_measure_5_9",
+          "statement": "The integral is taken with respect to wavenumber k; the supplied raw transcription 'd y' is interpreted as a wavenumber measure dk.",
+          "explanation": "The integration bounds and E_k(k) are functions of wavenumber, while the raw target string contains 'd y'.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.9",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (5.9) is an approximate spectral-energy closure obtained by identifying the k-integral of E_k with the total energy per unit mass, taking k_max ~ infinity, and approximating that total by the largest-eddy energy U^2/2.",
+        "steps": [
+          {
+            "previousExpression": "$E_{\\mathrm{tot,unit\\,mass}} = \\int_{k_{\\min}}^{k_{\\max}} E_k(k)\\,dk$",
+            "resultExpression": "$E_{\\mathrm{tot,unit\\,mass}} = \\int_{k_{\\min}}^{\\infty} E_k(k)\\,dk$",
+            "operation": "Replace the asymptotic upper boundary k_max by infinity.",
+            "explanation": "The text specifies integration to k_max ~ infinity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spectral_integral_total_energy_5_9",
+              "upper_wavenumber_infinite_5_9",
+              "wavenumber_integration_measure_5_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$E_{\\mathrm{tot,unit\\,mass}}$",
+            "resultExpression": "$E_{\\mathrm{tot,unit\\,mass}} \\simeq U^{2}/2$",
+            "operation": "Approximate the total energy per unit mass by the energy contained in the largest eddies.",
+            "explanation": "The source explicitly makes this good approximation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "largest_eddies_energy_5_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$\\int_{k_{\\min}}^{\\infty} E_k(k)\\,dk = E_{\\mathrm{tot,unit\\,mass}}$, with $E_{\\mathrm{tot,unit\\,mass}} \\simeq U^{2}/2$",
+            "resultExpression": "$\\int_{k_{\\min}}^{\\infty} E_k(k)\\,dk = U^{2}/2$",
+            "operation": "Combine the spectral integral definition with the largest-eddy energy approximation.",
+            "explanation": "This is the closure stated as (5.9), used as an equality in the approximate model.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spectral_integral_total_energy_5_9",
+              "largest_eddies_energy_5_9",
+              "upper_wavenumber_infinite_5_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied raw target contains 'd y' rather than a wavenumber differential; surrounding text indicates integration over k.",
+          "Equation (5.9) is an explicitly approximate closure, not an exact consequence of the preceding Kolmogorov spectrum (5.8).",
+          "The extracted source prints the differential as dy; the integration variable is the wavenumber k, so the Lean statement integrates over k."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "energy_spectrum_integral_5_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq9 (E : ℝ → ℝ) (kmin U : ℝ) : Prop :=\n  (∫ k in Set.Ioi kmin, E k) = U ^ 2 / 2",
+        "declarationCode": "theorem energy_spectrum_integral_5_9 (E : ℝ → ℝ) (kmin U : ℝ) :\n    gfd05_eq9 E kmin U ↔ ((∫ k in Set.Ioi kmin, E k) = U ^ 2 / 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "E",
+          "kmin",
+          "U"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_spectrum_integral_5_9",
+            "description": "Total kinetic energy from the spectrum integral"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The upper limit is set to +infinity with the set integral over Set.Ioi kmin, as in the source approximation k_max ~ infinity."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.9"
+    },
+    {
+      "title": "Relation between Kolmogorov spectrum constants",
+      "summary": "Integrate the k^(-5/3) spectrum of (5.8) from k_min=pi/L to infinity, impose the energy normalization (5.9), substitute epsilon^(2/3) from (5.5), and cancel U^2 to obtain (5.10).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "5.10",
+        "5.3",
+        "5.5",
+        "5.7",
+        "5.8",
+        "5.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_positive_scales_5_10",
+          "statement": "U > 0, A > 0, and L > 0.",
+          "explanation": "Equation (5.5) requires nonzero A and L, and U^2 may be cancelled to obtain the relation between A and B.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.10",
+          "equations": [
+            "5.3",
+            "5.5",
+            "5.7",
+            "5.8",
+            "5.9"
+          ]
+        },
+        {
+          "key": "spectral_integration_over_wavenumber_5_10",
+          "statement": "The integral in (5.9) is taken with respect to wavenumber k, with measure dk.",
+          "explanation": "The integrand is the wavenumber spectrum E_k(k) and the limits are k_min and infinity; this interpretation is required to evaluate the integral.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.10",
+          "equations": [
+            "5.3",
+            "5.5",
+            "5.7",
+            "5.8",
+            "5.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrate the k^(-5/3) spectrum of (5.8) from k_min=pi/L to infinity, impose the energy normalization (5.9), substitute epsilon^(2/3) from (5.5), and cancel U^2 to obtain (5.10).",
+        "steps": [
+          {
+            "previousExpression": "d_max = L and k = pi/d",
+            "resultExpression": "k_min = pi/d_max = pi/L",
+            "operation": "Evaluate the wavenumber corresponding to the largest eddy diameter.",
+            "explanation": "The lower limit of the spectrum is associated with d_max.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.3",
+              "5.5",
+              "5.7",
+              "5.8",
+              "5.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{k_{\\min}}^{\\infty} B\\epsilon^{2/3} k^{-5/3}\\,dk = \\frac{U^2}{2}",
+            "resultExpression": "\\frac{3}{2} B\\epsilon^{2/3} k_{\\min}^{-2/3} = \\frac{U^2}{2}",
+            "operation": "Integrate the power law k^(-5/3).",
+            "explanation": "The antiderivative is -(3/2)k^(-2/3), which vanishes at infinity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spectral_integration_over_wavenumber_5_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.3",
+              "5.5",
+              "5.7",
+              "5.8",
+              "5.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{3}{2} B\\epsilon^{2/3} k_{\\min}^{-2/3} = \\frac{U^2}{2}",
+            "resultExpression": "\\frac{3}{2} B\\epsilon^{2/3}\\left(\\frac{L}{\\pi}\\right)^{2/3} = \\frac{U^2}{2}",
+            "operation": "Substitute k_min = pi/L.",
+            "explanation": "The inverse power becomes (L/pi)^(2/3).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.3",
+              "5.5",
+              "5.7",
+              "5.8",
+              "5.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\epsilon = \\frac{U^3}{A^3 L}",
+            "resultExpression": "\\epsilon^{2/3} = \\frac{U^2}{A^2 L^{2/3}}",
+            "operation": "Raise (5.5) to the two-thirds power.",
+            "explanation": "This eliminates epsilon from the integrated spectral relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_positive_scales_5_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.3",
+              "5.5",
+              "5.7",
+              "5.8",
+              "5.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{3}{2} B\\left(\\frac{U^2}{A^2 L^{2/3}}\\right)\\left(\\frac{L}{\\pi}\\right)^{2/3} = \\frac{U^2}{2}",
+            "resultExpression": "\\frac{U^2}{2} = \\frac{3}{2\\pi^{2/3}}\\frac{B}{A^2}U^2",
+            "operation": "Substitute epsilon^(2/3) and cancel L^(2/3).",
+            "explanation": "The length powers cancel because (L/L^(2/3)) etc.; explicitly L^(2/3) cancels the denominator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_positive_scales_5_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.3",
+              "5.5",
+              "5.7",
+              "5.8",
+              "5.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{U^2}{2} = \\frac{3}{2\\pi^{2/3}}\\frac{B}{A^2}U^2",
+            "resultExpression": "\\frac{3}{2\\pi^{2/3}} B = \\frac{1}{2} A^2",
+            "operation": "Cancel U^2 and multiply by A^2.",
+            "explanation": "This gives the target relation between A and B.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_positive_scales_5_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.3",
+              "5.5",
+              "5.7",
+              "5.8",
+              "5.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied raw form of (5.9) displays d y rather than d k; the derivation treats the integral as being over wavenumber k, consistent with E_k(k) and the limits k_min and infinity."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kolmogorov_constant_relation_5_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq10 (B A : ℝ) : Prop :=\n  3 / (2 * Real.rpow Real.pi (2 / 3)) * B = 1 / 2 * A ^ 2",
+        "declarationCode": "theorem kolmogorov_constant_relation_5_10 (B A : ℝ) :\n    gfd05_eq10 B A ↔\n      3 / (2 * Real.rpow Real.pi (2 / 3)) * B = 1 / 2 * A ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "B",
+          "A"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kolmogorov_constant_relation_5_10",
+            "description": "Relation between Kolmogorov spectrum constants"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "The equation is stated but its derivation by integrating 5.8 over wavenumber is not formalized in Lean here."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.10"
+    },
+    {
+      "title": "Turbulent flux-gradient relation",
+      "summary": "Taylor-expanding the finite eddy-displacement flux in the small ratio $\\Delta x/L_c$ and defining $D=\\mathring{u}\\,\\Delta x$ yields $q\\simeq -D\\,dc/dx$, written as (5.11).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "scale_separation_5_11",
+          "statement": "The eddy displacement $\\Delta x$ is small compared with the scale over which $c$ varies, so only the first spatial derivative need be retained.",
+          "explanation": "This permits replacing a finite concentration difference over one eddy displacement by a first-order gradient approximation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.11",
+          "equations": []
+        },
+        {
+          "key": "finite_eddy_flux_relation_5_11",
+          "statement": "The turbulent flux is approximated by $q \\simeq -\\mathring{u}\\,[c(x+\\Delta x)-c(x)]$ for characteristic eddy velocity $\\mathring{u}$ and eddy displacement $\\Delta x$.",
+          "explanation": "The source refers to 'the previous equation', but its displayed form is absent from the supplied context; this finite-displacement form is the relation being approximated.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.11",
+          "equations": []
+        },
+        {
+          "key": "concentration_differentiable_5_11",
+          "statement": "$c$ is differentiable with respect to $x$ on the concentration-variation scale.",
+          "explanation": "A first-order Taylor expansion of $c(x+\\Delta x)-c(x)$ requires the spatial derivative appearing in (5.11).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.11",
+          "equations": []
+        },
+        {
+          "key": "turbulent_diffusivity_definition_5_11",
+          "statement": "$D = \\mathring{u}\\,\\Delta x$.",
+          "explanation": "This identifies the coefficient multiplying $dc/dx$ with the symbol $D$ used in the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.11",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Taylor-expanding the finite eddy-displacement flux in the small ratio $\\Delta x/L_c$ and defining $D=\\mathring{u}\\,\\Delta x$ yields $q\\simeq -D\\,dc/dx$, written as (5.11).",
+        "steps": [
+          {
+            "previousExpression": "q \\simeq -\\mathring{u}\\,[c(x+\\Delta x)-c(x)]",
+            "resultExpression": "q \\simeq -\\mathring{u}\\,\\left[\\Delta x\\,\\frac{dc}{dx}+\\mathcal{O}(\\Delta x^2 c'')\\right]",
+            "operation": "Expand the concentration difference to first order across one eddy displacement",
+            "explanation": "The eddy displacement is assumed small relative to the scale of variation of $c$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "scale_separation_5_11",
+              "concentration_differentiable_5_11",
+              "finite_eddy_flux_relation_5_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q \\simeq -\\mathring{u}\\,\\left[\\Delta x\\,\\frac{dc}{dx}+\\mathcal{O}(\\Delta x^2 c'')\\right]",
+            "resultExpression": "q \\simeq -\\mathring{u}\\,\\Delta x\\,\\frac{dc}{dx}",
+            "operation": "Discard the higher-order term in $\\Delta x$",
+            "explanation": "Under scale separation the first derivative dominates the finite-displacement flux.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "scale_separation_5_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q \\simeq -\\mathring{u}\\,\\Delta x\\,\\frac{dc}{dx}",
+            "resultExpression": "q=-D\\,\\frac{dc}{dx}",
+            "operation": "Substitute the definition $D=\\mathring{u}\\,\\Delta x$",
+            "explanation": "This produces the form displayed as equation (5.11), with the approximation absorbed into the gradient-transport expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "turbulent_diffusivity_definition_5_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed form of the 'previous equation' referenced immediately before (5.11) is not included in candidateEquations or the supplied surroundingText; the finite-displacement flux expression used in the reconstruction is therefore inferred rather than directly quoted.",
+          "The target writes equality while the text says 'we may approximate'; the strict status of (5.11) as an approximation rather than an exact definition is only implicit in the surrounding prose."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "turbulent_flux_gradient_5_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq11 (c : ℝ → ℝ) (D x q : ℝ) : Prop :=\n  q = -D * deriv c x",
+        "declarationCode": "theorem turbulent_flux_gradient_5_11 (c : ℝ → ℝ) (D x q : ℝ) :\n    gfd05_eq11 c D x q ↔ q = -D * deriv c x :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "D",
+          "x",
+          "q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "turbulent_flux_gradient_5_11",
+            "description": "Turbulent flux-gradient relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.11"
+    },
+    {
+      "title": "Turbulent diffusivity from the eddy scale",
+      "summary": "Taking the dominant unresolved eddy scale as d = Δx in the product D = velocity*length, then substituting the eddy-velocity scaling (5.2) with d = Δx, yields D = A ε^{1/3} Δx^{4/3}.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "5.12",
+        "5.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "diffusion_coefficient_as_velocity_length_product_5_12",
+          "statement": "The turbulent diffusion coefficient is the product of a representative eddy velocity and a representative length scale, D = u_eddy * length.",
+          "explanation": "This supplies the product form D = \\mathring{u}(Δx) Δx before substitution of the eddy-velocity law.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.12",
+          "equations": [
+            "5.2"
+          ]
+        },
+        {
+          "key": "unresolved_scales_start_at_grid_spacing_5_12",
+          "statement": "The unresolved range starts at the grid spacing, d = Δx, with all shorter scales below it.",
+          "explanation": "This fixes the length scale in (5.2) at d = Δx.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.12",
+          "equations": [
+            "5.2"
+          ]
+        },
+        {
+          "key": "largest_unresolved_scale_dominates_5_12",
+          "statement": "Among unresolved scales, the largest scale d = Δx dominates the unresolved diffusion coefficient.",
+          "explanation": "This reduces the integral over all unresolved scales to the single representative value at Δx.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "5.12",
+          "equations": [
+            "5.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the dominant unresolved eddy scale as d = Δx in the product D = velocity*length, then substituting the eddy-velocity scaling (5.2) with d = Δx, yields D = A ε^{1/3} Δx^{4/3}.",
+        "steps": [
+          {
+            "previousExpression": "D = \\mathring{u}(d)\\,d",
+            "resultExpression": "D = \\mathring{u}(\\Delta x)\\,\\Delta x",
+            "operation": "Evaluate the representative velocity and length at the dominant unresolved grid scale d = Δx.",
+            "explanation": "The unresolved range begins at Δx and its largest eddies dominate the unresolved transport.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "diffusion_coefficient_as_velocity_length_product_5_12",
+              "unresolved_scales_start_at_grid_spacing_5_12",
+              "largest_unresolved_scale_dominates_5_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathring{u}(d) = A(\\epsilon d)^{1/3}",
+            "resultExpression": "\\mathring{u}(\\Delta x) = A(\\epsilon \\Delta x)^{1/3}",
+            "operation": "Set d = Δx in equation (5.2).",
+            "explanation": "This evaluates the eddy-velocity scaling at the unresolved grid scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unresolved_scales_start_at_grid_spacing_5_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D = \\mathring{u}(\\Delta x)\\,\\Delta x,\\quad \\mathring{u}(\\Delta x)=A(\\epsilon \\Delta x)^{1/3}",
+            "resultExpression": "D = A\\epsilon^{1/3}\\Delta x^{4/3}",
+            "operation": "Substitute the velocity expression and combine powers of Δx.",
+            "explanation": "A(ε Δx)^{1/3} Δx = A ε^{1/3} Δx^{1/3+1} = A ε^{1/3} Δx^{4/3}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "turbulent_diffusivity_5_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq12 (u : ℝ → ℝ) (D dx A ε : ℝ) : Prop :=\n  D = u dx * dx ∧ D = A * Real.rpow ε (1 / 3) * Real.rpow dx (4 / 3)",
+        "declarationCode": "theorem turbulent_diffusivity_5_12 (u : ℝ → ℝ) (D dx A ε : ℝ) :\n    gfd05_eq12 u D dx A ε ↔\n      D = u dx * dx ∧ D = A * Real.rpow ε (1 / 3) * Real.rpow dx (4 / 3) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "D",
+          "dx",
+          "A",
+          "ε"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "turbulent_diffusivity_5_12",
+            "description": "Turbulent diffusivity from the eddy scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "5.12"
+    },
+    {
+      "title": "Spectral energy element",
+      "summary": "The target is a definitional premise: the textbook introduces E_k(k) as the spectral density of kinetic energy per unit mass by declaring that the energy dE in the wavenumber band [k, k+dk] is E_k(k) dk, so no earlier numbered equation is used.",
+      "category": "definition",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "spectral_energy_density_definition_eq009",
+          "statement": "E_k(k) is defined to be the kinetic energy per unit mass per unit wavenumber, so that the energy in the band [k, k+dk] is E_k(k) dk.",
+          "explanation": "The target equation is introduced by the word 'defined as'; it fixes the meaning of the spectrum E_k rather than following from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "infinitesimal_wavenumber_band_eq009",
+          "statement": "dk is an infinitesimal wavenumber interval, so dE is a differential amount of energy rather than a finite-band integral.",
+          "explanation": "Needed because the target writes the portion of energy as the differential product E_k(k) dk with no integral sign; the diamond dE/dk notation presupposes dk -> 0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "dE_is_energy_per_unit_mass_eq009",
+          "statement": "dE is a kinetic energy per unit mass of fluid, with dimensions L^2 T^-2.",
+          "explanation": "Fixes the physical quantity being distributed over wavenumber and hence the dimensions later attributed to E_k.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target is a definitional premise: the textbook introduces E_k(k) as the spectral density of kinetic energy per unit mass by declaring that the energy dE in the wavenumber band [k, k+dk] is E_k(k) dk, so no earlier numbered equation is used.",
+        "steps": [
+          {
+            "previousExpression": "portion of kinetic energy per unit mass contained in eddies with wavenumbers in [k, k + dk]",
+            "resultExpression": "dE = E_k(k) dk",
+            "operation": "define the spectral density E_k(k) as the energy per unit mass per unit wavenumber",
+            "explanation": "The text explicitly states this relation as a definition, not as a consequence of any prior numbered equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spectral_energy_density_definition_eq009",
+              "infinitesimal_wavenumber_band_eq009",
+              "dE_is_energy_per_unit_mass_eq009"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[dE] = L^2 T^-2 and [dk] = L^-1",
+            "resultExpression": "[E_k] = L^2 T^-2 / L^-1 = L^3 T^-2",
+            "operation": "divide dimensions of dE by dimensions of the wavenumber interval",
+            "explanation": "Consequence the text draws immediately, confirming the definitional reading of the target; this feeds the dimensional analysis in Eq. (5.8).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "dE_is_energy_per_unit_mass_eq009",
+              "infinitesimal_wavenumber_band_eq009"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target carries the diamond differential notation (dE) but the textbook treats it as an ordinary definition of the spectrum; the normalization/isotropy convention (energy summed over all directions at wavenumber magnitude k) is left implicit here and only becomes visible later in Eq. (5.9)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "spectral_energy_element_009",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd05_eq009 (dE Ek dk : ℝ) : Prop := dE = Ek * dk",
+        "declarationCode": "theorem spectral_energy_element_009 (dE Ek dk : ℝ) :\n    gfd05_eq009 dE Ek dk ↔ dE = Ek * dk :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dE",
+          "Ek",
+          "dk"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "spectral_energy_element_009",
+            "description": "Spectral energy element"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq009"
+    },
+    {
+      "title": "Turbulent flux as concentration-difference form",
+      "summary": "The target follows by defining the net exchange as outgoing concentration transport c_1\\mathring{u} minus incoming transport c_2\\mathring{u}, factoring the common rate, and substituting \\Delta c=c_2-c_1.",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "exchange_between_adjacent_cells_eq013",
+          "statement": "Two adjacent cells exchange concentration according to a concentration difference, so the exchange is uneven.",
+          "explanation": "The target compares two directional transports; the text states that adjacent cells exchange material unequally because their concentrations differ.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "common_exchange_rate_eq013",
+          "statement": "The two directional exchanges use the same characteristic rate or velocity \\mathring{u}.",
+          "explanation": "The target writes both directional terms with the same factor \\mathring{u}; this common-rate assumption lets the two terms be factored.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "net_transport_definition_eq013",
+          "statement": "q is the net concentration transport, taken as the outgoing transport c_1 \\mathring{u} minus the incoming transport c_2 \\mathring{u}.",
+          "explanation": "The sign convention of the displayed exchange balance must be fixed to form q = c_1 \\mathring{u} - c_2 \\mathring{u}.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "concentration_difference_definition_eq013",
+          "statement": "\\Delta c = c_2 - c_1.",
+          "explanation": "This definition converts the factored expression -\\mathring{u}(c_2-c_1) into -\\mathring{u}\\Delta c.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target follows by defining the net exchange as outgoing concentration transport c_1\\mathring{u} minus incoming transport c_2\\mathring{u}, factoring the common rate, and substituting \\Delta c=c_2-c_1.",
+        "steps": [
+          {
+            "previousExpression": "outgoing transport from cell 1 = c_1 \\mathring{u}; incoming transport to cell 1 = c_2 \\mathring{u}",
+            "resultExpression": "q = c_1 \\mathring{u} - c_2 \\mathring{u}",
+            "operation": "take the net exchange as outgoing minus incoming transport",
+            "explanation": "The two adjacent cells exchange concentration in opposite directions at the common rate \\mathring{u}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "exchange_between_adjacent_cells_eq013",
+              "common_exchange_rate_eq013",
+              "net_transport_definition_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q = c_1 \\mathring{u} - c_2 \\mathring{u}",
+            "resultExpression": "q = -\\mathring{u}(c_2 - c_1)",
+            "operation": "factor out the common rate \\mathring{u}",
+            "explanation": "Both directional terms contain the same exchange rate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "common_exchange_rate_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q = -\\mathring{u}(c_2 - c_1)",
+            "resultExpression": "q = -\\mathring{u}\\Delta c",
+            "operation": "substitute \\Delta c = c_2 - c_1",
+            "explanation": "This gives the displayed relation in terms of the concentration difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "concentration_difference_definition_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No numbered source equation in the supplied context is cited for this first exchange balance; the common exchange rate \\mathring{u} and the sign convention for q are implicit in the surrounding exchange argument."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "flux_difference_form_5_013",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem flux_difference_form_5_013 (c1 c2 u q : ℝ) (hq : q = c1 * u - c2 * u) :\n    q = -u * (c2 - c1) := by\n  rw [hq]\n  ring",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c1",
+          "c2",
+          "u",
+          "q",
+          "hq"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "flux_difference_form_5_013",
+            "description": "Turbulent flux as concentration-difference form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine algebraic proof from the stated hypotheses (hq and nonzero dx)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq013"
+    },
+    {
+      "title": "Turbulent flux as concentration-gradient form",
+      "summary": "Multiplying and dividing the pre-existing eddy-concentration flux q = -\\mathring{u}\\,\\Delta c by the nonzero cell-center spacing Δx and regrouping factors yields q = -(\\mathring{u}\\,\\Delta x)(\\Delta c/\\Delta x).",
+      "category": "algebraic_identity",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "starting_flux_relation_eq014",
+          "statement": "q = -\\mathring{u}\\,\\Delta c",
+          "explanation": "This is the immediately preceding algebraic flux expression implied by the instruction to multiply and divide it by Δx; the supplied surrounding text begins after that expression.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "cell_center_distance_nonzero_eq014",
+          "statement": "\\Delta x \\neq 0",
+          "explanation": "A nonzero distance between distinct cell centers is needed to divide by Δx.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "concentration_difference_definition_eq014",
+          "statement": "\\Delta c = c_{2}-c_{1}",
+          "explanation": "Defines the finite concentration difference used in the flux expression.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying and dividing the pre-existing eddy-concentration flux q = -\\mathring{u}\\,\\Delta c by the nonzero cell-center spacing Δx and regrouping factors yields q = -(\\mathring{u}\\,\\Delta x)(\\Delta c/\\Delta x).",
+        "steps": [
+          {
+            "previousExpression": "q = -\\mathring{u}\\,\\Delta c",
+            "resultExpression": "q = -\\mathring{u}\\,\\Delta c\\,\\frac{\\Delta x}{\\Delta x}",
+            "operation": "Multiply numerator and denominator by Δx",
+            "explanation": "The textbook explicitly states that the expression is multiplied and divided by the distance Δx between cell centers.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "starting_flux_relation_eq014",
+              "cell_center_distance_nonzero_eq014"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "q = -\\mathring{u}\\,\\Delta c\\,\\frac{\\Delta x}{\\Delta x}",
+            "resultExpression": "q = -\\left(\\mathring{u}\\,\\Delta x\\right)\\frac{\\Delta c}{\\Delta x}",
+            "operation": "Regroup factors and place Δc over Δx",
+            "explanation": "Associative regrouping gives the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "concentration_difference_definition_eq014"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact unnumbered expression immediately preceding the target is not included verbatim in the supplied surrounding text; q = -\\mathring{u}\\,\\Delta c is inferred from the stated operation and the resulting target."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "flux_gradient_form_5_014",
+        "imports": [],
+        "definitionsCode": "",
+        "declarationCode": "theorem flux_gradient_form_5_014 (q u Δc dx : ℝ) (hdx : dx ≠ 0)\n    (hq : q = -u * Δc) : q = -(u * dx) * (Δc / dx) := by\n  rw [hq]\n  field_simp [hdx]",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "q",
+          "u",
+          "Δc",
+          "dx",
+          "hdx",
+          "hq"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "flux_gradient_form_5_014",
+            "description": "Turbulent flux as concentration-gradient form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Genuine algebraic proof from the stated hypotheses (hq and nonzero dx)."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch05-eq014"
     }
   ]
 }
