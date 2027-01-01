@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.2 (chapter 15)
 Target equation: (15.6)
-Source equations used: (15.6)
+Source equations used: (15.6), (7.20a), (12.15)
 Formalization provenance: curated_fixture
 Theorem: reduced_gravity_u_15_6
 Imports: Mathlib

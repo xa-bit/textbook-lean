@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.2 (chapter 15)
 Target equation: (15.16)
-Source equations used: (15.16)
+Source equations used: (15.16), (15.15), (15.12), (15.14)
 Formalization provenance: curated_fixture
 Theorem: front_displacement_deformation_radius_15_16
 Imports: Mathlib

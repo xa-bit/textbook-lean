@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.2 (chapter 15)
 Target equation: (15.9)
-Source equations used: (15.9)
+Source equations used: (15.9), (12.21), (15.7), (15.8)
 Formalization provenance: curated_fixture
 Theorem: potential_vorticity_definition_15_9
 Imports: Mathlib

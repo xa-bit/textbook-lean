@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.3 (chapter 15)
 Target equation: (15.21)
-Source equations used: (15.21)
+Source equations used: (15.21), (15.18), (15.13), (15.12), (15.16), (15.14)
 Formalization provenance: curated_fixture
 Theorem: kinetic_energy_production_definition_15_21
 Imports: Mathlib

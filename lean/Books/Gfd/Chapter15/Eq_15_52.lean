@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.52)
-Source equations used: (15.52)
+Source equations used: (15.52), (15.51)
 Formalization provenance: curated_fixture
 Theorem: absolute_gradient_stationarity_definition_15_52
 Imports: Mathlib

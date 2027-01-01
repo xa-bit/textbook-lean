@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.55)
-Source equations used: (15.55)
+Source equations used: (15.55), (15.54)
 Formalization provenance: curated_fixture
 Theorem: moving_mesh_update_expression_15_55
 Imports: Mathlib

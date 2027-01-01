@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.4 (chapter 15)
 Target equation: (15.45)
-Source equations used: (15.44), (15.11), (15.45)
+Source equations used: (15.44), (15.11), (15.45), (15.30a), (15.14)
 Formalization provenance: curated_fixture
 Theorem: postevent_velocity_from_depth_15_45
 Imports: Mathlib

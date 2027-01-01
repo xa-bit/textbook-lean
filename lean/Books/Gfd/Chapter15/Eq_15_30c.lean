@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.4 (chapter 15)
 Target equation: (15.30c)
-Source equations used: (15.30c)
+Source equations used: (15.30c), (15.8)
 Formalization provenance: curated_fixture
 Theorem: continuity_reused_15_30c
 Imports: Mathlib

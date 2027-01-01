@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.65)
-Source equations used: (15.65)
+Source equations used: (15.65), (15.61)
 Formalization provenance: curated_fixture
 Theorem: integral_conservation_definition_15_65
 Imports: Mathlib

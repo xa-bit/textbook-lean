@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.51)
-Source equations used: (15.51)
+Source equations used: (15.51), (15.49), (15.50)
 Formalization provenance: curated_fixture
 Theorem: coordinate_gradient_uniformity_definition_15_51
 Imports: Mathlib

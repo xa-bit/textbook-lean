@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.4 (chapter 15)
 Target equation: (15.48)
-Source equations used: (15.48)
+Source equations used: (15.48), (15.47), (15.41)
 Formalization provenance: curated_fixture
 Theorem: ekman_displacement_15_48
 Imports: Mathlib

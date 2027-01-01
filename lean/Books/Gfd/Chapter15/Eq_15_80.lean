@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.7 (chapter 15)
 Target equation: (15.80)
-Source equations used: (15.78), (15.79), (15.80)
+Source equations used: (15.78), (15.79), (15.80), (15.73)
 Formalization provenance: curated_fixture
 Theorem: a78_equals_tvd_expression_15_80
 Imports: Mathlib

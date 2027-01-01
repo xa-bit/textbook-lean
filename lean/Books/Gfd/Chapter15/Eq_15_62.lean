@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.62)
-Source equations used: (15.62)
+Source equations used: (15.62), (15.50), (12.1), (12.2)
 Formalization provenance: curated_fixture
 Theorem: moving_coordinate_inverse_derivatives_15_62
 Imports: Mathlib

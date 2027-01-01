@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.7 (chapter 15)
 Target equation: (15.73)
-Source equations used: (15.73)
+Source equations used: (15.73), (15.70), (15.71), (15.72)
 Formalization provenance: curated_fixture
 Theorem: coefficient_constraints_definition_15_73
 Imports: Mathlib

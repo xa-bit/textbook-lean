@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.7 (chapter 15)
 Target equation: (15.78)
-Source equations used: (15.78)
+Source equations used: (15.78), (15.76), (15.77)
 Formalization provenance: curated_fixture
 Theorem: limited_interface_coefficient_definition_15_78
 Imports: Mathlib

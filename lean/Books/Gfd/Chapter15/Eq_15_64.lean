@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.64)
-Source equations used: (15.64)
+Source equations used: (15.64), (15.63)
 Formalization provenance: curated_fixture
 Theorem: moving_coordinate_conservation_definition_15_64
 Imports: Mathlib

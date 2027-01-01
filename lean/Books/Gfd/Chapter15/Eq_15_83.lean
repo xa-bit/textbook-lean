@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.7 (chapter 15)
 Target equation: (15.83)
-Source equations used: (15.80), (15.83)
+Source equations used: (15.80), (15.83), (15.81), (15.82)
 Formalization provenance: curated_fixture
 Theorem: uniform_limiter_bounds_sufficient_15_83
 Imports: Mathlib

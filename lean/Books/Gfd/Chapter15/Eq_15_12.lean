@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.2 (chapter 15)
 Target equation: (15.12)
-Source equations used: (15.10), (15.11), (15.12)
+Source equations used: (15.10), (15.11), (15.12), (15.14)
 Formalization provenance: curated_fixture
 Theorem: depth_profile_satisfies_adjustment_ode_12
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.4 (chapter 15)
 Target equation: (15.30b)
-Source equations used: (15.30b)
+Source equations used: (15.30b), (15.7)
 Formalization provenance: curated_fixture
 Theorem: forced_alongshore_momentum_definition_15_30b
 Imports: Mathlib

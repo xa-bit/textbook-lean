@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.2 (chapter 15)
 Target equation: (15.8)
-Source equations used: (15.8)
+Source equations used: (15.8), (7.20c)
 Formalization provenance: curated_fixture
 Theorem: continuity_balance_definition_15_8
 Imports: Mathlib

@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.4 (chapter 15)
 Target equation: (15.40)
-Source equations used: (15.40)
+Source equations used: (15.40), (15.39)
 Formalization provenance: curated_fixture
 Theorem: impulse_endpoint_definition_15_40
 Imports: Mathlib

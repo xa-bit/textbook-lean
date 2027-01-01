@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.4 (chapter 15)
 Target equation: (15.36)
-Source equations used: (15.36)
+Source equations used: (15.36), (15.33), (15.34), (15.37)
 Formalization provenance: curated_fixture
 Theorem: forced_interface_displacement_definition_15_36
 Imports: Mathlib

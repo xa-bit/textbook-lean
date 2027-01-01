@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.3 (chapter 15)
 Target equation: (15.28)
-Source equations used: (15.28)
+Source equations used: (15.28), (15.22), (15.23), (15.25)
 Formalization provenance: curated_fixture
 Theorem: stationarity_delta_v_definition_15_28
 Imports: Mathlib

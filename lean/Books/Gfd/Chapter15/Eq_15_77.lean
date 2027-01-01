@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.7 (chapter 15)
 Target equation: (15.77)
-Source equations used: (15.77)
+Source equations used: (15.77), (15.76), (15.78)
 Formalization provenance: curated_fixture
 Theorem: one_sided_upwind_update_definition_15_77
 Imports: Mathlib

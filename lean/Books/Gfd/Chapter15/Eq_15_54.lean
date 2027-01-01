@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.54)
-Source equations used: (15.54)
+Source equations used: (15.54), (15.53), (15.50)
 Formalization provenance: curated_fixture
 Theorem: discrete_equidistribution_balance_definition_15_54
 Imports: Mathlib

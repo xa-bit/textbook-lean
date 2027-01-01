@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.1 (chapter 15)
 Target equation: (15.4)
-Source equations used: (15.1), (15.2), (15.4)
+Source equations used: (15.1), (15.2), (15.4), (7.3)
 Formalization provenance: curated_fixture
 Theorem: thermal_wind_y_15_4
 Imports: Mathlib

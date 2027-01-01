@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.6 (chapter 15)
 Target equation: (15.66)
-Source equations used: (15.66)
+Source equations used: (15.66), (15.65)
 Formalization provenance: curated_fixture
 Theorem: moving_boundary_integral_balance_definition_15_66
 Imports: Mathlib

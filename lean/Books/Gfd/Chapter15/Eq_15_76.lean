@@ -7,7 +7,7 @@ Book: book_gfd_ce60786f
 Source: /Users/xsc/d/try/book/Introduction to Geophysical Fluid Dynamics/Introduction to Geophysical Fluid Dynamics.md
 Section: 15.7 (chapter 15)
 Target equation: (15.76)
-Source equations used: (15.76)
+Source equations used: (15.76), (15.74), (15.75), (6.22)
 Formalization provenance: curated_fixture
 Theorem: expanded_two_sided_update_15_76
 Imports: Mathlib
