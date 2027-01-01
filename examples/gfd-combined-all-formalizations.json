@@ -67506,6 +67506,1846 @@
         "fidelityGaps": []
       },
       "equationNumber": "6.25"
+    },
+    {
+      "title": "Von Neumann Fourier mode for the leapfrog scheme",
+      "summary": "Rewriting the (5.31) Fourier mode using the complex-frequency representation of rho and relabeling vertical to horizontal grid notation yields (6.26).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "6.26",
+        "5.31a",
+        "5.31b",
+        "5.31c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_frequency_6_26",
+          "statement": "The modal frequency tilde_omega may be complex, with tilde_omega = omega_r + i omega_i.",
+          "explanation": "A complex frequency is needed to encode both modal growth/decay and oscillation in exp(-i tilde_omega n Delta t).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.26",
+          "equations": [
+            "5.31a",
+            "5.31b",
+            "5.31c"
+          ]
+        },
+        {
+          "key": "horizontal_grid_relabel_6_26",
+          "statement": "The one-dimensional grid index and spacing in (5.31) are relabeled as k -> i, k_z -> k_x, and Delta z -> Delta x for the horizontal finite-difference grid.",
+          "explanation": "Equation (5.31) uses a vertical index and spacing, whereas the present horizontal advection analysis uses i and Delta x; this is only a change of notation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.26",
+          "equations": [
+            "5.31a",
+            "5.31b",
+            "5.31c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rewriting the (5.31) Fourier mode using the complex-frequency representation of rho and relabeling vertical to horizontal grid notation yields (6.26).",
+        "steps": [
+          {
+            "previousExpression": "\\varrho=|\\varrho|e^{\\mathrm{i}\\arg(\\varrho)},\\quad \\omega_i=\\frac{1}{\\Delta t}\\ln|\\varrho|,\\quad \\omega_r=-\\frac{1}{\\Delta t}\\arg(\\varrho)",
+            "resultExpression": "\\varrho=e^{\\omega_i\\Delta t}e^{-\\mathrm{i}\\omega_r\\Delta t}=e^{-\\mathrm{i}(\\omega_r+\\mathrm{i}\\omega_i)\\Delta t}",
+            "operation": "Substitute the definitions of omega_i and omega_r into the polar form of rho and combine the exponents.",
+            "explanation": "This converts the growth factor rho from (5.31b-c) into exponential complex-frequency form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31b",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_k^n=A\\varrho^n e^{\\mathrm{i}(k_z\\Delta z)k}",
+            "resultExpression": "\\tilde{c}_k^n=A e^{\\mathrm{i}(k_z\\Delta z)k}e^{-\\mathrm{i}(\\omega_r+\\mathrm{i}\\omega_i)n\\Delta t}",
+            "operation": "Raise the converted growth factor to the n-th power and substitute into (5.31a).",
+            "explanation": "The discrete time dependence rho^n becomes exponential in n Delta t.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31b",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A e^{\\mathrm{i}(k_z\\Delta z)k}e^{-\\mathrm{i}(\\omega_r+\\mathrm{i}\\omega_i)n\\Delta t}",
+            "resultExpression": "A e^{\\mathrm{i}(k_z\\Delta z)k-\\mathrm{i}\\tilde{\\omega}n\\Delta t)}",
+            "operation": "Identify tilde_omega = omega_r + i omega_i and combine the imaginary exponents.",
+            "explanation": "Allows growth/decay and phase propagation to be represented by one complex frequency.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_frequency_6_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31b",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A e^{\\mathrm{i}(k_z\\Delta z k-\\tilde{\\omega}n\\Delta t)}",
+            "resultExpression": "A e^{\\mathrm{i}(k_x i\\Delta x-\\tilde{\\omega}n\\Delta t)}",
+            "operation": "Relabel k -> i, k_z -> k_x, and Delta z -> Delta x.",
+            "explanation": "Matches the horizontal grid indexing used in the difference equation (6.21).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_grid_relabel_6_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.31a",
+              "5.31b",
+              "5.31c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "von_neumann_mode_6_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq26 (c : ℕ → ℤ → ℂ) (A kx dx : ℝ) (ω : ℂ) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ, c n i =\n    (A : ℂ) * Complex.exp (Complex.I * (((kx * (i : ℝ) * dx : ℝ) : ℂ) - ω * ((n : ℝ) * dt : ℂ)))",
+        "declarationCode": "theorem von_neumann_mode_6_26 (c : ℕ → ℤ → ℂ) (A kx dx : ℝ) (ω : ℂ) (dt : ℝ) :\n    gfd06_eq26 c A kx dx ω dt ↔\n      ∀ n : ℕ, ∀ i : ℤ, c n i =\n        (A : ℂ) * Complex.exp (Complex.I * (((kx * (i : ℝ) * dx : ℝ) : ℂ) - ω * ((n : ℝ) * dt : ℂ))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "kx",
+          "dx",
+          "ω",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "von_neumann_mode_6_26",
+            "description": "Von Neumann Fourier mode for the leapfrog scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.26"
+    },
+    {
+      "title": "Dispersion relation with real and imaginary frequency",
+      "summary": "Equation (6.27) for a 4\\Delta x wave with real frequency phase \\pi/2 and complex frequency reduces to \\sin(\\pi/2+i\\tilde{\\omega}_{i}\\Delta t)=C, which equals \\cosh(\\tilde{\\omega}_{i}\\Delta t) by the complex sine identity, giving (6.28).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.28",
+        "6.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "wave_is_four_grid_spacings_6_28",
+          "statement": "The considered wave has wavelength 4\\Delta x, so k_x\\Delta x = \\pi/2 and \\sin(k_x\\Delta x)=1.",
+          "explanation": "This selects the value \\sin(k_x\\Delta x)=1 in the dispersion relation (6.27).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.28",
+          "equations": [
+            "6.27"
+          ]
+        },
+        {
+          "key": "complex_frequency_decomposition_6_28",
+          "statement": "\\tilde{\\omega}=\\tilde{\\omega}_{r}+\\mathrm{i}\\tilde{\\omega}_{i} with real \\tilde{\\omega}_{r} and \\tilde{\\omega}_{i}.",
+          "explanation": "Allows the real and imaginary arguments of the complex sine to be separated.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.28",
+          "equations": [
+            "6.27"
+          ]
+        },
+        {
+          "key": "real_frequency_phase_condition_6_28",
+          "statement": "\\tilde{\\omega}_{r}\\Delta t=\\pi/2.",
+          "explanation": "Fixes the real part of the sine argument at \\pi/2, removing its imaginary component.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.28",
+          "equations": [
+            "6.27"
+          ]
+        },
+        {
+          "key": "C_branch_positive_6_28",
+          "statement": "On the branch for which two real \\tilde{\\omega}_{i} exist, C>1.",
+          "explanation": "\\cosh(\\tilde{\\omega}_{i}\\Delta t) is positive and the text states that two real solutions exist; combined with |C|>1 this requires the positive C branch. The text literally states |C|>1 rather than C>1.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.28",
+          "equations": [
+            "6.27"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.27) for a 4\\Delta x wave with real frequency phase \\pi/2 and complex frequency reduces to \\sin(\\pi/2+i\\tilde{\\omega}_{i}\\Delta t)=C, which equals \\cosh(\\tilde{\\omega}_{i}\\Delta t) by the complex sine identity, giving (6.28).",
+        "steps": [
+          {
+            "previousExpression": "\\sin(\\tilde{\\omega}\\Delta t)=\\mathrm{C}\\sin(k_x\\Delta x)",
+            "resultExpression": "\\sin(\\tilde{\\omega}\\Delta t)=\\mathrm{C}",
+            "operation": "Set k_x=2\\pi/(4\\Delta x), hence k_x\\Delta x=\\pi/2 and \\sin(k_x\\Delta x)=1.",
+            "explanation": "Applies the stated 4\\Delta x-wave condition to the dispersion relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wave_is_four_grid_spacings_6_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{\\omega}=\\tilde{\\omega}_{r}+\\mathrm{i}\\tilde{\\omega}_{i}, \\quad \\tilde{\\omega}_{r}\\Delta t=\\pi/2",
+            "resultExpression": "\\sin(\\tilde{\\omega}_{r}\\Delta t+\\mathrm{i}\\tilde{\\omega}_{i}\\Delta t)=\\sin(\\pi/2+\\mathrm{i}\\tilde{\\omega}_{i}\\Delta t)",
+            "operation": "Substitute the complex frequency decomposition into \\tilde{\\omega}\\Delta t.",
+            "explanation": "Prepares the left side for the complex trigonometric identity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_frequency_decomposition_6_28",
+              "real_frequency_phase_condition_6_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sin(\\pi/2+\\mathrm{i}\\tilde{\\omega}_{i}\\Delta t)",
+            "resultExpression": "\\cosh(\\tilde{\\omega}_{i}\\Delta t)",
+            "operation": "Use \\sin(\\pi/2+\\mathrm{i}b)=\\sin(\\pi/2)\\cosh b+\\mathrm{i}\\cos(\\pi/2)\\sinh b=\\cosh b.",
+            "explanation": "The real-frequency phase condition makes the imaginary sine component vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_frequency_phase_condition_6_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sin(\\tilde{\\omega}\\Delta t)=\\mathrm{C} \\quad\\text{and}\\quad \\sin(\\tilde{\\omega}_{r}\\Delta t+\\mathrm{i}\\tilde{\\omega}_{i}\\Delta t)=\\cosh(\\tilde{\\omega}_{i}\\Delta t)",
+            "resultExpression": "\\sin(\\tilde{\\omega}_{r}\\Delta t+\\mathrm{i}\\tilde{\\omega}_{i}\\Delta t)=\\cosh(\\tilde{\\omega}_{i}\\Delta t)=\\mathrm{C}",
+            "operation": "Combine the reduced dispersion relation with the evaluated complex sine.",
+            "explanation": "Produces the equality displayed as (6.28); C>1 ensures two real \\tilde{\\omega}_{i} of opposite signs.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "C_branch_positive_6_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_dispersion_real_imag_6_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq28 (wr wi dt C : ℝ) : Prop :=\n  Complex.sin ((wr * dt : ℝ) + Complex.I * (wi * dt : ℝ)) =\n      ((Real.cosh (wi * dt) : ℝ) : ℂ) ∧\n    C = Real.cosh (wi * dt)",
+        "declarationCode": "theorem leapfrog_dispersion_real_imag_6_28 (wr wi dt C : ℝ) :\n    gfd06_eq28 wr wi dt C ↔\n      Complex.sin ((wr * dt : ℝ) + Complex.I * (wi * dt : ℝ)) =\n          ((Real.cosh (wi * dt) : ℝ) : ℂ) ∧\n        C = Real.cosh (wi * dt) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wr",
+          "wi",
+          "dt",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_dispersion_real_imag_6_28",
+            "description": "Dispersion relation with real and imaginary frequency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.28"
+    },
+    {
+      "title": "Alternate growth-mode ansatz",
+      "summary": "Substituting the alternate root $\\pi/\\Delta t-\\tilde{\\omega}$ of (6.27) into the plane-wave form (6.26), and using $e^{-\\mathrm{i}n\\pi}=e^{\\mathrm{i}n\\pi}$ for integer time index $n$, yields (6.30).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "6.30",
+        "6.26",
+        "6.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the alternate root $\\pi/\\Delta t-\\tilde{\\omega}$ of (6.27) into the plane-wave form (6.26), and using $e^{-\\mathrm{i}n\\pi}=e^{\\mathrm{i}n\\pi}$ for integer time index $n$, yields (6.30).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde{c}_i^n = A e^{\\mathrm{i}(k_x i\\Delta x-\\tilde{\\omega}n\\Delta t)}",
+            "resultExpression": "\\tilde{c}_i^n = A e^{\\mathrm{i}(k_x i\\Delta x-(\\pi/\\Delta t-\\tilde{\\omega})n\\Delta t)}",
+            "operation": "replace the frequency in the ansatz by the also-admissible root $\\pi/\\Delta t-\\tilde{\\omega}$",
+            "explanation": "Equation (6.27) admits both $\\tilde{\\omega}$ and $\\pi/\\Delta t-\\tilde{\\omega}$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.26",
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A e^{\\mathrm{i}(k_x i\\Delta x-(\\pi/\\Delta t-\\tilde{\\omega})n\\Delta t)}",
+            "resultExpression": "A e^{\\mathrm{i}(k_x i\\Delta x+\\tilde{\\omega}n\\Delta t)}e^{-\\mathrm{i}n\\pi}",
+            "operation": "expand $(\\pi/\\Delta t-\\tilde{\\omega})n\\Delta t=n\\pi-\\tilde{\\omega}n\\Delta t$ and split the exponential phase",
+            "explanation": "The signs reverse because the alternate frequency is subtracted in the original phase.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.26",
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A e^{\\mathrm{i}(k_x i\\Delta x+\\tilde{\\omega}n\\Delta t)}e^{-\\mathrm{i}n\\pi}",
+            "resultExpression": "A e^{\\mathrm{i}(k_x i\\Delta x+\\tilde{\\omega}n\\Delta t)}e^{\\mathrm{i}n\\pi}",
+            "operation": "replace $e^{-\\mathrm{i}n\\pi}$ by $e^{\\mathrm{i}n\\pi}$",
+            "explanation": "For integer time-level index $n$, both equal $(-1)^n$; the text explicitly invokes $e^{\\mathrm{i}n\\pi}=(-1)^n$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.26",
+              "6.27"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "alternate_growth_mode_6_30",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq30 (c : ℕ → ℤ → ℂ) (A kx dx : ℝ) (ω : ℂ) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ, c n i = (A : ℂ) *\n    Complex.exp (Complex.I * (((kx * (i : ℝ) * dx : ℝ) : ℂ) + ω * ((n : ℝ) * dt : ℂ))) *\n    Complex.exp (Complex.I * (((n : ℝ) * Real.pi : ℝ) : ℂ))",
+        "declarationCode": "theorem alternate_growth_mode_6_30 (c : ℕ → ℤ → ℂ) (A kx dx : ℝ) (ω : ℂ) (dt : ℝ) :\n    gfd06_eq30 c A kx dx ω dt ↔\n      ∀ n : ℕ, ∀ i : ℤ, c n i = (A : ℂ) *\n        Complex.exp (Complex.I * (((kx * (i : ℝ) * dx : ℝ) : ℂ) + ω * ((n : ℝ) * dt : ℂ))) *\n        Complex.exp (Complex.I * (((n : ℝ) * Real.pi : ℝ) : ℂ)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "A",
+          "kx",
+          "dx",
+          "ω",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "alternate_growth_mode_6_30",
+            "description": "Alternate growth-mode ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.30"
+    },
+    {
+      "title": "Conservative finite-volume update with time-averaged fluxes",
+      "summary": "Equation (6.31) follows by integrating the cell conservation balance (6.12) over one time step and writing the face-flux integrals as $\\Delta t$ times their time-averaged fluxes; the donor-cell approximation to those fluxes follows separately.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.31",
+        "6.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "single_time_step_interval_6_31",
+          "statement": "The update advances by one time step from $t^n$ to $t^{n+1}$, with interval length $\\Delta t$.",
+          "explanation": "This sets the integration limits and the time-step factor multiplying the face-flux difference.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.31",
+          "equations": [
+            "6.12"
+          ]
+        },
+        {
+          "key": "time_averaged_face_flux_6_31",
+          "statement": "$\\hat q_{i\\pm1/2} = \\frac{1}{\\Delta t}\\int_{t^n}^{t^{n+1}} q_{i\\pm1/2}\\,dt$ is the face flux averaged over the time step.",
+          "explanation": "This converts the time integral of the face-flux difference into $\\Delta t$ times the difference of the averaged fluxes.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.31",
+          "equations": [
+            "6.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.31) follows by integrating the cell conservation balance (6.12) over one time step and writing the face-flux integrals as $\\Delta t$ times their time-averaged fluxes; the donor-cell approximation to those fluxes follows separately.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {d \\bar {c} _ {i}}{d t} + \\frac {q _ {i + 1 / 2} - q _ {i - 1 / 2}}{\\Delta x} = 0",
+            "resultExpression": "\\bar {c} _ {i} ^ {n + 1} - \\bar {c} _ {i} ^ {n} + \\frac {1}{\\Delta x}\\int_ {t ^ {n}} ^ {t ^ {n + 1}} \\left(q _ {i + 1 / 2} - q _ {i - 1 / 2}\\right) d t = 0",
+            "operation": "Integrate the semi-discrete cell balance (6.12) over $t^n$ to $t^{n+1}$",
+            "explanation": "The integral of $d\\bar c_i/dt$ gives the difference of the cell averages at the two time levels.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "single_time_step_interval_6_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {1}{\\Delta x}\\int_ {t ^ {n}} ^ {t ^ {n + 1}} \\left(q _ {i + 1 / 2} - q _ {i - 1 / 2}\\right) d t",
+            "resultExpression": "\\frac {\\Delta t}{\\Delta x}\\left(\\hat {q} _ {i + 1 / 2} - \\hat {q} _ {i - 1 / 2}\\right)",
+            "operation": "Rewrite each face-flux integral using its time average",
+            "explanation": "By definition each integral equals $\\Delta t$ times the corresponding $\\hat q$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_averaged_face_flux_6_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar {c} _ {i} ^ {n + 1} - \\bar {c} _ {i} ^ {n} + \\frac {\\Delta t}{\\Delta x}\\left(\\hat {q} _ {i + 1 / 2} - \\hat {q} _ {i - 1 / 2}\\right) = 0",
+            "resultExpression": "\\bar {c} _ {i} ^ {n + 1} = \\bar {c} _ {i} ^ {n} - \\frac {\\Delta t}{\\Delta x}\\left(\\hat {q} _ {i + 1 / 2} - \\hat {q} _ {i - 1 / 2}\\right)",
+            "operation": "Rearrange to solve for $\\bar c_i^{n+1}$",
+            "explanation": "This is exactly equation (6.31).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "conservative_flux_update_6_31",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq31 (c qhat : ℕ → ℤ → ℝ) (dt dx : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ,\n    c (n + 1) i = c n i - (dt / dx) * (qhat n (i + 1) - qhat n i)",
+        "declarationCode": "theorem conservative_flux_update_6_31 (c qhat : ℕ → ℤ → ℝ) (dt dx : ℝ) :\n    gfd06_eq31 c qhat dt dx ↔\n      ∀ n : ℕ, ∀ i : ℤ,\n        c (n + 1) i = c n i - (dt / dx) * (qhat n (i + 1) - qhat n i) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qhat",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "conservative_flux_update_6_31",
+            "description": "Conservative finite-volume update with time-averaged fluxes"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.31"
+    },
+    {
+      "title": "Squared upwind solution after one step",
+      "summary": "Equation 6.34 follows by rearranging 6.33 into a two-term expression, squaring each grid-point value, expanding the square, and summing over i.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.34",
+        "6.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 6.34 follows by rearranging 6.33 into a two-term expression, squaring each grid-point value, expanding the square, and summing over i.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n} - \\mathsf {C} \\left(\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "resultExpression": "\\tilde {c} _ {i} ^ {n + 1} = (1 - \\mathsf {C}) \\tilde {c} _ {i} ^ {n} + \\mathsf {C} \\tilde {c} _ {i - 1} ^ {n}",
+            "operation": "collect the two coefficients of \\tilde c_i^n",
+            "explanation": "Puts the update from 6.33 into the two-term form to be squared.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left[(1 - \\mathsf {C}) \\tilde {c} _ {i} ^ {n} + \\mathsf {C} \\tilde {c} _ {i - 1} ^ {n}\\right]^2",
+            "resultExpression": "(1 - \\mathsf {C}) ^ {2} (\\tilde {c} _ {i} ^ {n}) ^ {2} + 2 \\mathsf {C} (1 - \\mathsf {C}) \\tilde {c} _ {i} ^ {n} \\tilde {c} _ {i - 1} ^ {n} + \\mathsf {C} ^ {2} (\\tilde {c} _ {i - 1} ^ {n}) ^ {2}",
+            "operation": "expand the square of the two-term sum",
+            "explanation": "Produces the three pointwise terms whose sums appear in 6.34.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_ {i} \\left[\\tilde {c} _ {i} ^ {n + 1}\\right]^2 = \\sum_ {i} \\left[(1 - \\mathsf {C}) ^ {2} (\\tilde {c} _ {i} ^ {n}) ^ {2} + 2 \\mathsf {C} (1 - \\mathsf {C}) \\tilde {c} _ {i} ^ {n} \\tilde {c} _ {i - 1} ^ {n} + \\mathsf {C} ^ {2} (\\tilde {c} _ {i - 1} ^ {n}) ^ {2}\\right]",
+            "resultExpression": "\\sum_ {i} (\\tilde {c} _ {i} ^ {n + 1}) ^ {2} = \\sum_ {i} (1 - \\mathsf {C}) ^ {2} (\\tilde {c} _ {i} ^ {n}) ^ {2} + \\sum_ {i} 2 \\mathsf {C} (1 - \\mathsf {C}) \\tilde {c} _ {i} ^ {n} \\tilde {c} _ {i - 1} ^ {n} + \\sum_ {i} \\mathsf {C} ^ {2} (\\tilde {c} _ {i - 1} ^ {n}) ^ {2}",
+            "operation": "sum pointwise squares over i and distribute the finite sum over the three terms",
+            "explanation": "This is precisely equation 6.34; no index shift or boundary condition is used at this stage.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "upwind_energy_step_6_34",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq34 (N : ℕ) (c : ℕ → ℤ → ℝ) (C : ℝ) : Prop :=\n  ∀ n : ℕ,\n    Finset.sum (Finset.range N) (fun i : ℕ => (c (n + 1) (i : ℤ)) ^ 2) =\n      Finset.sum (Finset.range N) (fun i : ℕ => (1 - C) ^ 2 * (c n (i : ℤ)) ^ 2) +\n      Finset.sum (Finset.range N)\n        (fun i : ℕ => 2 * C * (1 - C) * c n (i : ℤ) * c n ((i : ℤ) - 1)) +\n      Finset.sum (Finset.range N) (fun i : ℕ => C ^ 2 * (c n ((i : ℤ) - 1)) ^ 2)",
+        "declarationCode": "theorem upwind_energy_step_6_34 (N : ℕ) (c : ℕ → ℤ → ℝ) (C : ℝ) :\n    gfd06_eq34 N c C ↔\n      ∀ n : ℕ,\n        Finset.sum (Finset.range N) (fun i : ℕ => (c (n + 1) (i : ℤ)) ^ 2) =\n          Finset.sum (Finset.range N) (fun i : ℕ => (1 - C) ^ 2 * (c n (i : ℤ)) ^ 2) +\n          Finset.sum (Finset.range N)\n            (fun i : ℕ => 2 * C * (1 - C) * c n (i : ℤ) * c n ((i : ℤ) - 1)) +\n          Finset.sum (Finset.range N) (fun i : ℕ => C ^ 2 * (c n ((i : ℤ) - 1)) ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_energy_step_6_34",
+            "description": "Squared upwind solution after one step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Finset.range N; cyclic boundary conditions are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.34"
+    },
+    {
+      "title": "Shifted squared upwind solution",
+      "summary": "Starting from (6.34), shift i to i+1 in the last cyclic sum to replace sum_i (tilde c_{i-1}^n)^2 by sum_i (tilde c_i^n)^2, then combine its coefficient C^2 with the first-sum coefficient (1-C)^2 to obtain (6.35).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.35",
+        "6.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "cyclic_boundary_conditions_6_35",
+          "statement": "The index i runs cyclically, so sum_i f(i-1) = sum_i f(i) and the index shift is a bijection of the summation range.",
+          "explanation": "This permits the last sum in (6.34), involving (tilde c_{i-1}^n)^2, to be rewritten as the sum involving (tilde c_i^n)^2 before combining it with the first sum.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.35",
+          "equations": [
+            "6.34"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from (6.34), shift i to i+1 in the last cyclic sum to replace sum_i (tilde c_{i-1}^n)^2 by sum_i (tilde c_i^n)^2, then combine its coefficient C^2 with the first-sum coefficient (1-C)^2 to obtain (6.35).",
+        "steps": [
+          {
+            "previousExpression": "sum_i (tilde c_i^{n+1})^2 = sum_i (1-C)^2 (tilde c_i^n)^2 + sum_i 2 C(1-C) tilde c_i^n tilde c_{i-1}^n + sum_i C^2 (tilde c_{i-1}^n)^2",
+            "resultExpression": "sum_i (tilde c_i^{n+1})^2 = sum_i (1-C)^2 (tilde c_i^n)^2 + sum_i 2 C(1-C) tilde c_i^n tilde c_{i-1}^n + sum_i C^2 (tilde c_i^n)^2",
+            "operation": "Relabel the summation index in the last sum by a cyclic shift.",
+            "explanation": "Under cyclic boundary conditions the shifted index runs over the same cyclic set, so the last sum can be written in terms of (tilde c_i^n)^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cyclic_boundary_conditions_6_35"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "sum_i (1-C)^2 (tilde c_i^n)^2 + sum_i C^2 (tilde c_i^n)^2 + sum_i 2 C(1-C) tilde c_i^n tilde c_{i-1}^n",
+            "resultExpression": "sum_i [(1-C)^2 + C^2] (tilde c_i^n)^2 + sum_i 2 C(1-C) tilde c_i^n tilde c_{i-1}^n",
+            "operation": "Combine the first and shifted last sums using linearity of summation.",
+            "explanation": "Both sums now have the common summand (tilde c_i^n)^2, so their coefficients add.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cyclic_boundary_conditions_6_35"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "upwind_energy_shifted_6_35",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq35 (N : ℕ) (c : ℕ → ℤ → ℝ) (C : ℝ) : Prop :=\n  ∀ n : ℕ,\n    Finset.sum (Finset.range N) (fun i : ℕ => (c (n + 1) (i : ℤ)) ^ 2) =\n      Finset.sum (Finset.range N) (fun i : ℕ => ((1 - C) ^ 2 + C ^ 2) * (c n (i : ℤ)) ^ 2) +\n      Finset.sum (Finset.range N)\n        (fun i : ℕ => 2 * C * (1 - C) * c n (i : ℤ) * c n ((i : ℤ) - 1))",
+        "declarationCode": "theorem upwind_energy_shifted_6_35 (N : ℕ) (c : ℕ → ℤ → ℝ) (C : ℝ) :\n    gfd06_eq35 N c C ↔\n      ∀ n : ℕ,\n        Finset.sum (Finset.range N) (fun i : ℕ => (c (n + 1) (i : ℤ)) ^ 2) =\n          Finset.sum (Finset.range N) (fun i : ℕ => ((1 - C) ^ 2 + C ^ 2) * (c n (i : ℤ)) ^ 2) +\n          Finset.sum (Finset.range N)\n            (fun i : ℕ => 2 * C * (1 - C) * c n (i : ℤ) * c n ((i : ℤ) - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_energy_shifted_6_35",
+            "description": "Shifted squared upwind solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Finset.range N; cyclic boundary conditions are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.35"
+    },
+    {
+      "title": "Neighbor-difference identity",
+      "summary": "Expand each squared difference, use cyclic invariance of the sum to combine the two squared sums, and then use nonnegativity of real squares.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "cyclic_sum_invariance_6_36",
+          "statement": "The index i runs over a cyclic grid, so sum_i f(c_{i-1}) = sum_i f(c_i) for every field on the grid.",
+          "explanation": "This relabeling identifies sum_i (tilde c_{i-1}^n)^2 with sum_i (tilde c_i^n)^2 after expanding the square.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.36",
+          "equations": []
+        },
+        {
+          "key": "real_grid_values_6_36",
+          "statement": "The values tilde c_i^n are real-valued.",
+          "explanation": "Real-valuedness ensures that each squared difference is nonnegative, giving the left-hand inequality 0 <= sum_i (tilde c_i^n - tilde c_{i-1}^n)^2.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.36",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Expand each squared difference, use cyclic invariance of the sum to combine the two squared sums, and then use nonnegativity of real squares.",
+        "steps": [
+          {
+            "previousExpression": "\\sum_i (\\tilde c_i^n-\\tilde c_{i-1}^n)^2",
+            "resultExpression": "\\sum_i (\\tilde c_i^n)^2 - 2\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n + \\sum_i (\\tilde c_{i-1}^n)^2",
+            "operation": "expand each squared difference and distribute the finite sum",
+            "explanation": "This is the pointwise algebraic expansion of (a-b)^2 summed over i.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_i (\\tilde c_i^n)^2 - 2\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n + \\sum_i (\\tilde c_{i-1}^n)^2",
+            "resultExpression": "2\\sum_i (\\tilde c_i^n)^2 - 2\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n",
+            "operation": "relabel the cyclic sum as \\sum_i (\\tilde c_{i-1}^n)^2 = \\sum_i (\\tilde c_i^n)^2 and combine",
+            "explanation": "The cyclic condition makes the shifted squared sum equal to the unshifted squared sum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cyclic_sum_invariance_6_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 \\leq \\sum_i (\\tilde c_i^n-\\tilde c_{i-1}^n)^2",
+            "resultExpression": "0 \\leq \\sum_i (\\tilde c_i^n-\\tilde c_{i-1}^n)^2 = 2\\sum_i (\\tilde c_i^n)^2 - 2\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n",
+            "operation": "apply nonnegativity of each real square and insert the expanded cyclic expression",
+            "explanation": "Each squared real difference is nonnegative, while the equality is the expanded and cyclically relabeled form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_grid_values_6_36",
+              "cyclic_sum_invariance_6_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "neighbor_difference_identity_6_36",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq36 (N : ℕ) (c : ℕ → ℤ → ℝ) : Prop :=\n  ∀ n : ℕ,\n    0 ≤ Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ) - c n ((i : ℤ) - 1)) ^ 2) ∧\n    Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ) - c n ((i : ℤ) - 1)) ^ 2) =\n      2 * Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ)) ^ 2) -\n        2 * Finset.sum (Finset.range N) (fun i : ℕ => c n (i : ℤ) * c n ((i : ℤ) - 1))",
+        "declarationCode": "theorem neighbor_difference_identity_6_36 (N : ℕ) (c : ℕ → ℤ → ℝ) :\n    gfd06_eq36 N c ↔\n      ∀ n : ℕ,\n        0 ≤ Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ) - c n ((i : ℤ) - 1)) ^ 2) ∧\n        Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ) - c n ((i : ℤ) - 1)) ^ 2) =\n          2 * Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ)) ^ 2) -\n            2 * Finset.sum (Finset.range N) (fun i : ℕ => c n (i : ℤ) * c n ((i : ℤ) - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "neighbor_difference_identity_6_36",
+            "description": "Neighbor-difference identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Finset.range N; cyclic boundary conditions are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.36"
+    },
+    {
+      "title": "Upwind energy stability inequality",
+      "summary": "Squaring and summing Eq. 6.33 gives Eq. 6.34, Eq. 6.35 combines its diagonal terms, and Eq. 6.36 bounds the adjacent-product sum; multiplying that bound by the nonnegative coefficient 2C(1-C) and combining coefficients yields Eq. 6.37.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.37",
+        "6.33",
+        "6.34",
+        "6.35",
+        "6.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "courant_between_zero_and_one_6_37",
+          "statement": "0 \\le \\mathsf{C} \\le 1",
+          "explanation": "This makes 2C(1-C) nonnegative, so multiplying the bound from Eq. 6.36 by 2C(1-C) preserves the inequality. The supplied passage states C = 0.5 only for the figure and does not state the general range.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.37",
+          "equations": [
+            "6.33",
+            "6.34",
+            "6.35",
+            "6.36"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Squaring and summing Eq. 6.33 gives Eq. 6.34, Eq. 6.35 combines its diagonal terms, and Eq. 6.36 bounds the adjacent-product sum; multiplying that bound by the nonnegative coefficient 2C(1-C) and combining coefficients yields Eq. 6.37.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n} - \\mathsf {C} (\\tilde {c} _ {i} ^ {n} - \\tilde {c} _ {i - 1} ^ {n})",
+            "resultExpression": "\\sum_i (\\tilde c_i^{n+1})^2 = \\sum_i (1-\\mathsf C)^2(\\tilde c_i^n)^2 + \\sum_i 2\\mathsf C(1-\\mathsf C)\\tilde c_i^n\\tilde c_{i-1}^n + \\sum_i \\mathsf C^2(\\tilde c_{i-1}^n)^2",
+            "operation": "rewrite as a convex step, square, and sum over i",
+            "explanation": "This is the expansion for the upwind update recorded in Eq. 6.34.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33",
+              "6.34",
+              "6.35",
+              "6.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_i (1-\\mathsf C)^2(\\tilde c_i^n)^2 + \\sum_i 2\\mathsf C(1-\\mathsf C)\\tilde c_i^n\\tilde c_{i-1}^n + \\sum_i \\mathsf C^2(\\tilde c_{i-1}^n)^2",
+            "resultExpression": "\\sum_i [ (1-\\mathsf C)^2+\\mathsf C^2 ](\\tilde c_i^n)^2 + \\sum_i 2\\mathsf C(1-\\mathsf C)\\tilde c_i^n\\tilde c_{i-1}^n",
+            "operation": "relabel the index in the last squared sum and collect like terms",
+            "explanation": "This produces Eq. 6.35.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33",
+              "6.34",
+              "6.35",
+              "6.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 \\le \\sum_i (\\tilde c_i^n-\\tilde c_{i-1}^n)^2 = 2\\sum_i(\\tilde c_i^n)^2 - 2\\sum_i\\tilde c_i^n\\tilde c_{i-1}^n",
+            "resultExpression": "\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n \\le \\sum_i (\\tilde c_i^n)^2",
+            "operation": "divide the nonnegative quadratic identity by 2 and rearrange",
+            "explanation": "This is the inequality supplied by Eq. 6.36.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33",
+              "6.34",
+              "6.35",
+              "6.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n \\le \\sum_i (\\tilde c_i^n)^2",
+            "resultExpression": "2\\mathsf C(1-\\mathsf C)\\sum_i \\tilde c_i^n\\tilde c_{i-1}^n \\le 2\\mathsf C(1-\\mathsf C)\\sum_i (\\tilde c_i^n)^2",
+            "operation": "multiply by 2C(1-C), which preserves the inequality when nonnegative",
+            "explanation": "This bounds the cross term appearing in Eq. 6.35.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "courant_between_zero_and_one_6_37"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33",
+              "6.34",
+              "6.35",
+              "6.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_i (\\tilde c_i^{n+1})^2 = [ (1-\\mathsf C)^2+\\mathsf C^2 ]\\sum_i(\\tilde c_i^n)^2 + 2\\mathsf C(1-\\mathsf C)\\sum_i\\tilde c_i^n\\tilde c_{i-1}^n",
+            "resultExpression": "\\sum_i (\\tilde c_i^{n+1})^2 \\le [ (1-\\mathsf C)^2+\\mathsf C^2+2\\mathsf C(1-\\mathsf C) ]\\sum_i(\\tilde c_i^n)^2 = \\sum_i(\\tilde c_i^n)^2",
+            "operation": "substitute the cross-term bound and collect coefficients",
+            "explanation": "The coefficient simplifies as ((1-C)+C)^2=1, giving Eq. 6.37.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "courant_between_zero_and_one_6_37"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33",
+              "6.34",
+              "6.35",
+              "6.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target passage gives C = 0.5 for the displayed upwind run but does not explicitly state the general condition 0 <= C <= 1; that condition is introduced as an implicit discretization assumption.",
+          "The index relabeling underlying Eq. 6.35 is accepted from the textbook equation rather than reconstructed here; any boundary or periodicity convention is not stated in the target passage."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "upwind_stability_6_37",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq37 (N : ℕ) (c : ℕ → ℤ → ℝ) : Prop :=\n  ∀ n : ℕ,\n    Finset.sum (Finset.range N) (fun i : ℕ => (c (n + 1) (i : ℤ)) ^ 2) ≤\n      Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ)) ^ 2)",
+        "declarationCode": "theorem upwind_stability_6_37 (N : ℕ) (c : ℕ → ℤ → ℝ) :\n    gfd06_eq37 N c ↔\n      ∀ n : ℕ,\n        Finset.sum (Finset.range N) (fun i : ℕ => (c (n + 1) (i : ℤ)) ^ 2) ≤\n          Finset.sum (Finset.range N) (fun i : ℕ => (c n (i : ℤ)) ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_stability_6_37",
+            "description": "Upwind energy stability inequality"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Finset.range N; cyclic boundary conditions are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.37"
+    },
+    {
+      "title": "Modified equation of the upwind scheme",
+      "summary": "Rearranging scheme (6.33), replacing C/Delta t by u/Delta x, and substituting the second-order temporal and backward spatial Taylor expansions yields equation (6.38).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "6.38",
+        "6.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "taylor_expansion_about_grid_point_6_38",
+          "statement": "The discrete solution can be Taylor-expanded about the grid point $(i,n)$ in time and space.",
+          "explanation": "This supplies the Taylor expansions of the time increment and the one-cell backward spatial difference.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.38",
+          "equations": [
+            "6.33"
+          ]
+        },
+        {
+          "key": "smooth_solution_for_taylor_6_38",
+          "statement": "The solution is sufficiently smooth for second-order Taylor expansion with the usual remainders.",
+          "explanation": "Needed to write the time difference as c_t + (Delta t/2)c_tt + O(Delta t^2) and the spatial difference as c_x - (Delta x/2)c_xx + O(Delta x^2).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.38",
+          "equations": [
+            "6.33"
+          ]
+        },
+        {
+          "key": "courant_definition_6_38",
+          "statement": "C = u Delta t / Delta x.",
+          "explanation": "Converts the coefficient C/Delta t in scheme (6.33) into u/Delta x in the target modified equation.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.38",
+          "equations": [
+            "6.33"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging scheme (6.33), replacing C/Delta t by u/Delta x, and substituting the second-order temporal and backward spatial Taylor expansions yields equation (6.38).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c_i^{n+1}=\\tilde c_i^n-C(\\tilde c_i^n-\\tilde c_{i-1}^n)",
+            "resultExpression": "\\frac{\\tilde c_i^{n+1}-\\tilde c_i^n}{\\Delta t}+\\frac{C}{\\Delta t}(\\tilde c_i^n-\\tilde c_{i-1}^n)=0",
+            "operation": "Rearrange the discrete equation and divide by Delta t.",
+            "explanation": "Puts scheme (6.33) into finite-difference form about (i,n).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{C}{\\Delta t}(\\tilde c_i^n-\\tilde c_{i-1}^n)",
+            "resultExpression": "u\\frac{\\tilde c_i^n-\\tilde c_{i-1}^n}{\\Delta x}",
+            "operation": "Use C/Delta t = u/Delta x.",
+            "explanation": "Introduces the constant advection speed u appearing in (6.38).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "courant_definition_6_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_i^{n+1}-\\tilde c_i^n}{\\Delta t}",
+            "resultExpression": "\\frac{\\partial\\tilde c}{\\partial t}+\\frac{\\Delta t}{2}\\frac{\\partial^2\\tilde c}{\\partial t^2}+\\mathcal O(\\Delta t^2)",
+            "operation": "Taylor-expand in time around (i,n).",
+            "explanation": "The forward time increment produces the first time derivative, half-step second derivative, and second-order remainder.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "taylor_expansion_about_grid_point_6_38",
+              "smooth_solution_for_taylor_6_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_i^n-\\tilde c_{i-1}^n}{\\Delta x}",
+            "resultExpression": "\\frac{\\partial\\tilde c}{\\partial x}-\\frac{\\Delta x}{2}\\frac{\\partial^2\\tilde c}{\\partial x^2}+\\mathcal O(\\Delta x^2)",
+            "operation": "Taylor-expand the backward spatial difference around (i,n).",
+            "explanation": "A one-sided backward difference gives the first spatial derivative minus half the cell width times the second derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "taylor_expansion_about_grid_point_6_38",
+              "smooth_solution_for_taylor_6_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\tilde c}{\\partial t}+\\frac{\\Delta t}{2}\\frac{\\partial^2\\tilde c}{\\partial t^2}+\\mathcal O(\\Delta t^2)+u\\left(\\frac{\\partial\\tilde c}{\\partial x}-\\frac{\\Delta x}{2}\\frac{\\partial^2\\tilde c}{\\partial x^2}+\\mathcal O(\\Delta x^2)\\right)=0",
+            "resultExpression": "\\frac{\\partial\\tilde c}{\\partial t}+\\frac{\\Delta t}{2}\\frac{\\partial^2\\tilde c}{\\partial t^2}+\\mathcal O(\\Delta t^2)+u\\left(\\frac{\\partial\\tilde c}{\\partial x}-\\frac{\\Delta x}{2}\\frac{\\partial^2\\tilde c}{\\partial x^2}+\\mathcal O(\\Delta x^2)\\right)=0",
+            "operation": "Substitute the two Taylor expansions into the rearranged scheme.",
+            "explanation": "This is exactly the modified equation (6.38).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "taylor_expansion_about_grid_point_6_38",
+              "smooth_solution_for_taylor_6_38",
+              "courant_definition_6_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Only the leading derivative terms are encoded; the O(Δt²) and O(Δx²) remainders are omitted."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "upwind_modified_equation_6_38",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq38 (ct ctt cx cxx u dt dx : ℝ) : Prop :=\n  ct + dt / 2 * ctt + u * (cx - dx / 2 * cxx) = 0",
+        "declarationCode": "theorem upwind_modified_equation_6_38 (ct ctt cx cxx u dt dx : ℝ) :\n    gfd06_eq38 ct ctt cx cxx u dt dx ↔\n      ct + dt / 2 * ctt + u * (cx - dx / 2 * cxx) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "ctt",
+          "cx",
+          "cxx",
+          "u",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_modified_equation_6_38",
+            "description": "Modified equation of the upwind scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.38"
+    },
+    {
+      "title": "Reduced modified equation of the upwind scheme",
+      "summary": "Rearranging (6.38), using its leading-order advection balance to replace \\tilde{c}_{tt} by u^2\\tilde{c}_{xx}, and collecting second-derivative terms gives (6.39).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "6.39",
+        "6.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_concentration_field_6_39",
+          "statement": "\\tilde{c} is sufficiently differentiable that the derivatives in (6.38) and the derivatives of the leading balance exist and are bounded.",
+          "explanation": "Needed to differentiate the leading-order equation and to manipulate the Taylor remainders.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.39",
+          "equations": [
+            "6.38"
+          ]
+        },
+        {
+          "key": "constant_advection_velocity_6_39",
+          "statement": "The advection speed u is constant, or may be treated as constant to the retained order.",
+          "explanation": "Needed so that u can be passed through time and space derivatives when combining the derivatives of the leading balance.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.39",
+          "equations": [
+            "6.38"
+          ]
+        },
+        {
+          "key": "bounded_courant_number_6_39",
+          "statement": "The Courant number C=u\\Delta t/\\Delta x remains bounded as the discretization is refined, so \\Delta t=O(\\Delta x) when u is fixed and nonzero.",
+          "explanation": "This lets the O(\\Delta t\\,\\Delta x) error from replacing \\tilde{c}_{tt} be absorbed into the displayed O(\\Delta t^2,\\Delta x^2) remainder.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.39",
+          "equations": [
+            "6.38"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging (6.38), using its leading-order advection balance to replace \\tilde{c}_{tt} by u^2\\tilde{c}_{xx}, and collecting second-derivative terms gives (6.39).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\tilde{c}}{\\partial t}+\\frac{\\Delta t}{2}\\frac{\\partial^2\\tilde{c}}{\\partial t^2}+\\mathcal{O}(\\Delta t^2)+u\\left(\\frac{\\partial\\tilde{c}}{\\partial x}-\\frac{\\Delta x}{2}\\frac{\\partial^2\\tilde{c}}{\\partial x^2}+\\mathcal{O}(\\Delta x^2)\\right)=0",
+            "resultExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}+\\frac{\\Delta t}{2}\\tilde{c}_{tt}-\\frac{u\\Delta x}{2}\\tilde{c}_{xx}=\\mathcal{O}(\\Delta t^2,\\Delta x^2)",
+            "operation": "Distribute u and move the explicitly indicated higher-order remainders to the right-hand side.",
+            "explanation": "Isolates the first and second derivative corrections from (6.38).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_concentration_field_6_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}+\\mathcal{O}(\\Delta t,\\Delta x)=0",
+            "resultExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}=0\\quad\\text{to leading order}",
+            "operation": "Drop the first-order correction terms to obtain the leading-order balance.",
+            "explanation": "The corrections are multiplied by \\Delta t or \\Delta x, so the leading-order part is pure advection.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_concentration_field_6_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{c}_{t}=-u\\tilde{c}_{x}",
+            "resultExpression": "\\tilde{c}_{tt}=-u\\tilde{c}_{xt}=u^2\\tilde{c}_{xx}\\quad \\text{modulo }\\mathcal{O}(\\Delta t,\\Delta x)",
+            "operation": "Differentiate once in time and once in space, then eliminate \\tilde{c}_{xt} using \\tilde{c}_{xt}=-u\\tilde{c}_{xx}.",
+            "explanation": "This supplies the second time derivative needed in (6.38).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_advection_velocity_6_39",
+              "smooth_concentration_field_6_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}+\\frac{\\Delta t}{2}\\tilde{c}_{tt}-\\frac{u\\Delta x}{2}\\tilde{c}_{xx}=\\mathcal{O}(\\Delta t^2,\\Delta x^2)",
+            "resultExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}+\\frac{u^2\\Delta t}{2}\\tilde{c}_{xx}-\\frac{u\\Delta x}{2}\\tilde{c}_{xx}=\\mathcal{O}(\\Delta t^2,\\Delta x^2)",
+            "operation": "Substitute \\tilde{c}_{tt}=u^2\\tilde{c}_{xx} into the \\Delta t/2 term and absorb its O(\\Delta t,\\Delta x) correction into the second-order remainder.",
+            "explanation": "Retains the leading numerical-diffusion contribution from the time Taylor term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bounded_courant_number_6_39",
+              "constant_advection_velocity_6_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}+\\left(\\frac{u^2\\Delta t}{2}-\\frac{u\\Delta x}{2}\\right)\\tilde{c}_{xx}=\\mathcal{O}(\\Delta t^2,\\Delta x^2)",
+            "resultExpression": "\\frac{\\partial\\tilde{c}}{\\partial t}+u\\frac{\\partial\\tilde{c}}{\\partial x}=\\frac{u\\Delta x}{2}\\left(1-\\frac{u\\Delta t}{\\Delta x}\\right)\\tilde{c}_{xx}+\\mathcal{O}(\\Delta t^2,\\Delta x^2)",
+            "operation": "Collect the \\tilde{c}_{xx} coefficients and move them to the right-hand side.",
+            "explanation": "Produces the effective diffusion coefficient as the difference between the space- and time-truncation contributions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{u\\Delta x}{2}\\left(1-\\frac{u\\Delta t}{\\Delta x}\\right)\\tilde{c}_{xx}",
+            "resultExpression": "\\frac{u\\Delta x}{2}(1-\\mathsf{C})\\frac{\\partial^2\\tilde{c}}{\\partial x^2}",
+            "operation": "Identify the ratio u\\Delta t/\\Delta x with the Courant number \\mathsf{C} used in the target equation.",
+            "explanation": "Yields exactly the coefficient displayed in (6.39).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The O(Δt², Δx²) remainder is omitted."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "upwind_modified_equation_reduced_6_39",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq39 (ct cx cxx u dx C : ℝ) : Prop :=\n  ct + u * cx = u * dx / 2 * (1 - C) * cxx",
+        "declarationCode": "theorem upwind_modified_equation_reduced_6_39 (ct cx cxx u dx C : ℝ) :\n    gfd06_eq39 ct cx cxx u dx C ↔\n      ct + u * cx = u * dx / 2 * (1 - C) * cxx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "cx",
+          "cxx",
+          "u",
+          "dx",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "upwind_modified_equation_reduced_6_39",
+            "description": "Reduced modified equation of the upwind scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.39"
+    },
+    {
+      "title": "Grid Peclet number for the upwind scheme",
+      "summary": "Equation 6.39 supplies the numerical diffusivity u Δx(1-C)/2; using the Peclet-number definition 6.6 and advective/diffusive scaling gives the ratio 2UL/[uΔx(1-C)], which reduces to L/Δx up to an order-one factor and must be much greater than one for numerical diffusion to be small.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.40",
+        "6.39",
+        "6.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "no_physical_diffusion_6_40",
+          "statement": "Physical diffusion is absent, so the diffusive term in the modified equation is purely numerical.",
+          "explanation": "Allows the numerical diffusion coefficient from Eq. 6.39 to be the relevant diffusivity.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.40",
+          "equations": [
+            "6.39",
+            "6.6"
+          ]
+        },
+        {
+          "key": "numerical_diffusion_smaller_than_advection_6_40",
+          "statement": "The numerical diffusion term must be small compared with the physical advection term.",
+          "explanation": "This inequality implies that the corresponding Peclet number is much greater than one.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.40",
+          "equations": [
+            "6.39",
+            "6.6"
+          ]
+        },
+        {
+          "key": "characteristic_concentration_gradient_scales_6_40",
+          "statement": "∂c/∂x ~ Δc/L and ∂²c/∂x² ~ Δc/L², with L the resolved solution length scale.",
+          "explanation": "Needed to estimate the advection and numerical diffusion terms using a common concentration scale.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.40",
+          "equations": [
+            "6.39",
+            "6.6"
+          ]
+        },
+        {
+          "key": "advective_velocity_scale_6_40",
+          "statement": "The modified-equation velocity u and the characteristic velocity U are of the same order, u ~ U.",
+          "explanation": "Needed to replace the local u in Eq. 6.39 by the characteristic velocity U appearing in the Peclet number.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.40",
+          "equations": [
+            "6.39",
+            "6.6"
+          ]
+        },
+        {
+          "key": "courant_factor_order_one_6_40",
+          "statement": "For a resolved computation, 2/(1-C) is an O(1) factor, i.e. C is bounded away from 1.",
+          "explanation": "Needed for 2/(1-C) ~ 1 so that the Peclet number reduces in order to L/Δx.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.40",
+          "equations": [
+            "6.39",
+            "6.6"
+          ]
+        },
+        {
+          "key": "solution_scale_definition_6_40",
+          "statement": "L is the length scale of the solution component that must be resolved.",
+          "explanation": "Sets the length over which the characteristic concentration change occurs.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.40",
+          "equations": [
+            "6.39",
+            "6.6"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 6.39 supplies the numerical diffusivity u Δx(1-C)/2; using the Peclet-number definition 6.6 and advective/diffusive scaling gives the ratio 2UL/[uΔx(1-C)], which reduces to L/Δx up to an order-one factor and must be much greater than one for numerical diffusion to be small.",
+        "steps": [
+          {
+            "previousExpression": "6.39: ∂c_tilde/∂t + u ∂c_tilde/∂x = [u Δx/2](1-C) ∂²c_tilde/∂x² + O(Δt², Δx²)",
+            "resultExpression": "D_num = u Δx(1-C)/2",
+            "operation": "Read the coefficient of ∂²c/∂x² as the numerical diffusivity.",
+            "explanation": "This is the diffusive coefficient generated by the numerical scheme.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_physical_diffusion_6_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.39",
+              "6.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Advection magnitude ~ U ∂c/∂x; numerical diffusion magnitude ~ D_num ∂²c/∂x²",
+            "resultExpression": "Advection ~ U Δc/L; numerical diffusion ~ [u Δx(1-C)/2] Δc/L²",
+            "operation": "Estimate derivatives using L as the concentration length scale.",
+            "explanation": "Converts the differential terms to characteristic scales for comparison.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "characteristic_concentration_gradient_scales_6_40",
+              "solution_scale_definition_6_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.39",
+              "6.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ratio = (advection scale)/(numerical diffusion scale)",
+            "resultExpression": "Ratio = (U Δc/L) / ([u Δx(1-C)/2] Δc/L²) = 2UL/[u Δx(1-C)]",
+            "operation": "Divide the advective term by the numerical diffusion term and cancel Δc and one factor of L.",
+            "explanation": "This ratio measures whether advection dominates numerical diffusion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "characteristic_concentration_gradient_scales_6_40",
+              "numerical_diffusion_smaller_than_advection_6_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.39",
+              "6.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Pe = U L / D from Eq. 6.6 with D = D_num",
+            "resultExpression": "Pe_tilde = 2UL/[u Δx(1-C)]",
+            "operation": "Substitute the numerical diffusivity into the Peclet-number definition.",
+            "explanation": "The advective-to-diffusive scale ratio is precisely the grid Peclet number for numerical diffusion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_physical_diffusion_6_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.39",
+              "6.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Pe_tilde = 2UL/[u Δx(1-C)] with u ~ U",
+            "resultExpression": "Pe_tilde = 2UL/[U Δx(1-C)] = 2/(1-C) · L/Δx",
+            "operation": "Replace the advecting velocity by its characteristic scale and collect factors.",
+            "explanation": "Matches the prefactor shown in Eq. 6.40.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "advective_velocity_scale_6_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.39",
+              "6.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Pe_tilde = [2/(1-C)] L/Δx",
+            "resultExpression": "Pe_tilde ~ L/Δx >> 1",
+            "operation": "Treat 2/(1-C) as an order-one factor and impose small numerical diffusion relative to advection.",
+            "explanation": "The inequality Pe_tilde >> 1 is equivalent to numerical diffusion being negligible compared with advection.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "courant_factor_order_one_6_40",
+              "numerical_diffusion_smaller_than_advection_6_40"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.39",
+              "6.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text does not explicitly bound C away from 1, so the step 2/(1-C) ~ O(1) is an implicit order-unity assumption.",
+          "The relations u ~ U and ∂c/∂x ~ Δc/L, ∂²c/∂x² ~ Δc/L² are scaling assumptions not stated as identities; the symbol ~ therefore suppresses unspecified order-one factors.",
+          "Only the leading equality is recorded; the ~ L/Δx >> 1 statement is not encoded."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "grid_peclet_number_6_40",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq40 (Pe U L dx C : ℝ) : Prop :=\n  Pe = 2 * (U * L) / (U * dx * (1 - C))",
+        "declarationCode": "theorem grid_peclet_number_6_40 (Pe U L dx C : ℝ) :\n    gfd06_eq40 Pe U L dx C ↔\n      Pe = 2 * (U * L) / (U * dx * (1 - C)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pe",
+          "U",
+          "L",
+          "dx",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "grid_peclet_number_6_40",
+            "description": "Grid Peclet number for the upwind scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.40"
+    },
+    {
+      "title": "Second time-derivative relation for the modified equation",
+      "summary": "Differentiating modified equation (6.38) with respect to t and x, eliminating the cross derivative, and reducing higher-order time derivatives using the leading advection relation yields ∂_t² c = u² ∂_x² c + O(Δt, Δx), whose linear spatial remainder is absorbed into O(Δt) under fixed-C refinement, giving the target O(Δt, Δx²).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "6.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_partial_derivatives_eq043",
+          "statement": "The modified solution c is sufficiently smooth that the mixed partial derivatives exist and commute, and the asymptotic remainder can be differentiated formally.",
+          "explanation": "Needed to differentiate equation (6.38) with respect to t and x and to manipulate terms such as c_ttx, c_xxt and c_ttt.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.38"
+          ]
+        },
+        {
+          "key": "fixed_courant_refinement_eq043",
+          "statement": "In the truncation analysis, Δt and Δx tend to zero with the Courant number C = u Δt / Δx held fixed, so that Δx = O(Δt).",
+          "explanation": "The direct elimination gives an O(Δx) correction as well as an O(Δt) correction. Under fixed C, O(Δx) is absorbed into O(Δt), allowing the stated O(Δt, Δx²) remainder.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.38"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating modified equation (6.38) with respect to t and x, eliminating the cross derivative, and reducing higher-order time derivatives using the leading advection relation yields ∂_t² c = u² ∂_x² c + O(Δt, Δx), whose linear spatial remainder is absorbed into O(Δt) under fixed-C refinement, giving the target O(Δt, Δx²).",
+        "steps": [
+          {
+            "previousExpression": "Equation (6.38) for c = c~: c_t + (Δt/2)c_tt + O(Δt²) + u(c_x - (Δx/2)c_xx + O(Δx²)) = 0",
+            "resultExpression": "c_t + u c_x = -(Δt/2)c_tt + (u Δx/2)c_xx + O(Δt², Δx²)",
+            "operation": "rearrange modified equation",
+            "explanation": "Isolate the leading advection derivative and the first-order truncation corrections.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_partial_derivatives_eq043"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_t + u c_x = -(Δt/2)c_tt + (u Δx/2)c_xx + O(Δt², Δx²)",
+            "resultExpression": "c_tx = -u c_xx -(Δt/2)c_ttx + (u Δx/2)c_xxx + O(Δt², Δx²)",
+            "operation": "differentiate with respect to x",
+            "explanation": "Provides the cross derivative c_tx needed in the time-differentiated equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_partial_derivatives_eq043"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_t + u c_x = -(Δt/2)c_tt + (u Δx/2)c_xx + O(Δt², Δx²)",
+            "resultExpression": "c_tt = -u c_tx -(Δt/2)c_ttt + (u Δx/2)c_xxt + O(Δt², Δx²)",
+            "operation": "differentiate with respect to t and solve for c_tt",
+            "explanation": "Produces an equation for the second time derivative containing only one cross derivative on the right.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_partial_derivatives_eq043"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_tt = -u c_tx -(Δt/2)c_ttt + (u Δx/2)c_xxt + O(Δt², Δx²); c_tx = -u c_xx -(Δt/2)c_ttx + (u Δx/2)c_xxx + O(Δt², Δx²)",
+            "resultExpression": "c_tt = u² c_xx + (u Δt/2)c_ttx -(u² Δx/2)c_xxx -(Δt/2)c_ttt + (u Δx/2)c_xxt + O(Δt², Δx²)",
+            "operation": "substitute the spatial-derivative expression for c_tx",
+            "explanation": "Eliminates the cross derivative and leaves only higher derivatives.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_partial_derivatives_eq043"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_tt = u² c_xx + (u Δt/2)c_ttx -(u² Δx/2)c_xxx -(Δt/2)c_ttt + (u Δx/2)c_xxt + O(Δt², Δx²)",
+            "resultExpression": "c_tt = u² c_xx + u³ Δt c_xxx - u² Δx c_xxx + O(Δt², Δx²) = u² c_xx + O(Δt, Δx) + O(Δx²)",
+            "operation": "reduce higher-order time derivatives using leading order c_t = -u c_x",
+            "explanation": "At leading order c_ttx = u² c_xxx, c_ttt = -u³ c_xxx, and c_xxt = -u c_xxx; the first-order truncation corrections therefore combine to O(Δt, Δx).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_partial_derivatives_eq043"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_tt = u² c_xx + O(Δt, Δx) + O(Δx²)",
+            "resultExpression": "c_tt = u² c_xx + O(Δt, Δx²)",
+            "operation": "absorb the linear spatial correction using fixed-C scaling",
+            "explanation": "Since Δx = O(Δt) when C = u Δt / Δx is held fixed, the O(Δx) correction is contained in O(Δt); O(Δx²) is retained explicitly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_courant_refinement_eq043"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The immediate surrounding text does not explicitly state how Δt and Δx are refined together; writing the target remainder as O(Δt, Δx²) rather than O(Δx, Δt) relies on the implicit fixed-C relation Δx = O(Δt).",
+          "The O(Δt, Δx²) remainder is omitted."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "second_time_derivative_relation_043",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq043 (ctt cxx u : ℝ) : Prop := ctt = u ^ 2 * cxx",
+        "declarationCode": "theorem second_time_derivative_relation_043 (ctt cxx u : ℝ) :\n    gfd06_eq043 ctt cxx u ↔ ctt = u ^ 2 * cxx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ctt",
+          "cxx",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "second_time_derivative_relation_043",
+            "description": "Second time-derivative relation for the modified equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq043"
     }
   ]
 }
