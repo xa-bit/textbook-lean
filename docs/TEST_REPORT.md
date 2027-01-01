@@ -1271,3 +1271,9 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Relation examples: 16.1–16.3 restate 4.23–4.25; 16.5 ← 16.4; 16.6a/b/e ← 4.7a/b,4.21e (16.6c ← 4.21c; 16.6d ← 4.21d); 16.8a/b ← 16.6a/b,16.7; 16.9a/b ← 16.8a/b,16.6a/b,16.7; 16.10a/b ← 16.9b/16.9a; 16.12 ← 16.6e,16.8a,b; 16.14 ← 16.11,16.13; 16.17a–e ← 16.8b/16.8a/16.12/16.6c,16.17d; 16.20 ← 16.19,11.26; 16.22 ← 12.17; 16.23 ← 16.21,16.22; 16.25 ← 16.2,16.24; 16.29–16.34; 16.33 from 16.15,16.16; 16.41 from 16.34,16.35; 16.45 from 16.42,16.44; 16.49 from 16.48,16.50; 16.51b–f ← 16.17a–e,16.51a; 16.58–16.60 ← 16.56a,b,c; 16.62/16.63 ← 16.55,16.58/16.59; 16.65–16.71 stencil expansions; 16.72 ← 16.16; eq080 ← 16.56c.
 - Unresolved/print notes: unnumbered eq038 is only the first line of the 16.26 energy identity (ends with '+', continuation is 16.26); eq041's printed linear term Δρ H² a omits the g from exact z-integration (does not affect 16.28); 16.49 prints kx²+ky²→∞ where the longest-wave limit evidently means →0; 16.17d is the definition p′=ρ0 f0 ψ.
 - Reminder: after the next run reinsert ch5–16 derivation-only records.
+
+
+## 93. OpenCode Go key management: two-key rotation
+
+- Added the second OpenCode Go key as the active `OPENCODE_API_KEY` in the ignored local `.env`; the previous key is kept as `OPENCODE_API_KEY_ALT`. `.env` stays gitignored, chmod 600; no key value is quoted in docs or tracked files.
+- Added `scripts/switch-opencode-key.mjs` and npm scripts `key:status` (fingerprints only) and `key:swap` (exchanges active and standby in .env). `.env.example` now lists `OPENCODE_API_KEY_ALT` by name only; README documents the rotation. The model stays deepseek-v4.1-flash.

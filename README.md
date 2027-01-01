@@ -270,7 +270,9 @@ The repository Lean project (rather than a per-book copy) owns the Lake manifest
 
 ## Model configuration
 
-Installing, testing, and inspecting the committed sample do not require a model. This checkout includes `textbook-lean.config.json`, whose `models.default` selects the OpenCode Go gateway model `deepseek-v4.1-flash` for roles without an explicit role entry. Model-backed commands need `OPENCODE_API_KEY` in the environment or ignored `.env`; commands that do not invoke a model continue to work without it. An explicit role config or `TEXTBOOK_LEAN_PROVIDER` environment override takes precedence over the default.
+Installing, testing, and inspecting the committed sample do not require a model. This checkout includes `textbook-lean.config.json`, whose `models.default` selects the OpenCode Go gateway model `deepseek-v4.1-flash` for roles without an explicit role entry. Model-backed commands need `OPENCODE_API_KEY` in the environment or ignored `.env`; commands that do not invoke a model continue to work without it.
+
+Two OpenCode Go keys can be kept in the ignored `.env`: `OPENCODE_API_KEY` is the active default and `OPENCODE_API_KEY_ALT` is the standby. Run `npm run key:status` to see both by short SHA-256 fingerprint only (no key values are printed), and `npm run key:swap` to exchange the active and standby keys, for example when the active key reaches its weekly quota. The configured model remains `deepseek-v4.1-flash`. An explicit role config or `TEXTBOOK_LEAN_PROVIDER` environment override takes precedence over the default.
 
 If a live model is wanted, create `textbook-lean.config.json` (or use `npm run cli -- init`), configure roles, and provide secret environment variables. For example:
 
