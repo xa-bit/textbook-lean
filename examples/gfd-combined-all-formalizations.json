@@ -65704,6 +65704,1808 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch06-eq008"
+    },
+    {
+      "title": "Finite-volume budget with interface fluxes",
+      "summary": "Rewriting (6.10) in flux form, integrating over one grid cell, dividing by the cell width, identifying the cell average, and defining the face flux q = u c yields (6.12).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.12",
+        "6.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_velocity_in_x_6_12",
+          "statement": "u is spatially uniform over the grid cell, or at least ∂u/∂x = 0.",
+          "explanation": "This lets u ∂c/∂x be written as ∂(u c)/∂x so that edge values are the advective flux u c.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.12",
+          "equations": [
+            "6.10"
+          ]
+        },
+        {
+          "key": "cell_average_definition_6_12",
+          "statement": "\\bar c_i = (1/\\Delta x) \\int_{x_{i-1/2}}^{x_{i+1/2}} c\\,dx.",
+          "explanation": "The target uses the cell-averaged concentration \\bar c_i without defining it in the supplied immediate text.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.12",
+          "equations": [
+            "6.10"
+          ]
+        },
+        {
+          "key": "cell_width_6_12",
+          "statement": "\\Delta x = x_{i+1/2} - x_{i-1/2} is the width of a uniform grid cell.",
+          "explanation": "Division by the cell width converts the integrated budget into the averaged budget in (6.12).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.12",
+          "equations": [
+            "6.10"
+          ]
+        },
+        {
+          "key": "smooth_c_6_12",
+          "statement": "c is sufficiently smooth on the cell so that time differentiation may pass through the spatial integral and the fundamental theorem of calculus applies.",
+          "explanation": "This justifies d/dt of the cell integral and expressing the spatial integral as the difference of boundary fluxes.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.12",
+          "equations": [
+            "6.10"
+          ]
+        },
+        {
+          "key": "cell_integration_6_12",
+          "statement": "The equation is spatially integrated across the grid cell from x_{i-1/2} to x_{i+1/2}.",
+          "explanation": "This is the stated operation producing the cell budget.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.12",
+          "equations": [
+            "6.10"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rewriting (6.10) in flux form, integrating over one grid cell, dividing by the cell width, identifying the cell average, and defining the face flux q = u c yields (6.12).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t}+u\\frac{\\partial c}{\\partial x}=0",
+            "resultExpression": "\\frac{\\partial c}{\\partial t}+\\frac{\\partial(uc)}{\\partial x}=0",
+            "operation": "Rewrite the advective derivative term as a flux divergence.",
+            "explanation": "Because ∂u/∂x = 0, u∂c/∂x = ∂(uc)/∂x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_velocity_in_x_6_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t}+\\frac{\\partial(uc)}{\\partial x}=0",
+            "resultExpression": "\\frac{d}{dt}\\int_{x_{i-1/2}}^{x_{i+1/2}} c\\,dx +(uc)|_{x_{i+1/2}}-(uc)|_{x_{i-1/2}}=0",
+            "operation": "Integrate over the grid cell and apply the fundamental theorem of calculus to the flux term.",
+            "explanation": "The spatial integral of ∂(uc)/∂x equals the outgoing minus incoming boundary flux.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_c_6_12",
+              "cell_width_6_12",
+              "cell_integration_6_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d}{dt}\\int_{x_{i-1/2}}^{x_{i+1/2}} c\\,dx +(uc)|_{x_{i+1/2}}-(uc)|_{x_{i-1/2}}=0",
+            "resultExpression": "\\frac{d\\bar c_i}{dt}+\\frac{(uc)|_{x_{i+1/2}}-(uc)|_{x_{i-1/2}}}{\\Delta x}=0",
+            "operation": "Divide by Δx and identify the integral divided by Δx as the cell average.",
+            "explanation": "This gives the budget in terms of the cell-averaged concentration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cell_average_definition_6_12",
+              "cell_width_6_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\bar c_i}{dt}+\\frac{(uc)|_{x_{i+1/2}}-(uc)|_{x_{i-1/2}}}{\\Delta x}=0",
+            "resultExpression": "\\frac{d\\bar c_i}{dt}+\\frac{q_{i+1/2}-q_{i-1/2}}{\\Delta x}=0,\\quad q_{i-1/2}=uc|_{i-1/2}",
+            "operation": "Define the face fluxes as q_{i+1/2}=uc|x_{i+1/2} and q_{i-1/2}=uc|x_{i-1/2}.",
+            "explanation": "Substitution gives the target cell budget (6.12).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied immediate excerpt does not explicitly display the intermediate integral or the definition of \\bar c_i; these are reconstructed from standard cell-averaging notation and the stated spatial integration."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "finite_volume_budget_6_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq12 (cbar q cface : ℤ → ℝ → ℝ) (u dx : ℝ) : Prop :=\n  ∀ i : ℤ, ∀ t : ℝ,\n    deriv (fun τ : ℝ => cbar i τ) t + (q (i + 1) t - q i t) / dx = 0 ∧\n    q i t = u * cface i t",
+        "declarationCode": "theorem finite_volume_budget_6_12 (cbar q cface : ℤ → ℝ → ℝ) (u dx : ℝ) :\n    gfd06_eq12 cbar q cface u dx ↔\n      ∀ i : ℤ, ∀ t : ℝ,\n        deriv (fun τ : ℝ => cbar i τ) t + (q (i + 1) t - q i t) / dx = 0 ∧\n        q i t = u * cface i t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cbar",
+          "q",
+          "cface",
+          "u",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "finite_volume_budget_6_12",
+            "description": "Finite-volume budget with interface fluxes"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.12"
+    },
+    {
+      "title": "Centered semi-discrete advection equation",
+      "summary": "Substituting the centered face fluxes from Eq. (6.13), including the index-shifted flux at i+1/2, into the semi-discrete balance Eq. (6.12) cancels the two central cell values and yields Eq. (6.14).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.14",
+        "6.12",
+        "6.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "centered_interface_concentration_6_14",
+          "statement": "The interface concentration is approximated by the mean of the two surrounding cell averages, so the face flux is u times that mean.",
+          "explanation": "This centered face-flux approximation is needed to replace the exact interface tracer value in the cell balance by neighboring cell averages.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.14",
+          "equations": [
+            "6.12",
+            "6.13"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the centered face fluxes from Eq. (6.13), including the index-shifted flux at i+1/2, into the semi-discrete balance Eq. (6.12) cancels the two central cell values and yields Eq. (6.14).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde q_{i-1/2}=u\\left(\\frac{\\bar c_i+\\bar c_{i-1}}{2}\\right)",
+            "resultExpression": "\\tilde q_{i+1/2}=u\\left(\\frac{\\bar c_{i+1}+\\bar c_i}{2}\\right)",
+            "operation": "Shift the discrete face index from i-1/2 to i+1/2, equivalently replace i by i+1.",
+            "explanation": "The target flux difference needs both faces of cell i.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_interface_concentration_6_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde q_{i+1/2}-\\tilde q_{i-1/2}=u\\left(\\frac{\\bar c_{i+1}+\\bar c_i}{2}\\right)-u\\left(\\frac{\\bar c_i+\\bar c_{i-1}}{2}\\right)",
+            "resultExpression": "\\tilde q_{i+1/2}-\\tilde q_{i-1/2}=\\frac{u}{2}\\left(\\bar c_{i+1}-\\bar c_{i-1}\\right)",
+            "operation": "Subtract the two centered fluxes and cancel the common bar c_i terms.",
+            "explanation": "The two central concentration terms have opposite signs and cancel.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_interface_concentration_6_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\bar c_i}{dt}+\\frac{\\tilde q_{i+1/2}-\\tilde q_{i-1/2}}{\\Delta x}=0",
+            "resultExpression": "\\frac{d\\bar c_i}{dt}=-u\\frac{\\bar c_{i+1}-\\bar c_{i-1}}{2\\Delta x}",
+            "operation": "Substitute the centered flux difference into Eq. (6.12), move the difference term to the right, and simplify the factor 2.",
+            "explanation": "This gives the centered semi-discrete equation (6.14) for the cell average.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_interface_concentration_6_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "centered_semi_discrete_6_14",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq14 (cbar : ℤ → ℝ → ℝ) (u dx : ℝ) : Prop :=\n  ∀ i : ℤ, ∀ t : ℝ,\n    deriv (fun τ : ℝ => cbar i τ) t =\n      -u * (cbar (i + 1) t - cbar (i - 1) t) / (2 * dx)",
+        "declarationCode": "theorem centered_semi_discrete_6_14 (cbar : ℤ → ℝ → ℝ) (u dx : ℝ) :\n    gfd06_eq14 cbar u dx ↔\n      ∀ i : ℤ, ∀ t : ℝ,\n        deriv (fun τ : ℝ => cbar i τ) t =\n          -u * (cbar (i + 1) t - cbar (i - 1) t) / (2 * dx) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cbar",
+          "u",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "centered_semi_discrete_6_14",
+            "description": "Centered semi-discrete advection equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.14"
+    },
+    {
+      "title": "Semi-discrete linear operator equation",
+      "summary": "Equation (6.15) is posited directly as the more general linear semi-discrete evolution equation with an unspecified linear discretization operator $\\mathcal{L}$, so it is a primitive premise rather than a consequence of earlier numbered equations.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "general_linear_semi_discrete_evolution_6_15",
+          "statement": "The discrete field $\\tilde{c}_i$ satisfies a general linear semi-discrete evolution equation of the form $d\\tilde{c}_i/dt + \\mathcal{L}(\\tilde{c}_i)=0$.",
+          "explanation": "Equation (6.15) is introduced directly as the general linear equation to be considered, rather than obtained by manipulating an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.15",
+          "equations": []
+        },
+        {
+          "key": "linear_discretization_operator_6_15",
+          "statement": "$\\mathcal{L}$ is a linear discretization operator applied to the discrete field $\\tilde{c}_i$.",
+          "explanation": "This defines the operator appearing in the posited general equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.15",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (6.15) is posited directly as the more general linear semi-discrete evolution equation with an unspecified linear discretization operator $\\mathcal{L}$, so it is a primitive premise rather than a consequence of earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No derivation is needed; equation (6.14) is only the centered-advection special case obtained after specifying $\\mathcal{L}(\\tilde{c}_i)=u(\\tilde{c}_{i+1}-\\tilde{c}_{i-1})/(2\\Delta x)$."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "semidiscrete_operator_equation_6_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq15 (ctilde : ℤ → ℝ → ℝ) (L : (ℤ → ℝ) → (ℤ → ℝ)) : Prop :=\n  ∀ i : ℤ, ∀ t : ℝ, deriv (fun τ : ℝ => ctilde i τ) t + L (fun j => ctilde j t) i = 0",
+        "declarationCode": "theorem semidiscrete_operator_equation_6_15 (ctilde : ℤ → ℝ → ℝ) (L : (ℤ → ℝ) → (ℤ → ℝ)) :\n    gfd06_eq15 ctilde L ↔\n      ∀ i : ℤ, ∀ t : ℝ, deriv (fun τ : ℝ => ctilde i τ) t + L (fun j => ctilde j t) i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ctilde",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "semidiscrete_operator_equation_6_15",
+            "description": "Semi-discrete linear operator equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.15"
+    },
+    {
+      "title": "Variance-conservation condition for the discrete operator",
+      "summary": "Conservation of the quadratic discrete variance implies sum c_i dc_i/dt = 0; substituting dc_i/dt = -L(c_i) from (6.15) and cancelling the nonzero factor -2 gives sum c_i L(c_i) = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.16",
+        "6.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "variance_conservation_6_16",
+          "statement": "The discretization operator is required to conserve discrete variance at every time, equivalently making the corresponding quadratic sum stationary in time.",
+          "explanation": "This design requirement supplies the condition from which the target summation identity follows after using the evolution equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.16",
+          "equations": [
+            "6.15"
+          ]
+        },
+        {
+          "key": "discrete_variance_quadratic_6_16",
+          "statement": "Discrete variance is represented, up to a constant factor, by the quadratic sum \\sum_i \\tilde c_i^2.",
+          "explanation": "Differentiating this quadratic sum gives the term \\sum_i \\tilde c_i d\\tilde c_i/dt whose vanishing the text invokes.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.16",
+          "equations": [
+            "6.15"
+          ]
+        },
+        {
+          "key": "time_differentiability_6_16",
+          "statement": "The discrete fields \\tilde c_i(t) are differentiable in time, so d(\\tilde c_i^2)/dt = 2\\tilde c_i d\\tilde c_i/dt and summation may be interchanged with differentiation.",
+          "explanation": "Needed to differentiate the finite sum in the variance condition term by term.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.16",
+          "equations": [
+            "6.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Conservation of the quadratic discrete variance implies sum c_i dc_i/dt = 0; substituting dc_i/dt = -L(c_i) from (6.15) and cancelling the nonzero factor -2 gives sum c_i L(c_i) = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d}{dt}\\left(\\sum_i \\tilde c_i^2\\right)=0",
+            "resultExpression": "2\\sum_i \\tilde c_i\\frac{d\\tilde c_i}{dt}=0",
+            "operation": "differentiate the quadratic variance sum term by term",
+            "explanation": "Express conservation of discrete variance in terms of individual field tendencies.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "variance_conservation_6_16",
+              "discrete_variance_quadratic_6_16",
+              "time_differentiability_6_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\tilde c_i}{dt}+\\mathcal L(\\tilde c_i)=0",
+            "resultExpression": "\\frac{d\\tilde c_i}{dt}=-\\mathcal L(\\tilde c_i)",
+            "operation": "rearrange (6.15)",
+            "explanation": "Obtain the time derivative to insert into the variance condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "2\\sum_i \\tilde c_i\\frac{d\\tilde c_i}{dt}=0",
+            "resultExpression": "-2\\sum_i \\tilde c_i\\mathcal L(\\tilde c_i)=0",
+            "operation": "substitute \\frac{d\\tilde c_i}{dt}=-\\mathcal L(\\tilde c_i)",
+            "explanation": "Replaces the time tendencies by the discretization operator according to (6.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "variance_conservation_6_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-2\\sum_i \\tilde c_i\\mathcal L(\\tilde c_i)=0",
+            "resultExpression": "\\sum_i \\tilde c_i\\mathcal L(\\tilde c_i)=0",
+            "operation": "divide by the nonzero constant -2",
+            "explanation": "Yields the stated variance-conserving operator condition (6.16).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text imposes the relation for any discrete field by design, whereas the differential derivation using (6.15) directly concerns evolving solution fields; the universal quantifier is therefore retained as part of the stated design requirement."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "variance_conservation_condition_6_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq16 (N : ℕ) (x : Fin N → ℝ) (L : (Fin N → ℝ) → (Fin N → ℝ)) : Prop :=\n  ∑ i, x i * L x i = 0",
+        "declarationCode": "theorem variance_conservation_condition_6_16 (N : ℕ) (x : Fin N → ℝ)\n    (L : (Fin N → ℝ) → (Fin N → ℝ)) :\n    gfd06_eq16 N x L ↔ ∑ i, x i * L x i = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "x",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "variance_conservation_condition_6_16",
+            "description": "Variance-conservation condition for the discrete operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Fin N or Finset.range N; boundary and cyclic index issues are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.16"
+    },
+    {
+      "title": "Trapezoidal time discretization",
+      "summary": "Applying the stated trapezoidal time discretization to equation (6.15), then using the stated linearity of the operator L, yields equation (6.17).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.17",
+        "6.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "trapezoidal_time_discretization_6_17",
+          "statement": "Apply d\\tilde{c}_i/dt + \\mathcal{L}(\\tilde{c}_i)=0 by averaging over time levels n and n+1: (\\tilde{c}_i^{n+1}-\\tilde{c}_i^n)/\\Delta t = -[\\mathcal{L}(\\tilde{c}_i^{n+1})+\\mathcal{L}(\\tilde{c}_i^n)]/2.",
+          "explanation": "This produces the first equality in the target equation from equation (6.15).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.17",
+          "equations": [
+            "6.15"
+          ]
+        },
+        {
+          "key": "operator_L_linear_6_17",
+          "statement": "\\mathcal{L}(a+b)=\\mathcal{L}(a)+\\mathcal{L}(b) for the fields being averaged.",
+          "explanation": "Linearity permits replacing the average of the two operator evaluations by one-half of the operator applied to the sum.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.17",
+          "equations": [
+            "6.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the stated trapezoidal time discretization to equation (6.15), then using the stated linearity of the operator L, yields equation (6.17).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\tilde{c}_i}{dt}+\\mathcal{L}(\\tilde{c}_i)=0",
+            "resultExpression": "\\frac{\\tilde{c}_i^{n+1}-\\tilde{c}_i^n}{\\Delta t}=-\\frac{\\mathcal{L}(\\tilde{c}_i^{n+1})+\\mathcal{L}(\\tilde{c}_i^n)}{2}",
+            "operation": "Apply trapezoidal time discretization at levels n and n+1.",
+            "explanation": "Replace the time derivative by the level difference divided by \\Delta t and average the operator terms at the two new and old time levels.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "trapezoidal_time_discretization_6_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{\\mathcal{L}(\\tilde{c}_i^{n+1})+\\mathcal{L}(\\tilde{c}_i^n)}{2}",
+            "resultExpression": "-\\frac{1}{2}\\mathcal{L}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)",
+            "operation": "Combine the two linear operator evaluations.",
+            "explanation": "By linearity of \\mathcal{L}, the sum of evaluations equals the evaluation on the sum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "operator_L_linear_6_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "trapezoidal_time_discretization_6_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq17 (N : ℕ) (c : ℕ → Fin N → ℝ)\n    (L : (Fin N → ℝ) → (Fin N → ℝ)) (dt : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : Fin N,\n    (c (n + 1) i - c n i) / dt = -(L (c (n + 1)) i + L (c n) i) / 2",
+        "declarationCode": "theorem trapezoidal_time_discretization_6_17 (N : ℕ) (c : ℕ → Fin N → ℝ)\n    (L : (Fin N → ℝ) → (Fin N → ℝ)) (dt : ℝ) :\n    gfd06_eq17 N c L dt ↔\n      ∀ n : ℕ, ∀ i : Fin N,\n        (c (n + 1) i - c n i) / dt = -(L (c (n + 1)) i + L (c n) i) / 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c",
+          "L",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapezoidal_time_discretization_6_17",
+            "description": "Trapezoidal time discretization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Fin N or Finset.range N; boundary and cyclic index issues are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.17"
+    },
+    {
+      "title": "Variance equation after the trapezoidal step",
+      "summary": "Multiplying equation (6.17) by the two-level sum, applying the difference-of-squares identity, and summing over i yields equation (6.18).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.18",
+        "6.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Multiplying equation (6.17) by the two-level sum, applying the difference-of-squares identity, and summing over i yields equation (6.18).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde{c}_i^{n+1}-\\tilde{c}_i^n}{\\Delta t}=-\\frac{1}{2}\\mathcal{L}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)",
+            "resultExpression": "(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)\\,\\frac{\\tilde{c}_i^{n+1}-\\tilde{c}_i^n}{\\Delta t}=-\\frac{1}{2}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)\\,\\mathcal{L}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)",
+            "operation": "Multiply both sides of (6.17) by the two-level sum",
+            "explanation": "The textbook explicitly says to multiply this equation by the two-level sum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)(\\tilde{c}_i^{n+1}-\\tilde{c}_i^n)",
+            "resultExpression": "(\\tilde{c}_i^{n+1})^2-(\\tilde{c}_i^n)^2",
+            "operation": "Apply the difference-of-squares identity",
+            "explanation": "This converts the multiplied left-hand side into the squared-state difference shown in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{(\\tilde{c}_i^{n+1})^2-(\\tilde{c}_i^n)^2}{\\Delta t}=-\\frac{1}{2}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)\\,\\mathcal{L}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)",
+            "resultExpression": "\\sum_i\\frac{(\\tilde{c}_i^{n+1})^2-(\\tilde{c}_i^n)^2}{\\Delta t}=-\\frac{1}{2}\\sum_i(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)\\,\\mathcal{L}(\\tilde{c}_i^{n+1}+\\tilde{c}_i^n)",
+            "operation": "Sum the equality over all grid indices i",
+            "explanation": "The textbook states that summing over the domain yields the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "variance_after_trapezoidal_step_6_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq18 (N : ℕ) (c : ℕ → Fin N → ℝ)\n    (L : (Fin N → ℝ) → (Fin N → ℝ)) (dt : ℝ) : Prop :=\n  ∀ n : ℕ,\n    ∑ i, ((c (n + 1) i) ^ 2 - (c n i) ^ 2) / dt =\n      -(1 / 2) * ∑ i, (c (n + 1) i + c n i) *\n        L (fun j => c (n + 1) j + c n j) i",
+        "declarationCode": "theorem variance_after_trapezoidal_step_6_18 (N : ℕ) (c : ℕ → Fin N → ℝ)\n    (L : (Fin N → ℝ) → (Fin N → ℝ)) (dt : ℝ) :\n    gfd06_eq18 N c L dt ↔\n      ∀ n : ℕ,\n        ∑ i, ((c (n + 1) i) ^ 2 - (c n i) ^ 2) / dt =\n          -(1 / 2) * ∑ i, (c (n + 1) i + c n i) *\n            L (fun j => c (n + 1) j + c n j) i :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c",
+          "L",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "variance_after_trapezoidal_step_6_18",
+            "description": "Variance equation after the trapezoidal step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Fin N or Finset.range N; boundary and cyclic index issues are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.18"
+    },
+    {
+      "title": "Discrete variance balance before index cancellation",
+      "summary": "Multiplying equation 6.14 by 2 cbar_i, summing over all grid cells, and using the chain rule for the sum of squares gives the target discretized-variance equation directly.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "6.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "differentiable_cell_averages_eq018",
+          "statement": "Each cell-average field cbar_i(t) is differentiable in time and the finite sum can be differentiated term by term.",
+          "explanation": "Needed to apply d/dt (cbar_i^2) = 2 cbar_i d(cbar_i)/dt and interchange d/dt with the sum.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.14"
+          ]
+        },
+        {
+          "key": "sum_over_all_grid_cells_eq018",
+          "statement": "The index sum runs over all grid cells in the discrete domain.",
+          "explanation": "Defines the summation range used when multiplying and summing the semi-discrete equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "6.14"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying equation 6.14 by 2 cbar_i, summing over all grid cells, and using the chain rule for the sum of squares gives the target discretized-variance equation directly.",
+        "steps": [
+          {
+            "previousExpression": "\\sum_i (\\bar c_i)^2",
+            "resultExpression": "\\frac{d}{dt}\\sum_i (\\bar c_i)^2 = \\sum_i 2\\bar c_i\\frac{d\\bar c_i}{dt}",
+            "operation": "differentiate the sum of squares term by term using the chain rule",
+            "explanation": "The derivative of each squared cell average is twice the cell average times its time derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "differentiable_cell_averages_eq018",
+              "sum_over_all_grid_cells_eq018"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_i 2\\bar c_i\\frac{d\\bar c_i}{dt}",
+            "resultExpression": "\\sum_i 2\\bar c_i\\left[-\\frac{u}{2\\Delta x}(\\bar c_{i+1}-\\bar c_{i-1})\\right] = -\\frac{u}{\\Delta x}\\sum_i \\bar c_i(\\bar c_{i+1}-\\bar c_{i-1})",
+            "operation": "substitute equation 6.14 for d(cbar_i)/dt and cancel the factors of 2",
+            "explanation": "Equation 6.14 is the time-evolution equation for each cell average.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sum_over_all_grid_cells_eq018"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{u}{\\Delta x}\\sum_i \\bar c_i(\\bar c_{i+1}-\\bar c_{i-1})",
+            "resultExpression": "-\\frac{u}{\\Delta x}\\sum_i \\bar c_i\\bar c_{i+1} + \\frac{u}{\\Delta x}\\sum_i \\bar c_i\\bar c_{i-1}",
+            "operation": "distribute the product and the minus sign",
+            "explanation": "This yields the two terms in the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "variance_balance_006_018",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq18_unnum (N : ℕ) (c : ℤ → ℝ → ℝ) (u dx : ℝ) : Prop :=\n  ∀ t : ℝ,\n    deriv (fun τ : ℝ => Finset.sum (Finset.range N) (fun i : ℕ => (c (i : ℤ) τ) ^ 2)) t =\n      -(u / dx) * Finset.sum (Finset.range N) (fun i : ℕ => c (i : ℤ) t * c ((i : ℤ) + 1) t) +\n        (u / dx) * Finset.sum (Finset.range N) (fun i : ℕ => c (i : ℤ) t * c ((i : ℤ) - 1) t)",
+        "declarationCode": "theorem variance_balance_006_018 (N : ℕ) (c : ℤ → ℝ → ℝ) (u dx : ℝ) :\n    gfd06_eq18_unnum N c u dx ↔\n      ∀ t : ℝ,\n        deriv (fun τ : ℝ => Finset.sum (Finset.range N) (fun i : ℕ => (c (i : ℤ) τ) ^ 2)) t =\n          -(u / dx) * Finset.sum (Finset.range N) (fun i : ℕ => c (i : ℤ) t * c ((i : ℤ) + 1) t) +\n            (u / dx) * Finset.sum (Finset.range N) (fun i : ℕ => c (i : ℤ) t * c ((i : ℤ) - 1) t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "c",
+          "u",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "variance_balance_006_018",
+            "description": "Discrete variance balance before index cancellation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding.",
+          "Sums use Fin N or Finset.range N; boundary and cyclic index issues are not modeled."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch06-eq018"
+    },
+    {
+      "title": "Leapfrog update via time-averaged interface fluxes",
+      "summary": "Integrating the finite-volume equation (6.12) from t^{n-1} to t^{n+1}, expressing the two interface-flux integrals as 2\\Delta t times their time averages, and rearranging yields (6.19).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.19",
+        "6.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "time_averaged_interface_flux_6_19",
+          "statement": "\\hat q_{i-1/2} and \\hat q_{i+1/2} denote the time-average advective fluxes across the corresponding cell interfaces over the interval from t^{n-1} to t^{n+1}.",
+          "explanation": "This definition converts the time integral of each interface flux in the integrated equation into the interval length multiplied by a hatted flux.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.19",
+          "equations": [
+            "6.12"
+          ]
+        },
+        {
+          "key": "two_step_interval_length_6_19",
+          "statement": "The interval t^{n-1} to t^{n+1} has length 2\\Delta t under a uniform time step.",
+          "explanation": "Needed so that replacing the time integral of flux by its time average yields the factor 2\\Delta t in the target equation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.19",
+          "equations": [
+            "6.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating the finite-volume equation (6.12) from t^{n-1} to t^{n+1}, expressing the two interface-flux integrals as 2\\Delta t times their time averages, and rearranging yields (6.19).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\bar c_i}{dt}+\\frac{q_{i+1/2}-q_{i-1/2}}{\\Delta x}=0",
+            "resultExpression": "\\bar c_i^{n+1}-\\bar c_i^{n-1}+\\frac{1}{\\Delta x}\\left(\\int_{t^{n-1}}^{t^{n+1}}q_{i+1/2}\\,dt-\\int_{t^{n-1}}^{t^{n+1}}q_{i-1/2}\\,dt\\right)=0",
+            "operation": "Integrate the conservation equation in time from t^{n-1} to t^{n+1} and apply the fundamental theorem of calculus to d\\bar c_i/dt.",
+            "explanation": "The time integral of the flux-divergence terms remains on the right.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_{t^{n-1}}^{t^{n+1}}q_{i\\pm 1/2}\\,dt",
+            "resultExpression": "\\int_{t^{n-1}}^{t^{n+1}}q_{i\\pm 1/2}\\,dt=2\\Delta t\\,\\hat q_{i\\pm 1/2}",
+            "operation": "Replace each interface-flux time integral by the interval length times its time average.",
+            "explanation": "The hatted quantities are the time-average advective interface fluxes over the two-step interval.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "time_averaged_interface_flux_6_19",
+              "two_step_interval_length_6_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar c_i^{n+1}-\\bar c_i^{n-1}+\\frac{2\\Delta t}{\\Delta x}\\left(\\hat q_{i+1/2}-\\hat q_{i-1/2}\\right)=0",
+            "resultExpression": "\\bar c_i^{n+1}=\\bar c_i^{n-1}-2\\frac{\\Delta t}{\\Delta x}\\left(\\hat q_{i+1/2}-\\hat q_{i-1/2}\\right)",
+            "operation": "Rearrange the integrated balance to solve for \\bar c_i^{n+1}.",
+            "explanation": "This is exactly the leapfrog finite-volume update in (6.19).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "leapfrog_flux_update_6_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq19 (c qhat : ℤ → ℤ → ℝ) (dt dx : ℝ) : Prop :=\n  ∀ n i : ℤ,\n    c (n + 1) i = c (n - 1) i - 2 * (dt / dx) * (qhat n (i + 1) - qhat n i)",
+        "declarationCode": "theorem leapfrog_flux_update_6_19 (c qhat : ℤ → ℤ → ℝ) (dt dx : ℝ) :\n    gfd06_eq19 c qhat dt dx ↔\n      ∀ n i : ℤ,\n        c (n + 1) i = c (n - 1) i - 2 * (dt / dx) * (qhat n (i + 1) - qhat n i) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "qhat",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_flux_update_6_19",
+            "description": "Leapfrog update via time-averaged interface fluxes"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.19"
+    },
+    {
+      "title": "Centered time-averaged interface flux",
+      "summary": "The two-step average defining \\hat q_{i-1/2} is estimated at the midpoint time t^n and, using the centered spatial interface average already represented by 6.13, becomes \\tilde q_{i-1/2}=u(\\tilde c_i^n+\\tilde c_{i-1}^n)/2.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.20",
+        "6.12",
+        "6.13",
+        "6.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_time_step_6_20",
+          "statement": "t^{n+1}-t^n=t^n-t^{n-1}=\\Delta t, so t^{n+1}-t^{n-1}=2\\Delta t.",
+          "explanation": "This makes the two-step interval length equal to the 2\\Delta t appearing in the averaging denominator.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.20",
+          "equations": [
+            "6.12",
+            "6.13",
+            "6.19"
+          ]
+        },
+        {
+          "key": "centered_time_average_6_20",
+          "statement": "For the symmetric two-step interval, the centered temporal estimate of the average is the midpoint value at t^n.",
+          "explanation": "The integral average is replaced by the centered time-level value; the displayed arrow records an estimate rather than an exact identity.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.20",
+          "equations": [
+            "6.12",
+            "6.13",
+            "6.19"
+          ]
+        },
+        {
+          "key": "centered_spatial_interface_value_6_20",
+          "statement": "The concentration at interface i-1/2 is approximated by (\\tilde c_i^n+\\tilde c_{i-1}^n)/2.",
+          "explanation": "The centered operator averages the values in the two cells adjoining the interface.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.20",
+          "equations": [
+            "6.12",
+            "6.13",
+            "6.19"
+          ]
+        },
+        {
+          "key": "constant_interface_velocity_6_20",
+          "statement": "The advective velocity u over the interface and averaging interval is independent of time, so it can be taken outside the time integral and used as the single prefactor in 6.20.",
+          "explanation": "Without time independence, the averaged flux would involve a time average of u c rather than u times an averaged concentration.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.20",
+          "equations": [
+            "6.12",
+            "6.13",
+            "6.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The two-step average defining \\hat q_{i-1/2} is estimated at the midpoint time t^n and, using the centered spatial interface average already represented by 6.13, becomes \\tilde q_{i-1/2}=u(\\tilde c_i^n+\\tilde c_{i-1}^n)/2.",
+        "steps": [
+          {
+            "previousExpression": "\\hat q_{i-1/2}=\\frac{1}{2\\Delta t}\\int_{t^{n-1}}^{t^{n+1}} u\\,c|_{i-1/2}\\,dt",
+            "resultExpression": "=u\\,\\frac{1}{2\\Delta t}\\int_{t^{n-1}}^{t^{n+1}} c|_{i-1/2}\\,dt",
+            "operation": "move the time-independent interface velocity outside the integral",
+            "explanation": "This isolates the time-averaged interface concentration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_time_step_6_20",
+              "constant_interface_velocity_6_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13",
+              "6.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u\\,\\frac{1}{2\\Delta t}\\int_{t^{n-1}}^{t^{n+1}} c|_{i-1/2}\\,dt",
+            "resultExpression": "\\simeq u\\,\\tilde c|_{i-1/2}^{\\,n}",
+            "operation": "replace the average over the symmetric interval [t^{n-1},t^{n+1}] by its centered midpoint value at t^n",
+            "explanation": "Centered time sampling at the midpoint of the two equal time steps gives the temporal estimate used in the leapfrog balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_time_average_6_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13",
+              "6.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c|_{i-1/2}^{\\,n}",
+            "resultExpression": "\\frac{\\tilde c_i^n+\\tilde c_{i-1}^n}{2}",
+            "operation": "interpolate from the two adjacent cells to the interface with a centered average",
+            "explanation": "This is the centered spatial interface estimate already used in equation 6.13.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_spatial_interface_value_6_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13",
+              "6.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u\\left(\\frac{\\tilde c_i^n+\\tilde c_{i-1}^n}{2}\\right)",
+            "resultExpression": "\\tilde q_{i-1/2}=u\\left(\\frac{\\tilde c_i^n+\\tilde c_{i-1}^n}{2}\\right)",
+            "operation": "multiply the centered interface concentration by the interface velocity and identify the result as \\tilde q_{i-1/2}",
+            "explanation": "This yields the right-hand expression of equation 6.20.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.12",
+              "6.13",
+              "6.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 6.20 uses an arrow for estimation and does not display the truncation-error term associated with the centered two-step time average.",
+          "The text does not specify on this line whether \\tilde c_i^n denotes a cell average or a point value; the centered formula uses the stored discrete cell quantity directly.",
+          "Only the right-hand flux approximation is encoded; the preceding time-integral definition is not included in this Lean statement."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "centered_time_averaged_flux_6_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq20 (ctilde qtilde : ℕ → ℤ → ℝ) (u : ℝ) : Prop :=\n  ∀ n : ℕ, ∀ i : ℤ, qtilde n i = u * (ctilde n i + ctilde n (i - 1)) / 2",
+        "declarationCode": "theorem centered_time_averaged_flux_6_20 (ctilde qtilde : ℕ → ℤ → ℝ) (u : ℝ) :\n    gfd06_eq20 ctilde qtilde u ↔\n      ∀ n : ℕ, ∀ i : ℤ, qtilde n i = u * (ctilde n i + ctilde n (i - 1)) / 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ctilde",
+          "qtilde",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "centered_time_averaged_flux_6_20",
+            "description": "Centered time-averaged interface flux"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.20"
+    },
+    {
+      "title": "Leapfrog centered advection scheme",
+      "summary": "Substituting the two face-flux averages from (6.20), with the index shifted for the i+1/2 face, into the two-time-level flux update (6.19), cancelling the common c_i^n term, and defining C = u Delta t / Delta x yields (6.21).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.21",
+        "6.19",
+        "6.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_advection_speed_u_6_21",
+          "statement": "The advection speed u is treated as constant across the face integration and across the stencil.",
+          "explanation": "(6.20) factors u outside the time integral and uses the same u at both faces, which permits the algebra below.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.21",
+          "equations": [
+            "6.19",
+            "6.20"
+          ]
+        },
+        {
+          "key": "uniform_grid_spacing_6_21",
+          "statement": "The spatial and temporal increments Delta x and Delta t are uniform.",
+          "explanation": "The single factors Delta x and Delta t in (6.19) and in the definition of C require a uniform grid and time step.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.21",
+          "equations": [
+            "6.19",
+            "6.20"
+          ]
+        },
+        {
+          "key": "bar_tilde_identifier_6_21",
+          "statement": "The cell values denoted \\bar{c}_i in (6.19) and \\tilde{c}_i in (6.20) and in the final scheme are treated as the same discrete unknown.",
+          "explanation": "Equation (6.19) uses a bar while (6.20) and the target use a tilde; the algebraic substitution requires identifying them notationally.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.21",
+          "equations": [
+            "6.19",
+            "6.20"
+          ]
+        },
+        {
+          "key": "coefficient_C_definition_6_21",
+          "statement": "C = u Delta t / Delta x.",
+          "explanation": "This capacitance/Courant coefficient packages u Delta t / Delta x in the final scheme.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.21",
+          "equations": [
+            "6.19",
+            "6.20"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the two face-flux averages from (6.20), with the index shifted for the i+1/2 face, into the two-time-level flux update (6.19), cancelling the common c_i^n term, and defining C = u Delta t / Delta x yields (6.21).",
+        "steps": [
+          {
+            "previousExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n - 1} - 2 \\frac {\\Delta t}{\\Delta x} \\left(\\hat {q} _ {i + 1 / 2} - \\hat {q} _ {i - 1 / 2}\\right)",
+            "resultExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n - 1} - 2 \\frac {\\Delta t}{\\Delta x} \\left[ u \\frac {\\tilde {c} _ {i + 1} ^ {n} + \\tilde {c} _ {i} ^ {n}}{2} - u \\frac {\\tilde {c} _ {i} ^ {n} + \\tilde {c} _ {i - 1} ^ {n}}{2} \\right]",
+            "operation": "Substitute (6.20) for both face fluxes, shifting its index by one to obtain the i+1/2 flux.",
+            "explanation": "The i-1/2 flux is u(c_i+c_{i-1})/2 and the i+1/2 flux is u(c_{i+1}+c_i)/2 under the same averaging rule.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_advection_speed_u_6_21",
+              "uniform_grid_spacing_6_21",
+              "bar_tilde_identifier_6_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n - 1} - 2 \\frac {\\Delta t}{\\Delta x} \\left[ u \\frac {\\tilde {c} _ {i + 1} ^ {n} + \\tilde {c} _ {i} ^ {n}}{2} - u \\frac {\\tilde {c} _ {i} ^ {n} + \\tilde {c} _ {i - 1} ^ {n}}{2} \\right]",
+            "resultExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n - 1} - \\frac {u \\Delta t}{\\Delta x} \\left(\\tilde {c} _ {i + 1} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "operation": "Cancel the factor 2 in each arithmetic average and cancel the common interior value c_i^n inside the brackets.",
+            "explanation": "[(c_{i+1}+c_i)/2 - (c_i+c_{i-1})/2] = (c_{i+1}-c_{i-1})/2, which cancels the outer factor 2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_spacing_6_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n - 1} - \\frac {u \\Delta t}{\\Delta x} \\left(\\tilde {c} _ {i + 1} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "resultExpression": "\\tilde {c} _ {i} ^ {n + 1} = \\tilde {c} _ {i} ^ {n - 1} - \\mathrm{C} \\left(\\tilde {c} _ {i + 1} ^ {n} - \\tilde {c} _ {i - 1} ^ {n}\\right)",
+            "operation": "Replace u Delta t / Delta x by C.",
+            "explanation": "This is exactly the coefficient defined immediately after the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coefficient_C_definition_6_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (6.20) uses an arrow to introduce an approximation, so (6.21) is the resulting discretization after adopting that approximation rather than an exact consequence for the continuous solution.",
+          "The supplied excerpt does not explain the change from barred c_i in (6.19) to tilded c_i in the final scheme; this is treated as a notational relabeling."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "leapfrog_centered_scheme_6_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq21 (c : ℤ → ℤ → ℝ) (C : ℝ) : Prop :=\n  ∀ n i : ℤ, c (n + 1) i = c (n - 1) i - C * (c n (i + 1) - c n (i - 1))",
+        "declarationCode": "theorem leapfrog_centered_scheme_6_21 (c : ℤ → ℤ → ℝ) (C : ℝ) :\n    gfd06_eq21 c C ↔\n      ∀ n i : ℤ, c (n + 1) i = c (n - 1) i - C * (c n (i + 1) - c n (i - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_centered_scheme_6_21",
+            "description": "Leapfrog centered advection scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.21"
+    },
+    {
+      "title": "Euler first step for the leapfrog scheme",
+      "summary": "Applying an explicit Euler step to the centered semi-discrete advection equation and substituting C = u Delta t / Delta x gives equation (6.23).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.23",
+        "6.15",
+        "6.14",
+        "6.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "explicit_euler_startup_6_23",
+          "statement": "(\\tilde c_i^1-\\tilde c_i^0)/\\Delta t = -\\mathcal{L}(\\tilde c_i)\\big|_{n=0} = -u(\\tilde c_{i+1}^0-\\tilde c_{i-1}^0)/(2\\Delta x).",
+          "explanation": "The textbook explicitly prescribes an explicit Euler step from the single initial condition tilde c_i^0 to obtain the first time level tilde c_i^1 needed by the leapfrog scheme.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.23",
+          "equations": [
+            "6.15",
+            "6.14",
+            "6.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying an explicit Euler step to the centered semi-discrete advection equation and substituting C = u Delta t / Delta x gives equation (6.23).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\tilde c_i}{dt}+\\mathcal L(\\tilde c_i)=0,\\qquad \\mathcal L(\\tilde c_i)=u\\frac{\\tilde c_{i+1}-\\tilde c_{i-1}}{2\\Delta x}",
+            "resultExpression": "\\frac{\\tilde c_i^1-\\tilde c_i^0}{\\Delta t}=-u\\frac{\\tilde c_{i+1}^0-\\tilde c_{i-1}^0}{2\\Delta x}",
+            "operation": "Apply explicit Euler: forward time difference at n=0 and evaluate the spatial operator at n=0.",
+            "explanation": "This starts the two-level leapfrog integration from the single initial field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_euler_startup_6_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15",
+              "6.14",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\tilde c_i^1-\\tilde c_i^0}{\\Delta t}=-u\\frac{\\tilde c_{i+1}^0-\\tilde c_{i-1}^0}{2\\Delta x}",
+            "resultExpression": "\\tilde c_i^1=\\tilde c_i^0-\\frac{u\\Delta t}{2\\Delta x}\\left(\\tilde c_{i+1}^0-\\tilde c_{i-1}^0\\right)",
+            "operation": "Multiply by Delta t and add tilde c_i^0.",
+            "explanation": "Rearranges the explicit update into the first-level value.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15",
+              "6.14",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_i^1=\\tilde c_i^0-\\frac{u\\Delta t}{2\\Delta x}\\left(\\tilde c_{i+1}^0-\\tilde c_{i-1}^0\\right)",
+            "resultExpression": "\\tilde c_i^1=\\tilde c_i^0-\\frac{\\mathsf C}{2}\\left(\\tilde c_{i+1}^0-\\tilde c_{i-1}^0\\right)",
+            "operation": "Use C = u Delta t / Delta x from (6.22).",
+            "explanation": "Converts the time-spacing ratio to the Courant number C.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.15",
+              "6.14",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "euler_start_6_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq23 (c : ℤ → ℤ → ℝ) (C : ℝ) : Prop :=\n  ∀ i : ℤ, c 1 i = c 0 i - C / 2 * (c 0 (i + 1) - c 0 (i - 1))",
+        "declarationCode": "theorem euler_start_6_23 (c : ℤ → ℤ → ℝ) (C : ℝ) :\n    gfd06_eq23 c C ↔\n      ∀ i : ℤ, c 1 i = c 0 i - C / 2 * (c 0 (i + 1) - c 0 (i - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "C"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "euler_start_6_23",
+            "description": "Euler first step for the leapfrog scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.23"
+    },
+    {
+      "title": "Constancy along characteristics",
+      "summary": "From the scalar advection equation (6.10) with constant u, the total derivative dc/dt vanishes along curves dx/dt = u, whose integral curves are the characteristics x - ut = a; equivalently (6.11) gives c = c_0(x - ut), so on x - ut = a the value c = c_0(a) is constant, which is (6.24).",
+      "category": "mathematical_theorem",
+      "sourceEquationNumbers": [
+        "6.24",
+        "6.10",
+        "6.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "u_constant_advection_6_24",
+          "statement": "u is a constant advection velocity (independent of x and t)",
+          "explanation": "The characteristic x - ut = a is a straight line with constant slope u, and the solution form c_0(x - u t) presupposes u independent of x and t.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.24",
+          "equations": [
+            "6.10",
+            "6.11"
+          ]
+        },
+        {
+          "key": "c_sufficiently_smooth_6_24",
+          "statement": "c(x,t) is sufficiently smooth so that the chain rule \\frac{dc}{dt} = c_t + (dx/dt) c_x applies",
+          "explanation": "Needed to compute the total derivative of c along the characteristic curve and conclude it vanishes.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.24",
+          "equations": [
+            "6.10",
+            "6.11"
+          ]
+        },
+        {
+          "key": "characteristic_curve_definition_6_24",
+          "statement": "the characteristic curves are the level lines x - u t = a, i.e. solutions of dx/dt = u",
+          "explanation": "The text names the lines x - ut = a 'characteristics', so c is transported along them.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.24",
+          "equations": [
+            "6.10",
+            "6.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "From the scalar advection equation (6.10) with constant u, the total derivative dc/dt vanishes along curves dx/dt = u, whose integral curves are the characteristics x - ut = a; equivalently (6.11) gives c = c_0(x - ut), so on x - ut = a the value c = c_0(a) is constant, which is (6.24).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial c}{\\partial t} + u \\frac{\\partial c}{\\partial x} = 0",
+            "resultExpression": "\\frac{d}{dt} c(x(t), t) = \\frac{\\partial c}{\\partial t} + \\frac{dx}{dt} \\frac{\\partial c}{\\partial x} = 0 \\quad \\text{along} \\quad \\frac{dx}{dt} = u",
+            "operation": "evaluate the chain-rule total derivative along a path with dx/dt = u, which reproduces the left-hand side of (6.10)",
+            "explanation": "Equation (6.10) says precisely that the total derivative of c along the flow with speed u vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_constant_advection_6_24",
+              "c_sufficiently_smooth_6_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10",
+              "6.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dx}{dt} = u, \\quad \\frac{dc}{dt} = 0",
+            "resultExpression": "x - u t = a, \\quad c = \\text{constant along that line}",
+            "operation": "integrate dx/dt = u to get the characteristic x - ut = a; vanishing total derivative gives c unchanged along it",
+            "explanation": "u constant makes the characteristic a straight line, and dc/dt = 0 makes c constant on it.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_constant_advection_6_24",
+              "characteristic_curve_definition_6_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10",
+              "6.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c(x,t) = c_0(x - u t)",
+            "resultExpression": "c(x - u t) = c_0(a) = \\text{constant} \\quad \\text{on} \\quad x - u t = a",
+            "operation": "specialize the solution form (6.11) to the locus x - ut = a, where the argument of c_0 is fixed",
+            "explanation": "Since the solution depends on x and t only through the combination x - ut, fixing x - ut = a fixes c at the value c_0(a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_constant_advection_6_24",
+              "characteristic_curve_definition_6_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.10",
+              "6.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text explicitly cites only (6.10) by number; the solution form (6.11), c(x,t) = c_0(x - ut), is the earlier equation implicitly referred to as 'the exact solution of (6.10)'.",
+          "Constancy of u (required for the straight characteristics x - ut = a and for c_0(x - ut)) is not restated in the surrounding text; it is carried over from the reduction leading to (6.10)/(6.11)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "characteristic_constancy_6_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq24 (c : ℝ → ℝ → ℝ) (u : ℝ) : Prop :=\n  ∀ x t : ℝ, c (x - u * t) t = c x 0",
+        "declarationCode": "theorem characteristic_constancy_6_24 (c : ℝ → ℝ → ℝ) (u : ℝ) :\n    gfd06_eq24 c u ↔ ∀ x t : ℝ, c (x - u * t) t = c x 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "characteristic_constancy_6_24",
+            "description": "Constancy along characteristics"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.24"
+    },
+    {
+      "title": "Outflow boundary update for the centered scheme",
+      "summary": "Applying the leapfrog update (6.19) at the last cell m, replacing its face-flux difference with the one-sided backward approximation u(\\tilde c_m^n-\\tilde c_{m-1}^n), and using C=u dt/dx from (6.22) gives (6.25).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "6.25",
+        "6.19",
+        "6.21",
+        "6.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "outflow_boundary_is_last_cell_m_6_25",
+          "statement": "The outflow boundary is closed at the last grid point i=m by a one-sided spatial discretization.",
+          "explanation": "This identifies which grid cell receives the boundary closure and permits only the inward neighbor m-1.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.25",
+          "equations": [
+            "6.19",
+            "6.21",
+            "6.22"
+          ]
+        },
+        {
+          "key": "backward_one_sided_spatial_difference_at_m_6_25",
+          "statement": "At i=m, the one-sided spatial derivative is approximated by (\\tilde c_m^n-\\tilde c_{m-1}^n)/\\Delta x.",
+          "explanation": "The text states that one-sided differencing is used but does not display its formula; at the last point m, the available inward difference is backward from m to m-1. Applied to the leapfrog update this replaces the centered two-denominator difference and produces the factor 2.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "6.25",
+          "equations": [
+            "6.19",
+            "6.21",
+            "6.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the leapfrog update (6.19) at the last cell m, replacing its face-flux difference with the one-sided backward approximation u(\\tilde c_m^n-\\tilde c_{m-1}^n), and using C=u dt/dx from (6.22) gives (6.25).",
+        "steps": [
+          {
+            "previousExpression": "\\bar c_m^{n+1}=\\bar c_m^{n-1}-2\\frac{\\Delta t}{\\Delta x}\\left(\\hat q_{m+1/2}-\\hat q_{m-1/2}\\right)",
+            "resultExpression": "\\tilde c_m^{n+1}=\\tilde c_m^{n-1}-2\\frac{\\Delta t}{\\Delta x}\\left(\\hat q_{m+1/2}-\\hat q_{m-1/2}\\right)",
+            "operation": "Specialize the leapfrog flux update to the outflow cell i=m, using the tilde-c discrete values of the boundary scheme.",
+            "explanation": "Equation (6.19) gives the leapfrog time structure c^{n+1}=c^{n-1}-2(dt/dx) times a flux difference; at m the boundary closure must replace the centered face interpolation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "outflow_boundary_is_last_cell_m_6_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.21",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\hat q_{m+1/2}-\\hat q_{m-1/2}",
+            "resultExpression": "\\hat q_{m+1/2}-\\hat q_{m-1/2}\\simeq u\\left(\\tilde c_m^n-\\tilde c_{m-1}^n\\right)",
+            "operation": "Replace the centered spatial difference by the one-sided backward difference at the last point m.",
+            "explanation": "The only inward neighbor of m is m-1, so the one-sided spatial derivative is (c_m-c_{m-1})/dx and the corresponding advective flux difference is u(c_m-c_{m-1}).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "outflow_boundary_is_last_cell_m_6_25",
+              "backward_one_sided_spatial_difference_at_m_6_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.21",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_m^{n+1}=\\tilde c_m^{n-1}-2\\frac{\\Delta t}{\\Delta x}u\\left(\\tilde c_m^n-\\tilde c_{m-1}^n\\right)",
+            "resultExpression": "\\tilde c_m^{n+1}=\\tilde c_m^{n-1}-2\\frac{u\\Delta t}{\\Delta x}\\left(\\tilde c_m^n-\\tilde c_{m-1}^n\\right)",
+            "operation": "Combine the time-step and grid-spacing factor with the constant advecting velocity.",
+            "explanation": "The finite-difference factors are unchanged and can be grouped as u dt/dx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "backward_one_sided_spatial_difference_at_m_6_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.21",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_m^{n+1}=\\tilde c_m^{n-1}-2\\frac{u\\Delta t}{\\Delta x}\\left(\\tilde c_m^n-\\tilde c_{m-1}^n\\right)",
+            "resultExpression": "\\tilde c_m^{n+1}=\\tilde c_m^{n-1}-2\\mathsf{C}\\left(\\tilde c_m^n-\\tilde c_{m-1}^n\\right)",
+            "operation": "Substitute the definition \\mathsf{C}=u\\Delta t/\\Delta x from (6.22).",
+            "explanation": "This yields equation (6.25) exactly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.19",
+              "6.21",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact formula for the one-sided difference is not displayed before (6.25); it is inferred from the statement that one-sided differencing is used at the last point i=m.",
+          "Equation (6.19) writes \\bar c while (6.25) writes \\tilde c; the immediate passage does not explicitly state the notational identification."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "outflow_boundary_update_6_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd06_eq25 (c : ℤ → ℤ → ℝ) (C : ℝ) (m : ℤ) : Prop :=\n  ∀ n : ℤ, c (n + 1) m = c (n - 1) m - 2 * C * (c n m - c n (m - 1))",
+        "declarationCode": "theorem outflow_boundary_update_6_25 (c : ℤ → ℤ → ℝ) (C : ℝ) (m : ℤ) :\n    gfd06_eq25 c C m ↔\n      ∀ n : ℤ, c (n + 1) m = c (n - 1) m - 2 * C * (c n m - c n (m - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "C",
+          "m"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "outflow_boundary_update_6_25",
+            "description": "Outflow boundary update for the centered scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "6.25"
     }
   ]
 }
