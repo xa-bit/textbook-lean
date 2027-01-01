@@ -1195,3 +1195,13 @@ Continuing the hypothesis→proof direction on chapter 4:
 - All 91 inserted derivation-only (no Lean fixtures); derivations 606→697. Chapter 8 remains 0/91 verified (formalization extracted).
 - Unnumbered examples: eq011 ← 8.6,8.1,8.7; eq016 ← 8.11; eq023 ← 8.13a,8.13c,8.14b; eq027 ← 8.15a,8.15b,8.16; eq050 ← 7.5,8.30a,8.30b; eq061 ← 4.21d; eq062 ← 4.21d,8.35; eq088 ← 8.48a,8.48b,8.53; eq090 ← 8.47; eq001,eq002,eq006 genuinely_primitive/assumption-only.
 - State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5 (56), ch6 (85), ch7 (104), ch8 (91) derivation-only records.
+
+
+## 85. Relationship enrichment: chapter 9 (126 equations incl. 7 unnumbered)
+
+- 126 chapter-9 equations; 119 numbered + 7 unnumbered. 125 proposals from the first pass; classification (final, 126): 95 derived_from_assumptions_and_equations, 14 derived_from_equations, 9 derived_from_assumptions, 8 genuinely_primitive.
+- Duplicate numbering: TWO rows are numbered 9.95b — eq125 (the v-component balance) and eq123 (a combined block containing both the u balance labelled (9.95a) and the v balance labelled (9.95b)). The number-keyed proposal collided (125 keys for 126 rows). Fixed by adding an equationId-keyed proposal for eq123 (copy of 9.95b content plus 7.19a, summary notes the combined block and OCR label), so 126 proposals / 126 targets. gfd-derivation-insert.py now uses equationId-based derivation ids when an equation number occurs more than once; both duplicate rows now have distinct derivation ids.
+- Invalid source: proposal 9.73 cited 4.21a (same collapsed ch4 block as before); fixed to 4.21c. Because insertion had already dropped it, the DB derivation's source_equation_ids_json, its step source_refs and the 4.21c related_equation_ids_json were synced manually. Final source-number validation: 0 invalid.
+- Unnumbered examples: eq006 ← 7.17; eq015,eq016 ← 9.4a,9.7,9.9,9.10,9.11; eq027 ← 2.21; eq047 ← 7.20c,9.36; eq051 ← 9.37c,4.23,1.23,9.35; eq007 derived_from_assumptions only.
+- All 126 inserted derivation-only (no chapter-9 Lean fixtures): derivations 697→823; chapter 9 remains 0/126 verified (formalization=extracted).
+- State: 361 verified (252 kernel_verified + 109 semantic_reviewed) unchanged. Reminder: after the next run reinsert ch5 56, ch6 85, ch7 104, ch8 91, ch9 126.

@@ -36,6 +36,10 @@ def main() -> None:
     eqs = {r["id"]: dict(r) for r in conn.execute(
         "SELECT * FROM equations WHERE book_id=?", (BOOK,))}
     by_num = {r["equation_number"]: r for r in eqs.values() if r.get("equation_number")}
+    num_counts = {}
+    for r in eqs.values():
+        if r.get("equation_number"):
+            num_counts[r["equation_number"]] = num_counts.get(r["equation_number"], 0) + 1
     chapter_id = f"{BOOK}-ch{int(chapter):02d}"
 
     inserted = skipped_has_derivation = missing = 0
@@ -57,7 +61,10 @@ def main() -> None:
         src_ids = [by_num[n]["id"] for n in src_nums if n in by_num]
         source_ids = [target["id"]] + [i for i in dict.fromkeys(src_ids) if i != target["id"]]
 
-        did = (f"{BOOK}-derivation-{slug(num, 24)}" if num
+        # Duplicate equation numbers exist in the OCR-derived corpus (e.g. two
+        # chapter-9 rows are both numbered 9.95b). Use the equation id for those
+        # so both targets get distinct derivation ids.
+        did = (f"{BOOK}-derivation-{slug(num, 24)}" if num and num_counts.get(num, 0) == 1
                else f"{BOOK}-derivation-{slug(target['id'], 64)}")
         if conn.execute("SELECT 1 FROM derivations WHERE id=?", (did,)).fetchone():
             skipped_has_derivation += 1
