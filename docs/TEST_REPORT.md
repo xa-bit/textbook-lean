@@ -1686,3 +1686,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 18.1–18.29b and eq025 (combined 1345→1381; progressive 1257→1293). Results: ch18 0→36/56 verified (34 kernel_verified + 2 semantic_reviewed); global 1381 verified (1169 kernel_verified + 212 semantic_reviewed), extracted 211; derivations 1381.
 - Formalization: thermal wind 18.1; scaling chains 18.2–18.6, 18.10, 18.14; vorticity/curvature 18.7; Rossby wavelength 18.8; beta scale 18.9; curved-flow balance 18.11; momentum scales 18.12; geostrophic scale 18.13; gradient-wind balance 18.15; vortex bound 18.16; shallow-water momentum/continuity 18.17a–c; mean and perturbation equations 18.18a–c, 18.19a/b, eq025; anomaly volume, volume tendency and centroid moments 18.20–18.22; centroid tendency/acceleration chains 18.23–18.25; pressure-height relation 18.26; centroid wave equations 18.27/18.28; solutions 18.29a/b (Real.cos/sin). Scaling ≈/∼ relations are equalities; integral terms and intermediate chains are scalar placeholders.
 - lake build (21213 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
+
+
+## 149. Chapter 18 complete + chapter 19 batch 1: energy spectra/spectral QG and radiative-thermal circulation (36 equations)
+
+- Added 20 remaining chapter-18 fixtures (18.30–18.42, eq040, eq053) and 16 chapter-19 fixtures (19.1–19.11) (combined 1381→1417; progressive 1293→1329). Results: ch18 36→56/56 verified (54 kernel_verified + 2 semantic_reviewed); ch19 0→16/37 (16 kernel_verified, 21 extracted). Global 1417 verified (1205 kernel_verified + 212 semantic_reviewed), extracted 175; derivations 1417.
+- Chapter 18: phase speeds 18.30; KE/APE/enstrophy integrals and scales 18.31a/b, eq040, 18.32a–c; energy ratio 18.33; max height anomaly 18.34; forced QG PV and streamfunction Poisson 18.35a/b; Fourier expansions 18.36a/b and eq053 using tsum over ℤ modes with Complex.exp; spectral PV/coefficient/poisson equations 18.37–18.40; Fourier Jacobian 18.41 and spectral QG 18.42 (modal sums as scalar placeholders).
+- Chapter 19: radiative balance 19.1–19.6b (numeric values 227, 65.3, 0.64); Boussinesq momentum/hydrostatic/incompressibility/heat equations 19.7a–e; mean hydrostatic/continuity/meridional momentum/thermal-wind 19.8–19.11 (Reynolds-stress terms as scalar placeholders).
+- lake build (21285 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
+- Remaining: ch19 21, ch20 60, ch21 23, ch22 71 (175).
