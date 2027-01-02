@@ -1546,3 +1546,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: sigma-form Brunt-Väisälä 11.14; density/pressure step scales 11.15/11.16; velocity stack 11.17; aspect-ratio scalings 11.18/11.21/11.23 and eq029; Froude number 11.19, Rossby number 11.20; geostrophic scale eq027; rotation velocity 11.22; bounds 11.24/11.25 (≲ as ≤); Burger number 11.26; Rossby deformation radius 11.27. Uses Real abs and pi-free power formulas as appropriate.
 - Chapter 11: 18→34/34 verified (33 kernel_verified + 1 semantic_reviewed; 0 extracted). Global: 933 verified (761 kernel_verified + 172 semantic_reviewed), extracted 659. Reinsert: ch11 skipped 34; derivations 1237. typecheck, lake build (20317 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapter 12.
+
+
+## 130. Chapter 12 Lean batch 1: isopycnal coordinates and layered shallow-water model (18 equations)
+
+- Added fixtures for eq001, 12.1–12.14, eq005 and eq018 (combined 933→951; progressive 845→863). Results: 15 kernel_verified + 3 semantic_reviewed (12.4, 12.10, 12.13).
+- Formalization: isopycnal chain-rule identities eq001/12.1/12.2; hydrostatic relation 12.3 and pressure-gradient transformation eq005; Montgomery potential 12.4/12.5; isopycnal vertical velocity 12.6 and material derivative 12.7; momentum equations 12.8a/b and layer continuity 12.9; layer thickness 12.10, bottom interface 12.11, interface recursion 12.12, first-interface pressure 12.13, pressure recursion 12.14, two-layer example eq018. Derivative terms are scalar placeholders; chained equalities are conjunctions.
+- Chapter 12: 0→18/53 verified (15 kernel_verified + 3 semantic_reviewed; 35 extracted). Global: 951 verified (776 kernel_verified + 175 semantic_reviewed), extracted 641. Reinsert: ch12 inserted 35 / skipped 18; derivations 1237. typecheck, lake build (20353 jobs), npm test 38/38 pass.
