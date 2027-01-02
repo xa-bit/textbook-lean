@@ -1509,3 +1509,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 10.1a–10.11 (combined 823→841; progressive 735→753). Results: 14 kernel_verified + 4 semantic_reviewed (10.4b, 10.4c, 10.8, 10.11).
 - Formalization: nonlinear momentum 10.1a/b, hydrostatic balance 10.1c, incompressibility 10.1d; horizontally nondivergent 10.2; mean zonal geostrophic balance 10.3; velocity/pressure decompositions 10.4a–c (functions); linearized perturbation equations 10.5a–c; perturbation streamfunction 10.6; Rayleigh vorticity equation 10.7; complex normal-mode ansatz 10.8; Rayleigh equation 10.9; boundary conditions 10.10; complex phase-speed decomposition 10.11. Derivative terms are scalar placeholders; declarative statements.
 - Chapter 10: 0→18/76 verified (14 kernel_verified + 4 semantic_reviewed; 58 extracted). Global: 841 verified (676 kernel_verified + 165 semantic_reviewed), extracted 751. Reinsert: ch10 inserted 58 / skipped 18; derivations 1237. typecheck, lake build (20133 jobs), npm test 38/38 pass.
+
+
+## 125. Chapter 10 Lean batch 2: Rayleigh stability bounds and Fjortoft criterion (18 equations)
+
+- Added fixtures for 10.12–10.29 (combined 841→859; progressive 753→771). All 18 kernel_verified.
+- Formalization: Rayleigh integral identity 10.12, imaginary-part condition 10.13, PV-gradient derivative identity 10.14 (Real.deriv), growth-rate identity 10.15, Fjortoft integral 10.16 and integrand 10.17, Rayleigh transformation 10.18, amplitude equation 10.19 (Real.deriv), real/imaginary integral conditions 10.20–10.22 (real interval integrals), phase-speed bounds 10.23, nonnegative integral 10.24, semicircle inequality/bound 10.25/10.26, growth-rate bound 10.27, sharper bounds 10.28/10.29. Some integral terms are aggregated scalar placeholders.
+- Chapter 10: 18→36/76 verified (32 kernel_verified + 4 semantic_reviewed; 40 extracted). Global: 859 verified (694 kernel_verified + 165 semantic_reviewed), extracted 733. Reinsert: ch10 inserted 40 / skipped 36; derivations 1237. typecheck, lake build (20169 jobs), npm test 38/38 pass.

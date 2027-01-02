@@ -110069,6 +110069,3124 @@
         "fidelityGaps": []
       },
       "equationNumber": "10.11"
+    },
+    {
+      "title": "Rayleigh integral identity",
+      "summary": "Multiplying (10.9) by phi*, integrating from 0 to L, and integrating by parts with vanishing endpoint values yields (10.12).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.12",
+        "10.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_endpoint_phi_10_12",
+          "statement": "phi(0)=phi(L)=0.",
+          "explanation": "This removes the boundary term [phi* dphi/dy]_0^L produced by integration by parts. It is the role of the earlier boundary condition (10.10), which is not quoted in the supplied surrounding text.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.12",
+          "equations": [
+            "10.9"
+          ]
+        },
+        {
+          "key": "sufficient_smoothness_10_12",
+          "statement": "phi is twice differentiable and the relevant derivatives and products are integrable, so integration by parts and complex conjugation under differentiation are valid.",
+          "explanation": "The text states that integration by parts is performed, which implicitly requires enough smoothness of phi.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.12",
+          "equations": [
+            "10.9"
+          ]
+        },
+        {
+          "key": "coefficient_integrable_10_12",
+          "statement": "The product [(beta0 - d^2 ubar/dy^2)/(ubar-c)] |phi|^2 is integrable on the interval.",
+          "explanation": "Needed to interpret the weighted integral in (10.12); in particular, behavior at a possible critical point ubar(y)=c is not discussed in the supplied excerpt.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.12",
+          "equations": [
+            "10.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying (10.9) by phi*, integrating from 0 to L, and integrating by parts with vanishing endpoint values yields (10.12).",
+        "steps": [
+          {
+            "previousExpression": "d^2 phi/dy^2 - k^2 phi + [(beta0 - d^2 ubar/dy^2)/(ubar(y)-c)] phi = 0",
+            "resultExpression": "∫_0^L phi* (d^2 phi/dy^2) dy - k^2 ∫_0^L |phi|^2 dy + ∫_0^L [(beta0 - d^2 ubar/dy^2)/(ubar-c)] |phi|^2 dy = 0",
+            "operation": "Multiply equation (10.9) by phi* and integrate over 0<y<L.",
+            "explanation": "Since phi*phi=|phi|^2, the two algebraic terms become weighted integrals.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_smoothness_10_12",
+              "coefficient_integrable_10_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫_0^L phi* (d^2 phi/dy^2) dy",
+            "resultExpression": "[phi* dphi/dy]_0^L - ∫_0^L |dphi/dy|^2 dy",
+            "operation": "Integrate by parts once and use (dphi/dy)* = d(phi*)/dy.",
+            "explanation": "The derivative product equals the squared modulus of dphi/dy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_smoothness_10_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[phi* dphi/dy]_0^L",
+            "resultExpression": "0",
+            "operation": "Apply the endpoint conditions.",
+            "explanation": "Both endpoint evaluations contain the factor phi(0) or phi(L), so they vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_endpoint_phi_10_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- ∫_0^L |dphi/dy|^2 dy - k^2 ∫_0^L |phi|^2 dy + ∫_0^L [(beta0 - d^2 ubar/dy^2)/(ubar-c)] |phi|^2 dy = 0",
+            "resultExpression": "- ∫_0^L (|dphi/dy|^2 + k^2 |phi|^2) dy + ∫_0^L [(beta0 - d^2 ubar/dy^2)/(ubar-c)] |phi|^2 dy = 0",
+            "operation": "Combine the two negative integral terms and write ubar-c in the denominator.",
+            "explanation": "This is equation (10.12).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt does not directly state the endpoint condition or smoothness assumptions; they are represented above as implicit assumptions.",
+          "No critical-layer condition or prescription is given for integrability if ubar(y)=c on the interval.",
+          "The two integral terms are aggregated as scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rayleigh_identity_10_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq12 (gradTerm potentialTerm : ℝ) : Prop :=\n  -gradTerm + potentialTerm = 0",
+        "declarationCode": "theorem rayleigh_identity_10_12 (gradTerm potentialTerm : ℝ) :\n    gfd10_eq12 gradTerm potentialTerm ↔ -gradTerm + potentialTerm = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gradTerm",
+          "potentialTerm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rayleigh_identity_10_12",
+            "description": "Rayleigh integral identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.12"
+    },
+    {
+      "title": "Imaginary-part condition for instability",
+      "summary": "Taking the imaginary part of equation 10.12 after inserting c = c_r + i c_i makes the derivative-modulus term vanish and leaves c_i times the integral of (beta_0 - u_bar'') |phi|^2/|u_bar-c|^2, yielding 10.13.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.13",
+        "10.12",
+        "10.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "real_basic_state_10_13",
+          "statement": "beta_0 and u_bar(y) are real-valued on 0 <= y <= L.",
+          "explanation": "This ensures A(y) = beta_0 - d^2 u_bar/dy^2 is real, so the imaginary part of A/(u_bar-c) comes solely from the reciprocal.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.13",
+          "equations": [
+            "10.12",
+            "10.11"
+          ]
+        },
+        {
+          "key": "nonzero_phase_denominator_10_13",
+          "statement": "u_bar(y) - c is nonzero where the rational integrand is manipulated.",
+          "explanation": "This permits rationalizing 1/(u_bar-c); it is automatic when c_i is nonzero and formal or improper otherwise.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.13",
+          "equations": [
+            "10.12",
+            "10.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the imaginary part of equation 10.12 after inserting c = c_r + i c_i makes the derivative-modulus term vanish and leaves c_i times the integral of (beta_0 - u_bar'') |phi|^2/|u_bar-c|^2, yielding 10.13.",
+        "steps": [
+          {
+            "previousExpression": "-∫_0^L (|d phi/dy|^2 + k^2 |phi|^2) dy + ∫_0^L A(y)/(u_bar(y)-c) |phi|^2 dy = 0, with A(y)=beta_0 - d^2 u_bar/dy^2",
+            "resultExpression": "Im[ ∫_0^L A(y)/(u_bar(y)-c) |phi|^2 dy ] = 0",
+            "operation": "split equation 10.12 into real and imaginary parts and note that the first integral is real",
+            "explanation": "Modulus squares |d phi/dy|^2 and |phi|^2 are real, so the first integral contributes no imaginary part.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_basic_state_10_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u_bar(y)-c = (u_bar(y)-c_r)-i c_i",
+            "resultExpression": "1/(u_bar(y)-c) = (u_bar(y)-c_r+i c_i)/|u_bar(y)-c|^2 = (u_bar(y)-c_r)/|u_bar(y)-c|^2 + i c_i/|u_bar(y)-c|^2",
+            "operation": "substitute c = c_r + i c_i and rationalize the complex reciprocal",
+            "explanation": "This isolates the imaginary part of 1/(u_bar-c).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_phase_denominator_10_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Im[ A(y)/(u_bar(y)-c) |phi|^2 ]",
+            "resultExpression": "A(y) c_i |phi|^2 / |u_bar(y)-c|^2",
+            "operation": "multiply the imaginary part of the reciprocal by the real factors A(y) and |phi|^2",
+            "explanation": "A(y) and |phi|^2 are real, so only Im[1/(u_bar-c)] survives.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_basic_state_10_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Im[ ∫_0^L A(y)/(u_bar(y)-c) |phi|^2 dy ] = 0",
+            "resultExpression": "c_i ∫_0^L (beta_0 - d^2 u_bar/dy^2) |phi|^2 / |u_bar-c|^2 dy = 0",
+            "operation": "insert the integrand's imaginary part and factor the y-independent c_i out of the integral",
+            "explanation": "This is exactly target equation 10.13.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_basic_state_10_13",
+              "nonzero_phase_denominator_10_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not specify how to treat a critical point u_bar = c_r when c_i = 0; equation 10.12 and the algebraic manipulation are understood where the denominator is nonzero or as an improper limit.",
+          "The weighted integral over [0,L] is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "imaginary_part_condition_10_13",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq13 (ci weightedIntegral : ℝ) : Prop :=\n  ci * weightedIntegral = 0",
+        "declarationCode": "theorem imaginary_part_condition_10_13 (ci weightedIntegral : ℝ) :\n    gfd10_eq13 ci weightedIntegral ↔ ci * weightedIntegral = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ci",
+          "weightedIntegral"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "imaginary_part_condition_10_13",
+            "description": "Imaginary-part condition for instability"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.13"
+    },
+    {
+      "title": "Potential-vorticity gradient identity",
+      "summary": "Equation (10.14) is the calculus identity obtained by differentiating the total basic-flow vorticity $f_{0}+\\beta_{0}y-d\\bar{u}/dy$ with respect to $y$ while treating $f_{0}$ and $\\beta_{0}$ as constants.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "total_vorticity_basic_flow_10_14",
+          "statement": "The total vorticity of the basic zonal flow is $T(y)=f_{0}+\\beta_{0}y-\\frac{d\\bar{u}}{dy}$.",
+          "explanation": "The text explicitly identifies this expression as the total vorticity of the basic flow, so its y-derivative is the right-hand side of the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.14",
+          "equations": []
+        },
+        {
+          "key": "f0_constant_in_y_10_14",
+          "statement": "$\\frac{df_{0}}{dy}=0$.",
+          "explanation": "Differentiation of $f_{0}+\\beta_{0}y$ requires the reference Coriolis parameter $f_{0}$ to be independent of $y$.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.14",
+          "equations": []
+        },
+        {
+          "key": "beta0_constant_in_y_10_14",
+          "statement": "$\\frac{d\\beta_{0}}{dy}=0$, hence $\\frac{d(\\beta_{0}y)}{dy}=\\beta_{0}$.",
+          "explanation": "The derivative of the planetary-vorticity contribution $\\beta_{0}y$ is $\\beta_{0}$ when $\\beta_{0}$ is treated as constant.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.14",
+          "equations": []
+        },
+        {
+          "key": "ubar_twice_differentiable_10_14",
+          "statement": "$\\bar{u}(y)$ is twice differentiable with respect to $y$ in the domain.",
+          "explanation": "The expression $d^{2}\\bar{u}/dy^{2}$ and differentiation of $d\\bar{u}/dy$ require this smoothness.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.14",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.14) is the calculus identity obtained by differentiating the total basic-flow vorticity $f_{0}+\\beta_{0}y-d\\bar{u}/dy$ with respect to $y$ while treating $f_{0}$ and $\\beta_{0}$ as constants.",
+        "steps": [
+          {
+            "previousExpression": "$T(y)=f_{0}+\\beta_{0}y-\\frac{d\\bar{u}}{dy}$",
+            "resultExpression": "$\\frac{dT}{dy}=\\frac{d}{dy}\\left(f_{0}+\\beta_{0}y-\\frac{d\\bar{u}}{dy}\\right)$",
+            "operation": "Differentiate the identified total basic-flow vorticity with respect to $y$.",
+            "explanation": "The right-hand side of (10.14) is the y-derivative of the basic-flow total vorticity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "total_vorticity_basic_flow_10_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$\\frac{d}{dy}\\left(f_{0}+\\beta_{0}y-\\frac{d\\bar{u}}{dy}\\right)$",
+            "resultExpression": "$\\frac{df_{0}}{dy}+\\frac{d(\\beta_{0}y)}{dy}-\\frac{d^{2}\\bar{u}}{dy^{2}}$",
+            "operation": "Differentiate term by term.",
+            "explanation": "Linearity of the derivative separates the three terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ubar_twice_differentiable_10_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$\\frac{df_{0}}{dy}+\\frac{d(\\beta_{0}y)}{dy}-\\frac{d^{2}\\bar{u}}{dy^{2}}$",
+            "resultExpression": "$0+\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}$",
+            "operation": "Apply zero y-derivative for $f_{0}$ and constant-derivative rule for $\\beta_{0}y$.",
+            "explanation": "$f_{0}$ and $\\beta_{0}$ are constant with respect to the latitudinal coordinate $y$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f0_constant_in_y_10_14",
+              "beta0_constant_in_y_10_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "$\\frac{d}{dy}\\left(f_{0}+\\beta_{0}y-\\frac{d\\bar{u}}{dy}\\right)=\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}$",
+            "resultExpression": "$\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}=\\frac{d}{dy}\\left(f_{0}+\\beta_{0}y-\\frac{d\\bar{u}}{dy}\\right)$",
+            "operation": "Reverse the equality to match the orientation of equation (10.14).",
+            "explanation": "Equality is symmetric, yielding the displayed form of (10.14).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv for ū(y) and its derivative."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pv_gradient_identity_10_14",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq14 (ubar : ℝ → ℝ) (f0 beta0 y : ℝ) : Prop :=\n  beta0 - deriv (fun ζ : ℝ => deriv ubar ζ) y =\n    deriv (fun ζ : ℝ => f0 + beta0 * ζ - deriv ubar ζ) y",
+        "declarationCode": "theorem pv_gradient_identity_10_14 (ubar : ℝ → ℝ) (f0 beta0 y : ℝ) :\n    gfd10_eq14 ubar f0 beta0 y ↔\n      beta0 - deriv (fun ζ : ℝ => deriv ubar ζ) y =\n        deriv (fun ζ : ℝ => f0 + beta0 * ζ - deriv ubar ζ) y :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ubar",
+          "f0",
+          "beta0",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pv_gradient_identity_10_14",
+            "description": "Potential-vorticity gradient identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.14"
+    },
+    {
+      "title": "Growth-rate integral identity",
+      "summary": "Taking the real part of (10.12), using c = c_r + i c_i and Re[1/(u_bar - c)] = (u_bar - c_r)/|u_bar - c|², gives the stated equality (10.15).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.15",
+        "10.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c_real_imaginary_decomposition_10_15",
+          "statement": "c = c_r + i c_i with c_r and c_i real.",
+          "explanation": "This decomposition is needed to separate the real part of 1/(u_bar - c).",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.15",
+          "equations": [
+            "10.12"
+          ]
+        },
+        {
+          "key": "real_coefficients_and_wavenumber_10_15",
+          "statement": "u_bar, its second derivative, beta_0, and the horizontal wavenumber k are real-valued.",
+          "explanation": "These quantities multiply |phi|², so the real part acts only on the reciprocal factor in (10.12).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.15",
+          "equations": [
+            "10.12"
+          ]
+        },
+        {
+          "key": "modulus_squares_are_real_10_15",
+          "statement": "|phi|² and |d phi/dy|² are real-valued.",
+          "explanation": "Modulus squares are real, making the right-hand integral in (10.12) real and permitting direct passage to the real part.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.15",
+          "equations": [
+            "10.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the real part of (10.12), using c = c_r + i c_i and Re[1/(u_bar - c)] = (u_bar - c_r)/|u_bar - c|², gives the stated equality (10.15).",
+        "steps": [
+          {
+            "previousExpression": "−∫₀ᴸ (|dφ/dy|² + k²|φ|²) dy + ∫₀ᴸ [A/(ū − c)] |φ|² dy = 0, where A = β₀ − d²ū/dy²",
+            "resultExpression": "The equation whose real part must be evaluated",
+            "operation": "Start from (10.12) and denote A = β₀ − d²ū/dy²",
+            "explanation": "Equation (10.12) is the supplied premise for the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ū − c",
+            "resultExpression": "(ū − c_r) − i c_i and |ū − c|² = (ū − c_r)² + c_i²",
+            "operation": "Substitute c = c_r + i c_i and form the modulus squared",
+            "explanation": "This separates the denominator into real and imaginary components.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_real_imaginary_decomposition_10_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "1/[(ū − c_r) − i c_i]",
+            "resultExpression": "[(ū − c_r) + i c_i]/[(ū − c_r)² + c_i²], hence Re[1/(ū − c)] = (ū − c_r)/|ū − c|²",
+            "operation": "Rationalize the denominator and take its real part",
+            "explanation": "Only this real part contributes when the real part of (10.12) is taken.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_real_imaginary_decomposition_10_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Re{[A/(ū − c)] |φ|²}",
+            "resultExpression": "A(ū − c_r)|φ|²/|ū − c|²",
+            "operation": "Move the real modulus square outside the real-part operation",
+            "explanation": "A and |φ|² are real, so the real part affects only 1/(ū − c).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_coefficients_and_wavenumber_10_15",
+              "modulus_squares_are_real_10_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "−∫₀ᴸ (|dφ/dy|² + k²|φ|²) dy + ∫₀ᴸ [A/(ū − c)] |φ|² dy = 0",
+            "resultExpression": "−∫₀ᴸ (|dφ/dy|² + k²|φ|²) dy + ∫₀ᴸ (ū − c_r)A|φ|²/|ū − c|² dy = 0",
+            "operation": "Take the real part of the whole equality",
+            "explanation": "The modulus-square integral is already real, and the second integral reduces by the preceding identity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_coefficients_and_wavenumber_10_15",
+              "modulus_squares_are_real_10_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "−∫₀ᴸ (|dφ/dy|² + k²|φ|²) dy + ∫₀ᴸ (ū − c_r)A|φ|²/|ū − c|² dy = 0",
+            "resultExpression": "∫₀ᴸ (ū − c_r)(β₀ − d²ū/dy²)|φ|²/|ū − c|² dy = ∫₀ᴸ (|dφ/dy|² + k²|φ|²) dy",
+            "operation": "Move the energy term to the right-hand side and restore A",
+            "explanation": "This rearrangement is exactly (10.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The two integrals are aggregated as scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "growth_rate_identity_10_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq15 (weightedIntegral gradTerm : ℝ) : Prop :=\n  weightedIntegral = gradTerm",
+        "declarationCode": "theorem growth_rate_identity_10_15 (weightedIntegral gradTerm : ℝ) :\n    gfd10_eq15 weightedIntegral gradTerm ↔ weightedIntegral = gradTerm :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "weightedIntegral",
+          "gradTerm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "growth_rate_identity_10_15",
+            "description": "Growth-rate integral identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.15"
+    },
+    {
+      "title": "Fjortoft integral condition",
+      "summary": "In the unstable case the weighted integral in (10.13) vanishes; multiplying it by c_r - ū₀ and adding it to (10.15) replaces ū - c_r by ū - ū₀, while the positive right-hand side of (10.15) yields the strict inequality in (10.16).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.16",
+        "10.13",
+        "10.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "unstable_case_vanishing_integral_10_16",
+          "statement": "In the unstable case, ∫[0,L] (β0 - d²ū/dy²) |φ|² / |ū - c|² dy = 0.",
+          "explanation": "This removes the contribution of (10.13) before adding it to (10.15).",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.16",
+          "equations": [
+            "10.13",
+            "10.15"
+          ]
+        },
+        {
+          "key": "u0_any_real_constant_10_16",
+          "statement": "The multiplier shift ū₀ can be chosen as any real constant.",
+          "explanation": "It is multiplied into the vanishing integral and then combined with the c_r term from (10.15).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.16",
+          "equations": [
+            "10.13",
+            "10.15"
+          ]
+        },
+        {
+          "key": "nonzero_perturbation_10_16",
+          "statement": "The perturbation is non-zero, hence ∫[0,L] (|dφ/dy|² + k²|φ|²) dy > 0.",
+          "explanation": "The right-hand side of (10.15) must be strictly positive in order to obtain the strict inequality in (10.16).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.16",
+          "equations": [
+            "10.13",
+            "10.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In the unstable case the weighted integral in (10.13) vanishes; multiplying it by c_r - ū₀ and adding it to (10.15) replaces ū - c_r by ū - ū₀, while the positive right-hand side of (10.15) yields the strict inequality in (10.16).",
+        "steps": [
+          {
+            "previousExpression": "c_i ∫[0,L] (β0 - d²ū/dy²) |φ|² / |ū-c|² dy = 0 from (10.13)",
+            "resultExpression": "∫[0,L] (β0 - d²ū/dy²) |φ|² / |ū-c|² dy = 0",
+            "operation": "Use the explicitly stated unstable-case consequence that the integral appearing in (10.13) vanishes.",
+            "explanation": "This supplies the zero term that can be multiplied and added to (10.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unstable_case_vanishing_integral_10_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.13",
+              "10.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫[0,L] (β0 - d²ū/dy²) |φ|² / |ū-c|² dy = 0",
+            "resultExpression": "(c_r - ū₀) ∫[0,L] (β0 - d²ū/dy²) |φ|² / |ū-c|² dy = 0",
+            "operation": "Multiply the vanishing integral by the real constant c_r - ū₀ and move it inside the integral by linearity.",
+            "explanation": "The multiplier c_r - ū₀ is constant with respect to y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u0_any_real_constant_10_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.13",
+              "10.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫[0,L] (ū - c_r)(β0 - d²ū/dy²) |φ|² / |ū-c|² dy = ∫[0,L] (|dφ/dy|² + k²|φ|²) dy from (10.15), plus (c_r - ū₀) ∫[0,L] (β0 - d²ū/dy²) |φ|² / |ū-c|² dy = 0",
+            "resultExpression": "∫[0,L] [(ū - c_r) + (c_r - ū₀)](β0 - d²ū/dy²) |φ|² / |ū-c|² dy = ∫[0,L] (|dφ/dy|² + k²|φ|²) dy",
+            "operation": "Add the multiplied zero integral to (10.15) and combine the integrands.",
+            "explanation": "The common factors (β0 - d²ū/dy²)|φ|²/|ū-c|² allow the coefficients to be added.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u0_any_real_constant_10_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.13",
+              "10.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫[0,L] [(ū - c_r) + (c_r - ū₀)](β0 - d²ū/dy²) |φ|² / |ū-c|² dy = ∫[0,L] (|dφ/dy|² + k²|φ|²) dy",
+            "resultExpression": "∫[0,L] (ū - ū₀)(β0 - d²ū/dy²) |φ|² / |ū-c|² dy = ∫[0,L] (|dφ/dy|² + k²|φ|²) dy",
+            "operation": "Simplify (ū - c_r) + (c_r - ū₀) to ū - ū₀.",
+            "explanation": "The c_r terms cancel algebraically.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.13",
+              "10.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫[0,L] (ū - ū₀)(β0 - d²ū/dy²) |φ|² / |ū-c|² dy = ∫[0,L] (|dφ/dy|² + k²|φ|²) dy",
+            "resultExpression": "∫[0,L] (ū - ū₀)(β0 - d²ū/dy²) |φ|² / |ū-c|² dy > 0",
+            "operation": "Use strict positivity of the right-hand side of (10.15) for a non-zero perturbation.",
+            "explanation": "The integrated squared derivative and k²|φ|² terms are non-negative and not both identically zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_perturbation_10_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.13",
+              "10.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The Fjørtoft integral is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fjortoft_integral_10_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq16 (fjortoftIntegral : ℝ) : Prop := fjortoftIntegral > 0",
+        "declarationCode": "theorem fjortoft_integral_10_16 (fjortoftIntegral : ℝ) :\n    gfd10_eq16 fjortoftIntegral ↔ fjortoftIntegral > 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "fjortoftIntegral"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fjortoft_integral_10_16",
+            "description": "Fjortoft integral condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.16"
+    },
+    {
+      "title": "Fjortoft integrand",
+      "summary": "Equation 10.17 is the numerator factor isolated from the integrand of the integral inequality 10.16, the remaining factor being the nonnegative scalar weight |\\phi|^2/|\\bar{u}-c|^2.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.17",
+        "10.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bar_u0_constant_10_17",
+          "statement": "\\bar{u}_{0} is a constant independent of y.",
+          "explanation": "The text identifies \\bar{u}_{0} as an arbitrary constant parameter in the factor extracted from the integrand of 10.16.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.17",
+          "equations": [
+            "10.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 10.17 is the numerator factor isolated from the integrand of the integral inequality 10.16, the remaining factor being the nonnegative scalar weight |\\phi|^2/|\\bar{u}-c|^2.",
+        "steps": [
+          {
+            "previousExpression": "\\int_{0}^{L} (\\bar{u}-\\bar{u}_{0})\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\frac{|\\phi|^{2}}{|\\bar{u}-c|^{2}}\\,dy>0",
+            "resultExpression": "(\\bar{u}-\\bar{u}_{0})\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)",
+            "operation": "Factor the integrand as the displayed numerator factor multiplied by |\\phi|^2/|\\bar{u}-c|^2, then display the numerator factor separately as 10.17.",
+            "explanation": "This isolates the y-dependent factor whose sign controls the sign of the integrand in 10.16; the surrounding prose accordingly refers to this expression needing to be positive somewhere.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bar_u0_constant_10_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Q names the Fjørtoft integrand; d2ubar is a scalar placeholder for d²ū/dy²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fjortoft_integrand_10_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq17 (Q ubar ubar0 beta0 d2ubar : ℝ) : Prop :=\n  Q = (ubar - ubar0) * (beta0 - d2ubar)",
+        "declarationCode": "theorem fjortoft_integrand_10_17 (Q ubar ubar0 beta0 d2ubar : ℝ) :\n    gfd10_eq17 Q ubar ubar0 beta0 d2ubar ↔\n      Q = (ubar - ubar0) * (beta0 - d2ubar) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "ubar",
+          "ubar0",
+          "beta0",
+          "d2ubar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fjortoft_integrand_10_17",
+            "description": "Fjortoft integrand"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.17"
+    },
+    {
+      "title": "Rayleigh transformation",
+      "summary": "Equation (10.18) is introduced as a defining change of variable, phi = (bar{u} - c) a, to begin the subsequent transformation of (10.9), so it is a primitive premise rather than a consequence of earlier numbered equations.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "change_of_variable_to_a_10_18",
+          "statement": "a is a newly introduced dependent variable, and phi is defined by phi = (bar{u} - c) a.",
+          "explanation": "The text explicitly introduces (10.18) as the starting change of variable, rather than deriving it from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.18",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.18) is introduced as a defining change of variable, phi = (bar{u} - c) a, to begin the subsequent transformation of (10.9), so it is a primitive premise rather than a consequence of earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "phi; newly introduced dependent variable a",
+            "resultExpression": "\\phi = (\\bar{u} - c)a",
+            "operation": "define the change of variable",
+            "explanation": "The textbook begins the analysis by defining a through equation (10.18).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "change_of_variable_to_a_10_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex quantities are represented by scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rayleigh_transformation_10_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq18 (phi ubar c a : ℝ) : Prop :=\n  phi = (ubar - c) * a",
+        "declarationCode": "theorem rayleigh_transformation_10_18 (phi ubar c a : ℝ) :\n    gfd10_eq18 phi ubar c a ↔ phi = (ubar - c) * a :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "phi",
+          "ubar",
+          "c",
+          "a"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rayleigh_transformation_10_18",
+            "description": "Rayleigh transformation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.18"
+    },
+    {
+      "title": "Rayleigh amplitude equation",
+      "summary": "Setting beta_0 to zero in equation 10.9, substituting phi=(ubar-c)a from equation 10.18, cancelling the ubar'' terms, and multiplying by ubar-c yields the self-adjoint product-rule form that is equation 10.19.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.19",
+        "10.9",
+        "10.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "beta0_zero_10_19",
+          "statement": "beta_0 = 0",
+          "explanation": "This removes the beta_0 contribution from the coefficient of phi/(ubar-c) in equation 10.9.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.19",
+          "equations": [
+            "10.9",
+            "10.18"
+          ]
+        },
+        {
+          "key": "smooth_fields_10_19",
+          "statement": "ubar(y) and a(y) are sufficiently differentiable for the product rule up to second derivatives.",
+          "explanation": "The derivation differentiates phi=(ubar-c)a twice and applies the product rule to d/dy[(ubar-c)^2 da/dy].",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.19",
+          "equations": [
+            "10.9",
+            "10.18"
+          ]
+        },
+        {
+          "key": "c_y_independent_10_19",
+          "statement": "c is independent of y.",
+          "explanation": "Thus d^2(ubar-c)/dy^2 = d^2 ubar/dy^2 and d(ubar-c)/dy = d ubar/dy in the expansion.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.19",
+          "equations": [
+            "10.9",
+            "10.18"
+          ]
+        },
+        {
+          "key": "nonzero_shear_relative_speed_10_19",
+          "statement": "ubar(y) - c is nonzero where equation 10.9 is used.",
+          "explanation": "Equation 10.9 contains the coefficient 1/(ubar-c), and equation 10.18 defines a=phi/(ubar-c).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.19",
+          "equations": [
+            "10.9",
+            "10.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting beta_0 to zero in equation 10.9, substituting phi=(ubar-c)a from equation 10.18, cancelling the ubar'' terms, and multiplying by ubar-c yields the self-adjoint product-rule form that is equation 10.19.",
+        "steps": [
+          {
+            "previousExpression": "(ubar - c) phi'' - k^2 (ubar - c) phi + (beta_0 - ubar'') phi = 0 with beta_0 = 0 and phi = (ubar - c) a",
+            "resultExpression": "U'' a + 2 U' a' + U a'' - k^2 U a - U'' a = 0, where U = ubar - c",
+            "operation": "Substitute phi=Ua and beta_0=0, then expand phi'' by the product rule.",
+            "explanation": "With c independent of y, U''=ubar'', so the coefficient term contributes -U'' a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "beta0_zero_10_19",
+              "smooth_fields_10_19",
+              "c_y_independent_10_19",
+              "nonzero_shear_relative_speed_10_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U'' a + 2 U' a' + U a'' - k^2 U a - U'' a = 0",
+            "resultExpression": "U a'' + 2 U' a' - k^2 U a = 0",
+            "operation": "Cancel U''a against -U''a.",
+            "explanation": "The barotropic-vorticity-gradient term cancels identically after the substitution when beta_0 is zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "beta0_zero_10_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U a'' + 2 U' a' - k^2 U a = 0",
+            "resultExpression": "U^2 a'' + 2 U U' a' - k^2 U^2 a = 0",
+            "operation": "Multiply the equation by U = ubar - c.",
+            "explanation": "This prepares the first two terms to be written as a total derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_shear_relative_speed_10_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U^2 a'' + 2 U U' a' - k^2 U^2 a = 0",
+            "resultExpression": "d/dy[(ubar - c)^2 da/dy] - k^2 (ubar - c)^2 a = 0",
+            "operation": "Apply the product rule U^2 a'' + 2 U U' a' = d/dy[U^2 a'] and restore U=ubar-c.",
+            "explanation": "This is exactly equation 10.19 in conservative form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_10_19",
+              "c_y_independent_10_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv in y for a(y)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rayleigh_amplitude_equation_10_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq19 (a : ℝ → ℝ) (ubar c k y : ℝ) : Prop :=\n  deriv (fun ζ : ℝ => (ubar - c) ^ 2 * deriv a ζ) y -\n    k ^ 2 * (ubar - c) ^ 2 * a y = 0",
+        "declarationCode": "theorem rayleigh_amplitude_equation_10_19 (a : ℝ → ℝ) (ubar c k y : ℝ) :\n    gfd10_eq19 a ubar c k y ↔\n      deriv (fun ζ : ℝ => (ubar - c) ^ 2 * deriv a ζ) y -\n        k ^ 2 * (ubar - c) ^ 2 * a y = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "ubar",
+          "c",
+          "k",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rayleigh_amplitude_equation_10_19",
+            "description": "Rayleigh amplitude equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.19"
+    },
+    {
+      "title": "Real-part integral condition",
+      "summary": "Multiplying the amplitude equation 10.19 by a* and integrating by parts with vanishing endpoint boundary terms gives ∫(u_bar-c)^2 P dy = 0; using c = c_r + i c_i and taking the real part yields equation 10.20.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.20",
+        "10.19",
+        "10.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_on_closed_interval_10_20",
+          "statement": "a and u_bar are sufficiently smooth on [0,L], so that integration by parts is valid and the endpoint boundary term is well defined.",
+          "explanation": "The reduction from the differential equation to an integral identity uses integration by parts in y.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.20",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "boundary_endpoint_vanishing_10_20",
+          "statement": "a(0)=a(L)=0.",
+          "explanation": "This makes the boundary term after integration by parts vanish.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.20",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "p_definition_10_20",
+          "statement": "P = |da/dy|^2 + k^2 |a|^2 is a nonzero positive real quantity.",
+          "explanation": "This identifies the positive weight P appearing in the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.20",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the amplitude equation 10.19 by a* and integrating by parts with vanishing endpoint boundary terms gives ∫(u_bar-c)^2 P dy = 0; using c = c_r + i c_i and taking the real part yields equation 10.20.",
+        "steps": [
+          {
+            "previousExpression": "d/dy[(u_bar-c)^2 da/dy] - k^2 (u_bar-c)^2 a = 0",
+            "resultExpression": "∫_0^L a* d/dy[(u_bar-c)^2 da/dy] dy - k^2 ∫_0^L (u_bar-c)^2 |a|^2 dy = 0",
+            "operation": "multiply by a* and integrate from 0 to L",
+            "explanation": "This is the operation described immediately before the target equation, with a*a = |a|^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_on_closed_interval_10_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫_0^L a* d/dy[(u_bar-c)^2 da/dy] dy",
+            "resultExpression": "[a*(u_bar-c)^2 da/dy]_0^L - ∫_0^L (u_bar-c)^2 |da/dy|^2 dy",
+            "operation": "integrate by parts in y",
+            "explanation": "The derivative of a* is the complex conjugate of da/dy, so their product gives |da/dy|^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_on_closed_interval_10_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[a*(u_bar-c)^2 da/dy]_0^L - ∫_0^L (u_bar-c)^2 |da/dy|^2 dy - k^2 ∫_0^L (u_bar-c)^2 |a|^2 dy = 0",
+            "resultExpression": "∫_0^L (u_bar-c)^2 P dy = 0",
+            "operation": "set the endpoint boundary term to zero, collect terms, and define P",
+            "explanation": "With a(0)=a(L)=0 the boundary contribution vanishes; multiplying by -1 and inserting P = |da/dy|^2 + k^2|a|^2 gives the compact integral identity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_endpoint_vanishing_10_20",
+              "p_definition_10_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫_0^L (u_bar-c)^2 P dy = 0",
+            "resultExpression": "∫_0^L [(u_bar-c_r)^2 - c_i^2 - 2 i c_i (u_bar-c_r)] P dy = 0",
+            "operation": "substitute c = c_r + i c_i and square u_bar-c",
+            "explanation": "Here u_bar and c_r, c_i are real, so the square separates into real and imaginary parts.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫_0^L [(u_bar-c_r)^2 - c_i^2 - 2 i c_i (u_bar-c_r)] P dy = 0",
+            "resultExpression": "∫_0^L [(u_bar-c_r)^2 - c_i^2] P dy = 0",
+            "operation": "take the real part of the complex integral equation",
+            "explanation": "The real part of the integrand is [(u_bar-c_r)^2 - c_i^2]P because P is real; this is equation 10.20.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "p_definition_10_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses actual interval integral ∫₀ᴸ; P is the positive weight function."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "real_part_condition_10_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq20 (ubar P : ℝ → ℝ) (cr ci L : ℝ) : Prop :=\n  (∫ y in (0:ℝ)..L, ((ubar y - cr) ^ 2 - ci ^ 2) * P y) = 0",
+        "declarationCode": "theorem real_part_condition_10_20 (ubar P : ℝ → ℝ) (cr ci L : ℝ) :\n    gfd10_eq20 ubar P cr ci L ↔\n      (∫ y in (0:ℝ)..L, ((ubar y - cr) ^ 2 - ci ^ 2) * P y) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ubar",
+          "P",
+          "cr",
+          "ci",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "real_part_condition_10_20",
+            "description": "Real-part integral condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.20"
+    },
+    {
+      "title": "Imaginary-part integral condition",
+      "summary": "Multiplying equation 10.19 by a*, integrating by parts with vanishing boundary term, substituting c = c_r + i c_i, and taking the imaginary part gives -2 c_i times the integral in 10.21; because the unstable wave has c_i != 0, the target integral vanishes.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.21",
+        "10.19",
+        "10.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "unstable_wave_nonzero_ci_10_21",
+          "statement": "For the unstable wave, c_i is nonzero.",
+          "explanation": "Allows division of the imaginary-part equation by -2 c_i to obtain equation 10.21.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.21",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "multiply_integrate_complex_conjugate_10_21",
+          "statement": "Equation 10.19 is multiplied by a* and integrated over 0 <= y <= L.",
+          "explanation": "Produces the complex integral relation before integration by parts and separation into real and imaginary parts.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.21",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "definition_of_P_10_21",
+          "statement": "P = |da/dy|^2 + k^2 |a|^2.",
+          "explanation": "Identifies the positive weight occurring in the real and imaginary integral relations.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.21",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "vanishing_boundary_term_10_21",
+          "statement": "The integration-by-parts boundary term [(u_bar - c)^2 a* da/dy]_0^L vanishes.",
+          "explanation": "Needed to eliminate the boundary contribution; it follows from channel boundary conditions and the assumed smooth solution, but is not restated in the supplied target paragraph.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.21",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "smooth_integrable_a_10_21",
+          "statement": "a is sufficiently smooth on [0, L] for integration by parts, and all displayed integrals are finite.",
+          "explanation": "Justifies applying integration by parts and interchanging conjugation, differentiation, and integration.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.21",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        },
+        {
+          "key": "real_mean_flow_and_wavenumber_10_21",
+          "statement": "u_bar(y), k, and L are real, while c and a are complex.",
+          "explanation": "Ensures that after substituting c = c_r + i c_i, the imaginary part can be read off by collecting the coefficient of i.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.21",
+          "equations": [
+            "10.19",
+            "10.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying equation 10.19 by a*, integrating by parts with vanishing boundary term, substituting c = c_r + i c_i, and taking the imaginary part gives -2 c_i times the integral in 10.21; because the unstable wave has c_i != 0, the target integral vanishes.",
+        "steps": [
+          {
+            "previousExpression": "d/dy[(u_bar - c)^2 da/dy] - k^2 (u_bar - c)^2 a = 0",
+            "resultExpression": "integral_0^L a* { d/dy[(u_bar - c)^2 da/dy] - k^2 (u_bar - c)^2 a } dy = 0",
+            "operation": "Multiply equation 10.19 by the complex conjugate a* and integrate over y from 0 to L.",
+            "explanation": "This creates the weighted integral whose real and imaginary parts are separated.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "multiply_integrate_complex_conjugate_10_21",
+              "smooth_integrable_a_10_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "integral_0^L a* { d/dy[(u_bar - c)^2 da/dy] - k^2 (u_bar - c)^2 a } dy = 0",
+            "resultExpression": "[(u_bar - c)^2 a* da/dy]_0^L - integral_0^L (u_bar - c)^2 (|da/dy|^2 + k^2 |a|^2) dy = 0",
+            "operation": "Integrate the first term by parts and use da*/dy times da/dy = |da/dy|^2.",
+            "explanation": "The differentiated factor is (u_bar - c)^2 da/dy, while a* is differentiated when the derivative is moved.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_integrable_a_10_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[(u_bar - c)^2 a* da/dy]_0^L - integral_0^L (u_bar - c)^2 (|da/dy|^2 + k^2 |a|^2) dy = 0",
+            "resultExpression": "integral_0^L (u_bar - c)^2 P dy = 0, where P = |da/dy|^2 + k^2 |a|^2",
+            "operation": "Apply the vanishing boundary term and multiply by -1.",
+            "explanation": "This is the compact complex integral relation from which equations 10.20 and 10.21 follow.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vanishing_boundary_term_10_21",
+              "definition_of_P_10_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "integral_0^L (u_bar - c)^2 P dy = 0",
+            "resultExpression": "integral_0^L [(u_bar - c_r)^2 - c_i^2 - 2 i (u_bar - c_r) c_i] P dy = 0",
+            "operation": "Substitute c = c_r + i c_i and square u_bar - c_r - i c_i.",
+            "explanation": "Separates the integrand into real and imaginary components.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_mean_flow_and_wavenumber_10_21",
+              "definition_of_P_10_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "integral_0^L [(u_bar - c_r)^2 - c_i^2 - 2 i (u_bar - c_r) c_i] P dy = 0",
+            "resultExpression": "-2 c_i integral_0^L (u_bar - c_r) P dy = 0",
+            "operation": "Take the imaginary part.",
+            "explanation": "All other terms are real, so the imaginary contribution is -2 c_i times the target integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_mean_flow_and_wavenumber_10_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-2 c_i integral_0^L (u_bar - c_r) P dy = 0",
+            "resultExpression": "integral_0^L (u_bar - c_r) P dy = 0",
+            "operation": "Divide by the nonzero factor -2 c_i.",
+            "explanation": "This produces equation 10.21 for an unstable wave with c_i != 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unstable_wave_nonzero_ci_10_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.19",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses actual interval integral ∫₀ᴸ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "imaginary_part_condition_10_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq21 (ubar P : ℝ → ℝ) (cr L : ℝ) : Prop :=\n  (∫ y in (0:ℝ)..L, (ubar y - cr) * P y) = 0",
+        "declarationCode": "theorem imaginary_part_condition_10_21 (ubar P : ℝ → ℝ) (cr L : ℝ) :\n    gfd10_eq21 ubar P cr L ↔\n      (∫ y in (0:ℝ)..L, (ubar y - cr) * P y) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ubar",
+          "P",
+          "cr",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "imaginary_part_condition_10_21",
+            "description": "Imaginary-part integral condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.21"
+    },
+    {
+      "title": "Integrated phase-speed identity",
+      "summary": "Expanding the integrand of the real-part condition (10.20) and adding 2 c_r times the imaginary-part identity (10.21) cancels -2 c_r u_bar + 2 c_r^2 and yields (10.22).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.22",
+        "10.20",
+        "10.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "p_definition_10_22",
+          "statement": "P = |da/dy|^2 + k^2 |a|^2",
+          "explanation": "The same weight P appearing in (10.20), (10.21), and the target is defined by this source expression.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.22",
+          "equations": [
+            "10.20",
+            "10.21"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the integrand of the real-part condition (10.20) and adding 2 c_r times the imaginary-part identity (10.21) cancels -2 c_r u_bar + 2 c_r^2 and yields (10.22).",
+        "steps": [
+          {
+            "previousExpression": "integral_0^L [ (u_bar - c_r)^2 - c_i^2 ] P dy = 0",
+            "resultExpression": "integral_0^L [ u_bar^2 - 2 c_r u_bar + c_r^2 - c_i^2 ] P dy = 0",
+            "operation": "Expand the square in (10.20).",
+            "explanation": "The square (u_bar - c_r)^2 is expanded algebraically before using (10.21).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "p_definition_10_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.20",
+              "10.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "integral_0^L [ u_bar^2 - 2 c_r u_bar + c_r^2 - c_i^2 ] P dy = 0 together with integral_0^L (u_bar - c_r) P dy = 0",
+            "resultExpression": "integral_0^L [ u_bar^2 - (c_r^2 + c_i^2) ] P dy = 0",
+            "operation": "Add 2 c_r times (10.21) to the expanded (10.20).",
+            "explanation": "The added term 2 c_r (u_bar - c_r) has zero integral and cancels -2 c_r u_bar + 2 c_r^2 inside the integrand.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "p_definition_10_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.20",
+              "10.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses actual interval integral ∫₀ᴸ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "integrated_phase_speed_10_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq22 (ubar P : ℝ → ℝ) (cr ci L : ℝ) : Prop :=\n  (∫ y in (0:ℝ)..L, (ubar y ^ 2 - (cr ^ 2 + ci ^ 2)) * P y) = 0",
+        "declarationCode": "theorem integrated_phase_speed_10_22 (ubar P : ℝ → ℝ) (cr ci L : ℝ) :\n    gfd10_eq22 ubar P cr ci L ↔\n      (∫ y in (0:ℝ)..L, (ubar y ^ 2 - (cr ^ 2 + ci ^ 2)) * P y) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ubar",
+          "P",
+          "cr",
+          "ci",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "integrated_phase_speed_10_22",
+            "description": "Integrated phase-speed identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.22"
+    },
+    {
+      "title": "Phase-speed bounds",
+      "summary": "Equation (10.21), a vanishing integral of $(\\bar{u}-c_r)$ against a nonnegative nonzero weight, forces $\\bar{u}=c_r$ somewhere and hence places the constant $c_r$ between the extrema of the continuous profile $\\bar{u}$, with nondegeneracy excluding the endpoints.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.23",
+        "10.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "weight_nonnegative_10_23",
+          "statement": "The weight $P(y)$ appearing in (10.21) satisfies $P(y) \\geq 0$ on $[0,L]$ and is not identically zero.",
+          "explanation": "A vanishing integral of a nonnegative quantity can force a sign change in \\bar{u}-c_r only if the weight is nonnegative and nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.23",
+          "equations": [
+            "10.21"
+          ]
+        },
+        {
+          "key": "mean_flow_continuous_10_23",
+          "statement": "$\\bar{u}(y)$ is continuous on $[0,L]$.",
+          "explanation": "Continuity makes the extrema well-defined and allows the intermediate-value conclusion from the existence of a zero of $\\bar{u}-c_r$.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.23",
+          "equations": [
+            "10.21"
+          ]
+        },
+        {
+          "key": "nontrivial_shear_extrema_10_23",
+          "statement": "$U_{\\min} < U_{\\max}$ for the extrema of $\\bar{u}(y)$ on $[0,L]$.",
+          "explanation": "Strict upper and lower bounds cannot hold for a constant mean flow.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.23",
+          "equations": [
+            "10.21"
+          ]
+        },
+        {
+          "key": "endpoint_exclusion_positivity_10_23",
+          "statement": "The nonnegative weight does not allow the vanishing integral to be supported solely where $\\bar{u}=U_{\\min}$ or solely where $\\bar{u}=U_{\\max}$.",
+          "explanation": "This nondegeneracy excludes the endpoint equalities $c_r=U_{\\min}$ and $c_r=U_{\\max}$, yielding strict inequalities.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.23",
+          "equations": [
+            "10.21"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.21), a vanishing integral of $(\\bar{u}-c_r)$ against a nonnegative nonzero weight, forces $\\bar{u}=c_r$ somewhere and hence places the constant $c_r$ between the extrema of the continuous profile $\\bar{u}$, with nondegeneracy excluding the endpoints.",
+        "steps": [
+          {
+            "previousExpression": "\\int_0^L (\\bar{u}-c_r)P\\,dy=0",
+            "resultExpression": "\\exists y_0\\in[0,L]\\quad\\text{such that}\\quad\\bar{u}(y_0)-c_r=0",
+            "operation": "apply the weighted-sign principle to the integral",
+            "explanation": "If $\\bar{u}-c_r$ stayed strictly positive or strictly negative, its product with the nonnegative weight would have a definite sign wherever $P>0$, so the integral could not vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "weight_nonnegative_10_23",
+              "mean_flow_continuous_10_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar{u}(y_0)=c_r,\\qquad y_0\\in[0,L]",
+            "resultExpression": "U_{\\min}\\leq c_r\\leq U_{\\max}",
+            "operation": "bound the value of $\\bar{u}$ by its domain extrema",
+            "explanation": "Every value attained by $\\bar{u}$ lies between its minimum and maximum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "mean_flow_continuous_10_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U_{\\min}\\leq c_r\\leq U_{\\max}",
+            "resultExpression": "U_{\\min}<c_r<U_{\\max}",
+            "operation": "exclude equality at either endpoint",
+            "explanation": "At $c_r=U_{\\max}$ or $c_r=U_{\\min}$, the factor $\\bar{u}-c_r$ has one sign throughout; together with $U_{\\min}<U_{\\max}$ and the nondegenerate nonnegative weight, this contradicts the zero integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nontrivial_shear_extrema_10_23",
+              "endpoint_exclusion_positivity_10_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text states the strict endpoint inequality without spelling out the positivity/nondegeneracy needed to exclude $c_r=U_{\\min}$ or $c_r=U_{\\max}$; that endpoint exclusion is recorded as an implicit assumption."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "phase_speed_bounds_10_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq23 (Umin cr Umax : ℝ) : Prop :=\n  Umin < cr ∧ cr < Umax",
+        "declarationCode": "theorem phase_speed_bounds_10_23 (Umin cr Umax : ℝ) :\n    gfd10_eq23 Umin cr Umax ↔ Umin < cr ∧ cr < Umax :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Umin",
+          "cr",
+          "Umax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "phase_speed_bounds_10_23",
+            "description": "Phase-speed bounds"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.23"
+    },
+    {
+      "title": "Nonnegative variance integral",
+      "summary": "Because \\bar u lies between U_{\\min} and U_{\\max} and P is nonnegative, the integrand is pointwise nonnegative, so integrating over the positive interval gives (10.24).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bounds_on_mean_flow_10_24",
+          "statement": "U_{\\min} \\leq \\bar u(y) \\leq U_{\\max} for 0 \\leq y \\leq L.",
+          "explanation": "Makes both factors \\bar u-U_{\\min} and U_{\\max}-\\bar u nonnegative pointwise.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.24",
+          "equations": []
+        },
+        {
+          "key": "nonnegative_weight_10_24",
+          "statement": "P(y) \\geq 0 for 0 \\leq y \\leq L.",
+          "explanation": "Preserves the nonnegative sign of the pointwise product.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.24",
+          "equations": []
+        },
+        {
+          "key": "positive_interval_length_10_24",
+          "statement": "L > 0.",
+          "explanation": "Ensures a pointwise nonnegative integrand yields a nonnegative integral on the interval from 0 to L.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.24",
+          "equations": []
+        },
+        {
+          "key": "source_introduces_obvious_inequality_10_24",
+          "statement": "The textbook directly introduces the displayed inequality as an obvious inequality rather than citing an earlier numbered equation as its source.",
+          "explanation": "Confirms that (10.24) itself is not attributed to an earlier numbered equation; the subsequent uses of (10.21) and (10.22) occur after introducing it.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.24",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Because \\bar u lies between U_{\\min} and U_{\\max} and P is nonnegative, the integrand is pointwise nonnegative, so integrating over the positive interval gives (10.24).",
+        "steps": [
+          {
+            "previousExpression": "U_{\\min} \\leq \\bar u(y) \\leq U_{\\max}",
+            "resultExpression": "(\\bar u(y)-U_{\\min}) \\geq 0 \\quad \\text{and} \\quad (U_{\\max}-\\bar u(y)) \\geq 0",
+            "operation": "subtract the respective bounds",
+            "explanation": "Both factors in the integrand are nonnegative at every y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bounds_on_mean_flow_10_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P(y)",
+            "resultExpression": "P(y) \\geq 0",
+            "operation": "apply the nonnegative-weight condition",
+            "explanation": "The weight does not change the product's sign.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonnegative_weight_10_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\bar u(y)-U_{\\min})(U_{\\max}-\\bar u(y))P(y)",
+            "resultExpression": "(\\bar u(y)-U_{\\min})(U_{\\max}-\\bar u(y))P(y) \\geq 0",
+            "operation": "multiply nonnegative factors",
+            "explanation": "The product of three nonnegative quantities is nonnegative pointwise.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bounds_on_mean_flow_10_24",
+              "nonnegative_weight_10_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\bar u(y)-U_{\\min})(U_{\\max}-\\bar u(y))P(y) \\geq 0",
+            "resultExpression": "\\int_{0}^{L} (\\bar u-U_{\\min})(U_{\\max}-\\bar u)P\\,dy \\geq 0",
+            "operation": "integrate a pointwise nonnegative function over 0 \\leq y \\leq L",
+            "explanation": "Integration preserves nonnegativity on an interval of positive length.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_interval_length_10_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly restate the definitions of U_{\\min}, U_{\\max}, or the positivity of P; these are treated as implicit standard properties used to justify the phrase 'obvious inequality'.",
+          "Uses actual interval integral ∫₀ᴸ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "nonnegative_integral_10_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq24 (ubar P : ℝ → ℝ) (Umin Umax L : ℝ) : Prop :=\n  (∫ y in (0:ℝ)..L, (ubar y - Umin) * (Umax - ubar y) * P y) ≥ 0",
+        "declarationCode": "theorem nonnegative_integral_10_24 (ubar P : ℝ → ℝ) (Umin Umax L : ℝ) :\n    gfd10_eq24 ubar P Umin Umax L ↔\n      (∫ y in (0:ℝ)..L, (ubar y - Umin) * (Umax - ubar y) * P y) ≥ 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ubar",
+          "P",
+          "Umin",
+          "Umax",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "nonnegative_integral_10_24",
+            "description": "Nonnegative variance integral"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.24"
+    },
+    {
+      "title": "Semicircle inequality",
+      "summary": "Combining equations 10.21 and 10.22 gives the centered second moment integral in terms of (c_r - m)^2 + c_i^2; substituting this into the completed-square form of 10.24 yields equation 10.25.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.25",
+        "10.21",
+        "10.22",
+        "10.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "midpoint_and_halfwidth_definitions_10_25",
+          "statement": "m = (U_min + U_max)/2 and d = (U_max - U_min)/2",
+          "explanation": "These abbreviations expose the quadratic identity (u_bar - U_min)(U_max - u_bar) = d^2 - (u_bar - m)^2 and match the target coefficients.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.25",
+          "equations": [
+            "10.21",
+            "10.22",
+            "10.24"
+          ]
+        },
+        {
+          "key": "integrability_and_constant_velocity_bounds_10_25",
+          "statement": "P, u_bar P, and u_bar^2 P are integrable on [0,L], and U_min and U_max are constants independent of y",
+          "explanation": "Allows splitting integrals, pulling U_min, U_max, m, c_r, and c_i outside the y-integral, and collecting terms proportional to integral_0^L P dy.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.25",
+          "equations": [
+            "10.21",
+            "10.22",
+            "10.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining equations 10.21 and 10.22 gives the centered second moment integral in terms of (c_r - m)^2 + c_i^2; substituting this into the completed-square form of 10.24 yields equation 10.25.",
+        "steps": [
+          {
+            "previousExpression": "\\int_0^L (\\bar u - c_r) P dy = 0",
+            "resultExpression": "\\int_0^L \\bar u P dy = c_r \\int_0^L P dy",
+            "operation": "Split the integral and move c_r to the right",
+            "explanation": "Uses equation 10.21 and constant c_r.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integrability_and_constant_velocity_bounds_10_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21",
+              "10.22",
+              "10.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^L [\\bar u^2 - (c_r^2 + c_i^2)] P dy = 0",
+            "resultExpression": "\\int_0^L \\bar u^2 P dy = (c_r^2 + c_i^2) \\int_0^L P dy",
+            "operation": "Split the integral and isolate the u-bar-squared term",
+            "explanation": "Uses equation 10.22.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integrability_and_constant_velocity_bounds_10_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21",
+              "10.22",
+              "10.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^L (\\bar u - m)^2 P dy",
+            "resultExpression": "[(c_r - m)^2 + c_i^2] \\int_0^L P dy",
+            "operation": "Expand (u_bar - m)^2 and substitute the first- and second-moment identities",
+            "explanation": "The expansion is u_bar^2 - 2m u_bar + m^2; the two preceding identities reduce it to c_r^2 + c_i^2 - 2m c_r + m^2 = (c_r - m)^2 + c_i^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_and_halfwidth_definitions_10_25",
+              "integrability_and_constant_velocity_bounds_10_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21",
+              "10.22",
+              "10.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\bar u - U_{\\min})(U_{\\max} - \\bar u)",
+            "resultExpression": "d^2 - (\\bar u - m)^2",
+            "operation": "Write U_min = m - d, U_max = m + d and multiply",
+            "explanation": "This is the difference-of-squares identity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_and_halfwidth_definitions_10_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21",
+              "10.22",
+              "10.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int_0^L (d^2 - (\\bar u - m)^2) P dy \\geq 0",
+            "resultExpression": "[d^2 - (c_r - m)^2 - c_i^2] \\int_0^L P dy \\geq 0",
+            "operation": "Substitute the centered second-moment result into equation 10.24",
+            "explanation": "Equation 10.24 becomes a scalar multiple of the P-integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_and_halfwidth_definitions_10_25",
+              "integrability_and_constant_velocity_bounds_10_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21",
+              "10.22",
+              "10.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[d^2 - (c_r - m)^2 - c_i^2] \\int_0^L P dy \\geq 0",
+            "resultExpression": "[(c_r - (U_{\\min}+U_{\\max})/2)^2 + c_i^2 - ((U_{\\max}-U_{\\min})/2)^2] \\int_0^L P dy \\leq 0",
+            "operation": "Multiply by -1 and restore m and d",
+            "explanation": "Multiplying an inequality by -1 reverses it and gives exactly equation 10.25.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_and_halfwidth_definitions_10_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.21",
+              "10.22",
+              "10.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses actual interval integral ∫₀ᴸ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "semicircle_inequality_10_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq25 (cr ci Umin Umax L : ℝ) (P : ℝ → ℝ) : Prop :=\n  ((cr - (Umin + Umax) / 2) ^ 2 + ci ^ 2 - ((Umax - Umin) / 2) ^ 2) *\n    (∫ y in (0:ℝ)..L, P y) ≤ 0",
+        "declarationCode": "theorem semicircle_inequality_10_25 (cr ci Umin Umax L : ℝ) (P : ℝ → ℝ) :\n    gfd10_eq25 cr ci Umin Umax L P ↔\n      ((cr - (Umin + Umax) / 2) ^ 2 + ci ^ 2 - ((Umax - Umin) / 2) ^ 2) *\n        (∫ y in (0:ℝ)..L, P y) ≤ 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cr",
+          "ci",
+          "Umin",
+          "Umax",
+          "L",
+          "P"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "semicircle_inequality_10_25",
+            "description": "Semicircle inequality"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.25"
+    },
+    {
+      "title": "Howard semicircle bound",
+      "summary": "Since equation 10.25 states that a bracket times the integral of P is nonpositive, and the text explicitly says that integral can only be positive, the bracket is nonpositive; moving the squared half-range term to the other side gives equation 10.26.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.26",
+        "10.25"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "integral_P_positive_10_26",
+          "statement": "integral_0^L P dy > 0",
+          "explanation": "A positive multiplier allows cancellation from the product inequality in 10.25 without changing its direction, yielding that the bracketed quantity is nonpositive.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.26",
+          "equations": [
+            "10.25"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Since equation 10.25 states that a bracket times the integral of P is nonpositive, and the text explicitly says that integral can only be positive, the bracket is nonpositive; moving the squared half-range term to the other side gives equation 10.26.",
+        "steps": [
+          {
+            "previousExpression": "[(c_r - (U_min + U_max)/2)^2 + c_i^2 - ((U_max - U_min)/2)^2] * integral_0^L P dy <= 0",
+            "resultExpression": "(c_r - (U_min + U_max)/2)^2 + c_i^2 - ((U_max - U_min)/2)^2 <= 0",
+            "operation": "Divide by the positive integral of P, preserving the direction of the inequality.",
+            "explanation": "The text states that the integral of P can only be positive, so the product is nonpositive exactly when the bracket is nonpositive.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integral_P_positive_10_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(c_r - (U_min + U_max)/2)^2 + c_i^2 - ((U_max - U_min)/2)^2 <= 0",
+            "resultExpression": "(c_r - (U_min + U_max)/2)^2 + c_i^2 <= ((U_max - U_min)/2)^2",
+            "operation": "Add ((U_max - U_min)/2)^2 to both sides.",
+            "explanation": "This isolates the two nonnegative terms on the left and produces the target bound.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "semicircle_bound_10_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq26 (cr ci Umin Umax : ℝ) : Prop :=\n  (cr - (Umin + Umax) / 2) ^ 2 + ci ^ 2 ≤ ((Umax - Umin) / 2) ^ 2",
+        "declarationCode": "theorem semicircle_bound_10_26 (cr ci Umin Umax : ℝ) :\n    gfd10_eq26 cr ci Umin Umax ↔\n      (cr - (Umin + Umax) / 2) ^ 2 + ci ^ 2 ≤ ((Umax - Umin) / 2) ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cr",
+          "ci",
+          "Umin",
+          "Umax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "semicircle_bound_10_26",
+            "description": "Howard semicircle bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.26"
+    },
+    {
+      "title": "Growth-rate bound",
+      "summary": "Equation (10.27) follows directly from (10.26) by discarding the nonnegative square involving c_r and taking the positive square-root bound on c_i.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.27",
+        "10.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation (10.27) follows directly from (10.26) by discarding the nonnegative square involving c_r and taking the positive square-root bound on c_i.",
+        "steps": [
+          {
+            "previousExpression": "(c_r - (U_min + U_max)/2)^2 + c_i^2 <= ((U_max - U_min)/2)^2",
+            "resultExpression": "c_i^2 <= ((U_max - U_min)/2)^2",
+            "operation": "drop the nonnegative squared term involving c_r",
+            "explanation": "The target inequality only bounds c_i, and the first square in (10.26) is nonnegative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_i^2 <= ((U_max - U_min)/2)^2",
+            "resultExpression": "|c_i| <= (U_max - U_min)/2",
+            "operation": "take the nonnegative square root",
+            "explanation": "U_max - U_min is nonnegative by the definitions of maximum and minimum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|c_i| <= (U_max - U_min)/2",
+            "resultExpression": "c_i <= (U_max - U_min)/2",
+            "operation": "use c_i <= |c_i|",
+            "explanation": "This gives the one-sided upper bound stated in (10.27).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "growth_rate_bound_10_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq27 (ci Umin Umax : ℝ) : Prop :=\n  ci ≤ (Umax - Umin) / 2",
+        "declarationCode": "theorem growth_rate_bound_10_27 (ci Umin Umax : ℝ) :\n    gfd10_eq27 ci Umin Umax ↔ ci ≤ (Umax - Umin) / 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ci",
+          "Umin",
+          "Umax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "growth_rate_bound_10_27",
+            "description": "Growth-rate bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.27"
+    },
+    {
+      "title": "Sharper phase-speed bounds",
+      "summary": "Using (10.9)-(10.11) and the transformation (10.18), integration by parts yields an identity whose imaginary part expresses cr as a Q-weighted mean of ū minus a positive beta term; Poincaré's inequality bounds that term by β0 L²/[2(π² + k²L²)], giving (10.28).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.28",
+        "10.9",
+        "10.10",
+        "10.11",
+        "10.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "beta_positive_10_28",
+          "statement": "β0 > 0 on the beta plane",
+          "explanation": "The sign fixes the westward shift in (10.28) and places the weighted mean strictly below Umax.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        },
+        {
+          "key": "unstable_mode_ci_nonzero_10_28",
+          "statement": "The mode considered is unstable, so ci ≠ 0 (ci > 0 for a growing mode).",
+          "explanation": "This allows division by ci when extracting the imaginary-part identity and ensures ū - c is nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        },
+        {
+          "key": "smooth_eigenfunction_10_28",
+          "statement": "The eigenfunction and ū are sufficiently smooth on [0, L], and the eigenfunction is nonzero.",
+          "explanation": "Needed for differentiation, integration by parts, and Poincaré's inequality.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        },
+        {
+          "key": "a_vanishes_at_boundaries_10_28",
+          "statement": "a(0) = a(L) = 0.",
+          "explanation": "Follows from φ = (ū - c)a, φ(0) = φ(L) = 0, and ci ≠ 0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        },
+        {
+          "key": "poincare_inequality_10_28",
+          "statement": "For a vanishing at 0 and L, ∫|a'|² dy ≥ (π²/L²)∫|a|² dy.",
+          "explanation": "This produces the denominator π² + k²L² and the size of the beta-induced shift.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        },
+        {
+          "key": "velocity_range_10_28",
+          "statement": "Umin ≤ ū(y) ≤ Umax on the domain, where Umin and Umax are the minimum and maximum of ū.",
+          "explanation": "Bounds the weighted mean of ū arising from the imaginary-part identity.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        },
+        {
+          "key": "strict_non_degenerate_10_28",
+          "statement": "The unstable eigenmode does not satisfy the degenerate endpoint equality requiring constant ū and the lowest sine mode.",
+          "explanation": "This upgrades the endpoint estimate to the strict inequalities appearing in (10.28).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.28",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11",
+            "10.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using (10.9)-(10.11) and the transformation (10.18), integration by parts yields an identity whose imaginary part expresses cr as a Q-weighted mean of ū minus a positive beta term; Poincaré's inequality bounds that term by β0 L²/[2(π² + k²L²)], giving (10.28).",
+        "steps": [
+          {
+            "previousExpression": "φ'' - k²φ + (β0 - ū'')/(ū - c) φ = 0, with φ = (ū - c)a",
+            "resultExpression": "d/dy[(ū - c)² a'] - k²(ū - c)² a + β0(ū - c)a = 0",
+            "operation": "Differentiate the substitution, multiply by ū - c, and cancel the ū''a terms",
+            "explanation": "This reduces the beta-plane eigenproblem to a single flux form without ū''.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_eigenfunction_10_28",
+              "unstable_mode_ci_nonzero_10_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dy[(ū - c)² a'] - k²(ū - c)² a + β0(ū - c)a = 0",
+            "resultExpression": "∫0^L (ū - c)² (|a'|² + k²|a|²) dy = β0 ∫0^L (ū - c)|a|² dy",
+            "operation": "Multiply by a*, integrate from 0 to L, and integrate the first term by parts",
+            "explanation": "The boundary term vanishes because a(0) = a(L) = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "a_vanishes_at_boundaries_10_28",
+              "smooth_eigenfunction_10_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫0^L (ū - c)² Q dy = β0 ∫0^L (ū - c)|a|² dy, Q = |a'|² + k²|a|²",
+            "resultExpression": "2 ∫0^L (ū - cr)Q dy = β0 ∫0^L |a|² dy",
+            "operation": "Use c = cr + i ci, take imaginary parts, and cancel the common factor ci",
+            "explanation": "The imaginary part relates the Q-weighted mean velocity to the beta term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unstable_mode_ci_nonzero_10_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "2 ∫0^L (ū - cr)Q dy = β0 ∫0^L |a|² dy",
+            "resultExpression": "cr = (∫0^L ū Q dy)/(∫0^L Q dy) - (β0/2) (∫0^L |a|² dy)/(∫0^L Q dy)",
+            "operation": "Solve algebraically for cr",
+            "explanation": "This is the central phase-speed estimate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_eigenfunction_10_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫0^L Q dy = ∫0^L |a'|² dy + k² ∫0^L |a|² dy",
+            "resultExpression": "∫0^L Q dy ≥ (π²/L² + k²)∫0^L |a|² dy, hence 0 ≤ (∫|a|²)/(∫Q) ≤ L²/(π² + k²L²)",
+            "operation": "Apply Poincaré's inequality to a with a(0) = a(L) = 0",
+            "explanation": "This bounds the planetary-wave correction by β0/2 times L²/(π² + k²L²).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "poincare_inequality_10_28",
+              "a_vanishes_at_boundaries_10_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "cr = Q-weighted mean of ū - (β0/2)(∫|a|²)/(∫Q), with Umin ≤ ū ≤ Umax",
+            "resultExpression": "Umin - β0 L²/[2(π² + k²L²)] < cr < Umax",
+            "operation": "Bound the weighted mean and the positive beta correction; use β0 > 0 and exclude endpoint equality for an unstable mode",
+            "explanation": "This is exactly (10.28).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "velocity_range_10_28",
+              "beta_positive_10_28",
+              "strict_non_degenerate_10_28"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11",
+              "10.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text attributes the modified bounds to Pedlosky (1987) rather than displaying the proof, so the derivation above reconstructs the standard beta-plane argument from the candidate eigenproblem and boundary equations.",
+          "The text does not explicitly state β0 > 0 or the nondegeneracy needed for the strict lower inequality; these are required by the reconstructed argument.",
+          "Uses Real.pi explicitly."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sharper_phase_speed_bounds_10_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq28 (Umin beta0 L k cr Umax : ℝ) : Prop :=\n  Umin - beta0 * L ^ 2 / (2 * (Real.pi ^ 2 + k ^ 2 * L ^ 2)) < cr ∧ cr < Umax",
+        "declarationCode": "theorem sharper_phase_speed_bounds_10_28 (Umin beta0 L k cr Umax : ℝ) :\n    gfd10_eq28 Umin beta0 L k cr Umax ↔\n      Umin - beta0 * L ^ 2 / (2 * (Real.pi ^ 2 + k ^ 2 * L ^ 2)) < cr ∧ cr < Umax :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Umin",
+          "beta0",
+          "L",
+          "k",
+          "cr",
+          "Umax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sharper_phase_speed_bounds_10_28",
+            "description": "Sharper phase-speed bounds"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.28"
+    },
+    {
+      "title": "Sharper semicircle bound",
+      "summary": "The beta-plane Rayleigh equation and its zero boundary conditions, after φ=(u-c)a and integration, yield two integral identities; a Dirichlet Poincare bound and the pointwise bounds Umin <= u <= Umax then give the circular inequality (10.29).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.29",
+        "10.9",
+        "10.10",
+        "10.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "beta_plane_setting_10_29",
+          "statement": "The flow is treated on the beta plane with a constant planetary vorticity gradient β0.",
+          "explanation": "The target bound contains the beta-plane correction proportional to β0.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        },
+        {
+          "key": "L_and_k_definition_10_29",
+          "statement": "L is the positive meridional width of the domain and k is the zonal wavenumber.",
+          "explanation": "These definitions give the spectral lower bound μ=(π/L)^2+k^2 appearing in the final denominator.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        },
+        {
+          "key": "nonnegative_beta_10_29",
+          "statement": "β0 >= 0 on the beta plane.",
+          "explanation": "A nonnegative beta allows the beta correction to be bounded above in the desired direction.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        },
+        {
+          "key": "unstable_mode_ci_10_29",
+          "statement": "Consider a nontrivial unstable mode with ci > 0, so u(y)-c never vanishes and the imaginary identity may be divided by ci.",
+          "explanation": "The division removes ci and turns the imaginary integral identity into the weighted-mean relation needed for the bound.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        },
+        {
+          "key": "smooth_flow_bounds_10_29",
+          "statement": "The basic flow u is twice differentiable on [0,L] and satisfies Umin <= u(y) <= Umax for all y in [0,L].",
+          "explanation": "Differentiability allows the substitution involving u' and u'', while the pointwise bounds allow the quadratic estimate in terms of Umin and Umax.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        },
+        {
+          "key": "poincare_dirichlet_10_29",
+          "statement": "For a differentiable function a vanishing at 0 and L, ∫|a'|^2 dy >= (π/L)^2 ∫|a|^2 dy.",
+          "explanation": "This gives ∫(|a'|^2+k^2|a|^2)dy >= ((π/L)^2+k^2)∫|a|^2 dy, producing the denominator π^2+k^2L^2.",
+          "explicitInSource": false,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        },
+        {
+          "key": "nonzero_eigenfunction_10_29",
+          "statement": "The eigenfunction φ, and hence a=φ/(u-c), is not identically zero, so the integrated positive weight S is positive.",
+          "explanation": "Allows division by S at the final step.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.29",
+          "equations": [
+            "10.9",
+            "10.10",
+            "10.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The beta-plane Rayleigh equation and its zero boundary conditions, after φ=(u-c)a and integration, yield two integral identities; a Dirichlet Poincare bound and the pointwise bounds Umin <= u <= Umax then give the circular inequality (10.29).",
+        "steps": [
+          {
+            "previousExpression": "10.9 with 10.10 and 10.11: φ'' - k^2 φ + (β0 - u'')/(u-c) φ = 0, φ(0)=φ(L)=0, c=cr+i ci.",
+            "resultExpression": "Set a=φ/(u-c), equivalently φ=(u-c)a; then a(0)=a(L)=0.",
+            "operation": "Change dependent variable from φ to a.",
+            "explanation": "Because ci>0, u-c is nowhere zero; the zero boundary values of φ transfer to a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unstable_mode_ci_10_29",
+              "smooth_flow_bounds_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dy? Substitute φ=(u-c)a into (u-c)(φ'' - k^2 φ) + (β0-u'')φ = 0.",
+            "resultExpression": "d/dy[((u-c)^2 a'] - k^2(u-c)^2 a + β0(u-c)a = 0.",
+            "operation": "Differentiate φ=(u-c)a and collect the u'' terms, which cancel.",
+            "explanation": "This puts the equation into a form suitable for integration by parts.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_flow_bounds_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dy[((u-c)^2 a'] - k^2(u-c)^2 a + β0(u-c)a = 0 with a(0)=a(L)=0.",
+            "resultExpression": "∫(u-c)^2 Q dy = β0 ∫(u-c)|a|^2 dy, where Q=|a'|^2+k^2|a|^2.",
+            "operation": "Multiply by a* and integrate by parts over [0,L].",
+            "explanation": "The boundary term vanishes because a is zero at both endpoints.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_flow_bounds_10_29",
+              "unstable_mode_ci_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫(u-c)^2 Q dy = β0 ∫(u-c)|a|^2 dy, with c=cr+i ci.",
+            "resultExpression": "2∫(u-cr)Q dy = β0 N and ∫[(u-cr)^2-ci^2]Q dy = β0 ∫(u-cr)|a|^2 dy, where N=∫|a|^2 dy.",
+            "operation": "Expand (u-c)^2 and equate imaginary and real parts.",
+            "explanation": "The factor ci is common to the imaginary parts and is nonzero for an unstable mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "unstable_mode_ci_10_29",
+              "nonnegative_beta_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "N=∫|a|^2 dy and S=∫Q dy=∫(|a'|^2+k^2|a|^2)dy.",
+            "resultExpression": "S >= μ N with μ=π^2/L^2+k^2=(π^2+k^2L^2)/L^2.",
+            "operation": "Apply the Dirichlet Poincare inequality to a on [0,L].",
+            "explanation": "The quadratic kinetic term is bounded below by the first Dirichlet eigenvalue plus k^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "poincare_dirichlet_10_29",
+              "L_and_k_definition_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "2∫(u-cr)Q dy = β0 N and u>=Umin.",
+            "resultExpression": "cr >= Umin - β0/(2μ), and with β0 >= 0, cr < Umax.",
+            "operation": "Express the Q-weighted mean flow and use N/S <= 1/μ.",
+            "explanation": "This reproduces the modified phase-speed interval (10.28) and fixes the beta-related scale used below.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_flow_bounds_10_29",
+              "nonnegative_beta_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Let m=Umin, M=Umax, C=(m+M)/2, d=(M-m)/2, and z=u-cr with m-cr <= z <= M-cr.",
+            "resultExpression": "(z-(m-cr))(z-(M-cr)) <= 0, hence z^2 <= 2(C-cr)z - (m-cr)(M-cr).",
+            "operation": "Use nonpositivity of the product of the two endpoint deviations.",
+            "explanation": "This pointwise quadratic bound controls (u-cr)^2 in terms of the endpoint extrema.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_flow_bounds_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "z^2 <= 2(C-cr)z - (m-cr)(M-cr).",
+            "resultExpression": "∫z^2 Q dy <= β0(C-cr)N - (m-cr)(M-cr)S.",
+            "operation": "Multiply by Q, integrate over [0,L], and use 2∫zQ dy=β0 N.",
+            "explanation": "Eliminates the first weighted moment of z from the right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_flow_bounds_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫(z^2-ci^2)Q dy = β0∫z|a|^2 dy and the preceding upper bound for ∫z^2Q dy.",
+            "resultExpression": "ci^2 S <= -(m-cr)(M-cr)S + β0 ∫(C-u)|a|^2 dy <= [-(m-cr)(M-cr)+β0 d/μ]S.",
+            "operation": "Substitute z=u-cr, collect beta terms, bound C-u <= d, and use N <= S/μ.",
+            "explanation": "This generates exactly the beta correction carrying d/μ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_flow_bounds_10_29",
+              "poincare_dirichlet_10_29",
+              "nonnegative_beta_10_29",
+              "nonzero_eigenfunction_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ci^2 <= (cr-m)(M-cr)+β0 d/μ and (cr-m)(M-cr)=d^2-(cr-C)^2.",
+            "resultExpression": "(cr-(Umin+Umax)/2)^2+ci^2 <= ((Umax-Umin)/2)^2 + β0 L^2(Umax-Umin)/(2(π^2+k^2L^2)).",
+            "operation": "Divide by S, rearrange, and substitute C=(m+M)/2, d=(M-m)/2, and μ=(π^2+k^2L^2)/L^2.",
+            "explanation": "This is equation (10.29).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_eigenfunction_10_29",
+              "L_and_k_definition_10_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.9",
+              "10.10",
+              "10.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook attributes the modified inequalities to Pedlosky (1987, Section 7.5) and does not display this derivation.",
+          "The reconstruction assumes an unstable nontrivial normal mode with ci>0, a nonnegative β0, and the standard Dirichlet Poincare inequality; neutral modes require separate treatment.",
+          "Uses Real.pi explicitly."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "sharper_semicircle_bound_10_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq29 (cr ci Umin Umax beta0 L k : ℝ) : Prop :=\n  (cr - (Umin + Umax) / 2) ^ 2 + ci ^ 2 ≤\n    ((Umax - Umin) / 2) ^ 2 + beta0 * L ^ 2 * (Umax - Umin) /\n      (2 * (Real.pi ^ 2 + k ^ 2 * L ^ 2))",
+        "declarationCode": "theorem sharper_semicircle_bound_10_29 (cr ci Umin Umax beta0 L k : ℝ) :\n    gfd10_eq29 cr ci Umin Umax beta0 L k ↔\n      (cr - (Umin + Umax) / 2) ^ 2 + ci ^ 2 ≤\n        ((Umax - Umin) / 2) ^ 2 + beta0 * L ^ 2 * (Umax - Umin) /\n          (2 * (Real.pi ^ 2 + k ^ 2 * L ^ 2)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cr",
+          "ci",
+          "Umin",
+          "Umax",
+          "beta0",
+          "L",
+          "k"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "sharper_semicircle_bound_10_29",
+            "description": "Sharper semicircle bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.29"
     }
   ]
 }
