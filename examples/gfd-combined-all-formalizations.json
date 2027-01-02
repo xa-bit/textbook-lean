@@ -151764,6 +151764,2869 @@
         "fidelityGaps": []
       },
       "equationNumber": "13.36"
+    },
+    {
+      "title": "Lee-wave frequency",
+      "summary": "Equation (13.37) defines the frequency of a topographic wave observed in the frame moving with the wind: matching k_x(x+Ut)=k_x x−ωt gives ω=−k_xU, which is negative for U>0 and k_x>0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "moving_frame_frequency_definition_13_37",
+          "statement": "The frequency of the terrain wave is defined by matching the phase k_x(x+Ut)=k_x x−ωt in the wind-following frame, which gives ω=−k_xU.",
+          "explanation": "The text says 'where the frequency is defined as' immediately before (13.37) and notes that it is a negative quantity.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.37",
+          "equations": []
+        },
+        {
+          "key": "positive_wind_speed_and_wavenumber_13_37",
+          "statement": "U > 0 and k_x > 0, so the defined frequency is negative.",
+          "explanation": "The lee-wave model uses a positive wind speed U and a positive horizontal wavenumber k_x; the text says ω is a negative quantity.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.37",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.37) defines the frequency of a topographic wave observed in the frame moving with the wind: matching k_x(x+Ut)=k_x x−ωt gives ω=−k_xU, which is negative for U>0 and k_x>0.",
+        "steps": [
+          {
+            "previousExpression": "The moving-frame terrain phase k_x(x+Ut) = k_x x + k_x U t",
+            "resultExpression": "k_x x − ω t  with  ω = −k_x U",
+            "operation": "Match the time-dependent part of the phase to the standard wave form cos(k_x x−ωt) and solve for ω.",
+            "explanation": "Equating the coefficients of t gives −ω=k_xU, hence ω=−k_xU; this is a definition and is negative for positive U and k_x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "moving_frame_frequency_definition_13_37",
+              "positive_wind_speed_and_wavenumber_13_37"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "lee_wave_frequency_13_37",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq37 (omega kx U : ℝ) : Prop :=\n  omega = -kx * U",
+        "declarationCode": "theorem lee_wave_frequency_13_37 (omega kx U : ℝ) :\n    gfd13_eq37 omega kx U ↔ omega = -kx * U :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "kx",
+          "U"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_frequency_13_37",
+            "description": "Lee-wave frequency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.37"
+    },
+    {
+      "title": "Kinematic surface boundary condition",
+      "summary": "For an impermeable lower boundary z = b(x,t), a particle on the boundary remains on it. The material derivative of z-b(x,t) along that particle is zero, giving w = ∂b/∂t + u ∂b/∂x evaluated at z=b. This is the kinematic boundary condition imposed at the moving bottom.",
+      "category": "boundary_or_initial_condition",
+      "sourceEquationNumbers": [
+        "13.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bottom_is_material_impermeable_surface_13_38",
+          "statement": "The lower boundary z = b(x,t) is impermeable and is a material surface: a fluid particle initially on it stays on it at all times (there is no flow through the ground).",
+          "explanation": "The sentence immediately preceding the equation says, 'Because a particle initially on the bottom must remain there at all times (no airflow through the ground), a boundary condition is'.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.38",
+          "equations": []
+        },
+        {
+          "key": "terrain_elevation_smooth_graph_13_38",
+          "statement": "The ground elevation is a single-valued, sufficiently smooth function b(x,t) so that its partial derivatives and the material derivative along the boundary are defined.",
+          "explanation": "Differentiating the boundary relation requires differentiability of b; the sinusoidal model supplies such a b.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.38",
+          "equations": []
+        },
+        {
+          "key": "boundary_vertical_velocity_equals_dz_dt_13_38",
+          "statement": "On the lower boundary the vertical velocity w is dz/dt of a boundary particle.",
+          "explanation": "This is the definition of the vertical velocity used in the kinematic condition.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.38",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "For an impermeable lower boundary z = b(x,t), a particle on the boundary remains on it. The material derivative of z-b(x,t) along that particle is zero, giving w = ∂b/∂t + u ∂b/∂x evaluated at z=b. This is the kinematic boundary condition imposed at the moving bottom.",
+        "steps": [
+          {
+            "previousExpression": "A boundary particle lies on z = b(x,t) for all t, so z(t)-b(x(t),t)=0",
+            "resultExpression": "w = ∂b/∂t + u ∂b/∂x at z=b",
+            "operation": "Differentiate z-b(x,t)=0 along a boundary particle and use dz/dt=w and dx/dt=u.",
+            "explanation": "The no-normal-flow condition says the boundary is material, equivalently the vertical motion of a boundary particle follows the moving terrain. Expanding dz/dt = b_t + b_x dx/dt = b_t + u b_x at z=b yields the stated kinematic condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bottom_is_material_impermeable_surface_13_38",
+              "terrain_elevation_smooth_graph_13_38",
+              "boundary_vertical_velocity_equals_dz_dt_13_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Scalar placeholders; the condition is evaluated at z=b."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kinematic_surface_condition_13_38",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq38 (w bt u bx : ℝ) : Prop :=\n  w = bt + u * bx",
+        "declarationCode": "theorem kinematic_surface_condition_13_38 (w bt u bx : ℝ) :\n    gfd13_eq38 w bt u bx ↔ w = bt + u * bx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "bt",
+          "u",
+          "bx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kinematic_surface_condition_13_38",
+            "description": "Kinematic surface boundary condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.38"
+    },
+    {
+      "title": "Surface vertical velocity",
+      "summary": "Linearizing (13.38) drops the quadratic u ∂b/∂x term and evaluates the condition at z=0. Inserting the moving sinusoidal topography (13.36) gives ∂b/∂t = Hω sin(kx x-ωt); with ω=-kxU (13.37), the bottom vertical velocity is Hω sin(kx x-ωt), which is (13.39).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.39",
+        "13.38",
+        "13.36",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linearization_13_39",
+          "statement": "The topographic amplitude and the wave-induced disturbance are small enough that the advective term u ∂b/∂x is second order, and the boundary value may be evaluated at the reference level z=0 rather than at z=b.",
+          "explanation": "The text says the condition can be 'immediately linearized ... by virtue of our small-amplitude assumption'. Thus terms quadratic in the wave/topography amplitude are dropped and z=b is replaced by z=0 for this term.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.39",
+          "equations": [
+            "13.38",
+            "13.36",
+            "13.37"
+          ]
+        },
+        {
+          "key": "single_harmonic_topography_13_39",
+          "statement": "The bottom is the single sinusoidal mode b(x,t)=H cos(kx x-ωt) (with ω=-kxU) of amplitude H and horizontal wavenumber kx.",
+          "explanation": "The lee-wave model takes the ground elevation to be a sinusoidal function of a single wavelength; see the paragraph before (13.36).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.39",
+          "equations": [
+            "13.38",
+            "13.36",
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Linearizing (13.38) drops the quadratic u ∂b/∂x term and evaluates the condition at z=0. Inserting the moving sinusoidal topography (13.36) gives ∂b/∂t = Hω sin(kx x-ωt); with ω=-kxU (13.37), the bottom vertical velocity is Hω sin(kx x-ωt), which is (13.39).",
+        "steps": [
+          {
+            "previousExpression": "w = ∂b/∂t + u ∂b/∂x at z=b (13.38)",
+            "resultExpression": "w = ∂b/∂t at z=0",
+            "operation": "Drop the quadratic wave–topography product u ∂b/∂x and replace the evaluation level z=b by the reference level z=0 to first order.",
+            "explanation": "The linearized boundary condition is applied at the undisturbed ground level; the omitted advective term is O(amplitude²).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linearization_13_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.38",
+              "13.36",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "b = H cos(kx x - ωt) (13.36) and ω = -kx U (13.37)",
+            "resultExpression": "∂b/∂t = H ω sin(kx x - ωt)",
+            "operation": "Differentiate b with respect to t at fixed x; the chain rule gives +ω sin(kx x-ωt).",
+            "explanation": "Therefore the linearized kinematic condition at z=0 is w=Hω sin(kx x-ωt). Since ω=-kxU this is also w=-kxUH sin(kx x-ωt), the forcing matched by the lee-wave solutions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "single_harmonic_topography_13_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.38",
+              "13.36",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w = ∂b/∂t at z=0 and ∂b/∂t = H ω sin(kx x - ωt)",
+            "resultExpression": "w = H ω sin(kx x - ωt) at z=0 (13.39)",
+            "operation": "Combine the linearized boundary condition with the differentiated bottom profile.",
+            "explanation": "This is the displayed equation (13.39).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linearization_13_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.38",
+              "13.36",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Scalar placeholders; the condition is evaluated at z=0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "surface_vertical_velocity_13_39",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq39 (w bt H omega kx x t : ℝ) : Prop :=\n  w = bt ∧ w = H * omega * Real.sin (kx * x - omega * t)",
+        "declarationCode": "theorem surface_vertical_velocity_13_39 (w bt H omega kx x t : ℝ) :\n    gfd13_eq39 w bt H omega kx x t ↔\n      w = bt ∧ w = H * omega * Real.sin (kx * x - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "bt",
+          "H",
+          "omega",
+          "kx",
+          "x",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "surface_vertical_velocity_13_39",
+            "description": "Surface vertical velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.39"
+    },
+    {
+      "title": "Lee-wave u-velocity",
+      "summary": "The boundary condition (13.39) fixes the density amplitude of the plane-wave mode (13.7b): A=ρ0N²H/g. Substituting this amplitude, kz, and ω=-kxU into the u-polarization (13.7a) gives u=kz U H sin(kx x+kz z-ωt).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.40a",
+        "13.7a",
+        "13.7b",
+        "13.39",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_40a",
+          "statement": "The perturbation is a small-amplitude solution of the inviscid, nonrotating, linearized Boussinesq equations (13.2a-e); products of perturbation quantities are neglected.",
+          "explanation": "Section 13.2 introduces the linear internal-wave problem under these assumptions, and the text repeatedly invokes the small-amplitude assumption for the lee-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40a",
+          "equations": [
+            "13.7a",
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_40a",
+          "statement": "The Brunt–Väisälä frequency N is constant with height and the background wind U is uniform; the ridge is two-dimensional so ky=0 and no field depends on y.",
+          "explanation": "The lee-wave model is described as 'a stratified air mass of uniform stratification frequency N flowing at speed U over a slightly wavy terrain' with the wind normal to the ridges. Uniform N was assumed after (13.3).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40a",
+          "equations": [
+            "13.7a",
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        },
+        {
+          "key": "linearized_kinematic_boundary_condition_13_40a",
+          "statement": "At the ground the wave satisfies the linearized impermeability condition w=Hω sin(kx x-ωt) at z=0, i.e. w=-kxUH sin(kx x-ωt).",
+          "explanation": "This is equation (13.39), obtained from (13.38) by the small-amplitude linearization. It supplies the amplitude of the wave mode.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40a",
+          "equations": [
+            "13.7a",
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        },
+        {
+          "key": "upward_radiating_positive_kz_branch_13_40a",
+          "statement": "In the radiating regime N>kxU the real root kz>0 is selected, because the wave energy generated at the ground must propagate upward.",
+          "explanation": "After (13.42), the text says that because the energy source is at the bottom only the wave with upward group velocity is physically relevant and selects the positive root.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40a",
+          "equations": [
+            "13.7a",
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The boundary condition (13.39) fixes the density amplitude of the plane-wave mode (13.7b): A=ρ0N²H/g. Substituting this amplitude, kz, and ω=-kxU into the u-polarization (13.7a) gives u=kz U H sin(kx x+kz z-ωt).",
+        "steps": [
+          {
+            "previousExpression": "w = (gω/(ρ0 N²)) A sin(kx x-ωt) at z=0 (13.7b) and w = Hω sin(kx x-ωt) at z=0 (13.39)",
+            "resultExpression": "A = ρ0 N² H/g",
+            "operation": "Equate the sine coefficients and cancel the nonzero frequency ω.",
+            "explanation": "Matching the imposed bottom vertical velocity to the free-mode vertical velocity determines the density amplitude of the plane wave.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linear_wave_13_40a",
+              "linearized_kinematic_boundary_condition_13_40a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7a",
+              "13.7b",
+              "13.39",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = -(gω kz/(ρ0 N² kx)) A sin(kx x+kz z-ωt) (13.7a), with A=ρ0 N²H/g and ω=-kxU",
+            "resultExpression": "u = kz U H sin(kx x+kz z-ωt)",
+            "operation": "Substitute A and ω=-kxU, then cancel the common powers of g, N², ρ0 and kx.",
+            "explanation": "This is the horizontal-velocity component of the radiating lee-wave solution (13.40a) on the chosen kz branch.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_40a",
+              "upward_radiating_positive_kz_branch_13_40a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7a",
+              "13.7b",
+              "13.39",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_u_13_40a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq40a\n    (u kz U H kx x z omega t : ℝ) : Prop :=\n  u = kz * U * H * Real.sin (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem lee_wave_u_13_40a (u kz U H kx x z omega t : ℝ) :\n    gfd13_eq40a u kz U H kx x z omega t ↔\n      u = kz * U * H * Real.sin (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "kz",
+          "U",
+          "H",
+          "kx",
+          "x",
+          "z",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_u_13_40a",
+            "description": "Lee-wave u-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.40a"
+    },
+    {
+      "title": "Lee-wave vertical velocity",
+      "summary": "Matching w from the plane-wave relation (13.7b) at z=0 to the linearized ground condition (13.39) gives A=ρ0N²H/g. The vertical velocity is then w=ωH sin(kx x+kz z-ωt), and ω=-kxU gives w=-kxUH sin(kx x+kz z-ωt).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.40b",
+        "13.7b",
+        "13.39",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_40b",
+          "statement": "The perturbation is a small-amplitude solution of the inviscid, nonrotating, linearized Boussinesq equations (13.2a-e); products of perturbation quantities are neglected.",
+          "explanation": "Section 13.2 introduces the linear internal-wave problem under these assumptions, and the text repeatedly invokes the small-amplitude assumption for the lee-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40b",
+          "equations": [
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_40b",
+          "statement": "The Brunt–Väisälä frequency N is constant with height and the background wind U is uniform; the ridge is two-dimensional so ky=0 and no field depends on y.",
+          "explanation": "The lee-wave model is described as 'a stratified air mass of uniform stratification frequency N flowing at speed U over a slightly wavy terrain' with the wind normal to the ridges. Uniform N was assumed after (13.3).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40b",
+          "equations": [
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        },
+        {
+          "key": "linearized_kinematic_boundary_condition_13_40b",
+          "statement": "At the ground the wave satisfies the linearized impermeability condition w=Hω sin(kx x-ωt) at z=0, i.e. w=-kxUH sin(kx x-ωt).",
+          "explanation": "This is equation (13.39), obtained from (13.38) by the small-amplitude linearization. It supplies the amplitude of the wave mode.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40b",
+          "equations": [
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        },
+        {
+          "key": "upward_radiating_positive_kz_branch_13_40b",
+          "statement": "In the radiating regime N>kxU the real root kz>0 is selected, because the wave energy generated at the ground must propagate upward.",
+          "explanation": "After (13.42), the text says that because the energy source is at the bottom only the wave with upward group velocity is physically relevant and selects the positive root.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40b",
+          "equations": [
+            "13.7b",
+            "13.39",
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Matching w from the plane-wave relation (13.7b) at z=0 to the linearized ground condition (13.39) gives A=ρ0N²H/g. The vertical velocity is then w=ωH sin(kx x+kz z-ωt), and ω=-kxU gives w=-kxUH sin(kx x+kz z-ωt).",
+        "steps": [
+          {
+            "previousExpression": "w = (gω/(ρ0 N²)) A sin(kx x-ωt) at z=0 (13.7b) and w = Hω sin(kx x-ωt) at z=0 (13.39)",
+            "resultExpression": "A = ρ0 N² H/g",
+            "operation": "Equate the sine coefficients of the free mode and of the imposed bottom velocity, and cancel ω.",
+            "explanation": "This fixes the free amplitude of the internal-wave mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linear_wave_13_40b",
+              "linearized_kinematic_boundary_condition_13_40b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7b",
+              "13.39",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w = (gω/(ρ0 N²)) A sin(kx x+kz z-ωt) (13.7b), A=ρ0N²H/g, and ω=-kxU (13.37)",
+            "resultExpression": "w = -kx U H sin(kx x+kz z-ωt)",
+            "operation": "Substitute A and ω; the factor gA/(ρ0N²)=H and ωH=-kxUH.",
+            "explanation": "This is (13.40b), with the same phase as u but the opposite sign for the chosen positive kz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_40b",
+              "upward_radiating_positive_kz_branch_13_40b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7b",
+              "13.39",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_w_13_40b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq40b\n    (w kx U H x kz z omega t : ℝ) : Prop :=\n  w = -kx * U * H * Real.sin (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem lee_wave_w_13_40b (w kx U H x kz z omega t : ℝ) :\n    gfd13_eq40b w kx U H x kz z omega t ↔\n      w = -kx * U * H * Real.sin (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "kx",
+          "U",
+          "H",
+          "x",
+          "kz",
+          "z",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_w_13_40b",
+            "description": "Lee-wave vertical velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.40b"
+    },
+    {
+      "title": "Lee-wave pressure perturbation",
+      "summary": "The pressure polarization (13.7c) has amplitude proportional to A. Matching w in (13.7b) to (13.39) sets A=ρ0N²H/g; the dispersion relation (13.4) with ky=0 and ω=-kxU then gives N²/(kx²+kz²)=U², so p'=-ρ0 kz U² H sin(kx x+kz z-ωt).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.40c",
+        "13.7c",
+        "13.7b",
+        "13.39",
+        "13.4",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_40c",
+          "statement": "The perturbation is a small-amplitude solution of the inviscid, nonrotating, linearized Boussinesq equations (13.2a-e); products of perturbation quantities are neglected.",
+          "explanation": "Section 13.2 introduces the linear internal-wave problem under these assumptions, and the text repeatedly invokes the small-amplitude assumption for the lee-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40c",
+          "equations": [
+            "13.7c",
+            "13.7b",
+            "13.39",
+            "13.4",
+            "13.37"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_40c",
+          "statement": "The Brunt–Väisälä frequency N is constant with height and the background wind U is uniform; the ridge is two-dimensional so ky=0 and no field depends on y.",
+          "explanation": "The lee-wave model is described as 'a stratified air mass of uniform stratification frequency N flowing at speed U over a slightly wavy terrain' with the wind normal to the ridges. Uniform N was assumed after (13.3).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40c",
+          "equations": [
+            "13.7c",
+            "13.7b",
+            "13.39",
+            "13.4",
+            "13.37"
+          ]
+        },
+        {
+          "key": "linearized_kinematic_boundary_condition_13_40c",
+          "statement": "At the ground the wave satisfies the linearized impermeability condition w=Hω sin(kx x-ωt) at z=0, i.e. w=-kxUH sin(kx x-ωt).",
+          "explanation": "This is equation (13.39), obtained from (13.38) by the small-amplitude linearization. It supplies the amplitude of the wave mode.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40c",
+          "equations": [
+            "13.7c",
+            "13.7b",
+            "13.39",
+            "13.4",
+            "13.37"
+          ]
+        },
+        {
+          "key": "upward_radiating_positive_kz_branch_13_40c",
+          "statement": "In the radiating regime N>kxU the real root kz>0 is selected, because the wave energy generated at the ground must propagate upward.",
+          "explanation": "After (13.42), the text says that because the energy source is at the bottom only the wave with upward group velocity is physically relevant and selects the positive root.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40c",
+          "equations": [
+            "13.7c",
+            "13.7b",
+            "13.39",
+            "13.4",
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The pressure polarization (13.7c) has amplitude proportional to A. Matching w in (13.7b) to (13.39) sets A=ρ0N²H/g; the dispersion relation (13.4) with ky=0 and ω=-kxU then gives N²/(kx²+kz²)=U², so p'=-ρ0 kz U² H sin(kx x+kz z-ωt).",
+        "steps": [
+          {
+            "previousExpression": "w = (gω/(ρ0 N²)) A sin(kx x-ωt) at z=0 (13.7b) and w = Hω sin(kx x-ωt) at z=0 (13.39)",
+            "resultExpression": "A = ρ0 N² H/g",
+            "operation": "Match the sine coefficients and cancel ω.",
+            "explanation": "The bottom boundary condition fixes the mode amplitude used in the pressure polarization relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linear_wave_13_40c",
+              "linearized_kinematic_boundary_condition_13_40c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7c",
+              "13.7b",
+              "13.39",
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p' = -(g kz/(kx²+kz²)) A sin(kx x+kz z-ωt) (13.7c), with A=ρ0N²H/g",
+            "resultExpression": "p' = -ρ0 N² H kz/(kx²+kz²) sin(kx x+kz z-ωt)",
+            "operation": "Substitute the amplitude A from the boundary condition.",
+            "explanation": "The factor g cancels, leaving the density-amplitude factor N²H times the pressure coefficient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_40c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7c",
+              "13.7b",
+              "13.39",
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p' = -ρ0 N² H kz/(kx²+kz²) sin(kx x+kz z-ωt), with ky=0 and ω=-kxU in (13.4)",
+            "resultExpression": "p' = -ρ0 kz U² H sin(kx x+kz z-ωt)",
+            "operation": "From N²kx²/(kx²+kz²)=ω²=kx²U², cancel kx² to obtain N²/(kx²+kz²)=U², then substitute.",
+            "explanation": "This is (13.40c). The positive kz branch gives the pressure field in phase with u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upward_radiating_positive_kz_branch_13_40c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7c",
+              "13.7b",
+              "13.39",
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_pressure_13_40c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq40c\n    (pprime rho0 kz U H kx x z omega t : ℝ) : Prop :=\n  pprime = -rho0 * kz * U ^ 2 * H * Real.sin (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem lee_wave_pressure_13_40c (pprime rho0 kz U H kx x z omega t : ℝ) :\n    gfd13_eq40c pprime rho0 kz U H kx x z omega t ↔\n      pprime = -rho0 * kz * U ^ 2 * H * Real.sin (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pprime",
+          "rho0",
+          "kz",
+          "U",
+          "H",
+          "kx",
+          "x",
+          "z",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_pressure_13_40c",
+            "description": "Lee-wave pressure perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.40c"
+    },
+    {
+      "title": "Lee-wave density perturbation",
+      "summary": "Equation (13.39) matched to the vertical-velocity polarization (13.7b) yields A=ρ0N²H/g. The density polarization (13.7d) then gives ρ'=(ρ0N²H/g) cos(kx x+kz z-ωt), which is (13.40d).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.40d",
+        "13.7d",
+        "13.7b",
+        "13.39"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_40d",
+          "statement": "The perturbation is a small-amplitude solution of the inviscid, nonrotating, linearized Boussinesq equations (13.2a-e); products of perturbation quantities are neglected.",
+          "explanation": "Section 13.2 introduces the linear internal-wave problem under these assumptions, and the text repeatedly invokes the small-amplitude assumption for the lee-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40d",
+          "equations": [
+            "13.7d",
+            "13.7b",
+            "13.39"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_40d",
+          "statement": "The Brunt–Väisälä frequency N is constant with height and the background wind U is uniform; the ridge is two-dimensional so ky=0 and no field depends on y.",
+          "explanation": "The lee-wave model is described as 'a stratified air mass of uniform stratification frequency N flowing at speed U over a slightly wavy terrain' with the wind normal to the ridges. Uniform N was assumed after (13.3).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40d",
+          "equations": [
+            "13.7d",
+            "13.7b",
+            "13.39"
+          ]
+        },
+        {
+          "key": "linearized_kinematic_boundary_condition_13_40d",
+          "statement": "At the ground the wave satisfies the linearized impermeability condition w=Hω sin(kx x-ωt) at z=0, i.e. w=-kxUH sin(kx x-ωt).",
+          "explanation": "This is equation (13.39), obtained from (13.38) by the small-amplitude linearization. It supplies the amplitude of the wave mode.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40d",
+          "equations": [
+            "13.7d",
+            "13.7b",
+            "13.39"
+          ]
+        },
+        {
+          "key": "upward_radiating_positive_kz_branch_13_40d",
+          "statement": "In the radiating regime N>kxU the real root kz>0 is selected, because the wave energy generated at the ground must propagate upward.",
+          "explanation": "After (13.42), the text says that because the energy source is at the bottom only the wave with upward group velocity is physically relevant and selects the positive root.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.40d",
+          "equations": [
+            "13.7d",
+            "13.7b",
+            "13.39"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.39) matched to the vertical-velocity polarization (13.7b) yields A=ρ0N²H/g. The density polarization (13.7d) then gives ρ'=(ρ0N²H/g) cos(kx x+kz z-ωt), which is (13.40d).",
+        "steps": [
+          {
+            "previousExpression": "w = (gω/(ρ0 N²)) A sin(kx x-ωt) at z=0 (13.7b) and w = Hω sin(kx x-ωt) at z=0 (13.39)",
+            "resultExpression": "A = ρ0 N² H/g",
+            "operation": "Equate the sine coefficients and cancel ω.",
+            "explanation": "The ground condition fixes the amplitude of the density mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linear_wave_13_40d",
+              "linearized_kinematic_boundary_condition_13_40d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d",
+              "13.7b",
+              "13.39"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ρ' = A cos(kx x+kz z-ωt) (13.7d) and A=ρ0 N²H/g",
+            "resultExpression": "ρ' = (ρ0 N² H/g) cos(kx x+kz z-ωt)",
+            "operation": "Substitute the boundary-condition amplitude into the density polarization relation.",
+            "explanation": "This is (13.40d); the density perturbation is in phase with the terrain and with p', and in quadrature with u and w.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_40d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d",
+              "13.7b",
+              "13.39"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_density_13_40d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq40d\n    (rhoprime rho0 N2 H g kx x kz z omega t : ℝ) : Prop :=\n  rhoprime = rho0 * N2 * H / g * Real.cos (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem lee_wave_density_13_40d\n    (rhoprime rho0 N2 H g kx x kz z omega t : ℝ) :\n    gfd13_eq40d rhoprime rho0 N2 H g kx x kz z omega t ↔\n      rhoprime = rho0 * N2 * H / g * Real.cos (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprime",
+          "rho0",
+          "N2",
+          "H",
+          "g",
+          "kx",
+          "x",
+          "kz",
+          "z",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_density_13_40d",
+            "description": "Lee-wave density perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.40d"
+    },
+    {
+      "title": "Lee-wave vertical wavenumber relation",
+      "summary": "With ky=0, the dispersion relation (13.4) and the moving-frame frequency ω=-kxU (13.37) give kx²U²=N²kx²/(kx²+kz²). Cancelling kx² and rearranging yields kz²=N²/U²-kx², the vertical-wavenumber relation (13.41).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.41",
+        "13.4",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "two_dimensional_ridge_ky_zero_13_41",
+          "statement": "The terrain and the wave field are independent of y, so ky=0.",
+          "explanation": "The text chooses the wind normal to the ridges and states that the problem is two-dimensional.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.41",
+          "equations": [
+            "13.4",
+            "13.37"
+          ]
+        },
+        {
+          "key": "uniform_stratification_frequency_13_41",
+          "statement": "The Brunt–Väisälä frequency N is constant over the fluid depth.",
+          "explanation": "The text says, 'For simplicity, we will assume it to be uniform over the extent of the fluid.' before seeking plane waves.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.41",
+          "equations": [
+            "13.4",
+            "13.37"
+          ]
+        },
+        {
+          "key": "nonzero_horizontal_wavenumber_13_41",
+          "statement": "The ridge has a finite wavelength so kx≠0 and kx² may be cancelled.",
+          "explanation": "The single sinusoidal topography has a finite horizontal wavenumber; this permits the algebraic cancellation leading to (13.41).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.41",
+          "equations": [
+            "13.4",
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "With ky=0, the dispersion relation (13.4) and the moving-frame frequency ω=-kxU (13.37) give kx²U²=N²kx²/(kx²+kz²). Cancelling kx² and rearranging yields kz²=N²/U²-kx², the vertical-wavenumber relation (13.41).",
+        "steps": [
+          {
+            "previousExpression": "ω² = N²(kx²+ky²)/(kx²+ky²+kz²) (13.4)",
+            "resultExpression": "ω² = N² kx²/(kx²+kz²)",
+            "operation": "Set ky=0 for the two-dimensional ridge problem.",
+            "explanation": "The y wavenumber vanishes because the flow is uniform in the y-direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "two_dimensional_ridge_ky_zero_13_41"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω² = N² kx²/(kx²+kz²) and ω = -kxU (13.37)",
+            "resultExpression": "kx² U² = N² kx²/(kx²+kz²)",
+            "operation": "Substitute the lee-wave frequency ω=-kxU into the reduced dispersion relation.",
+            "explanation": "The horizontal phase speed implied by the stationary pattern equals U when viewed in the frame moving with the wind.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_frequency_13_41"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "kx² U² = N² kx²/(kx²+kz²)",
+            "resultExpression": "kz² = N²/U² - kx²",
+            "operation": "Cancel the nonzero factor kx², multiply by kx²+kz², and solve for kz².",
+            "explanation": "This is (13.41). Real kz corresponds to N>kxU and imaginary kz to the trapped case handled later.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_horizontal_wavenumber_13_41"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "lee_wave_vertical_wavenumber_13_41",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq41 (kz N U kx : ℝ) : Prop :=\n  kz ^ 2 = N ^ 2 / U ^ 2 - kx ^ 2",
+        "declarationCode": "theorem lee_wave_vertical_wavenumber_13_41 (kz N U kx : ℝ) :\n    gfd13_eq41 kz N U kx ↔ kz ^ 2 = N ^ 2 / U ^ 2 - kx ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kz",
+          "N",
+          "U",
+          "kx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_vertical_wavenumber_13_41",
+            "description": "Lee-wave vertical wavenumber relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.41"
+    },
+    {
+      "title": "Lee-wave vertical wavenumber",
+      "summary": "Taking the square root of (13.41) in the radiating regime N>kxU yields kz=±[N²/U²-kx²]^{1/2}. Both vertical propagation directions are retained in the formula; the upward-radiation condition subsequently selects the positive root.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.42",
+        "13.41"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "radiating_regime_positive_radicand_13_42",
+          "statement": "In the radiating case the stratification and wind satisfy N>kxU, so N²/U²-kx²>0 and the square root is real.",
+          "explanation": "The text introduces this case as 'N/U > kx and kz is real', equivalently N>kxU.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.42",
+          "equations": [
+            "13.41"
+          ]
+        },
+        {
+          "key": "both_vertical_directions_retained_13_42",
+          "statement": "Equation (13.42) retains both square-root signs; the radiation condition selecting the positive root is applied only afterwards.",
+          "explanation": "The displayed equation has ±; the text then says the positive root is selected because the wave-energy source is at the ground.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.42",
+          "equations": [
+            "13.41"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the square root of (13.41) in the radiating regime N>kxU yields kz=±[N²/U²-kx²]^{1/2}. Both vertical propagation directions are retained in the formula; the upward-radiation condition subsequently selects the positive root.",
+        "steps": [
+          {
+            "previousExpression": "kz² = N²/U² - kx² (13.41), with N>kxU",
+            "resultExpression": "kz = ± sqrt(N²/U² - kx²)",
+            "operation": "Take square roots of both sides; the positive radicand makes the result real and the ± records both roots.",
+            "explanation": "This is (13.42). The sign choice is not part of solving the quadratic; it follows from the physical requirement that wave energy radiate upward.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "radiating_regime_positive_radicand_13_42",
+              "both_vertical_directions_retained_13_42"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ± sign is encoded as a disjunction with Real.sqrt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_vertical_wavenumber_sign_13_42",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq42 (kz N U kx : ℝ) : Prop :=\n  kz = Real.sqrt (N ^ 2 / U ^ 2 - kx ^ 2) ∨\n    kz = -Real.sqrt (N ^ 2 / U ^ 2 - kx ^ 2)",
+        "declarationCode": "theorem lee_wave_vertical_wavenumber_sign_13_42 (kz N U kx : ℝ) :\n    gfd13_eq42 kz N U kx ↔\n      kz = Real.sqrt (N ^ 2 / U ^ 2 - kx ^ 2) ∨\n        kz = -Real.sqrt (N ^ 2 / U ^ 2 - kx ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kz",
+          "N",
+          "U",
+          "kx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_vertical_wavenumber_sign_13_42",
+            "description": "Lee-wave vertical wavenumber"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.42"
+    },
+    {
+      "title": "Lee-wave phase angle relation",
+      "summary": "For the stationary lee wave, adding kx² to (13.41) gives k²=kx²+kz²=N²/U², hence k=N/U. The wavevector tilt definition gives kx=k sinφ. Therefore sinφ=kx/k=kxU/N.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.43",
+        "13.41",
+        "13.4",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "wavevector_tilt_definition_13_43",
+          "statement": "φ is the angle between the wavevector (kx,kz) and the vertical—equivalently the angle between the lines of constant phase and the horizontal—so kx=k sinφ, kz=k cosφ, with k=(kx²+kz²)^{1/2}.",
+          "explanation": "The text defines φ as the tilt angle of the wave fronts and immediately writes 'so that kx = k sin φ, kz = k cos φ'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.43",
+          "equations": [
+            "13.41",
+            "13.4",
+            "13.37"
+          ]
+        },
+        {
+          "key": "positive_radiating_wavenumber_and_frequency_13_43",
+          "statement": "N, U and the wavenumber magnitude k are positive, and the radiating branch has real positive kz.",
+          "explanation": "The radiating case uses N>kxU>0 and takes the positive square root; these signs allow k=N/U.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.43",
+          "equations": [
+            "13.41",
+            "13.4",
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "For the stationary lee wave, adding kx² to (13.41) gives k²=kx²+kz²=N²/U², hence k=N/U. The wavevector tilt definition gives kx=k sinφ. Therefore sinφ=kx/k=kxU/N.",
+        "steps": [
+          {
+            "previousExpression": "kz² = N²/U² - kx² (13.41)",
+            "resultExpression": "k ≡ (kx²+kz²)^{1/2} = N/U",
+            "operation": "Add kx² to both sides and take the positive square root for the radiating branch.",
+            "explanation": "This says the total wavenumber of a stationary lee wave is the inverse-vertical-scale ratio N/U.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_radiating_wavenumber_and_frequency_13_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.41",
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "kx = k sinφ, kz = k cosφ (wavevector tilt definition)",
+            "resultExpression": "sinφ = kx/k",
+            "operation": "Divide the horizontal-component relation by k.",
+            "explanation": "A wavevector inclined by φ from the vertical has horizontal component k sinφ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wavevector_tilt_definition_13_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.41",
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "sinφ = kx/k and k = N/U",
+            "resultExpression": "sinφ = kx U/N",
+            "operation": "Substitute k=N/U and simplify.",
+            "explanation": "This is (13.43). It shows that the phase-line tilt increases with kxU/N in the radiating regime.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_radiating_wavenumber_and_frequency_13_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.41",
+              "13.4",
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.sin."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_phase_angle_13_43",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq43 (phi kx U N : ℝ) : Prop :=\n  Real.sin phi = kx * U / N",
+        "declarationCode": "theorem lee_wave_phase_angle_13_43 (phi kx U N : ℝ) :\n    gfd13_eq43 phi kx U N ↔ Real.sin phi = kx * U / N :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "phi",
+          "kx",
+          "U",
+          "N"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_phase_angle_13_43",
+            "description": "Lee-wave phase angle relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.43"
+    },
+    {
+      "title": "Lee-wave horizontal group velocity",
+      "summary": "Using the relative-frame horizontal group velocity (13.9) with ω=-kxU gives cgx^rel=-U kz²/k². Galilean addition of the uniform wind U gives cgx=-U kz²/k²+U. Since kx=k sinφ and k=(kx²+kz²)^{1/2}, this equals U sin²φ, which is (13.44).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.44",
+        "13.9",
+        "13.37",
+        "13.43"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "wavevector_tilt_definition_13_44",
+          "statement": "φ is the angle between the wavevector (kx,kz) and the vertical, so kx=k sinφ and kz=k cosφ, with k=(kx²+kz²)^{1/2}.",
+          "explanation": "The text states this decomposition immediately after (13.43).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.44",
+          "equations": [
+            "13.9",
+            "13.37",
+            "13.43"
+          ]
+        },
+        {
+          "key": "galilean_addition_of_horizontal_wind_13_44",
+          "statement": "The fixed-frame group velocity equals the group velocity relative to the moving air plus the uniform horizontal wind U in the x-direction; the vertical component is unchanged.",
+          "explanation": "The text explains that 'the group velocity in the fixed frame is equal to the group velocity relative to the moving wind ... plus the velocity U in the x-direction' and that the vertical component is (13.10) with ω=-kxU.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.44",
+          "equations": [
+            "13.9",
+            "13.37",
+            "13.43"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the relative-frame horizontal group velocity (13.9) with ω=-kxU gives cgx^rel=-U kz²/k². Galilean addition of the uniform wind U gives cgx=-U kz²/k²+U. Since kx=k sinφ and k=(kx²+kz²)^{1/2}, this equals U sin²φ, which is (13.44).",
+        "steps": [
+          {
+            "previousExpression": "c_gx = (∂ω/∂kx) = ω kz²/[kx(kx²+kz²)] (13.9)",
+            "resultExpression": "c_gx^rel = -U kz²/k²",
+            "operation": "Substitute ω=-kxU from (13.37), cancel kx, and write k²=kx²+kz².",
+            "explanation": "This is the horizontal group velocity of the wave relative to the airflow.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.9",
+              "13.37",
+              "13.43"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_gx^rel = -U kz²/k²",
+            "resultExpression": "c_gx = -U kz²/k² + U",
+            "operation": "Add the uniform wind speed U to convert the group velocity from the frame moving with the air to the fixed frame.",
+            "explanation": "The background wind is purely horizontal, so only the x-component receives the Galilean shift.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "galilean_addition_of_horizontal_wind_13_44"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.9",
+              "13.37",
+              "13.43"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_gx = -U kz²/k² + U",
+            "resultExpression": "c_gx = U(1 - kz²/k²) = U kx²/k² = U sin²φ",
+            "operation": "Use k²=kx²+kz² and kx=k sinφ (the tilt decomposition associated with 13.43).",
+            "explanation": "This is (13.44); the horizontal group velocity is positive and downwind for the radiating mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wavevector_tilt_definition_13_44"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.9",
+              "13.37",
+              "13.43"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "k2 is a scalar placeholder for k²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_group_velocity_x_13_44",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq44 (cgx U kz k2 phi : ℝ) : Prop :=\n  cgx = -U * kz ^ 2 / k2 + U ∧ cgx = U * (Real.sin phi) ^ 2",
+        "declarationCode": "theorem lee_wave_group_velocity_x_13_44 (cgx U kz k2 phi : ℝ) :\n    gfd13_eq44 cgx U kz k2 phi ↔\n      cgx = -U * kz ^ 2 / k2 + U ∧ cgx = U * (Real.sin phi) ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cgx",
+          "U",
+          "kz",
+          "k2",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_group_velocity_x_13_44",
+            "description": "Lee-wave horizontal group velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.44"
+    },
+    {
+      "title": "Lee-wave vertical group velocity",
+      "summary": "Substituting ω=-kxU (13.37) into the vertical group-velocity formula (13.10) gives cgz=U kx kz/(kx²+kz²)=U kx kz/k². With kx=k sinφ and kz=k cosφ, this becomes U sinφ cosφ, which is (13.45).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.45",
+        "13.10",
+        "13.37",
+        "13.43"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "wavevector_tilt_definition_13_45",
+          "statement": "φ is the angle between the wavevector (kx,kz) and the vertical, so kx=k sinφ and kz=k cosφ, with k=(kx²+kz²)^{1/2}.",
+          "explanation": "The text states this decomposition immediately after (13.43).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.45",
+          "equations": [
+            "13.10",
+            "13.37",
+            "13.43"
+          ]
+        },
+        {
+          "key": "background_wind_is_horizontal_13_45",
+          "statement": "The background airflow has no vertical component, so the vertical group velocity is the same in the air-relative and ground-fixed frames.",
+          "explanation": "The model wind is along the x-axis at speed U; hence only the horizontal group-velocity component receives the Galilean shift.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.45",
+          "equations": [
+            "13.10",
+            "13.37",
+            "13.43"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting ω=-kxU (13.37) into the vertical group-velocity formula (13.10) gives cgz=U kx kz/(kx²+kz²)=U kx kz/k². With kx=k sinφ and kz=k cosφ, this becomes U sinφ cosφ, which is (13.45).",
+        "steps": [
+          {
+            "previousExpression": "c_gz = -ω kz/(kx²+kz²) (13.10)",
+            "resultExpression": "c_gz = U kx kz/k²",
+            "operation": "Substitute ω=-kxU from (13.37), cancel the minus signs, and write k²=kx²+kz².",
+            "explanation": "This is the vertical group velocity in the frame moving with the wind.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.10",
+              "13.37",
+              "13.43"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_gz = U kx kz/k²",
+            "resultExpression": "c_gz = U sinφ cosφ",
+            "operation": "Use kx=k sinφ and kz=k cosφ, so kx kz/k²=sinφ cosφ.",
+            "explanation": "This is (13.45). Positive φ in the radiating branch gives upward energy propagation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wavevector_tilt_definition_13_45",
+              "background_wind_is_horizontal_13_45"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.10",
+              "13.37",
+              "13.43"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "k2 is a scalar placeholder for k²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_group_velocity_z_13_45",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq45 (cgz U kx kz k2 phi : ℝ) : Prop :=\n  cgz = U * kx * kz / k2 ∧ cgz = U * Real.sin phi * Real.cos phi",
+        "declarationCode": "theorem lee_wave_group_velocity_z_13_45 (cgz U kx kz k2 phi : ℝ) :\n    gfd13_eq45 cgz U kx kz k2 phi ↔\n      cgz = U * kx * kz / k2 ∧ cgz = U * Real.sin phi * Real.cos phi :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cgz",
+          "U",
+          "kx",
+          "kz",
+          "k2",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_group_velocity_z_13_45",
+            "description": "Lee-wave vertical group velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.45"
+    },
+    {
+      "title": "Radiating wave drag",
+      "summary": "With (13.40a,b) at z=0, u∝sin and w∝sin, so their phase-averaged product has magnitude (1/2)kx kz U²H². The Reynolds-stress relation for the wave drag and the stated retarding sign convention then give Dragforce=-ρ0 overline{uw}|z=0=-(1/2)ρ0 kx kz U²H². The negative value expresses drag opposing the wind.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.40a",
+        "13.40b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reynolds_wave_stress_definition_eq067",
+          "statement": "The wave drag per unit area is the negative phase-averaged vertical flux of horizontal momentum, Dragforce = -ρ0 overline{uw} evaluated at z=0.",
+          "explanation": "The text introduces 'The Reynolds-stress expression for the wave stress is' immediately before the displayed drag-force equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.40a",
+            "13.40b"
+          ]
+        },
+        {
+          "key": "phase_average_over_one_wavelength_eq067",
+          "statement": "The overbar denotes an average over one horizontal wavelength (equivalently one wave period). For sinusoidal fields, overline{sin²}=1/2 and the average of a sinusoidal function is zero.",
+          "explanation": "The text says 'the overbar indicates an average over one wavelength'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.40a",
+            "13.40b"
+          ]
+        },
+        {
+          "key": "retarding_drag_sign_convention_eq067",
+          "statement": "Dragforce is the signed retarding stress on the moving air: its magnitude is ρ0 times the phase-averaged correlation and its sign is negative, opposite to the wind.",
+          "explanation": "The text says 'The minus sign indicates a retarding force.' The proposal therefore uses the retarding sign convention for the final stress; the phase-averaged correlation has magnitude (1/2)kx kz U²H².",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.40a",
+            "13.40b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "With (13.40a,b) at z=0, u∝sin and w∝sin, so their phase-averaged product has magnitude (1/2)kx kz U²H². The Reynolds-stress relation for the wave drag and the stated retarding sign convention then give Dragforce=-ρ0 overline{uw}|z=0=-(1/2)ρ0 kx kz U²H². The negative value expresses drag opposing the wind.",
+        "steps": [
+          {
+            "previousExpression": "u=kz U H sin(kx x-ωt), w=-kx U H sin(kx x-ωt) at z=0 (13.40a,b)",
+            "resultExpression": "u w|z=0 = -kx kz U² H² sin²(kx x-ωt)",
+            "operation": "Multiply the two velocity expressions at z=0 and combine the sines.",
+            "explanation": "The product is a squared sinusoid with a negative coefficient when kx and kz are positive.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.40a",
+              "13.40b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u w|z=0 = -kx kz U² H² sin²(kx x-ωt)",
+            "resultExpression": "ρ0 overline{uw}|z=0 has magnitude (1/2)ρ0 kx kz U² H²",
+            "operation": "Average over one wavelength using overline{sin²}=1/2 and take the magnitude of the momentum-flux correlation.",
+            "explanation": "The overbar removes the oscillatory phase and leaves a constant momentum-flux magnitude.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "phase_average_over_one_wavelength_eq067"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.40a",
+              "13.40b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Reynolds stress -ρ0 overline{uw}|z=0 and the retarding sign convention",
+            "resultExpression": "Dragforce = -(1/2)ρ0 kx kz U² H²",
+            "operation": "Apply the Reynolds-stress relation and assign the negative sign for drag opposing the mean wind.",
+            "explanation": "This is the unnumbered drag-force expression following (13.45). It is nonzero only for the radiating wave, in contrast with the trapped case following (13.50).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reynolds_wave_stress_definition_eq067",
+              "retarding_drag_sign_convention_eq067"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.40a",
+              "13.40b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "uwBar is a scalar placeholder for the z=0 average of uw."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "radiating_wave_drag_067",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq067\n    (dragForce uwBar rho0 kx kz U H : ℝ) : Prop :=\n  dragForce = -rho0 * uwBar ∧\n    dragForce = -(1 / 2) * rho0 * kx * kz * U ^ 2 * H ^ 2",
+        "declarationCode": "theorem radiating_wave_drag_067\n    (dragForce uwBar rho0 kx kz U H : ℝ) :\n    gfd13_eq067 dragForce uwBar rho0 kx kz U H ↔\n      dragForce = -rho0 * uwBar ∧\n        dragForce = -(1 / 2) * rho0 * kx * kz * U ^ 2 * H ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dragForce",
+          "uwBar",
+          "rho0",
+          "kx",
+          "kz",
+          "U",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "radiating_wave_drag_067",
+            "description": "Radiating wave drag"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch13-eq067"
+    },
+    {
+      "title": "Trapped-wave decay rate",
+      "summary": "In the trapped regime N<kxU the right side of (13.41) is negative. Writing kz=±ia with a>0 (as the text defines) gives -a²=N²/U²-kx², hence a=[kx²-N²/U²]^{1/2}, which is (13.46).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.46",
+        "13.41",
+        "13.42"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "weak_stratification_or_short_ridge_13_46",
+          "statement": "The trapped-wave case is N<kxU (equivalently kx>N/U), so the radicand in (13.41) is negative.",
+          "explanation": "The text introduces the second case as weak stratifications N<kxU or short waves kx>N/U, leading to an imaginary kz.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.46",
+          "equations": [
+            "13.41",
+            "13.42"
+          ]
+        },
+        {
+          "key": "positive_decay_parameter_definition_13_46",
+          "statement": "Define a>0 as the positive imaginary part of kz, so kz=±i a and a=[kx²-N²/U²]^{1/2}.",
+          "explanation": "The text says 'we define the quantity a as the positive imaginary part of kz that is, kz=±i a'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.46",
+          "equations": [
+            "13.41",
+            "13.42"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In the trapped regime N<kxU the right side of (13.41) is negative. Writing kz=±ia with a>0 (as the text defines) gives -a²=N²/U²-kx², hence a=[kx²-N²/U²]^{1/2}, which is (13.46).",
+        "steps": [
+          {
+            "previousExpression": "kz² = N²/U² - kx² (13.41), with N<kxU",
+            "resultExpression": "kz² = -(kx² - N²/U²) < 0",
+            "operation": "Recognize that the right-hand side is negative in the trapped regime and factor out the minus sign.",
+            "explanation": "The negative value of kz² is what makes kz imaginary and the vertical dependence exponential.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "weak_stratification_or_short_ridge_13_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.41",
+              "13.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "kz² = -a² and a² = kx² - N²/U²",
+            "resultExpression": "kz = ± i a,  a = sqrt(kx² - N²/U²)",
+            "operation": "Set kz=±ia with a>0 and take the positive square root of a².",
+            "explanation": "This is (13.46); the positive a is the decay rate of the evanescent branch retained below.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_decay_parameter_definition_13_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.41",
+              "13.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.sqrt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trapped_wave_decay_13_46",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq46 (a kx N U : ℝ) : Prop :=\n  a = Real.sqrt (kx ^ 2 - N ^ 2 / U ^ 2)",
+        "declarationCode": "theorem trapped_wave_decay_13_46 (a kx N U : ℝ) :\n    gfd13_eq46 a kx N U ↔ a = Real.sqrt (kx ^ 2 - N ^ 2 / U ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "a",
+          "kx",
+          "N",
+          "U"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapped_wave_decay_13_46",
+            "description": "Trapped-wave decay rate"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.46"
+    },
+    {
+      "title": "Trapped-wave u-velocity",
+      "summary": "On the decaying trapped branch kz=ia, the kinematic bottom condition (13.39) gives the vertical-velocity amplitude W0=-kxUH. Incompressibility (13.2d) then gives the horizontal amplitude U0=-aW0/kx=aUH. Thus u=aUH e^{-az} cos(kx x-ωt), which is (13.47).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.47",
+        "13.2d",
+        "13.39",
+        "13.37",
+        "13.46",
+        "13.41"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_47",
+          "statement": "The trapped disturbance is a small-amplitude solution of the linearized Boussinesq equations (13.2a-e).",
+          "explanation": "The lee-wave analysis uses the linear wave theory of Section 13.2 and invokes the small-amplitude assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.47",
+          "equations": [
+            "13.2d",
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_47",
+          "statement": "The stratification frequency N and the background wind U are constant, and the flow is two-dimensional (ky=0).",
+          "explanation": "The model assumes uniform N and a uniform wind over the terrain, with wind normal to the ridge.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.47",
+          "equations": [
+            "13.2d",
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        },
+        {
+          "key": "trapped_decaying_branch_13_47",
+          "statement": "In the trapped regime N<kxU the imaginary vertical wavenumber is kz=+i a, chosen so that e^{i kz z}=e^{-az} decays as z increases; the growing branch is discarded.",
+          "explanation": "The text says the physical nature of the problem dictates that only the function decaying away from the ground is retained, so the wave is trapped in a boundary layer of thickness O(1/a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.47",
+          "equations": [
+            "13.2d",
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        },
+        {
+          "key": "harmonic_trapped_form_13_47",
+          "statement": "The real trapped-wave fields have horizontal phase φ=kx x-ωt and vertical decay e^{-az}, with horizontal velocities proportional to cosφ and vertical velocities to sinφ.",
+          "explanation": "This is the real representation of the decaying harmonic branch supplied by 13.46 and the text's displayed trapped solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.47",
+          "equations": [
+            "13.2d",
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "On the decaying trapped branch kz=ia, the kinematic bottom condition (13.39) gives the vertical-velocity amplitude W0=-kxUH. Incompressibility (13.2d) then gives the horizontal amplitude U0=-aW0/kx=aUH. Thus u=aUH e^{-az} cos(kx x-ωt), which is (13.47).",
+        "steps": [
+          {
+            "previousExpression": "kz² = N²/U² - kx² (13.41) in the trapped regime, and a=[kx²-N²/U²]^{1/2} (13.46)",
+            "resultExpression": "e^{i(kx x+kz z-ωt)} = e^{-az} e^{i(kx x-ωt)} on the branch kz=+i a",
+            "operation": "Choose the positive imaginary root kz=+ia so that the vertical exponential factor decays as z increases.",
+            "explanation": "The decaying branch is the only physically admissible trapped solution far above the ground.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "trapped_decaying_branch_13_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d",
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w=W0 e^{-az} sinφ at z=0 and w=Hω sinφ=-kxUH sinφ (13.39, 13.37)",
+            "resultExpression": "W0 = -kx U H",
+            "operation": "Match the sine coefficients at z=0 and use ω=-kxU.",
+            "explanation": "The ground sets the amplitude of the vertical velocity of the evanescent wave.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linear_wave_13_47",
+              "uniform_stratification_and_uniform_wind_13_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d",
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂u/∂x + ∂w/∂z=0 (13.2d), u=U0 e^{-az} cosφ, w=W0 e^{-az} sinφ",
+            "resultExpression": "U0 = -a W0/kx",
+            "operation": "Differentiate u with respect to x and w with respect to z; the common factor -e^{-az}sinφ then yields -kxU0-aW0=0.",
+            "explanation": "This relates the horizontal and vertical velocity amplitudes on the decaying branch.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_trapped_form_13_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d",
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U0 = -a W0/kx and W0 = -kx U H",
+            "resultExpression": "u = a U H e^{-az} cosφ,  φ=kx x-ωt",
+            "operation": "Substitute W0=-kxUH into U0=-aW0/kx to get U0=aUH, then insert into the assumed form.",
+            "explanation": "This is (13.47); u is in phase with the terrain and is proportional to the decay rate a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_trapped_form_13_47"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d",
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit exponential-trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trapped_wave_u_13_47",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq47\n    (u a U H z kx x omega t : ℝ) : Prop :=\n  u = a * U * H * Real.exp (-a * z) * Real.cos (kx * x - omega * t)",
+        "declarationCode": "theorem trapped_wave_u_13_47 (u a U H z kx x omega t : ℝ) :\n    gfd13_eq47 u a U H z kx x omega t ↔\n      u = a * U * H * Real.exp (-a * z) * Real.cos (kx * x - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "a",
+          "U",
+          "H",
+          "z",
+          "kx",
+          "x",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapped_wave_u_13_47",
+            "description": "Trapped-wave u-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.47"
+    },
+    {
+      "title": "Trapped-wave vertical velocity",
+      "summary": "For the trapped branch kz=ia, the vertical structure is e^{-az}. Applying the linearized bottom condition (13.39), w=Hω sin(kx x-ωt) at z=0 and ω=-kxU, gives the amplitude W0=-kxUH. Hence w=-kxUH e^{-az} sin(kx x-ωt), which is (13.48).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.48",
+        "13.39",
+        "13.37",
+        "13.46",
+        "13.41"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_48",
+          "statement": "The trapped disturbance is a small-amplitude solution of the linearized Boussinesq equations (13.2a-e).",
+          "explanation": "The lee-wave analysis uses the linear wave theory of Section 13.2 and invokes the small-amplitude assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.48",
+          "equations": [
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_48",
+          "statement": "The stratification frequency N and the background wind U are constant, and the flow is two-dimensional (ky=0).",
+          "explanation": "The model assumes uniform N and a uniform wind over the terrain, with wind normal to the ridge.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.48",
+          "equations": [
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        },
+        {
+          "key": "trapped_decaying_branch_13_48",
+          "statement": "In the trapped regime N<kxU the imaginary vertical wavenumber is kz=+i a, chosen so that e^{i kz z}=e^{-az} decays as z increases; the growing branch is discarded.",
+          "explanation": "The text says the physical nature of the problem dictates that only the function decaying away from the ground is retained, so the wave is trapped in a boundary layer of thickness O(1/a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.48",
+          "equations": [
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        },
+        {
+          "key": "harmonic_trapped_form_13_48",
+          "statement": "The real trapped-wave fields have horizontal phase φ=kx x-ωt and vertical decay e^{-az}, with horizontal velocities proportional to cosφ and vertical velocities to sinφ.",
+          "explanation": "This is the real representation of the decaying harmonic branch supplied by 13.46 and the text's displayed trapped solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.48",
+          "equations": [
+            "13.39",
+            "13.37",
+            "13.46",
+            "13.41"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "For the trapped branch kz=ia, the vertical structure is e^{-az}. Applying the linearized bottom condition (13.39), w=Hω sin(kx x-ωt) at z=0 and ω=-kxU, gives the amplitude W0=-kxUH. Hence w=-kxUH e^{-az} sin(kx x-ωt), which is (13.48).",
+        "steps": [
+          {
+            "previousExpression": "kz²<0 from (13.41) and a=[kx²-N²/U²]^{1/2} (13.46)",
+            "resultExpression": "vertical dependence e^{-az} on the decaying branch kz=+i a",
+            "operation": "Select the positive imaginary root so that e^{i kz z}=e^{-az} decays upward.",
+            "explanation": "The trapped wave has no vertical phase shift; its amplitude only decays away from the ground.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "trapped_decaying_branch_13_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w=W0 e^{-az} sin(kx x-ωt) and w=Hω sin(kx x-ωt) at z=0 (13.39)",
+            "resultExpression": "W0 = Hω = -kxUH",
+            "operation": "Evaluate at z=0, match the sine coefficients, and use ω=-kxU from (13.37).",
+            "explanation": "This fixes the amplitude of the trapped vertical velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_amplitude_linear_wave_13_48",
+              "uniform_stratification_and_uniform_wind_13_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W0=-kxUH and φ=kx x-ωt",
+            "resultExpression": "w = -kx U H e^{-az} sin(kx x-ωt)",
+            "operation": "Insert W0 into w=W0 e^{-az} sinφ.",
+            "explanation": "This is (13.48). It is in quadrature with u in (13.47), which will make the wave stress vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_trapped_form_13_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.39",
+              "13.37",
+              "13.46",
+              "13.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit exponential-trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trapped_wave_w_13_48",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq48\n    (w kx U H a z x omega t : ℝ) : Prop :=\n  w = -kx * U * H * Real.exp (-a * z) * Real.sin (kx * x - omega * t)",
+        "declarationCode": "theorem trapped_wave_w_13_48 (w kx U H a z x omega t : ℝ) :\n    gfd13_eq48 w kx U H a z x omega t ↔\n      w = -kx * U * H * Real.exp (-a * z) * Real.sin (kx * x - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "kx",
+          "U",
+          "H",
+          "a",
+          "z",
+          "x",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapped_wave_w_13_48",
+            "description": "Trapped-wave vertical velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.48"
+    },
+    {
+      "title": "Trapped-wave pressure perturbation",
+      "summary": "Writing p'=P0e^{-az}cos(kx x-ωt) with the same phase as u in (13.47), the horizontal momentum equation (13.2a) gives ωaUH=kxP0/ρ0. Hence P0=ρ0ωaUH/kx. Using ω=-kxU from (13.37) yields P0=-ρ0aU²H, so p'=-ρ0aU²H e^{-az}cos(kx x-ωt), which is (13.49).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.49",
+        "13.2a",
+        "13.37",
+        "13.47",
+        "13.46"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_49",
+          "statement": "The trapped disturbance is a small-amplitude solution of the linearized Boussinesq equations (13.2a-e).",
+          "explanation": "The lee-wave analysis uses the linear wave theory of Section 13.2 and invokes the small-amplitude assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.49",
+          "equations": [
+            "13.2a",
+            "13.37",
+            "13.47",
+            "13.46"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_49",
+          "statement": "The stratification frequency N and the background wind U are constant, and the flow is two-dimensional (ky=0).",
+          "explanation": "The model assumes uniform N and a uniform wind over the terrain, with wind normal to the ridge.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.49",
+          "equations": [
+            "13.2a",
+            "13.37",
+            "13.47",
+            "13.46"
+          ]
+        },
+        {
+          "key": "trapped_decaying_branch_13_49",
+          "statement": "In the trapped regime N<kxU the imaginary vertical wavenumber is kz=+i a, chosen so that e^{i kz z}=e^{-az} decays as z increases; the growing branch is discarded.",
+          "explanation": "The text says the physical nature of the problem dictates that only the function decaying away from the ground is retained, so the wave is trapped in a boundary layer of thickness O(1/a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.49",
+          "equations": [
+            "13.2a",
+            "13.37",
+            "13.47",
+            "13.46"
+          ]
+        },
+        {
+          "key": "harmonic_trapped_form_13_49",
+          "statement": "The real trapped-wave fields have horizontal phase φ=kx x-ωt and vertical decay e^{-az}, with horizontal velocities proportional to cosφ and vertical velocities to sinφ.",
+          "explanation": "This is the real representation of the decaying harmonic branch supplied by 13.46 and the text's displayed trapped solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.49",
+          "equations": [
+            "13.2a",
+            "13.37",
+            "13.47",
+            "13.46"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Writing p'=P0e^{-az}cos(kx x-ωt) with the same phase as u in (13.47), the horizontal momentum equation (13.2a) gives ωaUH=kxP0/ρ0. Hence P0=ρ0ωaUH/kx. Using ω=-kxU from (13.37) yields P0=-ρ0aU²H, so p'=-ρ0aU²H e^{-az}cos(kx x-ωt), which is (13.49).",
+        "steps": [
+          {
+            "previousExpression": "u = a U H e^{-az} cosφ (13.47) and ∂u/∂t=-(1/ρ0)∂p'/∂x (13.2a)",
+            "resultExpression": "p' = P0 e^{-az} cosφ,  with  ω a U H = kx P0/ρ0",
+            "operation": "Assume the pressure perturbation has the same harmonic phase as u, then differentiate u with respect to t and p' with respect to x.",
+            "explanation": "The horizontal momentum balance fixes the pressure amplitude in phase with u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_trapped_form_13_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.37",
+              "13.47",
+              "13.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω a U H = kx P0/ρ0 and ω=-kxU (13.37)",
+            "resultExpression": "P0 = -ρ0 a U² H",
+            "operation": "Solve for P0 and substitute ω/kx=-U.",
+            "explanation": "The pressure perturbation is therefore negative where u is positive and proportional to aU²H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.37",
+              "13.47",
+              "13.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p'=P0 e^{-az} cosφ, P0=-ρ0aU²H",
+            "resultExpression": "p' = -ρ0 a U² H e^{-az} cos(kx x-ωt)",
+            "operation": "Substitute P0 into the pressure ansatz.",
+            "explanation": "This is (13.49); pressure is in phase with u and with the terrain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_trapped_form_13_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.37",
+              "13.47",
+              "13.46"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit exponential-trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trapped_wave_pressure_13_49",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq49\n    (pprime rho0 a U H z kx x omega t : ℝ) : Prop :=\n  pprime = -rho0 * a * U ^ 2 * H * Real.exp (-a * z) * Real.cos (kx * x - omega * t)",
+        "declarationCode": "theorem trapped_wave_pressure_13_49 (pprime rho0 a U H z kx x omega t : ℝ) :\n    gfd13_eq49 pprime rho0 a U H z kx x omega t ↔\n      pprime = -rho0 * a * U ^ 2 * H * Real.exp (-a * z) * Real.cos (kx * x - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pprime",
+          "rho0",
+          "a",
+          "U",
+          "H",
+          "z",
+          "kx",
+          "x",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapped_wave_pressure_13_49",
+            "description": "Trapped-wave pressure perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.49"
+    },
+    {
+      "title": "Trapped-wave density perturbation",
+      "summary": "Equation (13.2e) with dbarρ/dz=-ρ0N²/g from (13.3) gives ∂ρ'/∂t=wρ0N²/g. Inserting w from (13.48) and writing ρ'=R0e^{-az}cos(kx x-ωt) gives ωR0=-kxUHρ0N²/g. With ω=-kxU, R0=ρ0N²H/g, so ρ'=(ρ0N²H/g)e^{-az}cos(kx x-ωt), which is (13.50).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.50",
+        "13.2e",
+        "13.3",
+        "13.37",
+        "13.48"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_amplitude_linear_wave_13_50",
+          "statement": "The trapped disturbance is a small-amplitude solution of the linearized Boussinesq equations (13.2a-e).",
+          "explanation": "The lee-wave analysis uses the linear wave theory of Section 13.2 and invokes the small-amplitude assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.50",
+          "equations": [
+            "13.2e",
+            "13.3",
+            "13.37",
+            "13.48"
+          ]
+        },
+        {
+          "key": "uniform_stratification_and_uniform_wind_13_50",
+          "statement": "The stratification frequency N and the background wind U are constant, and the flow is two-dimensional (ky=0).",
+          "explanation": "The model assumes uniform N and a uniform wind over the terrain, with wind normal to the ridge.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.50",
+          "equations": [
+            "13.2e",
+            "13.3",
+            "13.37",
+            "13.48"
+          ]
+        },
+        {
+          "key": "trapped_decaying_branch_13_50",
+          "statement": "In the trapped regime N<kxU the imaginary vertical wavenumber is kz=+i a, chosen so that e^{i kz z}=e^{-az} decays as z increases; the growing branch is discarded.",
+          "explanation": "The text says the physical nature of the problem dictates that only the function decaying away from the ground is retained, so the wave is trapped in a boundary layer of thickness O(1/a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.50",
+          "equations": [
+            "13.2e",
+            "13.3",
+            "13.37",
+            "13.48"
+          ]
+        },
+        {
+          "key": "harmonic_trapped_form_13_50",
+          "statement": "The real trapped-wave fields have horizontal phase φ=kx x-ωt and vertical decay e^{-az}, with horizontal velocities proportional to cosφ and vertical velocities to sinφ.",
+          "explanation": "This is the real representation of the decaying harmonic branch supplied by 13.46 and the text's displayed trapped solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.50",
+          "equations": [
+            "13.2e",
+            "13.3",
+            "13.37",
+            "13.48"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.2e) with dbarρ/dz=-ρ0N²/g from (13.3) gives ∂ρ'/∂t=wρ0N²/g. Inserting w from (13.48) and writing ρ'=R0e^{-az}cos(kx x-ωt) gives ωR0=-kxUHρ0N²/g. With ω=-kxU, R0=ρ0N²H/g, so ρ'=(ρ0N²H/g)e^{-az}cos(kx x-ωt), which is (13.50).",
+        "steps": [
+          {
+            "previousExpression": "∂ρ'/∂t + w dbarρ/dz=0 (13.2e), dbarρ/dz=-ρ0N²/g (13.3), and w=-kx U H e^{-az} sinφ (13.48)",
+            "resultExpression": "∂ρ'/∂t = -(kx U H ρ0 N²/g) e^{-az} sinφ",
+            "operation": "Substitute the background density gradient and the trapped vertical velocity into the density equation.",
+            "explanation": "The wave vertical motion advects the background stratification and produces the density perturbation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2e",
+              "13.3",
+              "13.37",
+              "13.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ρ'=R0 e^{-az} cosφ,  φ=kx x-ωt",
+            "resultExpression": "∂ρ'/∂t = ω R0 e^{-az} sinφ",
+            "operation": "Differentiate the assumed density perturbation with respect to t.",
+            "explanation": "The time derivative of cosφ is +ω sinφ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_trapped_form_13_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2e",
+              "13.3",
+              "13.37",
+              "13.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω R0 = -kx U H ρ0 N²/g and ω=-kxU (13.37)",
+            "resultExpression": "R0 = ρ0 N² H/g",
+            "operation": "Equate the sinφ coefficients and solve for R0, cancelling -kxU.",
+            "explanation": "Thus ρ'=(ρ0N²H/g)e^{-az}cosφ, which is (13.50); its amplitude does not depend on the decay rate a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_and_uniform_wind_13_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2e",
+              "13.3",
+              "13.37",
+              "13.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit exponential-trigonometric solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trapped_wave_density_13_50",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq50\n    (rhoprime rho0 N2 H g a z kx x omega t : ℝ) : Prop :=\n  rhoprime = rho0 * N2 * H / g * Real.exp (-a * z) * Real.cos (kx * x - omega * t)",
+        "declarationCode": "theorem trapped_wave_density_13_50\n    (rhoprime rho0 N2 H g a z kx x omega t : ℝ) :\n    gfd13_eq50 rhoprime rho0 N2 H g a z kx x omega t ↔\n      rhoprime = rho0 * N2 * H / g * Real.exp (-a * z) * Real.cos (kx * x - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprime",
+          "rho0",
+          "N2",
+          "H",
+          "g",
+          "a",
+          "z",
+          "kx",
+          "x",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapped_wave_density_13_50",
+            "description": "Trapped-wave density perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.50"
+    },
+    {
+      "title": "Zero wave drag for trapped waves",
+      "summary": "In the trapped wave, u from (13.47) is proportional to cosφ and w from (13.48) to sinφ, so u and w are in quadrature: their product is proportional to sinφ cosφ=(1/2)sin2φ and averages to zero over a wavelength. Hence the Reynolds stress and Dragforce=-ρ0 overline{uw}|z=0 vanish, giving the displayed equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.47",
+        "13.48"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "phase_average_over_one_wavelength_eq073",
+          "statement": "The overbar denotes an average over one horizontal wavelength (equivalently one wave period). The average of sin(2φ) over such an interval vanishes.",
+          "explanation": "The drag expression follows the earlier statement that the overbar averages over one wavelength; here u and w are in quadrature.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.47",
+            "13.48"
+          ]
+        },
+        {
+          "key": "reynolds_wave_stress_definition_eq073",
+          "statement": "The wave drag per unit area is the negative phase-averaged vertical flux of horizontal momentum, Dragforce=-ρ0 overline{uw}|z=0.",
+          "explanation": "This is the Reynolds-stress expression for wave drag used in the radiating case just before the trapped-wave discussion.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.47",
+            "13.48"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In the trapped wave, u from (13.47) is proportional to cosφ and w from (13.48) to sinφ, so u and w are in quadrature: their product is proportional to sinφ cosφ=(1/2)sin2φ and averages to zero over a wavelength. Hence the Reynolds stress and Dragforce=-ρ0 overline{uw}|z=0 vanish, giving the displayed equation.",
+        "steps": [
+          {
+            "previousExpression": "u=aUH e^{-az} cosφ (13.47), w=-kxUH e^{-az} sinφ (13.48)",
+            "resultExpression": "uw = -(1/2) a kx U² H² e^{-2az} sin 2φ",
+            "operation": "Multiply the two trapped-wave velocity fields and use 2 sinφ cosφ=sin2φ; φ=kx x-ωt.",
+            "explanation": "The vertical decay factors multiply to e^{-2az}; the horizontal phase dependence is a pure sine of twice the phase.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.47",
+              "13.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "uw = -(1/2) a kx U² H² e^{-2az} sin 2φ",
+            "resultExpression": "overline{uw}|z=0 = 0",
+            "operation": "Average over one horizontal wavelength (or one period) at fixed z; the average of sin2φ is zero.",
+            "explanation": "This is the stated quadrature: u is a cosine and w a sine at the same phase.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "phase_average_over_one_wavelength_eq073"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.47",
+              "13.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "overline{uw}|z=0=0 and the wave-stress relation Dragforce=-ρ0 overline{uw}|z=0",
+            "resultExpression": "Dragforce = 0",
+            "operation": "Substitute the vanishing Reynolds product into the drag-force definition.",
+            "explanation": "This is the unnumbered zero-drag statement following (13.50). It contrasts with the nonzero drag in the radiating case.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reynolds_wave_stress_definition_eq073"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.47",
+              "13.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "uwBar is a scalar placeholder for the z=0 average of uw."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "trapped_wave_zero_drag_073",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq073 (dragForce uwBar rho0 : ℝ) : Prop :=\n  dragForce = -rho0 * uwBar ∧ dragForce = 0",
+        "declarationCode": "theorem trapped_wave_zero_drag_073 (dragForce uwBar rho0 : ℝ) :\n    gfd13_eq073 dragForce uwBar rho0 ↔\n      dragForce = -rho0 * uwBar ∧ dragForce = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dragForce",
+          "uwBar",
+          "rho0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "trapped_wave_zero_drag_073",
+            "description": "Zero wave drag for trapped waves"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch13-eq073"
     }
   ]
 }

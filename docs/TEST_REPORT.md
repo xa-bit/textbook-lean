@@ -1589,3 +1589,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 13.16–13.27, 13.29–13.32, 13.36 and eq049 (combined 1022→1040; progressive 934→952). Results: 17 kernel_verified + 13.19 semantic_reviewed. Fixed a fixture category typo to the schema enum boundary_or_initial_condition.
 - Formalization: modal continuity 13.16 and Poincare dispersion 13.17; vertical eigenvalue ODE 13.18, rigid-lid BCs 13.19 (functions, W(0)=W(H)=0), vertical energy identity 13.20 (actual interval integrals and deriv), bounds 13.21, imaginary frequency coefficient 13.22, constant-N modes 13.23 and dispersion 13.24, equivalent depth 13.25, deformation radius 13.26 and asymptotic 13.27; finite-difference mode eq049 and discrete BCs 13.29; matrix system A(ω²)w=0 13.30, det A=0 13.31, eigenproblem 13.32 (Matrix/mulVec/det); lee-wave surface 13.36 (Real.cos).
 - Chapter 13: 36→54/73 verified (49 kernel_verified + 5 semantic_reviewed; 19 extracted). Global: 1040 verified (850 kernel_verified + 190 semantic_reviewed), extracted 552. Reinsert: ch13 inserted 19 / skipped 54; derivations 1237. typecheck, lake build (20531 jobs), npm test 38/38 pass.
+
+
+## 136. Chapter 13 Lean complete: lee waves, trapped waves and wave drag (19 equations)
+
+- Added the final 19 chapter-13 fixtures: 13.37–13.50 and eq067/eq073 (combined 1040→1059; progressive 952→971). Results: 17 kernel_verified + 2 semantic_reviewed (13.40c, 13.48).
+- Formalization: lee-wave frequency 13.37; kinematic surface condition 13.38 and surface vertical velocity 13.39 (boundary); lee-wave u/w/p/rho solutions 13.40a–d; vertical wavenumber relations 13.41/13.42 (± as disjunction, Real.sqrt); phase angle 13.43; group velocities 13.44/13.45 (k2 placeholder for k²); radiating-wave drag eq067; trapped-wave decay 13.46, u/w/p/rho solutions 13.47–13.50 (Real.exp); zero drag for trapped waves eq073. All trig/exp factors explicit.
+- Chapter 13: 54→73/73 verified (66 kernel_verified + 7 semantic_reviewed; 0 extracted). Global: 1059 verified (867 kernel_verified + 192 semantic_reviewed), extracted 533. Reinsert: ch13 skipped 73; derivations 1237. typecheck, lake build (20569 jobs), npm test 38/38 pass.
+- Next in the all-formula Lean sequence: chapter 14.
