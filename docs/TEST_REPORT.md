@@ -1634,3 +1634,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: thermal-wind relation eq005; energy functional eq025 (actual ∫_{-∞}^0 integral and Real.deriv); energy-gradient balances eq031/eq032 and geostrophic balance eq033 (Real.deriv); TVD update/difference/total-variation inequalities eq080–eq083 (ℤ-indexed half-step coefficients, Finset.range sums); continuation term eq087 as the second line of 15.76; flux-form limited update eq088.
 - Chapter 15: 85→96/96 verified (60 kernel_verified + 36 semantic_reviewed; 0 extracted). Global: 1145 verified (946 kernel_verified + 199 semantic_reviewed), extracted 447. Reinsert: ch15 skipped 96; derivations 1237. typecheck, lake build (20741 jobs), npm test 38/38 pass.
 - Next: chapter 16's remaining 92 equations.
+
+
+## 142. Chapter 16 Lean batch 1: quasi-geostrophic derivation and potential vorticity (24 equations)
+
+- Added fixtures for 16.4–16.17d (combined 1145→1169; progressive 1057→1081). Results: 22 kernel_verified + 2 semantic_reviewed (16.17b, 16.17d).
+- Formalization: density/height scale separation 16.4/16.5; QG momentum, hydrostatic, incompressibility and density equations 16.6a–e; material derivative 16.7; geostrophic balances 16.8a/b; pressure-tendency equations 16.9a/b; ageostrophic velocities 16.10a/b; divergence from pressure tendency 16.11; QG density and static-stability tendencies 16.12/16.13; PV tendency/advection 16.14/16.15; QG PV 16.16; streamfunction relations 16.17a–d. Derivative, Jacobian and Laplacian terms are scalar placeholders; ≪ is encoded by |·|<|·|.
+- Chapter 16: 3→27/95 verified (22 kernel_verified + 5 semantic_reviewed; 68 extracted). Global: 1169 verified (968 kernel_verified + 201 semantic_reviewed), extracted 423. Reinsert: ch16 inserted 68 / skipped 27; derivations 1237. typecheck, lake build (20789 jobs), npm test 38/38 pass.

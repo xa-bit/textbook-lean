@@ -166868,6 +166868,3437 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch15-eq088"
+    },
+    {
+      "title": "Density perturbation and scale separation",
+      "summary": "Equation (16.4) is the starting perturbation decomposition for the quasi-geostrophic derivation: density is separated into a horizontally uniform, time-independent basic stratification rho_bar(z) and a small perturbation rho_prime(x,y,z,t), with |rho_prime| much less than |rho_bar|. It is an assumption motivated by small vertical displacements of density surfaces, not a consequence of an earlier numbered equation.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "16.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_4_density_decomposition_16_4",
+          "statement": "The density field is decomposed as rho=rho_bar(z)+rho_prime(x,y,z,t) about the basic stratification.",
+          "explanation": "The displayed equation (16.4) introduces exactly this split with the words 'we write'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.4",
+          "equations": []
+        },
+        {
+          "key": "c16_4_basic_state_z_only_16_4",
+          "statement": "The basic stratification rho_bar depends only on z; it is horizontally uniform and time independent.",
+          "explanation": "The text says the density profile rho_bar(z) is independent of time and horizontally uniform.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.4",
+          "equations": []
+        },
+        {
+          "key": "c16_4_small_density_perturbation_16_4",
+          "statement": "The density perturbation is small: |rho_prime| much less than |rho_bar|.",
+          "explanation": "The condition |rho_prime| << |rho_bar| is displayed in (16.4) itself.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.4",
+          "equations": []
+        },
+        {
+          "key": "c16_4_weak_vertical_displacement_16_4",
+          "statement": "Vertical displacements of density surfaces are small, which motivates the perturbation expansion.",
+          "explanation": "Before (16.4) the text says it begins with 'the restriction that vertical displacements of density surfaces be small'.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.4",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.4) is the starting perturbation decomposition for the quasi-geostrophic derivation: density is separated into a horizontally uniform, time-independent basic stratification rho_bar(z) and a small perturbation rho_prime(x,y,z,t), with |rho_prime| much less than |rho_bar|. It is an assumption motivated by small vertical displacements of density surfaces, not a consequence of an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "\\rho(x,y,z,t)",
+            "resultExpression": "\\rho = \\bar {\\rho} (z) + \\rho^ {\\prime} (x, y, z, t), \\text {with} | \\rho^ {\\prime} | \\ll | \\bar {\\rho} |",
+            "operation": "Decompose the density into the resting basic stratification rho_bar(z) and a perturbation rho_prime(x,y,z,t), and impose the small-perturbation restriction.",
+            "explanation": "The text introduces this equation with 'we write' after restricting vertical displacements of density surfaces to be small (Figure 16-1); it is a modelling ansatz, not a derived identity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_4_density_decomposition_16_4",
+              "c16_4_basic_state_z_only_16_4",
+              "c16_4_small_density_perturbation_16_4",
+              "c16_4_weak_vertical_displacement_16_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ≪ relation is encoded as |ρ'|<|ρ̄|."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_scale_separation_16_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq4 (rho rhobar rhoprime : ℝ) : Prop :=\n  rho = rhobar + rhoprime ∧ |rhoprime| < |rhobar|",
+        "declarationCode": "theorem density_scale_separation_16_4 (rho rhobar rhoprime : ℝ) :\n    gfd16_eq4 rho rhobar rhoprime ↔\n      rho = rhobar + rhoprime ∧ |rhoprime| < |rhobar| :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "rhobar",
+          "rhoprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_scale_separation_16_4",
+            "description": "Density perturbation and scale separation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.4"
+    },
+    {
+      "title": "Isopycnal displacement and scale separation",
+      "summary": "Equation (16.5) is the density-coordinate counterpart of (16.4): inverting the basic profile rho_bar(z) for z_bar(rho), the same perturbed state is written z=z_bar(rho)+z_prime(x,y,rho,t) with |z_prime| << |z_bar|. It states weak vertical displacement of density surfaces.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "16.5",
+        "16.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_5_basic_profile_invertible_16_5",
+          "statement": "The basic density profile rho_bar(z) is monotonic in z (in first approximation uniquely related to z), so the inverse z_bar(rho) exists.",
+          "explanation": "The text says the variables rho and z are, in first approximation, uniquely related via the function rho_bar(z) or its inverse z_bar(rho).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.5",
+          "equations": [
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_5_density_coordinate_displacement_16_5",
+          "statement": "z_prime(x,y,rho,t) is the departure of the density surface rho from its basic-state height z_bar(rho) in (x,y,rho) coordinates.",
+          "explanation": "Equation (16.5) introduces z=z_bar(rho)+z_prime(x,y,rho,t) and its smallness condition.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.5",
+          "equations": [
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_5_weak_density_surface_displacement_16_5",
+          "statement": "The density-surface displacement is small: |z_prime| << |z_bar|.",
+          "explanation": "The condition |z_prime| << |z_bar| is displayed in (16.5).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.5",
+          "equations": [
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_5_small_density_perturbation_16_5",
+          "statement": "The density perturbation is small: |rho_prime| << |rho_bar|.",
+          "explanation": "Equation (16.4) supplies this small-perturbation condition.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.5",
+          "equations": [
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_5_linearized_inversion_16_5",
+          "statement": "For small density perturbations, the inversion is linearized about the basic profile, giving z_prime approximately -rho_prime/(d rho_bar/dz) up to higher-order terms.",
+          "explanation": "This linearization is not displayed in the chapter; it is the reconstructed algebraic content of the stated coordinate equivalence and weak-displacement assumption.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.5",
+          "equations": [
+            "16.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.5) is the density-coordinate counterpart of (16.4): inverting the basic profile rho_bar(z) for z_bar(rho), the same perturbed state is written z=z_bar(rho)+z_prime(x,y,rho,t) with |z_prime| << |z_bar|. It states weak vertical displacement of density surfaces.",
+        "steps": [
+          {
+            "previousExpression": "\\rho=\\bar{\\rho}(z)+\\rho^{\\prime}(x,y,z,t),\\qquad |\\rho^{\\prime}|\\ll|\\bar{\\rho}|",
+            "resultExpression": "z=\\bar{z}(\\rho)+z^{\\prime}(x,y,\\rho,t)",
+            "operation": "Invert the basic profile, writing z_bar(rho) with rho_bar(z_bar)=rho, and express the actual height at fixed density rho as this basic height plus a perturbation.",
+            "explanation": "The text says the (x,y,rho)-coordinate expression is 'the equivalent statement' to (16.4), using the inverse z_bar(rho) of rho_bar(z).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_5_basic_profile_invertible_16_5",
+              "c16_5_density_coordinate_displacement_16_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\rho=\\bar{\\rho}(z)+\\rho^{\\prime}(x,y,z,t),\\qquad |\\rho^{\\prime}|\\ll|\\bar{\\rho}|",
+            "resultExpression": "z^{\\prime}\\simeq-\\frac{\\rho^{\\prime}}{d\\bar{\\rho}/dz},\\qquad |z^{\\prime}|\\ll|\\bar{z}|",
+            "operation": "Linearize rho_bar at fixed rho about z_bar(rho): rho_bar(z)=rho+z_prime d rho_bar/dz+..., and use rho=rho_bar(z)+rho_prime to solve for z_prime.",
+            "explanation": "This is the reconstructed inversion behind the stated equivalence: substituting rho=rho_bar(z)+rho_prime into rho=rho_bar(z_bar+z_prime) gives z_prime d rho_bar/dz = -rho_prime, so weak density perturbations imply weak vertical displacements. The chapter only asserts the equivalence and the weak-displacement restriction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_5_basic_profile_invertible_16_5",
+              "c16_5_weak_density_surface_displacement_16_5",
+              "c16_5_small_density_perturbation_16_5",
+              "c16_5_linearized_inversion_16_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ≪ relation is encoded as |z'|<|z̄|."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "height_scale_separation_16_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq5 (z zbar zprime : ℝ) : Prop :=\n  z = zbar + zprime ∧ |zprime| < |zbar|",
+        "declarationCode": "theorem height_scale_separation_16_5 (z zbar zprime : ℝ) :\n    gfd16_eq5 z zbar zprime ↔\n      z = zbar + zprime ∧ |zprime| < |zbar| :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "z",
+          "zbar",
+          "zprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "height_scale_separation_16_5",
+            "description": "Isopycnal displacement and scale separation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.5"
+    },
+    {
+      "title": "QG u-momentum equation",
+      "summary": "Equation (16.6a) is the x-component of the beta-plane, inviscid, Boussinesq perturbation momentum equations: du/dt-(f0+beta0 y)v=-(1/rho0) p_prime_x. It follows from the x-momentum equation (4.7a) by dropping friction/dissipation and f_*w, expanding the Coriolis parameter on the beta plane, and splitting p=p_bar(z)+p_prime and rho=rho_bar(z)+rho_prime.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.6a",
+        "4.7a",
+        "16.4",
+        "16.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_6a_frictionless_16_6a",
+          "statement": "Friction and dissipation are absent.",
+          "explanation": "The preamble says the governing equations are given 'for simplicity, in the absence of friction and dissipation'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6a_beta_plane_16_6a",
+          "statement": "On the beta plane the Coriolis parameter is f=f0+beta0 y, with |beta0 y| << f0.",
+          "explanation": "The preamble says 'on the beta plane'; the text after (16.7) further requires |beta0 y| << f0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6a_traditional_approximation_16_6a",
+          "statement": "The non-traditional horizontal Coriolis term f_* w is neglected.",
+          "explanation": "The target has no f_*w term; this is the traditional approximation implicit in the hydrostatic, traditional Section 4.4 recapitulation cited by the chapter-16 preamble.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6a_pressure_decomposition_16_6a",
+          "statement": "Pressure is split as p=p_bar(z)+p_prime(x,y,z,t); the basic pressure depends only on z, so only p_prime contributes to the horizontal pressure gradient.",
+          "explanation": "The preamble says 'and, similarly, p = p_bar(z) + p_prime(x,y,z,t)'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6a_boussinesq_reference_density_16_6a",
+          "statement": "The pressure-gradient term uses the constant Boussinesq reference density rho0.",
+          "explanation": "The displayed equation divides the pressure gradient by rho0, as in the Section 4.4 Boussinesq equations.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6a_small_density_perturbation_16_6a",
+          "statement": "The density perturbation is small, |rho_prime| << |rho_bar|.",
+          "explanation": "Equation (16.4) and its surrounding paragraph impose this perturbation condition.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6a_material_derivative_definition_16_6a",
+          "statement": "d/dt denotes the material derivative defined in (16.7).",
+          "explanation": "The chapter writes the momentum equation with d/dt and defines that operator in (16.7).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6a",
+          "equations": [
+            "4.7a",
+            "16.4",
+            "16.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.6a) is the x-component of the beta-plane, inviscid, Boussinesq perturbation momentum equations: du/dt-(f0+beta0 y)v=-(1/rho0) p_prime_x. It follows from the x-momentum equation (4.7a) by dropping friction/dissipation and f_*w, expanding the Coriolis parameter on the beta plane, and splitting p=p_bar(z)+p_prime and rho=rho_bar(z)+rho_prime.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}+f_*w-fv=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}+\\text{(friction terms)}",
+            "resultExpression": "\\frac {d u}{d t} - f _ {0} v - \\beta_ {0} y v = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial x}",
+            "operation": "Set the friction terms to zero, drop f_*w, use f=f0+beta0 y, substitute p=p_bar(z)+p_prime so the x-gradient is p_prime_x, use the Boussinesq constant rho0, and collect the advective terms as the material derivative (16.7).",
+            "explanation": "The text says the governing equations of Section 4.4, with rho=rho_bar+rho_prime and p=p_bar+p_prime and in the absence of friction or dissipation, are the displayed set. Applying these reductions to (4.7a) gives (16.6a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_6a_frictionless_16_6a",
+              "c16_6a_beta_plane_16_6a",
+              "c16_6a_traditional_approximation_16_6a",
+              "c16_6a_pressure_decomposition_16_6a",
+              "c16_6a_boussinesq_reference_density_16_6a",
+              "c16_6a_small_density_perturbation_16_6a",
+              "c16_6a_material_derivative_definition_16_6a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a",
+              "16.4",
+              "16.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "qg_momentum_u_16_6a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq6a\n    (dudt f0 v beta0 y rho0 px : ℝ) : Prop :=\n  dudt - f0 * v - beta0 * y * v = -(1 / rho0) * px",
+        "declarationCode": "theorem qg_momentum_u_16_6a\n    (dudt f0 v beta0 y rho0 px : ℝ) :\n    gfd16_eq6a dudt f0 v beta0 y rho0 px ↔\n      dudt - f0 * v - beta0 * y * v = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dudt",
+          "f0",
+          "v",
+          "beta0",
+          "y",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "qg_momentum_u_16_6a",
+            "description": "QG u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.6a"
+    },
+    {
+      "title": "QG v-momentum equation",
+      "summary": "Equation (16.6b) is the y-component of the beta-plane, inviscid, Boussinesq perturbation momentum equations: dv/dt+(f0+beta0 y)u=-(1/rho0) p_prime_y. It follows from (4.7b) by dropping friction, expanding f on the beta plane, and splitting pressure and density into basic and perturbation parts.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.6b",
+        "4.7b",
+        "16.4",
+        "16.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_6b_frictionless_16_6b",
+          "statement": "Friction and dissipation are absent.",
+          "explanation": "The preamble says the governing equations are given 'for simplicity, in the absence of friction and dissipation'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6b",
+          "equations": [
+            "4.7b",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6b_beta_plane_16_6b",
+          "statement": "On the beta plane the Coriolis parameter is f=f0+beta0 y, with |beta0 y| << f0.",
+          "explanation": "The preamble says 'on the beta plane'; the later text requires |beta0 y| << f0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6b",
+          "equations": [
+            "4.7b",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6b_pressure_decomposition_16_6b",
+          "statement": "Pressure is split as p=p_bar(z)+p_prime(x,y,z,t); the basic pressure depends only on z.",
+          "explanation": "The preamble says 'and, similarly, p = p_bar(z) + p_prime(x,y,z,t)'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6b",
+          "equations": [
+            "4.7b",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6b_boussinesq_reference_density_16_6b",
+          "statement": "The pressure-gradient term uses the constant Boussinesq reference density rho0.",
+          "explanation": "The displayed equation divides the pressure gradient by rho0, as in the Section 4.4 Boussinesq equations.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6b",
+          "equations": [
+            "4.7b",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6b_small_density_perturbation_16_6b",
+          "statement": "The density perturbation is small, |rho_prime| << |rho_bar|.",
+          "explanation": "Equation (16.4) supplies this condition.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6b",
+          "equations": [
+            "4.7b",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6b_material_derivative_definition_16_6b",
+          "statement": "d/dt denotes the material derivative defined in (16.7).",
+          "explanation": "The chapter uses d/dt in (16.6b) and defines that operator in (16.7).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6b",
+          "equations": [
+            "4.7b",
+            "16.4",
+            "16.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.6b) is the y-component of the beta-plane, inviscid, Boussinesq perturbation momentum equations: dv/dt+(f0+beta0 y)u=-(1/rho0) p_prime_y. It follows from (4.7b) by dropping friction, expanding f on the beta plane, and splitting pressure and density into basic and perturbation parts.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}+w\\frac{\\partial v}{\\partial z}+fu=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}+\\text{(friction terms)}",
+            "resultExpression": "\\frac {d v}{d t} + f _ {0} u + \\beta_ {0} y u = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial y}",
+            "operation": "Set the friction terms to zero, use f=f0+beta0 y, substitute p=p_bar(z)+p_prime so the y-gradient is p_prime_y, use the Boussinesq constant rho0, and collect the advective terms as the material derivative (16.7).",
+            "explanation": "The text says the governing equations of Section 4.4, with rho=rho_bar+rho_prime and p=p_bar+p_prime and without friction or dissipation, are the displayed set. Applying these reductions to (4.7b) gives (16.6b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_6b_frictionless_16_6b",
+              "c16_6b_beta_plane_16_6b",
+              "c16_6b_pressure_decomposition_16_6b",
+              "c16_6b_boussinesq_reference_density_16_6b",
+              "c16_6b_small_density_perturbation_16_6b",
+              "c16_6b_material_derivative_definition_16_6b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7b",
+              "16.4",
+              "16.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "qg_momentum_v_16_6b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq6b\n    (dvdt f0 u beta0 y rho0 py : ℝ) : Prop :=\n  dvdt + f0 * u + beta0 * y * u = -(1 / rho0) * py",
+        "declarationCode": "theorem qg_momentum_v_16_6b\n    (dvdt f0 u beta0 y rho0 py : ℝ) :\n    gfd16_eq6b dvdt f0 u beta0 y rho0 py ↔\n      dvdt + f0 * u + beta0 * y * u = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvdt",
+          "f0",
+          "u",
+          "beta0",
+          "y",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "qg_momentum_v_16_6b",
+            "description": "QG v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.6b"
+    },
+    {
+      "title": "QG hydrostatic balance",
+      "summary": "Equation (16.6c) is the hydrostatic balance for the perturbation: 0=-p_prime_z-rho_prime g. It is the vertical momentum equation (4.21c) specialized to hydrostatic Boussinesq flow and split into basic and perturbed parts; subtracting the basic hydrostatic balance for rho_bar(z) and p_bar(z) leaves only the perturbation terms.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.6c",
+        "4.21c",
+        "16.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_6c_hydrostatic_approximation_16_6c",
+          "statement": "The vertical momentum balance is hydrostatic: vertical acceleration and vertical friction are negligible, so 0=-p_z-rho g.",
+          "explanation": "The target is the hydrostatic vertical balance that Section 4.4 recapitulates as (4.21c).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6c",
+          "equations": [
+            "4.21c",
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_6c_basic_state_hydrostatic_16_6c",
+          "statement": "The basic stratification rho_bar(z) is in hydrostatic equilibrium with basic pressure p_bar(z): d p_bar/dz=-rho_bar g.",
+          "explanation": "The text after (16.7) says the basic stratification is in hydrostatic equilibrium with p_bar(z) and that the corresponding terms cancel.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6c",
+          "equations": [
+            "4.21c",
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_6c_pressure_decomposition_16_6c",
+          "statement": "p=p_bar(z)+p_prime(x,y,z,t), with p_bar dependent only on z.",
+          "explanation": "The preamble introduces the pressure split p=p_bar(z)+p_prime(x,y,z,t).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6c",
+          "equations": [
+            "4.21c",
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_6c_density_decomposition_16_6c",
+          "statement": "rho=rho_bar(z)+rho_prime(x,y,z,t), with rho_bar dependent only on z.",
+          "explanation": "Equation (16.4) introduces the density split.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6c",
+          "equations": [
+            "4.21c",
+            "16.4"
+          ]
+        },
+        {
+          "key": "c16_6c_boussinesq_reference_density_16_6c",
+          "statement": "The hydrostatic balance is used in its Boussinesq form, as recapitulated in Section 4.4.",
+          "explanation": "Section 4.4 presents the Boussinesq system, including its hydrostatic vertical equation (4.21c).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6c",
+          "equations": [
+            "4.21c",
+            "16.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.6c) is the hydrostatic balance for the perturbation: 0=-p_prime_z-rho_prime g. It is the vertical momentum equation (4.21c) specialized to hydrostatic Boussinesq flow and split into basic and perturbed parts; subtracting the basic hydrostatic balance for rho_bar(z) and p_bar(z) leaves only the perturbation terms.",
+        "steps": [
+          {
+            "previousExpression": "0=-\\frac{\\partial p}{\\partial z}-\\rho g",
+            "resultExpression": "0 = - \\frac {\\partial p ^ {\\prime}}{\\partial z} - \\rho^ {\\prime} g",
+            "operation": "Substitute p=p_bar(z)+p_prime and rho=rho_bar(z)+rho_prime, use d p_bar/dz=-rho_bar g and subtract the basic hydrostatic balance to retain only the perturbation terms.",
+            "explanation": "The text says that because the basic stratification is in hydrostatic equilibrium with p_bar(z), the corresponding terms cancel and only the perturbed state appears.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_6c_hydrostatic_approximation_16_6c",
+              "c16_6c_basic_state_hydrostatic_16_6c",
+              "c16_6c_pressure_decomposition_16_6c",
+              "c16_6c_density_decomposition_16_6c",
+              "c16_6c_boussinesq_reference_density_16_6c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c",
+              "16.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "pz is a scalar placeholder for ∂p'/∂z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "hydrostatic_qg_16_6c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq6c (pz rhoprime g : ℝ) : Prop :=\n  0 = -pz - rhoprime * g",
+        "declarationCode": "theorem hydrostatic_qg_16_6c (pz rhoprime g : ℝ) :\n    gfd16_eq6c pz rhoprime g ↔ 0 = -pz - rhoprime * g :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pz",
+          "rhoprime",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "hydrostatic_qg_16_6c",
+            "description": "QG hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.6c"
+    },
+    {
+      "title": "QG incompressibility",
+      "summary": "Equation (16.6d) is the incompressible continuity equation du/dx+dv/dy+dw/dz=0, the unchanged Boussinesq mass-continuity relation carried over from Section 4.4 for the perturbation flow.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.6d",
+        "4.21d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation (16.6d) is the incompressible continuity equation du/dx+dv/dy+dw/dz=0, the unchanged Boussinesq mass-continuity relation carried over from Section 4.4 for the perturbation flow.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y} + \\frac {\\partial w}{\\partial z} = 0",
+            "operation": "Carry the Boussinesq continuity equation over unchanged; the pressure and density decompositions do not alter it.",
+            "explanation": "The chapter's governing set invokes the equations of Section 4.4 with rho and p split into basic and perturbation parts; continuity is independent of that split and is reproduced identically as (16.6d).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "incompressibility_qg_16_6d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq6d (ux vy wz : ℝ) : Prop :=\n  ux + vy + wz = 0",
+        "declarationCode": "theorem incompressibility_qg_16_6d (ux vy wz : ℝ) :\n    gfd16_eq6d ux vy wz ↔ ux + vy + wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "incompressibility_qg_16_6d",
+            "description": "QG incompressibility"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.6d"
+    },
+    {
+      "title": "QG density equation",
+      "summary": "Equation (16.6e) is the perturbation density-conservation equation: rho_prime_t+u rho_prime_x+v rho_prime_y+w d rho_bar/dz=0. It follows from the Boussinesq density equation (4.21e) by dropping diffusion, substituting rho=rho_bar(z)+rho_prime, exploiting the horizontal uniformity and time independence of rho_bar, and dropping w rho_prime_z under the small-perturbation assumption.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.6e",
+        "4.21e",
+        "16.4",
+        "16.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_6e_no_diffusion_16_6e",
+          "statement": "Diffusion and dissipation terms on the right-hand side are neglected, including vertical density diffusion.",
+          "explanation": "The preamble omits friction and dissipation; the text after (16.6e) says vertical density diffusion is neglected because the basic stratification persists.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6e",
+          "equations": [
+            "4.21e",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6e_basic_state_horizontally_uniform_time_independent_16_6e",
+          "statement": "rho_bar=rho_bar(z) is independent of x, y and t.",
+          "explanation": "The text states the density profile rho_bar(z) is independent of time and horizontally uniform.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6e",
+          "equations": [
+            "4.21e",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6e_small_density_perturbation_16_6e",
+          "statement": "The density perturbation is small: |rho_prime| << |rho_bar|.",
+          "explanation": "Equation (16.4) supplies the small-perturbation condition.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6e",
+          "equations": [
+            "4.21e",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6e_neglect_vertical_perturbation_advection_16_6e",
+          "statement": "The term w rho_prime_z is dropped because |rho_prime| << |rho_bar|; only w d rho_bar/dz is retained.",
+          "explanation": "The text says the basic assumption |rho_prime| << |rho_bar| has been implemented in (16.6e) by dropping w rho_prime_z.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6e",
+          "equations": [
+            "4.21e",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6e_boussinesq_reference_density_16_6e",
+          "statement": "The Boussinesq density equation uses the incompressible velocity field and constant reference density rho0.",
+          "explanation": "Equation (4.21e), the Section 4.4 Boussinesq density equation, is the starting point.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6e",
+          "equations": [
+            "4.21e",
+            "16.4",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_6e_material_derivative_definition_16_6e",
+          "statement": "d/dt denotes the material derivative defined in (16.7).",
+          "explanation": "Equation (16.7) defines the advective operator used to abbreviate the density equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.6e",
+          "equations": [
+            "4.21e",
+            "16.4",
+            "16.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.6e) is the perturbation density-conservation equation: rho_prime_t+u rho_prime_x+v rho_prime_y+w d rho_bar/dz=0. It follows from the Boussinesq density equation (4.21e) by dropping diffusion, substituting rho=rho_bar(z)+rho_prime, exploiting the horizontal uniformity and time independence of rho_bar, and dropping w rho_prime_z under the small-perturbation assumption.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\rho}{\\partial t}+u\\frac{\\partial\\rho}{\\partial x}+v\\frac{\\partial\\rho}{\\partial y}+w\\frac{\\partial\\rho}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial\\rho}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial\\rho}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa_E\\frac{\\partial\\rho}{\\partial z}\\right)",
+            "resultExpression": "\\frac {\\partial \\rho^ {\\prime}}{\\partial t} + u \\frac {\\partial \\rho^ {\\prime}}{\\partial x} + v \\frac {\\partial \\rho^ {\\prime}}{\\partial y} + w \\frac {d \\bar {\\rho}}{d z} = 0",
+            "operation": "Drop the diffusion terms; substitute rho=rho_bar(z)+rho_prime; use that rho_bar has no x,y,t dependence; neglect w rho_prime_z; retain w d rho_bar/dz.",
+            "explanation": "The text says the small-|rho_prime| assumption is implemented in (16.6e) by dropping w rho_prime_z, and that vertical density diffusion is neglected because the basic stratification is maintained.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_6e_no_diffusion_16_6e",
+              "c16_6e_basic_state_horizontally_uniform_time_independent_16_6e",
+              "c16_6e_small_density_perturbation_16_6e",
+              "c16_6e_neglect_vertical_perturbation_advection_16_6e",
+              "c16_6e_boussinesq_reference_density_16_6e",
+              "c16_6e_material_derivative_definition_16_6e"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21e",
+              "16.4",
+              "16.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_qg_16_6e",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq6e\n    (rhoprimet u rhoprimex v rhoprimey w drhobar : ℝ) : Prop :=\n  rhoprimet + u * rhoprimex + v * rhoprimey + w * drhobar = 0",
+        "declarationCode": "theorem density_qg_16_6e\n    (rhoprimet u rhoprimex v rhoprimey w drhobar : ℝ) :\n    gfd16_eq6e rhoprimet u rhoprimex v rhoprimey w drhobar ↔\n      rhoprimet + u * rhoprimex + v * rhoprimey + w * drhobar = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprimet",
+          "u",
+          "rhoprimex",
+          "v",
+          "rhoprimey",
+          "w",
+          "drhobar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_qg_16_6e",
+            "description": "QG density equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.6e"
+    },
+    {
+      "title": "Material derivative",
+      "summary": "Equation (16.7) defines the material (advective) derivative d/dt=partial_t+u partial_x+v partial_y+w partial_z. It is the three-dimensional operator already defined in (3.5) and is used throughout the chapter to abbreviate the total time derivative following the flow.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.7",
+        "3.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_7_material_derivative_definition_16_7",
+          "statement": "d/dt is the material (advective) derivative following a fluid parcel.",
+          "explanation": "The text introduces (16.7) with 'where the advective operator is'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.7",
+          "equations": [
+            "3.5"
+          ]
+        },
+        {
+          "key": "c16_7_velocity_field_16_7",
+          "statement": "u, v and w are the components of the three-dimensional velocity field in the x, y and z directions.",
+          "explanation": "The same velocity components appear throughout the governing equations (16.6).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.7",
+          "equations": [
+            "3.5"
+          ]
+        },
+        {
+          "key": "c16_7_cartesian_coordinates_16_7",
+          "statement": "x, y and z are Cartesian spatial coordinates and t is time.",
+          "explanation": "The chapter works in the (x,y,z) Cartesian coordinate system.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.7",
+          "equations": [
+            "3.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.7) defines the material (advective) derivative d/dt=partial_t+u partial_x+v partial_y+w partial_z. It is the three-dimensional operator already defined in (3.5) and is used throughout the chapter to abbreviate the total time derivative following the flow.",
+        "steps": [
+          {
+            "previousExpression": "\\text{rate of change following a fluid parcel}",
+            "resultExpression": "\\frac {d}{d t} = \\frac {\\partial}{\\partial t} + u \\frac {\\partial}{\\partial x} + v \\frac {\\partial}{\\partial y} + w \\frac {\\partial}{\\partial z}.",
+            "operation": "Expand the material derivative into its local time derivative and the three Cartesian advective terms, restating (3.5).",
+            "explanation": "The text introduces (16.7) with 'where the advective operator is'; the identical operator was defined in (3.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_7_material_derivative_definition_16_7",
+              "c16_7_velocity_field_16_7",
+              "c16_7_cartesian_coordinates_16_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Operator terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "material_derivative_16_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq7\n    (d dt u dx v dy w dz : ℝ) : Prop :=\n  d = dt + u * dx + v * dy + w * dz",
+        "declarationCode": "theorem material_derivative_16_7\n    (d dt u dx v dy w dz : ℝ) :\n    gfd16_eq7 d dt u dx v dy w dz ↔\n      d = dt + u * dx + v * dy + w * dz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d",
+          "dt",
+          "u",
+          "dx",
+          "v",
+          "dy",
+          "w",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "material_derivative_16_7",
+            "description": "Material derivative"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.7"
+    },
+    {
+      "title": "Geostrophic u-momentum balance",
+      "summary": "Equation (16.8a) is the leading-order geostrophic x-momentum balance -f0 v=-(1/rho0) p_prime_x. It follows from (16.6a) by expanding du/dt, dropping the local acceleration because the time scale is long, dropping nonlinear advection because Ro is small, and dropping the beta term because |beta0 y| << f0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.8a",
+        "16.6a",
+        "16.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_8a_long_time_scale_16_8a",
+          "statement": "The motion time scale is long compared with the inertial period, T >> 2 pi/f0 (equivalently Ro_T=1/(Omega T) << 1), so the local acceleration partial u/partial t is negligible.",
+          "explanation": "The text says: 'Let us assume now and verify a posteriori that the time scale is long compared to the inertial period (2 pi/f0), so the local-acceleration terms are, too, very small.'",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.8a",
+          "equations": [
+            "16.6a",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_8a_small_rossby_number_16_8a",
+          "statement": "Ro=U/(Omega L) << 1, so the nonlinear advective terms u partial_x u+v partial_y u+w partial_z u are negligible compared with the Coriolis term.",
+          "explanation": "The text says the ratio of advective to Coriolis terms, the Rossby number, is small, and that the nonlinear advective terms are even smaller than the small Coriolis terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.8a",
+          "equations": [
+            "16.6a",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_8a_small_beta_term_16_8a",
+          "statement": "|beta0 y| << f0, so the beta contribution beta0 y v is negligible relative to f0 v.",
+          "explanation": "The text requires |beta0 y| << f0 'to guarantee that the beta-plane approximation holds' before retaining the dominant geostrophic terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.8a",
+          "equations": [
+            "16.6a",
+            "16.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.8a) is the leading-order geostrophic x-momentum balance -f0 v=-(1/rho0) p_prime_x. It follows from (16.6a) by expanding du/dt, dropping the local acceleration because the time scale is long, dropping nonlinear advection because Ro is small, and dropping the beta term because |beta0 y| << f0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {d u}{d t} - f _ {0} v - \\beta_ {0} y v = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial x}",
+            "resultExpression": "- f _ {0} v = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial x}",
+            "operation": "Expand du/dt through (16.7), then drop partial u/partial t because the time scale is long, drop the three nonlinear advection terms because Ro is small, and drop beta0 y v because |beta0 y| << f0; retain the leading -f0 v and pressure-gradient terms.",
+            "explanation": "The paragraph says that after all these assumptions 'the dominant terms in the momentum equations are, as expected, those of the geostrophic equilibrium' and displays (16.8a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_8a_long_time_scale_16_8a",
+              "c16_8a_small_rossby_number_16_8a",
+              "c16_8a_small_beta_term_16_8a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6a",
+              "16.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "px is a placeholder for ∂p'/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_u_16_8a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq8a (f0 v rho0 px : ℝ) : Prop :=\n  -f0 * v = -(1 / rho0) * px",
+        "declarationCode": "theorem geostrophic_u_16_8a (f0 v rho0 px : ℝ) :\n    gfd16_eq8a f0 v rho0 px ↔ -f0 * v = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f0",
+          "v",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_u_16_8a",
+            "description": "Geostrophic u-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.8a"
+    },
+    {
+      "title": "Geostrophic v-momentum balance",
+      "summary": "Equation (16.8b) is the leading-order geostrophic y-momentum balance +f0 u=-(1/rho0) p_prime_y. It follows from (16.6b) by expanding dv/dt, dropping the local acceleration because the time scale is long, dropping nonlinear advection because Ro is small, and dropping the beta term because |beta0 y| << f0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.8b",
+        "16.6b",
+        "16.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_8b_long_time_scale_16_8b",
+          "statement": "The motion time scale is long compared with the inertial period, T >> 2 pi/f0 (equivalently Ro_T=1/(Omega T) << 1), so the local acceleration partial v/partial t is negligible.",
+          "explanation": "The text says: 'Let us assume now and verify a posteriori that the time scale is long compared to the inertial period (2 pi/f0), so the local-acceleration terms are, too, very small.'",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.8b",
+          "equations": [
+            "16.6b",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_8b_small_rossby_number_16_8b",
+          "statement": "Ro=U/(Omega L) << 1, so the nonlinear advective terms u partial_x v+v partial_y v+w partial_z v are negligible compared with the Coriolis term.",
+          "explanation": "The text says the ratio of advective to Coriolis terms, the Rossby number, is small, and that the nonlinear advective terms are even smaller than the small Coriolis terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.8b",
+          "equations": [
+            "16.6b",
+            "16.7"
+          ]
+        },
+        {
+          "key": "c16_8b_small_beta_term_16_8b",
+          "statement": "|beta0 y| << f0, so the beta contribution beta0 y u is negligible relative to f0 u.",
+          "explanation": "The text requires |beta0 y| << f0 'to guarantee that the beta-plane approximation holds' before retaining the dominant geostrophic terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.8b",
+          "equations": [
+            "16.6b",
+            "16.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.8b) is the leading-order geostrophic y-momentum balance +f0 u=-(1/rho0) p_prime_y. It follows from (16.6b) by expanding dv/dt, dropping the local acceleration because the time scale is long, dropping nonlinear advection because Ro is small, and dropping the beta term because |beta0 y| << f0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {d v}{d t} + f _ {0} u + \\beta_ {0} y u = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial y}",
+            "resultExpression": "+ f _ {0} u = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial y}",
+            "operation": "Expand dv/dt through (16.7), then drop partial v/partial t because the time scale is long, drop the three nonlinear advection terms because Ro is small, and drop beta0 y u because |beta0 y| << f0; retain the leading +f0 u and pressure-gradient terms.",
+            "explanation": "The paragraph says that after all these assumptions 'the dominant terms in the momentum equations are, as expected, those of the geostrophic equilibrium' and displays (16.8b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_8b_long_time_scale_16_8b",
+              "c16_8b_small_rossby_number_16_8b",
+              "c16_8b_small_beta_term_16_8b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6b",
+              "16.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "py is a placeholder for ∂p'/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_v_16_8b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq8b (f0 u rho0 py : ℝ) : Prop :=\n  f0 * u = -(1 / rho0) * py",
+        "declarationCode": "theorem geostrophic_v_16_8b (f0 u rho0 py : ℝ) :\n    gfd16_eq8b f0 u rho0 py ↔ f0 * u = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f0",
+          "u",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_v_16_8b",
+            "description": "Geostrophic v-momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.8b"
+    },
+    {
+      "title": "Pressure-tendency equation (u)",
+      "summary": "Equation (16.9a) is the improved x-momentum balance obtained by substituting the geostrophic velocities (16.8a,b) into the time-derivative, nonlinear-advection and beta terms of (16.6a). It retains -f0 v and includes the first ageostrophic corrections: the local-acceleration term, the Jacobian term, the vertical-advection term and the beta term.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.9a",
+        "16.6a",
+        "16.7",
+        "16.8a",
+        "16.8b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_9a_leading_geostrophic_substitution_16_9a",
+          "statement": "In the small terms of (16.6a,b), u and v may be replaced by their leading geostrophic values from (16.8a,b); this evaluates those terms to the first ageostrophic correction.",
+          "explanation": "The text says: 'We replace u and v by their geostrophic values given by (16.8) in the small terms of equations (16.6a) and (16.6b). The result is' (16.9a,b).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9a",
+          "equations": [
+            "16.6a",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9a_beta_plane_coriolis_16_9a",
+          "statement": "The Coriolis parameter is f0+beta0 y on the beta plane, and the beta0 y v term is retained with v evaluated geostrophically.",
+          "explanation": "Equation (16.6a) already carries beta0 y v, and (16.9a) evaluates it using v from (16.8a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9a",
+          "equations": [
+            "16.6a",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9a_jacobian_definition_16_9a",
+          "statement": "J(a,b)=(partial a/partial x)(partial b/partial y)-(partial a/partial y)(partial b/partial x).",
+          "explanation": "Immediately after displaying (16.9a,b) the text defines J by this formula.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9a",
+          "equations": [
+            "16.6a",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9a_smooth_pressure_16_9a",
+          "statement": "The pressure perturbation is smooth enough that mixed partial derivatives commute.",
+          "explanation": "This is required to combine the u_g partial_x u_g and v_g partial_y u_g terms into the single Jacobian term; it is implicit in the differentiability of the displayed fields.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9a",
+          "equations": [
+            "16.6a",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9a_f0_rho0_nonzero_constants_16_9a",
+          "statement": "f0 and rho0 are nonzero constants, so the geostrophic relations can be manipulated algebraically.",
+          "explanation": "The formulas contain f0 and rho0 in denominators throughout (16.8)-(16.10).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9a",
+          "equations": [
+            "16.6a",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.9a) is the improved x-momentum balance obtained by substituting the geostrophic velocities (16.8a,b) into the time-derivative, nonlinear-advection and beta terms of (16.6a). It retains -f0 v and includes the first ageostrophic corrections: the local-acceleration term, the Jacobian term, the vertical-advection term and the beta term.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}-f_0v-\\beta_0yv=-\\frac{1}{\\rho_0}\\frac{\\partial p^{\\prime}}{\\partial x}",
+            "resultExpression": "\\begin{array}{l} - \\frac {1}{\\rho_ {0} f _ {0}} \\frac {\\partial^ {2} p ^ {\\prime}}{\\partial y \\partial t} - \\frac {1}{\\rho_ {0} ^ {2} f _ {0} ^ {2}} J \\left(p ^ {\\prime}, \\frac {\\partial p ^ {\\prime}}{\\partial y}\\right) - \\frac {1}{\\rho_ {0} f _ {0}} w \\frac {\\partial^ {2} p ^ {\\prime}}{\\partial y \\partial z} \\\\ - f _ {0} v - \\frac {\\beta_ {0}}{\\rho_ {0} f _ {0}} y \\frac {\\partial p ^ {\\prime}}{\\partial x} = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial x}\\end{array}",
+            "operation": "Substitute u_g=-(1/(rho0 f0)) p_prime_y and v_g=(1/(rho0 f0)) p_prime_x from (16.8a,b) into the time-derivative, nonlinear-advection and beta terms, expand d/dt by (16.7), and collect u_g partial_x u_g+v_g partial_y u_g into -(1/(rho0^2 f0^2)) J(p_prime,p_prime_y).",
+            "explanation": "The text explicitly prescribes this substitution. Expanding du/dt and using the geostrophic relations reproduces every term and sign of (16.9a), including the retained -f0 v term and the Jacobian J(p_prime,p_prime_y).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_9a_leading_geostrophic_substitution_16_9a",
+              "c16_9a_beta_plane_coriolis_16_9a",
+              "c16_9a_jacobian_definition_16_9a",
+              "c16_9a_smooth_pressure_16_9a",
+              "c16_9a_f0_rho0_nonzero_constants_16_9a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6a",
+              "16.7",
+              "16.8a",
+              "16.8b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative and Jacobian terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_tendency_a_16_9a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq9a\n    (rho0 f0 pyt J1 w pyz v beta0 y px : ℝ) : Prop :=\n  -(1 / (rho0 * f0)) * pyt -\n    1 / (rho0 ^ 2 * f0 ^ 2) * J1 -\n    1 / (rho0 * f0) * w * pyz -\n    f0 * v - beta0 / (rho0 * f0) * y * px = -(1 / rho0) * px",
+        "declarationCode": "theorem pressure_tendency_a_16_9a\n    (rho0 f0 pyt J1 w pyz v beta0 y px : ℝ) :\n    gfd16_eq9a rho0 f0 pyt J1 w pyz v beta0 y px ↔\n      -(1 / (rho0 * f0)) * pyt -\n        1 / (rho0 ^ 2 * f0 ^ 2) * J1 -\n        1 / (rho0 * f0) * w * pyz -\n        f0 * v - beta0 / (rho0 * f0) * y * px = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "f0",
+          "pyt",
+          "J1",
+          "w",
+          "pyz",
+          "v",
+          "beta0",
+          "y",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_tendency_a_16_9a",
+            "description": "Pressure-tendency equation (u)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.9a"
+    },
+    {
+      "title": "Pressure-tendency equation (v)",
+      "summary": "Equation (16.9b) is the improved y-momentum balance obtained by substituting the geostrophic velocities (16.8a,b) into the time-derivative, nonlinear-advection and beta terms of (16.6b). It retains +f0 u and includes the first ageostrophic corrections: the local-acceleration term, the Jacobian term, the vertical-advection term and the beta term.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.9b",
+        "16.6b",
+        "16.7",
+        "16.8a",
+        "16.8b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_9b_leading_geostrophic_substitution_16_9b",
+          "statement": "In the small terms of (16.6a,b), u and v may be replaced by their leading geostrophic values from (16.8a,b); this evaluates those terms to the first ageostrophic correction.",
+          "explanation": "The text says: 'We replace u and v by their geostrophic values given by (16.8) in the small terms of equations (16.6a) and (16.6b). The result is' (16.9a,b).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9b",
+          "equations": [
+            "16.6b",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9b_beta_plane_coriolis_16_9b",
+          "statement": "The Coriolis parameter is f0+beta0 y on the beta plane, and the beta0 y u term is retained with u evaluated geostrophically.",
+          "explanation": "Equation (16.6b) already carries beta0 y u, and (16.9b) evaluates it using u from (16.8b).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9b",
+          "equations": [
+            "16.6b",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9b_jacobian_definition_16_9b",
+          "statement": "J(a,b)=(partial a/partial x)(partial b/partial y)-(partial a/partial y)(partial b/partial x).",
+          "explanation": "Immediately after displaying (16.9a,b) the text defines J by this formula.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9b",
+          "equations": [
+            "16.6b",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9b_smooth_pressure_16_9b",
+          "statement": "The pressure perturbation is smooth enough that mixed partial derivatives commute.",
+          "explanation": "This is required to combine u_g partial_x v_g and v_g partial_y v_g into the single Jacobian term; it is implicit in the differentiability of the displayed fields.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9b",
+          "equations": [
+            "16.6b",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_9b_f0_rho0_nonzero_constants_16_9b",
+          "statement": "f0 and rho0 are nonzero constants, so the geostrophic relations can be manipulated algebraically.",
+          "explanation": "The formulas contain f0 and rho0 in denominators throughout (16.8)-(16.10).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.9b",
+          "equations": [
+            "16.6b",
+            "16.7",
+            "16.8a",
+            "16.8b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.9b) is the improved y-momentum balance obtained by substituting the geostrophic velocities (16.8a,b) into the time-derivative, nonlinear-advection and beta terms of (16.6b). It retains +f0 u and includes the first ageostrophic corrections: the local-acceleration term, the Jacobian term, the vertical-advection term and the beta term.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}+w\\frac{\\partial v}{\\partial z}+f_0u+\\beta_0yu=-\\frac{1}{\\rho_0}\\frac{\\partial p^{\\prime}}{\\partial y}",
+            "resultExpression": "\\begin{array}{l}+ \\frac {1}{\\rho_ {0} f _ {0}} \\frac {\\partial^ {2} p ^ {\\prime}}{\\partial x \\partial t} + \\frac {1}{\\rho_ {0} ^ {2} f _ {0} ^ {2}} J \\left(p ^ {\\prime}, \\frac {\\partial p ^ {\\prime}}{\\partial x}\\right) + \\frac {1}{\\rho_ {0} f _ {0}} w \\frac {\\partial^ {2} p ^ {\\prime}}{\\partial x \\partial z} \\\\ + f _ {0} u - \\frac {\\beta_ {0}}{\\rho_ {0} f _ {0}} y \\frac {\\partial p ^ {\\prime}}{\\partial y} = - \\frac {1}{\\rho_ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial y}\\end{array}",
+            "operation": "Substitute u_g=-(1/(rho0 f0)) p_prime_y and v_g=(1/(rho0 f0)) p_prime_x from (16.8a,b) into the time-derivative, nonlinear-advection and beta terms, expand d/dt by (16.7), and collect u_g partial_x v_g+v_g partial_y v_g into +(1/(rho0^2 f0^2)) J(p_prime,p_prime_x).",
+            "explanation": "The text explicitly prescribes this substitution. Expanding dv/dt and using the geostrophic relations reproduces every term and sign of (16.9b), including the retained +f0 u term and the Jacobian J(p_prime,p_prime_x).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_9b_leading_geostrophic_substitution_16_9b",
+              "c16_9b_beta_plane_coriolis_16_9b",
+              "c16_9b_jacobian_definition_16_9b",
+              "c16_9b_smooth_pressure_16_9b",
+              "c16_9b_f0_rho0_nonzero_constants_16_9b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6b",
+              "16.7",
+              "16.8a",
+              "16.8b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative and Jacobian terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_tendency_b_16_9b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq9b\n    (rho0 f0 pxt J2 w pxz u beta0 y py : ℝ) : Prop :=\n  1 / (rho0 * f0) * pxt +\n    1 / (rho0 ^ 2 * f0 ^ 2) * J2 +\n    1 / (rho0 * f0) * w * pxz +\n    f0 * u - beta0 / (rho0 * f0) * y * py = -(1 / rho0) * py",
+        "declarationCode": "theorem pressure_tendency_b_16_9b\n    (rho0 f0 pxt J2 w pxz u beta0 y py : ℝ) :\n    gfd16_eq9b rho0 f0 pxt J2 w pxz u beta0 y py ↔\n      1 / (rho0 * f0) * pxt +\n        1 / (rho0 ^ 2 * f0 ^ 2) * J2 +\n        1 / (rho0 * f0) * w * pxz +\n        f0 * u - beta0 / (rho0 * f0) * y * py = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho0",
+          "f0",
+          "pxt",
+          "J2",
+          "w",
+          "pxz",
+          "u",
+          "beta0",
+          "y",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_tendency_b_16_9b",
+            "description": "Pressure-tendency equation (v)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.9b"
+    },
+    {
+      "title": "Ageostrophic u-velocity",
+      "summary": "Equation (16.10a) is the improved zonal-velocity expression: u=-p_prime_y/(rho0 f0)-p_prime_tx/(rho0 f0^2)-J(p_prime,p_prime_x)/(rho0^2 f0^3)+beta0 y p_prime_y/(rho0 f0^2). It is obtained from (16.9b) by dropping the w-term and solving algebraically for u, retaining the geostrophic term and the first ageostrophic corrections.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.10a",
+        "16.9b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_10a_neglect_w_term_16_10a",
+          "statement": "The vertical-advection term w partial^2 p_prime/(partial x partial z) in (16.9b) is dropped because w is very small; it is a correction to corrections.",
+          "explanation": "The text says the vertical velocity is very small and that its contribution to the advection operator is a correction to corrections; it then instructs dropping the w-terms from (16.9a,b).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10a",
+          "equations": [
+            "16.9b"
+          ]
+        },
+        {
+          "key": "c16_10a_first_ageostrophic_order_16_10a",
+          "statement": "The expression keeps the leading geostrophic term and the first ageostrophic corrections, neglecting higher-order terms.",
+          "explanation": "After displaying (16.10) the text calls it the geostrophic flow plus 'a first series of ageostrophic corrections'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10a",
+          "equations": [
+            "16.9b"
+          ]
+        },
+        {
+          "key": "c16_10a_f0_nonzero_16_10a",
+          "statement": "f0 is nonzero, so the equation for u can be divided by f0.",
+          "explanation": "The final step isolates u by dividing by f0; the geostrophic expression already places f0 in the denominator.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10a",
+          "equations": [
+            "16.9b"
+          ]
+        },
+        {
+          "key": "c16_10a_jacobian_definition_16_10a",
+          "statement": "J(a,b)=(partial a/partial x)(partial b/partial y)-(partial a/partial y)(partial b/partial x).",
+          "explanation": "The Jacobian displayed in (16.10a) is the operator defined immediately after (16.9a,b).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10a",
+          "equations": [
+            "16.9b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.10a) is the improved zonal-velocity expression: u=-p_prime_y/(rho0 f0)-p_prime_tx/(rho0 f0^2)-J(p_prime,p_prime_x)/(rho0^2 f0^3)+beta0 y p_prime_y/(rho0 f0^2). It is obtained from (16.9b) by dropping the w-term and solving algebraically for u, retaining the geostrophic term and the first ageostrophic corrections.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{1}{\\rho_0 f_0}\\frac{\\partial^2 p^{\\prime}}{\\partial t\\partial x}+\\frac{1}{\\rho_0^2 f_0^2}J\\left(p^{\\prime},\\frac{\\partial p^{\\prime}}{\\partial x}\\right)+f_0u-\\frac{\\beta_0}{\\rho_0 f_0}y\\frac{\\partial p^{\\prime}}{\\partial y}=-\\frac{1}{\\rho_0}\\frac{\\partial p^{\\prime}}{\\partial y}",
+            "resultExpression": "u = - \\frac {1}{\\rho_ {0} f _ {0}} \\frac {\\partial p ^ {\\prime}}{\\partial y} - \\frac {1}{\\rho_ {0} f _ {0} ^ {2}} \\frac {\\partial^ {2} p ^ {\\prime}}{\\partial t \\partial x} - \\frac {1}{\\rho_ {0} ^ {2} f _ {0} ^ {3}} J \\left(p ^ {\\prime}, \\frac {\\partial p ^ {\\prime}}{\\partial x}\\right) + \\frac {\\beta_ {0}}{\\rho_ {0} f _ {0} ^ {2}} y \\frac {\\partial p ^ {\\prime}}{\\partial y}",
+            "operation": "Drop the w partial^2 p_prime/(partial x partial z) term from (16.9b), move all terms except f0 u to the right-hand side, and divide by f0 to isolate u.",
+            "explanation": "The source states that the w-terms are dropped from (16.9a,b) and that the pair is solved for u and v. Solving the y-momentum equation (16.9b) for u yields exactly the four terms and signs of (16.10a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_10a_neglect_w_term_16_10a",
+              "c16_10a_first_ageostrophic_order_16_10a",
+              "c16_10a_f0_nonzero_16_10a",
+              "c16_10a_jacobian_definition_16_10a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.9b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative and Jacobian terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ageostrophic_u_16_10a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq10a\n    (u rho0 f0 py ptx J3 beta0 y : ℝ) : Prop :=\n  u = -(1 / (rho0 * f0)) * py -\n    1 / (rho0 * f0 ^ 2) * ptx -\n    1 / (rho0 ^ 2 * f0 ^ 3) * J3 +\n    beta0 / (rho0 * f0 ^ 2) * y * py",
+        "declarationCode": "theorem ageostrophic_u_16_10a\n    (u rho0 f0 py ptx J3 beta0 y : ℝ) :\n    gfd16_eq10a u rho0 f0 py ptx J3 beta0 y ↔\n      u = -(1 / (rho0 * f0)) * py -\n        1 / (rho0 * f0 ^ 2) * ptx -\n        1 / (rho0 ^ 2 * f0 ^ 3) * J3 +\n        beta0 / (rho0 * f0 ^ 2) * y * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "rho0",
+          "f0",
+          "py",
+          "ptx",
+          "J3",
+          "beta0",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ageostrophic_u_16_10a",
+            "description": "Ageostrophic u-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.10a"
+    },
+    {
+      "title": "Ageostrophic v-velocity",
+      "summary": "Equation (16.10b) is the meridional velocity obtained by dropping the vertical-advection term from the x-momentum ageostrophic balance (16.9a) and solving for v. It consists of the geostrophic v = (1/(rho0 f0)) dp'/dx, the local time-derivative correction -(1/(rho0 f0^2)) d2p'/(dt dy), the nonlinear Jacobian correction -(1/(rho0^2 f0^3)) J(p', dp'/dy), and the beta-plane correction -(beta0/(rho0 f0^2)) y dp'/dx.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.10b",
+        "16.9a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_10b_drop_w_term_16_10b",
+          "statement": "The vertical-advection term involving w in (16.9a) is discarded because w is itself a small ageostrophic correction.",
+          "explanation": "The sentence introducing (16.10a,b) says to drop the w-terms from (16.9a) and (16.9b); the text had already argued that w brings only a correction to corrections.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10b",
+          "equations": [
+            "16.9a"
+          ]
+        },
+        {
+          "key": "c16_10b_geostrophic_substitution_16_10b",
+          "statement": "In the small local-acceleration, Jacobian and beta terms of the momentum equation, u and v are replaced by their geostrophic values (16.8a,b).",
+          "explanation": "Immediately before (16.9), the text states that u and v are replaced by their geostrophic values in the small terms of (16.6a,b), which produces the ageostrophic balance (16.9a,b).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10b",
+          "equations": [
+            "16.9a"
+          ]
+        },
+        {
+          "key": "c16_10b_small_rossby_number_16_10b",
+          "statement": "The Rossby number is small (Ro = U/(Omega L) << 1) and the time scale is long, so the leading flow is geostrophic and only the first ageostrophic corrections are kept.",
+          "explanation": "Sections 16.1-16.2 assume a small Rossby number and long time scale; the corrections retained in (16.9a) are the first terms beyond the geostrophic balance.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10b",
+          "equations": [
+            "16.9a"
+          ]
+        },
+        {
+          "key": "c16_10b_beta_plane_16_10b",
+          "statement": "The Coriolis parameter is approximated by f = f0 + beta0 y, producing the term proportional to beta0 y in (16.9a).",
+          "explanation": "The momentum equations (16.6a,b) are explicitly written on the beta plane, with |beta0 y| << f0.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10b",
+          "equations": [
+            "16.9a"
+          ]
+        },
+        {
+          "key": "c16_10b_frictionless_16_10b",
+          "statement": "Friction and dissipation are absent from the momentum balance.",
+          "explanation": "The governing equations (16.6a,b) are introduced as the frictionless, dissipationless beta-plane equations.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.10b",
+          "equations": [
+            "16.9a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.10b) is the meridional velocity obtained by dropping the vertical-advection term from the x-momentum ageostrophic balance (16.9a) and solving for v. It consists of the geostrophic v = (1/(rho0 f0)) dp'/dx, the local time-derivative correction -(1/(rho0 f0^2)) d2p'/(dt dy), the nonlinear Jacobian correction -(1/(rho0^2 f0^3)) J(p', dp'/dy), and the beta-plane correction -(beta0/(rho0 f0^2)) y dp'/dx.",
+        "steps": [
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0 f_0}\\frac{\\partial^2 p'}{\\partial y\\partial t}-\\frac{1}{\\rho_0^2 f_0^2}J\\!\\left(p',\\frac{\\partial p'}{\\partial y}\\right)-\\frac{1}{\\rho_0 f_0}w\\frac{\\partial^2 p'}{\\partial y\\partial z}-f_0v-\\frac{\\beta_0}{\\rho_0 f_0}y\\frac{\\partial p'}{\\partial x}=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "resultExpression": "-\\frac{1}{\\rho_0 f_0}\\frac{\\partial^2 p'}{\\partial y\\partial t}-\\frac{1}{\\rho_0^2 f_0^2}J\\!\\left(p',\\frac{\\partial p'}{\\partial y}\\right)-f_0v-\\frac{\\beta_0}{\\rho_0 f_0}y\\frac{\\partial p'}{\\partial x}=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "operation": "Drop the vertical-velocity term -(1/(rho0 f0)) w d2p'/(dy dz) from (16.9a).",
+            "explanation": "The text drops the w-terms from (16.9a,b) before solving for u and v; w is a small ageostrophic quantity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_10b_drop_w_term_16_10b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.9a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0 f_0}\\frac{\\partial^2 p'}{\\partial y\\partial t}-\\frac{1}{\\rho_0^2 f_0^2}J\\!\\left(p',\\frac{\\partial p'}{\\partial y}\\right)-f_0v-\\frac{\\beta_0}{\\rho_0 f_0}y\\frac{\\partial p'}{\\partial x}=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "resultExpression": "v=\\frac{1}{\\rho_0 f_0}\\frac{\\partial p'}{\\partial x}-\\frac{1}{\\rho_0 f_0^2}\\frac{\\partial^2 p'}{\\partial t\\partial y}-\\frac{1}{\\rho_0^2 f_0^3}J\\!\\left(p',\\frac{\\partial p'}{\\partial y}\\right)-\\frac{\\beta_0}{\\rho_0 f_0^2}y\\frac{\\partial p'}{\\partial x}",
+            "operation": "Solve the reduced (16.9a) for v: collect the non-v terms on the right-hand side and divide by -f0.",
+            "explanation": "The first term is the geostrophic velocity from (16.8a); the remaining terms are the ageostrophic corrections carried by (16.9a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_10b_geostrophic_substitution_16_10b",
+              "c16_10b_small_rossby_number_16_10b",
+              "c16_10b_beta_plane_16_10b",
+              "c16_10b_frictionless_16_10b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.9a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative and Jacobian terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ageostrophic_v_16_10b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq10b\n    (v rho0 f0 px pty J4 beta0 y : ℝ) : Prop :=\n  v = 1 / (rho0 * f0) * px -\n    1 / (rho0 * f0 ^ 2) * pty -\n    1 / (rho0 ^ 2 * f0 ^ 3) * J4 -\n    beta0 / (rho0 * f0 ^ 2) * y * px",
+        "declarationCode": "theorem ageostrophic_v_16_10b\n    (v rho0 f0 px pty J4 beta0 y : ℝ) :\n    gfd16_eq10b v rho0 f0 px pty J4 beta0 y ↔\n      v = 1 / (rho0 * f0) * px -\n        1 / (rho0 * f0 ^ 2) * pty -\n        1 / (rho0 ^ 2 * f0 ^ 3) * J4 -\n        beta0 / (rho0 * f0 ^ 2) * y * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "rho0",
+          "f0",
+          "px",
+          "pty",
+          "J4",
+          "beta0",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ageostrophic_v_16_10b",
+            "description": "Ageostrophic v-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.10b"
+    },
+    {
+      "title": "Divergence from pressure tendency",
+      "summary": "Equation (16.11) is the vertical divergence implied by the continuity equation (16.6d) when the ageostrophic velocities (16.10a,b) are inserted. The horizontal divergence reduces to (rho0 f0^2)^(-1)[ d/dt(nabla^2 p') + (1/(rho0 f0)) J(p', nabla^2 p') + beta0 dp'/dx ], so dw/dz is given by the same expression.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.11",
+        "16.6d",
+        "16.10a",
+        "16.10b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_11_two_dimensional_laplacian_16_11",
+          "statement": "Nabla^2 denotes the two-dimensional horizontal Laplacian d2/dx2 + d2/dy2.",
+          "explanation": "The line after (16.11) explicitly defines nabla^2 as the two-dimensional Laplacian operator.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.11",
+          "equations": [
+            "16.6d",
+            "16.10a",
+            "16.10b"
+          ]
+        },
+        {
+          "key": "c16_11_jacobian_definition_16_11",
+          "statement": "J(a,b) = (da/dx)(db/dy) - (da/dy)(db/dx).",
+          "explanation": "The Jacobian is defined in the paragraph immediately after (16.9b).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.11",
+          "equations": [
+            "16.6d",
+            "16.10a",
+            "16.10b"
+          ]
+        },
+        {
+          "key": "c16_11_parameters_constant_16_11",
+          "statement": "f0, rho0 and beta0 are constants independent of x, y, z and t.",
+          "explanation": "They are pulled outside the horizontal derivatives when the divergence is evaluated.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.11",
+          "equations": [
+            "16.6d",
+            "16.10a",
+            "16.10b"
+          ]
+        },
+        {
+          "key": "c16_11_smooth_pressure_16_11",
+          "statement": "p' is sufficiently smooth that the mixed partial derivatives in the divergence commute.",
+          "explanation": "Needed to regroup the time-derivative terms as d/dt of the Laplacian and the Jacobian terms as J(p', Laplacian p').",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.11",
+          "equations": [
+            "16.6d",
+            "16.10a",
+            "16.10b"
+          ]
+        },
+        {
+          "key": "c16_11_beta_plane_16_11",
+          "statement": "The Coriolis parameter varies as f = f0 + beta0 y on the beta plane.",
+          "explanation": "The beta-plane approximation underlies (16.6a,b) and is what produces the beta0 term in (16.11).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.11",
+          "equations": [
+            "16.6d",
+            "16.10a",
+            "16.10b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.11) is the vertical divergence implied by the continuity equation (16.6d) when the ageostrophic velocities (16.10a,b) are inserted. The horizontal divergence reduces to (rho0 f0^2)^(-1)[ d/dt(nabla^2 p') + (1/(rho0 f0)) J(p', nabla^2 p') + beta0 dp'/dx ], so dw/dz is given by the same expression.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0,\\qquad u=(16.10a),\\quad v=(16.10b)",
+            "resultExpression": "\\frac{\\partial w}{\\partial z}=\\frac{1}{\\rho_0 f_0^2}\\left[\\frac{\\partial}{\\partial t}\\nabla^2 p'+\\frac{1}{\\rho_0 f_0}J\\!\\left(p',\\nabla^2 p'\\right)+\\beta_0\\frac{\\partial p'}{\\partial x}\\right]",
+            "operation": "Differentiate (16.10a) with respect to x and (16.10b) with respect to y, add, use continuity to write dw/dz = -(du/dx + dv/dy), and collect terms.",
+            "explanation": "The geostrophic contributions cancel identically. The time-derivative terms give -(rho0 f0^2)^(-1) d/dt(nabla^2 p'); the Jacobian terms combine into -(rho0^2 f0^3)^(-1) J(p', nabla^2 p'); and the beta terms combine to -(rho0 f0^2)^(-1) beta0 dp'/dx. Their negative sum is the right-hand side of (16.11).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_11_two_dimensional_laplacian_16_11",
+              "c16_11_jacobian_definition_16_11",
+              "c16_11_parameters_constant_16_11",
+              "c16_11_smooth_pressure_16_11",
+              "c16_11_beta_plane_16_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6d",
+              "16.10a",
+              "16.10b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "lap_t is a placeholder for ∂t∇²p'; J5 for J(p',∇²p')."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_velocity_divergence_16_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq11\n    (wz rho0 f0 lap_t J5 beta0 px : ℝ) : Prop :=\n  wz = 1 / (rho0 * f0 ^ 2) *\n    (lap_t + 1 / (rho0 * f0) * J5 + beta0 * px)",
+        "declarationCode": "theorem vertical_velocity_divergence_16_11\n    (wz rho0 f0 lap_t J5 beta0 px : ℝ) :\n    gfd16_eq11 wz rho0 f0 lap_t J5 beta0 px ↔\n      wz = 1 / (rho0 * f0 ^ 2) *\n        (lap_t + 1 / (rho0 * f0) * J5 + beta0 * px) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wz",
+          "rho0",
+          "f0",
+          "lap_t",
+          "J5",
+          "beta0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_velocity_divergence_16_11",
+            "description": "Divergence from pressure tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.11"
+    },
+    {
+      "title": "QG density tendency",
+      "summary": "Equation (16.12) is the density-conservation equation (16.6e) after the horizontal density advection is written with the geostrophic velocities (16.8a,b). The advection becomes (1/(rho0 f0)) J(p', rho'), and the vertical advection of the basic stratification becomes -(rho0 N^2/g) w once N^2 = -(g/rho0) d(bar rho)/dz is used.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.12",
+        "16.6e",
+        "16.8a",
+        "16.8b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_12_small_density_perturbation_16_12",
+          "statement": "The density perturbation is small compared with the basic stratification, |rho'| << |bar rho|.",
+          "explanation": "This is the assumption (16.4) under which (16.6e) was linearized by dropping w drho'/dz.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.12",
+          "equations": [
+            "16.6e",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_12_geostrophic_velocity_in_density_advection_16_12",
+          "statement": "The horizontal velocities in the density advection are replaced by their geostrophic values (16.8a,b); the ageostrophic corrections (16.10a,b) are not needed here.",
+          "explanation": "The text explicitly says that the geostrophic expressions (16.8) suffice and there is no need for the corrections brought by (16.10).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.12",
+          "equations": [
+            "16.6e",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_12_stratification_frequency_definition_16_12",
+          "statement": "N^2(z) = -(g/rho0) d(bar rho)/dz is the squared stratification (buoyancy) frequency.",
+          "explanation": "The text introduces N^2 with exactly this definition immediately after (16.12).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.12",
+          "equations": [
+            "16.6e",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_12_no_vertical_density_diffusion_16_12",
+          "statement": "Vertical density diffusion is neglected, consistently with maintenance of the basic stratification.",
+          "explanation": "The paragraph after (16.6e) says vertical density diffusion is neglected in writing that equation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.12",
+          "equations": [
+            "16.6e",
+            "16.8a",
+            "16.8b"
+          ]
+        },
+        {
+          "key": "c16_12_parameters_constant_16_12",
+          "statement": "rho0, f0 and g are constants.",
+          "explanation": "They appear as constant prefactors in the Jacobian coefficient and in the definition of N^2.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.12",
+          "equations": [
+            "16.6e",
+            "16.8a",
+            "16.8b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.12) is the density-conservation equation (16.6e) after the horizontal density advection is written with the geostrophic velocities (16.8a,b). The advection becomes (1/(rho0 f0)) J(p', rho'), and the vertical advection of the basic stratification becomes -(rho0 N^2/g) w once N^2 = -(g/rho0) d(bar rho)/dz is used.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\rho'}{\\partial t}+u\\frac{\\partial\\rho'}{\\partial x}+v\\frac{\\partial\\rho'}{\\partial y}+w\\frac{d\\bar\\rho}{dz}=0,\\qquad u=-\\frac{1}{\\rho_0 f_0}\\frac{\\partial p'}{\\partial y},\\quad v=+\\frac{1}{\\rho_0 f_0}\\frac{\\partial p'}{\\partial x}",
+            "resultExpression": "\\frac{\\partial\\rho'}{\\partial t}+\\frac{1}{\\rho_0 f_0}\\left(-p'_y\\rho'_x+p'_x\\rho'_y\\right)+w\\frac{d\\bar\\rho}{dz}=0",
+            "operation": "Substitute the geostrophic velocities (16.8a,b) into the horizontal density advection of (16.6e).",
+            "explanation": "With u = -p'_y/(rho0 f0) and v = +p'_x/(rho0 f0), u rho'_x + v rho'_y = (-p'_y rho'_x + p'_x rho'_y)/(rho0 f0).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_12_geostrophic_velocity_in_density_advection_16_12",
+              "c16_12_small_density_perturbation_16_12",
+              "c16_12_no_vertical_density_diffusion_16_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6e",
+              "16.8a",
+              "16.8b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\rho'}{\\partial t}+\\frac{1}{\\rho_0 f_0}\\left(-p'_y\\rho'_x+p'_x\\rho'_y\\right)+w\\frac{d\\bar\\rho}{dz}=0",
+            "resultExpression": "\\frac{\\partial\\rho'}{\\partial t}+\\frac{1}{\\rho_0 f_0}J(p',\\rho')-\\frac{\\rho_0 N^2}{g}w=0",
+            "operation": "Identify the horizontal density advection as the Jacobian J(p', rho') and use d(bar rho)/dz = -(rho0/g) N^2 to replace the vertical-advection term.",
+            "explanation": "J(p',rho') = p'_x rho'_y - p'_y rho'_x, and w d(bar rho)/dz = -(rho0 N^2/g) w by the definition of N^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_12_stratification_frequency_definition_16_12",
+              "c16_12_parameters_constant_16_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.6e",
+              "16.8a",
+              "16.8b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "rhoprimet and J1 are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_tendency_16_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq12\n    (rhoprimet rho0 f0 J1 N2 g w : ℝ) : Prop :=\n  rhoprimet + 1 / (rho0 * f0) * J1 - rho0 * N2 / g * w = 0",
+        "declarationCode": "theorem density_tendency_16_12\n    (rhoprimet rho0 f0 J1 N2 g w : ℝ) :\n    gfd16_eq12 rhoprimet rho0 f0 J1 N2 g w ↔\n      rhoprimet + 1 / (rho0 * f0) * J1 - rho0 * N2 / g * w = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprimet",
+          "rho0",
+          "f0",
+          "J1",
+          "N2",
+          "g",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_tendency_16_12",
+            "description": "QG density tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.12"
+    },
+    {
+      "title": "Static-stability tendency",
+      "summary": "Equation (16.13) results from dividing the density equation (16.12) by N^2/g, differentiating with respect to z, and eliminating rho' with the hydrostatic balance (16.6c). It is a mixed equation for p' and the vertical stretching dw/dz.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.13",
+        "16.12",
+        "16.6c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_13_n2_z_only_steady_16_13",
+          "statement": "N^2 = N^2(z) depends on z only, so 1/N^2 commutes with d/dt and may be treated as a coefficient inside the Jacobian.",
+          "explanation": "The basic stratification is stated to be maintained in time and horizontally uniform, and the text writes N^2(z).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.13",
+          "equations": [
+            "16.12",
+            "16.6c"
+          ]
+        },
+        {
+          "key": "c16_13_n2_nonzero_16_13",
+          "statement": "N^2 is nonzero so that division by N^2/g is permitted.",
+          "explanation": "The derivation divides (16.12) by N^2/g and later uses 1/N^2.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.13",
+          "equations": [
+            "16.12",
+            "16.6c"
+          ]
+        },
+        {
+          "key": "c16_13_parameters_constant_16_13",
+          "statement": "rho0 and f0 are constants.",
+          "explanation": "They are brought inside the z-derivative and outside the Jacobian in the displayed result.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.13",
+          "equations": [
+            "16.12",
+            "16.6c"
+          ]
+        },
+        {
+          "key": "c16_13_smooth_pressure_16_13",
+          "statement": "p' is smooth enough that the mixed derivatives d/dt and d/dz commute and the Jacobian product rule used to regroup vertical derivatives holds.",
+          "explanation": "Required when writing d/dz[(g/N^2) drho'/dt] as a t-derivative of dz[(1/N^2) dp'/dz].",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.13",
+          "equations": [
+            "16.12",
+            "16.6c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.13) results from dividing the density equation (16.12) by N^2/g, differentiating with respect to z, and eliminating rho' with the hydrostatic balance (16.6c). It is a mixed equation for p' and the vertical stretching dw/dz.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\rho'}{\\partial t}+\\frac{1}{\\rho_0 f_0}J(p',\\rho')-\\frac{\\rho_0 N^2}{g}w=0",
+            "resultExpression": "\\frac{\\partial}{\\partial z}\\left[\\frac{g}{N^2}\\frac{\\partial\\rho'}{\\partial t}+\\frac{g}{\\rho_0 f_0 N^2}J(p',\\rho')\\right]-\\rho_0\\frac{\\partial w}{\\partial z}=0",
+            "operation": "Divide (16.12) by N^2/g and differentiate the resulting equation with respect to z.",
+            "explanation": "Division gives (g/N^2) drho'/dt + (g/(rho0 f0 N^2)) J(p',rho') - rho0 w = 0; differentiating in z gives the displayed intermediate equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_13_n2_nonzero_16_13",
+              "c16_13_parameters_constant_16_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.12",
+              "16.6c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial z}\\left[\\frac{g}{N^2}\\frac{\\partial\\rho'}{\\partial t}+\\frac{g}{\\rho_0 f_0 N^2}J(p',\\rho')\\right]-\\rho_0\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial}{\\partial t}\\left[\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\rho_0\\frac{\\partial w}{\\partial z}=0",
+            "operation": "Substitute rho' = -(1/g) dp'/dz from (16.6c), commute d/dz with d/dt and with J, and multiply by -1.",
+            "explanation": "The first term becomes -d/dt dz[(1/N^2) dp'/dz]. The Jacobian term becomes -(1/(rho0 f0)) J(p', dz[(1/N^2) dp'/dz]) because dz[(1/N^2) p'_z] differs from (1/N^2) p'_zz by a multiple of J(p'_z, p'_z)=0. Multiplying by -1 yields (16.13).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_13_n2_z_only_steady_16_13",
+              "c16_13_smooth_pressure_16_13",
+              "c16_13_parameters_constant_16_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.12",
+              "16.6c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "At and J_A aggregate the time-derivative and Jacobian terms."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "static_stability_tendency_16_13",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq13 (At J_A rho0 f0 wz : ℝ) : Prop :=\n  At + 1 / (rho0 * f0) * J_A + rho0 * wz = 0",
+        "declarationCode": "theorem static_stability_tendency_16_13\n    (At J_A rho0 f0 wz : ℝ) :\n    gfd16_eq13 At J_A rho0 f0 wz ↔\n      At + 1 / (rho0 * f0) * J_A + rho0 * wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "At",
+          "J_A",
+          "rho0",
+          "f0",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "static_stability_tendency_16_13",
+            "description": "Static-stability tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.13"
+    },
+    {
+      "title": "QG potential-vorticity tendency",
+      "summary": "Eliminating dw/dz between the vertical-motion equation (16.11) and the differentiated density equation (16.13) gives the single quasi-geostrophic pressure equation (16.14). The result is the time-derivative and Jacobian of the operator nabla^2 p' + d/dz((f0^2/N^2) dp'/dz), plus the beta term beta0 dp'/dx.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.14",
+        "16.11",
+        "16.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_14_parameters_constant_16_14",
+          "statement": "rho0 and f0 are constants independent of x, y, z and t.",
+          "explanation": "They may be moved inside derivatives and multipliers when (16.11) is substituted and the result multiplied by f0^2.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.14",
+          "equations": [
+            "16.11",
+            "16.13"
+          ]
+        },
+        {
+          "key": "c16_14_smooth_pressure_16_14",
+          "statement": "p' is smooth enough that the mixed partial derivatives needed to combine d/dt[d/dz(...)] and the Jacobian terms commute.",
+          "explanation": "The terms are combined into the bracket nabla^2 p' + d/dz((f0^2/N^2) dp'/dz).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.14",
+          "equations": [
+            "16.11",
+            "16.13"
+          ]
+        },
+        {
+          "key": "c16_14_f0_nonzero_16_14",
+          "statement": "f0 is nonzero.",
+          "explanation": "The coefficients of (16.11) and (16.13) contain powers of f0 in the denominator.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.14",
+          "equations": [
+            "16.11",
+            "16.13"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Eliminating dw/dz between the vertical-motion equation (16.11) and the differentiated density equation (16.13) gives the single quasi-geostrophic pressure equation (16.14). The result is the time-derivative and Jacobian of the operator nabla^2 p' + d/dz((f0^2/N^2) dp'/dz), plus the beta term beta0 dp'/dx.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial z}=\\frac{1}{\\rho_0 f_0^2}\\left[\\frac{\\partial}{\\partial t}\\nabla^2 p'+\\frac{1}{\\rho_0 f_0}J(p',\\nabla^2 p')+\\beta_0\\frac{\\partial p'}{\\partial x}\\right],\\qquad \\frac{\\partial}{\\partial t}\\left[\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\rho_0\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial}{\\partial t}\\left[\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{f_0^2}\\left[\\frac{\\partial}{\\partial t}\\nabla^2 p'+\\frac{1}{\\rho_0 f_0}J(p',\\nabla^2 p')+\\beta_0\\frac{\\partial p'}{\\partial x}\\right]=0",
+            "operation": "Multiply (16.11) by rho0 and substitute the resulting rho0 dw/dz into (16.13).",
+            "explanation": "The text says the two equations form a two-by-two system and that dw/dz is eliminated between them.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_14_parameters_constant_16_14",
+              "c16_14_f0_nonzero_16_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.11",
+              "16.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\frac{\\partial}{\\partial z}\\left(\\frac{1}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{f_0^2}\\left[\\frac{\\partial}{\\partial t}\\nabla^2 p'+\\frac{1}{\\rho_0 f_0}J(p',\\nabla^2 p')+\\beta_0\\frac{\\partial p'}{\\partial x}\\right]=0",
+            "resultExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2 p'+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\nabla^2 p'+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\beta_0\\frac{\\partial p'}{\\partial x}=0",
+            "operation": "Multiply by f0^2 and collect terms into a single time-derivative and a single Jacobian of the combined operator.",
+            "explanation": "Multiplication by f0^2 turns the first term into d/dt dz[(f0^2/N^2) dp'/dz]; f0^2/(rho0 f0) = f0/rho0 combines with the additional 1/(rho0 f0) Jacobian to give the Jacobian of the summed operator; the beta term becomes beta0 dp'/dx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_14_parameters_constant_16_14",
+              "c16_14_smooth_pressure_16_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.11",
+              "16.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "qt and J_q aggregate the time-derivative and Jacobian terms."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_tendency_16_14",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq14 (qt J_q rho0 f0 beta0 px : ℝ) : Prop :=\n  qt + 1 / (rho0 * f0) * J_q + beta0 * px = 0",
+        "declarationCode": "theorem potential_vorticity_tendency_16_14\n    (qt J_q rho0 f0 beta0 px : ℝ) :\n    gfd16_eq14 qt J_q rho0 f0 beta0 px ↔\n      qt + 1 / (rho0 * f0) * J_q + beta0 * px = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "qt",
+          "J_q",
+          "rho0",
+          "f0",
+          "beta0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "potential_vorticity_tendency_16_14",
+            "description": "QG potential-vorticity tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.14"
+    },
+    {
+      "title": "QG potential-vorticity advection",
+      "summary": "Equation (16.15) is the potential-vorticity form of the quasi-geostrophic pressure equation (16.14). Introducing psi by p' = rho0 f0 psi and q by (16.16), the pressure equation becomes dq/dt + J(psi,q) = 0; the beta-plane term is absorbed into q through J(psi, beta0 y) = beta0 dpsi/dx.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "16.15",
+        "16.14",
+        "16.17d",
+        "16.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_15_streamfunction_transformation_16_15",
+          "statement": "The pressure perturbation is represented by the quasi-geostrophic streamfunction psi through p' = rho0 f0 psi.",
+          "explanation": "The text introduces this transformation immediately before (16.15).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.15",
+          "equations": [
+            "16.14",
+            "16.17d",
+            "16.16"
+          ]
+        },
+        {
+          "key": "c16_15_q_definition_16_15",
+          "statement": "q = nabla^2 psi + d/dz((f0^2/N^2) dpsi/dz) + beta0 y is the quasi-geostrophic potential vorticity.",
+          "explanation": "Equation (16.16) defines q in exactly this way; its beta0 y term carries the planetary vorticity.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.15",
+          "equations": [
+            "16.14",
+            "16.17d",
+            "16.16"
+          ]
+        },
+        {
+          "key": "c16_15_parameters_constant_16_15",
+          "statement": "rho0 and f0 are constants and rho0 f0 is nonzero, so the transformation may be divided through.",
+          "explanation": "They are factored out of the time derivative and the Jacobian.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.15",
+          "equations": [
+            "16.14",
+            "16.17d",
+            "16.16"
+          ]
+        },
+        {
+          "key": "c16_15_smooth_fields_16_15",
+          "statement": "p' and psi are smooth enough that the mixed derivatives and the Jacobian algebra used in rearranging (16.14) are valid.",
+          "explanation": "Needed to rewrite the pressure operator in terms of psi.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.15",
+          "equations": [
+            "16.14",
+            "16.17d",
+            "16.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.15) is the potential-vorticity form of the quasi-geostrophic pressure equation (16.14). Introducing psi by p' = rho0 f0 psi and q by (16.16), the pressure equation becomes dq/dt + J(psi,q) = 0; the beta-plane term is absorbed into q through J(psi, beta0 y) = beta0 dpsi/dx.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2 p'+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\nabla^2 p'+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\beta_0\\frac{\\partial p'}{\\partial x}=0,\\qquad p'=\\rho_0 f_0\\psi",
+            "resultExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right]+J\\!\\left(\\psi,\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right)+\\beta_0\\frac{\\partial\\psi}{\\partial x}=0",
+            "operation": "Substitute p' = rho0 f0 psi into (16.14) and divide the resulting equation by rho0 f0.",
+            "explanation": "The pressure operator becomes rho0 f0 times the psi operator. The Jacobian scales as (rho0 f0)^2 and the beta term as rho0 f0, so division by rho0 f0 gives the displayed equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_15_streamfunction_transformation_16_15",
+              "c16_15_parameters_constant_16_15",
+              "c16_15_smooth_fields_16_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.14",
+              "16.17d",
+              "16.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right]+J\\!\\left(\\psi,\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right)+\\beta_0\\frac{\\partial\\psi}{\\partial x}=0",
+            "resultExpression": "\\frac{\\partial q}{\\partial t}+J(\\psi,q)=0,\\qquad q=\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)+\\beta_0 y",
+            "operation": "Use the definition (16.16) of q; the beta term combines because J(psi, beta0 y) = beta0 dpsi/dx.",
+            "explanation": "Since beta0 y is independent of time, dq/dt equals the time derivative of the bracket. Also J(psi, beta0 y) = psi_x beta0, so J(psi,q) reproduces both the Jacobian bracket and the beta0 psi_x term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_15_q_definition_16_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.14",
+              "16.17d",
+              "16.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "qt and Jpsiq are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "qg_pv_advection_16_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq15 (qt Jpsiq : ℝ) : Prop :=\n  qt + Jpsiq = 0",
+        "declarationCode": "theorem qg_pv_advection_16_15 (qt Jpsiq : ℝ) :\n    gfd16_eq15 qt Jpsiq ↔ qt + Jpsiq = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "qt",
+          "Jpsiq"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "qg_pv_advection_16_15",
+            "description": "QG potential-vorticity advection"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.15"
+    },
+    {
+      "title": "QG potential vorticity",
+      "summary": "Equation (16.16) defines the quasi-geostrophic potential vorticity q. It collects the relative vorticity nabla^2 psi, the linearized vertical-stretching term d/dz((f0^2/N^2) dpsi/dz), and the planetary-vorticity contribution beta0 y. The combination is chosen so that the recast pressure equation (16.14) takes the compact form (16.15).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.16",
+        "16.14",
+        "16.17d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_16_q_definition_16_16",
+          "statement": "q is defined as the horizontal Laplacian of psi plus the vertical stretching term d/dz((f0^2/N^2) dpsi/dz), plus the planetary-vorticity term beta0 y.",
+          "explanation": "The text introduces q with 'where q is the potential vorticity' and displays exactly this expression.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.16",
+          "equations": [
+            "16.14",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_16_relative_vorticity_identification_16_16",
+          "statement": "The term nabla^2 psi = dv/dx - du/dy is the relative vorticity of the geostrophic flow with u = -psi_y, v = psi_x.",
+          "explanation": "Section 16.3 immediately after (16.16) identifies nabla^2 psi as the relative vorticity.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.16",
+          "equations": [
+            "16.14",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_16_vertical_stretching_identification_16_16",
+          "statement": "The term d/dz((f0^2/N^2) dpsi/dz) is the linearized contribution of vertical stretching to potential vorticity.",
+          "explanation": "Section 16.3 says the middle term can be traced to layer-thickness variations and is the contribution of vertical stretching in linearized form.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.16",
+          "equations": [
+            "16.14",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_16_parameters_constant_16_16",
+          "statement": "f0, rho0 and beta0 are constants and N = N(z).",
+          "explanation": "They appear as fixed coefficients in the definition of q.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.16",
+          "equations": [
+            "16.14",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_16_smooth_fields_16_16",
+          "statement": "psi is smooth enough for the partial derivatives in q to exist and commute.",
+          "explanation": "The definition involves second derivatives of psi.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.16",
+          "equations": [
+            "16.14",
+            "16.17d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.16) defines the quasi-geostrophic potential vorticity q. It collects the relative vorticity nabla^2 psi, the linearized vertical-stretching term d/dz((f0^2/N^2) dpsi/dz), and the planetary-vorticity contribution beta0 y. The combination is chosen so that the recast pressure equation (16.14) takes the compact form (16.15).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2 p'+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\frac{1}{\\rho_0 f_0}J\\!\\left[p',\\nabla^2 p'+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial p'}{\\partial z}\\right)\\right]+\\beta_0\\frac{\\partial p'}{\\partial x}=0,\\qquad p'=\\rho_0 f_0\\psi",
+            "resultExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right]+J\\!\\left(\\psi,\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right)+\\beta_0\\frac{\\partial\\psi}{\\partial x}=0",
+            "operation": "Substitute p' = rho0 f0 psi into (16.14) and divide by rho0 f0.",
+            "explanation": "This produces the psi-form of the quasi-geostrophic pressure equation in which the repeated linear operator on psi appears.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_16_parameters_constant_16_16",
+              "c16_16_smooth_fields_16_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.14",
+              "16.17d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial t}\\left[\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right]+J\\!\\left(\\psi,\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)\\right)+\\beta_0\\frac{\\partial\\psi}{\\partial x}=0",
+            "resultExpression": "q=\\nabla^2\\psi+\\frac{\\partial}{\\partial z}\\left(\\frac{f_0^2}{N^2}\\frac{\\partial\\psi}{\\partial z}\\right)+\\beta_0 y",
+            "operation": "Read off q by requiring that its material evolution be the compact equation dq/dt + J(psi,q) = 0: add beta0 y to the linear operator so that J(psi, beta0 y) supplies beta0 dpsi/dx.",
+            "explanation": "The first term is relative vorticity, the second is vertical stretching, and the added beta0 y is planetary vorticity. Then J(psi, beta0 y) = beta0 dpsi/dx closes the identity with the beta term of the pressure equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_16_q_definition_16_16",
+              "c16_16_relative_vorticity_identification_16_16",
+              "c16_16_vertical_stretching_identification_16_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.14",
+              "16.17d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "lapPsi and zTerm aggregate horizontal and vertical derivatives."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "qg_potential_vorticity_16_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq16\n    (q lapPsi zTerm beta0 y : ℝ) : Prop :=\n  q = lapPsi + zTerm + beta0 * y",
+        "declarationCode": "theorem qg_potential_vorticity_16_16\n    (q lapPsi zTerm beta0 y : ℝ) :\n    gfd16_eq16 q lapPsi zTerm beta0 y ↔\n      q = lapPsi + zTerm + beta0 * y :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "q",
+          "lapPsi",
+          "zTerm",
+          "beta0",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "qg_potential_vorticity_16_16",
+            "description": "QG potential vorticity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.16"
+    },
+    {
+      "title": "Geostrophic u from streamfunction",
+      "summary": "Equation (16.17a) recovers the zonal velocity from the streamfunction: geostrophy (16.8b) gives u = -(1/(rho0 f0)) dp'/dy, and the transformation p' = rho0 f0 psi (16.17d) turns it into u = -dpsi/dy.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.17a",
+        "16.8b",
+        "16.17d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_17a_geostrophic_balance_16_17a",
+          "statement": "The horizontal velocity is the geostrophic velocity from the leading momentum balance (16.8).",
+          "explanation": "The recovery formula is explicitly based on (16.8a,b); ageostrophic corrections to u are not included in this diagnostic relation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17a",
+          "equations": [
+            "16.8b",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_17a_streamfunction_definition_16_17a",
+          "statement": "p' = rho0 f0 psi defines the quasi-geostrophic streamfunction.",
+          "explanation": "This is the transformation (16.17d) introduced before (16.15).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17a",
+          "equations": [
+            "16.8b",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_17a_parameters_constant_16_17a",
+          "statement": "rho0 and f0 are nonzero constants, so division by rho0 f0 is allowed.",
+          "explanation": "They form the constant prefactor in u = -(1/(rho0 f0)) dp'/dy.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17a",
+          "equations": [
+            "16.8b",
+            "16.17d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.17a) recovers the zonal velocity from the streamfunction: geostrophy (16.8b) gives u = -(1/(rho0 f0)) dp'/dy, and the transformation p' = rho0 f0 psi (16.17d) turns it into u = -dpsi/dy.",
+        "steps": [
+          {
+            "previousExpression": "+f_0u=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y},\\qquad p'=\\rho_0 f_0\\psi",
+            "resultExpression": "u=-\\frac{\\partial\\psi}{\\partial y}",
+            "operation": "Solve (16.8b) for u and substitute p' = rho0 f0 psi.",
+            "explanation": "u = -(1/(rho0 f0)) dp'/dy = -(1/(rho0 f0)) d(rho0 f0 psi)/dy = -dpsi/dy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_17a_geostrophic_balance_16_17a",
+              "c16_17a_streamfunction_definition_16_17a",
+              "c16_17a_parameters_constant_16_17a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.8b",
+              "16.17d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "psi_y is a placeholder for ∂ψ/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_streamfunction_u_16_17a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq17a (u psi_y : ℝ) : Prop :=\n  u = -psi_y",
+        "declarationCode": "theorem geostrophic_streamfunction_u_16_17a (u psi_y : ℝ) :\n    gfd16_eq17a u psi_y ↔ u = -psi_y :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "psi_y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_streamfunction_u_16_17a",
+            "description": "Geostrophic u from streamfunction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.17a"
+    },
+    {
+      "title": "Geostrophic v from streamfunction",
+      "summary": "Equation (16.17b) recovers the meridional velocity from the streamfunction: geostrophy (16.8a) gives v = (1/(rho0 f0)) dp'/dx, and the transformation p' = rho0 f0 psi (16.17d) turns it into v = +dpsi/dx.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "16.17b",
+        "16.8a",
+        "16.17d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_17b_geostrophic_balance_16_17b",
+          "statement": "The horizontal velocity is the geostrophic velocity from the leading momentum balance (16.8).",
+          "explanation": "The recovery formula is explicitly based on (16.8a,b); ageostrophic corrections to v are not included.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17b",
+          "equations": [
+            "16.8a",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_17b_streamfunction_definition_16_17b",
+          "statement": "p' = rho0 f0 psi defines the quasi-geostrophic streamfunction.",
+          "explanation": "This is the transformation (16.17d) introduced before (16.15).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17b",
+          "equations": [
+            "16.8a",
+            "16.17d"
+          ]
+        },
+        {
+          "key": "c16_17b_parameters_constant_16_17b",
+          "statement": "rho0 and f0 are nonzero constants, so division by rho0 f0 is allowed.",
+          "explanation": "They form the constant prefactor in v = (1/(rho0 f0)) dp'/dx.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17b",
+          "equations": [
+            "16.8a",
+            "16.17d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.17b) recovers the meridional velocity from the streamfunction: geostrophy (16.8a) gives v = (1/(rho0 f0)) dp'/dx, and the transformation p' = rho0 f0 psi (16.17d) turns it into v = +dpsi/dx.",
+        "steps": [
+          {
+            "previousExpression": "-f_0v=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x},\\qquad p'=\\rho_0 f_0\\psi",
+            "resultExpression": "v=+\\frac{\\partial\\psi}{\\partial x}",
+            "operation": "Solve (16.8a) for v and substitute p' = rho0 f0 psi.",
+            "explanation": "v = (1/(rho0 f0)) dp'/dx = (1/(rho0 f0)) d(rho0 f0 psi)/dx = dpsi/dx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_17b_geostrophic_balance_16_17b",
+              "c16_17b_streamfunction_definition_16_17b",
+              "c16_17b_parameters_constant_16_17b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.8a",
+              "16.17d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "psi_x is a placeholder for ∂ψ/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_streamfunction_v_16_17b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq17b (v psi_x : ℝ) : Prop :=\n  v = psi_x",
+        "declarationCode": "theorem geostrophic_streamfunction_v_16_17b (v psi_x : ℝ) :\n    gfd16_eq17b v psi_x ↔ v = psi_x :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "psi_x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_streamfunction_v_16_17b",
+            "description": "Geostrophic v from streamfunction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.17b"
+    },
+    {
+      "title": "Vertical velocity from streamfunction",
+      "summary": "Equation (16.17c) is the vertical-velocity diagnostic obtained by inserting p' = rho0 f0 psi and rho' = -(rho0 f0/g) dpsi/dz into the density equation (16.12) and solving for w. The result is w = -(f0/N^2)[d2psi/(dt dz) + J(psi, dpsi/dz)].",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.17c",
+        "16.12",
+        "16.17d",
+        "16.17e"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_17c_streamfunction_substitutions_16_17c",
+          "statement": "The pressure and density perturbations are replaced by p' = rho0 f0 psi and rho' = -(rho0 f0/g) dpsi/dz, with w eliminated from (16.12).",
+          "explanation": "The recovery paragraph says the fields follow from (16.8a,b) and (16.12); (16.17c) is the result of substituting (16.17d,e).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17c",
+          "equations": [
+            "16.12",
+            "16.17d",
+            "16.17e"
+          ]
+        },
+        {
+          "key": "c16_17c_parameters_constant_16_17c",
+          "statement": "rho0, f0 and g are nonzero constants.",
+          "explanation": "They are pulled out of the derivatives and used in the divisions that isolate w.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17c",
+          "equations": [
+            "16.12",
+            "16.17d",
+            "16.17e"
+          ]
+        },
+        {
+          "key": "c16_17c_density_equation_linearized_16_17c",
+          "statement": "The density budget is the linearized quasi-geostrophic form (16.12), so the vertical advection of the perturbation density is absent.",
+          "explanation": "Equation (16.12) was obtained from (16.6e) under |rho'| << |bar rho| and the geostrophic-velocity approximation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17c",
+          "equations": [
+            "16.12",
+            "16.17d",
+            "16.17e"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.17c) is the vertical-velocity diagnostic obtained by inserting p' = rho0 f0 psi and rho' = -(rho0 f0/g) dpsi/dz into the density equation (16.12) and solving for w. The result is w = -(f0/N^2)[d2psi/(dt dz) + J(psi, dpsi/dz)].",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\rho'}{\\partial t}+\\frac{1}{\\rho_0 f_0}J(p',\\rho')-\\frac{\\rho_0 N^2}{g}w=0,\\qquad p'=\\rho_0 f_0\\psi,\\quad \\rho'=-\\frac{\\rho_0 f_0}{g}\\frac{\\partial\\psi}{\\partial z}",
+            "resultExpression": "-\\frac{\\rho_0 f_0}{g}\\left[\\frac{\\partial^2\\psi}{\\partial t\\partial z}+J\\!\\left(\\psi,\\frac{\\partial\\psi}{\\partial z}\\right)\\right]-\\frac{\\rho_0 N^2}{g}w=0",
+            "operation": "Substitute the streamfunction forms of p' and rho' into (16.12).",
+            "explanation": "The time derivative gives -(rho0 f0/g) psi_zt and the Jacobian gives -(rho0 f0/g) J(psi, psi_z); the vertical term is -(rho0 N^2/g) w.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_17c_streamfunction_substitutions_16_17c",
+              "c16_17c_parameters_constant_16_17c",
+              "c16_17c_density_equation_linearized_16_17c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.12",
+              "16.17d",
+              "16.17e"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{\\rho_0 f_0}{g}\\left[\\frac{\\partial^2\\psi}{\\partial t\\partial z}+J\\!\\left(\\psi,\\frac{\\partial\\psi}{\\partial z}\\right)\\right]-\\frac{\\rho_0 N^2}{g}w=0",
+            "resultExpression": "w=-\\frac{f_0}{N^2}\\left[\\frac{\\partial^2\\psi}{\\partial t\\partial z}+J\\!\\left(\\psi,\\frac{\\partial\\psi}{\\partial z}\\right)\\right]",
+            "operation": "Solve for w: move the bracket term to the right and divide by -rho0 N^2/g.",
+            "explanation": "The factors rho0 and g cancel and leave -f0/N^2 multiplying the bracket.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_17c_parameters_constant_16_17c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "16.12",
+              "16.17d",
+              "16.17e"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "psi_tz and Jpsi are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_velocity_streamfunction_16_17c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq17c\n    (w f0 N2 psi_tz Jpsi : ℝ) : Prop :=\n  w = -(f0 / N2) * (psi_tz + Jpsi)",
+        "declarationCode": "theorem vertical_velocity_streamfunction_16_17c\n    (w f0 N2 psi_tz Jpsi : ℝ) :\n    gfd16_eq17c w f0 N2 psi_tz Jpsi ↔\n      w = -(f0 / N2) * (psi_tz + Jpsi) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "f0",
+          "N2",
+          "psi_tz",
+          "Jpsi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_velocity_streamfunction_16_17c",
+            "description": "Vertical velocity from streamfunction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.17c"
+    },
+    {
+      "title": "Pressure from streamfunction",
+      "summary": "Equation (16.17d) is the definition of the quasi-geostrophic streamfunction: the perturbation pressure is represented as p' = rho0 f0 psi. It is an imposed variable transformation used to recast the pressure equation in terms of psi; it is not derived from an earlier numbered equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "16.17d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c16_17d_streamfunction_definition_16_17d",
+          "statement": "The quasi-geostrophic streamfunction psi is defined through p' = rho0 f0 psi, equivalently psi = p'/(rho0 f0).",
+          "explanation": "The text introduces 'the pressure field is transformed into a streamfunction psi via p' = rho0 f0 psi'; the relation is an imposed change of variable, not a consequence of earlier equations.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17d",
+          "equations": []
+        },
+        {
+          "key": "c16_17d_parameters_constant_16_17d",
+          "statement": "rho0 and f0 are constant reference parameters.",
+          "explanation": "They are fixed coefficients of the transformation.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17d",
+          "equations": []
+        },
+        {
+          "key": "c16_17d_parameters_nonzero_16_17d",
+          "statement": "rho0 and f0 are nonzero, so p' = rho0 f0 psi can be inverted for psi.",
+          "explanation": "The inverse relation psi = p'/(rho0 f0) requires rho0 f0 != 0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "16.17d",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (16.17d) is the definition of the quasi-geostrophic streamfunction: the perturbation pressure is represented as p' = rho0 f0 psi. It is an imposed variable transformation used to recast the pressure equation in terms of psi; it is not derived from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "p' \\quad\\text{(pressure perturbation)},\\ \\rho_0,\\ f_0",
+            "resultExpression": "p'=\\rho_0 f_0\\psi",
+            "operation": "Define the streamfunction psi as p'/(rho0 f0).",
+            "explanation": "The text says 'the pressure field is transformed into a streamfunction psi via p' = rho0 f0 psi', so this is a definition, not an elimination using earlier dynamics.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c16_17d_streamfunction_definition_16_17d",
+              "c16_17d_parameters_constant_16_17d",
+              "c16_17d_parameters_nonzero_16_17d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pressure_streamfunction_16_17d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd16_eq17d (pprime rho0 f0 psi : ℝ) : Prop :=\n  pprime = rho0 * f0 * psi",
+        "declarationCode": "theorem pressure_streamfunction_16_17d\n    (pprime rho0 f0 psi : ℝ) :\n    gfd16_eq17d pprime rho0 f0 psi ↔ pprime = rho0 * f0 * psi :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pprime",
+          "rho0",
+          "f0",
+          "psi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_streamfunction_16_17d",
+            "description": "Pressure from streamfunction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "16.17d"
     }
   ]
 }
