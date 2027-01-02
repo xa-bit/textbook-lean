@@ -130607,6 +130607,3174 @@
         "fidelityGaps": []
       },
       "equationNumber": "10.42"
+    },
+    {
+      "title": "Fourth-order smoothing amplification factor",
+      "summary": "Substituting a Fourier mode into the symmetric fourth-difference biharmonic stencil (10.42) and reducing its trigonometric symbol gives the scale-selective damping factor (10.43).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.43",
+        "10.42"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "harmonic_mode_ansatz_10_43",
+          "statement": "Grid values of a Fourier component satisfy c_{i+m} = c_i exp(i m k_x Δx).",
+          "explanation": "This converts the discrete stencil into its Fourier symbol, which determines the damping factor.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.43",
+          "equations": [
+            "10.42"
+          ]
+        },
+        {
+          "key": "symmetric_biharmonic_stencil_10_43",
+          "statement": "The fourth-difference stencil is S_i = -c_{i-2} + 4 c_{i-1} - 6 c_i + 4 c_{i+1} - c_{i+2}.",
+          "explanation": "The supplied raw form of (10.42) repeats the +2 endpoint; the symmetric stencil is the one indicated by its fourth-derivative underbrace and is required for (10.43).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.43",
+          "equations": [
+            "10.42"
+          ]
+        },
+        {
+          "key": "damping_factor_is_mode_ratio_10_43",
+          "statement": "varrho is the ratio of the filtered to unfiltered amplitude for the selected Fourier mode.",
+          "explanation": "This identifies varrho with the multiplicative factor obtained from the filter update.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.43",
+          "equations": [
+            "10.42"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting a Fourier mode into the symmetric fourth-difference biharmonic stencil (10.42) and reducing its trigonometric symbol gives the scale-selective damping factor (10.43).",
+        "steps": [
+          {
+            "previousExpression": "S_i = -c_{i-2} + 4 c_{i-1} - 6 c_i + 4 c_{i+1} - c_{i+2}",
+            "resultExpression": "S_i/c_i = -2 cos(2z) + 8 cos(z) - 6, where z = k_x Δx",
+            "operation": "Substitute c_{i+m}/c_i = exp(i m z) and combine conjugate exponentials.",
+            "explanation": "Gives the Fourier symbol of the fourth-difference stencil.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_mode_ansatz_10_43",
+              "symmetric_biharmonic_stencil_10_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-2 cos(2z) + 8 cos(z) - 6",
+            "resultExpression": "-4 (1 - cos z)^2",
+            "operation": "Use cos(2z) = 2 cos^2(z) - 1 and factor.",
+            "explanation": "Reduces the symbol to a perfect square in 1 - cos(z).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-4 (1 - cos z)^2",
+            "resultExpression": "-4 [4 sin^2(z/2) - sin^2(z)]",
+            "operation": "Use 1 - cos z = 2 sin^2(z/2) and sin^2(z) = (1 - cos z)(1 + cos z).",
+            "explanation": "Rewrites the symbol in the trigonometric form appearing in (10.43).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "filtered/unfiltered = 1 + (kappa/4) (S_i/c_i)",
+            "resultExpression": "varrho = 1 - kappa [4 sin^2(z/2) - sin^2(z)]",
+            "operation": "Substitute the reduced stencil symbol into the update factor from (10.42).",
+            "explanation": "The factor kappa/4 cancels the factor 4 in the stencil symbol.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "damping_factor_is_mode_ratio_10_43"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "1 - kappa [4 sin^2(z/2) - sin^2(z)], z = k_x Δx",
+            "resultExpression": "1 - kappa [4 sin^2(k_x Δx/2) - sin^2(2 k_x Δx/2)]",
+            "operation": "Restore z = k_x Δx and write sin^2(k_x Δx) as sin^2(2 k_x Δx/2).",
+            "explanation": "Matches the target expression exactly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.42"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied raw equation (10.42) contains -c_{i+2} twice and no explicit -c_{i-2}; if read literally rather than as the symmetric fourth-difference stencil, the target (10.43) does not follow.",
+          "Uses Real.sin explicitly."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fourth_order_amplification_10_43",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq43 (rho kappa kx dx : ℝ) : Prop :=\n  rho = 1 - kappa * (4 * (Real.sin (kx * dx / 2)) ^ 2 - (Real.sin (2 * kx * dx / 2)) ^ 2)",
+        "declarationCode": "theorem fourth_order_amplification_10_43 (rho kappa kx dx : ℝ) :\n    gfd10_eq43 rho kappa kx dx ↔\n      rho = 1 - kappa * (4 * (Real.sin (kx * dx / 2)) ^ 2 -\n        (Real.sin (2 * kx * dx / 2)) ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "kappa",
+          "kx",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fourth_order_amplification_10_43",
+            "description": "Fourth-order smoothing amplification factor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.43"
+    },
+    {
+      "title": "Temporal smoothing update",
+      "summary": "Replacing the spatial neighbor stencil in (10.40) by the adjacent time levels n-1 and n+1 at a fixed location, while retaining the centered second-difference form and coefficient varkappa, produces (10.44).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.44",
+        "10.40"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "temporal_filter_same_stencil_10_44",
+          "statement": "A centered three-level temporal correction with the same coefficient varkappa is used in place of the spatial three-point correction.",
+          "explanation": "This supplies the temporal stencil and coefficient; the source says to adopt the same filtering technique but does not separately derive the coefficient choice.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.44",
+          "equations": [
+            "10.40"
+          ]
+        },
+        {
+          "key": "hat_filtered_tilde_model_10_44",
+          "statement": "A hatted quantity is the filtered version and a tilded quantity is the model or unfiltered value entering the filter.",
+          "explanation": "This identifies the roles of c-hat and c-tilde when transferring the filtering template from (10.40).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.44",
+          "equations": [
+            "10.40"
+          ]
+        },
+        {
+          "key": "adjacent_time_levels_10_44",
+          "statement": "Temporal neighbors of level n are denoted n-1 and n+1 while the spatial location is held fixed.",
+          "explanation": "This is the temporal counterpart of the neighboring spatial indices i-1 and i+1 in (10.40); the displayed target suppresses the fixed spatial index.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.44",
+          "equations": [
+            "10.40"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Replacing the spatial neighbor stencil in (10.40) by the adjacent time levels n-1 and n+1 at a fixed location, while retaining the centered second-difference form and coefficient varkappa, produces (10.44).",
+        "steps": [
+          {
+            "previousExpression": "c_hat_i^n = c_tilde_i^n + varkappa(c_tilde_{i+1}^n - 2 c_tilde_i^n + c_tilde_{i-1}^n)",
+            "resultExpression": "c_hat_i^n = c_tilde_i^n + varkappa(c_tilde_{i+1}^n - 2 c_tilde_i^n + c_tilde_{i-1}^n)",
+            "operation": "Take the spatial filtering formula (10.40) as the template.",
+            "explanation": "The text explicitly identifies (10.40) as the filtering formula whose technique is reused in time.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "hat_filtered_tilde_model_10_44"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.40"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_hat_i^n = c_tilde_i^n + varkappa(c_tilde_{i+1}^n - 2 c_tilde_i^n + c_tilde_{i-1}^n)",
+            "resultExpression": "c_hat_i^n = c_tilde_i^n + varkappa(c_tilde_i^{n+1} - 2 c_tilde_i^n + c_tilde_i^{n-1})",
+            "operation": "Replace the spatial neighbor indices i-1 and i+1 by temporal levels n-1 and n+1 at fixed i, keeping the centered second-difference structure and coefficient varkappa.",
+            "explanation": "This applies the same filtering technique in the time direction instead of the space direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "temporal_filter_same_stencil_10_44",
+              "adjacent_time_levels_10_44"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.40"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_hat_i^n = c_tilde_i^n + varkappa(c_tilde_i^{n+1} - 2 c_tilde_i^n + c_tilde_i^{n-1})",
+            "resultExpression": "c_hat^n = c_tilde^n + varkappa(c_tilde^{n+1} - 2 c_tilde^n + c_tilde^{n-1})",
+            "operation": "Suppress the fixed spatial index i in the pointwise notation.",
+            "explanation": "The target displays the temporal filter without a spatial subscript.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "adjacent_time_levels_10_44"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.40"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (10.44) is presented as one possible temporal filter obtained by analogy with (10.40); the source does not derive the choice of varkappa or uniqueness of this temporal filter.",
+          "Time levels are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "time_smoothing_10_44",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq44 (cHat cCur cNext cPrev kappa : ℝ) : Prop :=\n  cHat = cCur + kappa * (cNext - 2 * cCur + cPrev)",
+        "declarationCode": "theorem time_smoothing_10_44 (cHat cCur cNext cPrev kappa : ℝ) :\n    gfd10_eq44 cHat cCur cNext cPrev kappa ↔\n      cHat = cCur + kappa * (cNext - 2 * cCur + cPrev) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cHat",
+          "cCur",
+          "cNext",
+          "cPrev",
+          "kappa"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "time_smoothing_10_44",
+            "description": "Temporal smoothing update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.44"
+    },
+    {
+      "title": "Leapfrog time step",
+      "summary": "Applying the leapfrog template from equations 2.43 and 2.53 to c, and replacing the already overwritten lagged stored value by the filtered value hat c^{n-1} while keeping the current value unfiltered, yields equation 10.45.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.45",
+        "2.43",
+        "2.53"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_time_discretization_10_45",
+          "statement": "The time derivative of c is discretized with the three-level leapfrog scheme, producing an update from level n-1 to n+1 over 2 Delta t using Q at level n.",
+          "explanation": "This supplies the overall form, coefficient 2 Delta t, and lagged-time dependence of the target.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.45",
+          "equations": [
+            "2.43",
+            "2.53"
+          ]
+        },
+        {
+          "key": "source_term_Q_10_45",
+          "statement": "Q(t,c) denotes the source term containing all spatial operators.",
+          "explanation": "It identifies the Q appearing in the leapfrog update and allows it to depend on the current state.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.45",
+          "equations": [
+            "2.43",
+            "2.53"
+          ]
+        },
+        {
+          "key": "filtered_prior_supersedes_unfiltered_10_45",
+          "statement": "At lagged time level n-1, the stored value has already been replaced by the filtered value hat c^{n-1}; hence the leapfrog update must use hat c^{n-1} instead of tilde c^{n-1}.",
+          "explanation": "This performs the replacement that distinguishes the target from the ordinary leapfrog formula.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.45",
+          "equations": [
+            "2.43",
+            "2.53"
+          ]
+        },
+        {
+          "key": "current_level_not_yet_filtered_10_45",
+          "statement": "The value at level n used in Q is tilde c^n because filtering at level n waits until tilde c^{n+1} has been computed.",
+          "explanation": "This explains why Q is evaluated with the unfiltered current value tilde c^n rather than a filtered value.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.45",
+          "equations": [
+            "2.43",
+            "2.53"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the leapfrog template from equations 2.43 and 2.53 to c, and replacing the already overwritten lagged stored value by the filtered value hat c^{n-1} while keeping the current value unfiltered, yields equation 10.45.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde u^{n+1} = \\tilde u^{n-1} + 2 \\Delta t Q^n",
+            "resultExpression": "\\tilde c^{n+1} = \\tilde c^{n-1} + 2 \\Delta t Q(t,\\tilde c^n)",
+            "operation": "Instantiate the leapfrog update for c and evaluate Q at the current unfiltered level n.",
+            "explanation": "Equation 2.53 is the leapfrog form of the evolution law in equation 2.43; the current state at level n is tilde c^n because filtering of that level occurs only after the new value is available.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_10_45",
+              "source_term_Q_10_45",
+              "current_level_not_yet_filtered_10_45"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.43",
+              "2.53"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c^{n+1} = \\tilde c^{n-1} + 2 \\Delta t Q(t,\\tilde c^n)",
+            "resultExpression": "\\tilde c^{n+1} = \\hat c^{n-1} + 2 \\Delta t Q(t,\\tilde c^n)",
+            "operation": "Substitute hat c^{n-1} for the lagged stored value tilde c^{n-1}.",
+            "explanation": "The previous filtered value has already superseded the unfiltered value in the storage array, so the leapfrog step uses hat c^{n-1}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "filtered_prior_supersedes_unfiltered_10_45"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.43",
+              "2.53"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Qval is the scalar value Q(t,c̃^n)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "leapfrog_time_step_10_45",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq45 (cNext cHatPrev dt Qval : ℝ) : Prop :=\n  cNext = cHatPrev + 2 * dt * Qval",
+        "declarationCode": "theorem leapfrog_time_step_10_45 (cNext cHatPrev dt Qval : ℝ) :\n    gfd10_eq45 cNext cHatPrev dt Qval ↔\n      cNext = cHatPrev + 2 * dt * Qval :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cNext",
+          "cHatPrev",
+          "dt",
+          "Qval"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_time_step_10_45",
+            "description": "Leapfrog time step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.45"
+    },
+    {
+      "title": "Semi-implicit smoothing update",
+      "summary": "Equation (10.46) follows from the standard three-time-level filter (10.44) by substituting the already-overwritten, filtered stored value $\\widehat{c}^{n-1}$ for $\\tilde{c}^{n-1}$ at the previous time level.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.46",
+        "10.44"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "immediate_in_place_storage_10_46",
+          "statement": "After computing $\\widehat{c}^{m}$, it is immediately stored in the array position that held $\\tilde{c}^{m}$, so the stored level $m$ is thereafter $\\widehat{c}^{m}$.",
+          "explanation": "This overwrite explains why the previous filtered value $\\widehat{c}^{n-1}$, rather than the original $\\tilde{c}^{n-1}$, appears in the filter at level n.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.46",
+          "equations": [
+            "10.44"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.46) follows from the standard three-time-level filter (10.44) by substituting the already-overwritten, filtered stored value $\\widehat{c}^{n-1}$ for $\\tilde{c}^{n-1}$ at the previous time level.",
+        "steps": [
+          {
+            "previousExpression": "\\widehat{c}^{n} = \\tilde{c}^{n} + \\varkappa\\left(\\tilde{c}^{n+1} - 2\\tilde{c}^{n} + \\tilde{c}^{n-1}\\right)",
+            "resultExpression": "\\tilde{c}^{n-1}\\big|_{\\mathrm{stored}} = \\widehat{c}^{n-1}",
+            "operation": "Apply immediate in-place replacement of each filtered value",
+            "explanation": "Once filtering is performed, the filtered value supersedes the original entry in the storage array.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "immediate_in_place_storage_10_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.44"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\widehat{c}^{n} = \\tilde{c}^{n} + \\varkappa\\left(\\tilde{c}^{n+1} - 2\\tilde{c}^{n} + \\tilde{c}^{n-1}\\right)",
+            "resultExpression": "\\widehat{c}^{n} = \\tilde{c}^{n} + \\varkappa\\left(\\tilde{c}^{n+1} - 2\\tilde{c}^{n} + \\widehat{c}^{n-1}\\right)",
+            "operation": "Substitute the stored previous-level value",
+            "explanation": "Replacing the stored $\\tilde{c}^{n-1}$ term by $\\widehat{c}^{n-1}$ gives exactly the target filter.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "immediate_in_place_storage_10_46"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.44"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Time levels are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "semi_implicit_smoothing_10_46",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq46 (cHat cCur cNext cHatPrev kappa : ℝ) : Prop :=\n  cHat = cCur + kappa * (cNext - 2 * cCur + cHatPrev)",
+        "declarationCode": "theorem semi_implicit_smoothing_10_46 (cHat cCur cNext cHatPrev kappa : ℝ) :\n    gfd10_eq46 cHat cCur cNext cHatPrev kappa ↔\n      cHat = cCur + kappa * (cNext - 2 * cCur + cHatPrev) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cHat",
+          "cCur",
+          "cNext",
+          "cHatPrev",
+          "kappa"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "semi_implicit_smoothing_10_46",
+            "description": "Semi-implicit smoothing update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.46"
+    },
+    {
+      "title": "Vorticity definition",
+      "summary": "Equation (10.47) is given directly as the definition of vorticity omega for the horizontal velocity field and is not derived from earlier numbered equations in the supplied local context.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.47"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "definition_of_scalar_vorticity_10_47",
+          "statement": "For the horizontal velocity field (u, v), the scalar vorticity omega is defined by omega = partial v / partial x - partial u / partial y.",
+          "explanation": "Equation (10.47) directly introduces the scalar quantity omega as the stated derivative combination; no earlier numbered equation is invoked in the local text.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.47",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.47) is given directly as the definition of vorticity omega for the horizontal velocity field and is not derived from earlier numbered equations in the supplied local context.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding sentence does not literally say 'defined as'; the definitional interpretation rests on equation (10.47)'s role introducing omega for the localized vortex.",
+          "vx,uy are scalar placeholders for ∂v/∂x,∂u/∂y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vorticity_definition_10_47",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq47 (vx uy omega : ℝ) : Prop :=\n  vx - uy = omega",
+        "declarationCode": "theorem vorticity_definition_10_47 (vx uy omega : ℝ) :\n    gfd10_eq47 vx uy omega ↔ vx - uy = omega :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vx",
+          "uy",
+          "omega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vorticity_definition_10_47",
+            "description": "Vorticity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.47"
+    },
+    {
+      "title": "Circular vortex geometry",
+      "summary": "Stokes' theorem applied to the vertical vorticity of equation 10.47 gives dGamma = omega ds for a differential patch; axisymmetry and tangential induced flow give dGamma = 2*pi*r*dv_theta, while planar Euclidean geometry gives r^2 = (x-x')^2 + (y-y')^2.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.48",
+        "10.47"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "planar_stokes_theorem_10_48",
+          "statement": "For planar flow, the circulation around a closed loop equals the integral of vertical vorticity over the enclosed area: Gamma = integral omega dA.",
+          "explanation": "Converts equation 10.47 into the differential circulation contribution of a vorticity patch.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.48",
+          "equations": [
+            "10.47"
+          ]
+        },
+        {
+          "key": "infinitesimal_patch_10_48",
+          "statement": "The vorticity is effectively constant over the differential patch ds, so the vorticity-area integral reduces to omega ds.",
+          "explanation": "Justifies replacing the area integral by omega multiplied by the differential area ds.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.48",
+          "equations": [
+            "10.47"
+          ]
+        },
+        {
+          "key": "axisymmetry_10_48",
+          "statement": "The field induced by the differential vortex patch is rotationally symmetric about the patch, so its tangential speed dv_theta depends only on radius r and is constant around a circle centered on the patch.",
+          "explanation": "Allows the circulation integral around the circle to be evaluated as circumference 2*pi*r times the tangential speed.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.48",
+          "equations": [
+            "10.47"
+          ]
+        },
+        {
+          "key": "tangential_velocity_10_48",
+          "statement": "The induced velocity is perpendicular to the radial line joining the vortex patch to the field point, hence tangent to the circle of radius r.",
+          "explanation": "Makes the velocity component along the circular path equal to the full induced speed dv_theta.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.48",
+          "equations": [
+            "10.47"
+          ]
+        },
+        {
+          "key": "planar_coordinates_10_48",
+          "statement": "The field point (x,y) and vortex location (x',y') lie in the same plane, and r is their Euclidean separation.",
+          "explanation": "Gives r^2 = (x-x')^2 + (y-y')^2 by the planar distance formula.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.48",
+          "equations": [
+            "10.47"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Stokes' theorem applied to the vertical vorticity of equation 10.47 gives dGamma = omega ds for a differential patch; axisymmetry and tangential induced flow give dGamma = 2*pi*r*dv_theta, while planar Euclidean geometry gives r^2 = (x-x')^2 + (y-y')^2.",
+        "steps": [
+          {
+            "previousExpression": "omega = dv/dx - du/dy over a differential area ds (equation 10.47)",
+            "resultExpression": "dGamma = integral over ds of omega dA = omega ds",
+            "operation": "Apply planar Stokes' theorem to the infinitesimal patch and treat omega as constant on ds.",
+            "explanation": "The circulation due to the differential vorticity patch equals its vorticity-area content.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "planar_stokes_theorem_10_48",
+              "infinitesimal_patch_10_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "closed circulation integral of velocity along a circle of radius r around the patch",
+            "resultExpression": "dGamma = 2*pi*r*dv_theta",
+            "operation": "Use axisymmetry and tangent flow to integrate the constant tangential speed dv_theta over the circumference 2*pi*r.",
+            "explanation": "Rotational symmetry makes the tangential induced velocity uniform around the circle and perpendicularity aligns it with the path.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "axisymmetry_10_48",
+              "tangential_velocity_10_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dGamma = 2*pi*r*dv_theta and dGamma = omega ds",
+            "resultExpression": "2*pi*r*dv_theta = dGamma = omega ds",
+            "operation": "Equate the two expressions for dGamma.",
+            "explanation": "This yields the circulation and velocity portion of equation 10.48.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "axisymmetry_10_48",
+              "tangential_velocity_10_48",
+              "planar_stokes_theorem_10_48",
+              "infinitesimal_patch_10_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "field point (x,y) and vortex location (x',y') in a plane",
+            "resultExpression": "r^2 = (x-x')^2 + (y-y')^2",
+            "operation": "Apply the two-dimensional Euclidean distance formula.",
+            "explanation": "This supplies the coordinate expression for r in equation 10.48.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "planar_coordinates_10_48"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.47"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "dvtheta,dGamma,ds are differential scalars; xp,yp are source coordinates."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "circular_vortex_geometry_10_48",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq48 (r dvtheta dGamma omega ds x xp y yp : ℝ) : Prop :=\n  2 * Real.pi * r * dvtheta = dGamma ∧ dGamma = omega * ds ∧\n    r ^ 2 = (x - xp) ^ 2 + (y - yp) ^ 2",
+        "declarationCode": "theorem circular_vortex_geometry_10_48\n    (r dvtheta dGamma omega ds x xp y yp : ℝ) :\n    gfd10_eq48 r dvtheta dGamma omega ds x xp y yp ↔\n      2 * Real.pi * r * dvtheta = dGamma ∧ dGamma = omega * ds ∧\n        r ^ 2 = (x - xp) ^ 2 + (y - yp) ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "r",
+          "dvtheta",
+          "dGamma",
+          "omega",
+          "ds",
+          "x",
+          "xp",
+          "y",
+          "yp"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "circular_vortex_geometry_10_48",
+            "description": "Circular vortex geometry"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.48"
+    },
+    {
+      "title": "Point-vortex velocity increment",
+      "summary": "Equation 10.48 gives dv_theta = omega ds/(2 pi r), and assigning this scalar tangential speed the in-plane unit direction k × (x - x')/r yields Equation 10.49.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.49",
+        "10.48"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "tangential_direction_perpendicular_to_radius_10_49",
+          "statement": "The induced differential velocity d v_theta is perpendicular to the line joining the vortex element to the evaluation point.",
+          "explanation": "This fixes the direction of the induced velocity to be tangential to the circle of radius r.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.49",
+          "equations": [
+            "10.48"
+          ]
+        },
+        {
+          "key": "planar_geometry_and_vertical_k_10_49",
+          "statement": "x and x' lie in the horizontal x-y plane and k is a unit normal to that plane, so |k × (x - x')| = r.",
+          "explanation": "This identifies (k × (x - x'))/r as a unit vector in the plane and perpendicular to the radius.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.49",
+          "equations": [
+            "10.48"
+          ]
+        },
+        {
+          "key": "positive_vorticity_orientation_10_49",
+          "statement": "Positive omega selects the counterclockwise tangent direction k × (x - x') divided by r rather than its negative.",
+          "explanation": "The circulation sign and k orientation choose the sign of the vector tangential velocity.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.49",
+          "equations": [
+            "10.48"
+          ]
+        },
+        {
+          "key": "nonzero_radius_10_49",
+          "statement": "The evaluation point is distinct from the differential vortex location, so r > 0.",
+          "explanation": "The formula divides by r and by a normalized radial vector.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.49",
+          "equations": [
+            "10.48"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 10.48 gives dv_theta = omega ds/(2 pi r), and assigning this scalar tangential speed the in-plane unit direction k × (x - x')/r yields Equation 10.49.",
+        "steps": [
+          {
+            "previousExpression": "2 \\pi r\\, d v_{\\theta} = d\\Gamma = \\omega\\, ds",
+            "resultExpression": "d v_{\\theta} = \\frac{\\omega\\, ds}{2 \\pi r}",
+            "operation": "Solve the circulation relation for the differential tangential speed.",
+            "explanation": "Equation 10.48 gives the velocity induced by the differential vorticity element at distance r.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_radius_10_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d v_{\\theta} = \\frac{\\omega\\, ds}{2 \\pi r}, \\quad \\mathbf{R} = \\mathbf{x} - \\mathbf{x}^{\\prime}, \\quad |\\mathbf{R}| = r",
+            "resultExpression": "d\\mathbf{u} = \\frac{\\omega\\, ds}{2 \\pi r}\\, \\frac{\\mathbf{k} \\times \\mathbf{R}}{r}",
+            "operation": "Assign the scalar speed the in-plane tangential unit direction k × R / r.",
+            "explanation": "Perpendicularity puts the velocity along a tangent to the circle around the vortex; the orientation convention gives the sign, and |k × R| = r makes the direction unit length.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "tangential_direction_perpendicular_to_radius_10_49",
+              "planar_geometry_and_vertical_k_10_49",
+              "positive_vorticity_orientation_10_49"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d\\mathbf{u} = \\frac{\\omega\\, ds}{2 \\pi r}\\, \\frac{\\mathbf{k} \\times (\\mathbf{x} - \\mathbf{x}^{\\prime})}{r}",
+            "resultExpression": "d\\mathbf{u} = \\frac{1}{2 \\pi}\\frac{\\omega}{r}\\frac{\\mathbf{k} \\times (\\mathbf{x} - \\mathbf{x}^{\\prime})}{r}\\, ds",
+            "operation": "Combine the scalar and vector factors and place ds at the end.",
+            "explanation": "This is the vector form displayed in Equation 10.49.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.48"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Component form of k×(x-x'); dx=x-xp, dy=y-yp are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "point_vortex_velocity_increment_10_49",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq49 (dux duy omega r ds dx dy : ℝ) : Prop :=\n  dux = 1 / (2 * Real.pi) * (omega / r) * (-(dy) / r) * ds ∧\n    duy = 1 / (2 * Real.pi) * (omega / r) * (dx / r) * ds",
+        "declarationCode": "theorem point_vortex_velocity_increment_10_49\n    (dux duy omega r ds dx dy : ℝ) :\n    gfd10_eq49 dux duy omega r ds dx dy ↔\n      dux = 1 / (2 * Real.pi) * (omega / r) * (-(dy) / r) * ds ∧\n        duy = 1 / (2 * Real.pi) * (omega / r) * (dx / r) * ds :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dux",
+          "duy",
+          "omega",
+          "r",
+          "ds",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "point_vortex_velocity_increment_10_49",
+            "description": "Point-vortex velocity increment"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.49"
+    },
+    {
+      "title": "Biot-Savart velocity from vorticity",
+      "summary": "Integrating the elementary vortex velocity 10.49 over the planar source coordinates, with ds = dx' dy' and omega evaluated at the source point, gives the continuum velocity integral 10.50.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.50",
+        "10.49"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "source_area_element_10_50",
+          "statement": "The element ds in 10.49 is the planar area element dx' dy' in source-point Cartesian coordinates.",
+          "explanation": "This converts the source-element integral containing ds into the double integral dx' dy' appearing in 10.50.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.50",
+          "equations": [
+            "10.49"
+          ]
+        },
+        {
+          "key": "linear_superposition_10_50",
+          "statement": "The differential velocity contributions from all vorticity elements are superposed by integration over the source region.",
+          "explanation": "The textbook explicitly directs the integration of the elementary vortex contributions over the collection of vortices.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.50",
+          "equations": [
+            "10.49"
+          ]
+        },
+        {
+          "key": "spatially_varying_vorticity_10_50",
+          "statement": "Vorticity is evaluated at the source point as omega(x',y').",
+          "explanation": "The target integrand contains omega(x',y') rather than a single constant vorticity.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.50",
+          "equations": [
+            "10.49"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating the elementary vortex velocity 10.49 over the planar source coordinates, with ds = dx' dy' and omega evaluated at the source point, gives the continuum velocity integral 10.50.",
+        "steps": [
+          {
+            "previousExpression": "d\\mathbf{u} = \\frac{1}{2\\pi}\\frac{\\omega}{r}\\frac{\\mathbf{k}\\times(\\mathbf{x}-\\mathbf{x}')}{r}\\,ds",
+            "resultExpression": "d\\mathbf{u} = \\frac{1}{2\\pi}\\omega(x',y')\\frac{\\mathbf{k}\\times(\\mathbf{x}-\\mathbf{x}')}{r^{2}}\\,ds",
+            "operation": "combine the two factors of r and identify the vorticity with its source-point value",
+            "explanation": "This writes 10.49 in the exact pointwise integrand form needed for superposition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "spatially_varying_vorticity_10_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{u}(x,y)=\\int d\\mathbf{u}",
+            "resultExpression": "\\mathbf{u}(x,y) = \\frac{1}{2\\pi}\\int\\int \\omega(x',y')\\frac{\\mathbf{k}\\times(\\mathbf{x}-\\mathbf{x}')}{r^{2}}\\,dx'\\,dy'",
+            "operation": "superpose by integrating over the source region and substitute ds = dx' dy'",
+            "explanation": "The textbook states that the elementary contributions are integrated over the space-dependent vorticity field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "linear_superposition_10_50",
+              "source_area_element_10_50"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.49"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt does not specify the integration domain for x', y' or a principal-value prescription at r = 0.",
+          "Ix,Iy aggregate the two double-integral components of ω k×(x-x')/r²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "biot_savart_vorticity_10_50",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq50 (u v Ix Iy : ℝ) : Prop :=\n  u = 1 / (2 * Real.pi) * Ix ∧ v = 1 / (2 * Real.pi) * Iy",
+        "declarationCode": "theorem biot_savart_vorticity_10_50 (u v Ix Iy : ℝ) :\n    gfd10_eq50 u v Ix Iy ↔\n      u = 1 / (2 * Real.pi) * Ix ∧ v = 1 / (2 * Real.pi) * Iy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "Ix",
+          "Iy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "biot_savart_vorticity_10_50",
+            "description": "Biot-Savart velocity from vorticity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.50"
+    },
+    {
+      "title": "Biot-Savart u-velocity",
+      "summary": "Taking the x-component of the Biot-Savart vector integral (10.50), eliminating the irrotational part under the infinite-domain condition, and pulling the constant vorticity of a single patch outside the integral gives 10.51a.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.51a",
+        "10.50"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_irrotational_part_10_51a",
+          "statement": "The irrotational part of the velocity field vanishes in the infinite domain with no boundary condition.",
+          "explanation": "This allows the vorticity integral in 10.50 to be used directly as the total horizontal velocity.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.51a",
+          "equations": [
+            "10.50"
+          ]
+        },
+        {
+          "key": "single_constant_vorticity_patch_10_51a",
+          "statement": "The nonzero vorticity is confined to one patch on which its value is the constant omega; outside the patch it contributes zero.",
+          "explanation": "This allows omega to be pulled outside the surface integral and restricts the integral to the patch.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.51a",
+          "equations": [
+            "10.50"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the x-component of the Biot-Savart vector integral (10.50), eliminating the irrotational part under the infinite-domain condition, and pulling the constant vorticity of a single patch outside the integral gives 10.51a.",
+        "steps": [
+          {
+            "previousExpression": "u_vec(x,y) = (1/(2*pi)) * ∬ omega(x',y') * [k × (x_vec - x'_vec)] / r^2 dx' dy', with r^2 = (x-x')^2 + (y-y')^2",
+            "resultExpression": "k × (x_vec - x'_vec) = -(y-y') e_x + (x-x') e_y",
+            "operation": "Resolve the cross product with the vertical unit vector k into Cartesian components.",
+            "explanation": "The vector difference has components (x-x', y-y'); crossing k with it rotates these components by ninety degrees and changes the sign of the first component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "k × (x_vec - x'_vec) = -(y-y') e_x + (x-x') e_y",
+            "resultExpression": "u_rot = (1/(2*pi)) * ∬ omega(x',y') * [-(y-y')/r^2] dx' dy'",
+            "operation": "Take the x-component of the vector integral.",
+            "explanation": "Only the x-component of k × (x_vec - x'_vec) enters the scalar equation for u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u_rot = (1/(2*pi)) * ∬ omega(x',y') * [-(y-y')/r^2] dx' dy'",
+            "resultExpression": "u = (1/(2*pi)) * ∬ omega(x',y') * [-(y-y')/r^2] dx' dy'",
+            "operation": "Set the irrotational contribution to zero and identify the rotational part with the full velocity.",
+            "explanation": "The infinite-domain, no-boundary-condition assumption removes the additive irrotational field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_irrotational_part_10_51a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = (1/(2*pi)) * ∬ omega(x',y') * [-(y-y')/r^2] dx' dy'",
+            "resultExpression": "u(x,y) = (omega/(2*pi)) * ∬_patch [-(y-y')/((x-x')^2 + (y-y')^2)] dx' dy'",
+            "operation": "Use omega(x',y') = omega on the single constant-vorticity patch and factor the constant outside the integral.",
+            "explanation": "The integral is then over the patch contour-delimited region, and omega is independent of the integration variables.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "single_constant_vorticity_patch_10_51a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Iu aggregates the double integral with the -(y-y')/r² kernel."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "biot_savart_u_10_51a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq51a (u omega Iu : ℝ) : Prop :=\n  u = omega / (2 * Real.pi) * Iu",
+        "declarationCode": "theorem biot_savart_u_10_51a (u omega Iu : ℝ) :\n    gfd10_eq51a u omega Iu ↔ u = omega / (2 * Real.pi) * Iu :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "omega",
+          "Iu"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "biot_savart_u_10_51a",
+            "description": "Biot-Savart u-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.51a"
+    },
+    {
+      "title": "Biot-Savart v-velocity",
+      "summary": "Taking the y-component of the Biot-Savart-type vector formula 10.50 gives v proportional to integral omega(x',y')(x-x')/r squared; specializing to constant omega on one patch and omitting the zero irrotational field yields equation 10.51b.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.51b",
+        "10.50"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "single_patch_constant_vorticity_10_51b",
+          "statement": "The vorticity is constant and equal to omega inside one patch, so omega can be moved outside the double integral.",
+          "explanation": "Converts the general integrand omega(x',y') in equation 10.50 into the constant factor omega in target 10.51b.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.51b",
+          "equations": [
+            "10.50"
+          ]
+        },
+        {
+          "key": "integration_over_patch_10_51b",
+          "statement": "The double integral is taken over the region of the constant-vorticity patch bounded by its contour C.",
+          "explanation": "Fixes the integration domain used in the target double integral.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.51b",
+          "equations": [
+            "10.50"
+          ]
+        },
+        {
+          "key": "zero_irrotational_field_10_51b",
+          "statement": "The additive irrotational velocity field vanishes in an infinite domain with no boundary condition.",
+          "explanation": "Justifies retaining only the vorticity-induced contribution and omitting an extra solenoidal velocity component.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.51b",
+          "equations": [
+            "10.50"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the y-component of the Biot-Savart-type vector formula 10.50 gives v proportional to integral omega(x',y')(x-x')/r squared; specializing to constant omega on one patch and omitting the zero irrotational field yields equation 10.51b.",
+        "steps": [
+          {
+            "previousExpression": "vector u(x,y) = 1/(2 pi) double integral omega(x',y') [k cross (x - x')] / r^2 dx' dy', with x - x' = (x - x')i + (y - y')j and r^2 = (x - x')^2 + (y - y')^2",
+            "resultExpression": "v(x,y) = 1/(2 pi) double integral omega(x',y') (x - x') / r^2 dx' dy'",
+            "operation": "Take the y-component of k cross (delta x i + delta y j) = -delta y i + delta x j, so the y-component is x - x'.",
+            "explanation": "The vertical unit vector cross horizontal separation selects the component parallel to x - x' for v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(x,y) = 1/(2 pi) double integral omega(x',y') (x - x') / r^2 dx' dy'",
+            "resultExpression": "v(x,y) = omega/(2 pi) double integral [(x - x') / ((x - x')^2 + (y - y')^2)] dx' dy' over the vorticity patch",
+            "operation": "Set omega(x',y') = omega on the single constant-vorticity patch, restrict the integral to that patch, and set the additive irrotational field to zero.",
+            "explanation": "Constant vorticity factors out of the integral, and the stated infinite-domain condition removes any homogeneous irrotational contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "single_patch_constant_vorticity_10_51b",
+              "integration_over_patch_10_51b",
+              "zero_irrotational_field_10_51b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.50"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Iv aggregates the double integral with the (x-x')/r² kernel."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "biot_savart_v_10_51b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq51b (v omega Iv : ℝ) : Prop :=\n  v = omega / (2 * Real.pi) * Iv",
+        "declarationCode": "theorem biot_savart_v_10_51b (v omega Iv : ℝ) :\n    gfd10_eq51b v omega Iv ↔ v = omega / (2 * Real.pi) * Iv :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "omega",
+          "Iv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "biot_savart_v_10_51b",
+            "description": "Biot-Savart v-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.51b"
+    },
+    {
+      "title": "Contour logarithmic potential",
+      "summary": "The target is the common logarithmic antiderivative of the two velocity-integrand kernels appearing in 10.51a and 10.51b, with the integration constant absorbed into a nonzero reference length L.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.52",
+        "10.51a",
+        "10.51b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "explicit_antiderivative_role_of_phi_10_52",
+          "statement": "The two velocity-integrand kernels are derivatives of one common scalar function phi in the primed source coordinates, up to the factor absorbed in changing the velocity prefactor from 1/(2 pi) to 1/(4 pi).",
+          "explanation": "The text explicitly motivates the introduction of phi by saying that the integrands are derivatives of it; this supplies the differential relations used to reconstruct phi.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.52",
+          "equations": [
+            "10.51a",
+            "10.51b"
+          ]
+        },
+        {
+          "key": "fixed_field_point_differentiation_10_52",
+          "statement": "Differentiation of phi with respect to x' and y' is performed while the observation point (x, y) is held fixed.",
+          "explanation": "The primed derivatives treat the source coordinates as variables and the field point as a parameter.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.52",
+          "equations": [
+            "10.51a",
+            "10.51b"
+          ]
+        },
+        {
+          "key": "nonzero_reference_length_normalization_10_52",
+          "statement": "L is a nonzero reference length; subtracting 2 ln L inside the logarithm merely fixes the arbitrary additive constant of the antiderivative.",
+          "explanation": "The antiderivative is determined only up to an additive constant, and division of r^2 by L^2 chooses the displayed normalization.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.52",
+          "equations": [
+            "10.51a",
+            "10.51b"
+          ]
+        },
+        {
+          "key": "local_log_antiderivative_domain_10_52",
+          "statement": "On a neighborhood where r^2 = (x - x')^2 + (y - y')^2 > 0, ln(r^2) is a smooth antiderivative seed; the singular source point is handled by the integral's integrable-singularity convention.",
+          "explanation": "This permits differentiating and integrating ln(r^2); the excerpt does not separately discuss the source point r = 0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.52",
+          "equations": [
+            "10.51a",
+            "10.51b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the common logarithmic antiderivative of the two velocity-integrand kernels appearing in 10.51a and 10.51b, with the integration constant absorbed into a nonzero reference length L.",
+        "steps": [
+          {
+            "previousExpression": "r^2 = (x - x')^2 + (y - y')^2,\\quad K_y = -\\frac{y - y'}{r^2}",
+            "resultExpression": "\\frac{\\partial \\phi}{\\partial y'} = -2\\frac{y - y'}{r^2},\\quad \\phi = \\ln r^2 + f(x')",
+            "operation": "Match K_y to one half of the y'-derivative of phi and integrate with respect to y'.",
+            "explanation": "Since \\partial(\\ln r^2)/\\partial y' = -2(y - y')/r^2, this reproduces the u integrand.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_antiderivative_role_of_phi_10_52",
+              "fixed_field_point_differentiation_10_52",
+              "local_log_antiderivative_domain_10_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.51b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "K_x = \\frac{x - x'}{r^2}",
+            "resultExpression": "\\frac{\\partial \\phi}{\\partial x'} = -2\\frac{x - x'}{r^2},\\quad \\phi = \\ln r^2 + g(y')",
+            "operation": "Match K_x to minus one half of the x'-derivative of phi and integrate with respect to x'.",
+            "explanation": "Since \\partial(\\ln r^2)/\\partial x' = -2(x - x')/r^2, this reproduces the v integrand with the required minus sign.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "explicit_antiderivative_role_of_phi_10_52",
+              "fixed_field_point_differentiation_10_52",
+              "local_log_antiderivative_domain_10_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.51b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\phi = \\ln r^2 + f(x') = \\ln r^2 + g(y')",
+            "resultExpression": "\\phi = \\ln r^2 + C",
+            "operation": "Require compatibility of the two primed partial derivatives.",
+            "explanation": "The functions f(x') and g(y') must reduce to one additive constant C.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_log_antiderivative_domain_10_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.51b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\phi = \\ln r^2 + C",
+            "resultExpression": "\\phi = \\ln\\left(\\frac{(x - x')^2 + (y - y')^2}{L^2}\\right)",
+            "operation": "Choose the additive normalization C = -2 ln L.",
+            "explanation": "This produces the displayed logarithmic kernel and absorbs the arbitrary integration constant into the reference length L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_reference_length_normalization_10_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.51b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt does not assign a physical definition to L; it is needed only as a nonzero normalization length inside the logarithm.",
+          "The treatment of the r = 0 source-point singularity is not specified in the excerpt; the antiderivative is local where r^2 > 0, while the subsequent surface integral implicitly handles the integrable singularity.",
+          "Uses Real.log explicitly."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "contour_log_potential_10_52",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq52 (phi x y xp yp L : ℝ) : Prop :=\n  phi = Real.log (((x - xp) ^ 2 + (y - yp) ^ 2) / L ^ 2)",
+        "declarationCode": "theorem contour_log_potential_10_52 (phi x y xp yp L : ℝ) :\n    gfd10_eq52 phi x y xp yp L ↔\n      phi = Real.log (((x - xp) ^ 2 + (y - yp) ^ 2) / L ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "phi",
+          "x",
+          "y",
+          "xp",
+          "yp",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_log_potential_10_52",
+            "description": "Contour logarithmic potential"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.52"
+    },
+    {
+      "title": "Contour u-velocity representation",
+      "summary": "Differentiating phi from 10.52 turns the kernel in 10.51a into (1/2) d phi/d y', producing the first double-integral form of 10.53a, and Green's theorem converts that double integral into -oint_C phi dx'.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.53a",
+        "10.51a",
+        "10.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "greens_theorem_10_53a",
+          "statement": "Green's theorem applies to the patch integral and puts the area integral of d phi/d y' into a contour integral over C with the corresponding sign.",
+          "explanation": "The conversion from the double integral in 10.53a to the contour integral is exactly the application stated in the text.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.53a",
+          "equations": [
+            "10.51a",
+            "10.52"
+          ]
+        },
+        {
+          "key": "uniform_patch_vorticity_10_53a",
+          "statement": "The integration domain is a patch of uniform vorticity omega, so omega is constant and may be taken outside the double integral.",
+          "explanation": "Both 10.51a and the target carry omega as a constant factor outside the patch integral.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.53a",
+          "equations": [
+            "10.51a",
+            "10.52"
+          ]
+        },
+        {
+          "key": "positive_contour_orientation_10_53a",
+          "statement": "The contour C is positively oriented relative to the patch domain, so Green's theorem gives the minus sign in -oint_C phi dx'.",
+          "explanation": "Fixing P=-phi and Q=0 in Green's theorem yields iint d phi/d y' dx'dy' = -oint_C phi dx' only for the standard positive boundary orientation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.53a",
+          "equations": [
+            "10.51a",
+            "10.52"
+          ]
+        },
+        {
+          "key": "punctured_domain_with_vanishing_inner_boundary_10_53a",
+          "statement": "The point (x,y) is excluded by a small disk when necessary, and the logarithmic singularity gives zero limiting contribution to the contour integral as the disk radius tends to zero.",
+          "explanation": "The function phi in 10.52 has a logarithmic singularity at (x',y')=(x,y); Green's theorem is applied on the punctured domain, whose inner boundary contributes zero in the limit.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.53a",
+          "equations": [
+            "10.51a",
+            "10.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating phi from 10.52 turns the kernel in 10.51a into (1/2) d phi/d y', producing the first double-integral form of 10.53a, and Green's theorem converts that double integral into -oint_C phi dx'.",
+        "steps": [
+          {
+            "previousExpression": "\\phi = \\ln\\left(\\frac{(x-x')^2+(y-y')^2}{L^2}\\right)",
+            "resultExpression": "\\frac{\\partial \\phi}{\\partial y'} = \\frac{-2(y-y')}{(x-x')^2+(y-y')^2}",
+            "operation": "differentiate phi with respect to y'",
+            "explanation": "The chain rule differentiates (y-y')^2 with respect to y', giving -2(y-y').",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(x,y)=\\frac{\\omega}{2\\pi}\\iint -\\frac{y-y'}{(x-x')^2+(y-y')^2}\\,dx'dy'",
+            "resultExpression": "u(x,y)=\\frac{\\omega}{4\\pi}\\iint \\frac{\\partial \\phi}{\\partial y'}\\,dx'dy'",
+            "operation": "replace -(y-y')/r^2 by (1/2) d phi/d y' in the integrand of 10.51a",
+            "explanation": "The factor 1/2 changes omega/(2pi) to omega/(4pi).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_patch_vorticity_10_53a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\iint_D \\frac{\\partial \\phi}{\\partial y'}\\,dx'dy'",
+            "resultExpression": "-\\oint_{\\mathcal{C}} \\phi\\,dx'",
+            "operation": "apply Green's theorem with P=-phi and Q=0",
+            "explanation": "Green's theorem gives iint (dQ/dx' - dP/dy') dx'dy' = oint(P dx' + Q dy'), hence iint d phi/d y' = -oint phi dx'.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "greens_theorem_10_53a",
+              "positive_contour_orientation_10_53a",
+              "punctured_domain_with_vanishing_inner_boundary_10_53a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(x,y)=\\frac{\\omega}{4\\pi}\\iint \\frac{\\partial \\phi}{\\partial y'}\\,dx'dy'",
+            "resultExpression": "u(x,y)=-\\frac{\\omega}{4\\pi}\\oint_{\\mathcal{C}} \\phi\\,dx'",
+            "operation": "substitute the Green's-theorem contour integral",
+            "explanation": "This combines the rewritten kernel with the Green's-theorem boundary form, yielding both equalities in 10.53a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "greens_theorem_10_53a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51a",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text explicitly invokes Green's theorem but does not spell out the positive orientation of C or the limiting treatment of the logarithmic singularity at (x',y')=(x,y); these are recorded as implicit mathematical assumptions.",
+          "Iarea and Icontour aggregate the double and contour integrals."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "contour_u_10_53a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq53a (u omega Iarea Icontour : ℝ) : Prop :=\n  u = omega / (4 * Real.pi) * Iarea ∧ u = -(omega / (4 * Real.pi)) * Icontour",
+        "declarationCode": "theorem contour_u_10_53a (u omega Iarea Icontour : ℝ) :\n    gfd10_eq53a u omega Iarea Icontour ↔\n      u = omega / (4 * Real.pi) * Iarea ∧ u = -(omega / (4 * Real.pi)) * Icontour :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "omega",
+          "Iarea",
+          "Icontour"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_u_10_53a",
+            "description": "Contour u-velocity representation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.53a"
+    },
+    {
+      "title": "Contour v-velocity representation",
+      "summary": "Differentiating the logarithmic φ in (10.52) rewrites the kernel in (10.51b), and applying planar Green's theorem with P=0 and Q=φ yields (10.53b).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.53b",
+        "10.51b",
+        "10.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "green_theorem_plane_10_53b",
+          "statement": "For a positively oriented boundary C of a planar region R, \\iint_R (\\partial Q/\\partial x' - \\partial P/\\partial y')\\,dx'\\,dy' = \\oint_C (P\\,dx' + Q\\,dy').",
+          "explanation": "With P=0 and Q=φ, Green's theorem turns the area integral of ∂φ/∂x' into the boundary integral of φ dy'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.53b",
+          "equations": [
+            "10.51b",
+            "10.52"
+          ]
+        },
+        {
+          "key": "regularity_and_singularity_handling_10_53b",
+          "statement": "C is sufficiently regular for Green's theorem and φ is differentiable on the integration region; if the evaluation point lies inside, the logarithmic singularity is excluded by a shrinking circle whose boundary contribution tends to zero.",
+          "explanation": "Green's theorem and differentiation of φ require these regularity and limiting conditions, which the source does not spell out.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.53b",
+          "equations": [
+            "10.51b",
+            "10.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the logarithmic φ in (10.52) rewrites the kernel in (10.51b), and applying planar Green's theorem with P=0 and Q=φ yields (10.53b).",
+        "steps": [
+          {
+            "previousExpression": "v (x, y) = \\frac {\\omega}{2 \\pi} \\int \\int \\frac {(x - x ^ {\\prime})}{(x - x ^ {\\prime}) ^ {2} + (y - y ^ {\\prime}) ^ {2}} d x ^ {\\prime} d y ^ {\\prime}, \\quad \\phi = \\ln \\left[ \\frac {(x - x ^ {\\prime}) ^ {2} + (y - y ^ {\\prime}) ^ {2}}{L ^ {2}} \\right]",
+            "resultExpression": "- \\frac {\\partial \\phi}{\\partial x ^ {\\prime}} = \\frac {2 (x - x ^ {\\prime})}{(x - x ^ {\\prime}) ^ {2} + (y - y ^ {\\prime}) ^ {2}}",
+            "operation": "Differentiate φ with respect to x' holding x and y fixed, then negate.",
+            "explanation": "The inner derivative gives -2(x-x')/r^2 and the L^2 constant disappears.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v (x, y) = \\frac {\\omega}{2 \\pi} \\int \\int \\frac {(x - x ^ {\\prime})}{(x - x ^ {\\prime}) ^ {2} + (y - y ^ {\\prime}) ^ {2}} d x ^ {\\prime} d y ^ {\\prime}",
+            "resultExpression": "v (x, y) = \\frac {\\omega}{4 \\pi} \\int \\int - \\frac {\\partial \\phi}{\\partial x ^ {\\prime}} d x ^ {\\prime} d y ^ {\\prime}",
+            "operation": "Use (x-x')/r^2 = -1/2 ∂φ/∂x' and substitute into the integrand.",
+            "explanation": "The factor 1/2 converts ω/(2π) to ω/(4π), giving the first equality in (10.53b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\int \\int - \\frac {\\partial \\phi}{\\partial x ^ {\\prime}} d x ^ {\\prime} d y ^ {\\prime}",
+            "resultExpression": "- \\oint_ {\\mathcal {C}} \\phi d y ^ {\\prime}",
+            "operation": "Apply planar Green's theorem with P = 0 and Q = φ.",
+            "explanation": "Green's theorem gives \\iint ∂φ/∂x' dx'dy' = \\oint_C φ dy'; multiplying both sides by -1 gives the displayed result.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "green_theorem_plane_10_53b",
+              "regularity_and_singularity_handling_10_53b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v (x, y) = \\frac {\\omega}{4 \\pi} \\int \\int - \\frac {\\partial \\phi}{\\partial x ^ {\\prime}} d x ^ {\\prime} d y ^ {\\prime}",
+            "resultExpression": "v (x, y) = - \\frac {\\omega}{4 \\pi} \\oint_ {\\mathcal {C}} \\phi d y ^ {\\prime}",
+            "operation": "Replace the double integral by the contour integral and carry the prefactor and minus sign.",
+            "explanation": "This is exactly the second equality in (10.53b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.51b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Iarea and Icontour aggregate the double and contour integrals."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "contour_v_10_53b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq53b (v omega Iarea Icontour : ℝ) : Prop :=\n  v = omega / (4 * Real.pi) * Iarea ∧ v = -(omega / (4 * Real.pi)) * Icontour",
+        "declarationCode": "theorem contour_v_10_53b (v omega Iarea Icontour : ℝ) :\n    gfd10_eq53b v omega Iarea Icontour ↔\n      v = omega / (4 * Real.pi) * Iarea ∧ v = -(omega / (4 * Real.pi)) * Icontour :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "omega",
+          "Iarea",
+          "Icontour"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_v_10_53b",
+            "description": "Contour v-velocity representation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.53b"
+    },
+    {
+      "title": "Contour velocity integral",
+      "summary": "Combining the closed-contour formulas (10.53a,b) into the planar vector velocity and substituting the kernel φ from (10.52) directly yields (10.54).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.54",
+        "10.53a",
+        "10.53b",
+        "10.52"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_vorticity_patch_10_54",
+          "statement": "The area enclosed by C is a patch of uniform vorticity ω, so ω can be taken outside the integrals.",
+          "explanation": "This is the configuration under which the component formulas (10.53a,b) apply.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.54",
+          "equations": [
+            "10.53a",
+            "10.53b",
+            "10.52"
+          ]
+        },
+        {
+          "key": "planar_velocity_and_line_element_10_54",
+          "statement": "The planar velocity vector is bold u = (u, v), and d bold x' = (dx', dy') along C.",
+          "explanation": "This allows the two scalar boundary-integral components to be assembled into one vector contour integral.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.54",
+          "equations": [
+            "10.53a",
+            "10.53b",
+            "10.52"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining the closed-contour formulas (10.53a,b) into the planar vector velocity and substituting the kernel φ from (10.52) directly yields (10.54).",
+        "steps": [
+          {
+            "previousExpression": "(10.53a) and (10.53b)",
+            "resultExpression": "u = -ω/(4π) ∮_C φ dx',   v = -ω/(4π) ∮_C φ dy'",
+            "operation": "Read off the closed-contour forms already obtained using Green’s theorem.",
+            "explanation": "These are the right-hand sides of (10.53a) and (10.53b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_vorticity_patch_10_54"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53a",
+              "10.53b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = -ω/(4π) ∮_C φ dx',   v = -ω/(4π) ∮_C φ dy'",
+            "resultExpression": "bold u = u e_x + v e_y = -ω/(4π) ∮_C φ (e_x dx' + e_y dy') = -ω/(4π) ∮_C φ d bold x'",
+            "operation": "Assemble the two components into a vector and combine the line-element components.",
+            "explanation": "The common scalar factor and the same contour allow the component integrals to be written as one vector contour integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "planar_velocity_and_line_element_10_54"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53a",
+              "10.53b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "φ = ln[((x - x')² + (y - y')²)/L²]",
+            "resultExpression": "bold u(x,y) = -ω/(4π) ∮_C ln[((x - x')² + (y - y')²)/L²] d bold x'",
+            "operation": "Substitute the definition of φ from (10.52) into the vector contour integral.",
+            "explanation": "This produces exactly the logarithmic kernel in (10.54).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53a",
+              "10.53b",
+              "10.52"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Cx,Cy are the two contour-integral components."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "contour_velocity_10_54",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq54 (ux uy omega Cx Cy : ℝ) : Prop :=\n  ux = -(omega / (4 * Real.pi)) * Cx ∧ uy = -(omega / (4 * Real.pi)) * Cy",
+        "declarationCode": "theorem contour_velocity_10_54 (ux uy omega Cx Cy : ℝ) :\n    gfd10_eq54 ux uy omega Cx Cy ↔\n      ux = -(omega / (4 * Real.pi)) * Cx ∧ uy = -(omega / (4 * Real.pi)) * Cy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "uy",
+          "omega",
+          "Cx",
+          "Cy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_velocity_10_54",
+            "description": "Contour velocity integral"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.54"
+    },
+    {
+      "title": "Vortex-patch velocity sum",
+      "summary": "Summing the single-patch contour contribution from equation (10.54), reversing the inner-boundary orientation of enclosing patches, and combining shared contours by the inside-minus-outside vorticity jump yields equation (10.55).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.55",
+        "10.54"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "superposition_of_patch_contributions_10_55",
+          "statement": "The velocity field of several patches is the sum of the single-patch velocity contributions.",
+          "explanation": "Allows the contour expression of equation (10.54) to be summed over all patches.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.55",
+          "equations": [
+            "10.54"
+          ]
+        },
+        {
+          "key": "patch_left_contour_orientation_10_55",
+          "statement": "Each patch boundary is traversed with the patch on the left, so an inner boundary belonging to an enclosing patch is traversed in the opposite sense.",
+          "explanation": "Explains why the two contributions on a shared inner contour have opposite orientations.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.55",
+          "equations": [
+            "10.54"
+          ]
+        },
+        {
+          "key": "single_integration_with_vorticity_jump_10_55",
+          "statement": "On a shared contour the oppositely directed integrals are combined and the coefficient is the vorticity jump across that contour rather than the vorticity of one region alone.",
+          "explanation": "Replaces the separate nested-patch contributions on a common contour by one coefficient times one orientation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.55",
+          "equations": [
+            "10.54"
+          ]
+        },
+        {
+          "key": "delta_omega_inside_minus_outside_10_55",
+          "statement": "The jump is $\\delta\\omega_k = \\omega_{\\mathrm{inside}} - \\omega_{\\mathrm{outside}}$ across contour $\\mathcal{C}_k$, and the sum runs over all $K$ contours.",
+          "explanation": "Fixes the sign of each coefficient and the range of the sum in the final equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.55",
+          "equations": [
+            "10.54"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Summing the single-patch contour contribution from equation (10.54), reversing the inner-boundary orientation of enclosing patches, and combining shared contours by the inside-minus-outside vorticity jump yields equation (10.55).",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{u}(x,y) = -\\frac{\\omega}{4\\pi}\\oint_{\\mathcal{C}} \\ln\\left[\\frac{(x-x')^{2}+(y-y')^{2}}{L^{2}}\\right] d\\mathbf{x}'",
+            "resultExpression": "\\mathbf{u}_k^{\\mathrm{patch}}(x,y) = -\\frac{\\omega_k}{4\\pi}\\oint_{\\mathcal{C}_k^{\\mathrm{patch\\,left}}} \\ln\\left[\\frac{(x-x')^{2}+(y-y')^{2}}{L^{2}}\\right] d\\mathbf{x}'",
+            "operation": "specialize the single-patch contour integral to patch k",
+            "explanation": "Equation (10.54) supplies the velocity contribution of one patch.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_k \\mathbf{u}_k^{\\mathrm{patch}}(x,y)",
+            "resultExpression": "-\\frac{1}{4\\pi}\\sum_k \\omega_k \\oint_{\\mathcal{C}_k^{\\mathrm{oriented}}} \\ln\\left[\\frac{(x-x')^{2}+(y-y')^{2}}{L^{2}}\\right] d\\mathbf{x}'",
+            "operation": "superpose the contributions of all patches",
+            "explanation": "Multiple patches contribute additively to the velocity field.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "superposition_of_patch_contributions_10_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{4\\pi}\\sum_k \\omega_k \\oint_{\\mathcal{C}_k^{\\mathrm{oriented}}} \\ln\\left[\\frac{(x-x')^{2}+(y-y')^{2}}{L^{2}}\\right] d\\mathbf{x}'",
+            "resultExpression": "-\\frac{1}{4\\pi}\\sum_k \\delta\\omega_k \\oint_{\\mathcal{C}_k} \\ln\\left[\\frac{(x-x')^{2}+(y-y')^{2}}{L^{2}}\\right] d\\mathbf{x}'",
+            "operation": "reverse oppositely oriented inner-contour integrals and combine each shared contour using inside minus outside vorticity",
+            "explanation": "On a shared contour the enclosing patch contributes with opposite orientation; adding the inner patch contribution gives coefficient omega_inside minus omega_outside = delta omega_k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "patch_left_contour_orientation_10_55",
+              "single_integration_with_vorticity_jump_10_55",
+              "delta_omega_inside_minus_outside_10_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.54"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "sx,sy aggregate the ∑ δω_k ∮ components."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vortex_patch_velocity_10_55",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq55 (ux uy sx sy : ℝ) : Prop :=\n  ux = -(1 / (4 * Real.pi)) * sx ∧ uy = -(1 / (4 * Real.pi)) * sy",
+        "declarationCode": "theorem vortex_patch_velocity_10_55 (ux uy sx sy : ℝ) :\n    gfd10_eq55 ux uy sx sy ↔\n      ux = -(1 / (4 * Real.pi)) * sx ∧ uy = -(1 / (4 * Real.pi)) * sy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "uy",
+          "sx",
+          "sy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vortex_patch_velocity_10_55",
+            "description": "Vortex-patch velocity sum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.55"
+    },
+    {
+      "title": "Discrete contour integral I_m",
+      "summary": "Equation 10.52 supplies the logarithmic kernel and Equation 10.55 supplies the x-component contour integral; midpoint evaluation of that kernel on each segment, with the stated segment midpoints and x-increments, produces the finite sum defining I_m.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.52",
+        "10.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "midpoint_rule_on_contour_segments_eq070",
+          "statement": "Each contour integral is approximated by evaluating its integrand at the midpoint of every contour segment and multiplying by the segment increment.",
+          "explanation": "This converts the continuous contour integral into the finite sum displayed in the target equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.52",
+            "10.55"
+          ]
+        },
+        {
+          "key": "segment_midpoint_coordinates_eq070",
+          "statement": "For segment j of contour m, the midpoint is bar{x}_j^m = (x_j^m + x_{j+1}^m)/2 and bar{y}_j^m = (y_j^m + y_{j+1}^m)/2.",
+          "explanation": "These are the integration-point coordinates substituted into the logarithmic kernel.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.52",
+            "10.55"
+          ]
+        },
+        {
+          "key": "x_segment_increment_eq070",
+          "statement": "The x-component of the j-th contour increment is Delta x_j^m = x_{j+1}^m - x_j^m.",
+          "explanation": "This supplies the factor multiplying each midpoint kernel value in I_m.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.52",
+            "10.55"
+          ]
+        },
+        {
+          "key": "closed_segmented_contour_eq070",
+          "statement": "The contour C_m is closed and represented by N ordered segments, with endpoint N+1 identified with endpoint 1.",
+          "explanation": "Closure makes the finite sum a discretization of a closed contour integral; the closure identification is not stated explicitly in the supplied passage.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.52",
+            "10.55"
+          ]
+        },
+        {
+          "key": "nonzero_reference_length_eq070",
+          "statement": "The reference length L is nonzero so that division by L^2 is defined.",
+          "explanation": "The logarithmic kernel contains the denominator L^2.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.52",
+            "10.55"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 10.52 supplies the logarithmic kernel and Equation 10.55 supplies the x-component contour integral; midpoint evaluation of that kernel on each segment, with the stated segment midpoints and x-increments, produces the finite sum defining I_m.",
+        "steps": [
+          {
+            "previousExpression": "u(x,y) = -(1/(4*pi)) * sum_k delta omega_k * oint_{C_k} phi d x'",
+            "resultExpression": "oint_{C_m} phi(x_i^k,y_i^k;x',y') d x'",
+            "operation": "Evaluate the superposition of Equation 10.55 at (x_i^k,y_i^k) and isolate the unweighted contour-m factor to be discretized.",
+            "explanation": "I_m is the discretized contour-m x-integral without the delta-omega and (4*pi) coefficients.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.52",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "phi(x,y;x',y') = ln(((x-x')^2 + (y-y')^2)/L^2)",
+            "resultExpression": "phi_j(i,k,m) = ln(((x_i^k - bar{x}_j^m)^2 + (y_i^k - bar{y}_j^m)^2)/L^2)",
+            "operation": "Substitute (x,y) = (x_i^k,y_i^k) and the segment midpoint (x',y') = (bar{x}_j^m,bar{y}_j^m) into the kernel from Equation 10.52.",
+            "explanation": "This gives the integrand value used at the j-th segment midpoint.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "segment_midpoint_coordinates_eq070"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.52",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "oint_{C_m} phi(x_i^k,y_i^k;x',y') d x'",
+            "resultExpression": "sum_{j=1}^N phi_j(i,k,m) * (x_{j+1}^m - x_j^m)",
+            "operation": "Apply midpoint quadrature to every segment and replace d x' by the segment increment Delta x_j^m = x_{j+1}^m - x_j^m.",
+            "explanation": "The contour integral becomes a finite sum of midpoint kernel values weighted by x-increments.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_rule_on_contour_segments_eq070",
+              "segment_midpoint_coordinates_eq070",
+              "x_segment_increment_eq070",
+              "closed_segmented_contour_eq070"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.52",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "sum_{j=1}^N ln(((x_i^k - bar{x}_j^m)^2 + (y_i^k - bar{y}_j^m)^2)/L^2) * (x_{j+1}^m - x_j^m)",
+            "resultExpression": "I_m(x_i^k,y_i^k) = sum_{j=1}^N ln(((x_i^k - bar{x}_j^m)^2 + (y_i^k - bar{y}_j^m)^2)/L^2) * (x_{j+1}^m - x_j^m)",
+            "operation": "Label the resulting discretized x-contour sum as I_m(x_i^k,y_i^k).",
+            "explanation": "This is exactly the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.52",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied passage does not explicitly state the contour-closure identification x_{N+1}^m = x_1^m or provide the quadrature error term; I_m is treated as the midpoint-rule discrete definition rather than the exact continuous integral.",
+          "Finset.sum over range N; xbar,ybar,x are ℕ-indexed functions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "contour_integral_im_070",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq070 (N : ℕ) (Im xi yi L : ℝ)\n    (xbar ybar x : ℕ → ℝ) : Prop :=\n  Im = Finset.sum (Finset.range N) (fun j : ℕ =>\n    Real.log (((xi - xbar j) ^ 2 + (yi - ybar j) ^ 2) / L ^ 2) * (x (j + 1) - x j))",
+        "declarationCode": "theorem contour_integral_im_070 (N : ℕ) (Im xi yi L : ℝ)\n    (xbar ybar x : ℕ → ℝ) :\n    gfd10_eq070 N Im xi yi L xbar ybar x ↔\n      Im = Finset.sum (Finset.range N) (fun j : ℕ =>\n        Real.log (((xi - xbar j) ^ 2 + (yi - ybar j) ^ 2) / L ^ 2) *\n          (x (j + 1) - x j)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "Im",
+          "xi",
+          "yi",
+          "L",
+          "xbar",
+          "ybar",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_integral_im_070",
+            "description": "Discrete contour integral I_m"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch10-eq070"
+    },
+    {
+      "title": "Discrete contour integral J_m",
+      "summary": "Taking the y-component of the logarithmic contour-integral representation and applying the stated midpoint discretization to each segment of contour m yields the displayed J_m.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.53b",
+        "10.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "midpoint_evaluation_eq071",
+          "statement": "On segment j of contour m, the logarithmic integrand is evaluated at the segment midpoint (bar_x_j^m, bar_y_j^m) = ((x_{j+1}^m+x_j^m)/2, (y_{j+1}^m+y_j^m)/2).",
+          "explanation": "This sets the source coordinates in the logarithm to the midpoint rather than to either contour endpoint.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        },
+        {
+          "key": "piecewise_contour_segments_eq071",
+          "statement": "Contour C_m is represented by ordered vertices (x_j^m,y_j^m), j=1,...,N, and its y-increment on segment j is Delta y_j^m = y_{j+1}^m - y_j^m.",
+          "explanation": "This converts the continuous contour integral into a finite sum over N contour segments and replaces dy' on each segment by its y-increment.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        },
+        {
+          "key": "field_point_evaluation_eq071",
+          "statement": "The contribution of contour m is evaluated at the fixed field point (x_i^k,y_i^k), which remains the observation point while the integration variable traverses contour m.",
+          "explanation": "This explains the indexed coordinates (x_i^k,y_i^k) appearing in the kernel of J_m.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the y-component of the logarithmic contour-integral representation and applying the stated midpoint discretization to each segment of contour m yields the displayed J_m.",
+        "steps": [
+          {
+            "previousExpression": "(10.53b): v = -(omega/(4*pi)) oint_C phi dy'; (10.55): u(x,y) = -(1/(4*pi)) sum_k delta_omega_k oint_{C_k} ln[((x-x')^2+(y-y')^2)/L^2] d x'.",
+            "resultExpression": "J_m(x_i^k,y_i^k) = oint_{C_m} ln[((x_i^k-x')^2+(y_i^k-y')^2)/L^2] dy'.",
+            "operation": "Restrict to contour m, take the y-component of the vector contour integral, and introduce the contour integral itself without the outside velocity prefactor as J_m.",
+            "explanation": "This isolates the quantity whose discretization is displayed as J_m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "field_point_evaluation_eq071"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53b",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "J_m(x_i^k,y_i^k) = oint_{C_m} ln[((x_i^k-x')^2+(y_i^k-y')^2)/L^2] dy'.",
+            "resultExpression": "J_m(x_i^k,y_i^k) = sum_{j=1}^N ln[((x_i^k-bar_x_j^m)^2+(y_i^k-bar_y_j^m)^2)/L^2] (y_{j+1}^m-y_j^m).",
+            "operation": "Replace C_m by its N segments, evaluate the logarithm at each segment midpoint, and approximate dy' on segment j by y_{j+1}^m-y_j^m.",
+            "explanation": "This is the midpoint discretization of the y-direction contour integral and gives the target formula directly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_evaluation_eq071",
+              "piecewise_contour_segments_eq071"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53b",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The target is a midpoint-discretized contour integral and is written with equality as a discrete convention; the text supplies no quadrature error term.",
+          "Finset.sum over range N."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "contour_integral_jm_071",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq071 (N : ℕ) (Jm xi yi L : ℝ)\n    (xbar ybar y : ℕ → ℝ) : Prop :=\n  Jm = Finset.sum (Finset.range N) (fun j : ℕ =>\n    Real.log (((xi - xbar j) ^ 2 + (yi - ybar j) ^ 2) / L ^ 2) * (y (j + 1) - y j))",
+        "declarationCode": "theorem contour_integral_jm_071 (N : ℕ) (Jm xi yi L : ℝ)\n    (xbar ybar y : ℕ → ℝ) :\n    gfd10_eq071 N Jm xi yi L xbar ybar y ↔\n      Jm = Finset.sum (Finset.range N) (fun j : ℕ =>\n        Real.log (((xi - xbar j) ^ 2 + (yi - ybar j) ^ 2) / L ^ 2) *\n          (y (j + 1) - y j)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N",
+          "Jm",
+          "xi",
+          "yi",
+          "L",
+          "xbar",
+          "ybar",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_integral_jm_071",
+            "description": "Discrete contour integral J_m"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch10-eq071"
+    },
+    {
+      "title": "Segment midpoint formulas",
+      "summary": "The displayed equation borrows the averaging convention for the midpoint of consecutive contour nodes stated explicitly in the surrounding figure text.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "midpoint_quadrature_node_average_eq072",
+          "statement": "The midpoint of the segment joining consecutive contour nodes j and j+1 is identified with the arithmetic mean of their coordinates: bar x_j^m = (x_{j+1}^m + x_j^m)/2 and bar y_j^m = (y_{j+1}^m + y_j^m)/2.",
+          "explanation": "The figure text specifies that the integrand is evaluated at the midpoint location formed from the averages of consecutive contour-node coordinates.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The displayed equation borrows the averaging convention for the midpoint of consecutive contour nodes stated explicitly in the surrounding figure text.",
+        "steps": [
+          {
+            "previousExpression": "((x_j^m + x_{j+1}^m)/2, (y_j^m + y_{j+1}^m)/2)",
+            "resultExpression": "bar x_j^m = (x_{j+1}^m + x_j^m)/2, bar y_j^m = (y_{j+1}^m + y_j^m)/2",
+            "operation": "Assign the midpoint coordinates as the arithmetic averages of the two adjacent contour nodes, using commutativity to reverse the numerator order.",
+            "explanation": "This is the midpoint location specified by the source text for midpoint evaluation of the contour integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "midpoint_quadrature_node_average_eq072"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "xbar,ybar,x,y are ℕ-indexed functions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "segment_midpoints_072",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq072 (xbar ybar x y : ℕ → ℝ) : Prop :=\n  ∀ j : ℕ, xbar j = (x (j + 1) + x j) / 2 ∧ ybar j = (y (j + 1) + y j) / 2",
+        "declarationCode": "theorem segment_midpoints_072 (xbar ybar x y : ℕ → ℝ) :\n    gfd10_eq072 xbar ybar x y ↔\n      ∀ j : ℕ, xbar j = (x (j + 1) + x j) / 2 ∧ ybar j = (y (j + 1) + y j) / 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xbar",
+          "ybar",
+          "x",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "segment_midpoints_072",
+            "description": "Segment midpoint formulas"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch10-eq072"
+    },
+    {
+      "title": "Discrete u velocity",
+      "summary": "Taking the x-component of equation 10.55, evaluating it at (x_i^k,y_i^k), renaming the dummy contour index to m, and substituting the individual contour integral I_m yields the target equation.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "individual_contour_integral_definition_eq073",
+          "statement": "I_m(x,y) denotes the individual logarithmic line integral along contour C_m, as estimated by summing over the N segments defining that contour.",
+          "explanation": "The target is written in terms of I_m, so I_m must be identified with the individual contour contribution appearing in equation 10.55.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.55"
+          ]
+        },
+        {
+          "key": "velocity_evaluated_at_discrete_point_eq073",
+          "statement": "The velocity formula is evaluated at the discrete point (x_i^k,y_i^k), including when the source contour has the same index as the contour carrying that point.",
+          "explanation": "The target evaluates u at (x_i^k,y_i^k) rather than at an arbitrary (x,y), and the text explicitly permits the self-contour case.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.55"
+          ]
+        },
+        {
+          "key": "distinct_contour_points_eq073",
+          "statement": "The discrete contour points (x_j,y_j) are pairwise distinct, so the logarithmic kernel is well-defined in the stated segment estimate.",
+          "explanation": "This condition is stated to avoid a coincident-point singularity when the evaluation point lies on the same contour being integrated.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.55"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the x-component of equation 10.55, evaluating it at (x_i^k,y_i^k), renaming the dummy contour index to m, and substituting the individual contour integral I_m yields the target equation.",
+        "steps": [
+          {
+            "previousExpression": "bold u(x,y) = -1/(4*pi) sum_k delta omega_k contour_integral_Ck ln[((x-x')^2+(y-y')^2)/L^2] d bold x'",
+            "resultExpression": "u(x,y) = -1/(4*pi) sum_k delta omega_k contour_integral_Ck ln[((x-x')^2+(y-y')^2)/L^2] dx'",
+            "operation": "Take the x-component of the vector equation 10.55, using that the x-component of d bold x' is dx'.",
+            "explanation": "The target concerns the scalar velocity component u rather than the full vector velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(x,y) = -1/(4*pi) sum_k delta omega_k contour_integral_Ck ln[((x-x')^2+(y-y')^2)/L^2] dx'",
+            "resultExpression": "u(x_i^k,y_i^k) = -1/(4*pi) sum_m delta omega_m contour_integral_Cm ln[((x_i^k-x')^2+(y_i^k-y')^2)/L^2] dx'",
+            "operation": "Evaluate at (x,y)=(x_i^k,y_i^k) and rename the dummy contour index k to m.",
+            "explanation": "This places the velocity evaluation at the specified discrete contour point while summing over all contours.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "velocity_evaluated_at_discrete_point_eq073"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u(x_i^k,y_i^k) = -1/(4*pi) sum_m delta omega_m contour_integral_Cm ln[((x_i^k-x')^2+(y_i^k-y')^2)/L^2] dx'",
+            "resultExpression": "u(x_i^k,y_i^k) = -1/(4*pi) sum_m delta omega_m I_m(x_i^k,y_i^k)",
+            "operation": "Substitute the definition of I_m as the individual contour integral (or its N-segment estimate) along C_m.",
+            "explanation": "This replaces each contour integral by the notation I_m used in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "individual_contour_integral_definition_eq073",
+              "distinct_contour_points_eq073"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact unnumbered N-segment quadrature formula for I_m is not included among the supplied equations; only its symbolic identification as the individual contour integral is needed for this target.",
+          "Finset.sum over Fin M."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_u_velocity_073",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq073 (M : ℕ) (u : ℝ) (dw Im : Fin M → ℝ) : Prop :=\n  u = -(1 / (4 * Real.pi)) * Finset.sum Finset.univ (fun m : Fin M => dw m * Im m)",
+        "declarationCode": "theorem discrete_u_velocity_073 (M : ℕ) (u : ℝ) (dw Im : Fin M → ℝ) :\n    gfd10_eq073 M u dw Im ↔\n      u = -(1 / (4 * Real.pi)) * Finset.sum Finset.univ (fun m : Fin M => dw m * Im m) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "M",
+          "u",
+          "dw",
+          "Im"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_u_velocity_073",
+            "description": "Discrete u velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch10-eq073"
+    },
+    {
+      "title": "Discrete v velocity",
+      "summary": "Taking the y-component of the summed contour-vorticity law (10.53b and 10.55), evaluating at (x_i^k, y_i^k), and replacing each contour integral by its N-segment quadrature J_m gives the target equation.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.53b",
+        "10.55"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "contour_sum_eq074",
+          "statement": "Velocity components are obtained by summing their separate contour-integral estimates over all contours.",
+          "explanation": "This produces the outer sum over m weighted by δω_m.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        },
+        {
+          "key": "contour_segment_discretization_eq074",
+          "statement": "Each contour is represented by N segments, closed by setting x_{N+1}^m = x_1 and y_{N+1}^m = y_1.",
+          "explanation": "The contour integrals are replaced by finite segment sums, which is the origin of the discrete quantities I_m and J_m.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        },
+        {
+          "key": "same_contour_evaluation_well_defined_eq074",
+          "statement": "Evaluation of the logarithmic contour integral remains well defined when the field point lies on contour k, provided distinct contour nodes are used.",
+          "explanation": "In the sum over contours, the term m = k evaluates the kernel at the contour carrying the point (x_i^k, y_i^k).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        },
+        {
+          "key": "J_m_y_quadrature_eq074",
+          "statement": "J_m(x,y) denotes the N-segment quadrature approximation to the contour integral of the logarithm with respect to dy' on contour m.",
+          "explanation": "The surrounding text states the N-segment discretization and the target labels the resulting y-directed segment sum J_m, but does not print the full segment-level formula in the supplied context.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "10.53b",
+            "10.55"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the y-component of the summed contour-vorticity law (10.53b and 10.55), evaluating at (x_i^k, y_i^k), and replacing each contour integral by its N-segment quadrature J_m gives the target equation.",
+        "steps": [
+          {
+            "previousExpression": "v(x,y) = -\\frac{\\omega}{4\\pi}\\oint_{\\mathcal{C}}\\phi\\,dy' \\quad\\text{and}\\quad \\mathbf{u}(x,y) = -\\frac{1}{4\\pi}\\sum_{k}\\delta\\omega_{k}\\oint_{C_k}\\ln\\left[\\frac{(x-x')^2+(y-y')^2}{L^2}\\right]d\\mathbf{x}'",
+            "resultExpression": "v(x,y) = -\\frac{1}{4\\pi}\\sum_{m}\\delta\\omega_{m}\\oint_{C_m}\\ln\\left[\\frac{(x-x')^2+(y-y')^2}{L^2}\\right]dy'",
+            "operation": "Select the y-component of the summed vector contour integral and combine it with the scalar formula for v; rename the contour summation index k to m.",
+            "explanation": "The v-component uses dy' and retains the common coefficient -1/(4π), vorticity weight δω_m, and logarithmic kernel.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "contour_sum_eq074"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53b",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(x,y) = -\\frac{1}{4\\pi}\\sum_{m}\\delta\\omega_{m}\\oint_{C_m}\\ln\\left[\\frac{(x-x')^2+(y-y')^2}{L^2}\\right]dy'",
+            "resultExpression": "v(x_i^k,y_i^k) = -\\frac{1}{4\\pi}\\sum_{m}\\delta\\omega_{m}\\oint_{C_m}\\ln\\left[\\frac{(x_i^k-x')^2+(y_i^k-y')^2}{L^2}\\right]dy'",
+            "operation": "Evaluate the velocity field at the discrete field point (x,y) = (x_i^k, y_i^k).",
+            "explanation": "The target velocity is associated with the i-th point on contour k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53b",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(x_i^k,y_i^k) = -\\frac{1}{4\\pi}\\sum_{m}\\delta\\omega_{m}\\oint_{C_m}\\ln\\left[\\frac{(x_i^k-x')^2+(y_i^k-y')^2}{L^2}\\right]dy'",
+            "resultExpression": "v(x_i^k,y_i^k) = -\\frac{1}{4\\pi}\\sum_{m}\\delta\\omega_{m}J_m(x_i^k,y_i^k)",
+            "operation": "Approximate each contour integral by the closed N-segment quadrature J_m in the y direction.",
+            "explanation": "Replacing the continuous integral on contour m by its segment sum yields the discrete target formula.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "contour_segment_discretization_eq074",
+              "J_m_y_quadrature_eq074",
+              "same_contour_evaluation_well_defined_eq074"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.53b",
+              "10.55"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not print the explicit segment-level expression for J_m (for example, the precise quadrature node and endpoint convention); it is identified from the stated N-segment discretization and its use as the y-directed analogue of I_m.",
+          "The content of footnote 3 attached to the segment statement is not supplied.",
+          "Finset.sum over Fin M."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_v_velocity_074",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq074 (M : ℕ) (v : ℝ) (dw Jm : Fin M → ℝ) : Prop :=\n  v = -(1 / (4 * Real.pi)) * Finset.sum Finset.univ (fun m : Fin M => dw m * Jm m)",
+        "declarationCode": "theorem discrete_v_velocity_074 (M : ℕ) (v : ℝ) (dw Jm : Fin M → ℝ) :\n    gfd10_eq074 M v dw Jm ↔\n      v = -(1 / (4 * Real.pi)) * Finset.sum Finset.univ (fun m : Fin M => dw m * Jm m) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "M",
+          "v",
+          "dw",
+          "Jm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_v_velocity_074",
+            "description": "Discrete v velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch10-eq074"
+    },
+    {
+      "title": "Contour node x-velocity",
+      "summary": "The explicit statement that each contour point moves with the Lagrangian velocity gives the material-trajectory equation, whose x component is Eq. (10.56a).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.56a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "contour_points_follow_lagrangian_velocity_10_56a",
+          "statement": "Each indexed point on the vorticity contours is advected with the Lagrangian fluid velocity, so its horizontal trajectory has time derivative equal to the velocity evaluated at its instantaneous position.",
+          "explanation": "This kinematic principle directly supplies the material-point evolution equation for every contour point.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.56a",
+          "equations": []
+        },
+        {
+          "key": "indexed_contour_point_positions_10_56a",
+          "statement": "(x_i^k, y_i^k) denotes the instantaneous horizontal position of point i on contour k.",
+          "explanation": "The indices identify which contour and which point on that contour are being followed.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.56a",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The explicit statement that each contour point moves with the Lagrangian velocity gives the material-trajectory equation, whose x component is Eq. (10.56a).",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{x}_i^k(t) = (x_i^k(t), y_i^k(t))",
+            "resultExpression": "\\frac{d\\mathbf{x}_i^k}{dt} = \\mathbf{u}_L(x_i^k, y_i^k)",
+            "operation": "Differentiate the position of the contour point while following the Lagrangian velocity",
+            "explanation": "A material point's velocity is the fluid velocity evaluated at its current position.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "contour_points_follow_lagrangian_velocity_10_56a",
+              "indexed_contour_point_positions_10_56a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{d\\mathbf{x}_i^k}{dt}\\right)_x = u_L(x_i^k, y_i^k)",
+            "resultExpression": "\\frac{d x_i^k}{dt} = u(x_i^k, y_i^k)",
+            "operation": "Take the x component of the horizontal material-trajectory equation",
+            "explanation": "The x component of the Lagrangian velocity is the field component u evaluated at the point.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "contour_points_follow_lagrangian_velocity_10_56a",
+              "indexed_contour_point_positions_10_56a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "contour_node_velocity_x_10_56a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq56a (dxdt u : ℝ) : Prop := dxdt = u",
+        "declarationCode": "theorem contour_node_velocity_x_10_56a (dxdt u : ℝ) :\n    gfd10_eq56a dxdt u ↔ dxdt = u :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dxdt",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_node_velocity_x_10_56a",
+            "description": "Contour node x-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.56a"
+    },
+    {
+      "title": "Contour node y-velocity",
+      "summary": "Moving each contour point with the local horizontal Lagrangian velocity gives a vector trajectory equation; taking its y-component yields d y_i^k/dt = v(x_i^k, y_i^k).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "10.56b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "contour_points_advected_by_lagrangian_velocity_10_56b",
+          "statement": "Each discrete contour point with fixed labels (i,k) is moved with the local horizontal Lagrangian velocity, so d(x_i^k, y_i^k)/dt = (u(x_i^k,y_i^k), v(x_i^k,y_i^k)).",
+          "explanation": "This supplies the trajectory law from which the y-component equation is obtained.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.56b",
+          "equations": []
+        },
+        {
+          "key": "horizontal_velocity_components_10_56b",
+          "statement": "The horizontal velocity vector has components u and v along x and y, respectively.",
+          "explanation": "Component extraction from the vector trajectory law gives the y-coordinate rate as the v component.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.56b",
+          "equations": []
+        },
+        {
+          "key": "fixed_material_labels_10_56b",
+          "statement": "The labels i and k identify a fixed material contour point, so its ordinary time derivative follows the point.",
+          "explanation": "Needed to interpret d/dt in d y_i^k/dt as the rate along a moving contour point.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.56b",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Moving each contour point with the local horizontal Lagrangian velocity gives a vector trajectory equation; taking its y-component yields d y_i^k/dt = v(x_i^k, y_i^k).",
+        "steps": [
+          {
+            "previousExpression": "Each point on all contours moves with the local Lagrangian velocity.",
+            "resultExpression": "d(x_i^k, y_i^k)/dt = (u(x_i^k, y_i^k), v(x_i^k, y_i^k))",
+            "operation": "Assign the local velocity field to each labeled contour point.",
+            "explanation": "The source states that contour points are moved with the Lagrangian velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "contour_points_advected_by_lagrangian_velocity_10_56b",
+              "fixed_material_labels_10_56b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d(x_i^k, y_i^k)/dt = (u(x_i^k, y_i^k), v(x_i^k, y_i^k))",
+            "resultExpression": "d y_i^k/dt = v(x_i^k, y_i^k)",
+            "operation": "Take the y-component of the vector trajectory equation.",
+            "explanation": "The second component of the horizontal velocity is v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_velocity_components_10_56b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "contour_node_velocity_y_10_56b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq56b (dydt v : ℝ) : Prop := dydt = v",
+        "declarationCode": "theorem contour_node_velocity_y_10_56b (dydt v : ℝ) :\n    gfd10_eq56b dydt v ↔ dydt = v :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dydt",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "contour_node_velocity_y_10_56b",
+            "description": "Contour node y-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.56b"
     }
   ]
 }

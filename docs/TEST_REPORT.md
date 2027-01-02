@@ -1523,3 +1523,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 10.30–10.42 and unnumbered eq040/eq042/eq043/eq044/eq045 (combined 859→877; progressive 771→789). Results: 15 kernel_verified + 3 semantic_reviewed (10.37, 10.40, 10.41).
 - Formalization: piecewise shear profile 10.30–10.32; Fjortoft curvature expression eq040; homogeneous Rayleigh eq 10.33; decay at ±∞ eq042 (Filter.Tendsto); critical-level continuity eq043 (∀ε>0); jump integral eq044 and jump flux eq045; unstable dispersion relation 10.34; fastest-growing wavelength 10.35, maximum growth rate 10.36; two-wave superposition 10.37 and quadratic harmonic 10.38 (ℂ, Complex.exp); aliasing wavenumbers 10.39; second-order smoothing 10.40/10.41 and fourth-order smoothing 10.42 (source's repeated i+2 read as symmetric i-2).
 - Chapter 10: 36→54/76 verified (47 kernel_verified + 7 semantic_reviewed; 22 extracted). Global: 877 verified (709 kernel_verified + 168 semantic_reviewed), extracted 715. Reinsert: ch10 inserted 22 / skipped 54; derivations 1237. typecheck, lake build (20205 jobs), npm test 38/38 pass.
+
+
+## 127. Chapter 10 Lean complete: smoothing, Biot-Savart and contour dynamics (22 equations)
+
+- Added the final 22 chapter-10 fixtures: 10.43–10.56b and eq070–eq074 (combined 877→899; progressive 789→811). Results: 19 kernel_verified + 3 semantic_reviewed (10.43, 10.44, 10.46).
+- Formalization: fourth-order smoothing factor 10.43, temporal smoothing 10.44 and semi-implicit update 10.46, leapfrog time step 10.45; vorticity definition 10.47; circular-vortex geometry 10.48, point-vortex increment 10.49 and Biot-Savart velocity 10.50/10.51a,b; log potential 10.52, contour integrals 10.53a/b/10.54, vortex-patch sum 10.55; discrete contour integrals eq070/eq071 (Finset.range sums), midpoint geometry eq072, discrete velocities eq073/eq074 (Fin M sums), contour-node ODEs 10.56a/b. Large double/contour integrals are aggregated scalar placeholders; squares, logs and trigonometric factors are explicit.
+- Chapter 10: 54→76/76 verified (66 kernel_verified + 10 semantic_reviewed; 0 extracted). Global: 899 verified (728 kernel_verified + 171 semantic_reviewed), extracted 693. Reinsert: ch10 skipped 76; derivations 1237. typecheck, lake build (20249 jobs), npm test 38/38 pass.
+- Next in the all-formula Lean sequence: chapter 11.
