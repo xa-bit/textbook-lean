@@ -127,6 +127,11 @@ export function parseBookStructure(content: string): ParsedStructure {
     seen.set(key, (seen.get(key) ?? 0) + 1);
   }
   if (chapters.length === 0) {
+    const h1Count = lines.filter((line) => /^#\s+\S/.test(line.trim())).length;
+    if (h1Count <= 1) {
+      const flattened = parseFlattenedCourseNotesStructure(lines);
+      if (flattened) return flattened;
+    }
     const courseNotes = parseCourseNotesStructure(lines);
     if (courseNotes) return courseNotes;
   }
@@ -134,6 +139,84 @@ export function parseBookStructure(content: string): ParsedStructure {
     bodyStartLine: bodyStart + 1,
     chapters,
     sections,
+  };
+}
+
+/**
+ * Parse md-clean-processed course notes. md-clean promotes the document title
+ * to H1 but flattens both the original chapter headings and the top-level
+ * numbered sections to H2 (with deeper subsections at H3/H4). For such a
+ * flattened source an unnumbered H2 is recognized as a chapter heading when
+ * the very next H2 is the chapter's `## 1 Title` section; numbered H2 headings
+ * become `chapter.N` sections. This keeps document line numbers intact.
+ */
+function parseFlattenedCourseNotesStructure(lines: string[]): ParsedStructure | null {
+  const h2: number[] = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (/^##\s+\S/.test(lines[i]!.trim())) h2.push(i);
+  }
+  if (h2.length === 0) return null;
+
+  const chapterStarts: number[] = [];
+  for (let j = 0; j < h2.length; j += 1) {
+    const trimmed = lines[h2[j]!]!.trim();
+    if (/^##\s+\d+(?:\.\d+)*\s+/.test(trimmed)) continue;
+    const next = j + 1 < h2.length ? lines[h2[j + 1]!]!.trim() : "";
+    if (/^##\s+1\s+\S/.test(next)) chapterStarts.push(j);
+  }
+  if (chapterStarts.length === 0) return null;
+
+  const chapters: ParsedChapter[] = [];
+  const sections: ParsedSection[] = [];
+
+  for (let c = 0; c < chapterStarts.length; c += 1) {
+    const h2Start = chapterStarts[c]!;
+    const startLine = h2[h2Start]!;
+    const endLine = c + 1 < chapterStarts.length
+      ? h2[chapterStarts[c + 1]!]!
+      : lines.length;
+    const chapterNumber = String(c + 1);
+    const title = lines[startLine]!.trim().replace(/^##\s+/, "").trim();
+    chapters.push({
+      number: chapterNumber,
+      title,
+      ordinal: c,
+      lineStart: startLine + 1,
+    });
+
+    let section: ParsedSection | null = null;
+    for (let j = h2Start + 1; j < h2.length && h2[j]! < endLine; j += 1) {
+      const i = h2[j]!;
+      const trimmed = lines[i]!.trim();
+      const topLevel = /^##\s+(\d+)\s+(.*)$/.exec(trimmed);
+      if (topLevel) {
+        if (section) section.lineEnd = i;
+        section = {
+          number: `${chapterNumber}.${topLevel[1]}`,
+          title: (topLevel[2] ?? "").trim(),
+          chapterNumber,
+          lineStart: i + 1,
+          lineEnd: lines.length,
+        };
+        sections.push(section);
+        continue;
+      }
+      // A dotted H2 is a legacy subsection; deeper headings are H3/H4 under
+      // md-clean and are not in this list. Neither ends the current section.
+      if (/^##\s+\d+\.\d+/.test(trimmed)) continue;
+      if (section) {
+        section.lineEnd = i;
+        section = null;
+      }
+    }
+    if (section) section.lineEnd = endLine;
+  }
+
+  return {
+    bodyStartLine: chapters[0]!.lineStart,
+    chapters,
+    sections,
+    chapterLocalEquationNumbers: true,
   };
 }
 

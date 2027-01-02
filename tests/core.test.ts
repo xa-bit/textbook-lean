@@ -122,6 +122,42 @@ describe("source structure", () => {
     expect(structure.sections[2]).toMatchObject({ lineStart: 20, title: "Gamma" });
   });
 
+  it("parses md-clean-flattened course notes where chapters and sections are both level-2 headings", () => {
+    const markdown = [
+      "# Book Title",
+      "",
+      "## Contents",
+      "A list of chapters.",
+      "",
+      "## First Chapter",
+      "",
+      "## 1 Alpha",
+      "text",
+      "",
+      "## 2 Beta",
+      "text",
+      "### 2.1 Nested",
+      "nested text",
+      "",
+      "## Appendix",
+      "back matter",
+      "",
+      "## References",
+      "refs",
+      "",
+      "## Second Chapter",
+      "",
+      "## 1 Gamma",
+      "text",
+    ].join("\n");
+    const structure = parseBookStructure(markdown);
+    expect(structure.chapters.map((chapter) => chapter.title)).toEqual(["First Chapter", "Second Chapter"]);
+    expect(structure.chapters.map((chapter) => chapter.number)).toEqual(["1", "2"]);
+    expect(structure.chapterLocalEquationNumbers).toBe(true);
+    expect(structure.sections.map((section) => section.number)).toEqual(["1.1", "1.2", "2.1"]);
+    expect(structure.sections.map((section) => section.title)).toEqual(["Alpha", "Beta", "Gamma"]);
+  });
+
   it("keeps display equations and their lead-in follow-up in extracted context", () => {
     const lines = [
       "Lead-in paragraph.",

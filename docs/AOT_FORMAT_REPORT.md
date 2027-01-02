@@ -1,94 +1,97 @@
-# Atmospheric and Oceanic Turbulence — format pilot report
+# Atmospheric and Oceanic Turbulence — md-clean adaptation report
 
-Source: `/Users/xsc/d/try/book/Atmospheric and Oceanic Turbulence/Atmospheric and Oceanic Turbulence.md`
-Book id: `book_aot_1998009d`
-Selection for the pilot: chapters 1–2 (`examples/aot-selection.json`).
+Source (final): `/Users/xsc/d/try/book/Atmospheric and Oceanic Turbulence/md-clean/Atmospheric and Oceanic Turbulence-processed.md`
+Book id: `book_aot_df958725`
+Selection: chapters 1–2 (`examples/aot-selection.json`).
 Config: `examples/aot-selection.json`; pilot fixtures: `examples/aot-formalizations.json`.
 Pilot run (main workspace): `npm run cli -- run --book examples/aot-selection.json --workspace workspace` → `completed`, 25 succeeded tasks.
 
-## 1. Initial failure and parser fix
+## 1. Why md-clean needed an adapter
 
-The first ingestion attempt failed with:
+The raw course-notes Markdown uses:
+
+- bare H1 chapter headings (`# Turbulent Flows: General Properties`, `# 3D Homogeneous Turbulence`, …);
+- chapter-local H2 top-level sections (`## 1 Incompressible Fluid Dynamics`, …);
+- chapter-local integer equation tags (`\tag {1}` …), restarting at 1 in each chapter.
+
+`md-clean` is a conservative formatter: it preserves content and all 528 tags, merges 2 paragraphs (line count 8117 → 8115), and normalizes heading levels. However, it flattens **both** original chapters and top-level sections to H2; only the document title is H1:
+
+- H1: 1 (`Atmospheric and Oceanic Turbulence:`)
+- H2: 95 (8 chapter titles + numbered sections + back-matter/appendices)
+- H3: 9; H4: 3 (true subsections, e.g. `### 2.1 Turbulence Modeling`, `#### 4.1.1 Flat Plate Boundary Layer`)
+
+Before adaptation, feeding processed.md to the pipeline produced only one huge chapter (the document title) and duplicate section IDs (`1.1` repeated), failing with:
 
 ```
-No '# Chapter N' headings were found. textbook-lean needs explicit chapter and numbered section headings; it refuses to invent structure.
+UNIQUE constraint failed: sections.id
 ```
 
-This book is a course-notes Markdown source:
+## 2. Parser adaptation
 
-- Chapter headings are bare H1 headings (`# Turbulent Flows: General Properties`, `# 3D Homogeneous Turbulence`, …), not `Chapter N`.
-- Top-level sections are `## 1 Title`, `## 2 Title`, … with chapter-local numbers, not `## N.M Title`.
-- There is a front-matter H1 (`# Some Good Turbulence Books`) that is not a chapter.
-- Later chapters contain nested `## 4.1 …`, `## 4.1.1 …` headings and unnumbered `## Appendix …` / `## Readings` / `## References` headings.
+Two course-notes fallbacks were added to `parseBookStructure` (standard `Chapter N` parsing is tried first and remains unchanged):
 
-`parseBookStructure` now has a fallback (`parseCourseNotesStructure`) that triggers only when standard `Chapter N` parsing finds no chapters:
+1. **Raw course-notes fallback** (`parseCourseNotesStructure`): H1 heading containing numbered `## N` sections becomes a chapter; front-matter H1 without numbered sections is skipped; `## N` becomes section `chapter.N`; `## N.M` stays inside the parent section; unnumbered `## Appendix`/`## Readings`/`## References` closes the current numbered section.
+2. **md-clean-flattened fallback** (`parseFlattenedCourseNotesStructure`): when there is at most one H1 and no standard `Chapter N` heading, level-2 headings are classified as follows:
+   - an unnumbered H2 is a chapter title when the very next H2 is that chapter's `## 1 Title` section;
+   - a numbered H2 (`## N Title`) is a top-level section `chapter.N`;
+   - H3/H4 subsections stay in the enclosing numbered section;
+   - other unnumbered H2 headings (Appendix, Readings, References, in-chapter unnumbered headings) close the current numbered section.
 
-- H1 headings that contain at least one `## N Title` become chapters, numbered 1..8 in order; front matter without numbered sections is skipped.
-- `## N Title` becomes section `chapter.N` (e.g. `## 1 Symmetries` in chapter 2 becomes section `2.1`).
-- Nested `## N.M` headings stay in the enclosing section.
-- Unnumbered headings (`Appendix`, `Readings`, `References`) end the current numbered section.
+This recognizes **8 chapters and 61 sections** from processed.md, with 61 distinct section numbers and the same section numbering as the raw source. It is covered by a regression test in `tests/core.test.ts` (parser + md-clean-flattened cases).
 
-After the fallback, all 8 chapters and 61 sections are recognized; chapters 1–2 contribute 15 selected sections.
+### Line numbers
 
-## 2. Equation numbering
+`md-clean` processed.md has 8115 lines vs 8117 in the raw file (2 paragraph merges around lines 62–64). All source line ranges now refer to the md-clean processed file, which is the active source. The original Markdown remains unchanged at `/Users/xsc/d/try/book/Atmospheric and Oceanic Turbulence/Atmospheric and Oceanic Turbulence.md`.
 
-All 528 source tags in the book are plain integers (`\tag {1}`, `\tag {2}`, …) and **restart at 1 in every chapter**. For example, chapter 1 and chapter 2 both have a label `(1)`. This makes raw `equation_number` ambiguous across chapters.
+## 3. Equation numbering
 
-The course-notes fallback therefore sets `chapterLocalEquationNumbers`, and ingestion qualifies plain-integer tags as `chapter.tag` (e.g. `1.1`, `1.2`, …, `2.55`). The source LaTeX `raw` still contains the original `\tag {1}`; extraction notes record the qualification. After normalization, the first two chapters have 101 numbered equations with 101 unique equation numbers.
+All 528 source tags are plain integers and restart at 1 each chapter. The fallback sets `chapterLocalEquationNumbers`, and ingestion qualifies plain-integer tags as `chapter.tag` (e.g. `1.1`, `2.55`). The raw LaTeX still contains the original `\tag {1}`; extraction notes record the qualification. The first two chapters now have 101 numbered equations with **101 unique** equation numbers.
 
-## 3. Extraction results for chapters 1–2
+## 4. Extraction results for chapters 1–2 (md-clean source)
 
-- Selected chapters: 1 (`Turbulent Flows: General Properties`) and 2 (`3D Homogeneous Turbulence`).
 - Selected sections: 15 (7 in ch1, 8 in ch2); section `1.5 Characteristics of Turbulence` has no display equations.
 - Extracted equations: **132**
-  - numbered: 101 (ch1 47, ch2 54), all uniquely qualified
-  - unnumbered: 31 (ch1 18, ch2 13); use `equationId` (`book_aot_1998009d-ch01-eqNNN` / `...-ch02-eqNNN`) for these
-- Derivations after the pilot: 7 (one per pilot fixture).
+  - numbered: 101 (ch1 47, ch2 54), all unique after qualification
+  - unnumbered: 31 (ch1 18, ch2 13); use `equationId` (`book_aot_df958725-ch01-eqNNN` / `...-ch02-eqNNN`)
+- Pilot derivations: 7 (one per fixture).
 
-Automatic category classification is weak for this source: before pilot overrides, 96/132 equations were `unknown` (others: 13 approximation, 9 differential/integral equation, 7 physical model equation, 5 definition, 2 lemma/proposition). After the 7 pilot category overrides: 94 unknown, 12 approximation, 9 definition, 7 differential/integral equation, 5 physical model equation, 3 mathematical derivation, 2 lemma/proposition. This needs term-list tuning for turbulence vocabulary, but does not block extraction.
+Automatic categories are weak for this source: before pilot overrides, 96/132 were `unknown` (13 approximation, 9 differential/integral equation, 7 physical model equation, 5 definition, 2 lemma/proposition); after 7 pilot overrides: 94 unknown, 12 approximation, 9 definition, 7 differential/integral equation, 5 physical model equation, 3 mathematical derivation, 2 lemma/proposition.
 
-## 4. Equations outside numbered sections
+## 5. Equations outside numbered sections
 
-The standard selection model extracts only numbered `##` sections. For chapters 1–2 this excludes:
+Selection is still "numbered sections only". For chapters 1–2 that excludes **11 display equations** (6 numbered + 5 unnumbered):
 
-- Chapter 2 preamble (before `## 1 Symmetries`, lines 856–889): 3 display blocks, including numbered equation (1) (Navier–Stokes) and two unnumbered formulas.
-- Chapter 1 `Appendix A: Role of Pressure` (lines 777–834): 8 display blocks, including numbered equations (48)–(52) and three unnumbered formulas.
+- ch2 preamble before `## 1 Symmetries`: 3 blocks (1 numbered — equation (1), Navier–Stokes — plus 2 unnumbered);
+- ch1 `Appendix A: Role of Pressure`: 8 blocks (5 numbered: (48)–(52), plus 3 unnumbered).
 
-So the 132 selected equations omit **11 additional display equations** (6 numbered + 5 unnumbered) that sit under the two chapter H1 headings but outside numbered sections. Appendix A is closed by the unnumbered `## Appendix` heading; the chapter-2 preamble precedes the first numbered section. Decide whether the formalization scope should include these (e.g. synthetic `2.0` / `1.A` sections) or keep the pipeline's numbered-section-only scope.
+Decide whether the formalization scope should include these (e.g. synthetic sections for chapter intro/appendix) or remain numbered-section-only.
 
-## 5. Markdown/LaTeX quirks relevant to formalization
+## 6. Other source quirks relevant to formalization
 
-- Several display blocks contain two relations separated by `\&` (e.g. 1.4 and 1.8: energy/variance budgets and Reynolds/Peclet numbers). These need conjunction-style statements or explicit splitting.
-- 31/132 equations are unnumbered display equations; use `equationId` rather than `equationNumber`.
-- Formulas contain textual connectives (`\text{and}`), multi-line `\begin{array}` blocks, tensor/index notation, averages (`\langle\cdot\rangle`), and vector operators; scalar-placeholder formalizations will lose that structure.
-- Section titles include Unicode (`Kolmogorov’s`, `β`) and later chapters include `$R_d$`; these are fine for metadata, but should not be used as Lean identifiers.
+- 31/132 equations are unnumbered display formulas; use `equationId` for fixtures.
+- Several display blocks contain two relations separated by `\&` (e.g. 1.4, 1.8); encode as conjunctions or split.
+- Multi-line `array` blocks, `\text{and}`, tensor/index notation, averages and vector operators are common; scalar placeholders lose that structure.
+- Section titles include Unicode (e.g. `Kolmogorov’s`, `β`, `$R_d$`); metadata is fine, but avoid them as Lean identifiers.
 
-## 6. End-to-end pilot (7 chapter-1 equations)
+## 7. End-to-end pilot (7 chapter-1 equations)
 
-Pilot fixtures were added for 1.1, 1.2, 1.3, 1.4, 1.8, 1.10, 1.13. Running the full pipeline in the main workspace:
+Pilot fixtures: 1.1, 1.2, 1.3, 1.4, 1.8, 1.10, 1.13. Full pipeline in the main workspace:
 
-- `run` → `completed`, 25 succeeded tasks (ingest, extract, analyze, generate Lean, compile, semantic audit, finalize)
-- All 7 Lean modules were generated under `lean/Books/Aot/Chapter01/` and compiled (`kernel_verified`)
-- Semantic audit: **all 7 ended as `changes_requested`** (0 `semantic_reviewed`, 0 failed). The reviewer accepts some algebraic skeletons but flags scalar placeholder treatment of fields/operators, use of `Iff.rfl` definitional aliases, and missing nonzero hypotheses for divisions (e.g. `rho0 ≠ 0`, `nu ≠ 0`, `kappa ≠ 0`). These are formalization-quality issues, not ingestion/format failures.
+- `run` → `completed`, 25 succeeded tasks
+- 7 generated modules under `lean/Books/Aot/Chapter01/`, all **kernel_verified**
+- Semantic audits: all 7 `changes_requested` (0 `semantic_reviewed`, 0 failed) — scalar placeholders, `Iff.rfl` definitional aliases, and missing nonzero hypotheses for division (e.g. `rho0 ≠ 0`, `nu ≠ 0`, `kappa ≠ 0`). These are formalization-fidelity findings, not format failures.
+- AOT status after pilot: **7 kernel_verified, 125 extracted**. GFD unchanged: 1592 verified.
 
-After the pilot, AOT is at 7 kernel_verified / 125 extracted, while GFD remains 1592 verified.
+## 8. Workspace migration and lean root
 
-## 7. Shared `lean/Books.lean` warning (multi-workspace pitfall)
+- An initial trial in `workspace-aot` produced a book id based on the raw source (`book_aot_1998009d`) and also showed that `syncLeanRoot` rebuilds `lean/Books.lean` from the current workspace DB alone: a separate workspace run drops other books' imports.
+- For the final state the old AOT book was removed from the main workspace DB, and the same `bookSlug` was re-ingested from md-clean → `book_aot_df958725`. Main workspace now has only GFD + AOT(md-clean).
+- `lean/Books.lean` has **1600** imports: Basic + 1592 GFD + 7 AOT; `lake build` passes **21649 jobs**.
 
-`syncLeanRoot` rebuilds `lean/Books.lean` from declarations in the **current workspace DB**. Running the pilot in the separate `workspace-aot` rewrote `lean/Books.lean` to only 7 AOT imports, temporarily removing the 1592 GFD imports (GFD modules remained on disk). Rerunning the pilot in the main `workspace` restored a combined root: 1600 imports (Basic + 1592 GFD + 7 AOT), and `lake build` passed (21649 jobs).
-
-Consequence: do not run a second workspace against the same `leanProjectPath` unless `syncLeanRoot` is changed to merge across workspaces; use the main `workspace` for now.
-
-## 8. Verification after pilot
+## 9. Final verification
 
 - `npm run typecheck`: pass
-- `npm test`: 39/39 pass (added course-notes parser test)
-- Full `lake build`: pass, 21649 jobs
-- GFD counts unchanged: 1369 kernel + 223 semantic = 1592 verified
-- AOT: 132 equations, 7 kernel_verified, 125 extracted
-
-## 9. Recommended next decisions
-
-1. **Scope:** include chapter preamble and appendices (would add 11 equations for chapters 1–2) or keep only numbered sections.
-2. **Formalization standard:** if semantic review should pass, replace scalar placeholders/`Iff.rfl` aliases with field/operator-level statements and add the required nonzero/positivity hypotheses; refer to the audit findings for the seven pilot equations.
-3. **Scale:** at 132 extracted equations for two chapters, plan chapter 1–2 formalization in batches (similar to GFD), using `equationId` for unnumbered displays and qualified `chapter.tag` for numbered ones.
+- `npm test`: **40/40** pass (includes both course-notes parser tests)
+- full `lake build`: pass (21649 jobs)
+- GFD: 1592 verified (1369 kernel + 223 semantic)
+- AOT: 132 extracted, 7 kernel_verified, 125 extracted remaining
