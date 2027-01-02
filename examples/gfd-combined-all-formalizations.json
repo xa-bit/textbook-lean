@@ -133775,6 +133775,3074 @@
         "fidelityGaps": []
       },
       "equationNumber": "10.56b"
+    },
+    {
+      "title": "Archimedean buoyancy force expression",
+      "summary": "The target is the net upward force obtained by subtracting the parcel weight g rho(z)V from the upward buoyancy force g rho(z+h)V.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "parcel_retains_density_eq001",
+          "statement": "The displaced fluid parcel is incompressible and retains its original density rho(z) at z+h.",
+          "explanation": "The parcel mass is evaluated using its original density rather than the ambient density at the new height.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "initial_and_ambient_density_eq001",
+          "statement": "At height z the parcel density is rho(z), while at height z+h the ambient density is rho(z+h).",
+          "explanation": "These are the two densities whose difference produces the net vertical force.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "parcel_volume_incompressible_eq001",
+          "statement": "The parcel has volume V, which remains unchanged during the vertical displacement.",
+          "explanation": "Constant volume together with the retained density gives the parcel mass and the displaced-fluid volume.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "archimedes_buoyancy_eq001",
+          "statement": "The upward buoyancy force equals the weight of the ambient fluid displaced by the parcel.",
+          "explanation": "At z+h this gives an upward force g rho(z+h) V.",
+          "explicitInSource": false,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "gravity_downward_eq001",
+          "statement": "A constant gravitational acceleration g acts downward, so the parcel weight is g rho(z) V downward.",
+          "explanation": "The parcel weight must be subtracted from the upward buoyancy force.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "upward_positive_sign_eq001",
+          "statement": "The net vertical force is taken positive upward.",
+          "explanation": "This fixes the sign of the density-difference expression.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the net upward force obtained by subtracting the parcel weight g rho(z)V from the upward buoyancy force g rho(z+h)V.",
+        "steps": [
+          {
+            "previousExpression": "rho(z), V",
+            "resultExpression": "m = rho(z) V",
+            "operation": "multiply retained parcel density by parcel volume",
+            "explanation": "The incompressible displaced parcel keeps its original density rho(z).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "parcel_retains_density_eq001",
+              "parcel_volume_incompressible_eq001",
+              "initial_and_ambient_density_eq001"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho(z+h), V, g",
+            "resultExpression": "F_b = rho(z + h) V g",
+            "operation": "apply Archimedes' buoyancy law using the ambient density at z+h",
+            "explanation": "The parcel displaces volume V of ambient fluid having density rho(z+h).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "archimedes_buoyancy_eq001",
+              "initial_and_ambient_density_eq001"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "m = rho(z) V",
+            "resultExpression": "W = rho(z) V g downward",
+            "operation": "multiply parcel mass by gravitational acceleration",
+            "explanation": "Weight acts opposite to the upward buoyancy direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gravity_downward_eq001",
+              "upward_positive_sign_eq001"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F_b - W",
+            "resultExpression": "g [rho(z + h) - rho(z)] V",
+            "operation": "subtract downward weight from upward buoyancy",
+            "explanation": "With upward positive, the signed net force is the buoyancy minus the parcel weight.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upward_positive_sign_eq001"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "expr names g(ρ(z+h)-ρ(z))V."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "buoyancy_force_expression_001",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq001 (expr g rhoPlus rho V : ℝ) : Prop :=\n  expr = g * (rhoPlus - rho) * V",
+        "declarationCode": "theorem buoyancy_force_expression_001 (expr g rhoPlus rho V : ℝ) :\n    gfd11_eq001 expr g rhoPlus rho V ↔\n      expr = g * (rhoPlus - rho) * V :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "expr",
+          "g",
+          "rhoPlus",
+          "rho",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "buoyancy_force_expression_001",
+            "description": "Archimedean buoyancy force expression"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq001"
+    },
+    {
+      "title": "Vertical force balance on a displaced parcel",
+      "summary": "Newton's second law applied to a fixed-volume parcel, with upward buoyancy g rho(z+h)V and downward weight g rho(z)V, directly yields equation (11.1).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "11.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "parcel_volume_definition_11_1",
+          "statement": "V denotes the volume of the material parcel.",
+          "explanation": "V supplies the common volume factor in the parcel's mass and in the buoyant force.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.1",
+          "equations": []
+        },
+        {
+          "key": "upward_sign_convention_11_1",
+          "statement": "The vertical displacement h and the force balance are measured positive upward.",
+          "explanation": "This fixes the sign of the restoring force when the ambient density decreases upward.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.1",
+          "equations": []
+        },
+        {
+          "key": "newton_second_law_vertical_11_1",
+          "statement": "Mass times vertical acceleration equals the net vertical force: m d^2h/dt^2 = F_net.",
+          "explanation": "Newton's second law converts the net vertical force into the parcel's acceleration.",
+          "explicitInSource": true,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.1",
+          "equations": []
+        },
+        {
+          "key": "parcel_mass_and_weight_11_1",
+          "statement": "The parcel mass is \\rho(z)V, and its downward weight is g\\rho(z)V.",
+          "explanation": "The parcel carries the density of its initial level z, so rho(z)V is both its inertial mass and the mass producing its weight.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.1",
+          "equations": []
+        },
+        {
+          "key": "archimedes_buoyancy_11_1",
+          "statement": "At displaced level z+h the upward buoyant force is g\\rho(z+h)V, equal to the weight of the displaced ambient fluid.",
+          "explanation": "Archimedes' principle supplies the upward force opposing the parcel's weight.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.1",
+          "equations": []
+        },
+        {
+          "key": "no_other_vertical_forces_11_1",
+          "statement": "Only buoyancy and gravity are retained in the vertical force balance; viscous drag and other vertical forces are neglected.",
+          "explanation": "The target equation contains no additional force terms.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.1",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Newton's second law applied to a fixed-volume parcel, with upward buoyancy g rho(z+h)V and downward weight g rho(z)V, directly yields equation (11.1).",
+        "steps": [
+          {
+            "previousExpression": "m = \\rho(z)V, \\quad a = \\frac{d^{2}h}{dt^{2}}",
+            "resultExpression": "m a = \\rho(z)V \\frac{d^{2}h}{dt^{2}}",
+            "operation": "Form the parcel's inertial term from its mass and vertical acceleration.",
+            "explanation": "The parcel volume is V and its mass per unit volume at level z is rho(z).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "parcel_volume_definition_11_1",
+              "parcel_mass_and_weight_11_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F_{buoy} = +g\\rho(z+h)V, \\quad F_{weight} = -g\\rho(z)V",
+            "resultExpression": "F_{net} = g[\\rho(z+h)-\\rho(z)]V",
+            "operation": "Sum the upward buoyant force and downward gravitational force.",
+            "explanation": "The upward-minus-downward sign convention makes the net force positive upward.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upward_sign_convention_11_1",
+              "archimedes_buoyancy_11_1",
+              "parcel_mass_and_weight_11_1",
+              "no_other_vertical_forces_11_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\rho(z)V \\frac{d^{2}h}{dt^{2}} = F_{net}, \\quad F_{net} = g[\\rho(z+h)-\\rho(z)]V",
+            "resultExpression": "\\rho(z)V \\frac{d^{2}h}{dt^{2}} = g[\\rho(z+h)-\\rho(z)]V",
+            "operation": "Equate mass times acceleration to the net vertical force.",
+            "explanation": "This is the direct application of Newton's second law stated in the source.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "newton_second_law_vertical_11_1",
+              "upward_sign_convention_11_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt begins with 'where V is the volume of the parcel' and omits the immediately preceding description of the buoyancy force; the Archimedes force expression is therefore reconstructed as an implicit parcel-method assumption rather than from a numbered source equation.",
+          "rho=ρ(z), rhoPlus=ρ(z+h) are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_force_balance_11_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq1 (rho V d2h g rhoPlus : ℝ) : Prop :=\n  rho * V * d2h = g * (rhoPlus - rho) * V",
+        "declarationCode": "theorem vertical_force_balance_11_1 (rho V d2h g rhoPlus : ℝ) :\n    gfd11_eq1 rho V d2h g rhoPlus ↔\n      rho * V * d2h = g * (rhoPlus - rho) * V :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "V",
+          "d2h",
+          "g",
+          "rhoPlus"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_force_balance_11_1",
+            "description": "Vertical force balance on a displaced parcel"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.1"
+    },
+    {
+      "title": "Linearized density difference",
+      "summary": "The density difference in equation 11.1 is approximated by expanding rho(z+h) about z and retaining only the first-order term, giving (d rho/dz)h.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "11.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rho_smooth_near_z_eq003",
+          "statement": "The density profile is differentiable near z, so rho(z+h) admits a Taylor expansion about z.",
+          "explanation": "Differentiability is required to write the density difference as a derivative times h plus higher-order terms.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.1"
+          ]
+        },
+        {
+          "key": "taylor_expansion_eq003",
+          "statement": "Approximate rho(z+h) by its Taylor expansion about z.",
+          "explanation": "The textbook explicitly invokes a Taylor expansion for the density difference.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.1"
+          ]
+        },
+        {
+          "key": "small_vertical_displacement_eq003",
+          "statement": "The vertical displacement h is small compared with the scale over which density varies.",
+          "explanation": "Small h makes the second- and higher-order Taylor terms negligible relative to the linear term.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.1"
+          ]
+        },
+        {
+          "key": "first_order_truncation_eq003",
+          "statement": "Retain only the first-order term in h and neglect the remainder.",
+          "explanation": "The approximate symbol and the retained term (d rho/dz) h indicate first-order truncation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The density difference in equation 11.1 is approximated by expanding rho(z+h) about z and retaining only the first-order term, giving (d rho/dz)h.",
+        "steps": [
+          {
+            "previousExpression": "rho(z+h)-rho(z)",
+            "resultExpression": "rho(z) + h d rho/dz + (h^2/2) d^2 rho/dz^2 + ... - rho(z)",
+            "operation": "Expand rho(z+h) about z using Taylor's theorem.",
+            "explanation": "Smoothness permits the Taylor expansion, and rho(z) cancels.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rho_smooth_near_z_eq003",
+              "taylor_expansion_eq003"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h d rho/dz + (h^2/2) d^2 rho/dz^2 + ...",
+            "resultExpression": "h (d rho/dz)",
+            "operation": "Truncate after the first-order term in h.",
+            "explanation": "For sufficiently small h, the higher-order terms are neglected under the approximation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_vertical_displacement_eq003",
+              "first_order_truncation_eq003"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text does not state an explicit smoothness condition on rho or a quantitative bound such as |h| much smaller than the density vertical scale; it also gives no error remainder for the approximation.",
+          "The ≃ approximation is encoded as equality; drho is a scalar placeholder for dρ/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_difference_linearization_003",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq003 (rhoPlus rho drho h : ℝ) : Prop :=\n  rhoPlus - rho = drho * h",
+        "declarationCode": "theorem density_difference_linearization_003 (rhoPlus rho drho h : ℝ) :\n    gfd11_eq003 rhoPlus rho drho h ↔ rhoPlus - rho = drho * h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoPlus",
+          "rho",
+          "drho",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_difference_linearization_003",
+            "description": "Linearized density difference"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq003"
+    },
+    {
+      "title": "Buoyancy oscillation equation",
+      "summary": "Dividing equation (11.1) by V, linearizing rho(z+h)-rho(z) for small h, replacing rho(z) by rho0, and dividing by rho0 yields equation (11.2).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.2",
+        "11.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "density_smooth_differentiable_11_2",
+          "statement": "The background density rho(z) is differentiable with respect to z near the equilibrium level.",
+          "explanation": "Differentiability is needed to expand rho(z+h) in powers of h and write d rho/dz.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.2",
+          "equations": [
+            "11.1"
+          ]
+        },
+        {
+          "key": "displacement_small_11_2",
+          "statement": "The vertical displacement h is small enough that first-order Taylor expansion is accurate and terms of order h^2 can be neglected.",
+          "explanation": "The target is linear in h, so rho(z+h)-rho(z) is approximated by h d rho/dz.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.2",
+          "equations": [
+            "11.1"
+          ]
+        },
+        {
+          "key": "reference_density_approximation_11_2",
+          "statement": "The density multiplying the parcel acceleration can be approximated by the reference density rho0: rho(z) approximately equals rho0.",
+          "explanation": "Equation (11.1) has rho(z) multiplying d^2h/dt^2, whereas the target has the constant rho0 in the coefficient.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.2",
+          "equations": [
+            "11.1"
+          ]
+        },
+        {
+          "key": "reference_density_nonzero_11_2",
+          "statement": "The reference density rho0 is nonzero.",
+          "explanation": "It permits division by rho0 when rewriting the linearized equation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.2",
+          "equations": [
+            "11.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dividing equation (11.1) by V, linearizing rho(z+h)-rho(z) for small h, replacing rho(z) by rho0, and dividing by rho0 yields equation (11.2).",
+        "steps": [
+          {
+            "previousExpression": "rho(z) V d^2h/dt^2 = g [rho(z+h) - rho(z)] V",
+            "resultExpression": "rho(z) d^2h/dt^2 = g [rho(z+h) - rho(z)]",
+            "operation": "Divide both sides by the nonzero parcel volume V.",
+            "explanation": "The surrounding text states that equation (11.1) is divided by V before reducing to (11.2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho(z) d^2h/dt^2 = g [rho(z+h) - rho(z)]",
+            "resultExpression": "rho(z) d^2h/dt^2 = g [h d rho/dz + O(h^2)]",
+            "operation": "Apply the first-order Taylor expansion rho(z+h) = rho(z) + h d rho/dz + O(h^2).",
+            "explanation": "The difference in density is generated by the small vertical displacement h of the parcel.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "density_smooth_differentiable_11_2",
+              "displacement_small_11_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho(z) d^2h/dt^2 = g [h d rho/dz + O(h^2)]",
+            "resultExpression": "rho0 d^2h/dt^2 = g h d rho/dz",
+            "operation": "Retain the linear term and replace rho(z) by rho0 in the acceleration term.",
+            "explanation": "This gives the constant reference-density coefficient appearing in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_approximation_11_2",
+              "displacement_small_11_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho0 d^2h/dt^2 = g h d rho/dz",
+            "resultExpression": "d^2h/dt^2 - (g/rho0)(d rho/dz) h = 0",
+            "operation": "Divide by rho0 and move the right-hand term to the left-hand side.",
+            "explanation": "This is exactly target equation (11.2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_density_nonzero_11_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook does not display the Taylor expansion or the replacement of rho(z) by rho0 explicitly; those intermediate approximations are inferred from the compact statement that equation (11.1) reduces to (11.2) after division by V and from the form of the target.",
+          "drho is a scalar placeholder for dρ/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "buoyancy_oscillation_equation_11_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq2 (d2h g rho0 drho h : ℝ) : Prop :=\n  d2h - (g / rho0) * drho * h = 0",
+        "declarationCode": "theorem buoyancy_oscillation_equation_11_2 (d2h g rho0 drho h : ℝ) :\n    gfd11_eq2 d2h g rho0 drho h ↔\n      d2h - (g / rho0) * drho * h = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d2h",
+          "g",
+          "rho0",
+          "drho",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "buoyancy_oscillation_equation_11_2",
+            "description": "Buoyancy oscillation equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.2"
+    },
+    {
+      "title": "Brunt-Vaisala frequency definition",
+      "summary": "Equation (11.2) has the h-coefficient -(g/rho_0)d rho/dz, and under the stated positive-coefficient condition the text defines that coefficient to be N^2, yielding (11.3).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.3",
+        "11.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coefficient_positive_11_3",
+          "statement": "-\\frac{g}{\\rho_0}\\frac{d\\rho}{dz} > 0, \\text{ equivalently } \\frac{d\\rho}{dz} < 0",
+          "explanation": "The text restricts the definition of N^2 to the case where the coefficient in (11.2) is positive, so the oscillation frequency is real.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.3",
+          "equations": [
+            "11.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (11.2) has the h-coefficient -(g/rho_0)d rho/dz, and under the stated positive-coefficient condition the text defines that coefficient to be N^2, yielding (11.3).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d^2 h}{dt^2} - \\frac{g}{\\rho_0}\\frac{d\\rho}{dz} h = 0",
+            "resultExpression": "\\frac{d^2 h}{dt^2} + \\left[-\\frac{g}{\\rho_0}\\frac{d\\rho}{dz}\\right] h = 0",
+            "operation": "Identify the coefficient of h with the sign that makes the equation an oscillator equation.",
+            "explanation": "Equation (11.2) can be written with the bracket as the h-coefficient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{g}{\\rho_0}\\frac{d\\rho}{dz}",
+            "resultExpression": "N^{2} = -\\frac{g}{\\rho_0}\\frac{d\\rho}{dz}",
+            "operation": "Define N^2 as the positive h-coefficient.",
+            "explanation": "The source explicitly introduces N^2 as the name of this coefficient in the positive-coefficient case.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coefficient_positive_11_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "drho is a scalar placeholder for dρ/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "brunt_vaisala_frequency_11_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq3 (N2 g rho0 drho : ℝ) : Prop :=\n  N2 = -(g / rho0) * drho",
+        "declarationCode": "theorem brunt_vaisala_frequency_11_3 (N2 g rho0 drho : ℝ) :\n    gfd11_eq3 N2 g rho0 drho ↔ N2 = -(g / rho0) * drho :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "rho0",
+          "drho"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "brunt_vaisala_frequency_11_3",
+            "description": "Brunt-Vaisala frequency definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.3"
+    },
+    {
+      "title": "Ideal gas law",
+      "summary": "Under the explicit assumption that the air behaves as a single perfect gas, its equation of state is directly written in the form p = R rho T with constant R.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "single_perfect_gas_11_4",
+          "statement": "The air, treated as a mixture of gases, behaves as a single perfect gas.",
+          "explanation": "The perfect-gas model supplies the constitutive equation of state relating pressure, density, and absolute temperature.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.4",
+          "equations": []
+        },
+        {
+          "key": "gas_constant_R_11_4",
+          "statement": "R is the constant of a perfect gas, with R = C_p - C_v.",
+          "explanation": "Identifies the coefficient R in the perfect-gas equation of state.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.4",
+          "equations": []
+        },
+        {
+          "key": "full_pressure_and_density_11_4",
+          "statement": "The symbols p and rho denote the full pressure and density, and T is absolute temperature.",
+          "explanation": "Fixes the thermodynamic variables appearing in the equation of state.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.4",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Under the explicit assumption that the air behaves as a single perfect gas, its equation of state is directly written in the form p = R rho T with constant R.",
+        "steps": [
+          {
+            "previousExpression": "air modeled as a single perfect gas with full pressure p, full density rho, absolute temperature T, and gas constant R",
+            "resultExpression": "p = R rho T",
+            "operation": "Invoke the perfect-gas equation of state for the assumed single perfect gas",
+            "explanation": "The text explicitly introduces equation (11.4) as the equation of state under the stated perfect-gas assumption.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "single_perfect_gas_11_4",
+              "gas_constant_R_11_4",
+              "full_pressure_and_density_11_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly cite an earlier numbered equation for this step; the candidate equation 3.7 is algebraically equivalent to p = R rho T, but no direct textual citation to it occurs in surroundingText."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "ideal_gas_law_11_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq4 (p R rho T : ℝ) : Prop := p = R * rho * T",
+        "declarationCode": "theorem ideal_gas_law_11_4 (p R rho T : ℝ) :\n    gfd11_eq4 p R rho T ↔ p = R * rho * T :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "R",
+          "rho",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "ideal_gas_law_11_4",
+            "description": "Ideal gas law"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.4"
+    },
+    {
+      "title": "Poisson relation for density",
+      "summary": "Dividing the perfect-gas equation (11.4) by its reference-state value and combining it with integrated adiabatic first-law relation T/T0 = (rho/rho0)^(gamma-1) gives p/p0 = (rho/rho0)^gamma.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.5",
+        "11.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "single_perfect_gas_11_5",
+          "statement": "The air behaves as a single perfect gas with constant R = C_p - C_v.",
+          "explanation": "Justifies using p = R rho T and the constant specific-heat relations.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.5",
+          "equations": [
+            "11.4"
+          ]
+        },
+        {
+          "key": "adiabatic_reversible_parcel_11_5",
+          "statement": "Parcel displacements are adiabatic and reversible, so the parcel internal energy changes only through pressure work.",
+          "explanation": "Provides the adiabatic first-law relation used to relate changes in T and rho.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.5",
+          "equations": [
+            "11.4"
+          ]
+        },
+        {
+          "key": "calorically_perfect_relation_11_5",
+          "statement": "For the perfect gas, specific internal energy is e = C_v T with constant C_v.",
+          "explanation": "Converts the adiabatic first law into C_v dT - (p/rho^2) d rho = 0.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.5",
+          "equations": [
+            "11.4"
+          ]
+        },
+        {
+          "key": "gamma_specific_heat_ratio_11_5",
+          "statement": "gamma = C_p/C_v and R = C_p - C_v, hence R/C_v = gamma - 1.",
+          "explanation": "Turns the exponent R/C_v obtained from adiabatic expansion into gamma - 1.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.5",
+          "equations": [
+            "11.4"
+          ]
+        },
+        {
+          "key": "nonzero_reference_state_11_5",
+          "statement": "The reference pressure and density are nonzero, and the reference temperature satisfies p0 = R rho0 T0.",
+          "explanation": "Required to divide by p0 and rho0 and to normalize the relation at the reference state.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.5",
+          "equations": [
+            "11.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dividing the perfect-gas equation (11.4) by its reference-state value and combining it with integrated adiabatic first-law relation T/T0 = (rho/rho0)^(gamma-1) gives p/p0 = (rho/rho0)^gamma.",
+        "steps": [
+          {
+            "previousExpression": "p = R rho T and p0 = R rho0 T0",
+            "resultExpression": "p/p0 = (rho/rho0)(T/T0)",
+            "operation": "Divide Eq. (11.4) by its reference-state evaluation",
+            "explanation": "Eliminates R and expresses the pressure ratio through density and temperature ratios.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_reference_state_11_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "e = C_v T and de + p d(1/rho) = 0",
+            "resultExpression": "C_v dT - (p/rho^2) d rho = 0",
+            "operation": "Apply the adiabatic first law using d(1/rho) = -d rho/rho^2",
+            "explanation": "Gives the differential relation between temperature and density for an adiabatic parcel.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "adiabatic_reversible_parcel_11_5",
+              "calorically_perfect_relation_11_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C_v dT - (p/rho^2) d rho = 0 and p = R rho T",
+            "resultExpression": "dT/T = (R/C_v) d rho/rho",
+            "operation": "Substitute p = R rho T and rearrange",
+            "explanation": "Separates the temperature and density logarithmic differentials.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "single_perfect_gas_11_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dT/T = (R/C_v) d rho/rho",
+            "resultExpression": "T/T0 = (rho/rho0)^(gamma - 1)",
+            "operation": "Use R/C_v = gamma - 1 and integrate from the reference state to the current state",
+            "explanation": "Produces the adiabatic temperature-density relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gamma_specific_heat_ratio_11_5",
+              "nonzero_reference_state_11_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p/p0 = (rho/rho0)(T/T0) and T/T0 = (rho/rho0)^(gamma - 1)",
+            "resultExpression": "p/p0 = (rho/rho0)^gamma",
+            "operation": "Substitute the adiabatic temperature ratio and add exponents",
+            "explanation": "Yields the target relation in terms of pressure and density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook introduces Eq. (11.5) as the adiabatic conservation law without displaying the first-law integration; the reconstructed chain assumes the standard calorically perfect-gas relation e = C_v T. The extracted source prints C_i in the definition of gamma, evidently intending C_v.",
+          "Uses Real.rpow for the real exponent γ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poisson_relation_rho_11_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq5 (p p0 rho rho0 gamma : ℝ) : Prop :=\n  p / p0 = Real.rpow (rho / rho0) gamma",
+        "declarationCode": "theorem poisson_relation_rho_11_5 (p p0 rho rho0 gamma : ℝ) :\n    gfd11_eq5 p p0 rho rho0 gamma ↔\n      p / p0 = Real.rpow (rho / rho0) gamma :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "p0",
+          "rho",
+          "rho0",
+          "gamma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poisson_relation_rho_11_5",
+            "description": "Poisson relation for density"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.5"
+    },
+    {
+      "title": "Poisson relation for temperature",
+      "summary": "Combining p/p_0=(rho/rho_0)^gamma from (11.5) with p/p_0=(rho/rho_0)(T/T_0) obtained from (11.4) and the reference-state relation gives rho/rho_0=(T/T_0)^(1/(gamma-1)), which when substituted back yields (11.6).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.6",
+        "11.4",
+        "11.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reference_state_relation_11_6",
+          "statement": "p_0 = R \\rho_0 T_0",
+          "explanation": "This is equation (11.4) evaluated at the reference state and is used to form the current-to-reference pressure ratio.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.6",
+          "equations": [
+            "11.4",
+            "11.5"
+          ]
+        },
+        {
+          "key": "positive_fields_and_nonzero_references_11_6",
+          "statement": "p_0 \\ne 0, \\rho_0 \\ne 0, T_0 \\ne 0, \\rho > 0, T > 0, R \\ne 0",
+          "explanation": "Nonzero reference values permit ratios and cancellation; positivity of density and absolute temperature permits real fractional powers and division by rho/rho_0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.6",
+          "equations": [
+            "11.4",
+            "11.5"
+          ]
+        },
+        {
+          "key": "gamma_not_one_11_6",
+          "statement": "\\gamma - 1 \\ne 0",
+          "explanation": "The exponent 1/(gamma - 1) and the division used to isolate rho/rho_0 require gamma != 1.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.6",
+          "equations": [
+            "11.4",
+            "11.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining p/p_0=(rho/rho_0)^gamma from (11.5) with p/p_0=(rho/rho_0)(T/T_0) obtained from (11.4) and the reference-state relation gives rho/rho_0=(T/T_0)^(1/(gamma-1)), which when substituted back yields (11.6).",
+        "steps": [
+          {
+            "previousExpression": "p = R \\rho T; p_0 = R \\rho_0 T_0",
+            "resultExpression": "\\frac{p}{p_0} = \\frac{\\rho}{\\rho_0}\\frac{T}{T_0}",
+            "operation": "Take the ratio of (11.4) at the current and reference states and cancel R.",
+            "explanation": "The reference value T_0 satisfies the same perfect-gas relation at p_0 and rho_0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_state_relation_11_6",
+              "positive_fields_and_nonzero_references_11_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{p}{p_0} = \\frac{\\rho}{\\rho_0}\\frac{T}{T_0}; \\quad \\frac{p}{p_0} = \\left(\\frac{\\rho}{\\rho_0}\\right)^\\gamma",
+            "resultExpression": "\\frac{\\rho}{\\rho_0}\\frac{T}{T_0} = \\left(\\frac{\\rho}{\\rho_0}\\right)^\\gamma",
+            "operation": "Equate the two expressions for p/p_0.",
+            "explanation": "Equation (11.5) supplies the second expression for the same pressure ratio.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\rho}{\\rho_0}\\frac{T}{T_0} = \\left(\\frac{\\rho}{\\rho_0}\\right)^\\gamma",
+            "resultExpression": "\\frac{\\rho}{\\rho_0} = \\left(\\frac{T}{T_0}\\right)^{1/(\\gamma-1)}",
+            "operation": "Divide by rho/rho_0 to obtain T/T_0=(rho/rho_0)^(gamma-1), then raise both sides to the power 1/(gamma-1).",
+            "explanation": "This isolates the density ratio as a function of the temperature ratio.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_fields_and_nonzero_references_11_6",
+              "gamma_not_one_11_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{p}{p_0} = \\frac{\\rho}{\\rho_0}\\frac{T}{T_0}; \\quad \\frac{\\rho}{\\rho_0} = \\left(\\frac{T}{T_0}\\right)^{1/(\\gamma-1)}",
+            "resultExpression": "\\frac{p}{p_0} = \\left(\\frac{T}{T_0}\\right)^{1/(\\gamma-1)}\\frac{T}{T_0} = \\left(\\frac{T}{T_0}\\right)^{\\gamma/(\\gamma-1)}",
+            "operation": "Substitute the density ratio and add the exponents: 1/(gamma-1)+1 = gamma/(gamma-1).",
+            "explanation": "This gives equation (11.6).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_fields_and_nonzero_references_11_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.rpow."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poisson_relation_T_11_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq6 (p p0 T T0 gamma : ℝ) : Prop :=\n  p / p0 = Real.rpow (T / T0) (gamma / (gamma - 1))",
+        "declarationCode": "theorem poisson_relation_T_11_6 (p p0 T T0 gamma : ℝ) :\n    gfd11_eq6 p p0 T T0 gamma ↔\n      p / p0 = Real.rpow (T / T0) (gamma / (gamma - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "p0",
+          "T",
+          "T0",
+          "gamma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poisson_relation_T_11_6",
+            "description": "Poisson relation for temperature"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.6"
+    },
+    {
+      "title": "Density-temperature Poisson relation",
+      "summary": "Combining the ideal-gas relation 11.4 at the state and reference state with the temperature-dependent pressure ratio 11.6 yields rho/rho0 = (T/T0)^{1/(gamma-1)}.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.7",
+        "11.4",
+        "11.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reference_state_obeys_ideal_gas_11_7",
+          "statement": "p_0 = R \\rho_0 T_0 (equivalently T_0 = p_0/(R\\rho_0))",
+          "explanation": "This reference-state form of 11.4 is needed to divide the ideal-gas relation and obtain the pressure ratio.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.7",
+          "equations": [
+            "11.4",
+            "11.6"
+          ]
+        },
+        {
+          "key": "nonzero_positive_scales_11_7",
+          "statement": "p_0, \\rho, \\rho_0, T, and T_0 are nonzero, with T and T_0 positive absolute temperatures",
+          "explanation": "These nonzero denominators are required when forming the ratios and dividing by T/T0; positive temperature makes the real powers well defined physically.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.7",
+          "equations": [
+            "11.4",
+            "11.6"
+          ]
+        },
+        {
+          "key": "gamma_not_equal_to_one_11_7",
+          "statement": "\\gamma \\ne 1",
+          "explanation": "The exponent 1/(gamma - 1) and the simplification gamma/(gamma - 1) - 1 = 1/(gamma - 1) require gamma != 1; for the stated perfect gas gamma = Cp/Cv > 1.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.7",
+          "equations": [
+            "11.4",
+            "11.6"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining the ideal-gas relation 11.4 at the state and reference state with the temperature-dependent pressure ratio 11.6 yields rho/rho0 = (T/T0)^{1/(gamma-1)}.",
+        "steps": [
+          {
+            "previousExpression": "p = R \\rho T, \\quad T_0 = p_0/(R\\rho_0)",
+            "resultExpression": "\\frac{p}{p_0} = \\frac{\\rho}{\\rho_0}\\frac{T}{T_0}",
+            "operation": "Divide the ideal-gas relation 11.4 by its reference-state form and cancel the common constant R.",
+            "explanation": "Equation 11.4 applied at the reference state gives p0 = R rho0 T0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_state_obeys_ideal_gas_11_7",
+              "nonzero_positive_scales_11_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{p}{p_0} = \\frac{\\rho}{\\rho_0}\\frac{T}{T_0}, \\quad \\frac{p}{p_0} = \\left(\\frac{T}{T_0}\\right)^{\\gamma/(\\gamma-1)}",
+            "resultExpression": "\\frac{\\rho}{\\rho_0}\\frac{T}{T_0} = \\left(\\frac{T}{T_0}\\right)^{\\gamma/(\\gamma-1)}",
+            "operation": "Equate the two expressions for the pressure ratio p/p0.",
+            "explanation": "Equation 11.6 supplies the same pressure ratio directly in terms of T/T0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\rho}{\\rho_0}\\frac{T}{T_0} = \\left(\\frac{T}{T_0}\\right)^{\\gamma/(\\gamma-1)}",
+            "resultExpression": "\\frac{\\rho}{\\rho_0} = \\left(\\frac{T}{T_0}\\right)^{1/(\\gamma-1)}",
+            "operation": "Divide both sides by T/T0 and simplify gamma/(gamma - 1) - 1 = 1/(gamma - 1).",
+            "explanation": "This isolates the density ratio and gives 11.7.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_positive_scales_11_7",
+              "gamma_not_equal_to_one_11_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.rpow."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poisson_relation_T_rho_11_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq7 (rho rho0 T T0 gamma : ℝ) : Prop :=\n  rho / rho0 = Real.rpow (T / T0) (1 / (gamma - 1))",
+        "declarationCode": "theorem poisson_relation_T_rho_11_7 (rho rho0 T T0 gamma : ℝ) :\n    gfd11_eq7 rho rho0 T T0 gamma ↔\n      rho / rho0 = Real.rpow (T / T0) (1 / (gamma - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "rho0",
+          "T",
+          "T0",
+          "gamma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poisson_relation_T_rho_11_7",
+            "description": "Density-temperature Poisson relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.7"
+    },
+    {
+      "title": "Hydrostatic balance",
+      "summary": "Setting the velocities and deviatoric stresses to zero in the momentum equations eliminates horizontal pressure gradients, makes p a function of z alone, and reduces the vertical momentum equation to dp/dz = -ρg.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "11.8",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "no_motion_11_8",
+          "statement": "The atmosphere is at rest, so u = v = w = 0.",
+          "explanation": "This eliminates the velocity-product terms, material accelerations, and Coriolis terms in the momentum equations.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.8",
+          "equations": [
+            "3.2",
+            "3.3",
+            "3.4"
+          ]
+        },
+        {
+          "key": "static_equilibrium_11_8",
+          "statement": "The atmosphere is in static equilibrium, so accelerations and time-dependent tendencies vanish.",
+          "explanation": "Static equilibrium justifies retaining only the stationary pressure and gravity terms in the reduced vertical momentum balance.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.8",
+          "equations": [
+            "3.2",
+            "3.3",
+            "3.4"
+          ]
+        },
+        {
+          "key": "zero_deviatoric_stress_at_rest_11_8",
+          "statement": "At rest, deviatoric viscous-stress components and their divergences vanish, leaving only isotropic pressure stress.",
+          "explanation": "This removes the τ stress-gradient terms from equations 3.2, 3.3, and 3.4.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.8",
+          "equations": [
+            "3.2",
+            "3.3",
+            "3.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting the velocities and deviatoric stresses to zero in the momentum equations eliminates horizontal pressure gradients, makes p a function of z alone, and reduces the vertical momentum equation to dp/dz = -ρg.",
+        "steps": [
+          {
+            "previousExpression": "Equations 3.2 and 3.3 with u = v = w = 0 and vanishing stress divergences",
+            "resultExpression": "∂p/∂x = 0 and ∂p/∂y = 0, hence p = p(z)",
+            "operation": "Set all velocity and acceleration terms to zero and remove the deviatoric stress divergences.",
+            "explanation": "Static equilibrium without horizontal pressure gradients makes pressure depend only on height.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_motion_11_8",
+              "static_equilibrium_11_8",
+              "zero_deviatoric_stress_at_rest_11_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Equation 3.4 with u = v = w = 0 and vanishing stress divergences",
+            "resultExpression": "0 = -∂p/∂z - ρg",
+            "operation": "Set the material acceleration, Coriolis term, and viscous stress divergences to zero.",
+            "explanation": "This is the stationary vertical balance between pressure gradient and gravity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "no_motion_11_8",
+              "static_equilibrium_11_8",
+              "zero_deviatoric_stress_at_rest_11_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 = -∂p/∂z - ρg with p = p(z)",
+            "resultExpression": "dp/dz = -ρg",
+            "operation": "Replace ∂p/∂z by dp/dz because p depends only on z, then multiply by -1 and rearrange.",
+            "explanation": "This yields the one-dimensional hydrostatic balance in the form of equation 11.8.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "static_equilibrium_11_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text does not explicitly state that deviatoric stresses vanish at rest or show the horizontal-momentum reduction; this derivation supplies the standard static-fluid assumption and obtains p = p(z) from equations 3.2 and 3.3.",
+          "dpdz is a scalar placeholder for dp/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "hydrostatic_equation_11_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq8 (dpdz rho g : ℝ) : Prop :=\n  dpdz = -rho * g",
+        "declarationCode": "theorem hydrostatic_equation_11_8 (dpdz rho g : ℝ) :\n    gfd11_eq8 dpdz rho g ↔ dpdz = -rho * g :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dpdz",
+          "rho",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "hydrostatic_equation_11_8",
+            "description": "Hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.8"
+    },
+    {
+      "title": "Dry adiabatic lapse rate",
+      "summary": "Taking the ratio of (11.6) and (11.7) with (11.4), differentiating (11.6), and substituting hydrostatic balance (11.8) gives dT/dz = -(gamma - 1)g/(gamma R), which equals -g/Cp under Cp = gamma R/(gamma - 1).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.9",
+        "11.4",
+        "11.6",
+        "11.7",
+        "11.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reference_state_independent_of_z_11_9",
+          "statement": "p0, rho0, and T0 are independent of z.",
+          "explanation": "Needed to differentiate (11.6) and (11.7) without generating derivatives of the reference values.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.9",
+          "equations": [
+            "11.4",
+            "11.6",
+            "11.7",
+            "11.8"
+          ]
+        },
+        {
+          "key": "constant_thermodynamic_properties_11_9",
+          "statement": "gamma, R, and the gas composition are constant along the column, with gamma > 1 and R > 0.",
+          "explanation": "Allows the exponent gamma/(gamma - 1) to be treated as constant when differentiating and permits division by R and gamma.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.9",
+          "equations": [
+            "11.4",
+            "11.6",
+            "11.7",
+            "11.8"
+          ]
+        },
+        {
+          "key": "positive_differentiable_profiles_11_9",
+          "statement": "p(z), rho(z), and T(z) are differentiable and positive along the column.",
+          "explanation": "Required to take logarithms, divide by p, rho, and T, and cancel rho.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.9",
+          "equations": [
+            "11.4",
+            "11.6",
+            "11.7",
+            "11.8"
+          ]
+        },
+        {
+          "key": "cp_gamma_relation_11_9",
+          "statement": "Cp = gamma R/(gamma - 1), equivalently (gamma - 1)/(gamma R) = 1/Cp.",
+          "explanation": "Converts the first form of the lapse rate, -(gamma - 1)g/(gamma R), into the target form -g/Cp.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.9",
+          "equations": [
+            "11.4",
+            "11.6",
+            "11.7",
+            "11.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the ratio of (11.6) and (11.7) with (11.4), differentiating (11.6), and substituting hydrostatic balance (11.8) gives dT/dz = -(gamma - 1)g/(gamma R), which equals -g/Cp under Cp = gamma R/(gamma - 1).",
+        "steps": [
+          {
+            "previousExpression": "(p/p0) = (T/T0)^(gamma/(gamma-1)) and rho/rho0 = (T/T0)^(1/(gamma-1))",
+            "resultExpression": "p/rho = (p0/rho0)(T/T0)",
+            "operation": "Divide equation (11.6) by equation (11.7) and subtract the exponents.",
+            "explanation": "Eliminates most of the temperature power and relates pressure and density through T.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_differentiable_profiles_11_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6",
+              "11.7",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p/rho = (p0/rho0)(T/T0)",
+            "resultExpression": "p/rho = R T",
+            "operation": "Use (11.4) at the reference state, p0 = R rho0 T0, so p0/(rho0 T0) = R.",
+            "explanation": "Provides the pressure-to-density-temperature factor needed later.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_state_independent_of_z_11_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6",
+              "11.7",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ln(p/p0) = gamma/(gamma-1) ln(T/T0)",
+            "resultExpression": "(1/p) dp/dz = gamma/(gamma-1)(1/T) dT/dz",
+            "operation": "Differentiate logarithmically with respect to z using z-independent p0, T0 and constant gamma.",
+            "explanation": "Expresses the vertical pressure gradient in terms of the vertical temperature gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reference_state_independent_of_z_11_9",
+              "constant_thermodynamic_properties_11_9",
+              "positive_differentiable_profiles_11_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6",
+              "11.7",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(1/p) dp/dz = gamma/(gamma-1)(1/T) dT/dz and dp/dz = -rho g",
+            "resultExpression": "-rho g/p = gamma/(gamma-1)(1/T) dT/dz",
+            "operation": "Substitute the hydrostatic relation (11.8) for dp/dz.",
+            "explanation": "Eliminates the vertical derivative of pressure.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_differentiable_profiles_11_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6",
+              "11.7",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-rho g/p = gamma/(gamma-1)(1/T) dT/dz",
+            "resultExpression": "dT/dz = -((gamma-1)/gamma)(g/R)",
+            "operation": "Multiply by T, solve for dT/dz, and use rho T/p = 1/R from p/rho = R T.",
+            "explanation": "Cancels rho and T and introduces R in the denominator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_thermodynamic_properties_11_9",
+              "positive_differentiable_profiles_11_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6",
+              "11.7",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dT/dz = -((gamma-1)/gamma)(g/R)",
+            "resultExpression": "dT/dz = -g/Cp",
+            "operation": "Use Cp = gamma R/(gamma - 1), so (gamma - 1)/(gamma R) = 1/Cp.",
+            "explanation": "Produces the alternative form involving the specific heat at constant pressure.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cp_gamma_relation_11_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.6",
+              "11.7",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly state the use of (11.4) or (11.8); their roles are inferred from the stated elimination of p and rho together with the preceding ideal-gas and hydrostatic equations.",
+          "The relation Cp = gamma R/(gamma - 1) is not displayed in the supplied surrounding text and is treated as an implicit standard ideal-gas thermodynamic identity.",
+          "Stated as a conjunction of the two equal forms."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "dry_adiabatic_lapse_rate_11_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq9 (dTdz gamma g R Cp : ℝ) : Prop :=\n  dTdz = -((gamma - 1) / gamma) * (g / R) ∧ dTdz = -g / Cp",
+        "declarationCode": "theorem dry_adiabatic_lapse_rate_11_9 (dTdz gamma g R Cp : ℝ) :\n    gfd11_eq9 dTdz gamma g R Cp ↔\n      dTdz = -((gamma - 1) / gamma) * (g / R) ∧ dTdz = -g / Cp :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dTdz",
+          "gamma",
+          "g",
+          "R",
+          "Cp"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "dry_adiabatic_lapse_rate_11_9",
+            "description": "Dry adiabatic lapse rate"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.9"
+    },
+    {
+      "title": "Parcel buoyancy force expansion",
+      "summary": "Hydrostatic and adiabatic adjustments give the parcel density at z+h, linearizing the ambient density gives ρ(z+h), and substitution into the buoyancy-force expression yields F ≈ g[(dρ/dz) + ρg/(γRT)]h.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.8",
+        "11.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "buoyancy_per_volume_eq012",
+          "statement": "The upward buoyancy force per unit volume is g(ρ_ambient - ρ_parcel).",
+          "explanation": "This gives the first equality in the target equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.8",
+            "11.5"
+          ]
+        },
+        {
+          "key": "small_h_ambient_linearization_eq012",
+          "statement": "For small vertical displacement h, ρ(z+h) ≈ ρ(z) + (dρ/dz)h.",
+          "explanation": "Linearizing the ambient stratification in h supplies the density at the parcel's new level.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.8",
+            "11.5"
+          ]
+        },
+        {
+          "key": "adiabatic_displacement_eq012",
+          "statement": "The parcel is displaced adiabatically upward by a small distance h.",
+          "explanation": "This permits use of the adiabatic relation to determine the parcel's density change.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.8",
+            "11.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Hydrostatic and adiabatic adjustments give the parcel density at z+h, linearizing the ambient density gives ρ(z+h), and substitution into the buoyancy-force expression yields F ≈ g[(dρ/dz) + ρg/(γRT)]h.",
+        "steps": [
+          {
+            "previousExpression": "ρ_ambient - ρ_parcel",
+            "resultExpression": "F = g[ρ_ambient - ρ_parcel]",
+            "operation": "insert the stated buoyancy force per unit volume",
+            "explanation": "The upward force per volume is proportional to the density difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "buoyancy_per_volume_eq012"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ρ_ambient at height z+h",
+            "resultExpression": "ρ_ambient = ρ(z+h) ≈ ρ(z) + (dρ/dz)h",
+            "operation": "first-order Taylor expansion in h",
+            "explanation": "The ambient profile is linearized over the small displacement.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_h_ambient_linearization_eq012"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "hydrostatic pressure change over h",
+            "resultExpression": "δp ≈ -ρgh",
+            "operation": "apply equation (11.8) over a small vertical displacement",
+            "explanation": "Static hydrostatic balance gives the parcel's pressure decrease on ascent.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_h_ambient_linearization_eq012"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "δp and the adiabatic pressure-density relation",
+            "resultExpression": "δρ = -ρgh/(γRT), ρ_parcel = ρ′ = ρ(z) - ρgh/(γRT)",
+            "operation": "use the adiabatic constraint to compute the first-order density change",
+            "explanation": "The displaced parcel expands adiabatically, reducing its density by ρgh/(γRT).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "adiabatic_displacement_eq012"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F = g[ρ(z+h) - ρ′] ≈ g[ρ(z) + (dρ/dz)h - (ρ(z) - ρgh/(γRT))]",
+            "resultExpression": "F ≈ g[(dρ/dz) + ρg/(γRT)]h",
+            "operation": "cancel the common local density ρ(z) and factor h",
+            "explanation": "Collecting the first-order density contributions gives the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_h_ambient_linearization_eq012",
+              "adiabatic_displacement_eq012"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Three-step chain of equalities; derivative term drho is a scalar placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "parcel_force_expansion_012",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq012 (F g rhoAmbient rhoParcel rhoPlus drho rho gamma R T h : ℝ) : Prop :=\n  F = g * (rhoAmbient - rhoParcel) ∧\n    F = g * (rhoPlus - rhoParcel) ∧\n    F = g * (drho + rho * g / (gamma * R * T)) * h",
+        "declarationCode": "theorem parcel_force_expansion_012\n    (F g rhoAmbient rhoParcel rhoPlus drho rho gamma R T h : ℝ) :\n    gfd11_eq012 F g rhoAmbient rhoParcel rhoPlus drho rho gamma R T h ↔\n      F = g * (rhoAmbient - rhoParcel) ∧\n        F = g * (rhoPlus - rhoParcel) ∧\n        F = g * (drho + rho * g / (gamma * R * T)) * h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "F",
+          "g",
+          "rhoAmbient",
+          "rhoParcel",
+          "rhoPlus",
+          "drho",
+          "rho",
+          "gamma",
+          "R",
+          "T",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "parcel_force_expansion_012",
+            "description": "Parcel buoyancy force expansion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq012"
+    },
+    {
+      "title": "Linearized parcel buoyancy force",
+      "summary": "Linearizing the adiabatic parcel temperature change and the environmental temperature change, converting their temperature contrast at common pressure into density contrast via the ideal-gas law, and multiplying by gravity with the upward-buoyancy sign gives the target restoring force density.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "11.4",
+        "11.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "parcel_pressure_equilibrium_eq013",
+          "statement": "After an upward displacement h, the parcel pressure quickly equals the ambient pressure at z + h.",
+          "explanation": "Needed to compare parcel and environmental densities at a common pressure using p = R rho T.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.4",
+            "11.9"
+          ]
+        },
+        {
+          "key": "small_displacement_linearization_eq013",
+          "statement": "The displacement h is small enough that temperature and density changes are linearized to first order in h, discarding O(h^2).",
+          "explanation": "Explains why the target relation is approximate, as indicated by the symbol simeq.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.4",
+            "11.9"
+          ]
+        },
+        {
+          "key": "buoyancy_force_density_eq013",
+          "statement": "For an upward displacement, the net vertical buoyancy force per unit volume is F = g (rho_env - rho_parcel).",
+          "explanation": "Converts the parcel-environment density excess into the restoring force appearing in the target equation; positive F points upward.",
+          "explicitInSource": false,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.4",
+            "11.9"
+          ]
+        },
+        {
+          "key": "positive_local_scales_eq013",
+          "statement": "The local density rho and temperature T are positive and finite.",
+          "explanation": "Required for division by T and for interpreting density inversely proportional to temperature.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.4",
+            "11.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Linearizing the adiabatic parcel temperature change and the environmental temperature change, converting their temperature contrast at common pressure into density contrast via the ideal-gas law, and multiplying by gravity with the upward-buoyancy sign gives the target restoring force density.",
+        "steps": [
+          {
+            "previousExpression": "dT_p/dz = -g/C_p",
+            "resultExpression": "T_p(z+h) \\simeq T - (g/C_{p}) h",
+            "operation": "Integrate the adiabatic lapse rate over a small upward displacement h.",
+            "explanation": "The parcel cools adiabatically as it is displaced upward.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_displacement_linearization_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "T_e(z)",
+            "resultExpression": "T_e(z+h) \\simeq T + (dT/dz) h",
+            "operation": "Linearize the environmental temperature field about z.",
+            "explanation": "The ambient temperature change over h is set by the local environmental gradient dT/dz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_displacement_linearization_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "T_p(z+h) - T_e(z+h)",
+            "resultExpression": "T_p - T_e \\simeq - (dT/dz + g/C_p) h",
+            "operation": "Subtract the environmental temperature from the parcel temperature.",
+            "explanation": "Positive dT/dz + g/C_p makes the upward-displaced parcel colder and therefore denser than its surroundings.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_displacement_linearization_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p = R \\rho T at common pressure with T_p - T_e",
+            "resultExpression": "\\rho_p - \\rho_e \\simeq -\\rho (T_p - T_e)/T = (\\rho/T)(dT/dz + g/C_p) h",
+            "operation": "Apply the ideal-gas relation at fixed pressure and linearize rho in temperature.",
+            "explanation": "At the same pressure, a colder parcel has proportionally higher density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "parcel_pressure_equilibrium_eq013",
+              "small_displacement_linearization_eq013",
+              "positive_local_scales_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F = g (\\rho_e - \\rho_p) = -g (\\rho_p - \\rho_e)",
+            "resultExpression": "F \\simeq - \\frac{\\rho g}{T} (dT/dz + g/C_p) h",
+            "operation": "Substitute the density difference and reverse sign for an upward restoring force.",
+            "explanation": "A positive density excess of the parcel gives a downward force, yielding the negative sign in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "buoyancy_force_density_eq013"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.4",
+              "11.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The immediate unnumbered density-form force equation before the target (internal id eq012) is not included among candidateEquations, so it is reconstructed from the earlier numbered relations and implicit buoyancy assumptions.",
+          "Equation 11.11 is displayed only after the target; it confirms the temperature combination but was not used as an earlier source.",
+          "The explicit display of 11.4 lies outside the provided surroundingText; the quoted literal R T combination appears in the adjacent N^2 density expression, so direct textual support for the ideal-gas step is weaker than for 11.9.",
+          "The ≃ approximation is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "parcel_force_linear_013",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq013 (F rho g T dTdz Cp h : ℝ) : Prop :=\n  F = -(rho * g / T) * (dTdz + g / Cp) * h",
+        "declarationCode": "theorem parcel_force_linear_013 (F rho g T dTdz Cp h : ℝ) :\n    gfd11_eq013 F rho g T dTdz Cp h ↔\n      F = -(rho * g / T) * (dTdz + g / Cp) * h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "F",
+          "rho",
+          "g",
+          "T",
+          "dTdz",
+          "Cp",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "parcel_force_linear_013",
+            "description": "Linearized parcel buoyancy force"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq013"
+    },
+    {
+      "title": "Brunt-Vaisala frequency in density form",
+      "summary": "Adiabatic pressure matching of a displaced parcel gives its density gradient as -rho g/(gamma R T); subtracting this from the environmental gradient and linearizing the buoyancy force yields N^2 = -(g/rho)(d rho/dz + rho g/(gamma R T)).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.10",
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4",
+        "11.5",
+        "11.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "adiabatic_parcel_displacement_11_10",
+          "statement": "A displaced parcel evolves reversibly and adiabatically, so its pressure and density satisfy p_p proportional to rho_p^gamma.",
+          "explanation": "This permits equation 11.5 to be applied to the parcel when computing its density after displacement.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.10",
+          "equations": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "11.5",
+            "11.8"
+          ]
+        },
+        {
+          "key": "parcel_pressure_matches_environment_11_10",
+          "statement": "At each displaced level the parcel pressure equals the local environmental pressure.",
+          "explanation": "This allows dp_p/dz to be replaced by the environmental hydrostatic gradient dp/dz = -rho g.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.10",
+          "equations": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "11.5",
+            "11.8"
+          ]
+        },
+        {
+          "key": "small_vertical_displacement_11_10",
+          "statement": "The displacement h is small enough that density changes are linearized in h and terms O(h^2) are negligible.",
+          "explanation": "The density difference is evaluated as a first derivative times h, producing a linear oscillation equation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.10",
+          "equations": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "11.5",
+            "11.8"
+          ]
+        },
+        {
+          "key": "smooth_nonzero_background_11_10",
+          "statement": "At the reference level rho > 0 and T > 0, and rho(z) is differentiable.",
+          "explanation": "These conditions make the density derivative and the division by rho and gamma R T meaningful.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.10",
+          "equations": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "11.5",
+            "11.8"
+          ]
+        },
+        {
+          "key": "local_constant_gravity_11_10",
+          "statement": "The gravitational acceleration g is effectively constant over the parcel displacement.",
+          "explanation": "This lets the same g appear in hydrostatic balance and in the buoyancy acceleration.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.10",
+          "equations": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "11.5",
+            "11.8"
+          ]
+        },
+        {
+          "key": "conserved_parcel_mass_11_10",
+          "statement": "The displaced parcel retains its mass and identity, with no mixing or entrainment during the small displacement.",
+          "explanation": "This validates using the parcel mass rho V on the left side of the force balance and the local density contrast on the right.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.10",
+          "equations": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "11.5",
+            "11.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Adiabatic pressure matching of a displaced parcel gives its density gradient as -rho g/(gamma R T); subtracting this from the environmental gradient and linearizing the buoyancy force yields N^2 = -(g/rho)(d rho/dz + rho g/(gamma R T)).",
+        "steps": [
+          {
+            "previousExpression": "p_p/p_0 = (rho_p/rho_0)^gamma",
+            "resultExpression": "d rho_p/rho_p = (1/gamma) dp_p/p_p",
+            "operation": "Take logarithmic differentials along the parcel's adiabatic path.",
+            "explanation": "Equation 11.5 gives p_p proportional to rho_p^gamma, so an infinitesimal adiabatic change satisfies dp_p/p_p = gamma d rho_p/rho_p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "adiabatic_parcel_displacement_11_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4",
+              "11.5",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d rho_p/dz = (rho_p/(gamma p_p)) dp_p/dz",
+            "resultExpression": "d rho_p/dz = -rho^2 g/(gamma p) = -rho g/(gamma R T)",
+            "operation": "Use pressure matching, hydrostatic balance, and the ideal-gas law.",
+            "explanation": "Pressure matching gives dp_p/dz = dp/dz = -rho g from 11.8 at the reference level; then p = R rho T from 11.4 eliminates p.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "parcel_pressure_matches_environment_11_10",
+              "adiabatic_parcel_displacement_11_10",
+              "smooth_nonzero_background_11_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4",
+              "11.5",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho_env(z+h) ~ rho(z) + (d rho/dz)h; rho_p(z+h) ~ rho(z) + [-rho g/(gamma R T)]h",
+            "resultExpression": "rho_env(z+h) - rho_p(z+h) = [d rho/dz + rho g/(gamma R T)]h + O(h^2)",
+            "operation": "Taylor-expand the environmental and parcel densities to first order at the displaced level.",
+            "explanation": "The environmental fluid follows rho(z), while the parcel follows its adiabatic density gradient computed above.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_vertical_displacement_11_10",
+              "smooth_nonzero_background_11_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4",
+              "11.5",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho V h'' = g [rho_env(z+h) - rho_p(z+h)] V",
+            "resultExpression": "h'' = (g/rho)[d rho/dz + rho g/(gamma R T)]h + O(h^2)",
+            "operation": "Use the parcel buoyancy balance analogous to 11.1 with the compressible parcel density.",
+            "explanation": "The net upward acceleration is the buoyancy force divided by the parcel mass, after cancelling the common volume.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_vertical_displacement_11_10",
+              "conserved_parcel_mass_11_10",
+              "local_constant_gravity_11_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4",
+              "11.5",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h'' + N^2 h = 0",
+            "resultExpression": "N^2 = -(g/rho)[d rho/dz + rho g/(gamma R T)]",
+            "operation": "Identify N^2 as the negative coefficient of h in the harmonic-oscillator form represented by 11.2-11.3.",
+            "explanation": "Comparing the linearized displacement equation with h'' + N^2 h = 0 gives the target expression.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_nonzero_background_11_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4",
+              "11.5",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target surroundingText contains equations 11.10 and 11.11 and the stability commentary but omits the prose and equations 11.1-11.9; evidence quotes for those earlier equations are therefore taken verbatim from the candidate equation raws supplied with the request.",
+          "The prose explicitly requiring undiluted adiabatic parcel motion, instantaneous pressure matching, and small-displacement linearization is not present in the supplied excerpt, so those assumptions are marked explicitInSource=false.",
+          "drho is a scalar placeholder for dρ/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "brunt_vaisala_density_11_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq10 (N2 g rho drho rhoVal gamma R T : ℝ) : Prop :=\n  N2 = -(g / rho) * (drho + rhoVal * g / (gamma * R * T))",
+        "declarationCode": "theorem brunt_vaisala_density_11_10 (N2 g rho drho rhoVal gamma R T : ℝ) :\n    gfd11_eq10 N2 g rho drho rhoVal gamma R T ↔\n      N2 = -(g / rho) * (drho + rhoVal * g / (gamma * R * T)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "rho",
+          "drho",
+          "rhoVal",
+          "gamma",
+          "R",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "brunt_vaisala_density_11_10",
+            "description": "Brunt-Vaisala frequency in density form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.10"
+    },
+    {
+      "title": "Brunt-Vaisala frequency in temperature form",
+      "summary": "Starting from 11.10, differentiating p = rho R T under hydrostatic balance expresses d rho/dz in terms of dT/dz, and using R/Cp = (gamma - 1)/gamma yields 11.11.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.11",
+        "11.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ideal_gas_law_11_11",
+          "statement": "p = rho R T, with a constant specific gas constant R and a smooth vertical field.",
+          "explanation": "Needed to differentiate pressure in terms of density and temperature and then eliminate dp/dz.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.11",
+          "equations": [
+            "11.10"
+          ]
+        },
+        {
+          "key": "hydrostatic_balance_11_11",
+          "statement": "dp/dz = -rho g.",
+          "explanation": "Needed to eliminate the vertical pressure derivative after differentiating p = rho R T.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.11",
+          "equations": [
+            "11.10"
+          ]
+        },
+        {
+          "key": "cp_gamma_identity_11_11",
+          "statement": "(Cp - Cv) = R and gamma = Cp/Cv, hence R/Cp = (gamma - 1)/gamma.",
+          "explanation": "Needed to identify the remaining thermodynamic factor with R/Cp and obtain the g/Cp term.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.11",
+          "equations": [
+            "11.10"
+          ]
+        },
+        {
+          "key": "regular_nonzero_fields_11_11",
+          "statement": "rho and T are differentiable and nonzero where the identity is evaluated.",
+          "explanation": "Allows differentiation and division by rho and T.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.11",
+          "equations": [
+            "11.10"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from 11.10, differentiating p = rho R T under hydrostatic balance expresses d rho/dz in terms of dT/dz, and using R/Cp = (gamma - 1)/gamma yields 11.11.",
+        "steps": [
+          {
+            "previousExpression": "p = rho R T",
+            "resultExpression": "dp/dz = R (T d rho/dz + rho dT/dz) = -rho g",
+            "operation": "differentiate the ideal-gas relation with respect to z and impose hydrostatic balance",
+            "explanation": "Converts the density derivative into temperature and pressure contributions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ideal_gas_law_11_11",
+              "hydrostatic_balance_11_11",
+              "regular_nonzero_fields_11_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "R (T d rho/dz + rho dT/dz) = -rho g",
+            "resultExpression": "d rho/dz = -(rho/T) dT/dz - rho g/(R T)",
+            "operation": "solve for d rho/dz",
+            "explanation": "Provides an expression for the ambient density gradient appearing in 11.10.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "regular_nonzero_fields_11_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d rho/dz + rho g/(gamma R T)",
+            "resultExpression": "-(rho/T) dT/dz - (rho g/(R T)) (1 - 1/gamma)",
+            "operation": "substitute the density gradient and combine the two pressure-correction terms",
+            "explanation": "Simplifies the bracket in 11.10.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ideal_gas_law_11_11",
+              "hydrostatic_balance_11_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "N^2 = -(g/rho) [ -(rho/T) dT/dz - (rho g/(R T)) (1 - 1/gamma) ]",
+            "resultExpression": "N^2 = (g/T) dT/dz + (g^2/(R T)) ((gamma - 1)/gamma)",
+            "operation": "multiply by -g/rho and use 1 - 1/gamma = (gamma - 1)/gamma",
+            "explanation": "Produces the temperature-gradient form before applying the heat-capacity relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "regular_nonzero_fields_11_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(gamma - 1)/gamma = R/Cp",
+            "resultExpression": "N^2 = (g/T) dT/dz + g^2/(Cp T) = (g/T) (dT/dz + g/Cp)",
+            "operation": "replace (gamma - 1)/(R gamma) by 1/Cp and factor g/T",
+            "explanation": "Yields equation 11.11 exactly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cp_gamma_identity_11_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText does not provide verbatim evidence for equations 11.4, 11.8, or the heat-capacity identity, so those relations are represented as implicit assumptions rather than sourceEquations.",
+          "dTdz is a scalar placeholder for dT/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "brunt_vaisala_temperature_11_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq11 (N2 g T dTdz Cp : ℝ) : Prop :=\n  N2 = (g / T) * (dTdz + g / Cp)",
+        "declarationCode": "theorem brunt_vaisala_temperature_11_11 (N2 g T dTdz Cp : ℝ) :\n    gfd11_eq11 N2 g T dTdz Cp ↔ N2 = (g / T) * (dTdz + g / Cp) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "T",
+          "dTdz",
+          "Cp"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "brunt_vaisala_temperature_11_11",
+            "description": "Brunt-Vaisala frequency in temperature form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.11"
+    },
+    {
+      "title": "Poisson relation with potential temperature",
+      "summary": "Equation (11.6), with its reference temperature T0 identified as the potential temperature θ at the same reference pressure p0, directly gives the target relation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "potential_temperature_is_reference_temperature_eq016",
+          "statement": "For a parcel at temperature T and pressure p, θ is the temperature the parcel would attain adiabatically upon reaching the reference pressure p0; hence T0 = θ in the adiabatic relation (11.6).",
+          "explanation": "This identification allows T0 in equation (11.6) to be replaced by θ, yielding the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.6"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (11.6), with its reference temperature T0 identified as the potential temperature θ at the same reference pressure p0, directly gives the target relation.",
+        "steps": [
+          {
+            "previousExpression": "p/p0 = (T/T0)^(γ/(γ - 1))",
+            "resultExpression": "p/p0 = (T/θ)^(γ/(γ - 1))",
+            "operation": "Substitute T0 = θ",
+            "explanation": "The definition of θ says it is the adiabatic temperature at the reference pressure, so it plays the role of T0 in (11.6).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "potential_temperature_is_reference_temperature_eq016"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.rpow."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poisson_theta_relation_016",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq016 (p p0 T theta gamma : ℝ) : Prop :=\n  p / p0 = Real.rpow (T / theta) (gamma / (gamma - 1))",
+        "declarationCode": "theorem poisson_theta_relation_016 (p p0 T theta gamma : ℝ) :\n    gfd11_eq016 p p0 T theta gamma ↔\n      p / p0 = Real.rpow (T / theta) (gamma / (gamma - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "p0",
+          "T",
+          "theta",
+          "gamma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poisson_theta_relation_016",
+            "description": "Poisson relation with potential temperature"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq016"
+    },
+    {
+      "title": "Potential temperature definition",
+      "summary": "Raising the relation in equation 11.6 to the power (gamma-1)/gamma, solving for T0, and identifying T0 with potential temperature gives equation 11.12.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.12",
+        "11.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "potential_temperature_as_reference_temperature_11_12",
+          "statement": "The potential temperature theta is the temperature T0 obtained by following the adiabat to the fixed reference pressure p0; equivalently, theta = T0 in equation 11.6.",
+          "explanation": "Equation 11.6 involves T0 at p0, whereas the target writes theta. This identification turns the algebraic rearrangement into the definition of potential temperature.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.12",
+          "equations": [
+            "11.6"
+          ]
+        },
+        {
+          "key": "positive_pressure_ratio_11_12",
+          "statement": "The pressures p and p0 are positive, so the ratio p/p0 is positive and its real power is well defined.",
+          "explanation": "The derivation raises p/p0 to the real exponent (gamma-1)/gamma.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.12",
+          "equations": [
+            "11.6"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Raising the relation in equation 11.6 to the power (gamma-1)/gamma, solving for T0, and identifying T0 with potential temperature gives equation 11.12.",
+        "steps": [
+          {
+            "previousExpression": "p/p0 = (T/T0)^(gamma/(gamma-1))",
+            "resultExpression": "p/p0 = (T/T0)^(gamma/(gamma-1))",
+            "operation": "Start from the pressure-temperature adiabatic relation in equation 11.6.",
+            "explanation": "This supplies the direct relation between p and T along an adiabat.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(p/p0) = (T/T0)^(gamma/(gamma-1))",
+            "resultExpression": "(p/p0)^((gamma-1)/gamma) = T/T0",
+            "operation": "Raise both sides to the reciprocal exponent (gamma-1)/gamma.",
+            "explanation": "The composite exponent gamma/(gamma-1) times (gamma-1)/gamma equals one.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_pressure_ratio_11_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(p/p0)^((gamma-1)/gamma) = T/T0",
+            "resultExpression": "T0 = T (p/p0)^(-(gamma-1)/gamma)",
+            "operation": "Multiply by T0 and divide by (p/p0)^((gamma-1)/gamma).",
+            "explanation": "This isolates T0, the temperature at the reference pressure p0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "T0 = T (p/p0)^(-(gamma-1)/gamma)",
+            "resultExpression": "theta = T (p/p0)^(-(gamma-1)/gamma)",
+            "operation": "Identify T0 with the potential temperature theta.",
+            "explanation": "Potential temperature is precisely the adiabatically defined temperature at p0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "potential_temperature_as_reference_temperature_11_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text begins with 'and hence', so the preceding sentence explicitly introducing potential temperature is not included; the identification theta = T0 is therefore recorded as an implicit definitional assumption.",
+          "Uses Real.rpow."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "potential_temperature_11_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq12 (theta T p p0 gamma : ℝ) : Prop :=\n  theta = T * Real.rpow (p / p0) (-(gamma - 1) / gamma)",
+        "declarationCode": "theorem potential_temperature_11_12 (theta T p p0 gamma : ℝ) :\n    gfd11_eq12 theta T p p0 gamma ↔\n      theta = T * Real.rpow (p / p0) (-(gamma - 1) / gamma) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "theta",
+          "T",
+          "p",
+          "p0",
+          "gamma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "potential_temperature_11_12",
+            "description": "Potential temperature definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.12"
+    },
+    {
+      "title": "Potential density definition",
+      "summary": "Identifying the reference-state density in equation (11.5) with potential density gives p/p0 = (rho/sigma)^gamma, whose algebraic solution is sigma = rho (p/p0)^(-1/gamma).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.13",
+        "11.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "potential_density_is_reference_state_density_11_13",
+          "statement": "sigma is the density of the same fluid parcel after an adiabatic adjustment to the reference pressure p0, so it can replace the reference-state density in equation (11.5).",
+          "explanation": "Equation (11.5) relates the parcel density and pressure to a reference state; potential density is precisely the reference-pressure density corresponding to the parcel's potential state.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.13",
+          "equations": [
+            "11.5"
+          ]
+        },
+        {
+          "key": "positive_pressures_and_gamma_11_13",
+          "statement": "p > 0, p0 > 0, and gamma > 0",
+          "explanation": "Positive pressures make the pressure ratio positive, and gamma > 0 permits fractional and negative real powers.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.13",
+          "equations": [
+            "11.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Identifying the reference-state density in equation (11.5) with potential density gives p/p0 = (rho/sigma)^gamma, whose algebraic solution is sigma = rho (p/p0)^(-1/gamma).",
+        "steps": [
+          {
+            "previousExpression": "p/p0 = (rho/rho0)^gamma",
+            "resultExpression": "p/p0 = (rho/sigma)^gamma",
+            "operation": "Replace the reference-state density rho0 by the potential density sigma",
+            "explanation": "The reference state is the parcel's adiabatic state at pressure p0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "potential_density_is_reference_state_density_11_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p/p0 = (rho/sigma)^gamma",
+            "resultExpression": "rho/sigma = (p/p0)^(1/gamma)",
+            "operation": "Raise both sides to the power 1/gamma",
+            "explanation": "Positive pressures and gamma make this real-power operation valid.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_pressures_and_gamma_11_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "rho/sigma = (p/p0)^(1/gamma)",
+            "resultExpression": "sigma = rho (p/p0)^(-1/gamma)",
+            "operation": "Solve algebraically for sigma and invert the power",
+            "explanation": "Rearranging sigma = rho * (p/p0)^(-1/gamma) gives the stated potential density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_pressures_and_gamma_11_13"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.rpow."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "potential_density_11_13",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq13 (sigma rho p p0 gamma : ℝ) : Prop :=\n  sigma = rho * Real.rpow (p / p0) (-1 / gamma)",
+        "declarationCode": "theorem potential_density_11_13 (sigma rho p p0 gamma : ℝ) :\n    gfd11_eq13 sigma rho p p0 gamma ↔\n      sigma = rho * Real.rpow (p / p0) (-1 / gamma) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "sigma",
+          "rho",
+          "p",
+          "p0",
+          "gamma"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "potential_density_11_13",
+            "description": "Potential density definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.13"
     }
   ]
 }

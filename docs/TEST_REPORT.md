@@ -1531,3 +1531,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: fourth-order smoothing factor 10.43, temporal smoothing 10.44 and semi-implicit update 10.46, leapfrog time step 10.45; vorticity definition 10.47; circular-vortex geometry 10.48, point-vortex increment 10.49 and Biot-Savart velocity 10.50/10.51a,b; log potential 10.52, contour integrals 10.53a/b/10.54, vortex-patch sum 10.55; discrete contour integrals eq070/eq071 (Finset.range sums), midpoint geometry eq072, discrete velocities eq073/eq074 (Fin M sums), contour-node ODEs 10.56a/b. Large double/contour integrals are aggregated scalar placeholders; squares, logs and trigonometric factors are explicit.
 - Chapter 10: 54→76/76 verified (66 kernel_verified + 10 semantic_reviewed; 0 extracted). Global: 899 verified (728 kernel_verified + 171 semantic_reviewed), extracted 693. Reinsert: ch10 skipped 76; derivations 1237. typecheck, lake build (20249 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapter 11.
+
+
+## 128. Chapter 11 Lean batch 1: static stability and atmospheric thermodynamics (18 equations)
+
+- Added fixtures for eq001, 11.1–11.13 and eq003/eq012/eq013/eq016 (combined 899→917; progressive 811→829). Results: 17 kernel_verified + 11.4 semantic_reviewed.
+- Formalization: buoyancy force expression eq001 and vertical parcel force balance 11.1; linearized density difference eq003 and buoyancy oscillation equation 11.2; Brunt-Väisälä frequency 11.3; ideal gas law 11.4; Poisson relations 11.5–11.7, eq016, potential temperature 11.12 and potential density 11.13 (Real.rpow); hydrostatic balance 11.8; dry adiabatic lapse rate 11.9; parcel force expansions eq012/eq013; Brunt-Väisälä forms 11.10/11.11. Approximate ≃ steps are encoded as equalities.
+- Chapter 11: 0→18/34 verified (17 kernel_verified + 1 semantic_reviewed; 16 extracted). Global: 917 verified (745 kernel_verified + 172 semantic_reviewed), extracted 675. Reinsert: ch11 inserted 16 / skipped 18; derivations 1237. typecheck, lake build (20285 jobs), npm test 38/38 pass.
