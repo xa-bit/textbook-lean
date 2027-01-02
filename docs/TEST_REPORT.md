@@ -1451,3 +1451,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization uses real interval integrals `∫ z in 0..h`, `Real.deriv`, `Fin N` vectors and matrices: spectral expansions 8.40a/b; residual 8.41 and weighted residual projections 8.42/8.43; Galerkin coefficient equation 8.44; weighted mass/stiffness/load integrals 8.45 and orthonormal integrals 8.47; spectral vector systems 8.46a/b (`Matrix.mulVec`); Sturm–Liouville eigenproblem 8.48a with boundary conditions 8.48b; weak eigenrelations 8.49/8.50 and orthogonality 8.51–8.53; modal equations 8.54a/b; explicit sine basis, eigenvalues, integrals and boundary values eq088–eq091.
 - Chapter 8: 68→91/91 verified (85 kernel_verified + 6 semantic_reviewed; 0 extracted). Global: 697 verified (546 kernel_verified + 151 semantic_reviewed), extracted 895. Reinsert: ch8 inserted 0 / skipped 91; derivations 1237. typecheck, lake build (19845 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapter 9.
+
+
+## 117. Chapter 9 Lean batch 1: linear wave dynamics and Kelvin wave (16 equations)
+
+- Added fixtures for 9.1–9.11 and eq006/eq007/eq015/eq016 (combined 697→713; progressive 609→625). Results: 15 kernel_verified + eq006 semantic_reviewed.
+- Formalization: Rossby-number restriction 9.1 (0<Ro<1 encoding), temporal Rossby number 9.2 and wave-speed scale 9.3 (same-order existential constants), linear momentum 9.4a/b, expanded nonlinear continuity eq006, term scales eq007, linear continuity 9.5, small-amplitude condition 9.6, Kelvin normal velocity 9.7, wave equation 9.8, surface-gravity speed 9.9, general Kelvin solutions 9.10/9.11 using functions of (x,y,t), offshore decay ODE eq015 with Real.deriv and exponential profiles eq016 with Real.exp.
+- Chapter 9: 0→16/126 verified (15 kernel_verified + 1 semantic_reviewed; 110 extracted). Global: 713 verified (561 kernel_verified + 152 semantic_reviewed), extracted 879. Reinsert: ch9 inserted 110 / skipped 16; derivations 1237. typecheck, lake build (19877 jobs), npm test 38/38 pass.

@@ -88899,6 +88899,2735 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch08-eq091"
+    },
+    {
+      "title": "Low-Rossby-number restriction",
+      "summary": "Equation (9.1) is introduced directly as an imposed low-Rossby-number regime restriction used to justify neglecting the quadratic advective terms; it is therefore a primitive modeling premise rather than a derived equation.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "low_rossby_regime_restriction_9_1",
+          "statement": "The analysis is restricted to low-Rossby-number situations, formalized as R o = U/(Ω L) appreciably smaller than 1.",
+          "explanation": "The target equation is the formal statement of this imposed dynamical restriction, not a consequence of earlier numbered equations.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.1",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (9.1) is introduced directly as an imposed low-Rossby-number regime restriction used to justify neglecting the quadratic advective terms; it is therefore a primitive modeling premise rather than a derived equation.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly cite an earlier numbered definition of U/(Ω L); the equation is nevertheless introduced as a regime condition rather than derived.",
+          "The ≪1 condition is encoded as 0<Ro<1 together with Ro=U/(ΩL)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rossby_number_small_9_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq1 (Ro U Omega L : ℝ) : Prop :=\n  Ro = U / (Omega * L) ∧ 0 < Ro ∧ Ro < 1",
+        "declarationCode": "theorem rossby_number_small_9_1 (Ro U Omega L : ℝ) :\n    gfd09_eq1 Ro U Omega L ↔ Ro = U / (Omega * L) ∧ 0 < Ro ∧ Ro < 1 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ro",
+          "U",
+          "Omega",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rossby_number_small_9_1",
+            "description": "Low-Rossby-number restriction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.1"
+    },
+    {
+      "title": "Temporal Rossby number",
+      "summary": "Using the previously defined temporal Rossby number Ro_T = 1/(ΩT) and the explicitly adopted order-unity scaling for retained local time derivatives gives 1/(ΩT) ~ 1.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "9.2",
+        "4.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "local_time_derivative_retained_9_2",
+          "statement": "The local time-derivative terms are retained in the unsteady-flow scaling rather than being dropped.",
+          "explanation": "Retention motivates choosing an evolution time T whose local acceleration contributes at leading order.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.2",
+          "equations": [
+            "4.23"
+          ]
+        },
+        {
+          "key": "temporal_rossby_order_unity_9_2",
+          "statement": "The retained temporal scale is chosen so that the temporal Rossby number is of order unity: Ro_T ~ 1.",
+          "explanation": "This scaling choice converts the dimensional reciprocal ΩT into the required order-unity parameter.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.2",
+          "equations": [
+            "4.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the previously defined temporal Rossby number Ro_T = 1/(ΩT) and the explicitly adopted order-unity scaling for retained local time derivatives gives 1/(ΩT) ~ 1.",
+        "steps": [
+          {
+            "previousExpression": "Ro_T",
+            "resultExpression": "Ro_T = 1/(ΩT)",
+            "operation": "import the definition of the temporal Rossby number",
+            "explanation": "Equation 4.23 provides the dimensionless parameter used in Eq. 9.2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ro_T = 1/(ΩT)",
+            "resultExpression": "1/(ΩT) ~ 1",
+            "operation": "impose the order-unity scale of the retained local time derivative",
+            "explanation": "The text explicitly takes the temporal Rossby number to be of order one so unsteady terms remain in the leading balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_time_derivative_retained_9_2",
+              "temporal_rossby_order_unity_9_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The symbol ~ 1 denotes an order-of-magnitude restriction, not an exact equality or a derived asymptotic limit.",
+          "Equation 9.1 is contrasted with Eq. 9.2 rather than algebraically combined to derive it.",
+          "The ∼1 condition is encoded as existence of a positive proportionality constant around 1."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "temporal_rossby_number_9_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq2 (RoT Omega T : ℝ) : Prop :=\n  RoT = 1 / (Omega * T) ∧ ∃ c : ℝ, 0 < c ∧ RoT = c * 1",
+        "declarationCode": "theorem temporal_rossby_number_9_2 (RoT Omega T : ℝ) :\n    gfd09_eq2 RoT Omega T ↔\n      RoT = 1 / (Omega * T) ∧ ∃ c : ℝ, 0 < c ∧ RoT = c * 1 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "RoT",
+          "Omega",
+          "T"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "temporal_rossby_number_9_2",
+            "description": "Temporal Rossby number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.2"
+    },
+    {
+      "title": "Wave-speed scale separation",
+      "summary": "Taking the reciprocal scaling from (9.2) gives T ~ 1/Omega, inserting it into the definition C = L/T gives C ~ Omega L, and (9.1) shows that Omega L >> U, so C = L/T ~ Omega L >> U.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.3",
+        "9.1",
+        "9.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "wave_speed_scale_definition_9_3",
+          "statement": "C = L/T",
+          "explanation": "Defines the wave-speed scale as the distance L covered by a signal during the nominal evolution time T.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.3",
+          "equations": [
+            "9.1",
+            "9.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the reciprocal scaling from (9.2) gives T ~ 1/Omega, inserting it into the definition C = L/T gives C ~ Omega L, and (9.1) shows that Omega L >> U, so C = L/T ~ Omega L >> U.",
+        "steps": [
+          {
+            "previousExpression": "1/(Omega T) ~ 1",
+            "resultExpression": "T ~ 1/Omega",
+            "operation": "invert and rearrange the order-unity scaling",
+            "explanation": "Equation (9.2) makes the nominal evolution time comparable to the rotation time scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.1",
+              "9.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C = L/T and T ~ 1/Omega",
+            "resultExpression": "C = L/T ~ Omega L",
+            "operation": "substitute T ~ 1/Omega into C = L/T",
+            "explanation": "Replacing T by the reciprocal rotation scale yields C ~ Omega L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wave_speed_scale_definition_9_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.1",
+              "9.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U/(Omega L) << 1",
+            "resultExpression": "Omega L >> U",
+            "operation": "rearrange the inequality",
+            "explanation": "Equation (9.1) makes the rotational signal speed much larger than the material flow speed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.1",
+              "9.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "C ~ Omega L and Omega L >> U",
+            "resultExpression": "C = L/T ~ Omega L >> U",
+            "operation": "combine the scaling equality and inequality",
+            "explanation": "This gives the complete target chain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wave_speed_scale_definition_9_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.1",
+              "9.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The symbol ~ denotes order-of-magnitude scaling rather than exact equality; the proportionality constant is not specified.",
+          "C∼ΩL is encoded as same-order existence; C≫U as U<C."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "wave_speed_scale_9_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq3 (C L T Omega U : ℝ) : Prop :=\n  C = L / T ∧ (∃ c : ℝ, 0 < c ∧ C = c * (Omega * L)) ∧ U < C",
+        "declarationCode": "theorem wave_speed_scale_9_3 (C L T Omega U : ℝ) :\n    gfd09_eq3 C L T Omega U ↔\n      C = L / T ∧ (∃ c : ℝ, 0 < c ∧ C = c * (Omega * L)) ∧ U < C :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "C",
+          "L",
+          "T",
+          "Omega",
+          "U"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "wave_speed_scale_9_3",
+            "description": "Wave-speed scale separation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.3"
+    },
+    {
+      "title": "Linear u-momentum equation",
+      "summary": "Vertical homogeneity removes w du/dz from 7.12a, the scale restrictions 9.1-9.3 make horizontal advection negligible while retaining du/dt and Coriolis, and the shallow-water relation 7.18 converts the pressure gradient into -g deta/dx.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.4a",
+        "7.12a",
+        "9.1",
+        "9.2",
+        "9.3",
+        "7.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertical_homogeneity_9_4a",
+          "statement": "The horizontal velocity is vertically uniform, so du/dz = 0.",
+          "explanation": "Makes the vertical-advection contribution w du/dz vanish in 7.12a.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.4a",
+          "equations": [
+            "7.12a",
+            "9.1",
+            "9.2",
+            "9.3",
+            "7.18"
+          ]
+        },
+        {
+          "key": "homogeneous_inviscid_shallow_water_9_4a",
+          "statement": "The flow is homogeneous and inviscid and is governed by the shallow-water reduction.",
+          "explanation": "Supports use of the shallow-water pressure relation and constant reference-density cancellation in the pressure-gradient substitution.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.4a",
+          "equations": [
+            "7.12a",
+            "9.1",
+            "9.2",
+            "9.3",
+            "7.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Vertical homogeneity removes w du/dz from 7.12a, the scale restrictions 9.1-9.3 make horizontal advection negligible while retaining du/dt and Coriolis, and the shallow-water relation 7.18 converts the pressure gradient into -g deta/dx.",
+        "steps": [
+          {
+            "previousExpression": "du/dt + u du/dx + v du/dy + w du/dz - f v = -(1/rho0) dp/dx",
+            "resultExpression": "du/dt + u du/dx + v du/dy - f v = -(1/rho0) dp/dx",
+            "operation": "Set du/dz = 0, so w du/dz = 0.",
+            "explanation": "Vertical homogeneity of the shallow-water flow eliminates the vertical-advection term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_homogeneity_9_4a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12a",
+              "9.1",
+              "9.2",
+              "9.3",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "du/dt + u du/dx + v du/dy - f v = -(1/rho0) dp/dx",
+            "resultExpression": "du/dt - f v = -(1/rho0) dp/dx",
+            "operation": "Neglect the horizontal advective terms u du/dx + v du/dy as higher order.",
+            "explanation": "Equation 9.1 gives advection/Coriolis ~ U/(Omega L) << 1, and 9.3 gives advection/local acceleration ~ UT/L = U/C << 1; equation 9.2 gives local acceleration/Coriolis ~ 1/(Omega T) ~ 1, so du/dt and f v remain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12a",
+              "9.1",
+              "9.2",
+              "9.3",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "du/dt - f v = -(1/rho0) dp/dx",
+            "resultExpression": "du/dt - f v = -g deta/dx",
+            "operation": "Substitute p = rho0 g eta and cancel the constant reference density in the pressure gradient.",
+            "explanation": "Equation 7.18 supplies the shallow-water pressure-displacement relation; homogeneity permits treating rho0 as the constant reference density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_inviscid_shallow_water_9_4a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12a",
+              "9.1",
+              "9.2",
+              "9.3",
+              "7.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ut and etax are scalar derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "linear_momentum_u_9_4a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq4a (ut f v g etax : ℝ) : Prop :=\n  ut - f * v = -g * etax",
+        "declarationCode": "theorem linear_momentum_u_9_4a (ut f v g etax : ℝ) :\n    gfd09_eq4a ut f v g etax ↔ ut - f * v = -g * etax :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "f",
+          "v",
+          "g",
+          "etax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_momentum_u_9_4a",
+            "description": "Linear u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.4a"
+    },
+    {
+      "title": "Linear v-momentum equation",
+      "summary": "Starting from the y-momentum equation (7.12b), vertical homogeneity removes w\\partial v/\\partial z, the shallow-water relation (7.18) turns the pressure gradient into -g\\partial\\eta/\\partial y, and the small-Rossby-number restriction removes horizontal nonlinear advection, yielding (9.4b).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.4b",
+        "7.12b",
+        "7.6",
+        "7.18",
+        "9.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "homogeneous_inviscid_shallow_water_9_4b",
+          "statement": "The flow is homogeneous and inviscid and is governed by the shallow-water approximation.",
+          "explanation": "This justifies using a constant reference density, the shallow-water pressure law, and the inviscid reduced momentum equations.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.4b",
+          "equations": [
+            "7.12b",
+            "7.6",
+            "7.18",
+            "9.1"
+          ]
+        },
+        {
+          "key": "vertically_uniform_horizontal_velocity_9_4b",
+          "statement": "\\partial v/\\partial z = 0.",
+          "explanation": "The vertical-advection contribution w\\partial v/\\partial z vanishes in the shallow-water model.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.4b",
+          "equations": [
+            "7.12b",
+            "7.6",
+            "7.18",
+            "9.1"
+          ]
+        },
+        {
+          "key": "small_rossby_linearization_9_4b",
+          "statement": "u\\partial v/\\partial x + v\\partial v/\\partial y is negligible compared with f u.",
+          "explanation": "Under the small-Rossby-number restriction the nonlinear horizontal advection terms are discarded while the time derivative is retained for the wave problem.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.4b",
+          "equations": [
+            "7.12b",
+            "7.6",
+            "7.18",
+            "9.1"
+          ]
+        },
+        {
+          "key": "constant_atmospheric_pressure_gradient_9_4b",
+          "statement": "Any atmospheric pressure contribution to the horizontal pressure gradient is spatially constant and drops out or is absorbed into the definition used in the shallow-water pressure relation.",
+          "explanation": "Equation (7.18) uses p = \\rho_0 g \\eta without an explicit atmospheric-pressure term, so only its horizontal gradient matters here.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.4b",
+          "equations": [
+            "7.12b",
+            "7.6",
+            "7.18",
+            "9.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the y-momentum equation (7.12b), vertical homogeneity removes w\\partial v/\\partial z, the shallow-water relation (7.18) turns the pressure gradient into -g\\partial\\eta/\\partial y, and the small-Rossby-number restriction removes horizontal nonlinear advection, yielding (9.4b).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + w\\frac{\\partial v}{\\partial z} + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "set \\partial v/\\partial z = 0",
+            "explanation": "Vertical homogeneity eliminates the vertical-advection term w\\partial v/\\partial z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertically_uniform_horizontal_velocity_9_4b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12b",
+              "7.6",
+              "7.18",
+              "9.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + f u = -g\\frac{\\partial \\eta}{\\partial y}",
+            "operation": "substitute p = \\rho_0 g \\eta and divide by \\rho_0",
+            "explanation": "The shallow-water hydrostatic pressure relation gives -\\rho_0^{-1}\\partial p/\\partial y = -g\\partial\\eta/\\partial y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_inviscid_shallow_water_9_4b",
+              "constant_atmospheric_pressure_gradient_9_4b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12b",
+              "7.6",
+              "7.18",
+              "9.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + f u = -g\\frac{\\partial \\eta}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} + f u = -g\\frac{\\partial \\eta}{\\partial y}",
+            "operation": "drop the O(Ro) horizontal advective terms",
+            "explanation": "Because Ro = U/(\\Omega L) \\ll 1, horizontal advection is small compared with the Coriolis acceleration f u.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_rossby_linearization_9_4b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.12b",
+              "7.6",
+              "7.18",
+              "9.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "vt and etay are scalar derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "linear_momentum_v_9_4b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq4b (vt f u g etay : ℝ) : Prop :=\n  vt + f * u = -g * etay",
+        "declarationCode": "theorem linear_momentum_v_9_4b (vt f u g etay : ℝ) :\n    gfd09_eq4b vt f u g etay ↔ vt + f * u = -g * etay :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "f",
+          "u",
+          "g",
+          "etay"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_momentum_v_9_4b",
+            "description": "Linear v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.4b"
+    },
+    {
+      "title": "Expanded surface continuity equation",
+      "summary": "Expanding the product derivatives in continuity equation 7.17 with h = H + η and constant mean depth H yields the four grouped terms of the target equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "total_depth_equals_mean_plus_surface_eq006",
+          "statement": "h = H + η, where H is the mean depth and η is the surface height.",
+          "explanation": "Equation 7.17 is written with the total depth h, whereas the target is written in terms of the mean depth H and surface height η.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17"
+          ]
+        },
+        {
+          "key": "constant_mean_depth_eq006",
+          "statement": "The mean depth H is constant (flat bottom).",
+          "explanation": "Constant H permits H to be taken outside the horizontal derivatives.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17"
+          ]
+        },
+        {
+          "key": "smooth_fields_eq006",
+          "statement": "u, v, and η are sufficiently differentiable for the product rule in x and y.",
+          "explanation": "Needed to expand the horizontal flux derivatives.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the product derivatives in continuity equation 7.17 with h = H + η and constant mean depth H yields the four grouped terms of the target equation.",
+        "steps": [
+          {
+            "previousExpression": "∂η/∂t + ∂(h u)/∂x + ∂(h v)/∂y = 0",
+            "resultExpression": "∂η/∂t + ∂((H + η)u)/∂x + ∂((H + η)v)/∂y = 0",
+            "operation": "substitute h = H + η",
+            "explanation": "Rewrite the total depth as mean depth plus surface height.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "total_depth_equals_mean_plus_surface_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t + ∂((H + η)u)/∂x + ∂((H + η)v)/∂y = 0",
+            "resultExpression": "∂η/∂t + H ∂u/∂x + u ∂η/∂x + η ∂u/∂x + H ∂v/∂y + v ∂η/∂y + η ∂v/∂y = 0",
+            "operation": "apply the product rule and treat H as constant",
+            "explanation": "Differentiate products and remove derivatives of the constant H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_mean_depth_eq006",
+              "smooth_fields_eq006"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t + H ∂u/∂x + u ∂η/∂x + η ∂u/∂x + H ∂v/∂y + v ∂η/∂y + η ∂v/∂y = 0",
+            "resultExpression": "∂η/∂t + (u ∂η/∂x + v ∂η/∂y) + H(∂u/∂x + ∂v/∂y) + η(∂u/∂x + ∂v/∂y) = 0",
+            "operation": "group the four classes of terms",
+            "explanation": "Collect the local time derivative, surface advection, linear divergence, and η-weighted divergence terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "All derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "nonlinear_continuity_expansion_006",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq006 (etat u etax v etay H ux vy eta : ℝ) : Prop :=\n  etat + (u * etax + v * etay) + H * (ux + vy) + eta * (ux + vy) = 0",
+        "declarationCode": "theorem nonlinear_continuity_expansion_006\n    (etat u etax v etay H ux vy eta : ℝ) :\n    gfd09_eq006 etat u etax v etay H ux vy eta ↔\n      etat + (u * etax + v * etay) + H * (ux + vy) + eta * (ux + vy) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etat",
+          "u",
+          "etax",
+          "v",
+          "etay",
+          "H",
+          "ux",
+          "vy",
+          "eta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "nonlinear_continuity_expansion_006",
+            "description": "Expanded surface continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq006"
+    },
+    {
+      "title": "Scales of the continuity terms",
+      "summary": "Expanding the nonlinear continuity balance under constant H and the characteristic scales eta~Delta H, u,v~U, x,y~L, and t~T yields the four listed orders of magnitude.",
+      "category": "approximation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_mean_depth_flat_bottom_eq007",
+          "statement": "The mean depth H is constant, corresponding to a flat bottom.",
+          "explanation": "A constant H lets the mean-depth continuity contribution be written as H times the horizontal divergence.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "surface_displacement_scale_eq007",
+          "statement": "The surface displacement eta has characteristic vertical scale Delta H.",
+          "explanation": "Replaces eta and its derivatives by the scale Delta H.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "preceding_continuity_equation_eq007",
+          "statement": "The preceding equation is the nonlinear free-surface continuity balance ∂eta/∂t + u ∂eta/∂x + v ∂eta/∂y + (H + eta)(∂u/∂x + ∂v/∂y) = 0.",
+          "explanation": "Expanding this equation produces exactly the four groups of terms that the text scales; the displayed form itself is not present in the supplied surrounding text and is inferred from those groups.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "velocity_scale_U_eq007",
+          "statement": "The horizontal velocity components u and v have characteristic scale U.",
+          "explanation": "Needed to assign scale U to the advective and divergence terms.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "horizontal_length_scale_L_eq007",
+          "statement": "Horizontal derivatives in x and y have characteristic scale 1/L.",
+          "explanation": "Needed to scale spatial derivatives of eta and horizontal velocities.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "time_scale_T_eq007",
+          "statement": "The time derivative has characteristic scale 1/T.",
+          "explanation": "Needed to scale ∂eta/∂t.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "comparable_horizontal_components_eq007",
+          "statement": "The x and y terms within each horizontal group have comparable orders, so paired contributions add to a single stated characteristic scale.",
+          "explanation": "Allows u∂eta/∂x + v∂eta/∂y to be represented by U Delta H/L and the horizontal divergence by U/L.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the nonlinear continuity balance under constant H and the characteristic scales eta~Delta H, u,v~U, x,y~L, and t~T yields the four listed orders of magnitude.",
+        "steps": [
+          {
+            "previousExpression": "∂eta/∂t + u ∂eta/∂x + v ∂eta/∂y + (H + eta)(∂u/∂x + ∂v/∂y) = 0",
+            "resultExpression": "∂eta/∂t + u ∂eta/∂x + v ∂eta/∂y + H(∂u/∂x + ∂v/∂y) + eta(∂u/∂x + ∂v/∂y) = 0",
+            "operation": "Expand the product (H + eta)(∂u/∂x + ∂v/∂y).",
+            "explanation": "Separates the four contributions whose orders are displayed in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "preceding_continuity_equation_eq007",
+              "constant_mean_depth_flat_bottom_eq007"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂eta/∂t",
+            "resultExpression": "ΔH/T",
+            "operation": "Scale a time derivative by ΔH/T.",
+            "explanation": "The time derivative of eta has magnitude of order surface-displacement scale divided by time scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_displacement_scale_eq007",
+              "time_scale_T_eq007"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u ∂eta/∂x + v ∂eta/∂y",
+            "resultExpression": "U ΔH/L",
+            "operation": "Scale horizontal velocity by U and each spatial derivative of eta by ΔH/L, then combine comparable x and y contributions.",
+            "explanation": "This is the horizontal advection of surface elevation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "velocity_scale_U_eq007",
+              "horizontal_length_scale_L_eq007",
+              "surface_displacement_scale_eq007",
+              "comparable_horizontal_components_eq007"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "H(∂u/∂x + ∂v/∂y)",
+            "resultExpression": "H U/L",
+            "operation": "Scale the horizontal velocity derivatives as U/L and multiply by constant H.",
+            "explanation": "This is the mean-depth divergence contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_mean_depth_flat_bottom_eq007",
+              "velocity_scale_U_eq007",
+              "horizontal_length_scale_L_eq007",
+              "comparable_horizontal_components_eq007"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta(∂u/∂x + ∂v/∂y)",
+            "resultExpression": "ΔH U/L",
+            "operation": "Scale eta by ΔH and the horizontal velocity divergence by U/L.",
+            "explanation": "This is the depth-dependent divergence contribution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_displacement_scale_eq007",
+              "velocity_scale_U_eq007",
+              "horizontal_length_scale_L_eq007",
+              "comparable_horizontal_components_eq007"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ΔH/T, U ΔH/L, H U/L, ΔH U/L",
+            "resultExpression": "\\frac {\\Delta H}{T}, U \\frac {\\Delta H}{L}, H \\frac {U}{L}, \\Delta H \\frac {U}{L}",
+            "operation": "List the four resulting characteristic orders in the sequence of the continuity terms.",
+            "explanation": "This reproduces the target display.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_displacement_scale_eq007",
+              "velocity_scale_U_eq007",
+              "horizontal_length_scale_L_eq007",
+              "time_scale_T_eq007",
+              "constant_mean_depth_flat_bottom_eq007",
+              "comparable_horizontal_components_eq007"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The unnumbered continuity equation immediately preceding the target is not among candidateEquations, so its displayed form is reconstructed from the four stated groups rather than quoted directly.",
+          "The supplied surrounding text does not separately define the derivative, velocity, or horizontal-length scales; those definitions are inferred from the terms in the target and the earlier scale relation.",
+          "The four group scales are equated to ΔH/T, UΔH/L, HU/L, ΔH U/L."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "continuity_term_scales_007",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq007 (term1 term2 term3 term4 DeltaH T U L H : ℝ) : Prop :=\n  term1 = DeltaH / T ∧ term2 = U * DeltaH / L ∧ term3 = H * U / L ∧\n    term4 = DeltaH * U / L",
+        "declarationCode": "theorem continuity_term_scales_007 (term1 term2 term3 term4 DeltaH T U L H : ℝ) :\n    gfd09_eq007 term1 term2 term3 term4 DeltaH T U L H ↔\n      term1 = DeltaH / T ∧ term2 = U * DeltaH / L ∧ term3 = H * U / L ∧\n        term4 = DeltaH * U / L :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "term1",
+          "term2",
+          "term3",
+          "term4",
+          "DeltaH",
+          "T",
+          "U",
+          "L",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "continuity_term_scales_007",
+            "description": "Scales of the continuity terms"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq007"
+    },
+    {
+      "title": "Linearized continuity equation",
+      "summary": "Expanding the shallow-water continuity balance and using (9.3) to neglect its second and fourth groups leaves ∂η/∂t + H(∂u/∂x + ∂v/∂y) = 0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.5",
+        "9.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shallow_water_continuity_before_approximation_9_5",
+          "statement": "The pre-approximation continuity balance for a layer of undisturbed thickness H with displacement η is ∂η/∂t + u∂η/∂x + v∂η/∂y + (H + η)(∂u/∂x + ∂v/∂y) = 0.",
+          "explanation": "This provides the four groups referenced by the source text and reduces to the target once the second and fourth groups are omitted.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.5",
+          "equations": [
+            "9.3"
+          ]
+        },
+        {
+          "key": "neglect_second_and_fourth_groups_9_5",
+          "statement": "The second group u∂η/∂x + v∂η/∂y and the fourth group η(∂u/∂x + ∂v/∂y) are neglected compared with ∂η/∂t.",
+          "explanation": "The source states directly that these two groups may be neglected, leaving the retained first and third groups.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.5",
+          "equations": [
+            "9.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the shallow-water continuity balance and using (9.3) to neglect its second and fourth groups leaves ∂η/∂t + H(∂u/∂x + ∂v/∂y) = 0.",
+        "steps": [
+          {
+            "previousExpression": "∂η/∂t + u∂η/∂x + v∂η/∂y + (H + η)(∂u/∂x + ∂v/∂y) = 0",
+            "resultExpression": "∂η/∂t + H(∂u/∂x + ∂v/∂y) + [u∂η/∂x + v∂η/∂y] + [η(∂u/∂x + ∂v/∂y)] = 0",
+            "operation": "expand (H + η)(u_x + v_y) and group the terms",
+            "explanation": "This identifies the first, second, third, and fourth groups referred to by the textbook.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shallow_water_continuity_before_approximation_9_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|∂η/∂t| ~ ΔH/T; |u∂η/∂x + v∂η/∂y| ~ U ΔH/L; |η(∂u/∂x + ∂v/∂y)| ~ ΔH U/L",
+            "resultExpression": "ratio to ∂η/∂t ~ UT/L = U/(L/T) = U/C << 1",
+            "operation": "form scale ratios and use (9.3)",
+            "explanation": "Equation (9.3) gives C = L/T >> U, so both omitted groups are asymptotically smaller than the first group.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t + H(∂u/∂x + ∂v/∂y) + [u∂η/∂x + v∂η/∂y] + [η(∂u/∂x + ∂v/∂y)] = 0",
+            "resultExpression": "∂η/∂t + H(∂u/∂x + ∂v/∂y) = 0",
+            "operation": "discard the second and fourth groups",
+            "explanation": "Retaining the first group and the H-divergence group yields the stated linearized continuity equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "neglect_second_and_fourth_groups_9_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The exact pre-approximation continuity display is not among the supplied candidateEquations or quoted surroundingText; its four-group form is reconstructed from the text's explicit reference to the second and fourth groups and the standard shallow-water mass balance.",
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "linear_continuity_9_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq5 (etat H ux vy : ℝ) : Prop :=\n  etat + H * (ux + vy) = 0",
+        "declarationCode": "theorem linear_continuity_9_5 (etat H ux vy : ℝ) :\n    gfd09_eq5 etat H ux vy ↔ etat + H * (ux + vy) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etat",
+          "H",
+          "ux",
+          "vy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_continuity_9_5",
+            "description": "Linearized continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.5"
+    },
+    {
+      "title": "Small-amplitude condition",
+      "summary": "Scaled continuity balance in (9.5) gives ΔH/T ~ H U/L, and using C = L/T and C >> U from (9.3) yields ΔH/H ~ U/C << 1, hence ΔH << H for positive H.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.6",
+        "9.5",
+        "9.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "delta_h_wave_amplitude_9_6",
+          "statement": "ΔH denotes the characteristic amplitude scale of the free-surface displacement η.",
+          "explanation": "This links the symbol ΔH in the continuity scaling and final inequality to the free-surface variable η in equation (9.5).",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.6",
+          "equations": [
+            "9.5",
+            "9.3"
+          ]
+        },
+        {
+          "key": "scale_continuity_balance_9_6",
+          "statement": "In the continuity balance, ∂η/∂t scales as ΔH/T and H times the horizontal divergence scales as H U/L.",
+          "explanation": "This gives the leading-order balance used to obtain the amplitude ratio.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.6",
+          "equations": [
+            "9.5",
+            "9.3"
+          ]
+        },
+        {
+          "key": "positive_physical_scales_9_6",
+          "statement": "The depth H and characteristic phase speed C = L/T are positive, U is a nonnegative speed scale, and ΔH is a positive amplitude scale.",
+          "explanation": "Positivity permits division by H and C and multiplication of the inequality ΔH/H << 1 by H without reversing it.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.6",
+          "equations": [
+            "9.5",
+            "9.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Scaled continuity balance in (9.5) gives ΔH/T ~ H U/L, and using C = L/T and C >> U from (9.3) yields ΔH/H ~ U/C << 1, hence ΔH << H for positive H.",
+        "steps": [
+          {
+            "previousExpression": "∂η/∂t + H(∂u/∂x + ∂v/∂y) = 0",
+            "resultExpression": "ΔH/T ~ H U/L",
+            "operation": "Estimate each term by its characteristic scale and impose leading-order balance.",
+            "explanation": "The quoted text states that the balance requires ΔH/T to be on the order of H U/L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "delta_h_wave_amplitude_9_6",
+              "scale_continuity_balance_9_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ΔH/T ~ H U/L",
+            "resultExpression": "ΔH/H ~ U T/L",
+            "operation": "Multiply by T and divide by the positive depth H.",
+            "explanation": "This isolates the relative free-surface amplitude ΔH/H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_physical_scales_9_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U T/L",
+            "resultExpression": "U/C",
+            "operation": "Use C = L/T from (9.3).",
+            "explanation": "Equation (9.3) identifies L/T with the characteristic speed C.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_physical_scales_9_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ΔH/H ~ U/C",
+            "resultExpression": "ΔH/H << 1",
+            "operation": "Apply the ordering C >> U from (9.3).",
+            "explanation": "Since U/C is much less than unity, the relative amplitude is small.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ΔH/H << 1",
+            "resultExpression": "ΔH << H",
+            "operation": "Multiply both sides by the positive depth H.",
+            "explanation": "This produces the target small-amplitude condition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_physical_scales_9_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ΔH≪H is encoded as 0<ΔH<H."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "small_amplitude_9_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq6 (DeltaH H : ℝ) : Prop :=\n  0 < DeltaH ∧ DeltaH < H",
+        "declarationCode": "theorem small_amplitude_9_6 (DeltaH H : ℝ) :\n    gfd09_eq6 DeltaH H ↔ 0 < DeltaH ∧ DeltaH < H :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "DeltaH",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "small_amplitude_9_6",
+            "description": "Small-amplitude condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.6"
+    },
+    {
+      "title": "Kelvin-wave normal velocity vanishes",
+      "summary": "Eq. (9.7) is not derived from earlier numbered equations; the text explicitly posits u = 0 throughout the domain as an anticipatory hypothesis motivated only suggestively by the vanishing normal velocity at a wall.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_alongshore_velocity_ansatz_9_7",
+          "statement": "u = 0 throughout the domain",
+          "explanation": "The textbook explicitly introduces u = 0 throughout the domain as an anticipatory working hypothesis rather than deducing it from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.7",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Eq. (9.7) is not derived from earlier numbered equations; the text explicitly posits u = 0 throughout the domain as an anticipatory hypothesis motivated only suggestively by the vanishing normal velocity at a wall.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The vanishing normal velocity component at the wall does not by itself imply u = 0 throughout the domain; the textbook explicitly states the latter as a hypothesis to be investigated."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_normal_velocity_9_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq7 (u : ℝ) : Prop := u = 0",
+        "declarationCode": "theorem kelvin_normal_velocity_9_7 (u : ℝ) :\n    gfd09_eq7 u ↔ u = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_normal_velocity_9_7",
+            "description": "Kelvin-wave normal velocity vanishes"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.7"
+    },
+    {
+      "title": "Kelvin-wave equation",
+      "summary": "Setting u = 0 throughout the domain removes the Coriolis and cross-shore-divergence terms from Eqs. (9.4b) and (9.5), and eliminating η between their differentiated forms yields ∂²v/∂t² = gH ∂²v/∂y² = c² ∂²v/∂y².",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.8",
+        "9.4b",
+        "9.5",
+        "9.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "mixed_partials_commute_9_8",
+          "statement": "η is smooth enough that ∂²η/(∂y∂t) = ∂²η/(∂t∂y).",
+          "explanation": "Needed to equate the time derivative of Eq. (9.4b) with the y derivative of Eq. (9.5).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.8",
+          "equations": [
+            "9.4b",
+            "9.5",
+            "9.7"
+          ]
+        },
+        {
+          "key": "wave_speed_definition_9_8",
+          "statement": "c^2 = g H.",
+          "explanation": "Identifies the coefficient gH in the wave equation with c².",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.8",
+          "equations": [
+            "9.4b",
+            "9.5",
+            "9.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting u = 0 throughout the domain removes the Coriolis and cross-shore-divergence terms from Eqs. (9.4b) and (9.5), and eliminating η between their differentiated forms yields ∂²v/∂t² = gH ∂²v/∂y² = c² ∂²v/∂y².",
+        "steps": [
+          {
+            "previousExpression": "∂v/∂t + f u = -g ∂η/∂y",
+            "resultExpression": "∂v/∂t = -g ∂η/∂y",
+            "operation": "Substitute u = 0 from Eq. (9.7).",
+            "explanation": "The Coriolis term f u vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t + H(∂u/∂x + ∂v/∂y) = 0",
+            "resultExpression": "∂η/∂t + H ∂v/∂y = 0",
+            "operation": "Use u = 0 identically throughout the domain, so ∂u/∂x = 0.",
+            "explanation": "Only the y derivative and time derivative remain.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂v/∂t = -g ∂η/∂y",
+            "resultExpression": "∂²v/∂t² = -g ∂²η/(∂y∂t)",
+            "operation": "Differentiate with respect to t.",
+            "explanation": "A second time derivative of v is produced while g is constant.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t + H ∂v/∂y = 0",
+            "resultExpression": "∂²η/(∂t∂y) = -H ∂²v/∂y²",
+            "operation": "Differentiate with respect to y.",
+            "explanation": "H is the scalar resting depth coefficient appearing in Eq. (9.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂²v/∂t² = -g ∂²η/(∂y∂t); ∂²η/(∂t∂y) = -H ∂²v/∂y²",
+            "resultExpression": "∂²v/∂t² = g H ∂²v/∂y²",
+            "operation": "Use equality of mixed partial derivatives and substitute for ∂²η/(∂y∂t).",
+            "explanation": "Eliminates the surface elevation η in favor of v.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "mixed_partials_commute_9_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂²v/∂t² = g H ∂²v/∂y²",
+            "resultExpression": "∂²v/∂t² = c² ∂²v/∂y²",
+            "operation": "Set c² = g H.",
+            "explanation": "Matches the form of Eq. (9.8), where c is defined by Eq. (9.9).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wave_speed_definition_9_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "vtt and vyy are scalar second-derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_wave_equation_9_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq8 (vtt c vyy : ℝ) : Prop :=\n  vtt = c ^ 2 * vyy",
+        "declarationCode": "theorem kelvin_wave_equation_9_8 (vtt c vyy : ℝ) :\n    gfd09_eq8 vtt c vyy ↔ vtt = c ^ 2 * vyy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vtt",
+          "c",
+          "vyy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_wave_equation_9_8",
+            "description": "Kelvin-wave equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.8"
+    },
+    {
+      "title": "Surface-gravity wave speed",
+      "summary": "Eliminating eta from the y-momentum and continuity equations with u = 0 gives v_tt = gH v_yy at leading shallow-water order, so comparison with (9.8) gives c^2 = gH and a positive speed c = sqrt(gH).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "9.9",
+        "9.4b",
+        "9.5",
+        "9.6",
+        "9.7",
+        "9.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_H_along_y_9_9",
+          "statement": "\\partial H/\\partial y = 0 at the leading shallow-water order used in (9.6).",
+          "explanation": "Needed to take H outside the y derivative in g \\partial_y(H v_y). Equation (9.6) supplies the small-variation approximation, but the supplied paragraph does not explicitly write H_y = 0.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.9",
+          "equations": [
+            "9.4b",
+            "9.5",
+            "9.6",
+            "9.7",
+            "9.8"
+          ]
+        },
+        {
+          "key": "smooth_fields_9_9",
+          "statement": "v and \\eta are sufficiently smooth to interchange temporal and spatial derivatives.",
+          "explanation": "Needed to rewrite the differentiated momentum equation using \\eta_{yt} = \\partial_y(\\eta_t).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.9",
+          "equations": [
+            "9.4b",
+            "9.5",
+            "9.6",
+            "9.7",
+            "9.8"
+          ]
+        },
+        {
+          "key": "positive_g_and_depth_9_9",
+          "statement": "g > 0 and H > 0.",
+          "explanation": "Ensures that gH is positive and that the wave speed is real.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.9",
+          "equations": [
+            "9.4b",
+            "9.5",
+            "9.6",
+            "9.7",
+            "9.8"
+          ]
+        },
+        {
+          "key": "positive_wave_speed_branch_9_9",
+          "statement": "c is the positive wave speed, so c = +\\sqrt{gH}.",
+          "explanation": "Calling c a speed selects the positive square-root branch for the propagation speed.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.9",
+          "equations": [
+            "9.4b",
+            "9.5",
+            "9.6",
+            "9.7",
+            "9.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Eliminating eta from the y-momentum and continuity equations with u = 0 gives v_tt = gH v_yy at leading shallow-water order, so comparison with (9.8) gives c^2 = gH and a positive speed c = sqrt(gH).",
+        "steps": [
+          {
+            "previousExpression": "v_t + f u = -g \\eta_y from (9.4b), with u = 0 from (9.7)",
+            "resultExpression": "v_t = -g \\eta_y",
+            "operation": "substitute u = 0 and delete f u",
+            "explanation": "This reduces the y-momentum equation to a time derivative of v balanced by the pressure-gradient term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\eta_t + H(u_x + v_y) = 0 from (9.5), with u = 0",
+            "resultExpression": "\\eta_t = -H v_y",
+            "operation": "set u = 0 and hence u_x = 0",
+            "explanation": "The continuity equation gives eta_t directly in terms of v_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v_t = -g \\eta_y",
+            "resultExpression": "v_{tt} = -g \\eta_{yt} = -g \\partial_y \\eta_t",
+            "operation": "differentiate with respect to t and commute y and t derivatives",
+            "explanation": "Prepares substitution of the continuity relation for eta_t.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_9_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v_{tt} = -g \\partial_y \\eta_t and \\eta_t = -H v_y",
+            "resultExpression": "v_{tt} = g \\partial_y(H v_y)",
+            "operation": "substitute eta_t = -H v_y",
+            "explanation": "Eliminates eta from the momentum equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_9_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v_{tt} = g \\partial_y(H v_y)",
+            "resultExpression": "v_{tt} = gH v_{yy}",
+            "operation": "treat H as independent of y at leading shallow-water order",
+            "explanation": "Equation (9.6) makes spatial variations of H negligible at this order, so the H_y v_y term is dropped.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_H_along_y_9_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v_{tt} = gH v_{yy} compared with v_{tt} = c^2 v_{yy} in (9.8)",
+            "resultExpression": "c^2 = gH",
+            "operation": "equate the coefficients of v_{yy}",
+            "explanation": "The eliminated equation has the form of (9.8), identifying c squared as gH.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c^2 = gH",
+            "resultExpression": "c = \\sqrt{gH}",
+            "operation": "take the positive square root",
+            "explanation": "c is identified as a wave speed, and H is positive depth under gravity g > 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_g_and_depth_9_9",
+              "positive_wave_speed_branch_9_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.5",
+              "9.6",
+              "9.7",
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied local snippet does not include the prose surrounding (9.6)-(9.8); their exact forms are taken from the supplied candidate equations. In particular, dH/dy = 0 is treated as a leading-order shallow-water approximation rather than an exact identity explicitly stated in the snippet.",
+          "The phrase 'nonrotating shallow waters' physically identifies the gravity-wave speed; the algebraic elimination did not need to set f = 0 because u = 0 from (9.7) already removes f u from (9.4b)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "surface_gravity_speed_9_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq9 (c g H : ℝ) : Prop :=\n  c = Real.sqrt (g * H)",
+        "declarationCode": "theorem surface_gravity_speed_9_9 (c g H : ℝ) :\n    gfd09_eq9 c g H ↔ c = Real.sqrt (g * H) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "g",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "surface_gravity_speed_9_9",
+            "description": "Surface-gravity wave speed"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.9"
+    },
+    {
+      "title": "General Kelvin wave solution",
+      "summary": "The target is the d'Alembert general solution of the one-dimensional wave equation (9.8), obtained from the characteristic coordinates y+ct and y-ct with x carried as a parameter.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.10",
+        "9.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_v_9_10",
+          "statement": "For each fixed x, v(x,y,t) is twice continuously differentiable in (y,t) on a connected domain, so mixed derivatives commute and the integrated arbitrary functions are defined on common characteristic coordinates.",
+          "explanation": "Regularity is needed to change to characteristic coordinates and integrate the mixed derivative equation to arbitrary functions.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.10",
+          "equations": [
+            "9.8"
+          ]
+        },
+        {
+          "key": "constant_nonzero_c_9_10",
+          "statement": "The wave speed c is a nonzero constant independent of y and t.",
+          "explanation": "The characteristic transformation ξ=y+ct, η=y-ct and division by c² require c to be a nonzero constant.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.10",
+          "equations": [
+            "9.8"
+          ]
+        },
+        {
+          "key": "x_is_parameter_9_10",
+          "statement": "x is held fixed as a parameter when solving equation (9.8), so the two functions of integration may depend on x separately.",
+          "explanation": "Equation (9.8) contains only y and t derivatives of v(x,y,t), so integration constants are arbitrary functions of the remaining independent variable x.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.10",
+          "equations": [
+            "9.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the d'Alembert general solution of the one-dimensional wave equation (9.8), obtained from the characteristic coordinates y+ct and y-ct with x carried as a parameter.",
+        "steps": [
+          {
+            "previousExpression": "Equation (9.8): ∂²v/∂t² = c² ∂²v/∂y²",
+            "resultExpression": "∂²v/∂t² − c² ∂²v/∂y² = 0",
+            "operation": "Move the spatial derivative term to the left to form the wave operator.",
+            "explanation": "This displays equation (9.8) as a homogeneous constant-coefficient wave equation in (t,y) at fixed x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_nonzero_c_9_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂²v/∂t² − c² ∂²v/∂y² = 0, with ξ = y + ct and η = y − ct",
+            "resultExpression": "−4c² ∂²v/∂ξ∂η = 0",
+            "operation": "Apply the chain rule: ∂/∂t = c(∂/∂ξ − ∂/∂η) and ∂/∂y = ∂/∂ξ + ∂/∂η.",
+            "explanation": "The wave operator diagonalizes in characteristic coordinates.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_v_9_10",
+              "constant_nonzero_c_9_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "−4c² ∂²v/∂ξ∂η = 0",
+            "resultExpression": "∂²v/∂ξ∂η = 0",
+            "operation": "Divide by the nonzero factor −4c².",
+            "explanation": "The field has zero mixed second derivative in characteristic coordinates.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_nonzero_c_9_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂²v/∂ξ∂η = 0 at fixed x",
+            "resultExpression": "v(x,ξ,η) = F(x,ξ) + G(x,η)",
+            "operation": "Integrate once in ξ and once in η, with the two integration functions depending on x.",
+            "explanation": "Vanishing mixed derivative implies separation into an arbitrary function of ξ plus an arbitrary function of η.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_v_9_10",
+              "x_is_parameter_9_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v(x,ξ,η) = F(x,ξ) + G(x,η), with ξ = y + ct and η = y − ct",
+            "resultExpression": "v = V1(x, y + ct) + V2(x, y − ct)",
+            "operation": "Substitute the characteristic coordinates and rename F as V1 and G as V2.",
+            "explanation": "This is exactly equation (9.10); constant ξ propagates toward decreasing y and constant η toward increasing y, consistent with the two-wave statement.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_v_9_10",
+              "constant_nonzero_c_9_10",
+              "x_is_parameter_9_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "v,V1,V2 are functions of (x,y,t) or (x,s)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_general_solution_9_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq10 (v : ℝ → ℝ → ℝ → ℝ) (V1 V2 : ℝ → ℝ → ℝ) (c : ℝ) : Prop :=\n  ∀ x y t : ℝ, v x y t = V1 x (y + c * t) + V2 x (y - c * t)",
+        "declarationCode": "theorem kelvin_general_solution_9_10 (v : ℝ → ℝ → ℝ → ℝ) (V1 V2 : ℝ → ℝ → ℝ) (c : ℝ) :\n    gfd09_eq10 v V1 V2 c ↔\n      ∀ x y t : ℝ, v x y t = V1 x (y + c * t) + V2 x (y - c * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "V1",
+          "V2",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_general_solution_9_10",
+            "description": "General Kelvin wave solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.10"
+    },
+    {
+      "title": "Kelvin-wave surface elevation",
+      "summary": "Setting u = 0 in the continuity equation, substituting the two-wave velocity, differentiating and integrating in time, and using c = sqrt(gH) gives the displayed surface displacement.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.11",
+        "9.7",
+        "9.5",
+        "9.10",
+        "9.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_wave_functions_9_11",
+          "statement": "V1 and V2 are differentiable with respect to their wave arguments so that dV/dy and time antiderivatives exist.",
+          "explanation": "Needed to differentiate the two-wave velocity with respect to y and integrate the resulting continuity equation in time.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.11",
+          "equations": [
+            "9.7",
+            "9.5",
+            "9.10",
+            "9.9"
+          ]
+        },
+        {
+          "key": "positive_depth_and_gravity_9_11",
+          "statement": "g > 0 and the mean depth H > 0, so c = sqrt(gH) > 0 and H/c = sqrt(H/g).",
+          "explanation": "Justifies taking the positive square root and the algebraic reduction H/sqrt(gH) = sqrt(H/g).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.11",
+          "equations": [
+            "9.7",
+            "9.5",
+            "9.10",
+            "9.9"
+          ]
+        },
+        {
+          "key": "zero_integration_term_9_11",
+          "statement": "The additive term left by time integration is taken as zero or absorbed into the reference mean depth.",
+          "explanation": "The displayed target contains no integration term; the source explicitly says an additive constant may be eliminated by redefining H.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.11",
+          "equations": [
+            "9.7",
+            "9.5",
+            "9.10",
+            "9.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting u = 0 in the continuity equation, substituting the two-wave velocity, differentiating and integrating in time, and using c = sqrt(gH) gives the displayed surface displacement.",
+        "steps": [
+          {
+            "previousExpression": "d(eta)/dt + H*(du/dx + dv/dy) = 0 with u = 0",
+            "resultExpression": "d(eta)/dt + H*d(v)/dy = 0",
+            "operation": "Set u identically to zero and eliminate H*du/dx.",
+            "explanation": "Equation 9.7 removes the x-divergence contribution from equation 9.5.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.5",
+              "9.10",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = V1(x,y+ct) + V2(x,y-ct)",
+            "resultExpression": "d(v)/dy = V1'(y+ct) + V2'(y-ct); d(eta)/dt = -H*[V1'(y+ct) + V2'(y-ct)]",
+            "operation": "Differentiate v with respect to y and insert into the reduced continuity equation.",
+            "explanation": "Prime denotes differentiation with respect to the wave argument.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_wave_functions_9_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.5",
+              "9.10",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d(eta)/dt = -H*[V1'(y+ct) + V2'(y-ct)]",
+            "resultExpression": "d(eta)/dt = -(H/c)*d/dt[V1(x,y+ct) - V2(x,y-ct)]",
+            "operation": "Use d/dt V1(x,y+ct) = c*V1' and d/dt V2(x,y-ct) = -c*V2'.",
+            "explanation": "The sum of the argument derivatives is c times the time derivative of V1 minus V2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_wave_functions_9_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.5",
+              "9.10",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d(eta)/dt = -(H/c)*d/dt[V1(x,y+ct) - V2(x,y-ct)]",
+            "resultExpression": "eta = -(H/c)*V1(x,y+ct) + (H/c)*V2(x,y-ct) + F(x); then F(x) is omitted in the displayed reference choice",
+            "operation": "Integrate with respect to time and set the additive integration term to zero.",
+            "explanation": "The wave arguments are the only time-dependent quantities; the source states that the additive constant is eliminated by redefining H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_integration_term_9_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.5",
+              "9.10",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta = -(H/c)*V1(x,y+ct) + (H/c)*V2(x,y-ct)",
+            "resultExpression": "eta = -sqrt(H/g)*V1(x,y+ct) + sqrt(H/g)*V2(x,y-ct)",
+            "operation": "Substitute c = sqrt(gH) and use H/c = H/sqrt(gH) = sqrt(H/g).",
+            "explanation": "This produces the exact coefficients of equation 9.11.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_depth_and_gravity_9_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.5",
+              "9.10",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Time integration of continuity strictly leaves an arbitrary function F(x), whereas the displayed target has none and the text explicitly mentions eliminating only an additive constant by redefining H. The subsequent use of equation 9.4a to determine V1 and V2 presumably forces or absorbs any remaining x-dependent part, but that step is not displayed in the supplied target context.",
+          "eta,V1,V2 are functions of (x,y,t) or (x,s)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_surface_elevation_9_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq11 (eta : ℝ → ℝ → ℝ → ℝ) (V1 V2 : ℝ → ℝ → ℝ) (H g c : ℝ) : Prop :=\n  ∀ x y t : ℝ, eta x y t =\n    -Real.sqrt (H / g) * V1 x (y + c * t) + Real.sqrt (H / g) * V2 x (y - c * t)",
+        "declarationCode": "theorem kelvin_surface_elevation_9_11 (eta : ℝ → ℝ → ℝ → ℝ) (V1 V2 : ℝ → ℝ → ℝ) (H g c : ℝ) :\n    gfd09_eq11 eta V1 V2 H g c ↔\n      ∀ x y t : ℝ, eta x y t =\n        -Real.sqrt (H / g) * V1 x (y + c * t) + Real.sqrt (H / g) * V2 x (y - c * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eta",
+          "V1",
+          "V2",
+          "H",
+          "g",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_surface_elevation_9_11",
+            "description": "Kelvin-wave surface elevation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.11"
+    },
+    {
+      "title": "Offshore decay equations",
+      "summary": "Setting u = 0 and substituting v = V1 + V2 and eta = sqrt(H/g)(-V1 + V2) into the remaining x-momentum equation, then separating the independent characteristic arguments and removing additive constants, gives the two first-order x equations with c = sqrt(g H).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.4a",
+        "9.7",
+        "9.9",
+        "9.10",
+        "9.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "characteristic_independence_eq015",
+          "statement": "For fixed x, the combination depending on y + c t and the combination depending on y - c t can vanish together only when each characteristic component vanishes separately, up to an additive constant.",
+          "explanation": "The two brackets after substitution depend on the independent characteristic arguments y + c t and y - c t; separating them is what yields two equations rather than one.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        },
+        {
+          "key": "additive_constant_gauge_eq015",
+          "statement": "Additive constants in the separated representation are removed, as allowed by redefining the mean depth H.",
+          "explanation": "This removes the integration or separation constants so that the homogeneous first-order x equations in the target are obtained without additional constant terms.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        },
+        {
+          "key": "smooth_fields_eq015",
+          "statement": "V1 and V2 are sufficiently differentiable in x that their partial x-derivatives may be taken and compared.",
+          "explanation": "The derivation differentiates the representation of eta with respect to x and separates the resulting functions.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        },
+        {
+          "key": "positive_depth_and_gravity_eq015",
+          "statement": "g > 0 and the mean depth H > 0, so that sqrt(g H) is nonzero and division by c = sqrt(g H) is legitimate.",
+          "explanation": "The target explicitly contains the denominator sqrt(g H) and uses c = sqrt(g H).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting u = 0 and substituting v = V1 + V2 and eta = sqrt(H/g)(-V1 + V2) into the remaining x-momentum equation, then separating the independent characteristic arguments and removing additive constants, gives the two first-order x equations with c = sqrt(g H).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} - f v = - g \\frac{\\partial \\eta}{\\partial x}",
+            "resultExpression": "f(V_{1}+V_{2}) = c(-V_{1,x}+V_{2,x})",
+            "operation": "Set u = 0, substitute v = V1 + V2 and eta = sqrt(H/g)(-V1 + V2), differentiate eta with respect to x, and use c = sqrt(g H).",
+            "explanation": "Equation (9.4a) becomes f v = g eta_x; multiplying the eta derivative by g sqrt(H/g) gives sqrt(g H) = c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_eq015"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f(V_{1}+V_{2}) = c(-V_{1,x}+V_{2,x})",
+            "resultExpression": "(-c V_{1,x} - f V_{1}) + (c V_{2,x} - f V_{2}) = 0",
+            "operation": "Move all terms to one side and group the y + c t component separately from the y - c t component.",
+            "explanation": "This displays the sum of a function of x and y + c t and a function of x and y - c t.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(-c V_{1,x} - f V_{1}) + (c V_{2,x} - f V_{2}) = 0",
+            "resultExpression": "-c V_{1,x} - f V_{1} = 0, \\quad c V_{2,x} - f V_{2} = 0",
+            "operation": "Separate the two independent characteristic components and set the additive separation constants to zero using the stated constant-removal gauge.",
+            "explanation": "For the identity to hold for independent y + c t and y - c t arguments, the two characteristic brackets must vanish separately up to constants, which are eliminated by redefining H as stated.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "characteristic_independence_eq015",
+              "additive_constant_gauge_eq015"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-c V_{1,x} - f V_{1} = 0, \\quad c V_{2,x} - f V_{2} = 0",
+            "resultExpression": "\\frac{\\partial V_{1}}{\\partial x} = -\\frac{f}{c} V_{1} = -\\frac{f}{\\sqrt{g H}} V_{1}, \\quad \\frac{\\partial V_{2}}{\\partial x} = +\\frac{f}{c} V_{2} = +\\frac{f}{\\sqrt{g H}} V_{2}",
+            "operation": "Solve each first-order equation for the x-derivative and replace c by sqrt(g H).",
+            "explanation": "This yields exactly the target pair of equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_depth_and_gravity_eq015"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local surrounding excerpt names equation (9.4a) and the functions V1 and V2 but does not reproduce the earlier equations (9.7), (9.9), (9.10), or (9.11); those are taken from candidateEquations.",
+          "The excerpt states only generally that additive constants can be eliminated by redefining H, without spelling out the gauge choice that sets both separation constants to zero.",
+          "Uses Real.deriv in x for V1,V2 depending on (x,s)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_offshore_decay_ode_015",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq015 (V1 V2 : ℝ → ℝ → ℝ) (f g H : ℝ) : Prop :=\n  ∀ x s : ℝ,\n    deriv (fun ξ : ℝ => V1 ξ s) x = -(f / Real.sqrt (g * H)) * V1 x s ∧\n    deriv (fun ξ : ℝ => V2 ξ s) x = (f / Real.sqrt (g * H)) * V2 x s",
+        "declarationCode": "theorem kelvin_offshore_decay_ode_015 (V1 V2 : ℝ → ℝ → ℝ) (f g H : ℝ) :\n    gfd09_eq015 V1 V2 f g H ↔\n      ∀ x s : ℝ,\n        deriv (fun ξ : ℝ => V1 ξ s) x = -(f / Real.sqrt (g * H)) * V1 x s ∧\n        deriv (fun ξ : ℝ => V2 ξ s) x = (f / Real.sqrt (g * H)) * V2 x s :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V1",
+          "V2",
+          "f",
+          "g",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_offshore_decay_ode_015",
+            "description": "Offshore decay equations"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq015"
+    },
+    {
+      "title": "Offshore exponential decay solutions",
+      "summary": "Setting u=0 in equation 9.4a, substituting the V1/V2 decompositions 9.10 and 9.11, using c=sqrt(gH) and R=c/f, and separating the independent characteristic components gives the two first-order x equations solved by the stated exponential factors.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.4a",
+        "9.7",
+        "9.9",
+        "9.10",
+        "9.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rossby_radius_definition_eq016",
+          "statement": "R = c/f = sqrt(g H)/f",
+          "explanation": "The exponential rates in x can be written as 1/R only after defining R=c/f.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        },
+        {
+          "key": "constant_nonzero_coriolis_parameter_eq016",
+          "statement": "f is spatially constant and nonzero over the wave region",
+          "explanation": "Makes f/c and hence R the same coefficient in both characteristic equations and allows division by f.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        },
+        {
+          "key": "characteristic_coordinate_independence_eq016",
+          "statement": "V1=V1(x, y+c t) and V2=V2(x, y-c t) are smooth enough that zeta=y+ct and xi=y-ct may be varied independently",
+          "explanation": "Needed to separate the terms depending on y+ct from those depending on y-ct.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        },
+        {
+          "key": "no_steady_x_only_mode_eq016",
+          "statement": "The solution excludes an additive steady geostrophic component depending only on x",
+          "explanation": "This selects the pure traveling-wave class and permits the characteristic terms to be set to zero separately; otherwise they could cancel through an x-only geostrophic mode.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "9.4a",
+            "9.7",
+            "9.9",
+            "9.10",
+            "9.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting u=0 in equation 9.4a, substituting the V1/V2 decompositions 9.10 and 9.11, using c=sqrt(gH) and R=c/f, and separating the independent characteristic components gives the two first-order x equations solved by the stated exponential factors.",
+        "steps": [
+          {
+            "previousExpression": "u = 0, \\quad \\frac {\\partial u}{\\partial t} - f v = - g \\frac {\\partial \\eta}{\\partial x}",
+            "resultExpression": "\\frac {\\partial \\eta}{\\partial x} = \\frac {f v}{g}",
+            "operation": "Set u and its time derivative to zero and solve for eta_x",
+            "explanation": "Equation 9.7 removes the local acceleration in equation 9.4a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = V_1(x,y+c t)+V_2(x,y-c t), \\quad \\eta = -\\sqrt{H/g}\\,V_1+\\sqrt{H/g}\\,V_2",
+            "resultExpression": "\\frac {\\partial \\eta}{\\partial x} = \\sqrt{\\frac {H}{g}}\\left(-\\frac {\\partial V_1}{\\partial x}+\\frac {\\partial V_2}{\\partial x}\\right)",
+            "operation": "Differentiate equation 9.11 with respect to x",
+            "explanation": "Inserting 9.10 and 9.11 turns the momentum relation into an equation for V1 and V2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sqrt{\\frac {H}{g}}\\left(-\\partial_x V_1+\\partial_x V_2\\right)=\\frac {f}{g}(V_1+V_2)",
+            "resultExpression": "-\\left(\\partial_x V_1+\\frac {1}{R}V_1\\right)+\\left(\\partial_x V_2-\\frac {1}{R}V_2\\right)=0",
+            "operation": "Equate the two expressions for eta_x, use g sqrt(H/g)=sqrt(gH)=c, and replace c/f by R",
+            "explanation": "Both V1 and V2 acquire an x-scale R.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rossby_radius_definition_eq016",
+              "constant_nonzero_coriolis_parameter_eq016"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\left(\\partial_x V_1+\\frac {1}{R}V_1\\right)+\\left(\\partial_x V_2-\\frac {1}{R}V_2\\right)=0",
+            "resultExpression": "\\partial_x V_1+\\frac {1}{R}V_1=0, \\quad \\partial_x V_2-\\frac {1}{R}V_2=0",
+            "operation": "Separate the independent characteristic components y+ct and y-ct",
+            "explanation": "Each term must vanish separately for the pure traveling-wave class.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "characteristic_coordinate_independence_eq016",
+              "no_steady_x_only_mode_eq016",
+              "constant_nonzero_coriolis_parameter_eq016"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_x V_1+\\frac {1}{R}V_1=0, \\quad \\partial_x V_2-\\frac {1}{R}V_2=0",
+            "resultExpression": "V_1=V_{10}(y+c t)e^{-x/R}, \\quad V_2=V_{20}(y-c t)e^{+x/R}",
+            "operation": "Integrate the two first-order ordinary differential equations in x",
+            "explanation": "The integration constants can depend only on the corresponding characteristic coordinate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.7",
+              "9.9",
+              "9.10",
+              "9.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target excerpt does not show the statement excluding an additive steady geostrophic component depending only on x. Without that wave-class selection, 9.4a together with 9.10-9.11 yields the single combined relation -(V1_x+V1/R)+(V2_x-V2/R)=0 rather than two separate first-order equations.",
+          "Uses Real.exp; V1,V2 are two-variable functions; V10,V20 are one-variable amplitudes."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_offshore_solution_016",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq016 (V1 V2 : ℝ → ℝ → ℝ) (V10 V20 : ℝ → ℝ) (R : ℝ) : Prop :=\n  (∀ x s : ℝ, V1 x s = V10 s * Real.exp (-x / R)) ∧\n    (∀ x s : ℝ, V2 x s = V20 s * Real.exp (x / R))",
+        "declarationCode": "theorem kelvin_offshore_solution_016 (V1 V2 : ℝ → ℝ → ℝ) (V10 V20 : ℝ → ℝ) (R : ℝ) :\n    gfd09_eq016 V1 V2 V10 V20 R ↔\n      (∀ x s : ℝ, V1 x s = V10 s * Real.exp (-x / R)) ∧\n        (∀ x s : ℝ, V2 x s = V20 s * Real.exp (x / R)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V1",
+          "V2",
+          "V10",
+          "V20",
+          "R"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_offshore_solution_016",
+            "description": "Offshore exponential decay solutions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq016"
     }
   ]
 }
