@@ -1704,3 +1704,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Chapter 21: equatorial beta-plane f=β0y 21.1; deformation radius/time scales 21.2–21.5; linear shallow-water equations 21.6a–c and eq009; Kelvin-wave solution 21.7a–c (Real.exp); normal-mode cos/sin forms 21.8–21.10.
 - lake build (21357 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
 - Remaining: ch21 8, ch20 60, ch22 71 (139).
+
+
+## 151. Chapter 21 complete + chapter 20 batch 1: equatorial dispersion, SOI/delayed oscillator and wind-driven circulation (36 equations)
+
+- Added the final 8 chapter-21 fixtures (21.11–21.18) and 28 chapter-20 fixtures (20.1a–20.24) (combined 1453→1489; progressive 1365→1401). Results: ch21 15→23/23 verified (20 kernel_verified + 3 semantic_reviewed); ch20 0→28/60 (27 kernel_verified + 1 semantic_reviewed, 32 extracted). Global 1489 verified (1271 kernel_verified + 218 semantic_reviewed), extracted 103; derivations 1489.
+- Chapter 21: equatorial wave ODE and Hermite-Gaussian solution 21.11/21.12 (Real.exp); dispersion relation and Poincare/Rossby branches 21.13–21.15 (Real.sqrt, ± disjunction, n≥1); wave factorization 21.16; SOI definition 21.17; delayed oscillator 21.18 (Real.deriv and delayed argument T(t−δ)).
+- Chapter 20: geostrophic balance 20.1a/b; beta-plane f 20.2; hydrostatic 20.3; incompressibility and density advection 20.4/20.5; Sverdrup vorticity/stretching 20.6–20.8; integrated Sverdrup 20.9 (interval integral); Ekman pumping and transport 20.10/20.11; transport continuity 20.12–20.15b; Ekman-layer momentum 20.16/20.17; isentropic geostrophic/hydrostatic/continuity/vertical velocity/shear 20.18a–20.24 (Real.cos/sin for 20.23).
+- lake build (21429 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
+- Remaining: ch20 32, ch22 71 (103 equations; 3 rounds).
