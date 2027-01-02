@@ -91628,6 +91628,2086 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch09-eq016"
+    },
+    {
+      "title": "Rossby radius of deformation",
+      "summary": "Using equation 9.9, c = sqrt(gH), division by the nonzero Coriolis parameter gives c/f = sqrt(gH)/f, while the text defines this length as R, yielding R = sqrt(gH)/f = c/f.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "9.12",
+        "9.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "definition_of_R_9_12",
+          "statement": "R := \\frac{\\sqrt{g H}}{f}",
+          "explanation": "The text introduces R as the named length equal to sqrt(gH)/f; equation 9.9 then makes it equal to c/f.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.12",
+          "equations": [
+            "9.9"
+          ]
+        },
+        {
+          "key": "f_nonzero_9_12",
+          "statement": "f \\neq 0",
+          "explanation": "Division by f and the equivalence between sqrt(gH)/f and c/f require f to be nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.12",
+          "equations": [
+            "9.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using equation 9.9, c = sqrt(gH), division by the nonzero Coriolis parameter gives c/f = sqrt(gH)/f, while the text defines this length as R, yielding R = sqrt(gH)/f = c/f.",
+        "steps": [
+          {
+            "previousExpression": "c = \\sqrt{g H}",
+            "resultExpression": "\\frac{c}{f} = \\frac{\\sqrt{g H}}{f}",
+            "operation": "Divide both sides of equation 9.9 by f",
+            "explanation": "This expresses c/f in the same form as the numerator and denominator used in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_9_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "R := \\frac{\\sqrt{g H}}{f} and \\frac{c}{f} = \\frac{\\sqrt{g H}}{f}",
+            "resultExpression": "R = \\frac{\\sqrt{g H}}{f} = \\frac{c}{f}",
+            "operation": "Apply the definition of R and substitute the equality from the previous step",
+            "explanation": "The defined quantity R is therefore equal to both sqrt(gH)/f and c/f.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "definition_of_R_9_12",
+              "f_nonzero_9_12"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rossby_radius_9_12",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq12 (R g H f c : ℝ) : Prop :=\n  R = Real.sqrt (g * H) / f ∧ R = c / f",
+        "declarationCode": "theorem rossby_radius_9_12 (R g H f c : ℝ) :\n    gfd09_eq12 R g H f c ↔ R = Real.sqrt (g * H) / f ∧ R = c / f :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "R",
+          "g",
+          "H",
+          "f",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rossby_radius_9_12",
+            "description": "Rossby radius of deformation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.12"
+    },
+    {
+      "title": "Kelvin wave zonal velocity",
+      "summary": "Equation 9.13a is the unchanged u = 0 coastal-wave component from 9.7, carried through the two-branch solution of 9.10 and 9.12 after the offshore-growing branch is rejected as physically unfit.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.13a",
+        "9.7",
+        "9.10",
+        "9.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_cross_shore_velocity_9_13a",
+          "statement": "The selected coastal-wave solution has u = 0 identically.",
+          "explanation": "This is the working reduction already stated at 9.7 and carried through the selection of the final branch.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13a",
+          "equations": [
+            "9.7",
+            "9.10",
+            "9.12"
+          ]
+        },
+        {
+          "key": "bounded_offshore_solution_9_13a",
+          "statement": "Velocity and elevation must remain bounded with increasing distance from shore.",
+          "explanation": "This criterion rejects the exponential branch that grows away from the shore.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13a",
+          "equations": [
+            "9.7",
+            "9.10",
+            "9.12"
+          ]
+        },
+        {
+          "key": "coast_offshore_orientation_9_13a",
+          "statement": "The shore is at x = 0 and x increases offshore, so exp(-x/R) is decaying and exp(+x/R) is growing.",
+          "explanation": "Needed to interpret which exponential branch increases with distance from shore.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13a",
+          "equations": [
+            "9.7",
+            "9.10",
+            "9.12"
+          ]
+        },
+        {
+          "key": "nonzero_f_and_depth_9_13a",
+          "statement": "f is nonzero and H is positive, so c = sqrt(gH) and R = c/f are finite and nonzero.",
+          "explanation": "Needed for a well-defined exponential trapping scale and a meaningful growing/decaying distinction.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13a",
+          "equations": [
+            "9.7",
+            "9.10",
+            "9.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.13a is the unchanged u = 0 coastal-wave component from 9.7, carried through the two-branch solution of 9.10 and 9.12 after the offshore-growing branch is rejected as physically unfit.",
+        "steps": [
+          {
+            "previousExpression": "u = 0",
+            "resultExpression": "u_x = 0 and u_t = 0",
+            "operation": "differentiate an identically zero cross-shore velocity field",
+            "explanation": "The zero cross-shore component eliminates cross-shore acceleration and divergence throughout the reduced wave solution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_cross_shore_velocity_9_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.10",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = V1(x, y + c t) + V2(x, y - c t)",
+            "resultExpression": "two independent wave branches with cross-shore profiles V1(x) and V2(x)",
+            "operation": "retain the two independent components supplied by the general solution",
+            "explanation": "These are the two branches referred to before the final selection.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.10",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "offshore exponential scale R = c/f",
+            "resultExpression": "one branch proportional to exp(+x/R) and one proportional to exp(-x/R)",
+            "operation": "substitute the offshore scale into the cross-shore exponential dependence",
+            "explanation": "The two independent branches have opposite behavior as distance from shore increases.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coast_offshore_orientation_9_13a",
+              "nonzero_f_and_depth_9_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.10",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "exp(+x/R) grows while exp(-x/R) decays",
+            "resultExpression": "discard the exp(+x/R) growing branch",
+            "operation": "apply the boundedness criterion away from shore",
+            "explanation": "The exponentially increasing solution is explicitly declared physically unfit.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bounded_offshore_solution_9_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.10",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "decaying branch carries u = 0 from 9.7",
+            "resultExpression": "u = 0",
+            "operation": "retain the unchanged zero cross-shore component in the selected solution",
+            "explanation": "Selecting the bounded branch does not reintroduce nonzero cross-shore velocity, giving 9.13a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_cross_shore_velocity_9_13a",
+              "bounded_offshore_solution_9_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.7",
+              "9.10",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied excerpt for 9.13a does not reproduce the intermediate algebra from 9.4 through 9.12; the reconstruction relies on the candidate equation records and the explicit selection sentence.",
+          "Equation 9.13a essentially restates the zero cross-shore velocity reduction already present at 9.7; the excerpt does not independently derive u = 0 from an impermeability condition at the coast."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_u_field_9_13a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq13a (u : ℝ) : Prop := u = 0",
+        "declarationCode": "theorem kelvin_u_field_9_13a (u : ℝ) :\n    gfd09_eq13a u ↔ u = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_u_field_9_13a",
+            "description": "Kelvin wave zonal velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.13a"
+    },
+    {
+      "title": "Kelvin wave alongshore velocity",
+      "summary": "Starting from u = 0 and the retained decaying elevation profile eta = -H F(y+ct)e^{-x/R}, the cross-shore momentum balance gives v = (g/f) d eta/dx; using c^2 = gH and R = c/f yields v = sqrt(gH) F(y+ct)e^{-x/R}.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.13b",
+        "9.13a",
+        "9.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "cross_shore_momentum_balance_9_13b",
+          "statement": "When u = 0 and forcing is absent, the cross-shore momentum balance is -f v = -g d eta / d x.",
+          "explanation": "This relates the unknown alongshore velocity v directly to the x derivative of the sea-surface elevation.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13b",
+          "equations": [
+            "9.13a",
+            "9.13c"
+          ]
+        },
+        {
+          "key": "phase_speed_and_radius_relations_9_13b",
+          "statement": "c^2 = g H and R = c / f.",
+          "explanation": "These identities simplify g H / (f R) to c = sqrt(g H), producing the target coefficient.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13b",
+          "equations": [
+            "9.13a",
+            "9.13c"
+          ]
+        },
+        {
+          "key": "reject_growing_branch_9_13b",
+          "statement": "The independent solution that grows exponentially with distance from shore is discarded, so only the exp(-x/R) branch is retained.",
+          "explanation": "This is the stated physical selection rule that fixes the exponential sign in the target.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13b",
+          "equations": [
+            "9.13a",
+            "9.13c"
+          ]
+        },
+        {
+          "key": "arbitrary_F_9_13b",
+          "statement": "F is an arbitrary function of the traveling-wave variable y + c t.",
+          "explanation": "This preserves the general form of the retained wave mode.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13b",
+          "equations": [
+            "9.13a",
+            "9.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from u = 0 and the retained decaying elevation profile eta = -H F(y+ct)e^{-x/R}, the cross-shore momentum balance gives v = (g/f) d eta/dx; using c^2 = gH and R = c/f yields v = sqrt(gH) F(y+ct)e^{-x/R}.",
+        "steps": [
+          {
+            "previousExpression": "two independent x-dependent branches proportional to exp(-x/R) and exp(+x/R)",
+            "resultExpression": "retain only exp(-x/R)",
+            "operation": "discard the exponentially growing branch on physical grounds",
+            "explanation": "The textbook explicitly rejects the second independent solution as physically unfit.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reject_growing_branch_9_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.13a",
+              "9.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u = 0",
+            "resultExpression": "- f v = - g d eta / d x",
+            "operation": "substitute u = 0 into the cross-shore momentum balance",
+            "explanation": "This gives an algebraic expression for v in terms of eta_x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cross_shore_momentum_balance_9_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.13a",
+              "9.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta = - H F(y + c t) exp(-x/R)",
+            "resultExpression": "d eta / d x = (H/R) F(y + c t) exp(-x/R)",
+            "operation": "differentiate eta with respect to x while holding y and t fixed",
+            "explanation": "Only the exponential factor depends on x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reject_growing_branch_9_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.13a",
+              "9.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "- f v = - g d eta / d x",
+            "resultExpression": "v = (g/f) d eta / d x = (g H / (f R)) F(y + c t) exp(-x/R)",
+            "operation": "solve for v and substitute the x derivative of eta",
+            "explanation": "Algebraic rearrangement followed by substitution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cross_shore_momentum_balance_9_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.13a",
+              "9.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = (g H / (f R)) F(y + c t) exp(-x/R)",
+            "resultExpression": "v = sqrt(g H) F(y + c t) exp(-x/R)",
+            "operation": "use g H = c^2 and R = c/f",
+            "explanation": "Then g H / (f R) = c^2 / (f(c/f)) = c = sqrt(g H).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "phase_speed_and_radius_relations_9_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.13a",
+              "9.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target surroundingText displays 9.13a and 9.13c but not the earlier equations that define c, R or generate the two x-dependent branches; those relations are therefore represented as assumptions or using the paired 9.13c expression.",
+          "v is a function of (x,y,t); Real.sqrt/Real.exp are used explicitly."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_v_field_9_13b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq13b (v : ℝ → ℝ → ℝ → ℝ) (F : ℝ → ℝ) (g H c R : ℝ) : Prop :=\n  ∀ x y t : ℝ, v x y t = Real.sqrt (g * H) * F (y + c * t) * Real.exp (-x / R)",
+        "declarationCode": "theorem kelvin_v_field_9_13b (v : ℝ → ℝ → ℝ → ℝ) (F : ℝ → ℝ) (g H c R : ℝ) :\n    gfd09_eq13b v F g H c R ↔\n      ∀ x y t : ℝ, v x y t = Real.sqrt (g * H) * F (y + c * t) * Real.exp (-x / R) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "F",
+          "g",
+          "H",
+          "c",
+          "R"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_v_field_9_13b",
+            "description": "Kelvin wave alongshore velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.13b"
+    },
+    {
+      "title": "Kelvin wave surface elevation (explicit)",
+      "summary": "Equation 9.13b identifies the single y+ct component V1, and substitution into 9.11 gives eta = -sqrt(H/g)sqrt(gH)F(y+ct)exp(-x/R) = -H F(y+ct)exp(-x/R).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.13c",
+        "9.10",
+        "9.11",
+        "9.13b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "discard_growing_transverse_solution_9_13c",
+          "statement": "Only the exponentially decaying transverse solution is retained; the exponentially growing one is rejected.",
+          "explanation": "This justifies the exp(-x/R) factor already present in 9.13b instead of the growing exp(+x/R) solution.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13c",
+          "equations": [
+            "9.10",
+            "9.11",
+            "9.13b"
+          ]
+        },
+        {
+          "key": "positive_depth_and_gravity_9_13c",
+          "statement": "H > 0 and g > 0, so sqrt(H/g) sqrt(gH) = H.",
+          "explanation": "Needed to simplify the product of the square-root factors to positive H when obtaining the coefficient in 9.13c.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.13c",
+          "equations": [
+            "9.10",
+            "9.11",
+            "9.13b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.13b identifies the single y+ct component V1, and substitution into 9.11 gives eta = -sqrt(H/g)sqrt(gH)F(y+ct)exp(-x/R) = -H F(y+ct)exp(-x/R).",
+        "steps": [
+          {
+            "previousExpression": "v = \\sqrt{g H} F(y+c t)e^{-x/R}",
+            "resultExpression": "V_1(x,y+c t)=\\sqrt{gH}F(y+c t)e^{-x/R}, \\quad V_2=0",
+            "operation": "Match 9.13b to the decomposition v=V1+V2 in 9.10",
+            "explanation": "Equation 9.13b depends only on y+ct and contains no y-ct component, so it is carried entirely by V1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "discard_growing_transverse_solution_9_13c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.10",
+              "9.11",
+              "9.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\eta=-\\sqrt{\\frac{H}{g}}V_1(x,y+ct)+\\sqrt{\\frac{H}{g}}V_2(x,y-ct)",
+            "resultExpression": "\\eta=-\\sqrt{\\frac{H}{g}}\\sqrt{gH}F(y+ct)e^{-x/R}",
+            "operation": "Substitute V1 and V2=0 into 9.11",
+            "explanation": "The y-ct term vanishes and V1 inserts the coefficient from 9.13b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.10",
+              "9.11",
+              "9.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\eta=-\\sqrt{\\frac{H}{g}}\\sqrt{gH}F(y+ct)e^{-x/R}",
+            "resultExpression": "\\eta=-H F(y+ct)e^{-x/R}",
+            "operation": "Simplify sqrt(H/g) sqrt(gH) to H",
+            "explanation": "For positive depth and gravity the square-root product is H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_depth_and_gravity_9_13c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.10",
+              "9.11",
+              "9.13b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "eta is a function of (x,y,t); Real.exp used explicitly."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "kelvin_eta_field_9_13c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq13c (eta : ℝ → ℝ → ℝ → ℝ) (F : ℝ → ℝ) (H c R : ℝ) : Prop :=\n  ∀ x y t : ℝ, eta x y t = -H * F (y + c * t) * Real.exp (-x / R)",
+        "declarationCode": "theorem kelvin_eta_field_9_13c (eta : ℝ → ℝ → ℝ → ℝ) (F : ℝ → ℝ) (H c R : ℝ) :\n    gfd09_eq13c eta F H c R ↔\n      ∀ x y t : ℝ, eta x y t = -H * F (y + c * t) * Real.exp (-x / R) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eta",
+          "F",
+          "H",
+          "c",
+          "R"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "kelvin_eta_field_9_13c",
+            "description": "Kelvin wave surface elevation (explicit)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.13c"
+    },
+    {
+      "title": "Poincare wave complex ansatz",
+      "summary": "Equation 9.14 is the assumed single Fourier-mode representation obtained by taking eta, u, and v as the real parts of constant complex amplitudes multiplied by exp(i(k_x x + k_y y - omega t)); it is not algebraically derived from the earlier governing equations, although constant coefficients justify seeking such a mode.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_coefficients_allow_fourier_mode_9_14",
+          "statement": "With f constant and a flat bottom, the governing coefficients are constant, so a Fourier-mode solution may be sought.",
+          "explanation": "Constant coefficients make a single complex exponential in space and time an admissible separable mode ansatz.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.14",
+          "equations": []
+        },
+        {
+          "key": "constant_amplitude_fourier_ansatz_9_14",
+          "statement": "The fields eta, u, and v are represented by constant amplitude factors multiplying the periodic factor exp(i(k_x x + k_y y - omega t)).",
+          "explanation": "Taking constant factors times a periodic function directly supplies the amplitude vector (A, U, V) and the exponential phase.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.14",
+          "equations": []
+        },
+        {
+          "key": "real_part_representation_9_14",
+          "statement": "The physical fields eta, u, and v are the real parts of the complex modal expressions.",
+          "explanation": "The Re operator converts the complex Fourier amplitudes into real-valued physical fields.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.14",
+          "equations": []
+        },
+        {
+          "key": "wavenumbers_and_frequency_9_14",
+          "statement": "k_x and k_y are the x- and y-direction wavenumbers and omega is the frequency.",
+          "explanation": "These symbols parametrize the chosen periodic dependence.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.14",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.14 is the assumed single Fourier-mode representation obtained by taking eta, u, and v as the real parts of constant complex amplitudes multiplied by exp(i(k_x x + k_y y - omega t)); it is not algebraically derived from the earlier governing equations, although constant coefficients justify seeking such a mode.",
+        "steps": [
+          {
+            "previousExpression": "constant factors (A, U, V) times the periodic function exp(i(k_x x + k_y y - omega t))",
+            "resultExpression": "(eta, u, v)^T = Re[(A, U, V)^T exp(i(k_x x + k_y y - omega t))]",
+            "operation": "Package the three constant factors into a column vector, multiply by the common Fourier phase, and take the real part to obtain real physical fields.",
+            "explanation": "This reproduces the exact modal form in equation 9.14.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_coefficients_allow_fourier_mode_9_14",
+              "constant_amplitude_fourier_ansatz_9_14",
+              "real_part_representation_9_14",
+              "wavenumbers_and_frequency_9_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex amplitudes A,U,V and Complex.exp; eta,u,v are the real parts of the complex fields."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poincare_wave_ansatz_9_14",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq14 (eta u v : ℝ → ℝ → ℝ → ℝ)\n    (A U V : ℂ) (kx ky ω : ℝ) : Prop :=\n  ∀ x y t : ℝ,\n    eta x y t = Complex.re (A * Complex.exp (Complex.I * ((kx : ℂ) * x + (ky : ℂ) * y - (ω : ℂ) * t))) ∧\n    u x y t = Complex.re (U * Complex.exp (Complex.I * ((kx : ℂ) * x + (ky : ℂ) * y - (ω : ℂ) * t))) ∧\n    v x y t = Complex.re (V * Complex.exp (Complex.I * ((kx : ℂ) * x + (ky : ℂ) * y - (ω : ℂ) * t)))",
+        "declarationCode": "theorem poincare_wave_ansatz_9_14 (eta u v : ℝ → ℝ → ℝ → ℝ)\n    (A U V : ℂ) (kx ky ω : ℝ) :\n    gfd09_eq14 eta u v A U V kx ky ω ↔\n      ∀ x y t : ℝ,\n        eta x y t = Complex.re (A * Complex.exp (Complex.I * ((kx : ℂ) * x + (ky : ℂ) * y - (ω : ℂ) * t))) ∧\n        u x y t = Complex.re (U * Complex.exp (Complex.I * ((kx : ℂ) * x + (ky : ℂ) * y - (ω : ℂ) * t))) ∧\n        v x y t = Complex.re (V * Complex.exp (Complex.I * ((kx : ℂ) * x + (ky : ℂ) * y - (ω : ℂ) * t))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eta",
+          "u",
+          "v",
+          "A",
+          "U",
+          "V",
+          "kx",
+          "ky",
+          "ω"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poincare_wave_ansatz_9_14",
+            "description": "Poincare wave complex ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.14"
+    },
+    {
+      "title": "Poincare complex u-momentum equation",
+      "summary": "Equation 9.15a follows by substituting the plane-wave representation 9.14 into the x-momentum equation 9.4a and equating the resulting complex mode amplitudes.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.15a",
+        "9.4a",
+        "9.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "real_mode_phase_condition_9_15a",
+          "statement": "The wavenumbers and frequency are real, and requiring the real-part mode equation to hold for all wave phases allows equality of the complex amplitudes.",
+          "explanation": "Equation 9.14 uses the real part, so eliminating the Re operator requires phase independence of the complex mode.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.15a",
+          "equations": [
+            "9.4a",
+            "9.14"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.15a follows by substituting the plane-wave representation 9.14 into the x-momentum equation 9.4a and equating the resulting complex mode amplitudes.",
+        "steps": [
+          {
+            "previousExpression": "partial u / partial t - f v = -g partial eta / partial x",
+            "resultExpression": "Re[(-i omega U - f V) exp(i theta)] = Re[(-i g k_x A) exp(i theta)]",
+            "operation": "substitute equation 9.14 and differentiate the exponential phase theta = k_x x + k_y y - omega t",
+            "explanation": "The time derivative of u gives -i omega U, v gives V, and the x derivative of eta gives i k_x A inside the real part.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_mode_phase_condition_9_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Re[(-i omega U - f V + i g k_x A) exp(i theta)] = 0 for all theta",
+            "resultExpression": "-i omega U - f V = -i g k_x A",
+            "operation": "remove the real-part operator by phase independence of the mode",
+            "explanation": "A complex quantity whose real part vanishes for all wave phases must itself vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_mode_phase_condition_9_15a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook states that the system becomes algebraic without explicitly spelling out the step that removes the Re operator; real phase parameters and phase independence are implicit conventions.",
+          "All variables are complex numbers; Complex.I is the imaginary unit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poincare_u_9_15a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq15a (ω f g kx A U V : ℂ) : Prop :=\n  -Complex.I * ω * U - f * V = -Complex.I * g * kx * A",
+        "declarationCode": "theorem poincare_u_9_15a (ω f g kx A U V : ℂ) :\n    gfd09_eq15a ω f g kx A U V ↔\n      -Complex.I * ω * U - f * V = -Complex.I * g * kx * A :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "f",
+          "g",
+          "kx",
+          "A",
+          "U",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poincare_u_9_15a",
+            "description": "Poincare complex u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.15a"
+    },
+    {
+      "title": "Poincare complex v-momentum equation",
+      "summary": "Substituting the harmonic representation (9.14) into the y-momentum equation (9.4b), differentiating the exponential, and equating the common real-part coefficients gives equation (9.15b).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.15b",
+        "9.4b",
+        "9.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_modal_amplitudes_9_15b",
+          "statement": "The amplitudes A, U, and V in (9.14) are independent of x, y, and t.",
+          "explanation": "This allows the derivatives to act only on the exponential factor, yielding the algebraic system.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.15b",
+          "equations": [
+            "9.4b",
+            "9.14"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the harmonic representation (9.14) into the y-momentum equation (9.4b), differentiating the exponential, and equating the common real-part coefficients gives equation (9.15b).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + f u = - g \\frac{\\partial \\eta}{\\partial y}",
+            "resultExpression": "\\Re\\!\\left[\\frac{\\partial}{\\partial t}\\left(V e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right) + f U e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right] = - g \\Re\\!\\left[\\frac{\\partial}{\\partial y}\\left(A e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right)\\right]",
+            "operation": "Substitute the 9.14 expressions for v, u, and eta into 9.4b.",
+            "explanation": "Equation 9.4b is linear, so the real-part harmonic representation can be substituted term by term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_modal_amplitudes_9_15b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\Re\\!\\left[\\frac{\\partial}{\\partial t}\\left(V e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right) + f U e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right] = - g \\Re\\!\\left[\\frac{\\partial}{\\partial y}\\left(A e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right)\\right]",
+            "resultExpression": "\\Re\\!\\left[\\left(-\\mathrm{i}\\omega V + f U\\right) e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right] = \\Re\\!\\left[-\\mathrm{i} g k_y A\\,e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right]",
+            "operation": "Differentiate: ∂v/∂t gives -iω V and ∂η/∂y gives i k_y A.",
+            "explanation": "The amplitudes are constant, so only the exponential factor is differentiated.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_modal_amplitudes_9_15b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\Re\\!\\left[\\left(-\\mathrm{i}\\omega V + f U\\right) e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right] = \\Re\\!\\left[-\\mathrm{i} g k_y A\\,e^{\\mathrm{i}(k_x x+k_y y-\\omega t)}\\right]",
+            "resultExpression": "-\\mathrm{i}\\omega V + f U = -\\mathrm{i} g k_y A",
+            "operation": "Move both sides into one real-part expression and set the complex coefficient equal to zero.",
+            "explanation": "Equality for all x, y, and t with the same nonzero exponential factor forces equality of the complex amplitudes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "All variables are complex numbers."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poincare_v_9_15b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq15b (ω f g ky A U V : ℂ) : Prop :=\n  -Complex.I * ω * V + f * U = -Complex.I * g * ky * A",
+        "declarationCode": "theorem poincare_v_9_15b (ω f g ky A U V : ℂ) :\n    gfd09_eq15b ω f g ky A U V ↔\n      -Complex.I * ω * V + f * U = -Complex.I * g * ky * A :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "f",
+          "g",
+          "ky",
+          "A",
+          "U",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poincare_v_9_15b",
+            "description": "Poincare complex v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.15b"
+    },
+    {
+      "title": "Poincare complex continuity equation",
+      "summary": "Substituting the plane-wave representation 9.14 into the continuity equation 9.5 differentiates the exponential and gives −iω A + H(i k_x U + i k_y V) = 0, which is equation 9.15c.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.15c",
+        "9.5",
+        "9.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_plane_wave_mode_9_15c",
+          "statement": "The physical fields are the real parts of one plane-wave mode with phase θ = k_x x + k_y y − ω t and complex amplitudes A, U, V.",
+          "explanation": "This representation permits replacement of ∂/∂t by −iω, ∂/∂x by i k_x, and ∂/∂y by i k_y.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.15c",
+          "equations": [
+            "9.5",
+            "9.14"
+          ]
+        },
+        {
+          "key": "constant_modal_amplitudes_9_15c",
+          "statement": "The modal amplitudes A, U, V are independent of x, y, and t.",
+          "explanation": "Constancy of the amplitudes makes the derivatives act only on exp(i(k_x x + k_y y − ω t)), yielding an algebraic equation for A, U, V.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.15c",
+          "equations": [
+            "9.5",
+            "9.14"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the plane-wave representation 9.14 into the continuity equation 9.5 differentiates the exponential and gives −iω A + H(i k_x U + i k_y V) = 0, which is equation 9.15c.",
+        "steps": [
+          {
+            "previousExpression": "∂η/∂t + H(∂u/∂x + ∂v/∂y) = 0",
+            "resultExpression": "Substitute η, u, v as the real parts of A, U, V times exp(i(k_x x + k_y y − ω t))",
+            "operation": "insert equation 9.14 into equation 9.5",
+            "explanation": "The continuity equation is linear, so substitution can be carried out on the complex plane-wave mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_plane_wave_mode_9_15c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂η/∂t, ∂u/∂x, ∂v/∂y for the plane-wave mode",
+            "resultExpression": "−iω A exp(iθ), i k_x U exp(iθ), i k_y V exp(iθ), where θ = k_x x + k_y y − ω t",
+            "operation": "differentiate the exponential with respect to t, x, and y",
+            "explanation": "The amplitudes are constant, so each derivative multiplies the mode by −iω, i k_x, or i k_y respectively.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_modal_amplitudes_9_15c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Re{ [−iω A + H(i k_x U + i k_y V)] exp(iθ) } = 0",
+            "resultExpression": "−iω A + H(i k_x U + i k_y V) = 0",
+            "operation": "retain the algebraic complex-amplitude coefficient of the plane-wave mode",
+            "explanation": "For the mode equation to hold for all phase values, its complex Fourier amplitude must vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_plane_wave_mode_9_15c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5",
+              "9.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "All variables are complex numbers."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "poincare_continuity_9_15c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq15c (ω H kx ky A U V : ℂ) : Prop :=\n  -Complex.I * ω * A + H * (Complex.I * kx * U + Complex.I * ky * V) = 0",
+        "declarationCode": "theorem poincare_continuity_9_15c (ω H kx ky A U V : ℂ) :\n    gfd09_eq15c ω H kx ky A U V ↔\n      -Complex.I * ω * A + H * (Complex.I * kx * U + Complex.I * ky * V) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "H",
+          "kx",
+          "ky",
+          "A",
+          "U",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poincare_continuity_9_15c",
+            "description": "Poincare complex continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.15c"
+    },
+    {
+      "title": "Poincare dispersion polynomial",
+      "summary": "Collecting U, V, and A from (9.15a)-(9.15c) gives a 3x3 homogeneous system whose determinant is i times omega times the bracketed expression; requiring a nonzero wave mode makes that determinant vanish, yielding (9.16).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.16",
+        "9.15a",
+        "9.15b",
+        "9.15c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_wave_amplitudes_9_16",
+          "statement": "A wave solution must have (U, V, A) not all zero.",
+          "explanation": "A nonzero solution of the homogeneous linear system exists only when its coefficient determinant vanishes.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.16",
+          "equations": [
+            "9.15a",
+            "9.15b",
+            "9.15c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Collecting U, V, and A from (9.15a)-(9.15c) gives a 3x3 homogeneous system whose determinant is i times omega times the bracketed expression; requiring a nonzero wave mode makes that determinant vanish, yielding (9.16).",
+        "steps": [
+          {
+            "previousExpression": "-(i)ωU - fV = -(i)g k_x A; -(i)ωV + fU = -(i)g k_y A; -(i)ωA + H((i)k_x U + (i)k_y V) = 0",
+            "resultExpression": "[ -iω, -f, i g k_x;  f, -iω, i g k_y;  iH k_x, iH k_y, -iω ] (U, V, A)^T = 0",
+            "operation": "Move all terms to the left and collect the coefficients of U, V, and A.",
+            "explanation": "Equations (9.15a)-(9.15c) then form a homogeneous 3x3 linear system in the complex amplitudes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.15a",
+              "9.15b",
+              "9.15c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "det[ -iω, -f, i g k_x;  f, -iω, i g k_y;  iH k_x, iH k_y, -iω ] = 0",
+            "resultExpression": "i ω [ω^2 - f^2 - gH(k_x^2 + k_y^2)] = 0",
+            "operation": "Expand the 3x3 determinant and collect terms.",
+            "explanation": "The cross terms involving f g H k_x k_y cancel, leaving the common factor iω.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_wave_amplitudes_9_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.15a",
+              "9.15b",
+              "9.15c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "i ω [ω^2 - f^2 - gH(k_x^2 + k_y^2)] = 0",
+            "resultExpression": "ω [ω^2 - f^2 - gH(k_x^2 + k_y^2)] = 0",
+            "operation": "Divide both sides by the nonzero factor i without dividing by ω.",
+            "explanation": "This yields the stated dispersion condition and preserves the ω = 0 root.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.15a",
+              "9.15b",
+              "9.15c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "poincare_dispersion_9_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq16 (ω f g H kx ky : ℝ) : Prop :=\n  ω * (ω ^ 2 - f ^ 2 - g * H * (kx ^ 2 + ky ^ 2)) = 0",
+        "declarationCode": "theorem poincare_dispersion_9_16 (ω f g H kx ky : ℝ) :\n    gfd09_eq16 ω f g H kx ky ↔\n      ω * (ω ^ 2 - f ^ 2 - g * H * (kx ^ 2 + ky ^ 2)) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "f",
+          "g",
+          "H",
+          "kx",
+          "ky"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poincare_dispersion_9_16",
+            "description": "Poincare dispersion polynomial"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.16"
+    },
+    {
+      "title": "Inertia-gravity frequency",
+      "summary": "Solving the nonzero-frequency factor of dispersion relation 9.16 for omega and identifying k^2 with k_x^2 + k_y^2 directly yields equation 9.17.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.17",
+        "9.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_frequency_root_9_17",
+          "statement": "Discard the omega = 0 factor and retain the two nonzero-frequency roots of equation 9.16.",
+          "explanation": "The text explicitly refers to the remaining two roots after the zero-frequency root has been separated by the factored equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.17",
+          "equations": [
+            "9.16"
+          ]
+        },
+        {
+          "key": "resultant_wavenumber_squared_9_17",
+          "statement": "k^2 = k_x^2 + k_y^2 is the squared magnitude of the horizontal wavevector.",
+          "explanation": "Equation 9.16 contains k_x^2 + k_y^2, while target 9.17 writes k^2.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.17",
+          "equations": [
+            "9.16"
+          ]
+        },
+        {
+          "key": "positive_frequency_root_9_17",
+          "statement": "The displayed root is the positive square root of f^2 + gH k^2; the negative-frequency counterpart is omitted by the frequency convention.",
+          "explanation": "The squared equation has two signs after taking the square root, while equation 9.17 displays the positive root.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.17",
+          "equations": [
+            "9.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving the nonzero-frequency factor of dispersion relation 9.16 for omega and identifying k^2 with k_x^2 + k_y^2 directly yields equation 9.17.",
+        "steps": [
+          {
+            "previousExpression": "omega [ omega^2 - f^2 - gH (k_x^2 + k_y^2) ] = 0",
+            "resultExpression": "omega^2 - f^2 - gH (k_x^2 + k_y^2) = 0",
+            "operation": "Discard the factor omega = 0 and set the bracket to zero for the remaining roots.",
+            "explanation": "The surrounding text identifies equation 9.17 as one of the remaining two nonzero roots.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_frequency_root_9_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega^2 - f^2 - gH (k_x^2 + k_y^2) = 0",
+            "resultExpression": "omega^2 = f^2 + gH k^2",
+            "operation": "Rearrange and substitute k^2 = k_x^2 + k_y^2.",
+            "explanation": "This isolates omega^2 in terms of the squared resultant horizontal wavenumber.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "resultant_wavenumber_squared_9_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega^2 = f^2 + gH k^2",
+            "resultExpression": "omega = sqrt(f^2 + gH k^2)",
+            "operation": "Take the positive square root.",
+            "explanation": "Selecting the positive branch matches the displayed form of equation 9.17.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_frequency_root_9_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source text displayed here shows only the positive square root; the corresponding negative-frequency root is not written explicitly.",
+          "k is the total horizontal wavenumber placeholder."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "inertia_gravity_frequency_9_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq17 (ω f g H k : ℝ) : Prop :=\n  ω = Real.sqrt (f ^ 2 + g * H * k ^ 2)",
+        "declarationCode": "theorem inertia_gravity_frequency_9_17 (ω f g H k : ℝ) :\n    gfd09_eq17 ω f g H k ↔ ω = Real.sqrt (f ^ 2 + g * H * k ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "f",
+          "g",
+          "H",
+          "k"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "inertia_gravity_frequency_9_17",
+            "description": "Inertia-gravity frequency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.17"
+    },
+    {
+      "title": "Coriolis parameter definition",
+      "summary": "The target is exactly the Coriolis-parameter definition established as Eq. 2.21 and explicitly recalled from Section 2.5, so it is a restatement of an earlier equation rather than a new primitive premise.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "2.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The target is exactly the Coriolis-parameter definition established as Eq. 2.21 and explicitly recalled from Section 2.5, so it is a restatement of an earlier equation rather than a new primitive premise.",
+        "steps": [
+          {
+            "previousExpression": "f = 2 Ω sin φ (Eq. 2.21)",
+            "resultExpression": "f = 2 Ω sin φ",
+            "operation": "Recall and restate the previously defined Coriolis parameter",
+            "explanation": "The surrounding text explicitly refers back to Section 2.5, where this definition was introduced.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "phi is latitude."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "coriolis_parameter_027",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq027 (f Omega phi : ℝ) : Prop :=\n  f = 2 * Omega * Real.sin phi",
+        "declarationCode": "theorem coriolis_parameter_027 (f Omega phi : ℝ) :\n    gfd09_eq027 f Omega phi ↔ f = 2 * Omega * Real.sin phi :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "Omega",
+          "phi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "coriolis_parameter_027",
+            "description": "Coriolis parameter definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq027"
+    },
+    {
+      "title": "beta-plane expansion of the Coriolis parameter",
+      "summary": "Substituting φ = φ0 + y/a into the Coriolis definition f = 2Ω sin φ and expanding sin(φ0 + y/a) in powers of the small parameter y/a gives the displayed first-order terms.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.18",
+        "2.21"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "latitude_relation_9_18",
+          "statement": "φ = φ0 + y/a, where y is measured northward from the reference latitude φ0 and a is the Earth radius.",
+          "explanation": "This relation replaces the spherical latitude φ by a local northward coordinate measured from φ0.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.18",
+          "equations": [
+            "2.21"
+          ]
+        },
+        {
+          "key": "small_latitude_perturbation_9_18",
+          "statement": "y/a is a small perturbation, justifying expansion of sin(φ0 + y/a) about φ0 through first order in y/a.",
+          "explanation": "The expansion is written in ascending powers of y/a, with all omitted terms represented by the ellipsis.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.18",
+          "equations": [
+            "2.21"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting φ = φ0 + y/a into the Coriolis definition f = 2Ω sin φ and expanding sin(φ0 + y/a) in powers of the small parameter y/a gives the displayed first-order terms.",
+        "steps": [
+          {
+            "previousExpression": "f = 2Ω sin φ",
+            "resultExpression": "f = 2Ω sin(φ0 + y/a)",
+            "operation": "Substitute φ = φ0 + y/a into the definition of f.",
+            "explanation": "Moves from geocentric latitude to the local northward coordinate y measured from φ0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "latitude_relation_9_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f = 2Ω sin(φ0 + y/a)",
+            "resultExpression": "f = 2Ω [sin φ0 + (y/a) cos φ0 + O((y/a)^2)]",
+            "operation": "Apply the Taylor expansion sin(φ0 + δ) = sin φ0 + δ cos φ0 + O(δ^2) with δ = y/a.",
+            "explanation": "The first two terms in δ are retained and higher powers of y/a are collected in the remainder.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_latitude_perturbation_9_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f = 2Ω [sin φ0 + (y/a) cos φ0 + O((y/a)^2)]",
+            "resultExpression": "f = 2Ω sin φ0 + 2Ω y/a cos φ0 + ...",
+            "operation": "Distribute the factor 2Ω and write the higher-order terms as an ellipsis.",
+            "explanation": "This yields exactly the two displayed terms of the target expansion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "2.21"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The omitted higher-order terms are represented explicitly by the scalar remainder rem."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "beta_plane_expansion_9_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq18 (f Omega phi0 y a rem : ℝ) : Prop :=\n  f = 2 * Omega * Real.sin phi0 + 2 * Omega * (y / a) * Real.cos phi0 + rem",
+        "declarationCode": "theorem beta_plane_expansion_9_18 (f Omega phi0 y a rem : ℝ) :\n    gfd09_eq18 f Omega phi0 y a rem ↔\n      f = 2 * Omega * Real.sin phi0 + 2 * Omega * (y / a) * Real.cos phi0 + rem :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "Omega",
+          "phi0",
+          "y",
+          "a",
+          "rem"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "beta_plane_expansion_9_18",
+            "description": "beta-plane expansion of the Coriolis parameter"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.18"
+    },
+    {
+      "title": "Linear beta-plane approximation",
+      "summary": "Truncating equation 9.18 after its two lowest-order terms and using the textbook definitions f0 = 2*Omega*sin(phi0) and beta0 = 2*(Omega/a)*cos(phi0) yields f = f0 + beta0*y.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "9.19",
+        "9.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "retain_first_two_terms_9_19",
+          "statement": "In the expansion of f about latitude phi0, retain only the constant term and the linear term in local northward distance y; discard all higher-order terms.",
+          "explanation": "This truncation converts the expansion in 9.18 into the linear beta-plane expression in 9.19.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.19",
+          "equations": [
+            "9.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Truncating equation 9.18 after its two lowest-order terms and using the textbook definitions f0 = 2*Omega*sin(phi0) and beta0 = 2*(Omega/a)*cos(phi0) yields f = f0 + beta0*y.",
+        "steps": [
+          {
+            "previousExpression": "f = 2*Omega*sin(phi0) + 2*Omega*(y/a)*cos(phi0) + ...",
+            "resultExpression": "f = 2*Omega*sin(phi0) + [2*(Omega/a)*cos(phi0)]*y",
+            "operation": "Retain only the constant and linear-in-y terms from 9.18.",
+            "explanation": "The surrounding text explicitly instructs retention of only the first two terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "retain_first_two_terms_9_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f = 2*Omega*sin(phi0) + [2*(Omega/a)*cos(phi0)]*y",
+            "resultExpression": "f = f0 + beta0*y",
+            "operation": "Substitute the stated definitions f0 = 2*Omega*sin(phi0) and beta0 = 2*(Omega/a)*cos(phi0).",
+            "explanation": "These definitions name the constant term as the reference Coriolis parameter and its coefficient of y as the beta parameter.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "beta_plane_linear_9_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq19 (f f0 beta0 y : ℝ) : Prop :=\n  f = f0 + beta0 * y",
+        "declarationCode": "theorem beta_plane_linear_9_19 (f f0 beta0 y : ℝ) :\n    gfd09_eq19 f f0 beta0 y ↔ f = f0 + beta0 * y :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "f0",
+          "beta0",
+          "y"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "beta_plane_linear_9_19",
+            "description": "Linear beta-plane approximation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.19"
+    },
+    {
+      "title": "Beta-plane smallness parameter",
+      "summary": "Scaling the neglected beta-plane correction beta0 y in (9.19) by the meridional length L and requiring it to be small compared with f0 yields beta0 L/f0 << 1, which is named the planetary number beta.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.20",
+        "9.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "beta_term_small_9_20",
+          "statement": "|\\beta_{0} y| \\ll |f_{0}|",
+          "explanation": "The beta-plane truncation is valid only when the beta correction is negligible relative to the leading Coriolis parameter.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.20",
+          "equations": [
+            "9.19"
+          ]
+        },
+        {
+          "key": "meridional_length_scale_9_20",
+          "statement": "|y| \\sim L",
+          "explanation": "The meridional coordinate appropriate to the motion is represented by the meridional length scale L.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.20",
+          "equations": [
+            "9.19"
+          ]
+        },
+        {
+          "key": "ratio_well_defined_9_20",
+          "statement": "f_{0} \\ne 0 and L > 0",
+          "explanation": "These conditions ensure that beta0 L / f0 is a well-defined dimensionless ratio.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.20",
+          "equations": [
+            "9.19"
+          ]
+        },
+        {
+          "key": "ratio_sign_convention_9_20",
+          "statement": "The final order-of-magnitude statement is applied to \\beta_{0}L/f_{0} with the hemisphere sign suppressed, equivalently using magnitude scale reasoning.",
+          "explanation": "The text writes the ratio without absolute values; this convention allows the magnitude comparison to be expressed in the target form.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.20",
+          "equations": [
+            "9.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Scaling the neglected beta-plane correction beta0 y in (9.19) by the meridional length L and requiring it to be small compared with f0 yields beta0 L/f0 << 1, which is named the planetary number beta.",
+        "steps": [
+          {
+            "previousExpression": "f = f_{0} + \\beta_{0} y",
+            "resultExpression": "|\\beta_{0} y| \\ll |f_{0}|",
+            "operation": "compare the beta-plane correction with the leading term in (9.19)",
+            "explanation": "The stated validity condition requires the beta0 y term to remain small compared with f0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "beta_term_small_9_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|\\beta_{0} y| \\ll |f_{0}|, \\quad |y| \\sim L",
+            "resultExpression": "|\\beta_{0}| L \\ll |f_{0}|",
+            "operation": "replace the meridional displacement scale by L",
+            "explanation": "For motions whose meridional length scale is L, the largest relevant beta term is of order |beta0| L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "meridional_length_scale_9_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|\\beta_{0}| L \\ll |f_{0}|",
+            "resultExpression": "\\beta = \\frac{\\beta_{0} L}{f_{0}} \\ll 1",
+            "operation": "divide the scale comparison by |f0| and define the resulting dimensionless ratio beta",
+            "explanation": "Nonzero f0 and positive L make the ratio well-defined, and the text names it the planetary number beta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ratio_well_defined_9_20",
+              "ratio_sign_convention_9_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed target omits absolute values and does not specify hemisphere or sign conditions; the derivation establishes the corresponding magnitude/order-of-magnitude condition |beta0|L/|f0| << 1.",
+          "beta≪1 is encoded as 0<beta<1 together with beta=beta0 L/f0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "beta_small_9_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq20 (beta beta0 L f0 : ℝ) : Prop :=\n  beta = beta0 * L / f0 ∧ 0 < beta ∧ beta < 1",
+        "declarationCode": "theorem beta_small_9_20 (beta beta0 L f0 : ℝ) :\n    gfd09_eq20 beta beta0 L f0 ↔\n      beta = beta0 * L / f0 ∧ 0 < beta ∧ beta < 1 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "beta",
+          "beta0",
+          "L",
+          "f0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "beta_small_9_20",
+            "description": "Beta-plane smallness parameter"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.20"
+    },
+    {
+      "title": "Beta-plane u-momentum equation",
+      "summary": "Substituting the beta-plane Coriolis parameter f = f0 + β0 y from (9.19) into the x-momentum balance (9.4a) gives equation (9.21a).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.21a",
+        "9.4a",
+        "9.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the beta-plane Coriolis parameter f = f0 + β0 y from (9.19) into the x-momentum balance (9.4a) gives equation (9.21a).",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial u}{\\partial t} - f v = - g \\frac {\\partial \\eta}{\\partial x}",
+            "resultExpression": "\\frac {\\partial u}{\\partial t} - (f _ {0} + \\beta_ {0} y) v = - g \\frac {\\partial \\eta}{\\partial x}",
+            "operation": "substitute f = f_0 + \\beta_0 y into the Coriolis term",
+            "explanation": "Equation (9.4a) uses f; equation (9.19) replaces it by f0 + β0 y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a",
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ut and etax are scalar derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "beta_plane_momentum_u_9_21a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq21a (ut f0 beta0 y v g etax : ℝ) : Prop :=\n  ut - (f0 + beta0 * y) * v = -g * etax",
+        "declarationCode": "theorem beta_plane_momentum_u_9_21a (ut f0 beta0 y v g etax : ℝ) :\n    gfd09_eq21a ut f0 beta0 y v g etax ↔\n      ut - (f0 + beta0 * y) * v = -g * etax :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "f0",
+          "beta0",
+          "y",
+          "v",
+          "g",
+          "etax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "beta_plane_momentum_u_9_21a",
+            "description": "Beta-plane u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.21a"
+    },
+    {
+      "title": "Beta-plane v-momentum equation",
+      "summary": "Substituting the beta-plane Coriolis parameter f = f_0 + \\beta_0 y from (9.19) into the y-momentum equation (9.4b) directly yields target equation (9.21b).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.21b",
+        "9.4b",
+        "9.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the beta-plane Coriolis parameter f = f_0 + \\beta_0 y from (9.19) into the y-momentum equation (9.4b) directly yields target equation (9.21b).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + f u = - g \\frac{\\partial \\eta}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} + (f_{0} + \\beta_{0} y) u = - g \\frac{\\partial \\eta}{\\partial y}",
+            "operation": "replace f by the beta-plane form f = f_0 + \\beta_0 y",
+            "explanation": "Equation (9.4b) is the y-momentum equation with Coriolis coefficient f; substituting (9.19) gives the y-momentum equation with the combined coefficient in (9.21b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b",
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The immediate surrounding excerpt does not restate (9.4b) or (9.19) verbatim; their mathematical forms are taken from the supplied candidate equations.",
+          "vt and etay are scalar derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "beta_plane_momentum_v_9_21b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq21b (vt f0 beta0 y u g etay : ℝ) : Prop :=\n  vt + (f0 + beta0 * y) * u = -g * etay",
+        "declarationCode": "theorem beta_plane_momentum_v_9_21b (vt f0 beta0 y u g etay : ℝ) :\n    gfd09_eq21b vt f0 beta0 y u g etay ↔\n      vt + (f0 + beta0 * y) * u = -g * etay :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "f0",
+          "beta0",
+          "y",
+          "u",
+          "g",
+          "etay"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "beta_plane_momentum_v_9_21b",
+            "description": "Beta-plane v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.21b"
+    },
+    {
+      "title": "Beta-plane continuity equation",
+      "summary": "Equation (9.21c) is the same constant-H shallow-water continuity equation already given by (9.5); the beta-plane modification affects only the Coriolis coefficient in the momentum equations, so the continuity equation is retained unchanged.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.21c",
+        "9.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation (9.21c) is the same constant-H shallow-water continuity equation already given by (9.5); the beta-plane modification affects only the Coriolis coefficient in the momentum equations, so the continuity equation is retained unchanged.",
+        "steps": [
+          {
+            "previousExpression": "Eq. (9.5): \\frac {\\partial \\eta}{\\partial t} + H \\left(\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y}\\right) = 0",
+            "resultExpression": "Eq. (9.21c): \\frac {\\partial \\eta}{\\partial t} + H \\left(\\frac {\\partial u}{\\partial x} + \\frac {\\partial v}{\\partial y}\\right) = 0",
+            "operation": "Retain the continuity equation unchanged while replacing f by f_0+\\beta_0 y only in the momentum balances.",
+            "explanation": "The continuity equation contains no Coriolis parameter, so the beta-plane approximation cannot change its algebraic form; the constant-depth form is already exactly (9.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "beta_plane_continuity_9_21c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq21c (etat H ux vy : ℝ) : Prop :=\n  etat + H * (ux + vy) = 0",
+        "declarationCode": "theorem beta_plane_continuity_9_21c (etat H ux vy : ℝ) :\n    gfd09_eq21c etat H ux vy ↔ etat + H * (ux + vy) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etat",
+          "H",
+          "ux",
+          "vy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "beta_plane_continuity_9_21c",
+            "description": "Beta-plane continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.21c"
     }
   ]
 }

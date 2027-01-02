@@ -1458,3 +1458,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 9.1–9.11 and eq006/eq007/eq015/eq016 (combined 697→713; progressive 609→625). Results: 15 kernel_verified + eq006 semantic_reviewed.
 - Formalization: Rossby-number restriction 9.1 (0<Ro<1 encoding), temporal Rossby number 9.2 and wave-speed scale 9.3 (same-order existential constants), linear momentum 9.4a/b, expanded nonlinear continuity eq006, term scales eq007, linear continuity 9.5, small-amplitude condition 9.6, Kelvin normal velocity 9.7, wave equation 9.8, surface-gravity speed 9.9, general Kelvin solutions 9.10/9.11 using functions of (x,y,t), offshore decay ODE eq015 with Real.deriv and exponential profiles eq016 with Real.exp.
 - Chapter 9: 0→16/126 verified (15 kernel_verified + 1 semantic_reviewed; 110 extracted). Global: 713 verified (561 kernel_verified + 152 semantic_reviewed), extracted 879. Reinsert: ch9 inserted 110 / skipped 16; derivations 1237. typecheck, lake build (19877 jobs), npm test 38/38 pass.
+
+
+## 118. Chapter 9 Lean batch 2: Kelvin wave solution, Poincare waves and beta-plane linearization (17 equations)
+
+- Added fixtures for 9.12–9.21c and eq027 (combined 713→730; progressive 625→642). Results: 15 kernel_verified + 9.14/eq027 semantic_reviewed.
+- Formalization: Rossby radius 9.12; explicit Kelvin velocity and elevation fields 9.13a–c (Real.sqrt/Real.exp); complex Poincare wave ansatz 9.14 (ℂ amplitudes, Complex.exp, real parts); complex momentum/continuity system 9.15a–c and dispersion polynomial 9.16; inertia-gravity frequency 9.17; Coriolis parameter eq027; beta-plane expansion 9.18 with explicit remainder, linear beta-plane 9.19, smallness 9.20 (0<β<1), beta-plane equations 9.21a–c.
+- Chapter 9: 16→33/126 verified (30 kernel_verified + 3 semantic_reviewed; 93 extracted). Global: 730 verified (576 kernel_verified + 154 semantic_reviewed), extracted 862. Reinsert: ch9 inserted 93 / skipped 33; derivations 1237. typecheck, lake build (19911 jobs), npm test 38/38 pass.
