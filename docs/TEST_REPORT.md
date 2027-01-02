@@ -1479,3 +1479,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq051 and 9.38a–9.49c (combined 747→765; progressive 659→677). Results: 17 kernel_verified + 9.49c semantic_reviewed.
 - Formalization: scale chain eq051 with same-order existential constants; topographic velocity diagnostics 9.38a/b; topographic Rossby PDE 9.39, radius 9.40, dispersion 9.41, phase speed 9.42, long-wave speed 9.43, slowness ellipse 9.44, max frequency 9.45 (Real abs); topographic PV 9.46 and linearized PV 9.47; one-dimensional shallow-water system 9.48a–c; centered-difference semi-discrete system 9.49a–c. Derivative terms are scalar placeholders; declarative statements.
 - Chapter 9: 50→68/126 verified (62 kernel_verified + 6 semantic_reviewed; 58 extracted). Global: 765 verified (608 kernel_verified + 157 semantic_reviewed), extracted 827. Reinsert: ch9 inserted 58 / skipped 68; derivations 1237. typecheck, lake build (19981 jobs), npm test 38/38 pass.
+
+
+## 121. Chapter 9 Lean batch 5: staggered grids, time stepping and discrete wave equations (18 equations)
+
+- Added fixtures for 9.50a–9.61a (combined 765→783; progressive 677→695). Results: 16 kernel_verified + 9.50c/9.53b semantic_reviewed.
+- Formalization: staggered-grid continuity/momentum 9.50a–c; second-order wave equation 9.51 and d'Alembert solution 9.52; leapfrog updates 9.53a/b; forward-Euler updates 9.54a/b; leapfrog/euler discrete wave equations 9.55/9.56; vector ODE 9.57 and zero-mode condition 9.58 (Matrix.mulVec, Fin n); centered 2-D semi-discrete system 9.59a–c; C-grid divergence approximation 9.60 and centered gradient accuracy 9.61a (with explicit O(Δx²) remainder odx2). Grid-index values are scalar placeholders; declarative.
+- Chapter 9: 68→86/126 verified (78 kernel_verified + 8 semantic_reviewed; 40 extracted). Global: 783 verified (624 kernel_verified + 159 semantic_reviewed), extracted 809. Reinsert: ch9 inserted 40 / skipped 86; derivations 1237. typecheck, lake build (20017 jobs), npm test 38/38 pass.

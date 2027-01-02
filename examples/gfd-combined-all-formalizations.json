@@ -113721,6 +113721,2805 @@
         "fidelityGaps": []
       },
       "equationNumber": "9.49c"
+    },
+    {
+      "title": "Staggered-grid continuity equation",
+      "summary": "Evaluating the continuity equation 9.48a at an η node and replacing ∂u/∂x by the centered difference across the adjacent staggered u nodes separated by Δx yields the semi-discrete scheme 9.50a.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.50a",
+        "9.48a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "staggered_eta_u_grid_9_50a",
+          "statement": "η unknowns are placed at grid nodes x_i, while u unknowns are placed at neighboring midpoints x_{i+1/2}=x_i+Δx/2 and x_{i-1/2}=x_i-Δx/2.",
+          "explanation": "This interlaced placement lets an x derivative of u be centered at an η node using points on either side.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50a",
+          "equations": [
+            "9.48a"
+          ]
+        },
+        {
+          "key": "centered_u_x_difference_9_50a",
+          "statement": "At x_i, approximate ∂u/∂x by (\\tilde{u}_{i+1/2}-\\tilde{u}_{i-1/2})/Δx, the centered quotient over the distance between adjacent u nodes.",
+          "explanation": "This supplies the spatial-difference term appearing in 9.50a.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50a",
+          "equations": [
+            "9.48a"
+          ]
+        },
+        {
+          "key": "continuous_time_semidiscretization_9_50a",
+          "statement": "Only the spatial coordinate is discretized here: η(x_i,t) and u(x_{i±1/2},t) are replaced by grid functions \\tilde{η}_i(t) and \\tilde{u}_{i±1/2}(t), retaining the ordinary time derivative d/dt at fixed grid index.",
+          "explanation": "The target equation has an ordinary time derivative rather than a finite time difference, so it is a spatially semi-discrete system.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50a",
+          "equations": [
+            "9.48a"
+          ]
+        },
+        {
+          "key": "second_order_difference_approximation_9_50a",
+          "statement": "The centered spatial quotient is used as the finite-difference scheme with its O(Δx²) truncation term omitted; the scheme is second order in space.",
+          "explanation": "The displayed 9.50a is a difference scheme, not an exact continuum equality.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50a",
+          "equations": [
+            "9.48a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating the continuity equation 9.48a at an η node and replacing ∂u/∂x by the centered difference across the adjacent staggered u nodes separated by Δx yields the semi-discrete scheme 9.50a.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\eta}{\\partial t} + H\\frac{\\partial u}{\\partial x}=0",
+            "resultExpression": "\\frac{d\\tilde{\\eta}_i}{dt} + H\\left.\\frac{\\partial u}{\\partial x}\\right|_{x_i}=0",
+            "operation": "Evaluate the continuity equation at the η node x_i and replace η(x_i,t) by the grid unknown \\tilde{η}_i(t).",
+            "explanation": "This starts from the one-dimensional linear continuity equation 9.48a in the spatially semi-discrete setting.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_eta_u_grid_9_50a",
+              "continuous_time_semidiscretization_9_50a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\tilde{\\eta}_i}{dt} + H\\left.\\frac{\\partial u}{\\partial x}\\right|_{x_i}=0",
+            "resultExpression": "\\frac{d\\tilde{\\eta}_i}{dt} + H\\left[\\frac{\\tilde{u}_{i+1/2}-\\tilde{u}_{i-1/2}}{\\Delta x}+\\mathcal{O}(\\Delta x^2)\\right]=0",
+            "operation": "Replace the x derivative of u by the centered quotient using the staggered u values on either side of x_i.",
+            "explanation": "The neighboring u nodes are separated by Δx and are centered on the η node x_i.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_eta_u_grid_9_50a",
+              "centered_u_x_difference_9_50a",
+              "second_order_difference_approximation_9_50a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\tilde{\\eta}_i}{dt} + H\\left[\\frac{\\tilde{u}_{i+1/2}-\\tilde{u}_{i-1/2}}{\\Delta x}+\\mathcal{O}(\\Delta x^2)\\right]=0",
+            "resultExpression": "\\frac{d\\tilde{\\eta}_i}{dt} + H\\frac{\\tilde{u}_{i+1/2}-\\tilde{u}_{i-1/2}}{\\Delta x}=0",
+            "operation": "Retain the leading centered difference quotient and drop the truncation term to define the finite-difference scheme.",
+            "explanation": "This formal omission produces exactly equation 9.50a as the staggered-grid semi-discrete continuity equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_u_x_difference_9_50a",
+              "second_order_difference_approximation_9_50a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "uPlusHalf,uMinusHalf stand for u_{i+1/2},u_{i-1/2}; detat=dη_i/dt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "staggered_continuity_9_50a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq50a (detat H uPlusHalf uMinusHalf dx : ℝ) : Prop :=\n  detat + H * (uPlusHalf - uMinusHalf) / dx = 0",
+        "declarationCode": "theorem staggered_continuity_9_50a (detat H uPlusHalf uMinusHalf dx : ℝ) :\n    gfd09_eq50a detat H uPlusHalf uMinusHalf dx ↔\n      detat + H * (uPlusHalf - uMinusHalf) / dx = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "detat",
+          "H",
+          "uPlusHalf",
+          "uMinusHalf",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "staggered_continuity_9_50a",
+            "description": "Staggered-grid continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.50a"
+    },
+    {
+      "title": "Staggered-grid u-momentum equation",
+      "summary": "The target is the staggered-grid semi-discrete form of equation 9.48b: evaluate the x-momentum balance at x_{i+1/2} and replace ∂η/∂x there by the centered difference between the adjacent η-nodes.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.50b",
+        "9.48b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "semi_discrete_representation_9_50b",
+          "statement": "The tilde fields are grid representations whose time evolution is written with d/dt rather than the continuous partial time derivative, as part of a staggered-grid discretization.",
+          "explanation": "This licenses replacing ∂u/∂t by d tilde u/dt and evaluating the momentum balance at grid nodes.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50b",
+          "equations": [
+            "9.48b"
+          ]
+        },
+        {
+          "key": "staggered_u_location_9_50b",
+          "statement": "The u-component is evaluated at the midpoint x_{i+1/2} between adjacent η-nodes x_i and x_{i+1}.",
+          "explanation": "Fixes the index i+1/2 at which the momentum equation and its η-gradient are evaluated.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50b",
+          "equations": [
+            "9.48b"
+          ]
+        },
+        {
+          "key": "eta_gradient_at_midpoint_9_50b",
+          "statement": "At x_{i+1/2}, the x-derivative of η is represented by the centered two-point difference (tilde η_{i+1} - tilde η_i)/Δx between the adjacent η-nodes.",
+          "explanation": "Provides the right-hand-side pressure-gradient term in the target.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50b",
+          "equations": [
+            "9.48b"
+          ]
+        },
+        {
+          "key": "uniform_horizontal_grid_9_50b",
+          "statement": "Adjacent η-grid nodes are separated by the uniform horizontal spacing Δx.",
+          "explanation": "Allows the two-point centered derivative to be written with denominator Δx.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50b",
+          "equations": [
+            "9.48b"
+          ]
+        },
+        {
+          "key": "v_colocated_at_velocity_nodes_9_50b",
+          "statement": "The v-component used by the x-momentum equation is represented at the same staggered velocity node index i+1/2 as u.",
+          "explanation": "The continuous term -f v must be evaluated at the chosen u-momentum node; the displayed staggered system carries v at the i+1/2 velocity locations.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50b",
+          "equations": [
+            "9.48b"
+          ]
+        },
+        {
+          "key": "field_smoothness_9_50b",
+          "statement": "The velocity and surface-elevation fields are sufficiently smooth for a centered difference to approximate ∂η/∂x with second-order truncation error.",
+          "explanation": "Underlies the asserted second-order centered gradient approximation; the semi-discrete equation itself uses that approximation as a model equation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50b",
+          "equations": [
+            "9.48b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the staggered-grid semi-discrete form of equation 9.48b: evaluate the x-momentum balance at x_{i+1/2} and replace ∂η/∂x there by the centered difference between the adjacent η-nodes.",
+        "steps": [
+          {
+            "previousExpression": "∂u/∂t - f v = -g ∂η/∂x",
+            "resultExpression": "d tilde u_{i+1/2}/dt - f tilde v_{i+1/2} = -g (∂η/∂x)|_{x_{i+1/2}}",
+            "operation": "Evaluate the continuous x-momentum equation at the staggered velocity node x_{i+1/2} and replace the fields by their grid representations.",
+            "explanation": "Locates u and v at i+1/2 and converts the partial time derivative into the semi-discrete time derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "semi_discrete_representation_9_50b",
+              "staggered_u_location_9_50b",
+              "v_colocated_at_velocity_nodes_9_50b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-g (∂η/∂x)|_{x_{i+1/2}}",
+            "resultExpression": "d tilde u_{i+1/2}/dt - f tilde v_{i+1/2} = -g (tilde η_{i+1} - tilde η_i)/Δx",
+            "operation": "Replace the midpoint derivative of η by a centered two-point spatial difference over the adjacent spacing Δx.",
+            "explanation": "The midpoint between η_i and η_{i+1} is x_{i+1/2}, yielding a second-order centered gradient with step Δx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eta_gradient_at_midpoint_9_50b",
+              "uniform_horizontal_grid_9_50b",
+              "field_smoothness_9_50b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The displayed equality defines the semi-discrete numerical model; it is not an exact identity for the continuous PDE, since replacing ∂η/∂x by the centered difference has truncation error O(Δx^2).",
+          "dut=d u_{i+1/2}/dt, vt=v_{i+1/2}; etaNext,etaCur are η_{i+1},η_i."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "staggered_momentum_u_9_50b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq50b (dut f vt g etaNext etaCur dx : ℝ) : Prop :=\n  dut - f * vt = -g * (etaNext - etaCur) / dx",
+        "declarationCode": "theorem staggered_momentum_u_9_50b (dut f vt g etaNext etaCur dx : ℝ) :\n    gfd09_eq50b dut f vt g etaNext etaCur dx ↔\n      dut - f * vt = -g * (etaNext - etaCur) / dx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dut",
+          "f",
+          "vt",
+          "g",
+          "etaNext",
+          "etaCur",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "staggered_momentum_u_9_50b",
+            "description": "Staggered-grid u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.50b"
+    },
+    {
+      "title": "Staggered-grid v-momentum equation",
+      "summary": "Evaluating the reduced y-momentum balance 9.48c at the staggered velocity node x_{i+1/2} and replacing the continuous fields there by semi-discrete grid variables gives 9.50c directly, since that balance contains no spatial derivative.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.50c",
+        "9.48c",
+        "9.50b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "staggered_velocity_nodes_9_50c",
+          "statement": "The velocity grid nodes are placed midway between the eta nodes, so the horizontal-velocity index is i+1/2, with u and v collocated there.",
+          "explanation": "This determines the subscript i+1/2 appearing on u and v in the target equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50c",
+          "equations": [
+            "9.48c",
+            "9.50b"
+          ]
+        },
+        {
+          "key": "semi_discrete_spatial_differencing_9_50c",
+          "statement": "Only the spatial arrangement is discretized at this stage; time derivatives remain continuous ordinary derivatives d/dt along each grid node.",
+          "explanation": "This explains why the time term in 9.48c becomes d/dt of a grid-point variable rather than a finite difference in time.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.50c",
+          "equations": [
+            "9.48c",
+            "9.50b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating the reduced y-momentum balance 9.48c at the staggered velocity node x_{i+1/2} and replacing the continuous fields there by semi-discrete grid variables gives 9.50c directly, since that balance contains no spatial derivative.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\partial v}{\\partial t} + f u = 0",
+            "resultExpression": "\\left.(\\frac {\\partial v}{\\partial t} + f u)\\right|_{x=x_{i+1/2}} = 0",
+            "operation": "Evaluate the continuous y-momentum balance at the staggered velocity node x_{i+1/2}.",
+            "explanation": "That node is where u and v are represented on the staggered grid; the equation has no spatial derivative to difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_velocity_nodes_9_50c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48c",
+              "9.50b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left.(\\frac {\\partial v}{\\partial t} + f u)\\right|_{x=x_{i+1/2}} = 0",
+            "resultExpression": "\\frac {d \\tilde {v} _{i+1/2}}{d t} + f \\tilde {u} _{i+1/2} = 0",
+            "operation": "Replace the grid-node fields by the semi-discrete variables tilde v_{i+1/2} and tilde u_{i+1/2}, retaining continuous time dependence d/dt.",
+            "explanation": "This produces the staggered-grid counterpart of 9.48c and the target equation 9.50c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_velocity_nodes_9_50c",
+              "semi_discrete_spatial_differencing_9_50c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48c",
+              "9.50b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "staggered_momentum_v_9_50c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq50c (dvt f ut : ℝ) : Prop :=\n  dvt + f * ut = 0",
+        "declarationCode": "theorem staggered_momentum_v_9_50c (dvt f ut : ℝ) :\n    gfd09_eq50c dvt f ut ↔ dvt + f * ut = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvt",
+          "f",
+          "ut"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "staggered_momentum_v_9_50c",
+            "description": "Staggered-grid v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.50c"
+    },
+    {
+      "title": "Second-order wave equation",
+      "summary": "Dropping rotation in the one-dimensional shallow-water pair, differentiate eta_t = -H u_x in time and use u_t = -g eta_x to obtain eta_tt = gH eta_xx = c^2 eta_xx with c^2 = gH.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.51",
+        "9.48a",
+        "9.48b",
+        "9.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rotation_negligible_9_51",
+          "statement": "The Coriolis contribution is neglected in the one-dimensional wave limit, so f v may be dropped (equivalently, take f = 0 for this reduction).",
+          "explanation": "Without removing the Coriolis term, eliminating v produces a dispersive Klein-Gordon-type equation with an f^2 eta term rather than the undamped wave equation 9.51.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.51",
+          "equations": [
+            "9.48a",
+            "9.48b",
+            "9.9"
+          ]
+        },
+        {
+          "key": "one_dimensional_x_dependence_9_51",
+          "statement": "The wave field depends only on x and t, with the y-dependent continuity contribution already absent.",
+          "explanation": "Allows use of the one-dimensional continuity and momentum pair 9.48a and 9.48b.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.51",
+          "equations": [
+            "9.48a",
+            "9.48b",
+            "9.9"
+          ]
+        },
+        {
+          "key": "smooth_fields_9_51",
+          "statement": "eta and u are sufficiently smooth that space and time derivatives commute; the shallow-water depth H is constant.",
+          "explanation": "Needed to differentiate the continuity equation in time and interchange u_xt with u_tx.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.51",
+          "equations": [
+            "9.48a",
+            "9.48b",
+            "9.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dropping rotation in the one-dimensional shallow-water pair, differentiate eta_t = -H u_x in time and use u_t = -g eta_x to obtain eta_tt = gH eta_xx = c^2 eta_xx with c^2 = gH.",
+        "steps": [
+          {
+            "previousExpression": "\\partial \\eta/\\partial t + H\\,\\partial u/\\partial x = 0",
+            "resultExpression": "\\partial \\eta/\\partial t = -H\\,\\partial u/\\partial x",
+            "operation": "Solve the continuity equation for eta_t.",
+            "explanation": "Prepares a time derivative of eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "one_dimensional_x_dependence_9_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a",
+              "9.48b",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial u/\\partial t - f v = -g\\,\\partial \\eta/\\partial x",
+            "resultExpression": "\\partial u/\\partial t = -g\\,\\partial \\eta/\\partial x",
+            "operation": "Drop the Coriolis term f v in the nonrotating limit.",
+            "explanation": "The target equation contains no rotational restoring term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rotation_negligible_9_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a",
+              "9.48b",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial \\eta/\\partial t = -H\\,\\partial u/\\partial x, \\qquad \\partial u/\\partial t = -g\\,\\partial \\eta/\\partial x",
+            "resultExpression": "\\frac{\\partial^{2}\\eta}{\\partial t^{2}} = -H\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial u}{\\partial t}\\right) = gH\\,\\frac{\\partial^{2}\\eta}{\\partial x^{2}}",
+            "operation": "Differentiate the continuity relation with respect to time, substitute u_t, and commute mixed derivatives.",
+            "explanation": "Eliminates u and produces the second-order eta equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_fields_9_51"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a",
+              "9.48b",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "gH\\,\\partial^{2}\\eta/\\partial x^{2}",
+            "resultExpression": "c^{2}\\,\\partial^{2}\\eta/\\partial x^{2}",
+            "operation": "Substitute c^2 = gH from c = sqrt(gH).",
+            "explanation": "Matches the coefficient appearing in target equation 9.51.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.48a",
+              "9.48b",
+              "9.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text for 9.51 does not explicitly state the nonrotating or one-dimensional reduction; those are inferred as implicit assumptions needed to remove the f v coupling present in 9.48b.",
+          "etatt and etaxx are scalar second-derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "wave_equation_second_order_9_51",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq51 (etatt c etaxx : ℝ) : Prop :=\n  etatt = c ^ 2 * etaxx",
+        "declarationCode": "theorem wave_equation_second_order_9_51 (etatt c etaxx : ℝ) :\n    gfd09_eq51 etatt c etaxx ↔ etatt = c ^ 2 * etaxx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etatt",
+          "c",
+          "etaxx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "wave_equation_second_order_9_51",
+            "description": "Second-order wave equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.51"
+    },
+    {
+      "title": "d'Alembert solution",
+      "summary": "The target is the d'Alembert general solution of the wave equation 9.51, obtained by changing to the characteristic coordinates xi = x + c t and zeta = x - c t, which forces eta_xi,zeta = 0 and hence yields a sum of one function of xi and one function of zeta.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.52",
+        "9.51"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shallow_water_wave_speed_relation_9_52",
+          "statement": "c^2 = gH, so c is the shallow-water gravity-wave speed.",
+          "explanation": "Fixes the coefficient c appearing in the target through the wave-speed relation already associated with equation 9.51.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.52",
+          "equations": [
+            "9.51"
+          ]
+        },
+        {
+          "key": "nonzero_wave_speed_9_52",
+          "statement": "The wave speed c is nonzero (the positive shallow-water wave speed).",
+          "explanation": "Allows division by c^2 after transforming the wave equation to characteristic coordinates.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.52",
+          "equations": [
+            "9.51"
+          ]
+        },
+        {
+          "key": "sufficient_smoothness_9_52",
+          "statement": "eta is sufficiently smooth, in particular twice continuously differentiable, for the partial derivatives and the characteristic change of variables to be defined.",
+          "explanation": "Justifies the chain rule and the mixed-partial integration leading to the general solution.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.52",
+          "equations": [
+            "9.51"
+          ]
+        },
+        {
+          "key": "connected_solution_domain_9_52",
+          "statement": "The solution is considered on a connected domain in (x,t), at least locally.",
+          "explanation": "Ensures that eta_xi,zeta = 0 integrates to a sum of one function of xi and one function of zeta without additional domain constants.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.52",
+          "equations": [
+            "9.51"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the d'Alembert general solution of the wave equation 9.51, obtained by changing to the characteristic coordinates xi = x + c t and zeta = x - c t, which forces eta_xi,zeta = 0 and hence yields a sum of one function of xi and one function of zeta.",
+        "steps": [
+          {
+            "previousExpression": "eta_tt = c^2 eta_xx from equation 9.51",
+            "resultExpression": "xi = x + c t,  zeta = x - c t",
+            "operation": "Introduce the two characteristic coordinates",
+            "explanation": "These coordinates follow the two families of characteristics of the 1+1D wave operator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shallow_water_wave_speed_relation_9_52",
+              "nonzero_wave_speed_9_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta_t = c eta_xi - c eta_zeta and eta_x = eta_xi + eta_zeta",
+            "resultExpression": "eta_tt - c^2 eta_xx = -4 c^2 eta_xi,zeta",
+            "operation": "Apply the chain rule and combine the second derivatives",
+            "explanation": "The cross derivative is the only surviving term after subtracting the second spatial derivative from the second temporal derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_smoothness_9_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta_tt - c^2 eta_xx = 0",
+            "resultExpression": "eta_xi,zeta = 0",
+            "operation": "Substitute the transformed operator into equation 9.51 and divide by -4c^2",
+            "explanation": "The wave equation is equivalent to the vanishing of the mixed characteristic derivative.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_wave_speed_9_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta_xi,zeta = 0",
+            "resultExpression": "eta = E1(xi) + E2(zeta)",
+            "operation": "Integrate first with respect to xi and then with respect to zeta",
+            "explanation": "The derivative with respect to xi of eta_zeta is zero, so eta_zeta is a function of zeta alone and eta separates into one function of each characteristic coordinate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "connected_solution_domain_9_52",
+              "sufficient_smoothness_9_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta = E1(xi) + E2(zeta)",
+            "resultExpression": "eta = E1(x + c t) + E2(x - c t)",
+            "operation": "Substitute the definitions of xi and zeta",
+            "explanation": "Renaming the two arbitrary functions as E1 and E2 gives exactly equation 9.52.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shallow_water_wave_speed_relation_9_52"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "eta is a function of (x,t); E1,E2 are one-variable profile functions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "d_alembert_9_52",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq52 (eta : ℝ → ℝ → ℝ) (E1 E2 : ℝ → ℝ) (c : ℝ) : Prop :=\n  ∀ x t : ℝ, eta x t = E1 (x + c * t) + E2 (x - c * t)",
+        "declarationCode": "theorem d_alembert_9_52 (eta : ℝ → ℝ → ℝ) (E1 E2 : ℝ → ℝ) (c : ℝ) :\n    gfd09_eq52 eta E1 E2 c ↔\n      ∀ x t : ℝ, eta x t = E1 (x + c * t) + E2 (x - c * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eta",
+          "E1",
+          "E2",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "d_alembert_9_52",
+            "description": "d'Alembert solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.52"
+    },
+    {
+      "title": "Leapfrog continuity update",
+      "summary": "Applying the leapfrog centered time difference at level n to the non-staggered semi-discrete continuity equation 9.49a directly gives equation 9.53a.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.53a",
+        "9.49a",
+        "1.22",
+        "2.53"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "leapfrog_time_differencing_9_53a",
+          "statement": "Replace d(·)/dt at time level n by the centered difference ((·)^{n+1} - (·)^{n-1})/(2Δt), with right-hand-side fields evaluated at level n.",
+          "explanation": "This produces the time-level indices n+1 and n-1 on η̃ and level n on the spatial velocity difference.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.53a",
+          "equations": [
+            "9.49a",
+            "1.22",
+            "2.53"
+          ]
+        },
+        {
+          "key": "nonstaggered_grid_9_53a",
+          "statement": "Use the non-staggered spatial grid so that the centered velocity difference in the continuity equation is taken between grid points i+1 and i-1.",
+          "explanation": "It fixes the spatial stencil appearing in the target equation rather than the staggered half-index stencil.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.53a",
+          "equations": [
+            "9.49a",
+            "1.22",
+            "2.53"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying the leapfrog centered time difference at level n to the non-staggered semi-discrete continuity equation 9.49a directly gives equation 9.53a.",
+        "steps": [
+          {
+            "previousExpression": "dη̃_i/dt + H (ũ_{i+1} - ũ_{i-1})/(2Δx) = 0",
+            "resultExpression": "dη̃_i/dt = - H (ũ_{i+1} - ũ_{i-1})/(2Δx)",
+            "operation": "Isolate the time derivative in the non-staggered continuity equation",
+            "explanation": "Equation 9.49a supplies the centered x-difference and the factor H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonstaggered_grid_9_53a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.49a",
+              "1.22",
+              "2.53"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dη̃_i/dt = - H (ũ_{i+1} - ũ_{i-1})/(2Δx)",
+            "resultExpression": "(η̃_i^{n+1} - η̃_i^{n-1})/(2Δt) = - H (ũ_{i+1}^n - ũ_{i-1}^n)/(2Δx)",
+            "operation": "Apply the centered leapfrog time difference at level n and evaluate the spatial velocity difference at level n",
+            "explanation": "The centered temporal difference at n uses η̃^{n+1} and η̃^{n-1}, while the leapfrog right-hand side uses ũ^n, yielding the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_differencing_9_53a",
+              "nonstaggered_grid_9_53a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.49a",
+              "1.22",
+              "2.53"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Time levels are encoded as separate scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "leapfrog_continuity_9_53a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq53a (etaNext etaPrev dt H uPlus uMinus dx : ℝ) : Prop :=\n  (etaNext - etaPrev) / (2 * dt) = -H * (uPlus - uMinus) / (2 * dx)",
+        "declarationCode": "theorem leapfrog_continuity_9_53a (etaNext etaPrev dt H uPlus uMinus dx : ℝ) :\n    gfd09_eq53a etaNext etaPrev dt H uPlus uMinus dx ↔\n      (etaNext - etaPrev) / (2 * dt) = -H * (uPlus - uMinus) / (2 * dx) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaNext",
+          "etaPrev",
+          "dt",
+          "H",
+          "uPlus",
+          "uMinus",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_continuity_9_53a",
+            "description": "Leapfrog continuity update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.53a"
+    },
+    {
+      "title": "Leapfrog u-momentum update",
+      "summary": "Setting the Coriolis parameter to zero in the non-staggered semi-discrete momentum equation 9.49b and applying the centered leapfrog time difference of equation 1.22 yields equation 9.53b.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.53b",
+        "9.49b",
+        "1.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zero_coriolis_force_9_53b",
+          "statement": "f = 0, so the Coriolis term f v is absent.",
+          "explanation": "This removes the Coriolis coupling from the momentum equation and leaves only the pressure-gradient forcing.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.53b",
+          "equations": [
+            "9.49b",
+            "1.22"
+          ]
+        },
+        {
+          "key": "leapfrog_time_discretization_9_53b",
+          "statement": "The time derivative at time level n is discretized by (u^{n+1} - u^{n-1})/(2 Delta t).",
+          "explanation": "The target is the standard leapfrog time discretization of the semi-discrete momentum equation, with the right-hand side evaluated at level n.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.53b",
+          "equations": [
+            "9.49b",
+            "1.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting the Coriolis parameter to zero in the non-staggered semi-discrete momentum equation 9.49b and applying the centered leapfrog time difference of equation 1.22 yields equation 9.53b.",
+        "steps": [
+          {
+            "previousExpression": "d u~_i/dt - f v~_i = -g (eta~_{i+1} - eta~_{i-1})/(2 Delta x)",
+            "resultExpression": "d u~_i/dt = -g (eta~_{i+1} - eta~_{i-1})/(2 Delta x)",
+            "operation": "Set f = 0.",
+            "explanation": "The explicitly imposed zero Coriolis force makes the Coriolis term vanish.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zero_coriolis_force_9_53b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.49b",
+              "1.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d u~_i/dt = -g (eta~_{i+1} - eta~_{i-1})/(2 Delta x)",
+            "resultExpression": "(u~_i^{n+1} - u~_i^{n-1})/(2 Delta t) = -g (eta~_{i+1}^{n} - eta~_{i-1}^{n})/(2 Delta x)",
+            "operation": "Apply the centered leapfrog approximation to the time derivative and evaluate the spatial pressure-gradient term at time level n.",
+            "explanation": "This produces the displayed leapfrog momentum update for the non-staggered grid.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "leapfrog_time_discretization_9_53b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.49b",
+              "1.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Time levels and spatial neighbors are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "leapfrog_momentum_u_9_53b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq53b (uNext uPrev dt g etaPlus etaMinus dx : ℝ) : Prop :=\n  (uNext - uPrev) / (2 * dt) = -g * (etaPlus - etaMinus) / (2 * dx)",
+        "declarationCode": "theorem leapfrog_momentum_u_9_53b (uNext uPrev dt g etaPlus etaMinus dx : ℝ) :\n    gfd09_eq53b uNext uPrev dt g etaPlus etaMinus dx ↔\n      (uNext - uPrev) / (2 * dt) = -g * (etaPlus - etaMinus) / (2 * dx) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "uNext",
+          "uPrev",
+          "dt",
+          "g",
+          "etaPlus",
+          "etaMinus",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_momentum_u_9_53b",
+            "description": "Leapfrog u-momentum update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.53b"
+    },
+    {
+      "title": "Forward-Euler continuity update",
+      "summary": "Equation (9.54a) follows by rearranging the grid-staggered continuity equation (9.50a) and replacing its surface-elevation time derivative with the forward time difference, while evaluating the staggered velocity divergence at level n and dropping the truncation error.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.54a",
+        "9.50a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "forward_backward_time_staggering_9_54a",
+          "statement": "The surface-elevation tendency in (9.50a) is discretized forward as $(\\tilde{\\eta}_i^{n+1}-\\tilde{\\eta}_i^n)/\\Delta t$, while its staggered flux divergence is retained at time level n.",
+          "explanation": "This choice fixes which time levels occur on the left and right of the target scheme.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54a",
+          "equations": [
+            "9.50a"
+          ]
+        },
+        {
+          "key": "omitted_forward_difference_truncation_error_9_54a",
+          "statement": "The O(Delta t) truncation error of the forward time difference is omitted when defining the numerical scheme.",
+          "explanation": "Dropping the truncation remainder changes the derivative relation into the algebraic time-stepping equation (9.54a).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54a",
+          "equations": [
+            "9.50a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (9.54a) follows by rearranging the grid-staggered continuity equation (9.50a) and replacing its surface-elevation time derivative with the forward time difference, while evaluating the staggered velocity divergence at level n and dropping the truncation error.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\tilde{\\eta}_i}{dt} + H\\frac{\\tilde{u}_{i+1/2}-\\tilde{u}_{i-1/2}}{\\Delta x}=0",
+            "resultExpression": "\\frac{d\\tilde{\\eta}_i}{dt} = -H\\frac{\\tilde{u}_{i+1/2}-\\tilde{u}_{i-1/2}}{\\Delta x}",
+            "operation": "Isolate the time derivative in (9.50a).",
+            "explanation": "This puts the staggered velocity divergence on the right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.50a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\tilde{\\eta}_i}{dt} \\simeq \\frac{\\tilde{\\eta}_i^{n+1}-\\tilde{\\eta}_i^n}{\\Delta t}, \\quad \\tilde{u}_{i\\pm1/2}=\\tilde{u}_{i\\pm1/2}^{n}",
+            "resultExpression": "\\frac{\\tilde{\\eta}_i^{n+1}-\\tilde{\\eta}_i^{n}}{\\Delta t} = -H\\frac{\\tilde{u}_{i+1/2}^{n}-\\tilde{u}_{i-1/2}^{n}}{\\Delta x}",
+            "operation": "Apply the forward time difference and evaluate the staggered flux divergence at time level n; omit the truncation error.",
+            "explanation": "This produces the explicit forward step for surface elevation in (9.54a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "forward_backward_time_staggering_9_54a",
+              "omitted_forward_difference_truncation_error_9_54a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.50a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Time levels are tracked via separate scalars."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "forward_continuity_9_54a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq54a (etaNext etaCur dt H uPlusHalf uMinusHalf dx : ℝ) : Prop :=\n  (etaNext - etaCur) / dt = -H * (uPlusHalf - uMinusHalf) / dx",
+        "declarationCode": "theorem forward_continuity_9_54a (etaNext etaCur dt H uPlusHalf uMinusHalf dx : ℝ) :\n    gfd09_eq54a etaNext etaCur dt H uPlusHalf uMinusHalf dx ↔\n      (etaNext - etaCur) / dt = -H * (uPlusHalf - uMinusHalf) / dx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaNext",
+          "etaCur",
+          "dt",
+          "H",
+          "uPlusHalf",
+          "uMinusHalf",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "forward_continuity_9_54a",
+            "description": "Forward-Euler continuity update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.54a"
+    },
+    {
+      "title": "Forward-Euler u-momentum update",
+      "summary": "The target is the forward-backward discretization of the staggered nonrotating x-momentum balance 9.50b: drop the Coriolis term, replace the time derivative by a forward difference, and evaluate the adjacent eta gradient at the newly computed time level n+1.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.54b",
+        "9.50b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "grid_staggering_9_54b",
+          "statement": "u_tilde is stored at i+1/2 and eta_tilde is stored at i.",
+          "explanation": "This fixes the staggered locations in the adjacent difference eta_{i+1}-eta_i used to approximate the pressure gradient.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54b",
+          "equations": [
+            "9.50b"
+          ]
+        },
+        {
+          "key": "forward_backward_time_levels_9_54b",
+          "statement": "Eta is first advanced to n+1, and the momentum equation then uses eta at n+1 on its right-hand side.",
+          "explanation": "This gives the time superscripts n+1 on eta_{i+1} and eta_i in the target equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54b",
+          "equations": [
+            "9.50b"
+          ]
+        },
+        {
+          "key": "forward_difference_velocity_9_54b",
+          "statement": "(partial u_tilde / partial t) is replaced by (u_tilde^{n+1} - u_tilde^n) / Delta t.",
+          "explanation": "This produces the left-hand side of the target equation from the semi-discrete time derivative in 9.50b.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54b",
+          "equations": [
+            "9.50b"
+          ]
+        },
+        {
+          "key": "reduced_nonrotating_momentum_9_54b",
+          "statement": "The reduced x-momentum balance contains no Coriolis acceleration, for example because f is set to zero or the transverse velocity is absent.",
+          "explanation": "Equation 9.50b contains -f v_tilde, whereas the target and the neighboring one-dimensional wave discretization omit that term.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54b",
+          "equations": [
+            "9.50b"
+          ]
+        },
+        {
+          "key": "nonzero_grid_increments_9_54b",
+          "statement": "Delta t and Delta x are nonzero finite grid increments.",
+          "explanation": "The quotients by Delta t and Delta x must be defined.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.54b",
+          "equations": [
+            "9.50b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the forward-backward discretization of the staggered nonrotating x-momentum balance 9.50b: drop the Coriolis term, replace the time derivative by a forward difference, and evaluate the adjacent eta gradient at the newly computed time level n+1.",
+        "steps": [
+          {
+            "previousExpression": "d u_tilde_{i+1/2}/dt - f v_tilde_{i+1/2} = -g (eta_tilde_{i+1} - eta_tilde_i) / Delta x  (9.50b)",
+            "resultExpression": "d u_tilde_{i+1/2}/dt = -g (eta_tilde_{i+1} - eta_tilde_i) / Delta x",
+            "operation": "remove the Coriolis acceleration in the reduced balance",
+            "explanation": "The target contains only the pressure-gradient acceleration on the right.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "reduced_nonrotating_momentum_9_54b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.50b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d u_tilde_{i+1/2}/dt",
+            "resultExpression": "(u_tilde_{i+1/2}^{n+1} - u_tilde_{i+1/2}^n) / Delta t",
+            "operation": "replace the time derivative by a forward time difference",
+            "explanation": "The forward-backward time scheme advances u_tilde from n to n+1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "forward_difference_velocity_9_54b",
+              "nonzero_grid_increments_9_54b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.50b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-g (eta_tilde_{i+1} - eta_tilde_i) / Delta x",
+            "resultExpression": "-g (eta_tilde_{i+1}^{n+1} - eta_tilde_i^{n+1}) / Delta x",
+            "operation": "evaluate the staggered eta difference at time level n+1",
+            "explanation": "In the forward-backward ordering, eta^{n+1} has already been obtained from the continuity equation before evaluating the momentum balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_staggering_9_54b",
+              "forward_backward_time_levels_9_54b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.50b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(u_tilde_{i+1/2}^{n+1} - u_tilde_{i+1/2}^n) / Delta t = -g (eta_tilde_{i+1}^{n+1} - eta_tilde_i^{n+1}) / Delta x",
+            "resultExpression": "(u_tilde_{i+1/2}^{n+1} - u_tilde_{i+1/2}^n) / Delta t = -g (eta_tilde_{i+1}^{n+1} - eta_tilde_i^{n+1}) / Delta x",
+            "operation": "assemble the discrete forward-backward momentum equation",
+            "explanation": "Substitution gives exactly the target scheme 9.54b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_staggering_9_54b",
+              "forward_backward_time_levels_9_54b",
+              "forward_difference_velocity_9_54b",
+              "reduced_nonrotating_momentum_9_54b",
+              "nonzero_grid_increments_9_54b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.50b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target paragraph does not explicitly state why the Coriolis term present in 9.50b is absent from 9.54b; the reconstruction assumes a reduced nonrotating or one-dimensional balance such as f=0.",
+          "The equality is a discrete scheme definition for finite Delta t and Delta x, not an exact identity for continuous derivatives; truncation terms are not shown in the target.",
+          "Equation 9.50b is not reproduced verbatim inside the target surroundingText; its identification follows from the explicit grid-staggered cue and the candidate list.",
+          "etaNextPlus,etaNextCur are the new-time η_{i+1},η_i."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "forward_momentum_u_9_54b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq54b (uNext uCur dt g etaNextPlus etaNextCur dx : ℝ) : Prop :=\n  (uNext - uCur) / dt = -g * (etaNextPlus - etaNextCur) / dx",
+        "declarationCode": "theorem forward_momentum_u_9_54b (uNext uCur dt g etaNextPlus etaNextCur dx : ℝ) :\n    gfd09_eq54b uNext uCur dt g etaNextPlus etaNextCur dx ↔\n      (uNext - uCur) / dt = -g * (etaNextPlus - etaNextCur) / dx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "uNext",
+          "uCur",
+          "dt",
+          "g",
+          "etaNextPlus",
+          "etaNextCur",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "forward_momentum_u_9_54b",
+            "description": "Forward-Euler u-momentum update"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.54b"
+    },
+    {
+      "title": "Leapfrog discrete wave equation",
+      "summary": "Time-differencing the centered continuity equation 9.53a and substituting the space-differenced momentum equation 9.53b eliminates u and gives the second-difference wave equation 9.55, with gH written as c^2.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.55",
+        "9.53a",
+        "9.53b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "non_staggered_grid_9_55",
+          "statement": "The target uses the non-staggered-grid elimination, with eta and u at the same integer spatial indices and time levels.",
+          "explanation": "Separates the first displayed result 9.55 from the staggered-grid result 9.56.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.55",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        },
+        {
+          "key": "c_squared_equals_gH_9_55",
+          "statement": "c^2 = g H",
+          "explanation": "Used only to rewrite g H in the wave-speed notation appearing in 9.55; the local passage does not restate this earlier gravity-wave relation.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.55",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Time-differencing the centered continuity equation 9.53a and substituting the space-differenced momentum equation 9.53b eliminates u and gives the second-difference wave equation 9.55, with gH written as c^2.",
+        "steps": [
+          {
+            "previousExpression": "9.53a: (eta_i^(n+1) - eta_i^(n-1))/(2 Delta t) = -H (u_(i+1)^n - u_(i-1)^n)/(2 Delta x)",
+            "resultExpression": "(eta_i^(n+2) - 2 eta_i^n + eta_i^(n-2))/(2 Delta t) = -H [ (u_(i+1)^(n+1) - u_(i+1)^(n-1)) - (u_(i-1)^(n+1) - u_(i-1)^(n-1)) ]/(2 Delta x)",
+            "operation": "Apply 9.53a at n+1 and n-1, then subtract the n-1 instance from the n+1 instance.",
+            "explanation": "Creates a centered second difference of eta over two time steps and groups the time changes of u at i+1 and i-1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "non_staggered_grid_9_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "9.53b: (u_i^(n+1) - u_i^(n-1))/(2 Delta t) = -g (eta_(i+1)^n - eta_(i-1)^n)/(2 Delta x)",
+            "resultExpression": "(u_(i+1)^(n+1) - u_(i+1)^(n-1)) - (u_(i-1)^(n+1) - u_(i-1)^(n-1)) = -(g Delta t/Delta x)(eta_(i+2)^n - 2 eta_i^n + eta_(i-2)^n)",
+            "operation": "Apply 9.53b at i+1 and i-1, multiply by 2 Delta t, and subtract.",
+            "explanation": "Expresses the grouped u differences solely through the second spatial difference of eta over two grid intervals.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "non_staggered_grid_9_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(eta_i^(n+2) - 2 eta_i^n + eta_i^(n-2))/(2 Delta t) = -H/(2 Delta x) * [-(g Delta t/Delta x)(eta_(i+2)^n - 2 eta_i^n + eta_(i-2)^n)]",
+            "resultExpression": "eta_i^(n+2) - 2 eta_i^n + eta_i^(n-2) = (g H Delta t^2/Delta x^2)(eta_(i+2)^n - 2 eta_i^n + eta_(i-2)^n)",
+            "operation": "Substitute the step-2 result into the step-1 expression, simplify, and multiply both sides by 2 Delta t.",
+            "explanation": "Eliminates u and leaves g H as the only coefficient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "eta_i^(n+2) - 2 eta_i^n + eta_i^(n-2) = (g H Delta t^2/Delta x^2)(eta_(i+2)^n - 2 eta_i^n + eta_(i-2)^n)",
+            "resultExpression": "eta_i^(n+2) - 2 eta_i^n + eta_i^(n-2) = (c^2 Delta t^2/Delta x^2)(eta_(i+2)^n - 2 eta_i^n + eta_(i-2)^n)",
+            "operation": "Replace g H by c^2.",
+            "explanation": "Matches the wave-speed notation used in the displayed equation 9.55.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_squared_equals_gH_9_55"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Space-time grid values are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "leapfrog_wave_9_55",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq55 (etaNp2 etaN etaNm2 etaPlus2 etaMinus2 c dt dx : ℝ) : Prop :=\n  etaNp2 - 2 * etaN + etaNm2 =\n    (c ^ 2 * dt ^ 2 / dx ^ 2) * (etaPlus2 - 2 * etaN + etaMinus2)",
+        "declarationCode": "theorem leapfrog_wave_9_55 (etaNp2 etaN etaNm2 etaPlus2 etaMinus2 c dt dx : ℝ) :\n    gfd09_eq55 etaNp2 etaN etaNm2 etaPlus2 etaMinus2 c dt dx ↔\n      etaNp2 - 2 * etaN + etaNm2 =\n        (c ^ 2 * dt ^ 2 / dx ^ 2) * (etaPlus2 - 2 * etaN + etaMinus2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaNp2",
+          "etaN",
+          "etaNm2",
+          "etaPlus2",
+          "etaMinus2",
+          "c",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "leapfrog_wave_9_55",
+            "description": "Leapfrog discrete wave equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.55"
+    },
+    {
+      "title": "Euler discrete wave equation",
+      "summary": "Applying centered second-order finite differences to both derivatives of the wave equation 9.51 and multiplying by Δt^2 gives the recurrence 9.56.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.56",
+        "9.51"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "second_order_discretization_9_56",
+          "statement": "The continuous equation is discretized by a straightforward second-order finite-difference scheme.",
+          "explanation": "This identifies the approximation order and permits replacement of the second derivatives by second-order difference formulas.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.56",
+          "equations": [
+            "9.51"
+          ]
+        },
+        {
+          "key": "centered_second_differences_9_56",
+          "statement": "At (x_i,t_n) = (i Δx,n Δt), use centered stencils for both second derivatives: η_tt ≈ (η_i^(n+1) - 2η_i^n + η_i^(n-1))/Δt^2 and η_xx ≈ (η_(i+1)^n - 2η_i^n + η_(i-1)^n)/Δx^2.",
+          "explanation": "The centered stencils produce exactly the time levels and spatial indices appearing in 9.56.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.56",
+          "equations": [
+            "9.51"
+          ]
+        },
+        {
+          "key": "discrete_grid_representation_9_56",
+          "statement": "The continuous field η is replaced by a discrete grid function η_i^n at uniformly spaced spatial and temporal grid points, denoted by tilde η in the resulting numerical equation.",
+          "explanation": "This supplies the indexed quantities η_i^n used in the finite-difference recurrence.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.56",
+          "equations": [
+            "9.51"
+          ]
+        },
+        {
+          "key": "truncation_error_omitted_9_56",
+          "statement": "In writing the finite-difference scheme, truncation terms O(Δt^2, Δx^2) are dropped from the derivative approximations.",
+          "explanation": "The target displays the resulting discrete equation by equality rather than including the truncation remainder.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.56",
+          "equations": [
+            "9.51"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Applying centered second-order finite differences to both derivatives of the wave equation 9.51 and multiplying by Δt^2 gives the recurrence 9.56.",
+        "steps": [
+          {
+            "previousExpression": "Evaluated at x_i = i Δx and t_n = n Δt: ∂²η/∂t² = c² ∂²η/∂x².",
+            "resultExpression": "(η_i^(n+1) - 2η_i^n + η_i^(n-1))/Δt² = c² (η_(i+1)^n - 2η_i^n + η_(i-1)^n)/Δx² + O(Δt², Δx²).",
+            "operation": "Replace ∂²η/∂t² and ∂²η/∂x² by centered second-order finite differences at (i,n).",
+            "explanation": "A centered time stencil uses n-1, n and n+1, while a centered space stencil uses i-1, i and i+1, matching the indices in 9.56.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "second_order_discretization_9_56",
+              "centered_second_differences_9_56",
+              "discrete_grid_representation_9_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(η_i^(n+1) - 2η_i^n + η_i^(n-1))/Δt² = c² (η_(i+1)^n - 2η_i^n + η_(i-1)^n)/Δx² + O(Δt², Δx²).",
+            "resultExpression": "tilde η_i^(n+1) - 2 tilde η_i^n + tilde η_i^(n-1) = (c² Δt²/Δx²) (tilde η_(i+1)^n - 2 tilde η_i^n + tilde η_(i-1)^n).",
+            "operation": "Multiply through by Δt², omit the truncation remainder, and denote the discrete approximation by tilde η.",
+            "explanation": "This gives exactly the coefficient c² Δt²/Δx² and second spatial difference appearing in equation 9.56.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "discrete_grid_representation_9_56",
+              "truncation_error_omitted_9_56"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.51"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Space-time grid values are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "euler_wave_9_56",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq56 (etaNext etaNow etaPrev etaPlus etaMinus c dt dx : ℝ) : Prop :=\n  etaNext - 2 * etaNow + etaPrev =\n    (c ^ 2 * dt ^ 2 / dx ^ 2) * (etaPlus - 2 * etaNow + etaMinus)",
+        "declarationCode": "theorem euler_wave_9_56 (etaNext etaNow etaPrev etaPlus etaMinus c dt dx : ℝ) :\n    gfd09_eq56 etaNext etaNow etaPrev etaPlus etaMinus c dt dx ↔\n      etaNext - 2 * etaNow + etaPrev =\n        (c ^ 2 * dt ^ 2 / dx ^ 2) * (etaPlus - 2 * etaNow + etaMinus) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaNext",
+          "etaNow",
+          "etaPrev",
+          "etaPlus",
+          "etaMinus",
+          "c",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "euler_wave_9_56",
+            "description": "Euler discrete wave equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.56"
+    },
+    {
+      "title": "Vector ODE system",
+      "summary": "Collecting the non-staggered centered-difference terms of 9.53a,b into a finite linear matrix D gives the semi-discrete evolution d x/dt + D x = 0, whose stationary solutions satisfy D x = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.57",
+        "9.53a",
+        "9.53b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "non_staggered_grid_9_57",
+          "statement": "The grid values are collocated, so the state at index i contains eta_i and u_i.",
+          "explanation": "The centered stencil i+1 and i-1 for variables at the same grid points defines the non-staggered matrix blocks.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.57",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        },
+        {
+          "key": "state_vector_collects_grid_values_9_57",
+          "statement": "The vector x stacks the discrete unknowns at all grid points, and x is finite-dimensional.",
+          "explanation": "A matrix D can act on x only after the finite set of grid unknowns is ordered into a column vector.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.57",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        },
+        {
+          "key": "D_is_linear_matrix_9_57",
+          "statement": "D is a constant linear matrix representing the centered spatial-difference operator.",
+          "explanation": "The source explicitly refers to matrix D and its null-space.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.57",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        },
+        {
+          "key": "continuous_time_semi_discretization_9_57",
+          "statement": "Before leapfrog time differencing, the spatially discretized system evolves continuously in t according to d x/dt + D x = 0.",
+          "explanation": "Equations 9.53a,b use a centered finite time difference; restoring the underlying continuous-time semi-discrete evolution is needed to obtain the differential form 9.57.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.57",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        },
+        {
+          "key": "stationary_modes_have_zero_time_derivative_9_57",
+          "statement": "A stationary mode has d x/dt = 0.",
+          "explanation": "This reduces equation 9.57 to the null-space condition D x = 0 discussed immediately afterward.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.57",
+          "equations": [
+            "9.53a",
+            "9.53b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Collecting the non-staggered centered-difference terms of 9.53a,b into a finite linear matrix D gives the semi-discrete evolution d x/dt + D x = 0, whose stationary solutions satisfy D x = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\tilde{\\eta}_i^{n+1}-\\tilde{\\eta}_i^{n-1}}{2\\Delta t}=-H\\frac{\\tilde{u}_{i+1}^{n}-\\tilde{u}_{i-1}^{n}}{2\\Delta x},\\quad \\frac{\\tilde{u}_i^{n+1}-\\tilde{u}_i^{n-1}}{2\\Delta t}=-g\\frac{\\tilde{\\eta}_{i+1}^{n}-\\tilde{\\eta}_{i-1}^{n}}{2\\Delta x}",
+            "resultExpression": "\\mathbf{x}^{n+1}-\\mathbf{x}^{n-1}=-2\\Delta t\\,\\mathbf{D}\\mathbf{x}^{n}",
+            "operation": "Stack the grid values into bold x and collect the centered spatial differences into the matrix blocks D_{eta,u}=H delta_x and D_{u,eta}=g delta_x.",
+            "explanation": "This identifies the matrix D appearing in 9.57 from the spatial operators already present in 9.53a,b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "non_staggered_grid_9_57",
+              "state_vector_collects_grid_values_9_57",
+              "D_is_linear_matrix_9_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\mathbf{x}^{n+1}-\\mathbf{x}^{n-1}}{2\\Delta t}+\\mathbf{D}\\mathbf{x}^{n}=0",
+            "resultExpression": "\\frac{d\\mathbf{x}}{dt}+\\mathbf{D}\\mathbf{x}=0",
+            "operation": "Identify the leapfrog difference quotient as the time discretization of the continuous semi-discrete derivative and retain the underlying evolution equation at time t.",
+            "explanation": "This restores the differential form rather than the time-stepped approximation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "continuous_time_semi_discretization_9_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\mathbf{x}}{dt}+\\mathbf{D}\\mathbf{x}=0",
+            "resultExpression": "\\mathbf{D}\\mathbf{x}=0",
+            "operation": "Set d bold x/dt equal to zero for a stationary mode.",
+            "explanation": "Nonzero solutions of the resulting homogeneous matrix equation are the spurious stationary modes described in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stationary_modes_have_zero_time_derivative_9_57"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.53a",
+              "9.53b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target neighborhood does not explicitly display the definition of bold x or the full matrix D; its identification from the centered spatial stencil follows from the non-staggered equations referenced in the footnote.",
+          "Equation 9.57 is the continuous-time semi-discrete parent of the leapfrog formulas 9.53a,b rather than a direct algebraic consequence at fixed Delta t; the continuous-time step is implicit.",
+          "If D is intended to include Coriolis or staggered-grid blocks, those additional blocks are not explicitly quoted in the supplied neighborhood and would need equations 9.49 or 9.50 as further support.",
+          "x and dxdt are Fin n vectors; D is an n×n real matrix with Matrix.mulVec."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vector_ode_9_57",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq57 (n : ℕ) (D : Matrix (Fin n) (Fin n) ℝ) (x dxdt : Fin n → ℝ) : Prop :=\n  dxdt + D.mulVec x = 0",
+        "declarationCode": "theorem vector_ode_9_57 (n : ℕ) (D : Matrix (Fin n) (Fin n) ℝ) (x dxdt : Fin n → ℝ) :\n    gfd09_eq57 n D x dxdt ↔ dxdt + D.mulVec x = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "D",
+          "x",
+          "dxdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vector_ode_9_57",
+            "description": "Vector ODE system"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.57"
+    },
+    {
+      "title": "Steady/zero mode condition",
+      "summary": "Setting d x/dt = 0 for a stationary mode in equation (9.57), d x/dt + D x = 0, directly yields D x = 0 as the condition for stationary spurious modes.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.58",
+        "9.57"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "stationary_mode_time_independent_9_58",
+          "statement": "A stationary mode is time-independent, so d x/dt = 0.",
+          "explanation": "This is the specialization that removes the time-derivative term from equation (9.57).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.58",
+          "equations": [
+            "9.57"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting d x/dt = 0 for a stationary mode in equation (9.57), d x/dt + D x = 0, directly yields D x = 0 as the condition for stationary spurious modes.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{x}(t)=\\mathbf{x}_0\\text{ (stationary mode)}",
+            "resultExpression": "\\frac{d\\mathbf{x}}{dt}=0",
+            "operation": "Differentiate a time-independent stationary mode",
+            "explanation": "Stationarity removes the evolutionary term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stationary_mode_time_independent_9_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\mathbf{x}}{dt}+\\mathbf{D}\\mathbf{x}=0",
+            "resultExpression": "0+\\mathbf{D}\\mathbf{x}=0",
+            "operation": "Substitute d x/dt = 0 into equation (9.57)",
+            "explanation": "Equation (9.57) expresses evolution as the sum of the time derivative and D x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stationary_mode_time_independent_9_58"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0+\\mathbf{D}\\mathbf{x}=0",
+            "resultExpression": "\\mathbf{D}\\mathbf{x}=0",
+            "operation": "Simplify the algebraic equation",
+            "explanation": "Dropping the zero term gives the null-space condition stated in (9.58).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.57"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "x is a Fin n vector; D is an n×n real matrix."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "steady_mode_9_58",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq58 (n : ℕ) (D : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : Prop :=\n  D.mulVec x = 0",
+        "declarationCode": "theorem steady_mode_9_58 (n : ℕ) (D : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) :\n    gfd09_eq58 n D x ↔ D.mulVec x = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "n",
+          "D",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "steady_mode_9_58",
+            "description": "Steady/zero mode condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.58"
+    },
+    {
+      "title": "Two-dimensional centered continuity equation",
+      "summary": "Rearranging the continuity equation (9.5) and replacing its horizontal derivatives by centered differences on a collocated A-grid with uniform thickness H gives equation (9.59a).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.59a",
+        "9.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_fluid_thickness_9_59a",
+          "statement": "H is constant in space and equal at all grid points.",
+          "explanation": "Allows H to be taken outside the spatial differences.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59a",
+          "equations": [
+            "9.5"
+          ]
+        },
+        {
+          "key": "collocated_Agrid_9_59a",
+          "statement": "The discrete fields η, u, and v are located at the same grid points, indexed by i in x and j in y.",
+          "explanation": "Specifies the A-grid arrangement in which the centered differences of u and v are evaluated at the same point as η.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59a",
+          "equations": [
+            "9.5"
+          ]
+        },
+        {
+          "key": "centered_spatial_differences_9_59a",
+          "statement": "First spatial derivatives are approximated by centered differences: ∂u/∂x ≈ (tilde u_{i+1}-tilde u_{i-1})/(2Δx) and ∂v/∂y ≈ (tilde v_{j+1}-tilde v_{j-1})/(2Δy).",
+          "explanation": "Provides the spatial discretization that converts (9.5) into the displayed A-grid form; the stencil is implicit in the target equation and the surrounding statement that an A-grid discretization is made.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59a",
+          "equations": [
+            "9.5"
+          ]
+        },
+        {
+          "key": "spatially_discrete_time_derivative_9_59a",
+          "statement": "tilde η, tilde u, and tilde v denote grid-point approximations, and d tilde η/dt is the time derivative of the spatially discrete η field.",
+          "explanation": "Justifies replacing ∂η/∂t by d tilde η/dt after spatial discretization while retaining continuous time.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59a",
+          "equations": [
+            "9.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging the continuity equation (9.5) and replacing its horizontal derivatives by centered differences on a collocated A-grid with uniform thickness H gives equation (9.59a).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\eta}{\\partial t} + H \\left(\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y}\\right) = 0",
+            "resultExpression": "\\frac{\\partial \\eta}{\\partial t} = - H \\frac{\\partial u}{\\partial x} - H \\frac{\\partial v}{\\partial y}",
+            "operation": "Rearrange equation (9.5) to isolate the time tendency.",
+            "explanation": "This places the continuity equation in a form whose spatial derivatives can be replaced directly by finite differences.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x} \\quad \\text{and} \\quad \\frac{\\partial v}{\\partial y}",
+            "resultExpression": "\\frac{\\partial u}{\\partial x} \\simeq \\frac{\\tilde{u}_{i+1}-\\tilde{u}_{i-1}}{2\\Delta x}, \\qquad \\frac{\\partial v}{\\partial y} \\simeq \\frac{\\tilde{v}_{j+1}-\\tilde{v}_{j-1}}{2\\Delta y}",
+            "operation": "Apply centered spatial differences on the collocated A-grid.",
+            "explanation": "The collocated arrangement evaluates the x-difference of u across i-1 and i+1 and the y-difference of v across j-1 and j+1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "collocated_Agrid_9_59a",
+              "centered_spatial_differences_9_59a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial \\eta}{\\partial t} = - H \\frac{\\partial u}{\\partial x} - H \\frac{\\partial v}{\\partial y}",
+            "resultExpression": "\\frac{d\\tilde{\\eta}}{dt} = - H \\frac{\\tilde{u}_{i+1}-\\tilde{u}_{i-1}}{2\\Delta x} - H \\frac{\\tilde{v}_{j+1}-\\tilde{v}_{j-1}}{2\\Delta y}",
+            "operation": "Substitute the centered differences and pass to grid-point notation, using uniform H.",
+            "explanation": "Uniform H factors out, and the spatially discretized time derivative is written d tilde η/dt, yielding (9.59a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_fluid_thickness_9_59a",
+              "spatially_discrete_time_derivative_9_59a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Spatial neighbors are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_d_continuity_9_59a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq59a (detadt H uPlus uMinus vPlus vMinus dx dy : ℝ) : Prop :=\n  detadt = -H * (uPlus - uMinus) / (2 * dx) - H * (vPlus - vMinus) / (2 * dy)",
+        "declarationCode": "theorem two_d_continuity_9_59a (detadt H uPlus uMinus vPlus vMinus dx dy : ℝ) :\n    gfd09_eq59a detadt H uPlus uMinus vPlus vMinus dx dy ↔\n      detadt = -H * (uPlus - uMinus) / (2 * dx) - H * (vPlus - vMinus) / (2 * dy) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "detadt",
+          "H",
+          "uPlus",
+          "uMinus",
+          "vPlus",
+          "vMinus",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_d_continuity_9_59a",
+            "description": "Two-dimensional centered continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.59a"
+    },
+    {
+      "title": "Two-dimensional centered u-momentum equation",
+      "summary": "Moving the Coriolis term in 9.4a to the other side and replacing v and the x pressure gradient by their collocated A-grid and centered-difference representations yields 9.59b.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.59b",
+        "9.4a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "collocated_A_grid_9_59b",
+          "statement": "The variables u, v, and eta are represented at the same horizontal grid locations in the A-grid arrangement.",
+          "explanation": "This permits the local discrete v and neighboring discrete eta values to appear directly in the discrete u-momentum equation.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59b",
+          "equations": [
+            "9.4a"
+          ]
+        },
+        {
+          "key": "centered_x_gradient_9_59b",
+          "statement": "At node i, the x derivative is approximated by (eta_{i+1} - eta_{i-1})/(2 Delta x).",
+          "explanation": "This produces the pressure-gradient term on the right-hand side of 9.59b.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59b",
+          "equations": [
+            "9.4a"
+          ]
+        },
+        {
+          "key": "uniform_grid_spacing_x_9_59b",
+          "statement": "The x-grid spacing Delta x is uniform around node i.",
+          "explanation": "This makes the denominator of the centered difference equal to 2 Delta x.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59b",
+          "equations": [
+            "9.4a"
+          ]
+        },
+        {
+          "key": "gridpoint_time_derivative_9_59b",
+          "statement": "At a fixed collocated grid node, the time derivative of the gridpoint variable is written d tilde u/dt in place of the continuous partial u/partial t.",
+          "explanation": "This explains the transition from the partial time derivative in 9.4a to the ordinary derivative notation used in 9.59b.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59b",
+          "equations": [
+            "9.4a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Moving the Coriolis term in 9.4a to the other side and replacing v and the x pressure gradient by their collocated A-grid and centered-difference representations yields 9.59b.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} - f v = - g \\frac{\\partial \\eta}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} = f v - g \\frac{\\partial \\eta}{\\partial x}",
+            "operation": "add f v to both sides",
+            "explanation": "Isolates the time derivative in the x-momentum balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} = f v - g \\frac{\\partial \\eta}{\\partial x}",
+            "resultExpression": "\\frac{d \\tilde{u}}{d t} = f \\tilde{v} - g \\frac{\\tilde{\\eta}_{i+1} - \\tilde{\\eta}_{i-1}}{2 \\Delta x}",
+            "operation": "replace the continuous fields by collocated-grid variables and approximate the x derivative with a centered difference",
+            "explanation": "The A-grid discretization evaluates v and the centered x difference of eta at the same collocated node i.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "collocated_A_grid_9_59b",
+              "centered_x_gradient_9_59b",
+              "uniform_grid_spacing_x_9_59b",
+              "gridpoint_time_derivative_9_59b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Spatial neighbors are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_d_momentum_u_9_59b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq59b (dudt f v g etaPlus etaMinus dx : ℝ) : Prop :=\n  dudt = f * v - g * (etaPlus - etaMinus) / (2 * dx)",
+        "declarationCode": "theorem two_d_momentum_u_9_59b (dudt f v g etaPlus etaMinus dx : ℝ) :\n    gfd09_eq59b dudt f v g etaPlus etaMinus dx ↔\n      dudt = f * v - g * (etaPlus - etaMinus) / (2 * dx) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dudt",
+          "f",
+          "v",
+          "g",
+          "etaPlus",
+          "etaMinus",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_d_momentum_u_9_59b",
+            "description": "Two-dimensional centered u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.59b"
+    },
+    {
+      "title": "Two-dimensional centered v-momentum equation",
+      "summary": "Rearranging the continuous v-momentum equation (9.4b) and applying the collocated A-grid centered-y discretization yields equation (9.59c).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.59c",
+        "9.4b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "collocated_agrid_9_59c",
+          "statement": "The state variables u, v and eta are represented as collocated grid values denoted by tilde quantities.",
+          "explanation": "The target writes the Coriolis and pressure terms using grid values u-tilde and eta-tilde on the collocated A-grid.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59c",
+          "equations": [
+            "9.4b"
+          ]
+        },
+        {
+          "key": "centered_y_difference_9_59c",
+          "statement": "The y-derivative of eta is approximated by the centered difference (eta-tilde_{j+1} - eta-tilde_{j-1})/(2 Delta y).",
+          "explanation": "This supplies the pressure-gradient term appearing in the target; the surrounding text states the result of discretization but does not separately write the centered-difference formula.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59c",
+          "equations": [
+            "9.4b"
+          ]
+        },
+        {
+          "key": "uniform_y_grid_9_59c",
+          "statement": "The y-grid is uniform with spacing Delta y and the relevant grid points are indexed by j.",
+          "explanation": "The centered difference has denominator 2 Delta y and uses the j-1 and j+1 neighbors.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59c",
+          "equations": [
+            "9.4b"
+          ]
+        },
+        {
+          "key": "spatial_semidiscretization_time_notation_9_59c",
+          "statement": "After spatial discretization, the time derivative of the grid variable is written d v-tilde/dt.",
+          "explanation": "Explains the change from the partial time derivative in (9.4b) to the total-like d/dt notation in (9.59c).",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.59c",
+          "equations": [
+            "9.4b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging the continuous v-momentum equation (9.4b) and applying the collocated A-grid centered-y discretization yields equation (9.59c).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + f u = - g \\frac{\\partial \\eta}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} = - f u - g \\frac{\\partial \\eta}{\\partial y}",
+            "operation": "move the Coriolis term to the right-hand side",
+            "explanation": "Equation (9.4b) is a direct balance for the v-component acceleration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} = - f u - g \\frac{\\partial \\eta}{\\partial y}",
+            "resultExpression": "\\frac{d \\tilde{v}}{d t} = - f \\tilde{u} - g \\left(\\frac{\\partial \\eta}{\\partial y}\\right)_{\\mathrm{grid}}",
+            "operation": "replace the continuous fields by collocated A-grid unknowns and use spatially semi-discretized time notation",
+            "explanation": "The surrounding text identifies this as the collocated A-grid discretization of (9.4a)-(9.5).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "collocated_agrid_9_59c",
+              "spatial_semidiscretization_time_notation_9_59c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{\\partial \\eta}{\\partial y}\\right)_{\\mathrm{grid}}",
+            "resultExpression": "\\frac{\\tilde{\\eta}_{j+1} - \\tilde{\\eta}_{j-1}}{2 \\Delta y}",
+            "operation": "apply a centered difference in the uniform y-direction",
+            "explanation": "The target pressure-gradient term is the centered y-difference of eta-tilde.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_y_difference_9_59c",
+              "uniform_y_grid_9_59c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d \\tilde{v}}{d t} = - f \\tilde{u} - g \\left(\\frac{\\partial \\eta}{\\partial y}\\right)_{\\mathrm{grid}}",
+            "resultExpression": "\\frac{d \\tilde{v}}{d t} = - f \\tilde{u} - g \\frac{\\tilde{\\eta}_{j+1} - \\tilde{\\eta}_{j-1}}{2 \\Delta y}",
+            "operation": "substitute the centered y-difference",
+            "explanation": "This is the displayed target equation (9.59c).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_y_difference_9_59c",
+              "uniform_y_grid_9_59c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text states that discretization leads to (9.59a)-(9.59c) but does not display the intermediate replacement of the continuous partial derivatives by centered differences; that stencil is inferred from the stated collocated discretization and the displayed A-grid equations.",
+          "Spatial neighbors are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_d_momentum_v_9_59c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq59c (dvdt f u g etaPlus etaMinus dy : ℝ) : Prop :=\n  dvdt = -f * u - g * (etaPlus - etaMinus) / (2 * dy)",
+        "declarationCode": "theorem two_d_momentum_v_9_59c (dvdt f u g etaPlus etaMinus dy : ℝ) :\n    gfd09_eq59c dvdt f u g etaPlus etaMinus dy ↔\n      dvdt = -f * u - g * (etaPlus - etaMinus) / (2 * dy) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvdt",
+          "f",
+          "u",
+          "g",
+          "etaPlus",
+          "etaMinus",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_d_momentum_v_9_59c",
+            "description": "Two-dimensional centered v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.59c"
+    },
+    {
+      "title": "C-grid divergence approximation",
+      "summary": "The target follows by applying centered staggered differences, using the C-grid placement of u and v recalled from Equation (6.58), to the continuous horizontal divergence at node (i,j).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.60",
+        "6.58"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c_grid_staggering_9_60",
+          "statement": "On the C-grid, u is located at (i+1/2,j) and v at (i,j+1/2), halfway between neighboring integer pressure/eta nodes.",
+          "explanation": "This placement makes the staggered differences in 9.60 centered around the integer node (i,j).",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.60",
+          "equations": [
+            "6.58"
+          ]
+        },
+        {
+          "key": "centered_second_order_differences_9_60",
+          "statement": "The horizontal divergence is discretized with centered differences that are second-order accurate in the grid spacing.",
+          "explanation": "The target replaces the x and y derivatives by the centered staggered differences and labels the result an approximation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.60",
+          "equations": [
+            "6.58"
+          ]
+        },
+        {
+          "key": "uniform_smooth_grid_9_60",
+          "statement": "The grid spacings Delta x and Delta y are uniform in the respective coordinate directions, and u and v are sufficiently smooth for Taylor-series centered-difference approximations.",
+          "explanation": "Uniform spacings Delta x and Delta y appear in the difference quotients, and second-order accuracy requires sufficient smoothness and Taylor expansion.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.60",
+          "equations": [
+            "6.58"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target follows by applying centered staggered differences, using the C-grid placement of u and v recalled from Equation (6.58), to the continuous horizontal divergence at node (i,j).",
+        "steps": [
+          {
+            "previousExpression": "\\left( \\frac{\\partial u}{\\partial x} \\right)_{i,j}",
+            "resultExpression": "\\frac{\\tilde{u}_{i+1/2} - \\tilde{u}_{i-1/2}}{\\Delta x}",
+            "operation": "Apply a centered finite difference across the two staggered u locations surrounding the integer node i.",
+            "explanation": "With u at i+1/2 and i-1/2, the centered x difference is second-order accurate on a smooth uniform grid.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_grid_staggering_9_60",
+              "centered_second_order_differences_9_60",
+              "uniform_smooth_grid_9_60"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left( \\frac{\\partial v}{\\partial y} \\right)_{i,j}",
+            "resultExpression": "\\frac{\\tilde{v}_{j+1/2} - \\tilde{v}_{j-1/2}}{\\Delta y}",
+            "operation": "Apply the analogous centered finite difference across the staggered v locations in y.",
+            "explanation": "v is defined between neighboring integer nodes in the y direction, so this is the corresponding C-grid difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_grid_staggering_9_60",
+              "centered_second_order_differences_9_60",
+              "uniform_smooth_grid_9_60"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y}\\right)_{i,j}",
+            "resultExpression": "\\frac{\\tilde{u}_{i+1/2} - \\tilde{u}_{i-1/2}}{\\Delta x} + \\frac{\\tilde{v}_{j+1/2} - \\tilde{v}_{j-1/2}}{\\Delta y}",
+            "operation": "Add the x and y staggered-difference approximations of the two divergence components.",
+            "explanation": "This yields the divergence approximation stated in Equation (9.60), using the same operator structure recalled in Equation (6.58).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_grid_staggering_9_60",
+              "centered_second_order_differences_9_60",
+              "uniform_smooth_grid_9_60"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "6.58"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (9.60) is printed without an explicit truncation-error term, although the surrounding text calls the discretization second-order; the quadratic Taylor remainder is implicit.",
+          "The source's v indices suppress the fixed i coordinate in Equation (9.60); this is notationally implicit in the C-grid layout.",
+          "The ≃ approximation is encoded as an equality to the difference-quotient expression."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "c_grid_divergence_9_60",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq60 (div uPlusHalf uMinusHalf vPlusHalf vMinusHalf dx dy : ℝ) : Prop :=\n  div = (uPlusHalf - uMinusHalf) / dx + (vPlusHalf - vMinusHalf) / dy",
+        "declarationCode": "theorem c_grid_divergence_9_60 (div uPlusHalf uMinusHalf vPlusHalf vMinusHalf dx dy : ℝ) :\n    gfd09_eq60 div uPlusHalf uMinusHalf vPlusHalf vMinusHalf dx dy ↔\n      div = (uPlusHalf - uMinusHalf) / dx + (vPlusHalf - vMinusHalf) / dy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "div",
+          "uPlusHalf",
+          "uMinusHalf",
+          "vPlusHalf",
+          "vMinusHalf",
+          "dx",
+          "dy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "c_grid_divergence_9_60",
+            "description": "C-grid divergence approximation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.60"
+    },
+    {
+      "title": "Centered eta-gradient accuracy",
+      "summary": "Taylor-expanding tilde eta at the two adjacent x-grid nodes symmetrically about the midpoint (i+1/2,j) makes the endpoint difference divided by Delta x equal the midpoint x derivative up to O(Delta x^2).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.61a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_x_grid_and_midpoint_9_61a",
+          "statement": "The points indexed i and i+1 are adjacent x-grid nodes separated by Delta x, and i+1/2,j denotes their midpoint at fixed row j.",
+          "explanation": "This identifies the locations used in the two-point difference and makes them symmetric about the point where the derivative is evaluated.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.61a",
+          "equations": []
+        },
+        {
+          "key": "eta_smooth_in_x_9_61a",
+          "statement": "At fixed y_j, tilde eta(x,y_j) is at least three times continuously differentiable across [x_i,x_{i+1}] so that Taylor expansion with an O(Delta x^3) endpoint remainder is valid.",
+          "explanation": "Taylor expansions of the two endpoint values are needed to obtain second-order truncation error.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.61a",
+          "equations": []
+        },
+        {
+          "key": "suppressed_i_subscript_9_61a",
+          "statement": "The unsubscripted tilde eta in the numerator denotes tilde eta at the left node (i,j).",
+          "explanation": "The displayed difference has tilde eta_{i+1} minus an unsubscripted tilde eta; the adjacent-node interpretation is required for the midpoint-difference construction.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.61a",
+          "equations": []
+        },
+        {
+          "key": "standard_finite_difference_treatment_9_61a",
+          "statement": "The two-point midpoint difference is the standard finite-difference approximation being used in this section.",
+          "explanation": "The text presents this expression as the same kind of approximation already used for advection and surface-pressure discretizations.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.61a",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Taylor-expanding tilde eta at the two adjacent x-grid nodes symmetrically about the midpoint (i+1/2,j) makes the endpoint difference divided by Delta x equal the midpoint x derivative up to O(Delta x^2).",
+        "steps": [
+          {
+            "previousExpression": "i+1/2 is the midpoint between nodes i and i+1 with spacing Delta x",
+            "resultExpression": "x_i = x_m - Delta x/2 and x_{i+1} = x_m + Delta x/2, where x_m is the x coordinate of node i+1/2",
+            "operation": "write the two node positions symmetrically about the midpoint",
+            "explanation": "This symmetry cancels the even-order terms in the endpoint difference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_x_grid_and_midpoint_9_61a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tilde eta_{i+1} = tilde eta(x_m + Delta x/2,j) and tilde eta_i = tilde eta(x_m - Delta x/2,j)",
+            "resultExpression": "tilde eta_{i+1} = eta_m + (Delta x/2) eta_x,m + (Delta x^2/8) eta_xx,m + O(Delta x^3); tilde eta_i = eta_m - (Delta x/2) eta_x,m + (Delta x^2/8) eta_xx,m + O(Delta x^3)",
+            "operation": "apply Taylor's theorem to the two endpoint values",
+            "explanation": "The expansions express both endpoints in terms of derivatives at the midpoint.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eta_smooth_in_x_9_61a",
+              "suppressed_i_subscript_9_61a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tilde eta_{i+1} - tilde eta_i using the two Taylor expansions about x_m",
+            "resultExpression": "tilde eta_{i+1} - tilde eta_i = Delta x eta_x,m + O(Delta x^3)",
+            "operation": "subtract the expansions",
+            "explanation": "The value and second-derivative terms cancel, leaving the first derivative times the node separation plus a cubic remainder.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "eta_smooth_in_x_9_61a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(tilde eta_{i+1} - tilde eta_i) / Delta x",
+            "resultExpression": "left. partial tilde eta / partial x right|_{i+1/2,j} + O(Delta x^2)",
+            "operation": "divide by Delta x and identify eta_x,m with the x derivative at node i+1/2,j",
+            "explanation": "This is the displayed approximation with second-order truncation error.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_x_grid_and_midpoint_9_61a",
+              "eta_smooth_in_x_9_61a",
+              "standard_finite_difference_treatment_9_61a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The numerator prints tilde eta without an explicit i subscript; the derivation assumes it means tilde eta at node (i,j).",
+          "Uniform Delta x spacing and the required smoothness are not stated explicitly in the supplied excerpt.",
+          "The supplied local text cites only the earlier advection and surface-pressure treatment in words; no earlier numbered equation is directly quoted for this step.",
+          "The O(Δx²) term is represented by the explicit remainder odx2; ≃ is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "centered_gradient_accuracy_9_61a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq61a (etaxHalf etaNext etaCur dx odx2 : ℝ) : Prop :=\n  etaxHalf = (etaNext - etaCur) / dx + odx2",
+        "declarationCode": "theorem centered_gradient_accuracy_9_61a (etaxHalf etaNext etaCur dx odx2 : ℝ) :\n    gfd09_eq61a etaxHalf etaNext etaCur dx odx2 ↔\n      etaxHalf = (etaNext - etaCur) / dx + odx2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaxHalf",
+          "etaNext",
+          "etaCur",
+          "dx",
+          "odx2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "centered_gradient_accuracy_9_61a",
+            "description": "Centered eta-gradient accuracy"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.61a"
     }
   ]
 }
