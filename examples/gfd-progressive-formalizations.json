@@ -121874,6 +121874,2513 @@
         "fidelityGaps": []
       },
       "equationNumber": "11.13"
+    },
+    {
+      "title": "Brunt-Vaisala frequency in sigma form",
+      "summary": "Differentiating the logarithm of the potential-density definition, then applying the ideal-gas and hydrostatic relations, gives -g d(ln sigma)/dz = (g/T)(dT/dz + g/Cp) = N^(2), which is equation 11.14.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.14",
+        "11.11",
+        "11.13",
+        "11.4",
+        "11.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_positive_fields_11_14",
+          "statement": "rho, p, T, and sigma are differentiable functions of z, and sigma, p, T, rho, and R are nonzero (indeed positive) where logarithms and divisions are taken.",
+          "explanation": "Needed to differentiate logarithms, divide by sigma, and rewrite d ln sigma as (1/sigma) d sigma/dz.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.14",
+          "equations": [
+            "11.11",
+            "11.13",
+            "11.4",
+            "11.8"
+          ]
+        },
+        {
+          "key": "cp_gamma_relation_11_14",
+          "statement": "Cp = gamma R/(gamma - 1).",
+          "explanation": "Converts (gamma - 1)/(gamma R) into 1/Cp when matching the temperature-gradient form of N^(2) in equation 11.11.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.14",
+          "equations": [
+            "11.11",
+            "11.13",
+            "11.4",
+            "11.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the logarithm of the potential-density definition, then applying the ideal-gas and hydrostatic relations, gives -g d(ln sigma)/dz = (g/T)(dT/dz + g/Cp) = N^(2), which is equation 11.14.",
+        "steps": [
+          {
+            "previousExpression": "sigma = rho (p/p0)^(-1/gamma)",
+            "resultExpression": "d ln sigma/dz = d ln rho/dz - (1/gamma) d ln p/dz",
+            "operation": "Take the logarithm of 11.13 and differentiate with respect to z.",
+            "explanation": "The constant p0 and the exponent 1/gamma are fixed; log differentiation linearizes the product and power.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_positive_fields_11_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.11",
+              "11.13",
+              "11.4",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d ln sigma/dz = d ln rho/dz - (1/gamma) d ln p/dz",
+            "resultExpression": "d ln sigma/dz = (1 - 1/gamma) d ln p/dz - d ln T/dz",
+            "operation": "Use p = R rho T to substitute d ln rho/dz = d ln p/dz - d ln T/dz.",
+            "explanation": "Eliminates the density derivative in favor of pressure and temperature derivatives.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_positive_fields_11_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.11",
+              "11.13",
+              "11.4",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(1 - 1/gamma) d ln p/dz - d ln T/dz",
+            "resultExpression": "d ln sigma/dz = -((gamma - 1)/gamma) g/(R T) - (1/T) dT/dz",
+            "operation": "Apply dp/dz = -rho g and p = R rho T so that d ln p/dz = -rho g/p = -g/(R T); note 1 - 1/gamma = (gamma - 1)/gamma.",
+            "explanation": "Introduces the hydrostatic temperature-gradient term appearing in the stratification-frequency formulas.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_positive_fields_11_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.11",
+              "11.13",
+              "11.4",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d ln sigma/dz = -((gamma - 1)/gamma) g/(R T) - (1/T) dT/dz",
+            "resultExpression": "-g d ln sigma/dz = (g/T)(dT/dz + ((gamma - 1) R T? no: gamma-1)/(gamma R) g)",
+            "operation": "Multiply by -g and collect over T.",
+            "explanation": "This isolates the quantity whose sign is the static stability.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_positive_fields_11_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.11",
+              "11.13",
+              "11.4",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-g d ln sigma/dz = g/T [dT/dz + (gamma - 1) g/(gamma R)]",
+            "resultExpression": "-g d ln sigma/dz = (g/T)(dT/dz + g/Cp)",
+            "operation": "Use Cp = gamma R/(gamma - 1).",
+            "explanation": "Matches the expression for N^(2) in equation 11.11.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "cp_gamma_relation_11_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.11",
+              "11.13",
+              "11.4",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(g/T)(dT/dz + g/Cp) = N^(2)",
+            "resultExpression": "N^(2) = -g d ln sigma/dz = -(g/sigma) d sigma/dz",
+            "operation": "Identify the left side with N^(2) from 11.11 and use d ln sigma/dz = (1/sigma) d sigma/dz.",
+            "explanation": "Yields the compact potential-density formula 11.14 and explains its comparison with 11.3.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_positive_fields_11_14"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.11",
+              "11.13",
+              "11.4",
+              "11.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "dsigmadz is a scalar placeholder for dσ/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "buoyancy_frequency_sigma_11_14",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq14 (N2 g sigma dsigmadz : ℝ) : Prop :=\n  N2 = -(g / sigma) * dsigmadz",
+        "declarationCode": "theorem buoyancy_frequency_sigma_11_14 (N2 g sigma dsigmadz : ℝ) :\n    gfd11_eq14 N2 g sigma dsigmadz ↔ N2 = -(g / sigma) * dsigmadz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "sigma",
+          "dsigmadz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "buoyancy_frequency_sigma_11_14",
+            "description": "Brunt-Vaisala frequency in sigma form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.14"
+    },
+    {
+      "title": "Density step scale",
+      "summary": "Linearizing the upstream density profile over the vertical displacement gives Delta rho = |d bar rho/dz| Delta z, and substituting |d bar rho/dz| = rho_0 N^2/g obtained from Eq. 11.3 yields Eq. 11.15.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.15",
+        "11.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "local_linear_density_perturbation_11_15",
+          "statement": "For a vertical displacement Delta z, the induced density perturbation scales as Delta rho ~ |d bar rho/dz| Delta z, i.e. the local gradient is treated as constant over Delta z.",
+          "explanation": "This gives the first equality in the target by linearizing the upstream density profile over the obstacle-scale vertical displacement.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.15",
+          "equations": [
+            "11.3"
+          ]
+        },
+        {
+          "key": "upstream_vertical_profile_11_15",
+          "statement": "The unperturbed density is a function of z alone, bar rho(z), and the relevant gradient is d bar rho/dz.",
+          "explanation": "It justifies replacing rho(z) in Eq. 11.3 by the upstream profile bar rho(z) used in the target.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.15",
+          "equations": [
+            "11.3"
+          ]
+        },
+        {
+          "key": "positive_upward_displacement_11_15",
+          "statement": "Delta z is the positive height climbed by the fluid parcel.",
+          "explanation": "The target expresses the density perturbation magnitude using the positive vertical displacement.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.15",
+          "equations": [
+            "11.3"
+          ]
+        },
+        {
+          "key": "stable_stratification_positive_density_and_gravity_11_15",
+          "statement": "rho_0 > 0, g > 0, and N^2 >= 0 (stable stratification), so |d bar rho/dz| = rho_0 N^2/g.",
+          "explanation": "Equation 11.3 gives d rho/dz = -(rho_0/g)N^2; removing the absolute value requires the stratified state to have N^2 >= 0 and positive rho_0, g.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.15",
+          "equations": [
+            "11.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Linearizing the upstream density profile over the vertical displacement gives Delta rho = |d bar rho/dz| Delta z, and substituting |d bar rho/dz| = rho_0 N^2/g obtained from Eq. 11.3 yields Eq. 11.15.",
+        "steps": [
+          {
+            "previousExpression": "Delta rho = bar rho(z + Delta z) - bar rho(z)",
+            "resultExpression": "Delta rho = |d bar rho/dz| Delta z",
+            "operation": "first-order finite-displacement expansion of the upstream profile, taking magnitude",
+            "explanation": "The text estimates the density perturbation caused by a vertical displacement Delta z as proportional to the local stratification gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_linear_density_perturbation_11_15",
+              "upstream_vertical_profile_11_15",
+              "positive_upward_displacement_11_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "N^2 = -(g/rho_0) d bar rho/dz",
+            "resultExpression": "|d bar rho/dz| = rho_0 N^2/g",
+            "operation": "rearrange Eq. 11.3, take absolute value, and use stable stratification with N^2 >= 0",
+            "explanation": "Equation 11.3 supplies the relation between the density gradient and the buoyancy frequency; the absolute value replaces the minus sign.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "upstream_vertical_profile_11_15",
+              "stable_stratification_positive_density_and_gravity_11_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Delta rho = |d bar rho/dz| Delta z",
+            "resultExpression": "Delta rho = (rho_0 N^2/g) Delta z",
+            "operation": "substitute |d bar rho/dz| = rho_0 N^2/g",
+            "explanation": "This is the second line of Eq. 11.15.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stable_stratification_positive_density_and_gravity_11_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The first equality is an order-of-magnitude linearization, not an exact finite-amplitude identity unless bar rho is linear over Delta z or Delta z is small compared with the density-gradient variation scale.",
+          "The target assumes stable stratification (N^2 >= 0); if N^2 were negative, the absolute gradient would equal rho_0 (-N^2)/g rather than rho_0 N^2/g.",
+          "Uses Real abs on drhobar=dρ̄/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_step_scale_11_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq15 (drho drhobar dz rho0 N2 g : ℝ) : Prop :=\n  drho = |drhobar| * dz ∧ drho = (rho0 * N2 / g) * dz",
+        "declarationCode": "theorem density_step_scale_11_15 (drho drhobar dz rho0 N2 g : ℝ) :\n    gfd11_eq15 drho drhobar dz rho0 N2 g ↔\n      drho = |drhobar| * dz ∧ drho = (rho0 * N2 / g) * dz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "drho",
+          "drhobar",
+          "dz",
+          "rho0",
+          "N2",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_step_scale_11_15",
+            "description": "Density step scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.15"
+    },
+    {
+      "title": "Pressure step scale",
+      "summary": "Hydrostatic scaling of the density variation gives Delta P approximately g H Delta rho, and substituting Delta rho = rho_0 N^2 Delta z / g from 11.15 yields Delta P = rho_0 N^2 H Delta z.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.16",
+        "11.8",
+        "11.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "hydrostatic_scaling_of_pressure_disturbance_11_16",
+          "statement": "A density contrast Delta rho over a vertical depth scale H produces a pressure disturbance of magnitude Delta P approximately equal to g H Delta rho.",
+          "explanation": "This converts the hydrostatic derivative into the finite pressure scale appearing in the target.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.16",
+          "equations": [
+            "11.8",
+            "11.15"
+          ]
+        },
+        {
+          "key": "vertical_scale_H_11_16",
+          "statement": "The vertical depth over which the pressure disturbance is evaluated is H.",
+          "explanation": "Needed to turn dp/dz = -rho g into a pressure difference over the layer depth H.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.16",
+          "equations": [
+            "11.8",
+            "11.15"
+          ]
+        },
+        {
+          "key": "constant_g_over_H_11_16",
+          "statement": "g is treated as constant over the vertical scale H.",
+          "explanation": "Allows integrating or scaling the hydrostatic gradient to g H Delta rho.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.16",
+          "equations": [
+            "11.8",
+            "11.15"
+          ]
+        },
+        {
+          "key": "gravity_nonzero_11_16",
+          "statement": "g != 0.",
+          "explanation": "Needed when cancelling the factor g after substituting 11.15.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.16",
+          "equations": [
+            "11.8",
+            "11.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Hydrostatic scaling of the density variation gives Delta P approximately g H Delta rho, and substituting Delta rho = rho_0 N^2 Delta z / g from 11.15 yields Delta P = rho_0 N^2 H Delta z.",
+        "steps": [
+          {
+            "previousExpression": "dp/dz = -rho g (11.8)",
+            "resultExpression": "Delta P approximately g H Delta rho",
+            "operation": "Scale or integrate the hydrostatic balance over a vertical layer and identify Delta rho as the relevant density contrast.",
+            "explanation": "The text states that the pressure disturbance scales via the hydrostatic balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "hydrostatic_scaling_of_pressure_disturbance_11_16",
+              "vertical_scale_H_11_16",
+              "constant_g_over_H_11_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Delta rho = |d rho_bar/dz| Delta z = rho_0 N^2 Delta z / g (11.15)",
+            "resultExpression": "Delta P approximately g H (rho_0 N^2 Delta z / g)",
+            "operation": "Substitute the expression for Delta rho from 11.15 into Delta P approximately g H Delta rho.",
+            "explanation": "Equation 11.15 gives the density variation generated by the vertical displacement Delta z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Delta P approximately g H (rho_0 N^2 Delta z / g)",
+            "resultExpression": "Delta P = rho_0 N^2 H Delta z",
+            "operation": "Cancel g and rearrange factors, interpreting equality as the scaling equality used in the text.",
+            "explanation": "This matches the second line of 11.16.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gravity_nonzero_11_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.8",
+              "11.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook states a scaling relation rather than an exact finite-amplitude hydrostatic identity; the derivation preserves that scaling status.",
+          "The sign and absolute magnitude are suppressed in 11.16 because it represents the scale of the pressure disturbance."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_step_scale_11_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq16 (DeltaP g H drho rho0 N2 dz : ℝ) : Prop :=\n  DeltaP = g * H * drho ∧ DeltaP = rho0 * N2 * H * dz",
+        "declarationCode": "theorem pressure_step_scale_11_16 (DeltaP g H drho rho0 N2 dz : ℝ) :\n    gfd11_eq16 DeltaP g H drho rho0 N2 dz ↔\n      DeltaP = g * H * drho ∧ DeltaP = rho0 * N2 * H * dz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "DeltaP",
+          "g",
+          "H",
+          "drho",
+          "rho0",
+          "N2",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_step_scale_11_16",
+            "description": "Pressure step scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.16"
+    },
+    {
+      "title": "Velocity scale from pressure and stratification",
+      "summary": "The target follows by scaling horizontal advective acceleration against the horizontal pressure-gradient force to obtain U^2/L = Delta P/(rho_0 L), substituting equation (11.16), Delta P = rho_0 N^2 H Delta z, and cancelling the nonzero length scale L.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.17",
+        "11.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "horizontal_advective_pressure_balance_11_17",
+          "statement": "u partial u/partial x + v partial u/partial y ~ (1/rho_0) partial p/partial x, scaled as U^2/L ~ Delta P/(rho_0 L)",
+          "explanation": "This horizontal force balance and its inertial and pressure-gradient scalings give the first line of (11.17).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.17",
+          "equations": [
+            "11.16"
+          ]
+        },
+        {
+          "key": "L_nonzero_11_17",
+          "statement": "L > 0 is the nonzero horizontal length scale",
+          "explanation": "Multiplication by L is needed to cancel the common denominator L and obtain the second line of (11.17).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.17",
+          "equations": [
+            "11.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target follows by scaling horizontal advective acceleration against the horizontal pressure-gradient force to obtain U^2/L = Delta P/(rho_0 L), substituting equation (11.16), Delta P = rho_0 N^2 H Delta z, and cancelling the nonzero length scale L.",
+        "steps": [
+          {
+            "previousExpression": "u partial u/partial x + v partial u/partial y ~ (1/rho_0) partial p/partial x",
+            "resultExpression": "U^2/L = Delta P/(rho_0 L)",
+            "operation": "scale horizontal derivatives by 1/L, velocities by U, and horizontal pressure variation by Delta P/L",
+            "explanation": "This produces the first line of target equation (11.17).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_advective_pressure_balance_11_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U^2/L = Delta P/(rho_0 L); Delta P = rho_0 N^2 H Delta z",
+            "resultExpression": "U^2/L = N^2 H Delta z/L",
+            "operation": "substitute equation (11.16) for Delta P and cancel rho_0",
+            "explanation": "Equation (11.16) converts the pressure scale directly into the stratification scale N^2 H Delta z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_advective_pressure_balance_11_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U^2/L = N^2 H Delta z/L",
+            "resultExpression": "U^2 = N^2 H Delta z",
+            "operation": "multiply both sides by the nonzero length scale L",
+            "explanation": "This gives the second line of target equation (11.17).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "L_nonzero_11_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (11.16) is supplied in candidateEquations but its mathematical expression is not repeated literally inside the target surroundingText; the cited quote is the nearby textual cue for the pressure-gradient relation used in (11.17)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "velocity_scale_11_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq17 (U L DeltaP rho0 N2 H dz : ℝ) : Prop :=\n  U ^ 2 / L = DeltaP / (rho0 * L) ∧ U ^ 2 = N2 * H * dz",
+        "declarationCode": "theorem velocity_scale_11_17 (U L DeltaP rho0 N2 H dz : ℝ) :\n    gfd11_eq17 U L DeltaP rho0 N2 H dz ↔\n      U ^ 2 / L = DeltaP / (rho0 * L) ∧ U ^ 2 = N2 * H * dz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "L",
+          "DeltaP",
+          "rho0",
+          "N2",
+          "H",
+          "dz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "velocity_scale_11_17",
+            "description": "Velocity scale from pressure and stratification"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.17"
+    },
+    {
+      "title": "Vertical-to-horizontal aspect ratio scaling",
+      "summary": "Equation 11.17 gives U^2 = N^2 H Δz, hence Δz/H = U^2/(N^2 H^2); combining this with the implicit kinematic scale W = U Δz/L gives (W/H)/(U/L) = Δz/H, yielding equation 11.18.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.18",
+        "11.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertical_velocity_from_displacement_scaling_11_18",
+          "statement": "W = U Δz / L, i.e. the vertical velocity scale is the vertical displacement Δz divided by the horizontal advective time scale L/U.",
+          "explanation": "This kinematic scaling is needed to turn W/H divided by U/L into Δz/H; it is not written explicitly in the supplied surrounding text.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.18",
+          "equations": [
+            "11.17"
+          ]
+        },
+        {
+          "key": "scale_interpretation_W_over_H_and_U_over_L_11_18",
+          "statement": "W/H is the vertical-convergence scale and U/L is the horizontal-divergence scale.",
+          "explanation": "The surrounding text identifies the two quantities whose ratio appears in the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.18",
+          "equations": [
+            "11.17"
+          ]
+        },
+        {
+          "key": "nondegenerate_scales_11_18",
+          "statement": "H > 0 and N != 0, so N^2 H^2 is nonzero and may be used as a denominator.",
+          "explanation": "Allows solving equation 11.17 for Δz/H.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.18",
+          "equations": [
+            "11.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 11.17 gives U^2 = N^2 H Δz, hence Δz/H = U^2/(N^2 H^2); combining this with the implicit kinematic scale W = U Δz/L gives (W/H)/(U/L) = Δz/H, yielding equation 11.18.",
+        "steps": [
+          {
+            "previousExpression": "U^2 = N^2 H Δz",
+            "resultExpression": "Δz/H = U^2/(N^2 H^2)",
+            "operation": "divide both sides of equation 11.17 by N^2 H^2",
+            "explanation": "This supplies the middle and right-hand equalities of equation 11.18.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nondegenerate_scales_11_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W = U Δz / L",
+            "resultExpression": "(W/H)/(U/L) = (U Δz/(L H)) (L/U) = Δz/H",
+            "operation": "substitute the vertical-velocity scaling and cancel U and L",
+            "explanation": "This supplies the left-hand equality of equation 11.18.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_from_displacement_scaling_11_18",
+              "scale_interpretation_W_over_H_and_U_over_L_11_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(W/H)/(U/L) = Δz/H and Δz/H = U^2/(N^2 H^2)",
+            "resultExpression": "(W/H)/(U/L) = Δz/H = U^2/(N^2 H^2)",
+            "operation": "combine the two equalities transitively",
+            "explanation": "Produces the full target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The kinematic scaling W = U Δz/L is not written explicitly in the supplied context; it is treated as an implicit scale assumption."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "aspect_ratio_scaling_11_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq18 (W H U L dz N2 : ℝ) : Prop :=\n  (W / H) / (U / L) = dz / H ∧ dz / H = U ^ 2 / (N2 * H ^ 2)",
+        "declarationCode": "theorem aspect_ratio_scaling_11_18 (W H U L dz N2 : ℝ) :\n    gfd11_eq18 W H U L dz N2 ↔\n      (W / H) / (U / L) = dz / H ∧ dz / H = U ^ 2 / (N2 * H ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "H",
+          "U",
+          "L",
+          "dz",
+          "N2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "aspect_ratio_scaling_11_18",
+            "description": "Vertical-to-horizontal aspect ratio scaling"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.18"
+    },
+    {
+      "title": "Froude number definition",
+      "summary": "Equation 11.18 already exhibits the squared dimensionless ratio (U/(NH))^2; with positive scale quantities, taking the positive square root and naming that ratio gives Eq. 11.19.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.19",
+        "11.18"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_scales_11_19",
+          "statement": "U > 0, N > 0, and H > 0, so NH > 0 and the positive square root of (U/(NH))^2 is U/(NH).",
+          "explanation": "Equation 11.18 determines the relevant ratio squared. The unsigned Froude number in 11.19 uses the conventional positive interpretations of the velocity, stratification-frequency, and depth scales.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.19",
+          "equations": [
+            "11.18"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 11.18 already exhibits the squared dimensionless ratio (U/(NH))^2; with positive scale quantities, taking the positive square root and naming that ratio gives Eq. 11.19.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {W / H}{U / L} = \\frac {\\Delta z}{H} = \\frac {U ^ {2}}{N ^ {2} H ^ {2}}",
+            "resultExpression": "\\frac {U ^ {2}}{N ^ {2} H ^ {2}} = \\left(\\frac {U}{N H}\\right) ^ {2}",
+            "operation": "rewrite the right-hand side as a square",
+            "explanation": "The numerator and denominator are squares, exposing U/(NH) as the underlying ratio.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac {U}{N H}\\right) ^ {2} = \\frac {\\Delta z}{H}",
+            "resultExpression": "\\frac {U}{N H} = \\sqrt {\\frac {\\Delta z}{H}}",
+            "operation": "take the positive square root",
+            "explanation": "Positive U, N, and H select the positive root and make the result a dimensionless scale ratio.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_scales_11_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {U}{N H}",
+            "resultExpression": "F r = \\frac {U}{N H}",
+            "operation": "name the dimensionless ratio the Froude number",
+            "explanation": "Equation 11.19 introduces Fr as the ratio already obtained from the preceding scaling argument.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "froude_number_definition_11_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq19 (Fr U N H : ℝ) : Prop :=\n  Fr = U / (N * H)",
+        "declarationCode": "theorem froude_number_definition_11_19 (Fr U N H : ℝ) :\n    gfd11_eq19 Fr U N H ↔ Fr = U / (N * H) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Fr",
+          "U",
+          "N",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "froude_number_definition_11_19",
+            "description": "Froude number definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.19"
+    },
+    {
+      "title": "Rossby number definition",
+      "summary": "Equation 11.20 restates the already defined Rossby number from equation 4.24 as the ratio of the horizontal velocity scale U to the product ΩL of rotation rate and horizontal length scale.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.20",
+        "4.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "u_horizontal_velocity_scale_11_20",
+          "statement": "U is the horizontal velocity scale.",
+          "explanation": "The numerator of the dimensionless ratio is the horizontal velocity scale U.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.20",
+          "equations": [
+            "4.24"
+          ]
+        },
+        {
+          "key": "omega_is_rotation_rate_11_20",
+          "statement": "Ω is the angular rotation rate.",
+          "explanation": "For the rotating-fluid Rossby number, Ω supplies the frequency factor in the denominator.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.20",
+          "equations": [
+            "4.24"
+          ]
+        },
+        {
+          "key": "l_is_horizontal_length_scale_11_20",
+          "statement": "L is the horizontal length scale for rotating fluids.",
+          "explanation": "The denominator uses the horizontal length scale L multiplied by the rotation rate Ω.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.20",
+          "equations": [
+            "4.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 11.20 restates the already defined Rossby number from equation 4.24 as the ratio of the horizontal velocity scale U to the product ΩL of rotation rate and horizontal length scale.",
+        "steps": [
+          {
+            "previousExpression": "Ro = U/(Ω L)",
+            "resultExpression": "Ro = U/(Ω L)",
+            "operation": "retain the Rossby-number formula and identify Ω and L with the rotation rate and horizontal scale specified in the surrounding text",
+            "explanation": "The target is the same rotating-fluid Rossby number reused to exhibit its analogy with the Froude number; no additional dynamical operation is required.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "u_horizontal_velocity_scale_11_20",
+              "omega_is_rotation_rate_11_20",
+              "l_is_horizontal_length_scale_11_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 11.20 is introduced as an analogy and is definitional in the immediate passage; its identification as a restatement relies on the identical earlier definition in equation 4.24 rather than on a new dynamical derivation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rossby_number_definition_11_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq20 (Ro U Omega L : ℝ) : Prop :=\n  Ro = U / (Omega * L)",
+        "declarationCode": "theorem rossby_number_definition_11_20 (Ro U Omega L : ℝ) :\n    gfd11_eq20 Ro U Omega L ↔ Ro = U / (Omega * L) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ro",
+          "U",
+          "Omega",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rossby_number_definition_11_20",
+            "description": "Rossby number definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.20"
+    },
+    {
+      "title": "Aspect ratio as Rossby number",
+      "summary": "At Ro = 0 geostrophic flow has zero horizontal divergence; ageostrophic corrections of relative size Ro give horizontal divergence of order Ro U/L, continuity matches it to vertical divergence of order W/H, and dividing the resulting W/H ~ Ro U/L scaling by U/L gives (W/H)/(U/L) = Ro.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.21",
+        "11.20",
+        "7.8",
+        "7.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ageostrophic_correction_scales_as_Ro_11_21",
+          "statement": "Departures from geostrophy have relative magnitude Ro, giving horizontal divergence of order Ro U/L.",
+          "explanation": "This supplies the horizontal-divergence scale before continuity is used.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.21",
+          "equations": [
+            "11.20",
+            "7.8",
+            "7.5"
+          ]
+        },
+        {
+          "key": "vertical_divergence_scales_as_W_over_H_11_21",
+          "statement": "A vertical velocity scale W varying over depth H gives vertical divergence of order W/H.",
+          "explanation": "This provides the vertical side of the continuity balance.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.21",
+          "equations": [
+            "11.20",
+            "7.8",
+            "7.5"
+          ]
+        },
+        {
+          "key": "beta_effect_excluded_11_21",
+          "statement": "The beta effect is excluded for the present analogy.",
+          "explanation": "Excluding beta keeps the geostrophic horizontal divergence at zero before the Ro correction is added.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.21",
+          "equations": [
+            "11.20",
+            "7.8",
+            "7.5"
+          ]
+        },
+        {
+          "key": "order_of_magnitude_equality_11_21",
+          "statement": "Equation (11.21) is an order-of-magnitude scaling equality rather than an exact algebraic identity.",
+          "explanation": "The preceding estimates are stated as being on the order of the relevant scales, and the text then writes the equality.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.21",
+          "equations": [
+            "11.20",
+            "7.8",
+            "7.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "At Ro = 0 geostrophic flow has zero horizontal divergence; ageostrophic corrections of relative size Ro give horizontal divergence of order Ro U/L, continuity matches it to vertical divergence of order W/H, and dividing the resulting W/H ~ Ro U/L scaling by U/L gives (W/H)/(U/L) = Ro.",
+        "steps": [
+          {
+            "previousExpression": "du/dx + dv/dy = 0 at zero Rossby number",
+            "resultExpression": "du/dx + dv/dy ~ Ro U/L",
+            "operation": "Add the ageostrophic correction whose relative magnitude is Ro and use horizontal gradient scale 1/L.",
+            "explanation": "Nonlinear corrections of relative importance Ro make the divergence nonzero at order Ro U/L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ageostrophic_correction_scales_as_Ro_11_21",
+              "beta_effect_excluded_11_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.20",
+              "7.8",
+              "7.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "du/dx + dv/dy + dw/dz = 0",
+            "resultExpression": "|dw/dz| = |du/dx + dv/dy| ~ Ro U/L",
+            "operation": "Use incompressible continuity to equate the magnitudes of horizontal and vertical divergence.",
+            "explanation": "The two divergence terms balance in the continuity equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.20",
+              "7.8",
+              "7.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|dw/dz| ~ W/H and |dw/dz| ~ Ro U/L",
+            "resultExpression": "W/H ~ Ro U/L",
+            "operation": "Equate the two estimates for the vertical divergence.",
+            "explanation": "Both the velocity-scale estimate and continuity must give the same order for dw/dz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_divergence_scales_as_W_over_H_11_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.20",
+              "7.8",
+              "7.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W/H ~ Ro U/L",
+            "resultExpression": "(W/H)/(U/L) = Ro",
+            "operation": "Divide both sides by U/L and write the scaling relation as the textbook equality.",
+            "explanation": "This is the target scaling equation, with equality understood at order-of-magnitude level.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "order_of_magnitude_equality_11_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.20",
+              "7.8",
+              "7.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "aspect_ratio_rossby_11_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq21 (W H U L Ro : ℝ) : Prop :=\n  (W / H) / (U / L) = Ro",
+        "declarationCode": "theorem aspect_ratio_rossby_11_21 (W H U L Ro : ℝ) :\n    gfd11_eq21 W H U L Ro ↔ (W / H) / (U / L) = Ro :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "H",
+          "U",
+          "L",
+          "Ro"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "aspect_ratio_rossby_11_21",
+            "description": "Aspect ratio as Rossby number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.21"
+    },
+    {
+      "title": "Geostrophic scale balance",
+      "summary": "Using the geostrophic relation (7.7) together with the retained pressure-gradient scale ΔP/(rho_0 L) from (11.17), and replacing f and the horizontal velocity by their characteristic scales Ω and U, yields the displayed scaling equation ΩU = ΔP/(rho_0 L).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "7.7",
+        "11.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "geostrophic_balance_holds_eq027",
+          "statement": "Horizontal momentum is balanced at leading order between the Coriolis force and the horizontal pressure gradient.",
+          "explanation": "This is the balance used to replace the inertial scale by the Coriolis scale.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.7",
+            "11.17"
+          ]
+        },
+        {
+          "key": "coriolis_parameter_scales_as_omega_eq027",
+          "statement": "The Coriolis parameter is represented at leading scaling order by Ω, so f ∼ Ω.",
+          "explanation": "Equation (7.7) contains f, whereas the target uses the rotation-rate scale Ω; the order-one geometric factor is absorbed into the scaling.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.7",
+            "11.17"
+          ]
+        },
+        {
+          "key": "horizontal_pressure_gradient_scales_as_delta_p_over_l_eq027",
+          "statement": "A horizontal pressure derivative scales as ΔP/L.",
+          "explanation": "This converts the derivative in the geostrophic relation into the characteristic horizontal pressure variation ΔP over length L.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.7",
+            "11.17"
+          ]
+        },
+        {
+          "key": "horizontal_velocity_component_scales_as_u_eq027",
+          "statement": "The relevant horizontal geostrophic velocity component has characteristic magnitude U.",
+          "explanation": "The displayed equation is introduced as the horizontal velocity scale, so the velocity component is replaced by U.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.7",
+            "11.17"
+          ]
+        },
+        {
+          "key": "displayed_equality_is_a_scale_relation_eq027",
+          "statement": "The displayed equality denotes a characteristic scale balance rather than an exact pointwise identity.",
+          "explanation": "The textbook omits proportionality or order-of-magnitude notation when writing scale equations.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.7",
+            "11.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the geostrophic relation (7.7) together with the retained pressure-gradient scale ΔP/(rho_0 L) from (11.17), and replacing f and the horizontal velocity by their characteristic scales Ω and U, yields the displayed scaling equation ΩU = ΔP/(rho_0 L).",
+        "steps": [
+          {
+            "previousExpression": "v = (1/(rho_0 f)) ∂p/∂x  [equation 7.7]",
+            "resultExpression": "f v = (1/rho_0) ∂p/∂x",
+            "operation": "Multiply the geostrophic component relation by f.",
+            "explanation": "Exhibits the balance between the Coriolis term and the horizontal pressure-gradient term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "geostrophic_balance_holds_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U^2/L = ΔP/(rho_0 L)  [equation 11.17]",
+            "resultExpression": "horizontal pressure-gradient scale = ΔP/(rho_0 L)",
+            "operation": "Retain the pressure-gradient normalization from the preceding scaling analysis.",
+            "explanation": "The target keeps the same horizontal pressure-gradient scale but changes the dynamical balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_pressure_gradient_scales_as_delta_p_over_l_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f v = (1/rho_0) ∂p/∂x",
+            "resultExpression": "Ω U ∼ ΔP/(rho_0 L)",
+            "operation": "Replace f by Ω, v by U, and ∂p/∂x by ΔP/L at scaling level.",
+            "explanation": "Converts the pointwise geostrophic balance into its characteristic scale balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_parameter_scales_as_omega_eq027",
+              "horizontal_velocity_component_scales_as_u_eq027",
+              "horizontal_pressure_gradient_scales_as_delta_p_over_l_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ω U ∼ ΔP/(rho_0 L)",
+            "resultExpression": "Ω U = ΔP/(rho_0 L)",
+            "operation": "Write the scale balance using the textbook's equality notation.",
+            "explanation": "Matches the displayed horizontal velocity-scale equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "displayed_equality_is_a_scale_relation_eq027"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The replacement f ∼ Ω suppresses the order-one geometric factor in f = 2Ω sin(φ); this is acceptable for a scale relation but not an exact identity.",
+          "The displayed equality is a characteristic scaling relation, not an exact solution of the momentum equations."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_scale_balance_027",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq027 (Omega U DeltaP rho0 L : ℝ) : Prop :=\n  Omega * U = DeltaP / (rho0 * L)",
+        "declarationCode": "theorem geostrophic_scale_balance_027 (Omega U DeltaP rho0 L : ℝ) :\n    gfd11_eq027 Omega U DeltaP rho0 L ↔\n      Omega * U = DeltaP / (rho0 * L) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Omega",
+          "U",
+          "DeltaP",
+          "rho0",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_scale_balance_027",
+            "description": "Geostrophic scale balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq027"
+    },
+    {
+      "title": "Velocity scale including rotation",
+      "summary": "Scaling the geostrophic balance (7.7) with f of order Omega gives Omega U = Delta P/(rho0 L); substituting Delta P = rho0 N^2 H Delta z from (11.16), canceling rho0, and solving for U gives U = N^2 H Delta z/(Omega L).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.22",
+        "7.7",
+        "11.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "coriolis_parameter_scaled_by_omega_11_22",
+          "statement": "The Coriolis parameter f is taken to be of order Omega, with the order-one factor absorbed in the scale.",
+          "explanation": "Equation 7.7 uses f, whereas the displayed velocity-scale equation uses Omega; replacing |f| by a scale of order Omega yields Omega U = Delta P/(rho0 L).",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.22",
+          "equations": [
+            "7.7",
+            "11.16"
+          ]
+        },
+        {
+          "key": "horizontal_pressure_gradient_scale_11_22",
+          "statement": "Horizontal pressure-gradient components have magnitude of order Delta P / L.",
+          "explanation": "This converts the derivative in the geostrophic balance (7.7) into the Delta P/(rho0 f L) velocity scale displayed as Omega U = Delta P/(rho0 L).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.22",
+          "equations": [
+            "7.7",
+            "11.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Scaling the geostrophic balance (7.7) with f of order Omega gives Omega U = Delta P/(rho0 L); substituting Delta P = rho0 N^2 H Delta z from (11.16), canceling rho0, and solving for U gives U = N^2 H Delta z/(Omega L).",
+        "steps": [
+          {
+            "previousExpression": "u = -1/(ρ0 f) ∂p/∂y, v = 1/(ρ0 f) ∂p/∂x",
+            "resultExpression": "|f| U ≈ ΔP/(ρ0 L)",
+            "operation": "Scale the horizontal pressure gradients by ΔP/L and the horizontal velocity by U.",
+            "explanation": "This is the magnitude scaling of the geostrophic balance in equation 7.7.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "horizontal_pressure_gradient_scale_11_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "|f| U ≈ ΔP/(ρ0 L)",
+            "resultExpression": "Ω U ≈ ΔP/(ρ0 L)",
+            "operation": "Replace |f| by the rotation-rate scale Ω.",
+            "explanation": "The source displays the horizontal velocity scale in this form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_parameter_scaled_by_omega_11_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ΔP = ρ0 N^2 H Δz",
+            "resultExpression": "Ω U ≈ (ρ0 N^2 H Δz)/(ρ0 L) = N^2 H Δz/L",
+            "operation": "Substitute equation 11.16 for ΔP and cancel the common factor ρ0.",
+            "explanation": "Equation 11.16 gives the pressure-difference scale induced by the stratification over depth H and vertical displacement Δz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ω U ≈ N^2 H Δz/L",
+            "resultExpression": "U = N^2 H Δz/(Ω L)",
+            "operation": "Solve for U and write the resulting scale relation as an equality for the scale.",
+            "explanation": "This is the displayed target velocity scale (11.22).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "coriolis_parameter_scaled_by_omega_11_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.7",
+              "11.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text passes from equation 7.7, which contains f, to a scale balance containing Ω without explicitly stating f ~ Ω; order-one factors are absorbed into the scale.",
+          "Equation (11.16) is referred to only through the statement that the preceding analysis is unchanged, rather than being reproduced in the immediate surrounding text."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "velocity_from_rotation_11_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq22 (U N2 H dz Omega L : ℝ) : Prop :=\n  U = N2 * H * dz / (Omega * L)",
+        "declarationCode": "theorem velocity_from_rotation_11_22 (U N2 H dz Omega L : ℝ) :\n    gfd11_eq22 U N2 H dz Omega L ↔ U = N2 * H * dz / (Omega * L) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "N2",
+          "H",
+          "dz",
+          "Omega",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "velocity_from_rotation_11_22",
+            "description": "Velocity scale including rotation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.22"
+    },
+    {
+      "title": "Aspect ratio with rotation",
+      "summary": "The target follows by retaining the geometric equality from 11.18 and substituting the rearranged rotation-influenced relation from 11.22, taking the standard scales N, H, Ω, and L to be nonzero.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.18",
+        "11.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_N_and_H_eq029",
+          "statement": "N is nonzero and H is nonzero, so the denominator N^2 H^2 is well-defined and nonzero.",
+          "explanation": "Rearranging 11.22 to obtain Δz/H = ΩLU/(N^2 H^2) requires division by N^2 and H^2.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.18",
+            "11.22"
+          ]
+        },
+        {
+          "key": "nonzero_Omega_and_L_eq029",
+          "statement": "Ω and L are nonzero, so the ratio ΩL in equation 11.22 is well-defined.",
+          "explanation": "Equation 11.22 contains ΩL in its denominator, so its use as a finite scale relation presupposes ΩL != 0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "11.18",
+            "11.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target follows by retaining the geometric equality from 11.18 and substituting the rearranged rotation-influenced relation from 11.22, taking the standard scales N, H, Ω, and L to be nonzero.",
+        "steps": [
+          {
+            "previousExpression": "(W/H)/(U/L) = Δz/H",
+            "resultExpression": "Δz/H",
+            "operation": "Extract the equality between the convergence ratio and Δz/H from 11.18.",
+            "explanation": "This retains the geometric relation needed for the target's first equality.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U = N^2 H Δz/(ΩL)",
+            "resultExpression": "U ΩL = N^2 H Δz",
+            "operation": "Multiply equation 11.22 by ΩL.",
+            "explanation": "Eliminates the denominator in 11.22.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_Omega_and_L_eq029"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U ΩL = N^2 H Δz",
+            "resultExpression": "Δz = U ΩL/(N^2 H)",
+            "operation": "Divide by N^2 H.",
+            "explanation": "Solves equation 11.22 for Δz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_N_and_H_eq029"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Δz = U ΩL/(N^2 H)",
+            "resultExpression": "Δz/H = ΩLU/(N^2 H^2)",
+            "operation": "Divide by H and commute products in the numerator.",
+            "explanation": "Produces the rightmost expression in the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_N_and_H_eq029"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(W/H)/(U/L) = Δz/H and Δz/H = ΩLU/(N^2 H^2)",
+            "resultExpression": "(W/H)/(U/L) = Δz/H = ΩLU/(N^2 H^2)",
+            "operation": "Combine the two equalities by transitivity.",
+            "explanation": "Gives the complete target fragment.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "aspect_ratio_rotation_029",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq029 (W H U L dz Omega N2 : ℝ) : Prop :=\n  (W / H) / (U / L) = dz / H ∧ dz / H = Omega * L * U / (N2 * H ^ 2)",
+        "declarationCode": "theorem aspect_ratio_rotation_029 (W H U L dz Omega N2 : ℝ) :\n    gfd11_eq029 W H U L dz Omega N2 ↔\n      (W / H) / (U / L) = dz / H ∧ dz / H = Omega * L * U / (N2 * H ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "H",
+          "U",
+          "L",
+          "dz",
+          "Omega",
+          "N2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "aspect_ratio_rotation_029",
+            "description": "Aspect ratio with rotation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch11-eq029"
+    },
+    {
+      "title": "Aspect ratio as Fr^2/Ro",
+      "summary": "Using 11.22 to write Delta z/H as Omega L U/(N^2 H^2), then factoring through the definitions of Fr in 11.19 and Ro in 11.20, gives Fr^2/Ro as stated in 11.23.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "11.23",
+        "11.18",
+        "11.22",
+        "11.19",
+        "11.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Using 11.22 to write Delta z/H as Omega L U/(N^2 H^2), then factoring through the definitions of Fr in 11.19 and Ro in 11.20, gives Fr^2/Ro as stated in 11.23.",
+        "steps": [
+          {
+            "previousExpression": "\\frac {\\Delta z}{H}",
+            "resultExpression": "\\frac {\\Omega L U}{N ^ {2} H ^ {2}}",
+            "operation": "Solve 11.22 for Delta z and divide by H.",
+            "explanation": "Equation 11.22 gives U = N^2 H Delta z/(Omega L), hence Delta z/H = Omega L U/(N^2 H^2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22",
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac {\\Omega L U}{N ^ {2} H ^ {2}}",
+            "resultExpression": "\\left(\\frac {U}{N H}\\right)^2 \\frac {1}{U/(\\Omega L)}",
+            "operation": "Factor U^2 in the numerator and divide by U/(Omega L).",
+            "explanation": "Omega L U/(N^2 H^2) = [U^2/(N^2 H^2)] [Omega L/U], and Omega L/U = 1/[U/(Omega L)].",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22",
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac {U}{N H}\\right)^2 \\frac {1}{U/(\\Omega L)}",
+            "resultExpression": "\\frac {F r ^ {2}}{R o}",
+            "operation": "Substitute the definitions in 11.19 and 11.20.",
+            "explanation": "Equation 11.19 gives U/(N H) = Fr, and equation 11.20 gives U/(Omega L) = Ro.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.22",
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "aspect_ratio_fr_ro_11_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq23 (W H U L Fr Ro : ℝ) : Prop :=\n  (W / H) / (U / L) = Fr ^ 2 / Ro",
+        "declarationCode": "theorem aspect_ratio_fr_ro_11_23 (W H U L Fr Ro : ℝ) :\n    gfd11_eq23 W H U L Fr Ro ↔ (W / H) / (U / L) = Fr ^ 2 / Ro :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "H",
+          "U",
+          "L",
+          "Fr",
+          "Ro"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "aspect_ratio_fr_ro_11_23",
+            "description": "Aspect ratio as Fr^2/Ro"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.23"
+    },
+    {
+      "title": "Froude-Rossby bound",
+      "summary": "Using 11.18, 11.19, 11.20 and 11.22 gives (W/H)/(U/L)=Fr²/Ro; combining this with the continuity restriction W/H ≲ U/L gives Fr²/Ro ≲ 1 and therefore Fr² ≲ Ro.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "11.24",
+        "11.18",
+        "11.19",
+        "11.20",
+        "11.22",
+        "11.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertical_divergence_bounded_11_24",
+          "statement": "Vertical divergence cannot exceed the horizontal convergence scale: W/H ≲ U/L.",
+          "explanation": "This implies (W/H)/(U/L) ≲ 1 and hence supplies the inequality direction used to obtain Fr² ≲ Ro.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.24",
+          "equations": [
+            "11.18",
+            "11.19",
+            "11.20",
+            "11.22",
+            "11.23"
+          ]
+        },
+        {
+          "key": "positive_scale_factors_11_24",
+          "statement": "The velocity and geometric scales satisfy U>0, N>0, H>0, Ω>0, L>0, so Ro>0 and multiplication or division by these factors preserves inequality direction.",
+          "explanation": "Needed to divide by Ro and by U/L and to rearrange U = N²HΔz/(ΩL).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.24",
+          "equations": [
+            "11.18",
+            "11.19",
+            "11.20",
+            "11.22",
+            "11.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using 11.18, 11.19, 11.20 and 11.22 gives (W/H)/(U/L)=Fr²/Ro; combining this with the continuity restriction W/H ≲ U/L gives Fr²/Ro ≲ 1 and therefore Fr² ≲ Ro.",
+        "steps": [
+          {
+            "previousExpression": "(W/H)/(U/L) = Δz/H = U²/(N²H²)",
+            "resultExpression": "(W/H)/(U/L) = U²/(N²H²)",
+            "operation": "select the velocity-form of the equality in 11.18",
+            "explanation": "Equation 11.18 already equates the vertical-to-horizontal velocity ratio to U²/(N²H²).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U²/(N²H²)",
+            "resultExpression": "Fr²",
+            "operation": "substitute Fr = U/(N H) from 11.19 and square it",
+            "explanation": "This replaces the velocity ratio by the square of the Froude number.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U = N²HΔz/(ΩL)",
+            "resultExpression": "Δz/H = UΩL/(N²H²)",
+            "operation": "solve 11.22 for Δz and divide by H",
+            "explanation": "This expresses the vertical parcel displacement relative to H.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_scale_factors_11_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Δz/H = UΩL/(N²H²) = [U²/(N²H²)](ΩL/U)",
+            "resultExpression": "Δz/H = Fr²/Ro",
+            "operation": "substitute Fr² = U²/(N²H²) and 1/Ro = ΩL/U from 11.20",
+            "explanation": "For small Ro this increases the vertical-velocity scale relative to its nonrotating value, as stated in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_scale_factors_11_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(W/H)/(U/L) = Δz/H",
+            "resultExpression": "(W/H)/(U/L) = Fr²/Ro",
+            "operation": "combine the first equality of 11.18 with the result Δz/H = Fr²/Ro, also recorded in 11.23",
+            "explanation": "This identifies the quantity that continuity restricts.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_scale_factors_11_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W/H ≲ U/L and (W/H)/(U/L) = Fr²/Ro",
+            "resultExpression": "Fr²/Ro ≲ 1",
+            "operation": "divide the continuity inequality by the positive horizontal rate U/L",
+            "explanation": "Vertical divergence is bounded by horizontal convergence, so the velocity-scale ratio cannot exceed order one.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_divergence_bounded_11_24",
+              "positive_scale_factors_11_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Fr²/Ro ≲ 1",
+            "resultExpression": "Fr² ≲ Ro",
+            "operation": "multiply both sides by the positive Rossby number Ro",
+            "explanation": "This yields target equation 11.24.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_scale_factors_11_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.18",
+              "11.19",
+              "11.20",
+              "11.22",
+              "11.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 11.23 is supplied only as '= Fr²/Ro'; its printed left-hand side is inferred from 11.18 and 11.22.",
+          "Equation 11.21 in the candidate list states a different velocity-ratio scaling and is not used; the intervening prose is not supplied, so its role is unresolved.",
+          "The ≲ relation is encoded as ≤."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "froude_squared_bound_11_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq24 (Fr Ro : ℝ) : Prop := Fr ^ 2 ≤ Ro",
+        "declarationCode": "theorem froude_squared_bound_11_24 (Fr Ro : ℝ) :\n    gfd11_eq24 Fr Ro ↔ Fr ^ 2 ≤ Ro :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Fr",
+          "Ro"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "froude_squared_bound_11_24",
+            "description": "Froude-Rossby bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.24"
+    },
+    {
+      "title": "Froude-Rossby inequality",
+      "summary": "Substituting Fr = U/(N H) and Ro = U/(Ω L) into Fr^2 ≲ Ro and dividing by the positive Fr gives U/(N H) ≲ N H/(Ω L).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "11.25",
+        "11.24",
+        "11.19",
+        "11.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "positive_u_and_length_scales_11_25",
+          "statement": "U > 0, N > 0, H > 0, \\Omega > 0, L > 0",
+          "explanation": "These positivity conditions make Fr = U/(N H) positive and permit division and cancellation without changing the sense of the inequality; the zero-velocity case would be separate.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.25",
+          "equations": [
+            "11.24",
+            "11.19",
+            "11.20"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting Fr = U/(N H) and Ro = U/(Ω L) into Fr^2 ≲ Ro and dividing by the positive Fr gives U/(N H) ≲ N H/(Ω L).",
+        "steps": [
+          {
+            "previousExpression": "Fr^{2} \\lesssim Ro",
+            "resultExpression": "\\left(\\frac{U}{N H}\\right)^{2} \\lesssim \\frac{U}{\\Omega L}",
+            "operation": "substitute equations (11.19) and (11.20) for Fr and Ro",
+            "explanation": "Equation (11.24) is expressed directly in terms of U, N, H, Ω, and L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.24",
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{U}{N H}\\right)^{2} \\lesssim \\frac{U}{\\Omega L}",
+            "resultExpression": "\\frac{U}{N H} \\lesssim \\frac{U/(\\Omega L)}{U/(N H)}",
+            "operation": "divide both sides by the positive factor U/(N H)",
+            "explanation": "Division by a positive quantity preserves the ordering.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_u_and_length_scales_11_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.24",
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{U}{N H} \\lesssim \\frac{U/(\\Omega L)}{U/(N H)}",
+            "resultExpression": "\\frac{U}{N H} \\lesssim \\frac{N H}{\\Omega L}",
+            "operation": "cancel the common nonzero factor U",
+            "explanation": "The quotient [U/(Ω L)]/[U/(N H)] simplifies to N H/(Ω L).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_u_and_length_scales_11_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.24",
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ≲ relation is encoded as ≤."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "froude_rossby_relation_11_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq25 (U N H Omega L : ℝ) : Prop :=\n  U / (N * H) ≤ N * H / (Omega * L)",
+        "declarationCode": "theorem froude_rossby_relation_11_25 (U N H Omega L : ℝ) :\n    gfd11_eq25 U N H Omega L ↔ U / (N * H) ≤ N * H / (Omega * L) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "N",
+          "H",
+          "Omega",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "froude_rossby_relation_11_25",
+            "description": "Froude-Rossby inequality"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.25"
+    },
+    {
+      "title": "Burger number definition",
+      "summary": "Substituting the definitions Fr = U/(N H) and Ro = U/(Omega L), forming their ratio, squaring it, and using the textbook's definition of Bu as the square of N H/(Omega L) yields equation (11.26).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.26",
+        "11.19",
+        "11.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_scales_and_nonzero_froude_number_11_26",
+          "statement": "The characteristic scales Omega, L, N, H and U are nonzero so that Fr = U/(N H) and its reciprocal are defined.",
+          "explanation": "Allows completion of the ratio and cancellation of U.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.26",
+          "equations": [
+            "11.19",
+            "11.20"
+          ]
+        },
+        {
+          "key": "burger_number_defined_as_square_11_26",
+          "statement": "The Burger number Bu is defined as the square of the dimensionless quantity N H/(Omega L).",
+          "explanation": "The textbook explicitly chooses the square rather than the unsquared ratio as the definition.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.26",
+          "equations": [
+            "11.19",
+            "11.20"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the definitions Fr = U/(N H) and Ro = U/(Omega L), forming their ratio, squaring it, and using the textbook's definition of Bu as the square of N H/(Omega L) yields equation (11.26).",
+        "steps": [
+          {
+            "previousExpression": "Ro = U/(Omega L), Fr = U/(N H)",
+            "resultExpression": "Ro/Fr = [U/(Omega L)] / [U/(N H)]",
+            "operation": "Substitute equations (11.20) and (11.19) into Ro/Fr",
+            "explanation": "Both dimensionless numbers are expressed using the same velocity scale U.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_scales_and_nonzero_froude_number_11_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ro/Fr = [U/(Omega L)] / [U/(N H)]",
+            "resultExpression": "Ro/Fr = N H/(Omega L)",
+            "operation": "Cancel U and rearrange the fractions",
+            "explanation": "U occurs in numerator and denominator; division by U/(N H) multiplies by N H/U.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_scales_and_nonzero_froude_number_11_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Ro/Fr = N H/(Omega L)",
+            "resultExpression": "(Ro/Fr)^2 = [N H/(Omega L)]^2",
+            "operation": "Square both sides",
+            "explanation": "The square of the ratio equals the ratio of the squared quantities.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[N H/(Omega L)]^2 = (Ro/Fr)^2",
+            "resultExpression": "Bu = [N H/(Omega L)]^2 = (Ro/Fr)^2",
+            "operation": "Apply the textbook's definition Bu = [N H/(Omega L)]^2",
+            "explanation": "The explicit definitional choice produces the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "burger_number_defined_as_square_11_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.19",
+              "11.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "burger_number_definition_11_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq26 (Bu N H Omega L Ro Fr : ℝ) : Prop :=\n  Bu = (N * H / (Omega * L)) ^ 2 ∧ Bu = (Ro / Fr) ^ 2",
+        "declarationCode": "theorem burger_number_definition_11_26 (Bu N H Omega L Ro Fr : ℝ) :\n    gfd11_eq26 Bu N H Omega L Ro Fr ↔\n      Bu = (N * H / (Omega * L)) ^ 2 ∧ Bu = (Ro / Fr) ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Bu",
+          "N",
+          "H",
+          "Omega",
+          "L",
+          "Ro",
+          "Fr"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "burger_number_definition_11_26",
+            "description": "Burger number definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.26"
+    },
+    {
+      "title": "Rossby deformation radius",
+      "summary": "Setting Bu = 1 in equation 11.26 gives (NH/(ΩL))^2 = 1; positivity of the characteristic scales yields NH/(ΩL) = 1, hence L = NH/Ω.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "11.27",
+        "11.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "burger_number_unity_11_27",
+          "statement": "Bu = 1 at the special length scale.",
+          "explanation": "The text states that equality of Froude and Rossby numbers makes the Burger number unity, and the subsequent special value of L follows from that condition.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.27",
+          "equations": [
+            "11.26"
+          ]
+        },
+        {
+          "key": "positive_characteristic_scales_11_27",
+          "statement": "N > 0, H > 0, Ω > 0, and L > 0, so NH/(ΩL) > 0.",
+          "explanation": "Positive characteristic scales allow taking the positive square root of a squared Burger number and dividing by Ω.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "11.27",
+          "equations": [
+            "11.26"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Setting Bu = 1 in equation 11.26 gives (NH/(ΩL))^2 = 1; positivity of the characteristic scales yields NH/(ΩL) = 1, hence L = NH/Ω.",
+        "steps": [
+          {
+            "previousExpression": "Bu = (NH/(ΩL))^2 and Bu = 1",
+            "resultExpression": "(NH/(ΩL))^2 = 1",
+            "operation": "substitute Bu = 1 into equation 11.26",
+            "explanation": "The text explicitly states that the Burger number is unity at the selected length scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "burger_number_unity_11_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(NH/(ΩL))^2 = 1",
+            "resultExpression": "NH/(ΩL) = 1",
+            "operation": "take the positive square root",
+            "explanation": "The ratio is positive for positive stratification, height, rotation, and length scales.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_characteristic_scales_11_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "NH/(ΩL) = 1",
+            "resultExpression": "L = NH/Ω",
+            "operation": "multiply by ΩL and divide by Ω",
+            "explanation": "Ordinary algebra with Ω positive produces the stated horizontal length scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_characteristic_scales_11_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "rossby_radius_11_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd11_eq27 (L N H Omega : ℝ) : Prop :=\n  L = N * H / Omega",
+        "declarationCode": "theorem rossby_radius_11_27 (L N H Omega : ℝ) :\n    gfd11_eq27 L N H Omega ↔ L = N * H / Omega :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "L",
+          "N",
+          "H",
+          "Omega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rossby_radius_11_27",
+            "description": "Rossby deformation radius"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "11.27"
     }
   ]
 }

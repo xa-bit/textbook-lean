@@ -1538,3 +1538,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq001, 11.1–11.13 and eq003/eq012/eq013/eq016 (combined 899→917; progressive 811→829). Results: 17 kernel_verified + 11.4 semantic_reviewed.
 - Formalization: buoyancy force expression eq001 and vertical parcel force balance 11.1; linearized density difference eq003 and buoyancy oscillation equation 11.2; Brunt-Väisälä frequency 11.3; ideal gas law 11.4; Poisson relations 11.5–11.7, eq016, potential temperature 11.12 and potential density 11.13 (Real.rpow); hydrostatic balance 11.8; dry adiabatic lapse rate 11.9; parcel force expansions eq012/eq013; Brunt-Väisälä forms 11.10/11.11. Approximate ≃ steps are encoded as equalities.
 - Chapter 11: 0→18/34 verified (17 kernel_verified + 1 semantic_reviewed; 16 extracted). Global: 917 verified (745 kernel_verified + 172 semantic_reviewed), extracted 675. Reinsert: ch11 inserted 16 / skipped 18; derivations 1237. typecheck, lake build (20285 jobs), npm test 38/38 pass.
+
+
+## 129. Chapter 11 Lean complete: stratification, Froude/Rossby/Burger scaling and Rossby radius (16 equations)
+
+- Added the final 16 chapter-11 fixtures: 11.14–11.27 and eq027/eq029 (combined 917→933; progressive 829→845). All 16 kernel_verified.
+- Formalization: sigma-form Brunt-Väisälä 11.14; density/pressure step scales 11.15/11.16; velocity stack 11.17; aspect-ratio scalings 11.18/11.21/11.23 and eq029; Froude number 11.19, Rossby number 11.20; geostrophic scale eq027; rotation velocity 11.22; bounds 11.24/11.25 (≲ as ≤); Burger number 11.26; Rossby deformation radius 11.27. Uses Real abs and pi-free power formulas as appropriate.
+- Chapter 11: 18→34/34 verified (33 kernel_verified + 1 semantic_reviewed; 0 extracted). Global: 933 verified (761 kernel_verified + 172 semantic_reviewed), extracted 659. Reinsert: ch11 skipped 34; derivations 1237. typecheck, lake build (20317 jobs), npm test 38/38 pass.
+- Next in the all-formula Lean sequence: chapter 12.
