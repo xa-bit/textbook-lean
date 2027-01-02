@@ -1486,3 +1486,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 9.50a–9.61a (combined 765→783; progressive 677→695). Results: 16 kernel_verified + 9.50c/9.53b semantic_reviewed.
 - Formalization: staggered-grid continuity/momentum 9.50a–c; second-order wave equation 9.51 and d'Alembert solution 9.52; leapfrog updates 9.53a/b; forward-Euler updates 9.54a/b; leapfrog/euler discrete wave equations 9.55/9.56; vector ODE 9.57 and zero-mode condition 9.58 (Matrix.mulVec, Fin n); centered 2-D semi-discrete system 9.59a–c; C-grid divergence approximation 9.60 and centered gradient accuracy 9.61a (with explicit O(Δx²) remainder odx2). Grid-index values are scalar placeholders; declarative.
 - Chapter 9: 68→86/126 verified (78 kernel_verified + 8 semantic_reviewed; 40 extracted). Global: 783 verified (624 kernel_verified + 159 semantic_reviewed), extracted 809. Reinsert: ch9 inserted 40 / skipped 86; derivations 1237. typecheck, lake build (20017 jobs), npm test 38/38 pass.
+
+
+## 122. Chapter 9 Lean batch 6: C-grid interpolation, discrete dispersion and depth-integrated momentum (20 equations)
+
+- Added fixtures for 9.61b–9.78 (combined 783→803; progressive 695→715). Results: 19 kernel_verified + 9.66 semantic_reviewed.
+- Formalization: y-gradient accuracy 9.61b, corner interpolation 9.62/9.63; discrete complex Poincare ansatz 9.64, complex system 9.65a–c, dispersion 9.66; discrete dispersion difference 9.67; short/long-wave asymptotics 9.68–9.71 (≲/≳ as ≤/≥, ∼ as same-order); depth averages 9.72 and depth-integrated momentum 9.74 using real interval integrals; vertical diffusion 9.73; non-commuting average 9.75 (≠); linear/quadratic bottom friction 9.76/9.77; pressure-gradient scale 9.78.
+- Chapter 9: 86→106/126 verified (97 kernel_verified + 9 semantic_reviewed; 20 extracted). Global: 803 verified (643 kernel_verified + 160 semantic_reviewed), extracted 789. Reinsert: ch9 inserted 20 / skipped 106; derivations 1237. typecheck, lake build (20057 jobs), npm test 38/38 pass.

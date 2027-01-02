@@ -101551,6 +101551,3053 @@
         "fidelityGaps": []
       },
       "equationNumber": "9.61a"
+    },
+    {
+      "title": "Centered eta-gradient accuracy in y",
+      "summary": "The y-face stencil is the coordinate analogue of 9.61a, and Taylor expansion about y_{j+1/2} under smoothness and uniform spacing gives the difference quotient with O(\\Delta y^2) truncation error.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.61b",
+        "9.61a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smooth_eta_y_9_61b",
+          "statement": "At fixed i, f(y)=\\tilde{\\eta}(i,y) is sufficiently smooth in y (at least C^3 with bounded derivatives on the stencil), so Taylor expansion about y_{j+1/2} has an O(\\Delta y^3) remainder.",
+          "explanation": "This controls the truncation error when the neighboring point values are expanded about the midpoint.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.61b",
+          "equations": [
+            "9.61a"
+          ]
+        },
+        {
+          "key": "staggered_midpoint_grid_9_61b",
+          "statement": "The y-grid is uniform with \\Delta y>0 and y_{j+1/2}=y_j+\\Delta y/2; the suppressed index in \\tilde{\\eta} and \\tilde{\\eta}_{j+1} is the same fixed i as at (i,j+1/2).",
+          "explanation": "The midpoint location and equal-and-opposite offsets of the two neighboring values are required for the symmetric cancellation and for identifying the field values with the target notation.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.61b",
+          "equations": [
+            "9.61a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The y-face stencil is the coordinate analogue of 9.61a, and Taylor expansion about y_{j+1/2} under smoothness and uniform spacing gives the difference quotient with O(\\Delta y^2) truncation error.",
+        "steps": [
+          {
+            "previousExpression": "\\left. \\frac{\\partial \\tilde{\\eta}}{\\partial x} \\right|_{i+1/2,j} \\simeq \\frac{\\tilde{\\eta}_{i+1}-\\tilde{\\eta}}{\\Delta x}+\\mathcal{O}(\\Delta x^2) \\quad (9.61a)",
+            "resultExpression": "\\left. \\frac{\\partial \\tilde{\\eta}}{\\partial y} \\right|_{i,j+1/2} is represented using the neighboring values at j and j+1",
+            "operation": "Exchange x with y, i with j, and Delta x with Delta y in the face-centered stencil.",
+            "explanation": "This identifies the y-face two-point approximation matching the x-face scheme.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_midpoint_grid_9_61b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f(y_{j+1/2}\\pm\\Delta y/2)",
+            "resultExpression": "f(y_{j+1})=f_m+\\frac{\\Delta y}{2}f'_m+\\frac{\\Delta y^2}{8}f''_m+\\mathcal{O}(\\Delta y^3),\\quad f(y_j)=f_m-\\frac{\\Delta y}{2}f'_m+\\frac{\\Delta y^2}{8}f''_m+\\mathcal{O}(\\Delta y^3)",
+            "operation": "Taylor-expand the two neighboring values about the midpoint y_{j+1/2}.",
+            "explanation": "The offsets from the midpoint are equal and opposite, so even derivative terms have the same sign while the first-derivative terms have opposite signs.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_eta_y_9_61b",
+              "staggered_midpoint_grid_9_61b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f(y_{j+1}),\\ f(y_j)",
+            "resultExpression": "f(y_{j+1})-f(y_j)=\\Delta y\\,f'_m+\\mathcal{O}(\\Delta y^3)",
+            "operation": "Subtract the two Taylor expansions.",
+            "explanation": "The common value and second-derivative terms cancel, leaving the first derivative multiplied by Delta y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_eta_y_9_61b",
+              "staggered_midpoint_grid_9_61b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f(y_{j+1})-f(y_j)=\\Delta y\\,f'_m+\\mathcal{O}(\\Delta y^3)",
+            "resultExpression": "f'_m=\\frac{f(y_{j+1})-f(y_j)}{\\Delta y}+\\mathcal{O}(\\Delta y^2)",
+            "operation": "Divide by Delta y and rearrange.",
+            "explanation": "Dividing the O(\\Delta y^3) remainder by Delta y yields the stated O(\\Delta y^2) truncation error.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_eta_y_9_61b",
+              "staggered_midpoint_grid_9_61b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f'_m=\\frac{f(y_{j+1})-f(y_j)}{\\Delta y}+\\mathcal{O}(\\Delta y^2)",
+            "resultExpression": "\\left. \\frac{\\partial \\tilde{\\eta}}{\\partial y} \\right|_{i,j+1/2} \\simeq \\frac{\\tilde{\\eta}_{j+1}-\\tilde{\\eta}}{\\Delta y}+\\mathcal{O}(\\Delta y^2)",
+            "operation": "Substitute f(y_j)=\\tilde{\\eta}, f(y_{j+1})=\\tilde{\\eta}_{j+1}, and f'_m=(\\partial \\tilde{\\eta}/\\partial y)|_{i,j+1/2}.",
+            "explanation": "This gives exactly the target approximation, with the fixed i index suppressed in the source notation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "staggered_midpoint_grid_9_61b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source notation suppresses the fixed i index on \\tilde{\\eta} and \\tilde{\\eta}_{j+1}; the derivation interprets them as the values at (i,j) and (i,j+1).",
+          "The O(Δy²) term is represented by the explicit remainder ody2; ≃ is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "centered_gradient_accuracy_y_9_61b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq61b (etayHalf etaNext etaCur dy ody2 : ℝ) : Prop :=\n  etayHalf = (etaNext - etaCur) / dy + ody2",
+        "declarationCode": "theorem centered_gradient_accuracy_y_9_61b (etayHalf etaNext etaCur dy ody2 : ℝ) :\n    gfd09_eq61b etayHalf etaNext etaCur dy ody2 ↔\n      etayHalf = (etaNext - etaCur) / dy + ody2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etayHalf",
+          "etaNext",
+          "etaCur",
+          "dy",
+          "ody2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "centered_gradient_accuracy_y_9_61b",
+            "description": "Centered eta-gradient accuracy in y"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.61b"
+    },
+    {
+      "title": "Corner v interpolation",
+      "summary": "The target is the direct equal-weight average of the four surrounding staggered v values required at the u node, using the textbook's stated simplest interpolation scheme.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.62"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c_grid_staggered_velocity_locations_9_62",
+          "statement": "The u-equation must be evaluated at the staggered u node (i+1/2,j), while v is not collocated there and must be interpolated.",
+          "explanation": "This establishes why an interpolation formula for v at the u node is required.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.62",
+          "equations": []
+        },
+        {
+          "key": "equal_weight_surrounding_average_9_62",
+          "statement": "Use the simplest interpolation scheme: the equal-weight arithmetic mean of the surrounding v values.",
+          "explanation": "The prescribed averaging rule directly supplies the denominator 4 and the equal weights.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.62",
+          "equations": []
+        },
+        {
+          "key": "four_sample_c_grid_stencil_9_62",
+          "statement": "The surrounding v samples for the point (i+1/2,j) are the two samples at i and the two at i+1, with vertical offsets +1/2 and -1/2.",
+          "explanation": "This implicitly identifies the four v entries that enter the mean in the printed C-grid stencil.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.62",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the direct equal-weight average of the four surrounding staggered v values required at the u node, using the textbook's stated simplest interpolation scheme.",
+        "steps": [
+          {
+            "previousExpression": "equal-weight arithmetic mean of the surrounding v samples at (i+1/2,j)",
+            "resultExpression": "v|_{i+1/2,j} ~= (v~_{j+1/2} + v~_{i+1,j+1/2} + v~_{j-1/2} + v~_{i+1,j-1/2}) / 4",
+            "operation": "Insert the four surrounding v samples into the equal-weight arithmetic mean and divide by four.",
+            "explanation": "This is the stencil representation of the stated simplest averaging scheme for obtaining v at the u node.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_grid_staggered_velocity_locations_9_62",
+              "equal_weight_surrounding_average_9_62",
+              "four_sample_c_grid_stencil_9_62"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The surrounding text does not give a Taylor-series derivation or a truncation-error order for this particular four-point averaging formula; it is introduced as the simplest interpolation scheme.",
+          "Four neighbouring v-values are represented as scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "corner_v_interpolation_9_62",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq62 (vInterp vA vB vC vD : ℝ) : Prop :=\n  vInterp = (vA + vB + vC + vD) / 4",
+        "declarationCode": "theorem corner_v_interpolation_9_62 (vInterp vA vB vC vD : ℝ) :\n    gfd09_eq62 vInterp vA vB vC vD ↔\n      vInterp = (vA + vB + vC + vD) / 4 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vInterp",
+          "vA",
+          "vB",
+          "vC",
+          "vD"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "corner_v_interpolation_9_62",
+            "description": "Corner v interpolation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.62"
+    },
+    {
+      "title": "Corner eta-gradient approximation",
+      "summary": "Averaging the row-centered x-difference approximation (9.61a) on rows j and j+1 yields the four-point average divided by Delta x in equation (9.63).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.63",
+        "9.61a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "b_grid_eta_locations_9_63",
+          "statement": "Eta is defined at integer grid indices (i,j), while velocity components are defined at corner points (i +/- 1/2, j +/- 1/2).",
+          "explanation": "This fixes the four eta values surrounding the corner (i+1/2,j+1/2) that enter the averaged x difference.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.63",
+          "equations": [
+            "9.61a"
+          ]
+        },
+        {
+          "key": "transverse_average_of_x_derivatives_9_63",
+          "statement": "The x derivative of eta at (i+1/2,j+1/2) is estimated by averaging the two centered x-difference estimates on rows j and j+1.",
+          "explanation": "The textbook explicitly invokes an appropriate average to move the x derivative from the row-centered locations to the corner location.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.63",
+          "equations": [
+            "9.61a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Averaging the row-centered x-difference approximation (9.61a) on rows j and j+1 yields the four-point average divided by Delta x in equation (9.63).",
+        "steps": [
+          {
+            "previousExpression": "Equation (9.61a) on row j",
+            "resultExpression": "(partial eta / partial x)|_(i+1/2,j) ~= (eta_(i+1,j) - eta_(i,j)) / Delta x",
+            "operation": "Restore the row index j in the centered x difference.",
+            "explanation": "Equation (9.61a) supplies the finite-difference estimate centered at x_{i+1/2} on row j.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "b_grid_eta_locations_9_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Equation (9.61a) on row j+1",
+            "resultExpression": "(partial eta / partial x)|_(i+1/2,j+1) ~= (eta_(i+1,j+1) - eta_(i,j+1)) / Delta x",
+            "operation": "Apply the same x-difference formula on the adjacent row j+1.",
+            "explanation": "The corner at (i+1/2,j+1/2) lies between rows j and j+1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "b_grid_eta_locations_9_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Two row-centered x-difference estimates",
+            "resultExpression": "1/2 [ (eta_(i+1,j) - eta_(i,j))/Delta x + (eta_(i+1,j+1) - eta_(i,j+1))/Delta x ]",
+            "operation": "Average the two estimates in the transverse y direction.",
+            "explanation": "Averaging removes the row offset and places the estimate at the midpoint (i+1/2,j+1/2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "transverse_average_of_x_derivatives_9_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "1/2 [ (eta_(i+1,j) + eta_(i+1,j+1))/Delta x - (eta_(i,j) + eta_(i,j+1))/Delta x ]",
+            "resultExpression": "(partial eta / partial x)|_(i+1/2,j+1/2) ~= [ (eta_(i+1,j+1) + eta_(i+1,j))/2 - (eta_(i,j+1) + eta_(i,j))/2 ] / Delta x",
+            "operation": "Group terms and match the omitted-index shorthand of (9.63).",
+            "explanation": "This is exactly the four-point averaged difference written in equation (9.63).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "transverse_average_of_x_derivatives_9_63"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.61a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (9.63) suppresses several subscripts; restoring (i,j) indices on all four eta terms is inferred from the stated B-grid convention.",
+          "The surrounding text does not state explicitly the smoothness assumptions or the error order of the averaged approximation, although (9.61a) carries an O(Delta x^2) truncation term.",
+          "The four corner-averaged eta values are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "corner_gradient_9_63",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq63 (etaxCorner etaA etaB etaC etaD dx : ℝ) : Prop :=\n  etaxCorner = ((etaA + etaB) / 2 - (etaC + etaD) / 2) / dx",
+        "declarationCode": "theorem corner_gradient_9_63 (etaxCorner etaA etaB etaC etaD dx : ℝ) :\n    gfd09_eq63 etaxCorner etaA etaB etaC etaD dx ↔\n      etaxCorner = ((etaA + etaB) / 2 - (etaC + etaD) / 2) / dx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaxCorner",
+          "etaA",
+          "etaB",
+          "etaC",
+          "etaD",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "corner_gradient_9_63",
+            "description": "Corner eta-gradient approximation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.63"
+    },
+    {
+      "title": "Discrete Poincare wave ansatz",
+      "summary": "Equation 9.64 is not derived here from an earlier numbered equation; it is a chosen discrete Fourier-mode trial solution whose phase uses grid indices i and j, whose frequency is the grid-dependent tilde-omega, and whose real part defines the three grid variables.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.64"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fourier_trial_solution_9_64",
+          "statement": "The grid variables are represented by a single Fourier-mode trial solution.",
+          "explanation": "The textbook explicitly introduces 9.64 as a choice for Fourier analysis rather than deriving it from an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.64",
+          "equations": []
+        },
+        {
+          "key": "discrete_grid_phase_9_64",
+          "statement": "At grid indices (i,j), the Fourier phase is i k_x Δx + j k_y Δy - tildeω t, with constant complex amplitude components A, U, and V.",
+          "explanation": "The target representation contains the grid-indexed phase and a constant complex amplitude vector; taking its real part supplies real grid variables.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.64",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.64 is not derived here from an earlier numbered equation; it is a chosen discrete Fourier-mode trial solution whose phase uses grid indices i and j, whose frequency is the grid-dependent tilde-omega, and whose real part defines the three grid variables.",
+        "steps": [
+          {
+            "previousExpression": "Plane-wave dependence at physical coordinates x and y with frequency tilde-omega",
+            "resultExpression": "Exponential phase i k_x Δx + j k_y Δy - tilde-omega t",
+            "operation": "Replace continuous coordinates by horizontal grid-point coordinates x = i Δx and y = j Δy.",
+            "explanation": "The analysis is performed at discrete grid indices, so the Fourier phase is expressed in terms of i and j.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fourier_trial_solution_9_64",
+              "discrete_grid_phase_9_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Complex amplitude vector (A, U, V) times the discrete exponential",
+            "resultExpression": "Re [(A, U, V) exp(i(i k_x Δx + j k_y Δy - tilde-omega t))]",
+            "operation": "Take the real part of the complex vector field and arrange it as a column vector.",
+            "explanation": "This produces the real grid variables tilde-eta, tilde-u, and tilde-v specified by 9.64.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fourier_trial_solution_9_64",
+              "discrete_grid_phase_9_64"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex amplitudes and Complex.exp; grid indices ii,jj are taken over ℝ for the exponential phase."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_poincare_ansatz_9_64",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq64 (eta u v : ℝ → ℝ → ℝ → ℝ) (A U V : ℂ)\n    (kx ky dx dy ωtilde : ℝ) : Prop :=\n  ∀ ii jj t : ℝ,\n    eta ii jj t = Complex.re (A * Complex.exp (Complex.I *\n      ((ii : ℂ) * (kx : ℂ) * (dx : ℂ) + (jj : ℂ) * (ky : ℂ) * (dy : ℂ) - (ωtilde : ℂ) * t))) ∧\n    u ii jj t = Complex.re (U * Complex.exp (Complex.I *\n      ((ii : ℂ) * (kx : ℂ) * (dx : ℂ) + (jj : ℂ) * (ky : ℂ) * (dy : ℂ) - (ωtilde : ℂ) * t))) ∧\n    v ii jj t = Complex.re (V * Complex.exp (Complex.I *\n      ((ii : ℂ) * (kx : ℂ) * (dx : ℂ) + (jj : ℂ) * (ky : ℂ) * (dy : ℂ) - (ωtilde : ℂ) * t)))",
+        "declarationCode": "theorem discrete_poincare_ansatz_9_64 (eta u v : ℝ → ℝ → ℝ → ℝ) (A U V : ℂ)\n    (kx ky dx dy ωtilde : ℝ) :\n    gfd09_eq64 eta u v A U V kx ky dx dy ωtilde ↔\n      ∀ ii jj t : ℝ,\n        eta ii jj t = Complex.re (A * Complex.exp (Complex.I *\n          ((ii : ℂ) * (kx : ℂ) * (dx : ℂ) + (jj : ℂ) * (ky : ℂ) * (dy : ℂ) - (ωtilde : ℂ) * t))) ∧\n        u ii jj t = Complex.re (U * Complex.exp (Complex.I *\n          ((ii : ℂ) * (kx : ℂ) * (dx : ℂ) + (jj : ℂ) * (ky : ℂ) * (dy : ℂ) - (ωtilde : ℂ) * t))) ∧\n        v ii jj t = Complex.re (V * Complex.exp (Complex.I *\n          ((ii : ℂ) * (kx : ℂ) * (dx : ℂ) + (jj : ℂ) * (ky : ℂ) * (dy : ℂ) - (ωtilde : ℂ) * t))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eta",
+          "u",
+          "v",
+          "A",
+          "U",
+          "V",
+          "kx",
+          "ky",
+          "dx",
+          "dy",
+          "ωtilde"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_poincare_ansatz_9_64",
+            "description": "Discrete Poincare wave ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.64"
+    },
+    {
+      "title": "Discrete Poincare complex u-momentum",
+      "summary": "Inserting the discrete Fourier mode 9.64 into the finite-difference x-momentum balance represented by 9.59b, evaluating the staggered average and pressure-gradient operators as scalar modal weights alpha and alpha_x, differentiating in time, and cancelling the common exponential yields equation 9.65a.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.65a",
+        "9.64",
+        "9.59b",
+        "9.62",
+        "9.63"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_complex_mode_amplitudes_9_65a",
+          "statement": "The complex amplitudes A, U and V in the discrete mode ansatz are independent of grid indices and time; only the common exponential factor varies.",
+          "explanation": "This permits the time derivative to act only on exp(-i ωtilde t), giving -i ωtilde U, and permits extraction of a common eigenvector equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65a",
+          "equations": [
+            "9.64",
+            "9.59b",
+            "9.62",
+            "9.63"
+          ]
+        },
+        {
+          "key": "grid_dependent_modal_weights_9_65a",
+          "statement": "For a selected grid, interpolation and difference operators evaluate on mode V as a scalar weight alpha times V and on the x-gradient of mode A as i k_x times a scalar weight alpha_x times A.",
+          "explanation": "The target equation uses alpha for the Coriolis term and alpha_x for the x pressure-gradient term; the text explicitly states that these coefficients depend on the grid.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65a",
+          "equations": [
+            "9.64",
+            "9.59b",
+            "9.62",
+            "9.63"
+          ]
+        },
+        {
+          "key": "common_exponential_cancellation_9_65a",
+          "statement": "The common nonzero exponential factor can be factored from every term and cancelled mode by mode.",
+          "explanation": "This converts the discrete space-time equation into an algebraic relation among A, U and V.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65a",
+          "equations": [
+            "9.64",
+            "9.59b",
+            "9.62",
+            "9.63"
+          ]
+        },
+        {
+          "key": "real_part_modal_identification_9_65a",
+          "statement": "After the common Fourier factor is removed, equality of the real parts for a discrete Fourier mode implies equality of the complex modal coefficients.",
+          "explanation": "Equation 9.64 is written using Re; this standard modal identification is needed to pass from the real-valued fields to the complex algebraic equation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65a",
+          "equations": [
+            "9.64",
+            "9.59b",
+            "9.62",
+            "9.63"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Inserting the discrete Fourier mode 9.64 into the finite-difference x-momentum balance represented by 9.59b, evaluating the staggered average and pressure-gradient operators as scalar modal weights alpha and alpha_x, differentiating in time, and cancelling the common exponential yields equation 9.65a.",
+        "steps": [
+          {
+            "previousExpression": "(etã,ũ,ṽ) = Re[(A,U,V) E], where E = exp[i(i k_x Delta x + j k_y Delta y - ω̃ t)]",
+            "resultExpression": "∂ũ/∂t -> Re[-i ω̃ U E]",
+            "operation": "differentiate the modal exponential with respect to time",
+            "explanation": "A, U and V are constant modal amplitudes, so differentiation produces the factor -i ω̃.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_complex_mode_amplitudes_9_65a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59b",
+              "9.62",
+              "9.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v at the u-point evaluated by the grid interpolation, e.g. the four-point average in 9.62",
+            "resultExpression": "f v|u-point -> Re[f α V E]",
+            "operation": "evaluate the interpolation operator on the discrete Fourier mode and collect its averaging and phase factors into α",
+            "explanation": "The staggered averaging produces a scalar grid- and wavenumber-dependent multiplier α on the V mode.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_dependent_modal_weights_9_65a",
+              "constant_complex_mode_amplitudes_9_65a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59b",
+              "9.62",
+              "9.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "x-gradient of eta evaluated by the staggered difference in 9.63",
+            "resultExpression": "-g(∂eta/∂x)|u-point -> Re[-i g α_x k_x A E]",
+            "operation": "evaluate the difference-and-averaging operator on A exp(i k_x x + i k_y y) and collect the scalar factor into α_x",
+            "explanation": "A finite difference of the exponential yields i k_x times a grid-dependent scalar α_x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_dependent_modal_weights_9_65a",
+              "constant_complex_mode_amplitudes_9_65a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59b",
+              "9.62",
+              "9.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d ũ/dt - f ṽ = -g (∂etã/∂x) from the finite-difference x-momentum balance 9.59b",
+            "resultExpression": "Re[(-i ω̃ U - f α V + i g α_x k_x A) E] = 0",
+            "operation": "substitute the three evaluated modal terms into the discrete momentum balance",
+            "explanation": "This assembles the time-derivative, Coriolis and pressure-gradient contributions for the x-momentum component.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_dependent_modal_weights_9_65a",
+              "common_exponential_cancellation_9_65a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59b",
+              "9.62",
+              "9.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Re[(-i ω̃ U - f α V + i g α_x k_x A) E] = 0",
+            "resultExpression": "-i ω̃ U - f α V = -i g α_x k_x A",
+            "operation": "factor and cancel E, then equate the complex modal coefficients",
+            "explanation": "Cancellation of the nonzero common exponential and modal identification yield exactly equation 9.65a.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "common_exponential_cancellation_9_65a",
+              "real_part_modal_identification_9_65a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59b",
+              "9.62",
+              "9.63"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Table 9.1 and the grid-by-grid formulas for α, α_x and α_y are not present in the supplied context. Equations 9.62 and 9.63 give a staggered-grid realization, while the derivation treats α and α_x as the textbook's general grid-dependent modal weights.",
+          "All variables are complex; Complex.I is the imaginary unit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_poincare_u_9_65a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq65a (ωtilde f α g αx kx A U V : ℂ) : Prop :=\n  -Complex.I * ωtilde * U - f * α * V = -Complex.I * g * αx * kx * A",
+        "declarationCode": "theorem discrete_poincare_u_9_65a (ωtilde f α g αx kx A U V : ℂ) :\n    gfd09_eq65a ωtilde f α g αx kx A U V ↔\n      -Complex.I * ωtilde * U - f * α * V = -Complex.I * g * αx * kx * A :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ωtilde",
+          "f",
+          "α",
+          "g",
+          "αx",
+          "kx",
+          "A",
+          "U",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_poincare_u_9_65a",
+            "description": "Discrete Poincare complex u-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.65a"
+    },
+    {
+      "title": "Discrete Poincare complex v-momentum",
+      "summary": "Equation 9.65b follows by inserting the plane-wave ansatz 9.64 into the semi-discrete y-momentum balance represented by 9.59c, applying the grid-dependent Coriolis and y-gradient factors alpha and alpha_y, and cancelling the common exponential factor.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.65b",
+        "9.64",
+        "9.59c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "grid_dependent_coefficients_9_65b",
+          "statement": "For the chosen grid, the discrete Coriolis coupling and y-gradient operation reduce to constant factors alpha and alpha_y, respectively, which depend only on the grid type.",
+          "explanation": "These factors replace the plain continuum coefficients when the discrete y-momentum balance is evaluated on the plane-wave mode.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65b",
+          "equations": [
+            "9.64",
+            "9.59c"
+          ]
+        },
+        {
+          "key": "common_exponential_cancellation_9_65b",
+          "statement": "The common nonzero exponential factor of the plane-wave mode may be factored out and cancelled from both sides.",
+          "explanation": "This reduces the discrete field equation to an algebraic equation for the modal amplitudes.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65b",
+          "equations": [
+            "9.64",
+            "9.59c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.65b follows by inserting the plane-wave ansatz 9.64 into the semi-discrete y-momentum balance represented by 9.59c, applying the grid-dependent Coriolis and y-gradient factors alpha and alpha_y, and cancelling the common exponential factor.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d \\tilde{v}}{dt} = - f \\tilde{u} - g \\frac{\\tilde{\\eta}_{j+1}-\\tilde{\\eta}_{j-1}}{2 \\Delta y}",
+            "resultExpression": "\\frac{d \\tilde{v}}{dt} + f I_y[\\tilde{u}] = - g D_y[\\tilde{\\eta}]",
+            "operation": "Move the Coriolis term to the left and write the grid-specific Coriolis interpolation and y-difference as I_y and D_y.",
+            "explanation": "This expresses the discrete y-momentum balance in a form whose grid weights can be absorbed into alpha and alpha_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_dependent_coefficients_9_65b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde{\\eta}=A E,\\quad \\tilde{u}=U E,\\quad \\tilde{v}=V E,\\quad E=\\exp(\\mathrm{i}(i k_x \\Delta x+j k_y \\Delta y-\\tilde{\\omega} t))",
+            "resultExpression": "E\\left[-\\mathrm{i}\\tilde{\\omega} V + f \\alpha U\\right] = E\\left[-\\mathrm{i} g \\alpha_y k_y A\\right]",
+            "operation": "Apply the time derivative to V, evaluate the Coriolis interpolation as alpha U, and evaluate the y-gradient of A as i k_y alpha_y A.",
+            "explanation": "The plane-wave ansatz converts derivatives and discrete operators into constant modal factors; the negative pressure-gradient sign gives the minus sign on the right.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "grid_dependent_coefficients_9_65b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "E\\left[-\\mathrm{i}\\tilde{\\omega} V + f \\alpha U\\right] = E\\left[-\\mathrm{i} g \\alpha_y k_y A\\right]",
+            "resultExpression": "-\\mathrm{i}\\tilde{\\omega} V + f \\alpha U = -\\mathrm{i} g \\alpha_y k_y A",
+            "operation": "Cancel the common exponential factor E.",
+            "explanation": "Since the exponential factor is nonzero, cancellation yields the algebraic equation 9.65b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "common_exponential_cancellation_9_65b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.64",
+              "9.59c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Table 9.1 is not included in the supplied context, so the explicit grid-by-grid values and exact definitions of alpha and alpha_y are not listed.",
+          "Equation 9.59c is a representative semi-discrete y-momentum balance; the target 9.65b is the generic grid-weighted form obtained across the schemes mentioned in the text.",
+          "All variables are complex."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_poincare_v_9_65b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq65b (ωtilde f α g αy ky A U V : ℂ) : Prop :=\n  -Complex.I * ωtilde * V + f * α * U = -Complex.I * g * αy * ky * A",
+        "declarationCode": "theorem discrete_poincare_v_9_65b (ωtilde f α g αy ky A U V : ℂ) :\n    gfd09_eq65b ωtilde f α g αy ky A U V ↔\n      -Complex.I * ωtilde * V + f * α * U = -Complex.I * g * αy * ky * A :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ωtilde",
+          "f",
+          "α",
+          "g",
+          "αy",
+          "ky",
+          "A",
+          "U",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_poincare_v_9_65b",
+            "description": "Discrete Poincare complex v-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.65b"
+    },
+    {
+      "title": "Discrete Poincare complex continuity",
+      "summary": "Inserting the discrete Fourier trial solution 9.64 into the centered finite-difference continuity equation 9.59a, differentiating in time, shifting the spatial indices, and identifying the resulting sine factors with α_x k_x and α_y k_y gives equation 9.65c.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.65c",
+        "9.59a",
+        "9.64"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "real_part_complexification_9_65c",
+          "statement": "For the linear real-coefficient equation 9.59a, substituting the real-part trial solution and then equating the common complex-exponential coefficient is equivalent to substituting the complex amplitudes directly.",
+          "explanation": "This permits the common exponential factor in 9.64 to be canceled consistently in every term.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65c",
+          "equations": [
+            "9.59a",
+            "9.64"
+          ]
+        },
+        {
+          "key": "centered_difference_attenuation_factors_9_65c",
+          "statement": "For the centered differences used here, the grid factors are defined by α_x k_x = sin(k_x Δx)/Δx and α_y k_y = sin(k_y Δy)/Δy.",
+          "explanation": "These identifications produce the α_x k_x and α_y k_y factors in 9.65c; the surrounding text only says that the grid-dependent coefficients are listed in Table 9.1.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.65c",
+          "equations": [
+            "9.59a",
+            "9.64"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Inserting the discrete Fourier trial solution 9.64 into the centered finite-difference continuity equation 9.59a, differentiating in time, shifting the spatial indices, and identifying the resulting sine factors with α_x k_x and α_y k_y gives equation 9.65c.",
+        "steps": [
+          {
+            "previousExpression": "dη̃/dt = -H[(ũ_{i+1}-ũ_{i-1})/(2Δx) + (ṽ_{j+1}-ṽ_{j-1})/(2Δy)] with η̃,ũ,ṽ given by the 9.64 Fourier mode",
+            "resultExpression": "-iω̃ A = -H{[e^{i k_x Δx}-e^{-i k_x Δx}]U/(2Δx) + [e^{i k_y Δy}-e^{-i k_y Δy}]V/(2Δy)}",
+            "operation": "Apply the time derivative to the exponential and replace i±1 and j±1 shifts by multiplication by e^{±i k_x Δx} and e^{±i k_y Δy}.",
+            "explanation": "All terms acquire the same common exponential factor, which can be canceled.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "real_part_complexification_9_65c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.59a",
+              "9.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-iω̃ A = -H{[e^{i k_x Δx}-e^{-i k_x Δx}]U/(2Δx) + [e^{i k_y Δy}-e^{-i k_y Δy}]V/(2Δy)}",
+            "resultExpression": "-iω̃ A = -H{i sin(k_x Δx)U/Δx + i sin(k_y Δy)V/Δy}",
+            "operation": "Use e^{ia}-e^{-ia}=2i sin(a) in both centered differences.",
+            "explanation": "The exponential differences reduce to imaginary sine factors.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.59a",
+              "9.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-iω̃ A = -H{i sin(k_x Δx)U/Δx + i sin(k_y Δy)V/Δy}",
+            "resultExpression": "-iω̃ A = -H(i α_x k_x U + i α_y k_y V)",
+            "operation": "Identify sin(k_x Δx)/Δx with α_x k_x and sin(k_y Δy)/Δy with α_y k_y.",
+            "explanation": "This converts the centered-difference factors into the grid-dependent coefficients appearing in 9.65c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "centered_difference_attenuation_factors_9_65c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.59a",
+              "9.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-iω̃ A = -H(i α_x k_x U + i α_y k_y V)",
+            "resultExpression": "-iω̃ A + H(i α_x k_x U + i α_y k_y V) = 0",
+            "operation": "Add H(i α_x k_x U + i α_y k_y V) to both sides.",
+            "explanation": "This is the rearrangement displayed as equation 9.65c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.59a",
+              "9.64"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not reproduce Table 9.1, so the values of α_x and α_y for grid types other than the centered differences used in 9.59a are not available here.",
+          "All variables are complex."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_poincare_continuity_9_65c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq65c (ωtilde H αx αy kx ky A U V : ℂ) : Prop :=\n  -Complex.I * ωtilde * A + H * (Complex.I * αx * kx * U + Complex.I * αy * ky * V) = 0",
+        "declarationCode": "theorem discrete_poincare_continuity_9_65c (ωtilde H αx αy kx ky A U V : ℂ) :\n    gfd09_eq65c ωtilde H αx αy kx ky A U V ↔\n      -Complex.I * ωtilde * A + H * (Complex.I * αx * kx * U + Complex.I * αy * ky * V) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ωtilde",
+          "H",
+          "αx",
+          "αy",
+          "kx",
+          "ky",
+          "A",
+          "U",
+          "V"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_poincare_continuity_9_65c",
+            "description": "Discrete Poincare complex continuity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.65c"
+    },
+    {
+      "title": "Discrete Poincare dispersion polynomial",
+      "summary": "Collecting 9.65a-c into a homogeneous 3x3 algebraic system for (U,V,A), evaluating its determinant, and imposing its vanishing gives equation 9.66.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.66",
+        "9.65a",
+        "9.65b",
+        "9.65c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Collecting 9.65a-c into a homogeneous 3x3 algebraic system for (U,V,A), evaluating its determinant, and imposing its vanishing gives equation 9.66.",
+        "steps": [
+          {
+            "previousExpression": "-i w U - f a V = -i g a_x k_x A; -i w V + f a U = -i g a_y k_y A; -i w A + H(i a_x k_x U + i a_y k_y V) = 0, where w = tilde-omega and a = alpha.",
+            "resultExpression": "M (U,V,A)^T = 0, with rows [-i w, -f a, i g a_x k_x], [f a, -i w, i g a_y k_y], and [i H a_x k_x, i H a_y k_y, -i w].",
+            "operation": "Move the right-hand terms to the left and collect the unknowns U, V, and A.",
+            "explanation": "This converts 9.65a-c into a single homogeneous algebraic system.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.65a",
+              "9.65b",
+              "9.65c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "M (U,V,A)^T = 0 with M as above.",
+            "resultExpression": "det(M) = i w [w^2 - a^2 f^2 - g H (a_x^2 k_x^2 + a_y^2 k_y^2)].",
+            "operation": "Evaluate the 3x3 determinant, equivalently using the 2x2 velocity block and its Schur complement.",
+            "explanation": "The coupling products involving k_x and k_y combine as g H (a_x^2 k_x^2 + a_y^2 k_y^2), while the 2x2 block supplies a^2 f^2 - w^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.65a",
+              "9.65b",
+              "9.65c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "det(M) = 0, as required for a non-zero solution of the homogeneous system.",
+            "resultExpression": "w [w^2 - a^2 f^2 - g H (a_x^2 k_x^2 + a_y^2 k_y^2)] = 0.",
+            "operation": "Set the determinant to zero and remove the nonzero scalar factor i.",
+            "explanation": "Restoring w = tilde-omega and a = alpha gives exactly equation 9.66.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.65a",
+              "9.65b",
+              "9.65c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "discrete_poincare_dispersion_9_66",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq66 (ωtilde f α g H αx αy kx ky : ℝ) : Prop :=\n  ωtilde * (ωtilde ^ 2 - α ^ 2 * f ^ 2 -\n    g * H * (αx ^ 2 * kx ^ 2 + αy ^ 2 * ky ^ 2)) = 0",
+        "declarationCode": "theorem discrete_poincare_dispersion_9_66 (ωtilde f α g H αx αy kx ky : ℝ) :\n    gfd09_eq66 ωtilde f α g H αx αy kx ky ↔\n      ωtilde * (ωtilde ^ 2 - α ^ 2 * f ^ 2 -\n        g * H * (αx ^ 2 * kx ^ 2 + αy ^ 2 * ky ^ 2)) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ωtilde",
+          "f",
+          "α",
+          "g",
+          "H",
+          "αx",
+          "αy",
+          "kx",
+          "ky"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_poincare_dispersion_9_66",
+            "description": "Discrete Poincare dispersion polynomial"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.66"
+    },
+    {
+      "title": "Discrete dispersion difference formula",
+      "summary": "Subtracting the discrete dispersion relation 9.66 from the physical relation 9.16, replacing gH by R²f² via 9.12, canceling f², and using α², αx², αy² <= 1 yields equation 9.67 and its nonnegativity.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.67",
+        "9.16",
+        "9.66",
+        "9.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_frequency_branches_9_67",
+          "statement": "Take the nonzero-frequency branches ω != 0 and tildeω != 0 of the dispersion factors.",
+          "explanation": "The factors ω and tildeω in equations 9.16 and 9.66 must be divided out to obtain the squared frequency relations.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.67",
+          "equations": [
+            "9.16",
+            "9.66",
+            "9.12"
+          ]
+        },
+        {
+          "key": "f_nonzero_9_67",
+          "statement": "The Coriolis parameter satisfies f != 0.",
+          "explanation": "Equation 9.12 divides by f, and the final cancellation uses f² != 0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.67",
+          "equations": [
+            "9.16",
+            "9.66",
+            "9.12"
+          ]
+        },
+        {
+          "key": "real_wavenumbers_9_67",
+          "statement": "kx and ky are real, so kx² >= 0 and ky² >= 0.",
+          "explanation": "Real wavenumbers follow from the plane-wave analysis and ensure the denominator is nonnegative.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.67",
+          "equations": [
+            "9.16",
+            "9.66",
+            "9.12"
+          ]
+        },
+        {
+          "key": "symbol_square_bounds_9_67",
+          "statement": "α² <= 1, αx² <= 1, and αy² <= 1.",
+          "explanation": "These bounds on the centered-difference/discrete-operator symbols make every numerator term nonnegative, proving the >= 0 assertion. Their explicit definitions are not present in the supplied excerpt.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.67",
+          "equations": [
+            "9.16",
+            "9.66",
+            "9.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Subtracting the discrete dispersion relation 9.66 from the physical relation 9.16, replacing gH by R²f² via 9.12, canceling f², and using α², αx², αy² <= 1 yields equation 9.67 and its nonnegativity.",
+        "steps": [
+          {
+            "previousExpression": "ω [ω² - f² - gH(kx² + ky²)] = 0",
+            "resultExpression": "ω² = f² + gH(kx² + ky²)",
+            "operation": "select the nonzero-frequency branch and divide by ω",
+            "explanation": "This is the squared physical dispersion relation needed as the denominator numerator reference.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_frequency_branches_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tildeω [tildeω² - α² f² - gH(αx² kx² + αy² ky²)] = 0",
+            "resultExpression": "tildeω² = α² f² + gH(αx² kx² + αy² ky²)",
+            "operation": "select the nonzero-frequency branch and divide by tildeω",
+            "explanation": "This supplies the discrete squared frequency.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_frequency_branches_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω² = f² + gH(kx² + ky²), tildeω² = α² f² + gH(αx² kx² + αy² ky²)",
+            "resultExpression": "ω² - tildeω² = (1 - α²) f² + gH[(1 - αx²)kx² + (1 - αy²)ky²]",
+            "operation": "subtract the two squared-frequency relations and collect terms",
+            "explanation": "Groups the defect in the Coriolis coefficient separately from the two wavenumber-direction defects.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "R² = gH/f²",
+            "resultExpression": "gH = R² f²",
+            "operation": "square equation 9.12 and rearrange",
+            "explanation": "Converts the gravity-wave coefficient into the Rossby radius scale.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω² - tildeω² = (1 - α²) f² + gH[(1 - αx²)kx² + (1 - αy²)ky²], gH = R² f²",
+            "resultExpression": "ω² - tildeω² = f² {(1 - α²) + R²[(1 - αx²)kx² + (1 - αy²)ky²]}",
+            "operation": "substitute gH = R² f² and factor out f²",
+            "explanation": "Produces the numerator form appearing in 9.67.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω² = f² + gH(kx² + ky²), gH = R² f²",
+            "resultExpression": "ω² = f² [1 + R²(kx² + ky²)]",
+            "operation": "substitute gH = R² f² and factor out f²",
+            "explanation": "Produces the denominator form appearing in 9.67.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(ω² - tildeω²)/ω² = f² {(1 - α²) + R²[(1 - αx²)kx² + (1 - αy²)ky²]} / {f² [1 + R²(kx² + ky²)]}",
+            "resultExpression": "(ω² - tildeω²)/ω² = {(1 - α²) + R²[(1 - αx²)kx² + (1 - αy²)ky²]} / {1 + R²(kx² + ky²)}",
+            "operation": "divide and cancel the common nonzero factor f²",
+            "explanation": "This is the equality asserted in equation 9.67.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_nonzero_9_67",
+              "nonzero_frequency_branches_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "{(1 - α²) + R²[(1 - αx²)kx² + (1 - αy²)ky²]} / {1 + R²(kx² + ky²)}",
+            "resultExpression": "ratio >= 0",
+            "operation": "apply the symbol bounds and positivity of the denominator",
+            "explanation": "Each term in the numerator is nonnegative under α², αx², αy² <= 1; the denominator is at least 1 for real wavenumbers and real R² >= 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "symbol_square_bounds_9_67",
+              "real_wavenumbers_9_67"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.16",
+              "9.66",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not include the explicit definitions of α, αx, and αy, so the bounds α², αx², αy² <= 1 used for the >= 0 conclusion are recorded as implicit assumptions rather than derived from a supplied equation."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_dispersion_difference_9_67",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq67 (ω ωtilde α R αx αy kx ky : ℝ) : Prop :=\n  (ω ^ 2 - ωtilde ^ 2) / ω ^ 2 =\n      ((1 - α ^ 2) + R ^ 2 * ((1 - αx ^ 2) * kx ^ 2 + (1 - αy ^ 2) * ky ^ 2)) /\n        (1 + R ^ 2 * (kx ^ 2 + ky ^ 2)) ∧\n    0 ≤ ((1 - α ^ 2) + R ^ 2 * ((1 - αx ^ 2) * kx ^ 2 + (1 - αy ^ 2) * ky ^ 2)) /\n      (1 + R ^ 2 * (kx ^ 2 + ky ^ 2))",
+        "declarationCode": "theorem discrete_dispersion_difference_9_67 (ω ωtilde α R αx αy kx ky : ℝ) :\n    gfd09_eq67 ω ωtilde α R αx αy kx ky ↔\n      (ω ^ 2 - ωtilde ^ 2) / ω ^ 2 =\n          ((1 - α ^ 2) + R ^ 2 * ((1 - αx ^ 2) * kx ^ 2 + (1 - αy ^ 2) * ky ^ 2)) /\n            (1 + R ^ 2 * (kx ^ 2 + ky ^ 2)) ∧\n        0 ≤ ((1 - α ^ 2) + R ^ 2 * ((1 - αx ^ 2) * kx ^ 2 + (1 - αy ^ 2) * ky ^ 2)) /\n          (1 + R ^ 2 * (kx ^ 2 + ky ^ 2)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "ωtilde",
+          "α",
+          "R",
+          "αx",
+          "αy",
+          "kx",
+          "ky"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_dispersion_difference_9_67",
+            "description": "Discrete dispersion difference formula"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.67"
+    },
+    {
+      "title": "Short-wave regime asymptotics",
+      "summary": "Squaring the dispersion relation (9.17), using L~1/k_x~1/k_y, and combining L≲R with R=sqrt(gH)/f makes gH/L^2 dominate f^2, yielding omega^2~gH/L^2.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.68",
+        "9.17",
+        "9.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "kx_ky_comparable_9_68",
+          "statement": "k_x \\sim k_y",
+          "explanation": "The horizontal wavevector components are comparable in the simplified error analysis.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.68",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "length_scale_definition_9_68",
+          "statement": "L \\sim 1/k_x \\sim 1/k_y",
+          "explanation": "The wavelength scale L is defined through the horizontal wavenumber scale.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.68",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "short_wave_regime_9_68",
+          "statement": "L \\lesssim R",
+          "explanation": "This selects the shorter-wave branch for which the gravity term dominates.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.68",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "order_equivalence_9_68",
+          "statement": "The symbol \\sim denotes leading-order equivalence up to an order-unity constant factor.",
+          "explanation": "Allows replacing k_x^2+k_y^2 by a constant multiple of 1/L^2 and dropping the comparable f^2 contribution.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.68",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Squaring the dispersion relation (9.17), using L~1/k_x~1/k_y, and combining L≲R with R=sqrt(gH)/f makes gH/L^2 dominate f^2, yielding omega^2~gH/L^2.",
+        "steps": [
+          {
+            "previousExpression": "\\omega=\\sqrt{f^{2}+gH k^{2}}",
+            "resultExpression": "\\omega^{2}=f^{2}+gH k^{2}",
+            "operation": "Square the positive-frequency dispersion relation (9.17).",
+            "explanation": "Gives the squared frequency entering the target relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "k_{x}\\sim k_{y}\\sim 1/L",
+            "resultExpression": "k^{2}=k_{x}^{2}+k_{y}^{2}\\sim 1/L^{2}",
+            "operation": "Substitute the comparable horizontal wavenumbers and the definition of L.",
+            "explanation": "The exact factor two from k_x~k_y is immaterial under asymptotic equivalence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "kx_ky_comparable_9_68",
+              "length_scale_definition_9_68",
+              "order_equivalence_9_68"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "L\\lesssim R,\\quad R=\\sqrt{gH}/f",
+            "resultExpression": "f^{2}=gH/R^{2}\\lesssim gH/L^{2}",
+            "operation": "Use equation 9.12 for R, then invert and square L≲R.",
+            "explanation": "In the short-wave regime the restoring effect associated with gravity is at least as large as f^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "short_wave_regime_9_68"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^{2}=f^{2}+gH k^{2},\\quad k^{2}\\sim 1/L^{2},\\quad f^{2}\\lesssim gH/L^{2}",
+            "resultExpression": "\\omega^{2}\\sim gH/L^{2}",
+            "operation": "Retain the dominant gravity-wave term to leading order.",
+            "explanation": "The subdominant Coriolis contribution does not change the asymptotic order.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "short_wave_regime_9_68",
+              "order_equivalence_9_68"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "L≲R is encoded as L≤R; ω²∼gH/L² as same-order existence of a positive constant."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "short_wave_9_68",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq68 (L R ω2 g H : ℝ) : Prop :=\n  L ≤ R ∧ ∃ c : ℝ, 0 < c ∧ ω2 = c * (g * H / L ^ 2)",
+        "declarationCode": "theorem short_wave_9_68 (L R ω2 g H : ℝ) :\n    gfd09_eq68 L R ω2 g H ↔\n      L ≤ R ∧ ∃ c : ℝ, 0 < c ∧ ω2 = c * (g * H / L ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "L",
+          "R",
+          "ω2",
+          "g",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "short_wave_9_68",
+            "description": "Short-wave regime asymptotics"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.68"
+    },
+    {
+      "title": "Long-wave regime asymptotics",
+      "summary": "The exact shallow-water dispersion relation and the definition of R imply omega^2 ~ f^2 + gH/L^2 = f^2[1 + O((R/L)^2)], which is order f^2 when L is greater than or approximately equal to R.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.69",
+        "9.17",
+        "9.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "kx_ky_length_scale_9_69",
+          "statement": "L ~ 1/k_x ~ 1/k_y",
+          "explanation": "Converts horizontal wave numbers to the single scale L used in the long-wave criterion.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.69",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "long_wave_regime_9_69",
+          "statement": "L greater than or approximately equal to R",
+          "explanation": "This is the regime condition attached to the target equation; it makes the gravity term no larger than the Coriolis term in scale.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.69",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "wavevector_magnitude_definition_9_69",
+          "statement": "k^2 = k_x^2 + k_y^2",
+          "explanation": "Expresses the scalar wave number in the dispersion relation in terms of the horizontal wave numbers used to define L.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.69",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "order_of_magnitude_equivalence_9_69",
+          "statement": "The symbol ~ denotes equality in order of magnitude, up to O(1) dimensionless factors.",
+          "explanation": "Justifies dropping the O(1) factor from k_x^2 + k_y^2 and concluding omega^2 is order f^2 rather than giving an exact value.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.69",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        },
+        {
+          "key": "nonzero_coriolis_parameter_9_69",
+          "statement": "f != 0",
+          "explanation": "Required to solve R = sqrt(gH)/f for gH = f^2 R^2 and to compare omega^2 with f^2.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.69",
+          "equations": [
+            "9.17",
+            "9.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The exact shallow-water dispersion relation and the definition of R imply omega^2 ~ f^2 + gH/L^2 = f^2[1 + O((R/L)^2)], which is order f^2 when L is greater than or approximately equal to R.",
+        "steps": [
+          {
+            "previousExpression": "omega = sqrt(f^2 + g H k^2)",
+            "resultExpression": "omega^2 = f^2 + g H k^2",
+            "operation": "Square both sides of the positive-frequency dispersion relation.",
+            "explanation": "Puts the dispersion relation in the same squared-frequency form as the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega^2 = f^2 + g H k^2",
+            "resultExpression": "omega^2 = f^2 + g H (k_x^2 + k_y^2)",
+            "operation": "Set k^2 = k_x^2 + k_y^2.",
+            "explanation": "Relates the dispersion relation to the horizontal scales k_x and k_y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wavevector_magnitude_definition_9_69"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega^2 = f^2 + g H (k_x^2 + k_y^2)",
+            "resultExpression": "omega^2 ~ f^2 + g H / L^2",
+            "operation": "Use k_x ~ 1/L and k_y ~ 1/L, retaining order of magnitude only.",
+            "explanation": "Both horizontal derivatives scale as 1/L, so their squared wave numbers scale as 1/L^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "kx_ky_length_scale_9_69",
+              "order_of_magnitude_equivalence_9_69"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega^2 ~ f^2 + g H / L^2",
+            "resultExpression": "omega^2 ~ f^2 (1 + R^2 / L^2)",
+            "operation": "Substitute gH = f^2 R^2 and factor out f^2.",
+            "explanation": "The two contributions are compared through the dimensionless ratio R^2/L^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_coriolis_parameter_9_69",
+              "order_of_magnitude_equivalence_9_69"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "omega^2 ~ f^2 (1 + R^2 / L^2)",
+            "resultExpression": "omega^2 ~ f^2",
+            "operation": "Apply L greater than or approximately equal to R, so R^2/L^2 is at most O(1).",
+            "explanation": "The factor in parentheses is then O(1), and the Coriolis term sets the order of omega^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "long_wave_regime_9_69",
+              "order_of_magnitude_equivalence_9_69"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.17",
+              "9.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The symbol ~ is used in the textbook's order-of-magnitude sense, so the target is a scaling statement rather than an exact equality.",
+          "The supplied surrounding-text window does not restate equations 9.12 or 9.17; their literal raw expressions are quoted from the supplied candidate-equation list.",
+          "L≳R is encoded as R≤L; ω²∼f² as same-order existence of a positive constant."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "long_wave_9_69",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq69 (L R ω2 f : ℝ) : Prop :=\n  R ≤ L ∧ ∃ c : ℝ, 0 < c ∧ ω2 = c * f ^ 2",
+        "declarationCode": "theorem long_wave_9_69 (L R ω2 f : ℝ) :\n    gfd09_eq69 L R ω2 f ↔ R ≤ L ∧ ∃ c : ℝ, 0 < c ∧ ω2 = c * f ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "L",
+          "R",
+          "ω2",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "long_wave_9_69",
+            "description": "Long-wave regime asymptotics"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.69"
+    },
+    {
+      "title": "Short-wave dispersion difference scaling",
+      "summary": "Clearing the denominator in 9.67 gives the squared-frequency error; in the gravity-dominated short-wave regime of 9.68 the rotational term drops out, and equal-component square-grid scaling reduces the remaining gravity terms to $2gH(1-\\alpha_{x}^{2})/L^{2}$, which after division by $gH/L^{2}$ is 9.70.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.70",
+        "9.67",
+        "9.68"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "short_wave_gravity_dominated_9_70",
+          "statement": "In the shorter-wave regime, $L \\lesssim R$ and $\\omega^{2} \\sim gH/L^{2}$, so the gravity terms dominate the rotational terms.",
+          "explanation": "Justifies discarding the $(1-\\alpha^{2}) f^{2}$ term when estimating $\\omega^{2}-\\tilde{\\omega}^{2}$.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.70",
+          "equations": [
+            "9.67",
+            "9.68"
+          ]
+        },
+        {
+          "key": "equal_component_short_wave_scaling_9_70",
+          "statement": "For the two-component short-wave scaling, $k_x^{2} \\sim k_y^{2} \\sim 1/L^{2}$ up to an $\\mathcal{O}(1)$ factor.",
+          "explanation": "Supplies the factor 2 when the two equal-order gravity-derivative error contributions are summed.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.70",
+          "equations": [
+            "9.67",
+            "9.68"
+          ]
+        },
+        {
+          "key": "equal_grid_symbol_factors_9_70",
+          "statement": "On the square-grid configuration considered by the estimate, $\\alpha_{y} \\simeq \\alpha_{x}$ for equal $x,y$ wavenumber components.",
+          "explanation": "Allows the two summed symbol-error terms to be represented using $\\alpha_{x}$ alone.",
+          "explicitInSource": false,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.70",
+          "equations": [
+            "9.67",
+            "9.68"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Clearing the denominator in 9.67 gives the squared-frequency error; in the gravity-dominated short-wave regime of 9.68 the rotational term drops out, and equal-component square-grid scaling reduces the remaining gravity terms to $2gH(1-\\alpha_{x}^{2})/L^{2}$, which after division by $gH/L^{2}$ is 9.70.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\omega^{2}-\\tilde{\\omega}^{2}}{\\omega^{2}} = \\frac{(1-\\alpha^{2})+R^{2}[(1-\\alpha_{x}^{2})k_{x}^{2}+(1-\\alpha_{y}^{2})k_{y}^{2}]}{1+R^{2}(k_{x}^{2}+k_{y}^{2})}",
+            "resultExpression": "\\omega^{2}-\\tilde{\\omega}^{2} = (1-\\alpha^{2})f^{2}+gH[(1-\\alpha_{x}^{2})k_{x}^{2}+(1-\\alpha_{y}^{2})k_{y}^{2}]",
+            "operation": "Clear the normalized denominator using the exact gravity-wave dispersion relation $\\omega^{2}=f^{2}+gH(k_{x}^{2}+k_{y}^{2})$, already implicit in the denominator of 9.67.",
+            "explanation": "Separates rotational and gravity-discretization errors in the squared frequency.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.68"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^{2}-\\tilde{\\omega}^{2} = (1-\\alpha^{2})f^{2}+gH[(1-\\alpha_{x}^{2})k_{x}^{2}+(1-\\alpha_{y}^{2})k_{y}^{2}]",
+            "resultExpression": "\\omega^{2}-\\tilde{\\omega}^{2} \\sim gH[(1-\\alpha_{x}^{2})k_{x}^{2}+(1-\\alpha_{y}^{2})k_{y}^{2}]",
+            "operation": "Drop the $f^{2}$ contribution in the short-wave, gravity-dominated limit specified by 9.68.",
+            "explanation": "The gravity frequency scale $gH/L^{2}$ dominates $f^{2}$ when $L \\lesssim R$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "short_wave_gravity_dominated_9_70"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.68"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^{2}-\\tilde{\\omega}^{2} \\sim gH[(1-\\alpha_{x}^{2})k_{x}^{2}+(1-\\alpha_{y}^{2})k_{y}^{2}]",
+            "resultExpression": "\\omega^{2}-\\tilde{\\omega}^{2} \\sim 2\\,gH\\,\\frac{1-\\alpha_{x}^{2}}{L^{2}}",
+            "operation": "Insert $k_{x}^{2}\\sim k_{y}^{2}\\sim 1/L^{2}$ and $\\alpha_{y}\\simeq\\alpha_{x}$.",
+            "explanation": "The two equal-order derivative-error contributions combine into the factor 2 multiplying $1-\\alpha_{x}^{2}$.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "equal_component_short_wave_scaling_9_70",
+              "equal_grid_symbol_factors_9_70"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.68"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^{2}-\\tilde{\\omega}^{2} \\sim 2\\,gH\\,\\frac{1-\\alpha_{x}^{2}}{L^{2}}",
+            "resultExpression": "\\frac{\\omega^{2}-\\tilde{\\omega}^{2}}{gH/L^{2}} \\sim 2(1-\\alpha_{x}^{2})",
+            "operation": "Divide both sides by the short-wave frequency scale $gH/L^{2}$ from 9.68.",
+            "explanation": "Yields the target scaling 9.70.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "short_wave_gravity_dominated_9_70"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.68"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not explicitly state the equal-component convention $k_x^2 \\sim k_y^2 \\sim 1/L^2$ or the equality $\\alpha_y \\simeq \\alpha_x$ used to isolate $\\alpha_x$ and obtain the factor 2; a different wave orientation or grid convention could retain both $\\alpha_x$ and $\\alpha_y$ or change the O(1) prefactor.",
+          "∼ is encoded as same-order existence of a positive constant."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "short_wave_dispersion_difference_9_70",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq70 (ω ωtilde αx g H L : ℝ) : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    (ω ^ 2 - ωtilde ^ 2) / (g * H / L ^ 2) = c * (2 * (1 - αx ^ 2))",
+        "declarationCode": "theorem short_wave_dispersion_difference_9_70 (ω ωtilde αx g H L : ℝ) :\n    gfd09_eq70 ω ωtilde αx g H L ↔\n      ∃ c : ℝ, 0 < c ∧\n        (ω ^ 2 - ωtilde ^ 2) / (g * H / L ^ 2) = c * (2 * (1 - αx ^ 2)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "ωtilde",
+          "αx",
+          "g",
+          "H",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "short_wave_dispersion_difference_9_70",
+            "description": "Short-wave dispersion difference scaling"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.70"
+    },
+    {
+      "title": "Long-wave dispersion difference scaling",
+      "summary": "Multiplying the relative-error formula 9.67 by \\omega^2/f^2 and taking the long-wave, rotation-dominated scaling specified by 9.69 gives the leading rotational error scaling (1-\\alpha^2).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.71",
+        "9.67",
+        "9.69"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rotation_dominated_long_wave_scaling_9_71",
+          "statement": "For longer waves, L \\gtrsim R, \\omega^2 \\sim f^2, so \\omega^2/f^2 is order unity.",
+          "explanation": "This selects the long-wave regime in which the relative error of 9.67 is to be normalized by f^2.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.71",
+          "equations": [
+            "9.67",
+            "9.69"
+          ]
+        },
+        {
+          "key": "subleading_gravity_and_anisotropic_corrections_9_71",
+          "statement": "At leading long-wave order the gravity-wave weighting R^2(k_x^2+k_y^2) and the anisotropic factors 1-\\alpha_x^2 and 1-\\alpha_y^2 do not produce a term larger than 1-\\alpha^2, while the denominator 1+R^2(k_x^2+k_y^2) is order unity.",
+          "explanation": "This permits reduction of the full expression in 9.67 to the single leading rotational scaling 1-\\alpha^2, consistent with the stated ∼ relation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.71",
+          "equations": [
+            "9.67",
+            "9.69"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the relative-error formula 9.67 by \\omega^2/f^2 and taking the long-wave, rotation-dominated scaling specified by 9.69 gives the leading rotational error scaling (1-\\alpha^2).",
+        "steps": [
+          {
+            "previousExpression": "(\\omega^2-\\tilde{\\omega}^2)/\\omega^2 = [(1-\\alpha^2)+R^2((1-\\alpha_x^2)k_x^2+(1-\\alpha_y^2)k_y^2)]/[1+R^2(k_x^2+k_y^2)]",
+            "resultExpression": "\\omega^2-\\tilde{\\omega}^2 = \\omega^2[(1-\\alpha^2)+R^2((1-\\alpha_x^2)k_x^2+(1-\\alpha_y^2)k_y^2)]/[1+R^2(k_x^2+k_y^2)]",
+            "operation": "Multiply equation 9.67 by \\omega^2",
+            "explanation": "Converts the relative error into the absolute squared-frequency error relevant to normalization by f^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.69"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^2-\\tilde{\\omega}^2 = \\omega^2[(1-\\alpha^2)+R^2((1-\\alpha_x^2)k_x^2+(1-\\alpha_y^2)k_y^2)]/[1+R^2(k_x^2+k_y^2)]",
+            "resultExpression": "(\\omega^2-\\tilde{\\omega}^2)/f^2 = (\\omega^2/f^2)[(1-\\alpha^2)+R^2((1-\\alpha_x^2)k_x^2+(1-\\alpha_y^2)k_y^2)]/[1+R^2(k_x^2+k_y^2)]",
+            "operation": "Divide both sides by f^2",
+            "explanation": "Produces the left-hand side of the target and exposes the long-wave factor \\omega^2/f^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.69"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\omega^2-\\tilde{\\omega}^2)/f^2 = (\\omega^2/f^2)[(1-\\alpha^2)+R^2((1-\\alpha_x^2)k_x^2+(1-\\alpha_y^2)k_y^2)]/[1+R^2(k_x^2+k_y^2)]",
+            "resultExpression": "(\\omega^2-\\tilde{\\omega}^2)/f^2 \\sim (1-\\alpha^2)",
+            "operation": "Apply the long-wave rotational asymptotic order and retain the leading rotational factor",
+            "explanation": "With \\omega^2 \\sim f^2 and an order-one denominator, the leading long-wave contribution is the rotational factor 1-\\alpha^2; the remaining terms enter only at comparable-or-smaller asymptotic order, as encoded by ∼.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rotation_dominated_long_wave_scaling_9_71",
+              "subleading_gravity_and_anisotropic_corrections_9_71"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.67",
+              "9.69"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The text states 9.71 with a ∼ scaling rather than an exact equality, so order-unity prefactors and possible same-order directional corrections are not specified.",
+          "The definitions of \\alpha, \\alpha_x and \\alpha_y are not included in the supplied target context; the derivation takes equation 9.67 as the starting exact expression.",
+          "∼ is encoded as same-order existence of a positive constant."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "long_wave_dispersion_difference_9_71",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq71 (ω ωtilde α f : ℝ) : Prop :=\n  ∃ c : ℝ, 0 < c ∧ (ω ^ 2 - ωtilde ^ 2) / f ^ 2 = c * (1 - α ^ 2)",
+        "declarationCode": "theorem long_wave_dispersion_difference_9_71 (ω ωtilde α f : ℝ) :\n    gfd09_eq71 ω ωtilde α f ↔\n      ∃ c : ℝ, 0 < c ∧ (ω ^ 2 - ωtilde ^ 2) / f ^ 2 = c * (1 - α ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ω",
+          "ωtilde",
+          "α",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "long_wave_dispersion_difference_9_71",
+            "description": "Long-wave dispersion difference scaling"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.71"
+    },
+    {
+      "title": "Depth-averaged velocity definition",
+      "summary": "Equation 9.72 is introduced directly as the definition of the depth-averaged horizontal velocity rather than derived from earlier numbered equations; the bottom level and positive total depth specify the integral limits and normalization.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "9.72"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bottom_and_total_depth_definition_9_72",
+          "statement": "The vertical coordinate runs from the bottom z = b to the surface level z = b + h, where h is the total depth.",
+          "explanation": "These definitions fix the limits and normalization of the depth-average integrals.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.72",
+          "equations": []
+        },
+        {
+          "key": "positive_total_depth_9_72",
+          "statement": "h > 0, so division by the total depth h is defined.",
+          "explanation": "The normalization 1/h in both depth averages requires a nonzero total depth.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.72",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.72 is introduced directly as the definition of the depth-averaged horizontal velocity rather than derived from earlier numbered equations; the bottom level and positive total depth specify the integral limits and normalization.",
+        "steps": [
+          {
+            "previousExpression": "u(x,y,z,t), v(x,y,z,t), with b <= z <= b + h",
+            "resultExpression": "\\bar{u} = \\frac{1}{h} \\int_{b}^{b+h} u dz, \\quad \\bar{v} = \\frac{1}{h} \\int_{b}^{b+h} v dz",
+            "operation": "Define each depth-averaged component by integrating over the total depth and dividing by h.",
+            "explanation": "This is the defining averaging operation presented by the textbook, not an equation obtained from prior numbered relations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "bottom_and_total_depth_definition_9_72",
+              "positive_total_depth_9_72"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses actual interval integrals ∫_b^{b+h}."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "depth_average_9_72",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq72 (u v : ℝ → ℝ) (b h ubar vbar : ℝ) : Prop :=\n  ubar = (1 / h) * (∫ z in b..(b + h), u z) ∧\n    vbar = (1 / h) * (∫ z in b..(b + h), v z)",
+        "declarationCode": "theorem depth_average_9_72 (u v : ℝ → ℝ) (b h ubar vbar : ℝ) :\n    gfd09_eq72 u v b h ubar vbar ↔\n      ubar = (1 / h) * (∫ z in b..(b + h), u z) ∧\n        vbar = (1 / h) * (∫ z in b..(b + h), v z) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "v",
+          "b",
+          "h",
+          "ubar",
+          "vbar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "depth_average_9_72",
+            "description": "Depth-averaged velocity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.72"
+    },
+    {
+      "title": "Vertical diffusion with forcing",
+      "summary": "Rearranging the earlier x-momentum equation 4.21a and grouping all terms except the local time derivative and vertical diffusion into F(u) yields equation 9.73.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.73",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "f_gathers_remaining_terms_9_73",
+          "statement": "F(u) denotes the sum of all terms of the x-momentum equation other than du/dt and the vertical diffusion term d/dz(nu_E du/dz).",
+          "explanation": "This grouping allows the explicit remainder of the rearranged x-momentum equation to be written as F(u), producing equation 9.73.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.73",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Rearranging the earlier x-momentum equation 4.21a and grouping all terms except the local time derivative and vertical diffusion into F(u) yields equation 9.73.",
+        "steps": [
+          {
+            "previousExpression": "du/dt + u du/dx + v du/dy + w du/dz - f v = -(1/rho_0) dp/dx + d/dx(A du/dx) + d/dy(A du/dy) + d/dz(nu_E du/dz)",
+            "resultExpression": "du/dt = d/dz(nu_E du/dz) - u du/dx - v du/dy - w du/dz + f v - (1/rho_0) dp/dx + d/dx(A du/dx) + d/dy(A du/dy)",
+            "operation": "Isolate du/dt and place the vertical diffusion term explicitly on the right-hand side.",
+            "explanation": "This preserves every term of the x-momentum equation while separating the time derivative and vertical diffusion from the rest.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "du/dt = d/dz(nu_E du/dz) - u du/dx - v du/dy - w du/dz + f v - (1/rho_0) dp/dx + d/dx(A du/dx) + d/dy(A du/dy)",
+            "resultExpression": "du/dt = d/dz(nu_E du/dz) + F(u)",
+            "operation": "Replace the sum of all terms except du/dt and vertical diffusion by F(u).",
+            "explanation": "This is precisely the definition of F(u) stated in the source text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "f_gathers_remaining_terms_9_73"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text refers generally to the three-dimensional x-momentum equation without printing its earlier equation number; equation 4.21a is used because its terms include the complete remainder represented by F(u). Earlier equivalent x-momentum equations such as 4.7a or the boundary-layer form 8.39a could also be rearranged into the same grouped form.",
+          "ut, visc and Fu are scalar placeholders for ∂t u, ∂z(νE∂z u), F(u)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_diffusion_9_73",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq73 (ut visc Fu : ℝ) : Prop :=\n  ut = visc + Fu",
+        "declarationCode": "theorem vertical_diffusion_9_73 (ut visc Fu : ℝ) :\n    gfd09_eq73 ut visc Fu ↔ ut = visc + Fu :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "visc",
+          "Fu"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_diffusion_9_73",
+            "description": "Vertical diffusion with forcing"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.73"
+    },
+    {
+      "title": "Depth-integrated momentum balance",
+      "summary": "Vertical integration of the momentum equation 9.73 over the layer from b to b+h, division by h, insertion of the surface and bottom stress flux conditions analogous to 4.34, and application of the depth-average convention to F(u) yield equation 9.74.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.74",
+        "9.73",
+        "9.72",
+        "4.34"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "boundary_flux_conditions_9_74",
+          "statement": "At z = b+h, ν_E ∂u/∂z = τ^x/ρ0; at z = b, ν_E ∂u/∂z = τ_b^x/ρ0, with the bottom relation understood as the analog of (4.34) stated in the source text.",
+          "explanation": "These endpoint flux values produce the surface and bottom stress terms after integrating the vertical diffusion term.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.74",
+          "equations": [
+            "9.73",
+            "9.72",
+            "4.34"
+          ]
+        },
+        {
+          "key": "nonsingular_division_9_74",
+          "statement": "h ≠ 0 (physically h > 0) and ρ0 ≠ 0.",
+          "explanation": "The integrated equation is divided by h, and each stress term is divided by ρ0 h.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.74",
+          "equations": [
+            "9.73",
+            "9.72",
+            "4.34"
+          ]
+        },
+        {
+          "key": "vertical_integrability_9_74",
+          "statement": "F(u) is integrable on [b, b+h] and ν_E ∂u/∂z is differentiable in z so that the fundamental theorem of calculus applies.",
+          "explanation": "This permits ∫ ∂/∂z(ν_E ∂u/∂z) dz to collapse to endpoint flux values.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.74",
+          "equations": [
+            "9.73",
+            "9.72",
+            "4.34"
+          ]
+        },
+        {
+          "key": "vertical_averaging_extends_to_F_9_74",
+          "statement": "The overbar denotes the same depth average as in 9.72, so overline{F(u)} = (1/h) ∫_b^{b+h} F(u) dz.",
+          "explanation": "The target uses an overbar on F(u), whereas 9.72 explicitly defines the averaging notation only for u and v.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.74",
+          "equations": [
+            "9.73",
+            "9.72",
+            "4.34"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Vertical integration of the momentum equation 9.73 over the layer from b to b+h, division by h, insertion of the surface and bottom stress flux conditions analogous to 4.34, and application of the depth-average convention to F(u) yield equation 9.74.",
+        "steps": [
+          {
+            "previousExpression": "∂u/∂t = ∂/∂z(ν_E ∂u/∂z) + F(u)",
+            "resultExpression": "(1/h) ∫_b^{b+h} ∂u/∂t dz = (1/h)[ν_E ∂u/∂z]_b^{b+h} + (1/h) ∫_b^{b+h} F(u) dz",
+            "operation": "Integrate the equation in z from b to b+h, apply the fundamental theorem in z to the diffusion term, and divide by h.",
+            "explanation": "This produces the target left-hand side and separates the diffusive flux contribution from the vertically averaged F(u).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_integrability_9_74",
+              "nonsingular_division_9_74"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.73",
+              "9.72",
+              "4.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(1/h)[ν_E ∂u/∂z]_b^{b+h}",
+            "resultExpression": "τ^x/(ρ0 h) - τ_b^x/(ρ0 h)",
+            "operation": "Substitute the upper and lower boundary flux conditions into the endpoint bracket.",
+            "explanation": "The upper endpoint gives τ^x/ρ0, while subtracting the lower endpoint τ_b^x/ρ0 gives the two stress terms in 9.74.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_flux_conditions_9_74"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.73",
+              "9.72",
+              "4.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(1/h) ∫_b^{b+h} F(u) dz",
+            "resultExpression": "overline{F(u)}",
+            "operation": "Identify the vertical integral divided by h with the depth-average notation.",
+            "explanation": "This matches the final term of 9.74, which retains the average of F(u) rather than replacing it by F of the averaged velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_averaging_extends_to_F_9_74"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.73",
+              "9.72",
+              "4.34"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The bottom flux condition is not displayed separately in the supplied excerpt; it is inferred from the statement that boundary conditions similar to (4.34) have been used for the bottom stress and from the explicit bottom-stress term in 9.74.",
+          "Equation 9.72 explicitly defines averaging for u and v; extending the same overbar convention to F(u) is a natural notational inference rather than a separately displayed definition.",
+          "Uses actual interval integral ∫_b^{b+h} ∂t u dz; Fbar is the depth-averaged forcing."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "depth_integrated_momentum_9_74",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq74 (ut : ℝ → ℝ) (b h rho0 taux taubx Fbar : ℝ) : Prop :=\n  (1 / h) * (∫ z in b..(b + h), ut z) =\n    taux / (rho0 * h) - taubx / (rho0 * h) + Fbar",
+        "declarationCode": "theorem depth_integrated_momentum_9_74 (ut : ℝ → ℝ) (b h rho0 taux taubx Fbar : ℝ) :\n    gfd09_eq74 ut b h rho0 taux taubx Fbar ↔\n      (1 / h) * (∫ z in b..(b + h), ut z) =\n        taux / (rho0 * h) - taubx / (rho0 * h) + Fbar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "b",
+          "h",
+          "rho0",
+          "taux",
+          "taubx",
+          "Fbar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "depth_integrated_momentum_9_74",
+            "description": "Depth-integrated momentum balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.74"
+    },
+    {
+      "title": "Non-commutation of averaging and forcing",
+      "summary": "Using the depth-average definition in (9.72) together with the averaged nonlinear term in (9.74), decomposing u into its column mean and vertical fluctuation gives overline F(u) = F(bar u) plus a residual depth average; under the implicit nonlinearity and nonzero-variation assumptions this residual is nonzero, yielding (9.75).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.75",
+        "9.72",
+        "9.74"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonlinear_F_noncommuting_average_9_75",
+          "statement": "The operator F does not commute with vertical depth averaging; in particular, F is treated as nonlinear in u.",
+          "explanation": "If F were linear, depth averaging would commute with F and equality would hold.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.75",
+          "equations": [
+            "9.72",
+            "9.74"
+          ]
+        },
+        {
+          "key": "nonzero_vertical_fluctuation_9_75",
+          "statement": "The local velocity varies over the column, so u(z) = bar u + u'(z) with a nonzero depth-varying fluctuation u'(z).",
+          "explanation": "A vertically uniform velocity would make every sample equal to the mean, leaving no nonlinear averaging residual.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.75",
+          "equations": [
+            "9.72",
+            "9.74"
+          ]
+        },
+        {
+          "key": "nonzero_nonlinear_residual_mean_9_75",
+          "statement": "The depth average of the nonlinear residual R_F arising from F(bar u + u') - F(bar u) is nonzero for the considered fluid column.",
+          "explanation": "This condition is needed to strengthen generic noncommutation to the strict inequality in (9.75).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.75",
+          "equations": [
+            "9.72",
+            "9.74"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the depth-average definition in (9.72) together with the averaged nonlinear term in (9.74), decomposing u into its column mean and vertical fluctuation gives overline F(u) = F(bar u) plus a residual depth average; under the implicit nonlinearity and nonzero-variation assumptions this residual is nonzero, yielding (9.75).",
+        "steps": [
+          {
+            "previousExpression": "u(z)",
+            "resultExpression": "u(z) = \\bar{u} + u'(z), with (1/h) \\int_b^{b+h} u'(z) dz = 0",
+            "operation": "Decompose the local velocity into its depth mean and zero-mean vertical fluctuation.",
+            "explanation": "This applies the column average defined in (9.72).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_vertical_fluctuation_9_75"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.72",
+              "9.74"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F(u(z)) = F(\\bar{u} + u'(z))",
+            "resultExpression": "F(\\bar{u} + u'(z)) = F(\\bar{u}) + R_F(\\bar{u}, u'(z))",
+            "operation": "Separate the mean-state value of F from the nonlinear residual.",
+            "explanation": "For nonlinear F, the residual contains dependence on the vertical fluctuation that is not determined by bar u alone.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonlinear_F_noncommuting_average_9_75"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.72",
+              "9.74"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\overline{F(u)} = (1/h) \\int_b^{b+h} F(\\bar{u} + u'(z)) dz",
+            "resultExpression": "\\overline{F(u)} = F(\\bar{u}) + (1/h) \\int_b^{b+h} R_F(\\bar{u}, u'(z)) dz",
+            "operation": "Depth-average the decomposed F(u).",
+            "explanation": "F(bar u) is independent of z and therefore pulls outside the vertical integral.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonlinear_F_noncommuting_average_9_75"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.72",
+              "9.74"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\overline{F(u)} = F(\\bar{u}) + (1/h) \\int_b^{b+h} R_F dz",
+            "resultExpression": "\\overline{F(u)} \\neq F(\\bar{u})",
+            "operation": "Drop the nonzero residual mean from the equality.",
+            "explanation": "The strict inequality follows when the depth-averaged nonlinear residual is nonzero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_nonlinear_residual_mean_9_75"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.72",
+              "9.74"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied context does not specify the functional form of F or the vertical profile u(z), and it does not prove that the residual average is nonzero; these are carried as implicit assumptions.",
+          "The inequality is therefore generic rather than universal: linear F or a vertically uniform velocity would restore equality.",
+          "Fbar and Fubar represent the averaged forcing and F(ū)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "average_nonseparable_9_75",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq75 (Fbar Fubar : ℝ) : Prop := Fbar ≠ Fubar",
+        "declarationCode": "theorem average_nonseparable_9_75 (Fbar Fubar : ℝ) :\n    gfd09_eq75 Fbar Fubar ↔ Fbar ≠ Fubar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Fbar",
+          "Fubar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "average_nonseparable_9_75",
+            "description": "Non-commutation of averaging and forcing"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.75"
+    },
+    {
+      "title": "Linear bottom friction",
+      "summary": "Equation 9.76 is the componentwise definition of the textbook's chosen linear bottom-friction parameterization; it is a model closure premise rather than a consequence of earlier numbered equations.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.76"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "linear_bottom_friction_closure_9_76",
+          "statement": "The textbook adopts the simplest bottom-stress closure, making bottom friction linear in and opposite to the horizontal velocity.",
+          "explanation": "This is a chosen parameterization of bottom stress, not an equation obtained algebraically from prior momentum equations.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.76",
+          "equations": []
+        },
+        {
+          "key": "linear_friction_coefficient_9_76",
+          "statement": "The proportionality uses a single coefficient r with dimensions of velocity and a reference-density factor rho0.",
+          "explanation": "The coefficient r fixes the strength of the linear drag, while rho0 converts its dimensions to those of stress.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.76",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.76 is the componentwise definition of the textbook's chosen linear bottom-friction parameterization; it is a model closure premise rather than a consequence of earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The numerical or empirical determination of the drag coefficient r is not supplied and is external to the governing equations."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "linear_bottom_friction_9_76",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq76 (taubx tauby r rho0 u v : ℝ) : Prop :=\n  taubx = -r * rho0 * u ∧ tauby = -r * rho0 * v",
+        "declarationCode": "theorem linear_bottom_friction_9_76 (taubx tauby r rho0 u v : ℝ) :\n    gfd09_eq76 taubx tauby r rho0 u v ↔\n      taubx = -r * rho0 * u ∧ tauby = -r * rho0 * v :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "taubx",
+          "tauby",
+          "r",
+          "rho0",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_bottom_friction_9_76",
+            "description": "Linear bottom friction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.76"
+    },
+    {
+      "title": "Quadratic bottom drag",
+      "summary": "Equation 9.77 is introduced as a primitive quadratic turbulent bottom-stress closure; the supplied context provides no operation deriving it from earlier equations and instead refers to Chapter 14 for the stress formulation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.77"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "quadratic_turbulent_bottom_stress_closure_9_77",
+          "statement": "The turbulent stress at the bottom boundary layer is represented as a quadratic function of the horizontal velocity rather than by the linear stress law.",
+          "explanation": "This modeling closure supplies the functional form of the bottom stress and is introduced directly rather than derived from earlier numbered equations.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.77",
+          "equations": []
+        },
+        {
+          "key": "drag_coefficient_unspecified_dependence_9_77",
+          "statement": "The drag coefficient C_d is either constant or depends on the flow.",
+          "explanation": "The equation leaves the closure of C_d unspecified, so the target cannot be derived algebraically from earlier equations within the supplied context.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.77",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.77 is introduced as a primitive quadratic turbulent bottom-stress closure; the supplied context provides no operation deriving it from earlier equations and instead refers to Chapter 14 for the stress formulation.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text contains no derivation of equation 9.77 from earlier numbered equations; it refers to Chapter 14, which is not included.",
+          "The flow dependence of the drag coefficient C_d is not specified in the supplied context.",
+          "Uses Real.sqrt for sqrt(u²+v²)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "quadratic_bottom_friction_9_77",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq77 (taubx tauby rho0 Cd u v : ℝ) : Prop :=\n  taubx = -rho0 * Cd * Real.sqrt (u ^ 2 + v ^ 2) * u ∧\n    tauby = -rho0 * Cd * Real.sqrt (u ^ 2 + v ^ 2) * v",
+        "declarationCode": "theorem quadratic_bottom_friction_9_77 (taubx tauby rho0 Cd u v : ℝ) :\n    gfd09_eq77 taubx tauby rho0 Cd u v ↔\n      taubx = -rho0 * Cd * Real.sqrt (u ^ 2 + v ^ 2) * u ∧\n        tauby = -rho0 * Cd * Real.sqrt (u ^ 2 + v ^ 2) * v :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "taubx",
+          "tauby",
+          "rho0",
+          "Cd",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "quadratic_bottom_friction_9_77",
+            "description": "Quadratic bottom drag"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.77"
+    },
+    {
+      "title": "Pressure-gradient scale",
+      "summary": "In steady depth-averaged momentum balance, the wind-stress acceleration τ/(ρ0 h) is canceled at leading order by the adverse pressure-gradient acceleration g ∂η/∂x, yielding ∂η/∂x ≈ τ/(ρ0 g h).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.78",
+        "9.74",
+        "9.4a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "steady_equilibrium_9_78",
+          "statement": "The wind-driven sea-surface setup is in steady equilibrium, so the local momentum tendency vanishes.",
+          "explanation": "Equation 9.74 contains a time-derivative term; setting it to zero is required for an equilibrium force balance.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.78",
+          "equations": [
+            "9.74",
+            "9.4a"
+          ]
+        },
+        {
+          "key": "leading_order_force_balance_9_78",
+          "statement": "At leading order only the wind-stress acceleration and the adverse surface pressure-gradient acceleration are retained; bottom stress, Coriolis effects, advection, and lateral mixing are neglected or treated as smaller corrections.",
+          "explanation": "This reduces the depth-averaged momentum budget to the simple cancellation described in the figure caption.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.78",
+          "equations": [
+            "9.74",
+            "9.4a"
+          ]
+        },
+        {
+          "key": "scalar_wind_stress_along_setup_direction_9_78",
+          "statement": "τ denotes the wind-stress component acting in the setup direction x, so τ is the positive magnitude of τ^x.",
+          "explanation": "Allows equation 9.74's component τ^x/(ρ0 h) to be written as the scalar τ/(ρ0 h).",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.78",
+          "equations": [
+            "9.74",
+            "9.4a"
+          ]
+        },
+        {
+          "key": "positive_gravity_9_78",
+          "statement": "The gravitational acceleration g is positive and nonzero, so division by g is valid.",
+          "explanation": "Needed to rearrange g ∂η/∂x ≈ τ/(ρ0 h) into the target form.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.78",
+          "equations": [
+            "9.74",
+            "9.4a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In steady depth-averaged momentum balance, the wind-stress acceleration τ/(ρ0 h) is canceled at leading order by the adverse pressure-gradient acceleration g ∂η/∂x, yielding ∂η/∂x ≈ τ/(ρ0 g h).",
+        "steps": [
+          {
+            "previousExpression": "0 ≈ τ/(ρ0 h) - τ_b/(ρ0 h) + overline{F(u)} (steady form of 9.74)",
+            "resultExpression": "0 ≈ τ/(ρ0 h) - g ∂η/∂x",
+            "operation": "Neglect bottom stress and lateral/averaged corrections, and identify the dominant internal acceleration with the shallow-water pressure-gradient acceleration from 9.4a while dropping Coriolis and advection.",
+            "explanation": "This expresses the equilibrium of wind-stress forcing against the adverse surface slope.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "steady_equilibrium_9_78",
+              "leading_order_force_balance_9_78",
+              "scalar_wind_stress_along_setup_direction_9_78"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.74",
+              "9.4a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0 ≈ τ/(ρ0 h) - g ∂η/∂x",
+            "resultExpression": "g ∂η/∂x ≈ τ/(ρ0 h)",
+            "operation": "Move the pressure-gradient term to the opposite side.",
+            "explanation": "The wind-driven piling of water requires a positive surface slope in the setup direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.74",
+              "9.4a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "g ∂η/∂x ≈ τ/(ρ0 h)",
+            "resultExpression": "∂η/∂x ≈ τ/(ρ0 g h)",
+            "operation": "Divide both sides by g.",
+            "explanation": "This is the target shallow-water storm-surge slope estimate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_gravity_9_78"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.74",
+              "9.4a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The equation is a leading-order estimate (≈), so neglected bottom stress, Coriolis effects, horizontal gradients of depth, and other momentum terms can modify the numerical coefficient.",
+          "The sign convention depends on taking x and τ in the onshore/setup direction; the target gives the approximate magnitude of the adverse slope.",
+          "The ≃ approximation is encoded as equality to τ/(ρ0 g h)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_gradient_scale_9_78",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq78 (etax tau rho0 g h : ℝ) : Prop :=\n  etax = tau / (rho0 * g * h)",
+        "declarationCode": "theorem pressure_gradient_scale_9_78 (etax tau rho0 g h : ℝ) :\n    gfd09_eq78 etax tau rho0 g h ↔ etax = tau / (rho0 * g * h) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etax",
+          "tau",
+          "rho0",
+          "g",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_gradient_scale_9_78",
+            "description": "Pressure-gradient scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.78"
     }
   ]
 }
