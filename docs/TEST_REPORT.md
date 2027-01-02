@@ -1618,3 +1618,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 14.34–14.39 and 14.82–14.93 (combined 1095→1113; progressive 1007→1025). Results: 16 kernel_verified + 2 semantic_reviewed (14.82, 14.87).
 - Formalization: growth-rate bound 14.34; nonlinear/mean/fluctuation equations 14.35–14.39 (L operator terms as scalar placeholders); dissipation tendency 14.82 and epsilon equation 14.83; eddy viscosity 14.84 and k-klm closure 14.85; deformation tensor 14.86 (3×3 Matrix entrywise); shear production 14.87; diffusion operator 14.88; horizontal diffusivity scalings 14.89/14.90 (Real.rpow/Real.sqrt); energy balance 14.91; flux Richardson number 14.92; TKE from k-epsilon closure 14.93 (Real.rpow 3/2).
 - Chapter 14: 36→54/75 verified (51 kernel_verified + 3 semantic_reviewed; 21 extracted). Global: 1113 verified (918 kernel_verified + 195 semantic_reviewed), extracted 479. Reinsert: ch14 inserted 21 / skipped 54; derivations 1237. typecheck, lake build (20677 jobs), npm test 38/38 pass.
+
+
+## 140. Chapter 14 Lean complete: turbulence closure coefficients and Patankar discretizations (21 equations)
+
+- Added the final 21 chapter-14 fixtures: 14.94–14.112 and eq070/eq071 (combined 1113→1134; progressive 1025→1046). Results: 19 kernel_verified + 2 semantic_reviewed (14.102, 14.103).
+- Formalization: eddy viscosity/diffusivity 14.94, 14.96/14.97 (Real.rpow/Real.sqrt); stability parameters 14.95; c_mu and c'_mu rational parameterizations 14.98/14.99; quadratic decay 14.100/14.101; vector ODEs and matrix schemes 14.102–14.106 (Fin vectors, Matrix.mulVec); linearized source 14.107 and Patankar ratio 14.108; explicit/implicit Patankar steps eq070/eq071; production-consumption ODE 14.109, Patankar source step 14.110, positivity condition 14.111 and timestep bound 14.112.
+- Chapter 14: 54→75/75 verified (70 kernel_verified + 5 semantic_reviewed; 0 extracted). Global: 1134 verified (937 kernel_verified + 197 semantic_reviewed), extracted 458. Reinsert: ch14 skipped 75; derivations 1237. typecheck, lake build (20719 jobs), npm test 38/38 pass.
+- Next in the all-formula Lean sequence: chapters 15–16 remaining equations, then chapters 17–22.

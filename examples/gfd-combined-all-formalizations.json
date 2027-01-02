@@ -162422,6 +162422,2946 @@
         "fidelityGaps": []
       },
       "equationNumber": "14.93"
+    },
+    {
+      "title": "Eddy viscosity with flux Richardson number",
+      "summary": "Substituting the equilibrium k from (14.93) into the mixing-length form of the eddy viscosity yields nu_E=(c_mu/c_mu^0)^(3/2) l_m^2 M sqrt(1-R_f), equation (14.94).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.94",
+        "14.93",
+        "14.84",
+        "5.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_94_kolmogorov_length_relation_14_94",
+          "statement": "Use epsilon=(c_mu^0)^(3/4) k^(3/2)/l_m to express the dissipation rate in terms of k and l_m.",
+          "explanation": "The derivation uses the Kolmogorov length-scale relation when eliminating epsilon from the eddy-viscosity expression.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.94",
+          "equations": [
+            "14.93",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_94_eddy_viscosity_relation_14_94",
+          "statement": "nu_E=c_mu k^2/epsilon (14.84), equivalently nu_E=(c_mu/(c_mu^0)^(3/4)) l_m sqrt(k).",
+          "explanation": "This is the k-epsilon eddy-viscosity parameterization whose mixing-length form is needed here.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.94",
+          "equations": [
+            "14.93",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_94_k_from_equilibrium_14_94",
+          "statement": "Use k = c_mu/(c_mu^0)^(3/2) l_m^2 M^2 (1-R_f) from (14.93).",
+          "explanation": "This is the k value supplied by the equilibrium production-dissipation balance with the R_f factor.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.94",
+          "equations": [
+            "14.93",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_94_constant_calibration_14_94",
+          "statement": "c_mu and c_mu^0 are constants.",
+          "explanation": "They are the fixed calibration coefficients of the closure.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.94",
+          "equations": [
+            "14.93",
+            "14.84",
+            "5.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the equilibrium k from (14.93) into the mixing-length form of the eddy viscosity yields nu_E=(c_mu/c_mu^0)^(3/2) l_m^2 M sqrt(1-R_f), equation (14.94).",
+        "steps": [
+          {
+            "previousExpression": "\\nu_E=\\frac{c_\\mu k^2}{\\epsilon},\\qquad \\epsilon=(c_\\mu^0)^{3/4}\\frac{k^{3/2}}{l_m}",
+            "resultExpression": "\\nu_E=\\frac{c_\\mu}{(c_\\mu^0)^{3/4}}l_m\\sqrt{k}",
+            "operation": "Eliminate epsilon from the k-epsilon expression for nu_E.",
+            "explanation": "The factor c_mu/(c_mu^0)^(3/4) l_m is the standard mixing-length eddy-viscosity form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_94_kolmogorov_length_relation_14_94",
+              "c14_94_eddy_viscosity_relation_14_94"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.93",
+              "14.84",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nu_E=\\frac{c_\\mu}{(c_\\mu^0)^{3/4}}l_m\\sqrt{k},\\qquad k=\\frac{c_\\mu}{(c_\\mu^0)^{3/2}}l_m^2M^2(1-R_f)",
+            "resultExpression": "\\nu_E=\\left(\\frac{c_\\mu}{c_\\mu^0}\\right)^{3/2}l_m^2M\\sqrt{1-R_f}",
+            "operation": "Insert the equilibrium k and simplify the square root.",
+            "explanation": "sqrt(k)=sqrt(c_mu)/(c_mu^0)^(3/4) l_m M sqrt(1-R_f). Multiplying by c_mu l_m/(c_mu^0)^(3/4) gives (14.94); this recovers the Prandtl closure with a stratification-dependent factor sqrt(1-R_f).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_94_k_from_equilibrium_14_94",
+              "c14_94_constant_calibration_14_94"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.93",
+              "14.84",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.rpow and Real.sqrt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "eddy_viscosity_14_94",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq94\n    (nuE cMu cMu0 lm M Rf : ℝ) : Prop :=\n  nuE = Real.rpow (cMu / cMu0) (3 / 2 : ℝ) * lm ^ 2 * M * Real.sqrt (1 - Rf)",
+        "declarationCode": "theorem eddy_viscosity_14_94 (nuE cMu cMu0 lm M Rf : ℝ) :\n    gfd14_eq94 nuE cMu cMu0 lm M Rf ↔\n      nuE = Real.rpow (cMu / cMu0) (3 / 2 : ℝ) * lm ^ 2 * M *\n        Real.sqrt (1 - Rf) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "cMu",
+          "cMu0",
+          "lm",
+          "M",
+          "Rf"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "eddy_viscosity_14_94",
+            "description": "Eddy viscosity with flux Richardson number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.94"
+    },
+    {
+      "title": "Stability parameters alpha_N and alpha_M",
+      "summary": "Equation (14.95) defines the two dimensionless stability parameters alpha_N=k^2 N^2/epsilon^2 and alpha_M=k^2 M^2/epsilon^2 by normalizing N^2 and M^2 with the squared turbulent time scale (k/epsilon)^2.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "14.95",
+        "14.23",
+        "14.24",
+        "14.84"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_95_epsilon_time_scale_14_95",
+          "statement": "k and epsilon provide the turbulent time scale k/epsilon, so k^2/epsilon^2 has dimensions of time squared.",
+          "explanation": "The two-equation closure variables k and epsilon define the temporal scale used to nondimensionalize the stability parameters.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.95",
+          "equations": [
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_95_dimensionless_stability_parameters_14_95",
+          "statement": "alpha_N and alpha_M are defined as the dimensionless combinations (k^2/epsilon^2)N^2 and (k^2/epsilon^2)M^2.",
+          "explanation": "The text introduces these two quantities in (14.95) as the dimensionless stability parameters for algebraic second-order closures.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.95",
+          "equations": [
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_95_mean_shear_scales_14_95",
+          "statement": "N^2 is the squared buoyancy frequency and M^2 is the squared mean vertical shear (Prandtl frequency).",
+          "explanation": "These are the stratification and shear scales already defined in (14.23), (14.24) and generalized in (14.87).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.95",
+          "equations": [
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.95) defines the two dimensionless stability parameters alpha_N=k^2 N^2/epsilon^2 and alpha_M=k^2 M^2/epsilon^2 by normalizing N^2 and M^2 with the squared turbulent time scale (k/epsilon)^2.",
+        "steps": [
+          {
+            "previousExpression": "N^2\\ \\text{and}\\ M^2\\ \\text{from (14.23),(14.24)},\\qquad k^2/\\epsilon^2\\ \\text{from (14.84)}",
+            "resultExpression": "\\alpha_N=\\frac{k^2}{\\epsilon^2}N^2,\\qquad \\alpha_M=\\frac{k^2}{\\epsilon^2}M^2",
+            "operation": "Multiply N^2 and M^2 by the squared turbulent time scale k^2/epsilon^2.",
+            "explanation": "The dimensions are T^2 times T^(-2), so both groups are dimensionless. This is the definition (14.95) used for the stability functions in algebraic second-order closures.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_95_epsilon_time_scale_14_95",
+              "c14_95_dimensionless_stability_parameters_14_95",
+              "c14_95_mean_shear_scales_14_95"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.23",
+              "14.24",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\alpha_N=\\frac{k^2}{\\epsilon^2}N^2,\\qquad \\alpha_M=\\frac{k^2}{\\epsilon^2}M^2",
+            "resultExpression": "\\frac{\\alpha_N}{\\alpha_M}=\\frac{N^2}{M^2}=Ri",
+            "operation": "Take the ratio of the two stability parameters.",
+            "explanation": "Their ratio is the gradient Richardson number (up to the generalized definition of M^2), which is why these parameters measure the relative importance of stratification and shear.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_95_mean_shear_scales_14_95",
+              "c14_95_dimensionless_stability_parameters_14_95"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.23",
+              "14.24",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "kSq is a placeholder for k²; conjunction of the two definitions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "stability_parameters_14_95",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq95\n    (alphaN alphaM kSq eps N2 M2 : ℝ) : Prop :=\n  alphaN = kSq / eps ^ 2 * N2 ∧ alphaM = kSq / eps ^ 2 * M2",
+        "declarationCode": "theorem stability_parameters_14_95\n    (alphaN alphaM kSq eps N2 M2 : ℝ) :\n    gfd14_eq95 alphaN alphaM kSq eps N2 M2 ↔\n      alphaN = kSq / eps ^ 2 * N2 ∧ alphaM = kSq / eps ^ 2 * M2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "alphaN",
+          "alphaM",
+          "kSq",
+          "eps",
+          "N2",
+          "M2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "stability_parameters_14_95",
+            "description": "Stability parameters alpha_N and alpha_M"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.95"
+    },
+    {
+      "title": "Eddy viscosity from k and epsilon",
+      "summary": "Equation (14.96) is the k-epsilon eddy-viscosity relation (14.84) generalized to a stability-dependent coefficient c_mu=c_mu(alpha_N,alpha_M), where alpha_N and alpha_M are the dimensionless parameters of (14.95).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "14.96",
+        "14.84",
+        "14.95"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_96_stability_function_14_96",
+          "statement": "The coefficient c_mu is promoted from a constant to a stability function c_mu(alpha_N, alpha_M).",
+          "explanation": "The text says stability functions from Umlauf and Burchard (2005) are used, with c_mu becoming a function of the stability parameters.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.96",
+          "equations": [
+            "14.84",
+            "14.95"
+          ]
+        },
+        {
+          "key": "c14_96_k_epsilon_form_14_96",
+          "statement": "The eddy viscosity retains the k-epsilon dimensional form nu_E=c_mu k^2/epsilon.",
+          "explanation": "Equation (14.96) has the same k^2/epsilon structure as (14.84); only the coefficient becomes stability dependent.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.96",
+          "equations": [
+            "14.84",
+            "14.95"
+          ]
+        },
+        {
+          "key": "c14_96_algebraic_second_order_closure_14_96",
+          "statement": "The stability functions arise from algebraic second-order turbulence closures in which the Reynolds stresses are expressed in terms of mean-flow characteristics.",
+          "explanation": "The text introduces (14.95) as the dimensionless variables used by all algebraic second-order schemes and then gives (14.96) as an example.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.96",
+          "equations": [
+            "14.84",
+            "14.95"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.96) is the k-epsilon eddy-viscosity relation (14.84) generalized to a stability-dependent coefficient c_mu=c_mu(alpha_N,alpha_M), where alpha_N and alpha_M are the dimensionless parameters of (14.95).",
+        "steps": [
+          {
+            "previousExpression": "\\nu_E=c_\\mu\\frac{k^2}{\\epsilon}\\quad\\text{with constant }c_\\mu",
+            "resultExpression": "\\nu_E=c_\\mu(\\alpha_N,\\alpha_M)\\frac{k^2}{\\epsilon}",
+            "operation": "Promote c_mu from a constant to a stability function of the two dimensionless parameters (14.95).",
+            "explanation": "This keeps the k^2/epsilon dimensional form but lets the coefficient vary with stratification and shear, as in the algebraic second-order closures. This is (14.96).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_96_stability_function_14_96",
+              "c14_96_k_epsilon_form_14_96",
+              "c14_96_algebraic_second_order_closure_14_96"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.84",
+              "14.95"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "kSq is a placeholder for k²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "eddy_viscosity_14_96",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq96 (nuE cMu kSq eps : ℝ) : Prop :=\n  nuE = cMu * kSq / eps",
+        "declarationCode": "theorem eddy_viscosity_14_96 (nuE cMu kSq eps : ℝ) :\n    gfd14_eq96 nuE cMu kSq eps ↔ nuE = cMu * kSq / eps :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "cMu",
+          "kSq",
+          "eps"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "eddy_viscosity_14_96",
+            "description": "Eddy viscosity from k and epsilon"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.96"
+    },
+    {
+      "title": "Eddy diffusivity from k and epsilon",
+      "summary": "Equation (14.97) closes the scalar eddy diffusivity with the same k^2/epsilon stability-function form used for the momentum eddy viscosity in (14.96), substituting the scalar stability coefficient c_mu' for c_mu. The coefficient c_mu' is the second stability function of (14.99), evaluated from the dimensionless parameters of (14.95).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "14.97",
+        "14.96",
+        "14.99",
+        "14.95"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_97_scalar_diffusivity_same_k2_over_eps_14_97",
+          "statement": "The turbulent diffusivity for a scalar is represented by the same k^2/epsilon structure used for momentum, but with its own dimensionless stability coefficient c_mu'.",
+          "explanation": "The text introduces (14.97) directly after (14.96) as the companion stability-function relation for kappa_E; treating scalar mixing with this k^2/epsilon form is a closure assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.97",
+          "equations": [
+            "14.96",
+            "14.99",
+            "14.95"
+          ]
+        },
+        {
+          "key": "c14_97_c_mu_prime_is_scalar_stability_coefficient_14_97",
+          "statement": "c_mu' is the stability coefficient for scalar eddy diffusivity and is distinct from the momentum coefficient c_mu; it is a function of alpha_N and alpha_M defined in (14.99).",
+          "explanation": "The text writes kappa_E = c_mu' k^2/epsilon and immediately defines c_mu' by (14.99); the prime marks the separate scalar coefficient.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.97",
+          "equations": [
+            "14.96",
+            "14.99",
+            "14.95"
+          ]
+        },
+        {
+          "key": "c14_97_stability_parameters_from_14_95_14_97",
+          "statement": "c_mu' depends on the flow only through the dimensionless stability parameters alpha_N = k^2 N^2/epsilon^2 and alpha_M = k^2 M^2/epsilon^2.",
+          "explanation": "Equation (14.95) defines these two stability parameters and the following sentence says the stability functions are formulated in terms of them.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.97",
+          "equations": [
+            "14.96",
+            "14.99",
+            "14.95"
+          ]
+        },
+        {
+          "key": "c14_97_k_epsilon_are_turbulence_scales_14_97",
+          "statement": "k is the turbulent kinetic energy and epsilon its dissipation rate, so k^2/epsilon has the dimensions of a turbulent diffusivity and sets the magnitude of the eddy coefficients.",
+          "explanation": "In the k-epsilon closure the diffusivity scale is k^2/epsilon (k/epsilon is the corresponding time scale); this is the quantity multiplying the dimensionless stability coefficient in (14.96) and (14.97).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.97",
+          "equations": [
+            "14.96",
+            "14.99",
+            "14.95"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.97) closes the scalar eddy diffusivity with the same k^2/epsilon stability-function form used for the momentum eddy viscosity in (14.96), substituting the scalar stability coefficient c_mu' for c_mu. The coefficient c_mu' is the second stability function of (14.99), evaluated from the dimensionless parameters of (14.95).",
+        "steps": [
+          {
+            "previousExpression": "\\nu_E=c_\\mu\\frac{k^2}{\\epsilon}",
+            "resultExpression": "\\kappa_E=c_\\mu^{\\prime}\\frac{k^2}{\\epsilon}",
+            "operation": "Replace the momentum stability coefficient c_mu by the scalar stability coefficient c_mu' in the k^2/epsilon closure.",
+            "explanation": "The closure form is retained; only the dimensionless stability coefficient is specialized to scalar diffusion.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_97_scalar_diffusivity_same_k2_over_eps_14_97",
+              "c14_97_c_mu_prime_is_scalar_stability_coefficient_14_97",
+              "c14_97_k_epsilon_are_turbulence_scales_14_97"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.96",
+              "14.99",
+              "14.95"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\kappa_E=c_\\mu^{\\prime}\\frac{k^2}{\\epsilon}",
+            "resultExpression": "\\kappa_E=\\frac{s_4+s_5\\frac{k^2N^2}{\\epsilon^2}+s_6\\frac{k^2M^2}{\\epsilon^2}}{1+d_1\\frac{k^2N^2}{\\epsilon^2}+d_2\\frac{k^2M^2}{\\epsilon^2}+d_3\\frac{k^4N^2M^2}{\\epsilon^4}+d_4\\frac{k^4N^4}{\\epsilon^4}+d_5\\frac{k^4M^4}{\\epsilon^4}}\\frac{k^2}{\\epsilon}",
+            "operation": "Insert the definitions of alpha_N and alpha_M from (14.95) into the c_mu' stability function (14.99).",
+            "explanation": "This makes explicit that the coefficient multiplying k^2/epsilon depends on the local stratification frequency N and shear frequency M through alpha_N and alpha_M.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_97_c_mu_prime_is_scalar_stability_coefficient_14_97",
+              "c14_97_stability_parameters_from_14_95_14_97"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.96",
+              "14.99",
+              "14.95"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "kSq is a placeholder for k²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "eddy_diffusivity_14_97",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq97 (kappaE cMuPrime kSq eps : ℝ) : Prop :=\n  kappaE = cMuPrime * kSq / eps",
+        "declarationCode": "theorem eddy_diffusivity_14_97 (kappaE cMuPrime kSq eps : ℝ) :\n    gfd14_eq97 kappaE cMuPrime kSq eps ↔\n      kappaE = cMuPrime * kSq / eps :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kappaE",
+          "cMuPrime",
+          "kSq",
+          "eps"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "eddy_diffusivity_14_97",
+            "description": "Eddy diffusivity from k and epsilon"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.97"
+    },
+    {
+      "title": "c_mu parameterization",
+      "summary": "Equation (14.98) is the rational stability function for the momentum eddy-viscosity coefficient c_mu, expressed in terms of the two dimensionless stability parameters alpha_N and alpha_M of (14.95) and the calibrated coefficients of Table 14.1. It is an empirical algebraic-closure fit (Umlauf and Burchard 2005), used with nu_E = c_mu k^2/epsilon in (14.96).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.98",
+        "14.95",
+        "14.96"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_98_stability_depends_on_alpha_n_alpha_m_14_98",
+          "statement": "The stability coefficient c_mu is a function of the flow only through the two dimensionless stability parameters alpha_N and alpha_M.",
+          "explanation": "The text preceding (14.95) says that in all algebraic second-order turbulent closure schemes the stability functions are formulated in terms of these two parameters.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.98",
+          "equations": [
+            "14.95",
+            "14.96"
+          ]
+        },
+        {
+          "key": "c14_98_rational_fit_form_14_98",
+          "statement": "c_mu is represented by a rational function whose numerator is linear in alpha_N and alpha_M and whose denominator contains 1, alpha_N, alpha_M, alpha_N alpha_M, alpha_N^2 and alpha_M^2.",
+          "explanation": "Equation (14.98) itself is the rational stability-function fit given as an example from Umlauf and Burchard (2005).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.98",
+          "equations": [
+            "14.95",
+            "14.96"
+          ]
+        },
+        {
+          "key": "c14_98_umlauf_burchard_coefficients_14_98",
+          "statement": "The coefficients in this rational form are s0=0.10666, s1=0.01734, s2=-0.00012 and d1=0.2554, d2=0.02871, d3=0.00522, d4=0.00867, d5=-0.00003 (Table 14.1).",
+          "explanation": "Table 14.1, headed 'PARAMETERS USED IN THE CLOSURE SCHEME DERIVED FROM CANUTO et al. 2001', supplies the coefficients used with the Umlauf and Burchard (2005) stability functions.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.98",
+          "equations": [
+            "14.95",
+            "14.96"
+          ]
+        },
+        {
+          "key": "c14_98_general_not_quasi_equilibrium_variant_14_98",
+          "statement": "The displayed c_mu is the general algebraic stability function, not a quasi-equilibrium variant obtained by imposing P_s+P_b=epsilon during its derivation.",
+          "explanation": "The text following (14.99) explains that quasi-equilibrium versions result only if P_s+P_b=epsilon is used in parts of the derivation; no such constraint is applied to (14.98).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.98",
+          "equations": [
+            "14.95",
+            "14.96"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.98) is the rational stability function for the momentum eddy-viscosity coefficient c_mu, expressed in terms of the two dimensionless stability parameters alpha_N and alpha_M of (14.95) and the calibrated coefficients of Table 14.1. It is an empirical algebraic-closure fit (Umlauf and Burchard 2005), used with nu_E = c_mu k^2/epsilon in (14.96).",
+        "steps": [
+          {
+            "previousExpression": "c_\\mu=c_\\mu(\\alpha_N,\\alpha_M)",
+            "resultExpression": "c_\\mu=\\frac{s_0+s_1\\alpha_N+s_2\\alpha_M}{1+d_1\\alpha_N+d_2\\alpha_M+d_3\\alpha_N\\alpha_M+d_4\\alpha_N^2+d_5\\alpha_M^2}",
+            "operation": "Adopt the Umlauf-Burchard rational stability-function fit: a linear numerator and a quadratic denominator in the two stability parameters.",
+            "explanation": "This is the ansatz of (14.98), with the calibrated coefficients of Table 14.1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_98_stability_depends_on_alpha_n_alpha_m_14_98",
+              "c14_98_rational_fit_form_14_98",
+              "c14_98_umlauf_burchard_coefficients_14_98",
+              "c14_98_general_not_quasi_equilibrium_variant_14_98"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.95",
+              "14.96"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_\\mu=\\frac{s_0+s_1\\alpha_N+s_2\\alpha_M}{1+d_1\\alpha_N+d_2\\alpha_M+d_3\\alpha_N\\alpha_M+d_4\\alpha_N^2+d_5\\alpha_M^2}",
+            "resultExpression": "c_\\mu=\\frac{s_0+s_1\\frac{k^2N^2}{\\epsilon^2}+s_2\\frac{k^2M^2}{\\epsilon^2}}{1+d_1\\frac{k^2N^2}{\\epsilon^2}+d_2\\frac{k^2M^2}{\\epsilon^2}+d_3\\frac{k^4N^2M^2}{\\epsilon^4}+d_4\\frac{k^4N^4}{\\epsilon^4}+d_5\\frac{k^4M^4}{\\epsilon^4}}",
+            "operation": "Substitute the definitions alpha_N = k^2 N^2/epsilon^2 and alpha_M = k^2 M^2/epsilon^2 from (14.95).",
+            "explanation": "This exposes the dependence of the stability coefficient on the turbulence time scale k/epsilon and on N and M.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_98_stability_depends_on_alpha_n_alpha_m_14_98"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.95",
+              "14.96"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cMu_parameterization_14_98",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq98\n    (cMu s0 s1 s2 alphaN alphaM d1 d2 d3 d4 d5 : ℝ) : Prop :=\n  cMu = (s0 + s1 * alphaN + s2 * alphaM) /\n    (1 + d1 * alphaN + d2 * alphaM + d3 * alphaN * alphaM +\n      d4 * alphaN ^ 2 + d5 * alphaM ^ 2)",
+        "declarationCode": "theorem cMu_parameterization_14_98\n    (cMu s0 s1 s2 alphaN alphaM d1 d2 d3 d4 d5 : ℝ) :\n    gfd14_eq98 cMu s0 s1 s2 alphaN alphaM d1 d2 d3 d4 d5 ↔\n      cMu = (s0 + s1 * alphaN + s2 * alphaM) /\n        (1 + d1 * alphaN + d2 * alphaM + d3 * alphaN * alphaM +\n          d4 * alphaN ^ 2 + d5 * alphaM ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cMu",
+          "s0",
+          "s1",
+          "s2",
+          "alphaN",
+          "alphaM",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cMu_parameterization_14_98",
+            "description": "c_mu parameterization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.98"
+    },
+    {
+      "title": "c'_mu parameterization",
+      "summary": "Equation (14.99) defines the scalar stability function c_mu' entering the eddy-diffusivity closure (14.97). It has the same rational denominator as the momentum stability function (14.98) and a separate numerator with coefficients s4, s5 and s6, again as a function of alpha_N and alpha_M.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.99",
+        "14.95",
+        "14.98"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_99_stability_depends_on_alpha_n_alpha_m_14_99",
+          "statement": "c_mu' is a function of the flow only through the dimensionless stability parameters alpha_N and alpha_M.",
+          "explanation": "Like c_mu, the scalar stability coefficient in (14.99) is expressed solely in terms of the two parameters of (14.95).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.99",
+          "equations": [
+            "14.95",
+            "14.98"
+          ]
+        },
+        {
+          "key": "c14_99_shared_rational_denominator_14_99",
+          "statement": "c_mu' shares the rational denominator of (14.98) and differs only by having numerator coefficients s4, s5 and s6.",
+          "explanation": "The two displayed formulas (14.98) and (14.99) have identical denominators; the separate numerator defines the scalar-diffusivity stability function.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.99",
+          "equations": [
+            "14.95",
+            "14.98"
+          ]
+        },
+        {
+          "key": "c14_99_scalar_num_coefficients_14_99",
+          "statement": "The numerator coefficients are s4=0.11204, s5=0.00451 and s6=0.00088; the denominator uses the same d1...d5 values as (14.98).",
+          "explanation": "These are the values listed in Table 14.1 for the Umlauf and Burchard (2005) stability functions.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.99",
+          "equations": [
+            "14.95",
+            "14.98"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.99) defines the scalar stability function c_mu' entering the eddy-diffusivity closure (14.97). It has the same rational denominator as the momentum stability function (14.98) and a separate numerator with coefficients s4, s5 and s6, again as a function of alpha_N and alpha_M.",
+        "steps": [
+          {
+            "previousExpression": "c_\\mu^{\\prime}=\\frac{s_0+s_1\\alpha_N+s_2\\alpha_M}{1+d_1\\alpha_N+d_2\\alpha_M+d_3\\alpha_N\\alpha_M+d_4\\alpha_N^2+d_5\\alpha_M^2}",
+            "resultExpression": "c_\\mu^{\\prime}=\\frac{s_4+s_5\\alpha_N+s_6\\alpha_M}{1+d_1\\alpha_N+d_2\\alpha_M+d_3\\alpha_N\\alpha_M+d_4\\alpha_N^2+d_5\\alpha_M^2}",
+            "operation": "Use the (14.98) rational form as the template, retain its denominator, and replace the numerator coefficients by the scalar-diffusivity coefficients s4, s5, s6.",
+            "explanation": "This is the separate stability function for kappa_E; it shares the denominator structure with c_mu but not its numerator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_99_stability_depends_on_alpha_n_alpha_m_14_99",
+              "c14_99_shared_rational_denominator_14_99",
+              "c14_99_scalar_num_coefficients_14_99"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.95",
+              "14.98"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_\\mu^{\\prime}=\\frac{s_4+s_5\\alpha_N+s_6\\alpha_M}{1+d_1\\alpha_N+d_2\\alpha_M+d_3\\alpha_N\\alpha_M+d_4\\alpha_N^2+d_5\\alpha_M^2}",
+            "resultExpression": "c_\\mu^{\\prime}=\\frac{s_4+s_5\\frac{k^2N^2}{\\epsilon^2}+s_6\\frac{k^2M^2}{\\epsilon^2}}{1+d_1\\frac{k^2N^2}{\\epsilon^2}+d_2\\frac{k^2M^2}{\\epsilon^2}+d_3\\frac{k^4N^2M^2}{\\epsilon^4}+d_4\\frac{k^4N^4}{\\epsilon^4}+d_5\\frac{k^4M^4}{\\epsilon^4}}",
+            "operation": "Substitute the definitions of alpha_N and alpha_M from (14.95).",
+            "explanation": "As for c_mu, the scalar coefficient depends on the flow through the dimensionless stratification and shear parameters.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_99_stability_depends_on_alpha_n_alpha_m_14_99"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.95",
+              "14.98"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "cMuPrime_parameterization_14_99",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq99\n    (cMuPrime s4 s5 s6 alphaN alphaM d1 d2 d3 d4 d5 : ℝ) : Prop :=\n  cMuPrime = (s4 + s5 * alphaN + s6 * alphaM) /\n    (1 + d1 * alphaN + d2 * alphaM + d3 * alphaN * alphaM +\n      d4 * alphaN ^ 2 + d5 * alphaM ^ 2)",
+        "declarationCode": "theorem cMuPrime_parameterization_14_99\n    (cMuPrime s4 s5 s6 alphaN alphaM d1 d2 d3 d4 d5 : ℝ) :\n    gfd14_eq99 cMuPrime s4 s5 s6 alphaN alphaM d1 d2 d3 d4 d5 ↔\n      cMuPrime = (s4 + s5 * alphaN + s6 * alphaM) /\n        (1 + d1 * alphaN + d2 * alphaM + d3 * alphaN * alphaM +\n          d4 * alphaN ^ 2 + d5 * alphaM ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cMuPrime",
+          "s4",
+          "s5",
+          "s6",
+          "alphaN",
+          "alphaM",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "cMuPrime_parameterization_14_99",
+            "description": "c'_mu parameterization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.99"
+    },
+    {
+      "title": "Quadratic decay equation",
+      "summary": "Equation (14.100) is the illustrative local sink model dc/dt = -mu c^2 for a spatially uniform tracer. It is not derived from an earlier numbered equation; it is the example chosen to show that a nonlinear sink can drive a positive solution to zero and to motivate positivity-preserving discretizations.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.100"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_100_spatially_uniform_14_100",
+          "statement": "The tracer concentration c depends only on time; there are no spatial operators (no advection or diffusion) in this example.",
+          "explanation": "The text introduces the example as a quadratic sink 'without any spatial dependence', so the local balance has only the time derivative.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.100",
+          "equations": []
+        },
+        {
+          "key": "c14_100_quadratic_sink_law_14_100",
+          "statement": "The sink flux is quadratic in the concentration: loss rate = mu c^2, with mu a constant positive coefficient.",
+          "explanation": "The text says 'Take the example of a quadratic sink for a tracer c'; the displayed ODE dc/dt = -mu c^2 specifies the coefficient.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.100",
+          "equations": []
+        },
+        {
+          "key": "c14_100_positive_concentration_14_100",
+          "statement": "The concentration is positive, and the physical solution of this sink equation remains positive for positive initial data.",
+          "explanation": "The following text emphasizes that the physical solution must decrease to zero without becoming negative; this motivates the subsequent numerical discussion.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.100",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.100) is the illustrative local sink model dc/dt = -mu c^2 for a spatially uniform tracer. It is not derived from an earlier numbered equation; it is the example chosen to show that a nonlinear sink can drive a positive solution to zero and to motivate positivity-preserving discretizations.",
+        "steps": [
+          {
+            "previousExpression": "\\text{spatially uniform tracer }c(t)\\text{ with quadratic loss}",
+            "resultExpression": "\\frac{dc}{dt}=-\\mu c^2",
+            "operation": "Write the local balance for a tracer whose only process is a quadratic sink.",
+            "explanation": "With no spatial derivatives, the time rate of change equals minus the quadratic loss rate mu c^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_100_spatially_uniform_14_100",
+              "c14_100_quadratic_sink_law_14_100",
+              "c14_100_positive_concentration_14_100"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "dcdt is a placeholder for dc/dt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "quadratic_decay_14_100",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq100 (dcdt mu c : ℝ) : Prop :=\n  dcdt = -mu * c ^ 2",
+        "declarationCode": "theorem quadratic_decay_14_100 (dcdt mu c : ℝ) :\n    gfd14_eq100 dcdt mu c ↔ dcdt = -mu * c ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dcdt",
+          "mu",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "quadratic_decay_14_100",
+            "description": "Quadratic decay equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.100"
+    },
+    {
+      "title": "Quadratic decay solution",
+      "summary": "Equation (14.101) is the exact solution of the quadratic-sink ODE (14.100) with initial value c(0)=c^0: separation of variables gives 1/c = mu t + 1/c^0, hence c(t)=c^0/(1+mu t c^0). The solution decays smoothly to zero for c^0>0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.101",
+        "14.100"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_101_initial_condition_14_101",
+          "statement": "The initial condition is c(0)=c^0, with c^0 the concentration at t=0.",
+          "explanation": "The text states 'The solution starting from initial condition c^0 is' immediately before (14.101).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.101",
+          "equations": [
+            "14.100"
+          ]
+        },
+        {
+          "key": "c14_101_positive_initial_data_14_101",
+          "statement": "c^0 > 0 and mu > 0, so the solution is finite and positive for t>=0.",
+          "explanation": "The text discusses the solution for positive initial conditions; if c^0 is negative it diverges at finite time.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.101",
+          "equations": [
+            "14.100"
+          ]
+        },
+        {
+          "key": "c14_101_constant_mu_14_101",
+          "statement": "mu is constant in time (and space) in this example.",
+          "explanation": "mu is the fixed coefficient of the quadratic sink in (14.100), not a function of c or t.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.101",
+          "equations": [
+            "14.100"
+          ]
+        },
+        {
+          "key": "c14_101_separable_positive_branch_14_101",
+          "statement": "On the positive branch c>0 the separable ODE can be divided by c^2 and integrated in time.",
+          "explanation": "This is the standard integration step used to obtain the closed-form solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.101",
+          "equations": [
+            "14.100"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.101) is the exact solution of the quadratic-sink ODE (14.100) with initial value c(0)=c^0: separation of variables gives 1/c = mu t + 1/c^0, hence c(t)=c^0/(1+mu t c^0). The solution decays smoothly to zero for c^0>0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{dc}{dt}=-\\mu c^2",
+            "resultExpression": "\\frac{dc}{c^2}=-\\mu\\,dt",
+            "operation": "Separate variables on the positive branch c>0.",
+            "explanation": "Divide by c^2 and multiply by dt.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_101_separable_positive_branch_14_101"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.100"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dc}{c^2}=-\\mu\\,dt",
+            "resultExpression": "\\frac{1}{c}=\\mu t + C",
+            "operation": "Integrate both sides and multiply by -1.",
+            "explanation": "Integration gives -1/c = -mu t + C; multiplying by -1 and renaming the integration constant gives 1/c = mu t + C.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_101_separable_positive_branch_14_101",
+              "c14_101_constant_mu_14_101"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.100"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{c}=\\mu t+C",
+            "resultExpression": "C=\\frac{1}{c^0}",
+            "operation": "Apply the initial condition c(0)=c^0.",
+            "explanation": "At t=0 the integrated relation gives 1/c^0 = C, fixing the integration constant.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_101_initial_condition_14_101"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.100"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{c}=\\mu t+\\frac{1}{c^0}",
+            "resultExpression": "c(t)=\\frac{c^0}{1+\\mu t c^0}",
+            "operation": "Solve for c(t).",
+            "explanation": "Combining the fractions gives c = c^0/(1+mu t c^0), which remains positive for c^0>0, mu>0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_101_positive_initial_data_14_101",
+              "c14_101_constant_mu_14_101"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.100"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "quadratic_decay_solution_14_101",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq101 (cVal c0 mu t : ℝ) : Prop :=\n  cVal = c0 / (1 + mu * t * c0)",
+        "declarationCode": "theorem quadratic_decay_solution_14_101 (cVal c0 mu t : ℝ) :\n    gfd14_eq101 cVal c0 mu t ↔ cVal = c0 / (1 + mu * t * c0) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cVal",
+          "c0",
+          "mu",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "quadratic_decay_solution_14_101",
+            "description": "Quadratic decay solution"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.101"
+    },
+    {
+      "title": "Vector ODE",
+      "summary": "Equation (14.102) is the starting semi-discrete model equation: after spatial discretization, the time tendency of the state vector x equals a term Q(x) that collects all spatial operators. It is the primitive model statement from which the Patankar discretizations below are built.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.102"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_102_model_state_vector_14_102",
+          "statement": "x is the vector of model state variables (e.g. the prognostic fields on the model grid).",
+          "explanation": "The text calls x 'the model state' and treats it as the vector advanced by the semi-discrete equations.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.102",
+          "equations": []
+        },
+        {
+          "key": "c14_102_space_already_discretized_14_102",
+          "statement": "All spatial derivatives have been discretized, so the system is semi-discrete: only the time derivative remains continuous.",
+          "explanation": "The text says 'We start from the semi-discrete version of the governing equations for the model state x'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.102",
+          "equations": []
+        },
+        {
+          "key": "c14_102_all_spatial_operators_in_q_14_102",
+          "statement": "All spatial operators and other non-time tendencies are collected into the right-hand-side term Q(x).",
+          "explanation": "The sentence after (14.102) states that 'the right-hand side regroups all spatial operators'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.102",
+          "equations": []
+        },
+        {
+          "key": "c14_102_autonomous_notation_14_102",
+          "statement": "The semi-discrete tendency is written as Q(x) only, with any explicit time dependence suppressed in the notation.",
+          "explanation": "This is the displayed notation of (14.102); no explicit time argument is shown.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.102",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.102) is the starting semi-discrete model equation: after spatial discretization, the time tendency of the state vector x equals a term Q(x) that collects all spatial operators. It is the primitive model statement from which the Patankar discretizations below are built.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\mathbf{x}}{\\partial t}=\\mathcal{F}(\\mathbf{x},\\partial_x\\mathbf{x},\\partial_z\\mathbf{x},\\ldots)",
+            "resultExpression": "\\frac{\\partial\\mathbf{x}}{\\partial t}=\\mathbf{Q}(\\mathbf{x})",
+            "operation": "Discretize the spatial operators and collect all of their contributions in Q(x).",
+            "explanation": "The resulting ODE system in time keeps Q as the placeholder for every non-time term, without specifying the spatial discretization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_102_model_state_vector_14_102",
+              "c14_102_space_already_discretized_14_102",
+              "c14_102_all_spatial_operators_in_q_14_102",
+              "c14_102_autonomous_notation_14_102"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "x,xdot are Fin m vectors; Q is a vector field."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vector_ode_14_102",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq102 (m : ℕ) (x xdot : Fin m → ℝ)\n    (Q : (Fin m → ℝ) → Fin m → ℝ) : Prop :=\n  xdot = Q x",
+        "declarationCode": "theorem vector_ode_14_102 (m : ℕ) (x xdot : Fin m → ℝ)\n    (Q : (Fin m → ℝ) → Fin m → ℝ) :\n    gfd14_eq102 m x xdot Q ↔ xdot = Q x :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "x",
+          "xdot",
+          "Q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vector_ode_14_102",
+            "description": "Vector ODE"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.102"
+    },
+    {
+      "title": "Implicit-explicit matrix scheme",
+      "summary": "Equation (14.103) is the general linear update obtained by discretizing (14.102): all terms evaluated at the new time level are collected in A x^{n+1}, all terms at the old level in B x^n, and forcing terms in f. The particular choice of spatial and temporal scheme only determines the matrices A, B and vector f.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "14.103",
+        "14.102"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_103_general_linear_one_step_form_14_103",
+          "statement": "After discretization the update is written as A x^{n+1}=B x^n+f, linear in the new and old state values.",
+          "explanation": "The text presents this as the algorithm that updates the numerical state variable; A and B encode the chosen discretization.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.103",
+          "equations": [
+            "14.102"
+          ]
+        },
+        {
+          "key": "c14_103_a_b_from_discretization_14_103",
+          "statement": "A and B are matrices assembled from the chosen spatial discretization and time-stepping scheme; their entries are not specified by (14.103).",
+          "explanation": "The text states: 'where A and B are emerging from the discretization chosen'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.103",
+          "equations": [
+            "14.102"
+          ]
+        },
+        {
+          "key": "c14_103_forcing_vector_f_14_103",
+          "statement": "f collects forcing terms that do not depend on the new time level state.",
+          "explanation": "The text says 'f may contain forcing terms'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.103",
+          "equations": [
+            "14.102"
+          ]
+        },
+        {
+          "key": "c14_103_one_time_level_step_14_103",
+          "statement": "The superscripts n and n+1 label one time step, with the time-step size absorbed into A and B.",
+          "explanation": "This is the standard time-level notation of the chapter's numerical sections.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.103",
+          "equations": [
+            "14.102"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.103) is the general linear update obtained by discretizing (14.102): all terms evaluated at the new time level are collected in A x^{n+1}, all terms at the old level in B x^n, and forcing terms in f. The particular choice of spatial and temporal scheme only determines the matrices A, B and vector f.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\mathbf{x}}{\\partial t}=\\mathbf{Q}(\\mathbf{x})",
+            "resultExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}+\\mathbf{f}",
+            "operation": "Apply a linear (possibly implicit) time discretization, put all new-time terms on the left and all old-time terms and forcing on the right.",
+            "explanation": "The matrices A and B collect the coefficients generated by the chosen spatial and temporal discretization; the equation is the general form of the update algorithm.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_103_general_linear_one_step_form_14_103",
+              "c14_103_a_b_from_discretization_14_103",
+              "c14_103_forcing_vector_f_14_103",
+              "c14_103_one_time_level_step_14_103"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.102"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix.mulVec."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "implicit_explicit_matrix_scheme_14_103",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq103 (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℝ)\n    (xNext xCur f : Fin m → ℝ) : Prop :=\n  A.mulVec xNext = B.mulVec xCur + f",
+        "declarationCode": "theorem implicit_explicit_matrix_scheme_14_103 (m : ℕ)\n    (A B : Matrix (Fin m) (Fin m) ℝ) (xNext xCur f : Fin m → ℝ) :\n    gfd14_eq103 m A B xNext xCur f ↔\n      A.mulVec xNext = B.mulVec xCur + f :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "A",
+          "B",
+          "xNext",
+          "xCur",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "implicit_explicit_matrix_scheme_14_103",
+            "description": "Implicit-explicit matrix scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.103"
+    },
+    {
+      "title": "Vector ODE with linear damping",
+      "summary": "Equation (14.104) adds a linear sink -K x with diagonal decay matrix K to the base semi-discrete equation (14.102). It is the starting point for the explicit and implicit sink discretizations in (14.105)-(14.106).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.104",
+        "14.102"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_104_added_linear_sink_14_104",
+          "statement": "A linear sink term -K x is added to the right-hand side of the model equation.",
+          "explanation": "The text says 'If we now add a sink term to the governing equations' and displays (14.104).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.104",
+          "equations": [
+            "14.102"
+          ]
+        },
+        {
+          "key": "c14_104_diagonal_decay_matrix_14_104",
+          "statement": "K is diagonal, K=diag(K_i), allowing a different decay rate K_i for each component of the state vector.",
+          "explanation": "The text explicitly defines the matrix K = diag(K_i) and allows different K_i for different components.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.104",
+          "equations": [
+            "14.102"
+          ]
+        },
+        {
+          "key": "c14_104_same_state_vector_14_104",
+          "statement": "x is the same model-state vector as in (14.102).",
+          "explanation": "Equation (14.104) is obtained by adding a term to the right-hand side of (14.102), so the state variable is unchanged.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.104",
+          "equations": [
+            "14.102"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.104) adds a linear sink -K x with diagonal decay matrix K to the base semi-discrete equation (14.102). It is the starting point for the explicit and implicit sink discretizations in (14.105)-(14.106).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial\\mathbf{x}}{\\partial t}=\\mathbf{Q}(\\mathbf{x})",
+            "resultExpression": "\\frac{\\partial\\mathbf{x}}{\\partial t}=\\mathbf{Q}(\\mathbf{x})-\\mathbf{K}\\mathbf{x}",
+            "operation": "Add the linear sink term -K x, with K=diag(K_i), to the right-hand side.",
+            "explanation": "This is a modeling extension of (14.102) by a diagonal decay operator.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_104_added_linear_sink_14_104",
+              "c14_104_diagonal_decay_matrix_14_104",
+              "c14_104_same_state_vector_14_104"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.102"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix.mulVec."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vector_ode_linear_damping_14_104",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq104 (m : ℕ) (x xdot : Fin m → ℝ)\n    (Q : (Fin m → ℝ) → Fin m → ℝ) (K : Matrix (Fin m) (Fin m) ℝ) : Prop :=\n  xdot = Q x - K.mulVec x",
+        "declarationCode": "theorem vector_ode_linear_damping_14_104 (m : ℕ) (x xdot : Fin m → ℝ)\n    (Q : (Fin m → ℝ) → Fin m → ℝ) (K : Matrix (Fin m) (Fin m) ℝ) :\n    gfd14_eq104 m x xdot Q K ↔ xdot = Q x - K.mulVec x :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "x",
+          "xdot",
+          "Q",
+          "K"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vector_ode_linear_damping_14_104",
+            "description": "Vector ODE with linear damping"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.104"
+    },
+    {
+      "title": "Defect-matrix scheme",
+      "summary": "Equation (14.105) is the update (14.103) after adding the linear sink (14.104) explicitly at the old time level: A x^{n+1}=(B-b)x^n+f, where b=diag(K_i Delta t).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "14.105",
+        "14.103",
+        "14.104"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_105_explicit_sink_time_level_14_105",
+          "statement": "The sink term -K x is evaluated at the old time level x^n (explicit treatment).",
+          "explanation": "The text introduces (14.105) as 'an explicit discretization of the sink term'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.105",
+          "equations": [
+            "14.103",
+            "14.104"
+          ]
+        },
+        {
+          "key": "c14_105_b_is_diag_k_dt_14_105",
+          "statement": "b=diag(K_i Delta t) is the diagonal matrix formed from the decay rates and the time step.",
+          "explanation": "The sentence following (14.105) defines b=diag(K_i Delta t).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.105",
+          "equations": [
+            "14.103",
+            "14.104"
+          ]
+        },
+        {
+          "key": "c14_105_sink_contribution_on_rhs_14_105",
+          "statement": "Multiplying the explicit sink by Delta t gives -Delta t K x^n = -b x^n, which is subtracted from the old-time term B x^n.",
+          "explanation": "This follows by applying the time-step factor consistently to the sink in the update formula.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.105",
+          "equations": [
+            "14.103",
+            "14.104"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.105) is the update (14.103) after adding the linear sink (14.104) explicitly at the old time level: A x^{n+1}=(B-b)x^n+f, where b=diag(K_i Delta t).",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}+\\mathbf{f}",
+            "resultExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}-\\Delta t\\,\\mathbf{K}\\mathbf{x}^{n}+\\mathbf{f}",
+            "operation": "Add the explicit sink contribution -Delta t K x^n to the right-hand side.",
+            "explanation": "The sink -Kx from (14.104) is evaluated at the known old state x^n and advanced with the time step.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_105_explicit_sink_time_level_14_105",
+              "c14_105_sink_contribution_on_rhs_14_105"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.103",
+              "14.104"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}-\\Delta t\\,\\mathbf{K}\\mathbf{x}^{n}+\\mathbf{f}",
+            "resultExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=(\\mathbf{B}-\\mathbf{b})\\mathbf{x}^{n}+\\mathbf{f}",
+            "operation": "Use b=diag(K_i Delta t) and combine the old-time matrices.",
+            "explanation": "Since K is diagonal with entries K_i, Delta t K = b=diag(K_i Delta t), giving (B-b)x^n.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_105_b_is_diag_k_dt_14_105"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.103",
+              "14.104"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix.mulVec and matrix subtraction."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "defect_matrix_scheme_14_105",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq105 (m : ℕ) (A B b : Matrix (Fin m) (Fin m) ℝ)\n    (xNext xCur f : Fin m → ℝ) : Prop :=\n  A.mulVec xNext = (B - b).mulVec xCur + f",
+        "declarationCode": "theorem defect_matrix_scheme_14_105 (m : ℕ)\n    (A B b : Matrix (Fin m) (Fin m) ℝ) (xNext xCur f : Fin m → ℝ) :\n    gfd14_eq105 m A B b xNext xCur f ↔\n      A.mulVec xNext = (B - b).mulVec xCur + f :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "A",
+          "B",
+          "b",
+          "xNext",
+          "xCur",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "defect_matrix_scheme_14_105",
+            "description": "Defect-matrix scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.105"
+    },
+    {
+      "title": "Implicit defect scheme",
+      "summary": "Equation (14.106) is the implicit-sink counterpart of (14.105): moving the term Delta t K x^{n+1} from the right-hand side to the left yields (A+b)x^{n+1}=B x^n+f, again with b=diag(K_i Delta t). Only the diagonal of the matrix changes, so the scheme costs no more to solve than the original system.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "14.106",
+        "14.103",
+        "14.104"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_106_implicit_sink_time_level_14_106",
+          "statement": "The sink term -K x is evaluated at the new time level x^{n+1} (implicit treatment).",
+          "explanation": "The text introduces (14.106) as 'An implicit treatment of the sink term'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.106",
+          "equations": [
+            "14.103",
+            "14.104"
+          ]
+        },
+        {
+          "key": "c14_106_b_is_diag_k_dt_14_106",
+          "statement": "b=diag(K_i Delta t) is the diagonal matrix formed from the decay rates and the time step.",
+          "explanation": "The same definition b=diag(K_i Delta t) is used here as in the explicit case (14.105).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.106",
+          "equations": [
+            "14.103",
+            "14.104"
+          ]
+        },
+        {
+          "key": "c14_106_sink_moves_to_left_14_106",
+          "statement": "The implicit sink contribution -Delta t K x^{n+1} is moved to the left-hand side, adding b to A.",
+          "explanation": "Moving -b x^{n+1} from the right to the left changes its sign and adds b to the new-time matrix.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.106",
+          "equations": [
+            "14.103",
+            "14.104"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.106) is the implicit-sink counterpart of (14.105): moving the term Delta t K x^{n+1} from the right-hand side to the left yields (A+b)x^{n+1}=B x^n+f, again with b=diag(K_i Delta t). Only the diagonal of the matrix changes, so the scheme costs no more to solve than the original system.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}+\\mathbf{f}",
+            "resultExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}-\\Delta t\\,\\mathbf{K}\\mathbf{x}^{n+1}+\\mathbf{f}",
+            "operation": "Add the implicit sink contribution -Delta t K x^{n+1} to the right-hand side.",
+            "explanation": "The sink -Kx from (14.104) is evaluated at the unknown new state x^{n+1}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_106_implicit_sink_time_level_14_106",
+              "c14_106_sink_moves_to_left_14_106"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.103",
+              "14.104"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{A}\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}-\\Delta t\\,\\mathbf{K}\\mathbf{x}^{n+1}+\\mathbf{f}",
+            "resultExpression": "(\\mathbf{A}+\\mathbf{b})\\mathbf{x}^{n+1}=\\mathbf{B}\\mathbf{x}^{n}+\\mathbf{f}",
+            "operation": "Move the implicit sink to the left and use b=diag(K_i Delta t).",
+            "explanation": "Because K is diagonal, Delta t K=b and the only matrix modification is the diagonal addition A -> A+b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_106_b_is_diag_k_dt_14_106"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.103",
+              "14.104"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix.mulVec and matrix addition."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "implicit_defect_scheme_14_106",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq106 (m : ℕ) (A B b : Matrix (Fin m) (Fin m) ℝ)\n    (xNext xCur f : Fin m → ℝ) : Prop :=\n  (A + b).mulVec xNext = B.mulVec xCur + f",
+        "declarationCode": "theorem implicit_defect_scheme_14_106 (m : ℕ)\n    (A B b : Matrix (Fin m) (Fin m) ℝ) (xNext xCur f : Fin m → ℝ) :\n    gfd14_eq106 m A B b xNext xCur f ↔\n      (A + b).mulVec xNext = B.mulVec xCur + f :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "A",
+          "B",
+          "b",
+          "xNext",
+          "xCur",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "implicit_defect_scheme_14_106",
+            "description": "Implicit defect scheme"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.106"
+    },
+    {
+      "title": "Linearized source",
+      "summary": "Equation (14.107) is Patankar's pseudo-linear rewriting of a nonlinear source: define K(c)=-Q(c)/c so that Q(c)=-K(c)c. It is an exact algebraic restatement whenever Q/c stays bounded, obtained by letting the sink coefficient -K in (14.104) depend on the state c.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.107",
+        "14.102",
+        "14.104"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_107_pseudolinear_definition_14_107",
+          "statement": "The state-dependent coefficient is defined by K(c)=-Q(c)/c, so that Q(c)=-K(c)c holds identically for c not equal to zero.",
+          "explanation": "The text says the pseudo-linear form is always possible: 'simply define K by this relationship'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.107",
+          "equations": [
+            "14.102",
+            "14.104"
+          ]
+        },
+        {
+          "key": "c14_107_q_over_c_bounded_14_107",
+          "statement": "Q(c)/c must remain bounded as c goes to zero (and for all relevant c) so that K(c) is finite and the discretization is usable.",
+          "explanation": "The text states the representation is valid 'as long as Q/c remains bounded for all C'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.107",
+          "equations": [
+            "14.102",
+            "14.104"
+          ]
+        },
+        {
+          "key": "c14_107_scalar_concentration_nonzero_14_107",
+          "statement": "The concentration c is positive when the coefficient K(c) is evaluated.",
+          "explanation": "The surrounding discussion concerns positive tracer concentrations; division by c requires c not equal to zero.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.107",
+          "equations": [
+            "14.102",
+            "14.104"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.107) is Patankar's pseudo-linear rewriting of a nonlinear source: define K(c)=-Q(c)/c so that Q(c)=-K(c)c. It is an exact algebraic restatement whenever Q/c stays bounded, obtained by letting the sink coefficient -K in (14.104) depend on the state c.",
+        "steps": [
+          {
+            "previousExpression": "Q(c)",
+            "resultExpression": "Q(c)=-K(c)c,\\qquad K(c)=-\\frac{Q(c)}{c}",
+            "operation": "Introduce a state-dependent coefficient and solve for it pointwise.",
+            "explanation": "For c not equal to zero the definition reproduces any Q(c); this makes the nonlinear source look like the linear sink of (14.104) with K replaced by K(c).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_107_pseudolinear_definition_14_107",
+              "c14_107_q_over_c_bounded_14_107",
+              "c14_107_scalar_concentration_nonzero_14_107"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.102",
+              "14.104"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Kval is a placeholder for K(c)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "source_linearized_14_107",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq107 (Q Kval c : ℝ) : Prop :=\n  Q = -Kval * c",
+        "declarationCode": "theorem source_linearized_14_107 (Q Kval c : ℝ) :\n    gfd14_eq107 Q Kval c ↔ Q = -Kval * c :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Q",
+          "Kval",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "source_linearized_14_107",
+            "description": "Linearized source"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.107"
+    },
+    {
+      "title": "Patankar source ratio",
+      "summary": "Equation (14.108) is the discrete pseudo-linear source at grid point i: freeze K at the old state c~_i^n but evaluate the concentration at the new time level c~_i^{n+1}. Using K(c~_i^n)=-Q(c~_i^n)/c~_i^n from (14.107) gives Q_i=Q(c~_i^n) c~_i^{n+1}/c~_i^n, a consistent linearization.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.108",
+        "14.107"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_108_k_frozen_at_old_level_14_108",
+          "statement": "K is evaluated at the known old iterate c~_i^n.",
+          "explanation": "The text says the discretization uses K(c~_i^n) at each grid point.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.108",
+          "equations": [
+            "14.107"
+          ]
+        },
+        {
+          "key": "c14_108_c_at_new_time_level_14_108",
+          "statement": "The concentration multiplying the coefficient is the unknown new value c~_i^{n+1}.",
+          "explanation": "Equation (14.108) displays Q_i=-K(c~_i^n)c~_i^{n+1}; this is the source of the implicit stabilization.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.108",
+          "equations": [
+            "14.107"
+          ]
+        },
+        {
+          "key": "c14_108_old_value_positive_14_108",
+          "statement": "c~_i^n > 0 so that the ratio c~_i^{n+1}/c~_i^n is defined.",
+          "explanation": "The surrounding argument assumes the numerical concentration remains positive; the division by the old value requires it.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.108",
+          "equations": [
+            "14.107"
+          ]
+        },
+        {
+          "key": "c14_108_consistent_replacement_14_108",
+          "statement": "The replacement is a consistent discretization because c~_i^{n+1}/c~_i^n tends to 1 as Delta t tends to 0.",
+          "explanation": "The text explicitly calls the resulting expression 'a consistent discretization'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.108",
+          "equations": [
+            "14.107"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.108) is the discrete pseudo-linear source at grid point i: freeze K at the old state c~_i^n but evaluate the concentration at the new time level c~_i^{n+1}. Using K(c~_i^n)=-Q(c~_i^n)/c~_i^n from (14.107) gives Q_i=Q(c~_i^n) c~_i^{n+1}/c~_i^n, a consistent linearization.",
+        "steps": [
+          {
+            "previousExpression": "Q_i=-K(c_i)c_i",
+            "resultExpression": "Q_i=-K(\\tilde c_i^n)\\,\\tilde c_i^{n+1}",
+            "operation": "Freeze K at the old time level and evaluate the concentration in the sink factor at the new time level.",
+            "explanation": "The coefficient is known, so the source becomes linear in the unknown c~_i^{n+1} while retaining the sign of the sink.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_108_k_frozen_at_old_level_14_108",
+              "c14_108_c_at_new_time_level_14_108"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.107"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Q_i=-K(\\tilde c_i^n)\\,\\tilde c_i^{n+1}",
+            "resultExpression": "Q_i=-K(\\tilde c_i^n)\\,\\tilde c_i^{n+1}=Q(\\tilde c_i^n)\\,\\frac{\\tilde c_i^{n+1}}{\\tilde c_i^n}",
+            "operation": "Substitute K(c~_i^n)=-Q(c~_i^n)/c~_i^n from the pseudo-linear definition (14.107).",
+            "explanation": "This form uses only known old-time information for the coefficient and is the form applied in the update; the ratio tends to 1 as c~^{n+1} tends to c~^n, so the discretization is consistent.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_108_k_frozen_at_old_level_14_108",
+              "c14_108_old_value_positive_14_108",
+              "c14_108_consistent_replacement_14_108"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.107"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Kival and Qval are scalar placeholders for K(c̃_i^n) and Q(c̃_i^n)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "patankar_ratio_14_108",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq108\n    (Qi Kival cNext cCur Qval : ℝ) : Prop :=\n  Qi = -Kival * cNext ∧ Qi = Qval * (cNext / cCur)",
+        "declarationCode": "theorem patankar_ratio_14_108\n    (Qi Kival cNext cCur Qval : ℝ) :\n    gfd14_eq108 Qi Kival cNext cCur Qval ↔\n      Qi = -Kival * cNext ∧ Qi = Qval * (cNext / cCur) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Qi",
+          "Kival",
+          "cNext",
+          "cCur",
+          "Qval"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "patankar_ratio_14_108",
+            "description": "Patankar source ratio"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.108"
+    },
+    {
+      "title": "Explicit Patankar step",
+      "summary": "This unnumbered equation is the explicit Euler update for the local pseudo-linear sink: c~^{n+1}=c~^n-Delta t K(c~^n)c~^n=(1-K(c~^n)Delta t)c~^n. It shows the failure mechanism: it becomes negative whenever K(c~^n)Delta t>1.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "14.107"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_70_explicit_euler_sink_eq070",
+          "statement": "The time derivative is approximated by forward Euler and the sink is evaluated at the known old time level c~^n.",
+          "explanation": "The text calls this 'the explicit discretization applied to a positive value c~^n'.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107"
+          ]
+        },
+        {
+          "key": "c14_70_no_spatial_operators_eq070",
+          "statement": "There are no spatial operators in this local test problem; only the sink acts.",
+          "explanation": "The text introduces the example 'in the absence of spatial operators'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107"
+          ]
+        },
+        {
+          "key": "c14_70_k_positive_sink_eq070",
+          "statement": "K(c)>0, so the term is a sink and the discrete solution decreases.",
+          "explanation": "The text says 'Consider a sink term where K(c)>0'.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107"
+          ]
+        },
+        {
+          "key": "c14_70_old_concentration_positive_eq070",
+          "statement": "c~^n is positive so that c~^{n+1} changes sign only through the factor (1-K Delta t).",
+          "explanation": "The text applies the explicit discretization to a positive value c~^n.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "This unnumbered equation is the explicit Euler update for the local pseudo-linear sink: c~^{n+1}=c~^n-Delta t K(c~^n)c~^n=(1-K(c~^n)Delta t)c~^n. It shows the failure mechanism: it becomes negative whenever K(c~^n)Delta t>1.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\tilde c}{dt}=-K(\\tilde c)\\tilde c",
+            "resultExpression": "\\tilde c^{n+1}=\\tilde c^n-\\Delta t\\,K(\\tilde c^n)\\,\\tilde c^n",
+            "operation": "Apply forward Euler to the pseudo-linear sink (14.107), evaluating K and c at the old time level.",
+            "explanation": "This is the explicit discretization whose sign failure for large time steps motivates the Patankar trick.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_70_explicit_euler_sink_eq070",
+              "c14_70_no_spatial_operators_eq070",
+              "c14_70_k_positive_sink_eq070",
+              "c14_70_old_concentration_positive_eq070"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.107"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c^{n+1}=\\tilde c^n-\\Delta t\\,K(\\tilde c^n)\\,\\tilde c^n",
+            "resultExpression": "\\tilde c^{n+1}=(1-K(\\tilde c^n)\\,\\Delta t)\\,\\tilde c^n",
+            "operation": "Factor out the old concentration.",
+            "explanation": "The bracket becomes negative whenever K(c~^n)Delta t>1, so the explicit scheme loses positivity for arbitrarily large time steps.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_70_explicit_euler_sink_eq070",
+              "c14_70_k_positive_sink_eq070"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.107"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Kval is a placeholder for K(c̃^n)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "explicit_patankar_step_070",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq070 (cNext cCur Kval dt : ℝ) : Prop :=\n  cNext = cCur - Kval * dt * cCur ∧ cNext = (1 - Kval * dt) * cCur",
+        "declarationCode": "theorem explicit_patankar_step_070 (cNext cCur Kval dt : ℝ) :\n    gfd14_eq070 cNext cCur Kval dt ↔\n      cNext = cCur - Kval * dt * cCur ∧\n        cNext = (1 - Kval * dt) * cCur :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cNext",
+          "cCur",
+          "Kval",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "explicit_patankar_step_070",
+            "description": "Explicit Patankar step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch14-eq070"
+    },
+    {
+      "title": "Implicit Patankar step",
+      "summary": "This unnumbered equation is the Patankar scalar update for the local sink: with K held at the old level and c evaluated implicitly at the new level, c~^{n+1}=c~^n-Delta t K(c~^n)c~^{n+1}=c~^n/(1+K(c~^n)Delta t). It stays positive for every time step when K>0, unlike the explicit formula before it.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "14.107",
+        "14.108"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_71_implicit_new_level_c_eq071",
+          "statement": "The concentration in the sink factor is taken at the new time level c~^{n+1}.",
+          "explanation": "The text calls this 'The Patankar trick replaces the explicit calculation by' the implicit expression.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_71_k_frozen_old_level_eq071",
+          "statement": "K is still evaluated at the old iteration c~^n, so the implicit relation is linear in the unknown c~^{n+1}.",
+          "explanation": "The denominator contains only K(c~^n)Delta t, which is already known at the start of the step.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_71_k_nonnegative_denominator_eq071",
+          "statement": "K(c~^n)>=0, so 1+K(c~^n)Delta t is positive and c~^{n+1} has the same sign as c~^n.",
+          "explanation": "The text requires K(c)>0 for a sink; the stated update then stays positive for all time steps and decreases.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_71_no_spatial_operators_eq071",
+          "statement": "Only the local sink is retained; there are no spatial operators in this test problem.",
+          "explanation": "The update belongs to the same no-spatial-operators example as the explicit formula above it.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "14.107",
+            "14.108"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "This unnumbered equation is the Patankar scalar update for the local sink: with K held at the old level and c evaluated implicitly at the new level, c~^{n+1}=c~^n-Delta t K(c~^n)c~^{n+1}=c~^n/(1+K(c~^n)Delta t). It stays positive for every time step when K>0, unlike the explicit formula before it.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c^{n+1}=\\tilde c^n-\\Delta t\\,K(\\tilde c^n)\\,\\tilde c^{n+1}",
+            "resultExpression": "\\tilde c^{n+1}=\\frac{\\tilde c^n}{1+K(\\tilde c^n)\\,\\Delta t}",
+            "operation": "Collect the unknown c~^{n+1} on the left and divide by 1+K(c~^n)Delta t.",
+            "explanation": "Because the coefficient K is frozen at the old time level, the implicit relation is linear and solved directly without iteration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_71_implicit_new_level_c_eq071",
+              "c14_71_k_frozen_old_level_eq071",
+              "c14_71_no_spatial_operators_eq071"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.107",
+              "14.108"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c^{n+1}=\\frac{\\tilde c^n}{1+K(\\tilde c^n)\\,\\Delta t}",
+            "resultExpression": "\\tilde c^{n+1}>0,\\qquad \\tilde c^{n+1}\\le \\tilde c^n \\quad (K>0,\\ \\Delta t>0)",
+            "operation": "Inspect the denominator and the sign of the update.",
+            "explanation": "For K>0 the denominator exceeds 1, so the ratio stays in (0,1]: the concentration is positive and decreases in time for arbitrary Delta t, provided K(c) remains bounded as c -> 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_71_k_nonnegative_denominator_eq071"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.107",
+              "14.108"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Kval is a placeholder for K(c̃^n)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "implicit_patankar_step_071",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq071 (cNext cCur Kval dt : ℝ) : Prop :=\n  cNext = cCur - Kval * dt * cNext ∧ cNext = cCur / (1 + Kval * dt)",
+        "declarationCode": "theorem implicit_patankar_step_071 (cNext cCur Kval dt : ℝ) :\n    gfd14_eq071 cNext cCur Kval dt ↔\n      cNext = cCur - Kval * dt * cNext ∧\n        cNext = cCur / (1 + Kval * dt) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cNext",
+          "cCur",
+          "Kval",
+          "dt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "implicit_patankar_step_071",
+            "description": "Implicit Patankar step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch14-eq071"
+    },
+    {
+      "title": "Production-consumption ODE",
+      "summary": "Equation (14.109) generalizes the quadratic-sink example to a single scalar balance with a nonnegative production term P(c) and a nonnegative destruction term D(c): dc/dt=P(c)-D(c). It is the starting model equation for the weighted Patankar discretization (14.110).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.109"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_109_single_scalar_balance_14_109",
+          "statement": "The equation governs a single scalar concentration c(t) with no spatial operators.",
+          "explanation": "The text says 'For a single equation with a source ... and a sink ...' and writes dc/dt=P(c)-D(c).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.109",
+          "equations": []
+        },
+        {
+          "key": "c14_109_production_nonnegative_14_109",
+          "statement": "P(c)>=0 is a production (source) term that increases c.",
+          "explanation": "The text explicitly defines the production term P>=0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.109",
+          "equations": []
+        },
+        {
+          "key": "c14_109_destruction_nonnegative_14_109",
+          "statement": "D(c)>=0 is a destruction (sink) term that decreases c.",
+          "explanation": "The text explicitly defines the destruction term D>=0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.109",
+          "equations": []
+        },
+        {
+          "key": "c14_109_net_source_p_minus_d_14_109",
+          "statement": "The net source is Q=P-D; production and destruction enter with opposite signs.",
+          "explanation": "The text states 'such that Q = P - D' immediately before (14.109).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.109",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.109) generalizes the quadratic-sink example to a single scalar balance with a nonnegative production term P(c) and a nonnegative destruction term D(c): dc/dt=P(c)-D(c). It is the starting model equation for the weighted Patankar discretization (14.110).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{dc}{dt}=Q(c),\\qquad Q(c)=P(c)-D(c)",
+            "resultExpression": "\\frac{dc}{dt}=P(c)-D(c)",
+            "operation": "Split the net source into a nonnegative production term and a nonnegative destruction term.",
+            "explanation": "This is the scalar source-sink balance with P(c)>=0 and D(c)>=0 introduced in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_109_single_scalar_balance_14_109",
+              "c14_109_production_nonnegative_14_109",
+              "c14_109_destruction_nonnegative_14_109",
+              "c14_109_net_source_p_minus_d_14_109"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Pc,Dc are scalar placeholders for P(c),D(c)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "production_consumption_ode_14_109",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq109 (dcdt Pc Dc : ℝ) : Prop :=\n  dcdt = Pc - Dc",
+        "declarationCode": "theorem production_consumption_ode_14_109 (dcdt Pc Dc : ℝ) :\n    gfd14_eq109 dcdt Pc Dc ↔ dcdt = Pc - Dc :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dcdt",
+          "Pc",
+          "Dc"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "production_consumption_ode_14_109",
+            "description": "Production-consumption ODE"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.109"
+    },
+    {
+      "title": "Patankar source step",
+      "summary": "Equation (14.110) is the Patankar discretization of the production-destruction balance (14.109): production is weighted by alpha and destruction by beta between c~^{n+1} and c~^n, and both are pseudo-linearized with the old-time factors P^n/c~^n and D^n/c~^n. It can be solved directly for c~^{n+1} because only linear terms in the new value appear.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "14.110",
+        "14.109",
+        "14.108"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_110_alpha_production_weight_14_110",
+          "statement": "The production term is weighted as alpha c~^{n+1}+(1-alpha)c~^n, with alpha the usual implicitness factor.",
+          "explanation": "The text defines alpha and beta as 'as usual implicitness factors'; the formula shows the weights explicitly.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.110",
+          "equations": [
+            "14.109",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_110_beta_destruction_weight_14_110",
+          "statement": "The destruction term is weighted as beta c~^{n+1}+(1-beta)c~^n.",
+          "explanation": "The same sentence identifies beta as an implicitness factor and (14.110) displays the weighting.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.110",
+          "equations": [
+            "14.109",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_110_pseudolinear_old_time_scaling_14_110",
+          "statement": "P and D are evaluated at the old time level and their coefficients are divided by c~^n, following the Patankar pseudo-linear rule.",
+          "explanation": "Equation (14.110) contains P^n/c~^n and D^n/c~^n multiplying the weighted concentration.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.110",
+          "equations": [
+            "14.109",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_110_positive_c_and_p_d_14_110",
+          "statement": "c~^n>0 for the division, while P>=0 and D>=0.",
+          "explanation": "Production and destruction are nonnegative by (14.109) and the concentration must be positive for the weighted source scaling to be defined.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.110",
+          "equations": [
+            "14.109",
+            "14.108"
+          ]
+        },
+        {
+          "key": "c14_110_euler_time_derivative_14_110",
+          "statement": "The time derivative dc/dt is replaced by the one-step difference (c~^{n+1}-c~^n)/Delta t.",
+          "explanation": "Equation (14.110) is the resulting Euler-type update written in difference form.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.110",
+          "equations": [
+            "14.109",
+            "14.108"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.110) is the Patankar discretization of the production-destruction balance (14.109): production is weighted by alpha and destruction by beta between c~^{n+1} and c~^n, and both are pseudo-linearized with the old-time factors P^n/c~^n and D^n/c~^n. It can be solved directly for c~^{n+1} because only linear terms in the new value appear.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{dc}{dt}=P(c)-D(c)",
+            "resultExpression": "\\tilde c^{n+1}=\\tilde c^n+\\Delta t\\left\\{\\frac{P^n}{\\tilde c^n}\\left(\\alpha\\tilde c^{n+1}+(1-\\alpha)\\tilde c^n\\right)-\\frac{D^n}{\\tilde c^n}\\left(\\beta\\tilde c^{n+1}+(1-\\beta)\\tilde c^n\\right)\\right\\}",
+            "operation": "Replace the time derivative by the one-step difference and use the Patankar-weighted pseudo-linear source and sink.",
+            "explanation": "Production and destruction are evaluated at the old level and multiplied by the implied concentration through the alpha and beta time weights.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_110_alpha_production_weight_14_110",
+              "c14_110_beta_destruction_weight_14_110",
+              "c14_110_pseudolinear_old_time_scaling_14_110",
+              "c14_110_positive_c_and_p_d_14_110",
+              "c14_110_euler_time_derivative_14_110"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.109",
+              "14.108"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c^{n+1}=\\tilde c^n+\\Delta t\\left\\{\\frac{P^n}{\\tilde c^n}\\left(\\alpha\\tilde c^{n+1}+(1-\\alpha)\\tilde c^n\\right)-\\frac{D^n}{\\tilde c^n}\\left(\\beta\\tilde c^{n+1}+(1-\\beta)\\tilde c^n\\right)\\right\\}",
+            "resultExpression": "\\tilde c^{n+1}=\\frac{\\tilde c^n+\\Delta t\\left[(1-\\alpha)P^n-(1-\\beta)D^n\\right]}{1-\\frac{\\Delta t}{\\tilde c^n}(\\alpha P^n-\\beta D^n)}",
+            "operation": "Collect the terms multiplying c~^{n+1} and solve the linear relation.",
+            "explanation": "The resulting update is explicit in the old-time coefficients P^n,D^n and requires no nonlinear root finding.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_110_alpha_production_weight_14_110",
+              "c14_110_beta_destruction_weight_14_110",
+              "c14_110_euler_time_derivative_14_110"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.109",
+              "14.108"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Pn,Dn are scalar placeholders for P^n,D^n."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "patankar_source_step_14_110",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq110\n    (cNext cCur dt Pn Dn alpha beta : ℝ) : Prop :=\n  cNext = cCur + dt *\n    ((Pn / cCur) * (alpha * cNext + (1 - alpha) * cCur) -\n      (Dn / cCur) * (beta * cNext + (1 - beta) * cCur))",
+        "declarationCode": "theorem patankar_source_step_14_110\n    (cNext cCur dt Pn Dn alpha beta : ℝ) :\n    gfd14_eq110 cNext cCur dt Pn Dn alpha beta ↔\n      cNext = cCur + dt *\n        ((Pn / cCur) * (alpha * cNext + (1 - alpha) * cCur) -\n          (Dn / cCur) * (beta * cNext + (1 - beta) * cCur)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cNext",
+          "cCur",
+          "dt",
+          "Pn",
+          "Dn",
+          "alpha",
+          "beta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "patankar_source_step_14_110",
+            "description": "Patankar source step"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.110"
+    },
+    {
+      "title": "Positivity condition",
+      "summary": "Equation (14.111) is the sign condition for monotone approach to the equilibrium c* of dc/dt=P(c)-D(c): P(c)>=D(c) for c<=c* and P(c)<=D(c) for c>=c*, with P(c*)=D(c*). Under this condition dc/dt has the same sign as c*-c, so the physical solution approaches the equilibrium from either side without overshooting.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.111",
+        "14.109"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_111_equilibrium_definition_14_111",
+          "statement": "c* is the equilibrium concentration satisfying P(c*)=D(c*).",
+          "explanation": "The text immediately before (14.111) states the equilibrium solution c* with P(c*)=D(c*).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.111",
+          "equations": [
+            "14.109"
+          ]
+        },
+        {
+          "key": "c14_111_monotone_no_oscillation_14_111",
+          "statement": "The solution should approach c* without oscillating: dc/dt has the sign of c*-c.",
+          "explanation": "The text says the solution tends towards c* 'without oscillating around this equilibrium value'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.111",
+          "equations": [
+            "14.109"
+          ]
+        },
+        {
+          "key": "c14_111_p_d_nonnegative_14_111",
+          "statement": "Production and destruction are nonnegative functions: P(c)>=0 and D(c)>=0.",
+          "explanation": "These are the standing conventions of (14.109).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.111",
+          "equations": [
+            "14.109"
+          ]
+        },
+        {
+          "key": "c14_111_sufficient_sign_condition_14_111",
+          "statement": "The displayed sign condition is a sufficient condition for monotone approach to the equilibrium.",
+          "explanation": "The text says 'It is easy to show that this is the case if' followed by (14.111).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.111",
+          "equations": [
+            "14.109"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.111) is the sign condition for monotone approach to the equilibrium c* of dc/dt=P(c)-D(c): P(c)>=D(c) for c<=c* and P(c)<=D(c) for c>=c*, with P(c*)=D(c*). Under this condition dc/dt has the same sign as c*-c, so the physical solution approaches the equilibrium from either side without overshooting.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{dc}{dt}=P(c)-D(c)",
+            "resultExpression": "\\frac{dc}{dt}\\ge 0\\ \\text{if}\\ c\\le c^*,\\qquad \\frac{dc}{dt}\\le 0\\ \\text{if}\\ c\\ge c^*",
+            "operation": "Require the sign of dc/dt to point toward c* on both sides of the equilibrium.",
+            "explanation": "This is the monotone-approach requirement expressed through P and D; at c=c* both inequalities give P(c*)=D(c*).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_111_equilibrium_definition_14_111",
+              "c14_111_monotone_no_oscillation_14_111",
+              "c14_111_p_d_nonnegative_14_111"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.109"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{dc}{dt}=P(c)-D(c)",
+            "resultExpression": "P(c)\\ge D(c)\\ \\text{if}\\ c\\le c^*;\\qquad P(c)\\le D(c)\\ \\text{if}\\ c\\ge c^*",
+            "operation": "Rewrite the sign requirement as an ordering of the production and destruction terms.",
+            "explanation": "This is exactly the displayed condition (14.111), reading the stacked inequalities as ≥ for c≤c* and ≤ for c≥c*; it is sufficient for monotone attraction to c*.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_111_sufficient_sign_condition_14_111",
+              "c14_111_monotone_no_oscillation_14_111"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.109"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source's approx inequalities are encoded as c ≤ cstar → Pc ≥ Dc."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "positivity_condition_14_111",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq111 (Pc Dc c cstar : ℝ) : Prop :=\n  c ≤ cstar → Pc ≥ Dc",
+        "declarationCode": "theorem positivity_condition_14_111 (Pc Dc c cstar : ℝ) :\n    gfd14_eq111 Pc Dc c cstar ↔ c ≤ cstar → Pc ≥ Dc :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pc",
+          "Dc",
+          "c",
+          "cstar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "positivity_condition_14_111",
+            "description": "Positivity condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.111"
+    },
+    {
+      "title": "Positivity timestep bound",
+      "summary": "Equation (14.112) is the sufficient time-step condition for the weighted Patankar update (14.110) to preserve positivity and converge to the equilibrium c* without overshoot. Collecting terms in the discrete update and imposing the sign condition (14.111) gives 1/Delta t >= (P-D)/(c*-c) + (alpha P^c-beta D^c)/c.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.112",
+        "14.110",
+        "14.111"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_112_no_overshoot_between_steps_14_112",
+          "statement": "The discrete iterate must stay between the old value and the equilibrium: for c<=c*, c<=c~^{n+1}<=c*; for c>=c*, c*<=c~^{n+1}<=c.",
+          "explanation": "The text requires a numerical solution that keeps concentrations positive and converges toward c* without oscillating about it; this is the one-step version of that requirement.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.112",
+          "equations": [
+            "14.110",
+            "14.111"
+          ]
+        },
+        {
+          "key": "c14_112_pd_evaluated_at_current_c_14_112",
+          "statement": "In (14.112), P and D (written P^c and D^c by the source) are evaluated at the current concentration c, i.e. at the old-level value in the discrete analysis.",
+          "explanation": "The source prints P^c and D^c in the time-step bound; the algebra uses the current-state values P(c), D(c).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.112",
+          "equations": [
+            "14.110",
+            "14.111"
+          ]
+        },
+        {
+          "key": "c14_112_positive_concentration_division_14_112",
+          "statement": "c>0 so that division by c in the time-step bound is legitimate.",
+          "explanation": "The text's positivity requirement for concentrations supplies c>0 in the derivation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.112",
+          "equations": [
+            "14.110",
+            "14.111"
+          ]
+        },
+        {
+          "key": "c14_112_sufficient_time_step_bound_14_112",
+          "statement": "The displayed inequality on 1/Delta t is a sufficient condition for positivity and monotone convergence, not a necessary one.",
+          "explanation": "The text introduces it with 'we must ensure' and calls it a sufficient condition in Exercise 14-8.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.112",
+          "equations": [
+            "14.110",
+            "14.111"
+          ]
+        },
+        {
+          "key": "c14_112_alpha_beta_implicitness_factors_14_112",
+          "statement": "alpha and beta are the implicitness factors of the weighted Patankar update (14.110).",
+          "explanation": "Equation (14.110) and the sentence following it define alpha and beta as the production and destruction implicitness factors.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.112",
+          "equations": [
+            "14.110",
+            "14.111"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.112) is the sufficient time-step condition for the weighted Patankar update (14.110) to preserve positivity and converge to the equilibrium c* without overshoot. Collecting terms in the discrete update and imposing the sign condition (14.111) gives 1/Delta t >= (P-D)/(c*-c) + (alpha P^c-beta D^c)/c.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c^{n+1}=\\tilde c^n+\\Delta t\\left\\{\\frac{P^n}{\\tilde c^n}\\left(\\alpha\\tilde c^{n+1}+(1-\\alpha)\\tilde c^n\\right)-\\frac{D^n}{\\tilde c^n}\\left(\\beta\\tilde c^{n+1}+(1-\\beta)\\tilde c^n\\right)\\right\\}",
+            "resultExpression": "\\left(1-\\frac{\\Delta t}{\\tilde c^n}\\left(\\alpha P^n-\\beta D^n\\right)\\right)\\left(\\tilde c^{n+1}-\\tilde c^n\\right)=\\Delta t\\left(P^n-D^n\\right)",
+            "operation": "Set Delta c=c~^{n+1}-c~^n and collect all terms multiplying Delta c.",
+            "explanation": "Starting from (14.110), the weighted concentrations are c~^n+alpha Delta c and c~^n+beta Delta c; collecting the Delta c terms produces this linear relation for the update.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_112_alpha_beta_implicitness_factors_14_112",
+              "c14_112_pd_evaluated_at_current_c_14_112"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.110",
+              "14.111"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(1-\\frac{\\Delta t}{\\tilde c^n}\\left(\\alpha P^n-\\beta D^n\\right)\\right)\\Delta c=\\Delta t\\left(P^n-D^n\\right),\\qquad 0\\le\\Delta c\\le c^*-c\\ \\ (c\\le c^*)",
+            "resultExpression": "\\frac{1}{\\Delta t}\\ge\\frac{P-D}{c^*-c}+\\frac{\\alpha P^c-\\beta D^c}{c}",
+            "operation": "Impose c<=c~^{n+1}<=c* (the reverse inequalities for c>=c*), use P-D>=0 from (14.111), and rearrange.",
+            "explanation": "Substituting the Delta c relation into the no-overshoot bound and using the sign of c*-c gives the displayed sufficient time-step bound; for c>=c* both signs reverse and the same inequality results.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_112_no_overshoot_between_steps_14_112",
+              "c14_112_positive_concentration_division_14_112",
+              "c14_112_sufficient_time_step_bound_14_112",
+              "c14_112_pd_evaluated_at_current_c_14_112"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.110",
+              "14.111"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Pc,Dc are scalar placeholders for P^c,D^c."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "positivity_timestep_bound_14_112",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq112\n    (dt P D cstar c alpha beta Pc Dc : ℝ) : Prop :=\n  1 / dt ≥ (P - D) / (cstar - c) + (alpha * Pc - beta * Dc) / c",
+        "declarationCode": "theorem positivity_timestep_bound_14_112\n    (dt P D cstar c alpha beta Pc Dc : ℝ) :\n    gfd14_eq112 dt P D cstar c alpha beta Pc Dc ↔\n      1 / dt ≥ (P - D) / (cstar - c) + (alpha * Pc - beta * Dc) / c :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dt",
+          "P",
+          "D",
+          "cstar",
+          "c",
+          "alpha",
+          "beta",
+          "Pc",
+          "Dc"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "positivity_timestep_bound_14_112",
+            "description": "Positivity timestep bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.112"
     }
   ]
 }
