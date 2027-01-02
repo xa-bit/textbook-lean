@@ -149447,6 +149447,2323 @@
         "fidelityGaps": []
       },
       "equationNumber": "13.15"
+    },
+    {
+      "title": "Modal continuity relation",
+      "summary": "Combining (13.14d) with the separated relation −i(1/F)W_z=i/(g h^(i)) and multiplying by P(x,y) produces the horizontal continuity equation (13.16).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.16",
+        "13.14d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_ansatz_13_16",
+          "statement": "The normal-mode forms (13.13a-d) apply and the separated sides of (13.14d) have been set equal to the constant iω/(g h^(i)).",
+          "explanation": "Equation (13.16) is obtained within the separation-of-variables reduction of the continuity equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.16",
+          "equations": [
+            "13.14d"
+          ]
+        },
+        {
+          "key": "equivalent_depth_constant_13_16",
+          "statement": "h^(i) is the constant equivalent depth introduced after (13.14d), independent of x, y and z.",
+          "explanation": "It enters the right-hand side of (13.16) as a constant.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.16",
+          "equations": [
+            "13.14d"
+          ]
+        },
+        {
+          "key": "nonzero_mode_amplitudes_13_16",
+          "statement": "P(x,y) and F(z) are not identically zero for the nontrivial mode, so the quotients used to write (13.14d) and to multiply by P are legitimate.",
+          "explanation": "The text assumes non-zero solutions; P is the horizontal pressure amplitude.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.16",
+          "equations": [
+            "13.14d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining (13.14d) with the separated relation −i(1/F)W_z=i/(g h^(i)) and multiplying by P(x,y) produces the horizontal continuity equation (13.16).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{1}{\\mathcal P}\\left(\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}\\right)=-\\mathrm{i}\\frac{\\omega}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}\\quad(13.14d),\\qquad -\\mathrm{i}\\frac{1}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}=\\frac{\\mathrm{i}}{g h^{(i)}}",
+            "resultExpression": "\\frac{1}{\\mathcal P}\\left(\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}\\right)=\\frac{\\mathrm{i}\\omega}{g h^{(i)}}",
+            "operation": "Multiply the separated relation by ω and identify its left-hand side with the right-hand side of (13.14d).",
+            "explanation": "The common factor −iω(1/F)W_z appears in both relations, giving the horizontal divergence in terms of P.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_13_16",
+              "equivalent_depth_constant_13_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{1}{\\mathcal P}\\left(\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}\\right)=\\frac{\\mathrm{i}\\omega}{g h^{(i)}}",
+            "resultExpression": "\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}=\\frac{\\mathrm{i}\\omega}{g h^{(i)}}\\mathcal P",
+            "operation": "Multiply both sides by P(x,y).",
+            "explanation": "This is the horizontal continuity equation (13.16), the counterpart of the shallow-water continuity relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_mode_amplitudes_13_16"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The substitution uses the unnumbered separated relation following (13.14d); it is represented through the numbered (13.14d) and the separation assumption.",
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_continuity_13_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq16 (Ux Vy omega g hi P : ℂ) : Prop :=\n  Ux + Vy = Complex.I * omega / (g * hi) * P",
+        "declarationCode": "theorem modal_continuity_13_16 (Ux Vy omega g hi P : ℂ) :\n    gfd13_eq16 Ux Vy omega g hi P ↔\n      Ux + Vy = Complex.I * omega / (g * hi) * P :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ux",
+          "Vy",
+          "omega",
+          "g",
+          "hi",
+          "P"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_continuity_13_16",
+            "description": "Modal continuity relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.16"
+    },
+    {
+      "title": "Poincare-wave dispersion relation",
+      "summary": "With a plane-wave horizontal structure, the separated momentum equations (13.14a,b) and the divergence relation (13.16) yield ω² = f² + g h^(i)(k_x²+k_y²), the Poincaré dispersion relation (9.17) with H replaced by the equivalent depth h^(i).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.17",
+        "13.14a",
+        "13.14b",
+        "13.16",
+        "9.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "plane_horizontal_wave_13_17",
+          "statement": "The separated horizontal fields are plane waves (U,V,P) = (U,V,P)e^{i(k_x x+k_y y)} with constant complex amplitudes.",
+          "explanation": "Stated immediately before (13.17); this turns horizontal derivatives into factors i k_x and i k_y.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.17",
+          "equations": [
+            "13.14a",
+            "13.14b",
+            "13.16",
+            "9.17"
+          ]
+        },
+        {
+          "key": "fixed_equivalent_depth_13_17",
+          "statement": "h^(i) is the fixed separation constant (equivalent depth) of the vertical mode, independent of x, y and t.",
+          "explanation": "Introduced after (13.14d) and used in (13.15)-(13.16).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.17",
+          "equations": [
+            "13.14a",
+            "13.14b",
+            "13.16",
+            "9.17"
+          ]
+        },
+        {
+          "key": "constant_f_plane_13_17",
+          "statement": "The Coriolis parameter f is constant (f-plane approximation).",
+          "explanation": "Section 13.4 reinstates rotation in the f-plane approximation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.17",
+          "equations": [
+            "13.14a",
+            "13.14b",
+            "13.16",
+            "9.17"
+          ]
+        },
+        {
+          "key": "propagating_poincare_branch_13_17",
+          "statement": "For the wave branch considered here ω ≠ 0 and ω² ≠ f², so the 2×2 momentum system is invertible.",
+          "explanation": "Needed to solve for U and V and to cancel ωP; the zero-frequency geostrophic root of the shallow-water system (9.16) is set aside.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.17",
+          "equations": [
+            "13.14a",
+            "13.14b",
+            "13.16",
+            "9.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "With a plane-wave horizontal structure, the separated momentum equations (13.14a,b) and the divergence relation (13.16) yield ω² = f² + g h^(i)(k_x²+k_y²), the Poincaré dispersion relation (9.17) with H replaced by the equivalent depth h^(i).",
+        "steps": [
+          {
+            "previousExpression": "13.14a, 13.14b and 13.16 with ∂/∂t → −iω, ∂/∂x → i k_x, ∂/∂y → i k_y",
+            "resultExpression": "−iωU = fV − i k_x P;   −iωV = −fU − i k_y P;   k_x U + k_y V = ωP/(g h^(i))",
+            "operation": "Substitute the plane-wave ansatz into the two horizontal momentum equations and the divergence relation.",
+            "explanation": "The horizontal derivatives become wavenumber factors and the time derivative becomes −iω.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "plane_horizontal_wave_13_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14a",
+              "13.14b",
+              "13.16",
+              "9.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "The first two algebraic equations",
+            "resultExpression": "U = [−ω k_x P − i f k_y P]/(f²−ω²),   V = [−ω k_y P + i f k_x P]/(f²−ω²)",
+            "operation": "Solve the coupled x- and y-momentum equations for U and V by Cramer's rule.",
+            "explanation": "The determinant is f²−ω²; the pressure and Coriolis couplings give the displayed numerators.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "propagating_poincare_branch_13_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14a",
+              "13.14b",
+              "13.16",
+              "9.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "k_x U + k_y V with the solved U and V",
+            "resultExpression": "k_x U + k_y V = −ω(k_x²+k_y²)P/(f²−ω²) = ω(k_x²+k_y²)P/(ω²−f²)",
+            "operation": "Form the horizontal divergence by substituting U and V.",
+            "explanation": "The terms proportional to f k_x k_y cancel identically, leaving only the pressure-driven divergence.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14a",
+              "13.14b",
+              "13.16",
+              "9.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω(k_x²+k_y²)P/(ω²−f²) = ωP/(g h^(i))  (13.16)",
+            "resultExpression": "ω² = f² + g h^(i)(k_x²+k_y²)",
+            "operation": "Equate the two expressions for the horizontal divergence, cancel ωP, and multiply by (ω²−f²).",
+            "explanation": "This is (13.17), exactly the shallow-water Poincaré relation (9.17) with H → h^(i).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_equivalent_depth_13_17",
+              "propagating_poincare_branch_13_17"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14a",
+              "13.14b",
+              "13.16",
+              "9.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "poincare_dispersion_13_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq17 (omega f g hi kx ky : ℝ) : Prop :=\n  omega ^ 2 = f ^ 2 + g * hi * (kx ^ 2 + ky ^ 2)",
+        "declarationCode": "theorem poincare_dispersion_13_17 (omega f g hi kx ky : ℝ) :\n    gfd13_eq17 omega f g hi kx ky ↔\n      omega ^ 2 = f ^ 2 + g * hi * (kx ^ 2 + ky ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "f",
+          "g",
+          "hi",
+          "kx",
+          "ky"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "poincare_dispersion_13_17",
+            "description": "Poincare-wave dispersion relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.17"
+    },
+    {
+      "title": "Vertical eigenvalue ODE",
+      "summary": "Solving (13.17) for g h^(i) = (ω²−f²)/(k_x²+k_y²) and substituting this into the vertical-mode equation (13.15) gives the eigenvalue problem (13.18).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.18",
+        "13.15",
+        "13.17"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nonzero_horizontal_wavenumber_13_18",
+          "statement": "k_x²+k_y² ≠ 0 so that the dispersion relation can be solved for g h^(i).",
+          "explanation": "The substitution divides by k_x²+k_y²; a non-uniform horizontal plane wave has nonzero horizontal wavenumber.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.18",
+          "equations": [
+            "13.15",
+            "13.17"
+          ]
+        },
+        {
+          "key": "superinertial_frequency_13_18",
+          "statement": "The internal-wave branch has ω² > f², so the denominator produced by the substitution is nonzero.",
+          "explanation": "Equation (13.21) later confirms f² ≤ ω²; the strictly superinertial branch also makes the sign of the vertical coefficient meaningful.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.18",
+          "equations": [
+            "13.15",
+            "13.17"
+          ]
+        },
+        {
+          "key": "fixed_equivalent_depth_13_18",
+          "statement": "h^(i) is a separation constant independent of z.",
+          "explanation": "Follows from the vertical-mode separation in (13.15)-(13.16).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.18",
+          "equations": [
+            "13.15",
+            "13.17"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving (13.17) for g h^(i) = (ω²−f²)/(k_x²+k_y²) and substituting this into the vertical-mode equation (13.15) gives the eigenvalue problem (13.18).",
+        "steps": [
+          {
+            "previousExpression": "13.17: ω² = f² + g h^(i)(k_x²+k_y²)",
+            "resultExpression": "g h^(i) = (ω²−f²)/(k_x²+k_y²)",
+            "operation": "Solve the horizontal dispersion relation for the separation constant g h^(i).",
+            "explanation": "This expresses the equivalent depth solely in terms of ω and the horizontal wavenumber.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_horizontal_wavenumber_13_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.15",
+              "13.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "13.15: d²W/dz² + [(N²(z)−ω²)/(g h^(i))]W = 0",
+            "resultExpression": "d²W/dz² + (k_x²+k_y²)[(N²(z)−ω²)/(ω²−f²)] W = 0",
+            "operation": "Substitute the expression for g h^(i) into the vertical-mode equation.",
+            "explanation": "Multiplication by k_x²+k_y² produces the coefficient in (13.18) and allows N² to vary with z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_equivalent_depth_13_18",
+              "superinertial_frequency_13_18"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.15",
+              "13.17"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Wzz is a scalar placeholder for d²W/dz²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_eigenvalue_ode_13_18",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq18\n    (Wzz kx ky N2 omega f W : ℝ) : Prop :=\n  Wzz + (kx ^ 2 + ky ^ 2) * ((N2 - omega ^ 2) / (omega ^ 2 - f ^ 2)) * W = 0",
+        "declarationCode": "theorem vertical_eigenvalue_ode_13_18\n    (Wzz kx ky N2 omega f W : ℝ) :\n    gfd13_eq18 Wzz kx ky N2 omega f W ↔\n      Wzz + (kx ^ 2 + ky ^ 2) * ((N2 - omega ^ 2) / (omega ^ 2 - f ^ 2)) * W = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Wzz",
+          "kx",
+          "ky",
+          "N2",
+          "omega",
+          "f",
+          "W"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_eigenvalue_ode_13_18",
+            "description": "Vertical eigenvalue ODE"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.18"
+    },
+    {
+      "title": "Rigid-lid boundary conditions",
+      "summary": "The rigid-lid and flat-bottom impermeability conditions w=0 at z=0 and z=H, applied through the separated vertical velocity w=iωW(z)P(x,y)e^{−iωt}, require W(0)=W(H)=0.",
+      "category": "boundary_or_initial_condition",
+      "sourceEquationNumbers": [
+        "13.19",
+        "13.13d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_and_flat_bottom_13_19",
+          "statement": "The fluid is bounded by an impermeable rigid lid at z=H and a flat rigid bottom at z=0, so w=0 at both boundaries (rigid-lid approximation).",
+          "explanation": "Section 13.4 assumes constant depth and invokes the rigid-lid approximation; (13.19) states the resulting homogeneous Dirichlet conditions.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.19",
+          "equations": [
+            "13.13d"
+          ]
+        },
+        {
+          "key": "nonzero_mode_factor_13_19",
+          "statement": "The horizontal amplitude P(x,y) and the frequency ω are nonzero, so the boundary condition can be divided by iωP e^{−iωt}.",
+          "explanation": "The wave mode is nontrivial; this reduces w=0 to W=0 at the boundaries.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.19",
+          "equations": [
+            "13.13d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The rigid-lid and flat-bottom impermeability conditions w=0 at z=0 and z=H, applied through the separated vertical velocity w=iωW(z)P(x,y)e^{−iωt}, require W(0)=W(H)=0.",
+        "steps": [
+          {
+            "previousExpression": "13.13d: w = iω W(z) P(x,y)e^{−iωt}",
+            "resultExpression": "0 = iω W(0)P(x,y)e^{−iωt} = iω W(H)P(x,y)e^{−iωt}",
+            "operation": "Impose impermeability, w=0, at the rigid bottom z=0 and the rigid lid z=H.",
+            "explanation": "No fluid may cross either horizontal boundary.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "rigid_lid_and_flat_bottom_13_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.13d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "iω P(x,y)e^{−iωt} W(0) = iω P(x,y)e^{−iωt} W(H) = 0 with iωP e^{−iωt} ≠ 0",
+            "resultExpression": "W(0)=0,   W(H)=0   (13.19)",
+            "operation": "Divide by the nonzero horizontal factor to obtain homogeneous Dirichlet conditions for W.",
+            "explanation": "These boundary conditions complete the eigenvalue problem (13.18).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_mode_factor_13_19"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.13d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "W is a function ℝ→ℝ; conditions at z=0 and z=H."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rigid_lid_boundary_conditions_13_19",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq19 (W : ℝ → ℝ) (H : ℝ) : Prop :=\n  W 0 = 0 ∧ W H = 0",
+        "declarationCode": "theorem rigid_lid_boundary_conditions_13_19 (W : ℝ → ℝ) (H : ℝ) :\n    gfd13_eq19 W H ↔ W 0 = 0 ∧ W H = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rigid_lid_boundary_conditions_13_19",
+            "description": "Rigid-lid boundary conditions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.19"
+    },
+    {
+      "title": "Vertical energy identity",
+      "summary": "Multiplying (13.18) by W*, integrating over 0 ≤ z ≤ H, integrating the W*W'' term by parts, and using the boundary conditions (13.19) gives the integral identity (13.20).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.20",
+        "13.18",
+        "13.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_conjugate_eigenfunction_13_20",
+          "statement": "W is complex-valued and W* denotes its complex conjugate, so W*W = |W|².",
+          "explanation": "The text explicitly says to multiply (13.18) by the complex conjugate W*.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.20",
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        },
+        {
+          "key": "smooth_vertical_mode_13_20",
+          "statement": "W and W* are twice differentiable on [0,H], so termwise integration and integration by parts are legitimate.",
+          "explanation": "The eigenfunction is a smooth solution of the differential equation; this justifies the integral manipulations.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.20",
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying (13.18) by W*, integrating over 0 ≤ z ≤ H, integrating the W*W'' term by parts, and using the boundary conditions (13.19) gives the integral identity (13.20).",
+        "steps": [
+          {
+            "previousExpression": "13.18 multiplied by W*: W* W'' + (k_x²+k_y²)[(N²−ω²)/(ω²−f²)]|W|² = 0",
+            "resultExpression": "∫_0^H W* W'' dz + (k_x²+k_y²)∫_0^H [(N²−ω²)/(ω²−f²)]|W|² dz = 0",
+            "operation": "Multiply the vertical equation (13.18) by W* and integrate over the full depth.",
+            "explanation": "Because W*W = |W|², the coefficient term becomes a weighted square modulus.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_conjugate_eigenfunction_13_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫_0^H W* W'' dz = [W* W']_0^H − ∫_0^H |W'|² dz",
+            "resultExpression": "∫_0^H W* W'' dz = −∫_0^H |W'|² dz",
+            "operation": "Integrate the first term by parts and apply the boundary conditions (13.19).",
+            "explanation": "W(0)=W(H)=0 kills both boundary evaluations, and (W*)' = W'* gives (W*)'W' = |W'|².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_vertical_mode_13_20"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "−∫_0^H |W'|² dz + (k_x²+k_y²)∫_0^H [(N²−ω²)/(ω²−f²)]|W|² dz = 0",
+            "resultExpression": "∫_0^H |dW/dz|² dz = (k_x²+k_y²)∫_0^H [(N²−ω²)/(ω²−f²)]|W|² dz",
+            "operation": "Move the derivative-squared integral to the other side.",
+            "explanation": "This is the integral identity (13.20).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv and actual interval integrals with abs squared."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_energy_identity_13_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq20 (W : ℝ → ℝ) (kx ky N2 omega f H : ℝ) : Prop :=\n  (∫ z in (0:ℝ)..H, |deriv W z| ^ 2) =\n    (kx ^ 2 + ky ^ 2) *\n      (∫ z in (0:ℝ)..H, ((N2 - omega ^ 2) / (omega ^ 2 - f ^ 2)) * |W z| ^ 2)",
+        "declarationCode": "theorem vertical_energy_identity_13_20\n    (W : ℝ → ℝ) (kx ky N2 omega f H : ℝ) :\n    gfd13_eq20 W kx ky N2 omega f H ↔\n      (∫ z in (0:ℝ)..H, |deriv W z| ^ 2) =\n        (kx ^ 2 + ky ^ 2) *\n          (∫ z in (0:ℝ)..H, ((N2 - omega ^ 2) / (omega ^ 2 - f ^ 2)) * |W z| ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "kx",
+          "ky",
+          "N2",
+          "omega",
+          "f",
+          "H"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_energy_identity_13_20",
+            "description": "Vertical energy identity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.20"
+    },
+    {
+      "title": "Frequency bounds",
+      "summary": "Because the left-hand side of (13.20) is nonnegative and N² ≥ f², real frequencies with ω²<f² or ω²>N_max² make the right-hand side negative; hence f² ≤ ω² ≤ N_max².",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.21",
+        "13.20",
+        "13.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "omega_real_13_21",
+          "statement": "The frequency ω is real, so (N²−ω²)/(ω²−f²) is a real coefficient whose sign can be considered pointwise.",
+          "explanation": "The sentence preceding (13.21) begins 'If ω is real'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.21",
+          "equations": [
+            "13.20",
+            "13.11"
+          ]
+        },
+        {
+          "key": "nontrivial_mode_13_21",
+          "statement": "The vertical eigenfunction W is not identically zero and k_x²+k_y² > 0, so the right-hand integral is not automatically zero.",
+          "explanation": "The discussion concerns non-zero eigenfunctions; the horizontal wavenumbers are taken as given.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.21",
+          "equations": [
+            "13.20",
+            "13.11"
+          ]
+        },
+        {
+          "key": "stratification_exceeds_rotation_13_21",
+          "statement": "N²(z) ≥ f² everywhere (indeed N²(z) > f² from 13.11).",
+          "explanation": "Section 13.4 assumes sufficiently strong stratification; (13.11) records N² > f² > 0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.21",
+          "equations": [
+            "13.20",
+            "13.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Because the left-hand side of (13.20) is nonnegative and N² ≥ f², real frequencies with ω²<f² or ω²>N_max² make the right-hand side negative; hence f² ≤ ω² ≤ N_max².",
+        "steps": [
+          {
+            "previousExpression": "13.20: ∫_0^H |W'|² dz = (k_x²+k_y²)∫_0^H [(N²−ω²)/(ω²−f²)]|W|² dz",
+            "resultExpression": "∫_0^H [(N²(z)−ω²)/(ω²−f²)]|W(z)|² dz ≥ 0",
+            "operation": "Note that the left-hand side and k_x²+k_y² are nonnegative, so the weighted integral of the coefficient must be nonnegative.",
+            "explanation": "This sign condition is the basis for excluding the outer frequency ranges.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "omega_real_13_21",
+              "nontrivial_mode_13_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω² < f²",
+            "resultExpression": "N²−ω² > 0 and ω²−f² < 0 everywhere, so the right-hand side of (13.20) is negative",
+            "operation": "Assume ω² below f² and sign the integrand using N²(z) ≥ f².",
+            "explanation": "This contradicts the nonnegative left-hand side of (13.20).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stratification_exceeds_rotation_13_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω² > N_max²",
+            "resultExpression": "N²(z)−ω² < 0 and ω²−f² > 0 everywhere, so the right-hand side of (13.20) is negative",
+            "operation": "Assume ω² above the maximum of N² and sign the integrand.",
+            "explanation": "Again (13.20) would equate a nonnegative left side to a negative right side, which is impossible.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "stratification_exceeds_rotation_13_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Both outer ranges are excluded for real ω",
+            "resultExpression": "f² ≤ ω² ≤ N_max²   (13.21)",
+            "operation": "Combine the two sign exclusions.",
+            "explanation": "These are the only frequency values compatible with a real, nontrivial eigenmode of (13.18).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "omega_real_13_21"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Conjunction f²≤ω²≤Nmax²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "frequency_bounds_13_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq21 (f omega Nmax : ℝ) : Prop :=\n  f ^ 2 ≤ omega ^ 2 ∧ omega ^ 2 ≤ Nmax ^ 2",
+        "declarationCode": "theorem frequency_bounds_13_21 (f omega Nmax : ℝ) :\n    gfd13_eq21 f omega Nmax ↔\n      f ^ 2 ≤ omega ^ 2 ∧ omega ^ 2 ≤ Nmax ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f",
+          "omega",
+          "Nmax"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "frequency_bounds_13_21",
+            "description": "Frequency bounds"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.21"
+    },
+    {
+      "title": "Imaginary part of frequency coefficient",
+      "summary": "Writing ω = ω_r + iω_i and separating the real and imaginary parts of the rational coefficient in (13.20) gives the displayed imaginary part; direct algebra yields N²−f² in the numerator rather than the printed N²+f² (see unresolved).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.22",
+        "13.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "complex_frequency_decomposition_13_22",
+          "statement": "ω = ω_r + iω_i with real ω_r and ω_i.",
+          "explanation": "Explicitly introduced as the most general case immediately before (13.22).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.22",
+          "equations": [
+            "13.20"
+          ]
+        },
+        {
+          "key": "real_stratification_and_rotation_13_22",
+          "statement": "N² and f² are real (f is the constant Coriolis parameter and N² the real squared buoyancy frequency).",
+          "explanation": "Section 13.4 uses real N²(z) and a real f-plane Coriolis parameter.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.22",
+          "equations": [
+            "13.20"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Writing ω = ω_r + iω_i and separating the real and imaginary parts of the rational coefficient in (13.20) gives the displayed imaginary part; direct algebra yields N²−f² in the numerator rather than the printed N²+f² (see unresolved).",
+        "steps": [
+          {
+            "previousExpression": "ω = ω_r + iω_i",
+            "resultExpression": "ω²−f² = (ω_r²−ω_i²−f²) + 2iω_rω_i;   N²−ω² = (N²−ω_r²+ω_i²) − 2iω_rω_i",
+            "operation": "Expand the squares of the complex frequency in the numerator and denominator.",
+            "explanation": "Use (ω_r+iω_i)² = ω_r²−ω_i²+2iω_rω_i.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "complex_frequency_decomposition_13_22"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "[(N²−ω_r²+ω_i²) − 2iω_rω_i] / [(ω_r²−ω_i²−f²) + 2iω_rω_i]",
+            "resultExpression": "{(N²−ω_r²+ω_i²) − 2iω_rω_i}{(ω_r²−ω_i²−f²) − 2iω_rω_i} / {(ω_r²−ω_i²−f²)² + 4ω_r²ω_i²}",
+            "operation": "Multiply numerator and denominator by the complex conjugate of the denominator.",
+            "explanation": "The denominator becomes the squared modulus of ω²−f².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Expand the numerator and collect its imaginary part",
+            "resultExpression": "Im[(N²−ω²)/(ω²−f²)] = −2ω_rω_i(N²−f²)/[(ω_r²−ω_i²−f²)² + 4ω_r²ω_i²]",
+            "operation": "Take the imaginary part of the expanded quotient.",
+            "explanation": "The two imaginary cross terms sum to −2ω_rω_i[(N²−ω_r²+ω_i²)+(ω_r²−ω_i²−f²)] = −2ω_rω_i(N²−f²). The printed (13.22) has N²+f²; that numerator does not follow from the stated quotient and appears to be a typographical error (the sign conclusion for ω_i≠0 is unchanged because N²>f²).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The printed numerator in (13.22) is N²+f², while direct complex division of (N²−ω²)/(ω²−f²) at ω=ω_r+iω_i gives N²−f². All other terms match; I recorded the algebraically correct expression and treat the plus sign as a textbook typo.",
+          "imPart is a scalar placeholder for the imaginary part of (N²-ω²)/(ω²-f²)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "imaginary_frequency_coefficient_13_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq22 (imPart N2 f omegaR omegaI : ℝ) : Prop :=\n  imPart = -2 * omegaR * omegaI * (N2 + f ^ 2) /\n    ((omegaR ^ 2 - omegaI ^ 2 - f ^ 2) ^ 2 + 4 * omegaR ^ 2 * omegaI ^ 2)",
+        "declarationCode": "theorem imaginary_frequency_coefficient_13_22\n    (imPart N2 f omegaR omegaI : ℝ) :\n    gfd13_eq22 imPart N2 f omegaR omegaI ↔\n      imPart = -2 * omegaR * omegaI * (N2 + f ^ 2) /\n        ((omegaR ^ 2 - omegaI ^ 2 - f ^ 2) ^ 2 + 4 * omegaR ^ 2 * omegaI ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "imPart",
+          "N2",
+          "f",
+          "omegaR",
+          "omegaI"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "imaginary_frequency_coefficient_13_22",
+            "description": "Imaginary part of frequency coefficient"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.22"
+    },
+    {
+      "title": "Constant-N vertical modes",
+      "summary": "For uniform N², (13.18) becomes a constant-coefficient equation whose solutions vanish at z=0 and z=H only for W=sin(k_z z) with k_z=iπ/H and i=1,2,3,... .",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.23",
+        "13.18",
+        "13.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_stratification_13_23",
+          "statement": "N²(z) = N² is constant (the uniform-stratification case).",
+          "explanation": "The paragraph introducing (13.23) says 'the case of uniform stratification'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.23",
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        },
+        {
+          "key": "positive_vertical_mode_index_13_23",
+          "statement": "The vertical mode index is i = 1, 2, 3, ... (the identically zero i=0 solution is excluded).",
+          "explanation": "The displayed solution restricts i to positive integers.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.23",
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "For uniform N², (13.18) becomes a constant-coefficient equation whose solutions vanish at z=0 and z=H only for W=sin(k_z z) with k_z=iπ/H and i=1,2,3,... .",
+        "steps": [
+          {
+            "previousExpression": "13.18 with N²(z) = N² constant",
+            "resultExpression": "d²W/dz² + m²W = 0,   m² = (k_x²+k_y²)(N²−ω²)/(ω²−f²)",
+            "operation": "Set N² constant in (13.18) and define the constant vertical wavenumber m.",
+            "explanation": "The ODE has constant coefficients because the stratification is uniform.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_13_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "W'' + m²W = 0 with W(0)=W(H)=0 (13.19)",
+            "resultExpression": "W(z) = A sin(mz),   sin(mH)=0  ⇒  mH = iπ,   i=1,2,3,...",
+            "operation": "Solve the harmonic ODE and impose both Dirichlet conditions.",
+            "explanation": "W(0)=0 eliminates the cosine branch; W(H)=0 discretizes the vertical wavenumber; i=0 is the trivial solution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_vertical_mode_index_13_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "m = iπ/H",
+            "resultExpression": "W(z) = sin(iπz/H),   k_z = iπ/H,   i=1,2,3,...   (13.23)",
+            "operation": "Identify m with the quantized vertical wavenumber k_z and write the eigenfunction.",
+            "explanation": "This is the discrete set of vertical modes allowed by the rigid-lid boundaries.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_13_23"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "n is the positive mode number; W is a function ℝ→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "constant_N_modes_13_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq23 (W : ℝ → ℝ) (kz H : ℝ) (n : ℕ) : Prop :=\n  1 ≤ n ∧ kz = (n : ℝ) * Real.pi / H ∧ ∀ z : ℝ, W z = Real.sin (kz * z)",
+        "declarationCode": "theorem constant_N_modes_13_23 (W : ℝ → ℝ) (kz H : ℝ) (n : ℕ) :\n    gfd13_eq23 W kz H n ↔\n      1 ≤ n ∧ kz = (n : ℝ) * Real.pi / H ∧ ∀ z : ℝ, W z = Real.sin (kz * z) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "W",
+          "kz",
+          "H",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "constant_N_modes_13_23",
+            "description": "Constant-N vertical modes"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.23"
+    },
+    {
+      "title": "Constant-N dispersion relation",
+      "summary": "Substituting W=sin(k_z z) with k_z=iπ/H from (13.23) into (13.18) and solving for ω² gives the discrete dispersion relation (13.24).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.24",
+        "13.18",
+        "13.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_stratification_13_24",
+          "statement": "N² is constant throughout the depth.",
+          "explanation": "The solution (13.23) was found for the uniform-stratification case to which (13.24) belongs.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.24",
+          "equations": [
+            "13.18",
+            "13.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting W=sin(k_z z) with k_z=iπ/H from (13.23) into (13.18) and solving for ω² gives the discrete dispersion relation (13.24).",
+        "steps": [
+          {
+            "previousExpression": "13.23: W = sin(k_z z) with k_z = iπ/H, so W'' = −k_z²W",
+            "resultExpression": "−k_z² + (k_x²+k_y²)(N²−ω²)/(ω²−f²) = 0",
+            "operation": "Insert the vertical eigenfunction into the constant-N² form of (13.18) and cancel W.",
+            "explanation": "The second derivative of the sine is −k_z² times the sine.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_13_24"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "−k_z²(ω²−f²) + (k_x²+k_y²)(N²−ω²) = 0",
+            "resultExpression": "(k_x²+k_y²+k_z²)ω² = (k_x²+k_y²)N² + k_z²f²",
+            "operation": "Multiply through by ω²−f² and collect all terms containing ω².",
+            "explanation": "This is a linear equation for ω² once k_z is fixed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(k_x²+k_y²+k_z²)ω² = (k_x²+k_y²)N² + k_z²f² with k_z = iπ/H",
+            "resultExpression": "ω² = [(k_x²+k_y²)N² + k_z²f²] / (k_x²+k_y²+k_z²),   k_z = iπ/H",
+            "operation": "Divide by the coefficient of ω² and insert the quantized vertical wavenumber.",
+            "explanation": "This is the dispersion relation (13.24); when f→0 it reduces to the non-rotating internal-wave relation (13.4).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "constant_N_dispersion_13_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq24\n    (omega kx ky N2 kz f : ℝ) : Prop :=\n  omega ^ 2 = ((kx ^ 2 + ky ^ 2) * N2 + kz ^ 2 * f ^ 2) /\n    (kx ^ 2 + ky ^ 2 + kz ^ 2)",
+        "declarationCode": "theorem constant_N_dispersion_13_24\n    (omega kx ky N2 kz f : ℝ) :\n    gfd13_eq24 omega kx ky N2 kz f ↔\n      omega ^ 2 = ((kx ^ 2 + ky ^ 2) * N2 + kz ^ 2 * f ^ 2) /\n        (kx ^ 2 + ky ^ 2 + kz ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "kx",
+          "ky",
+          "N2",
+          "kz",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "constant_N_dispersion_13_24",
+            "description": "Constant-N dispersion relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.24"
+    },
+    {
+      "title": "Equivalent depth for constant N",
+      "summary": "Solving (13.17) for the separation constant and inserting ω² from the uniform-stratification dispersion relation (13.24), with k_z=iπ/H from (13.23), gives the discrete set gh^(i)=(N²−f²)/[k_x²+k_y²+(iπ/H)²].",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.25",
+        "13.17",
+        "13.24",
+        "13.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_stratification_13_25",
+          "statement": "N² is constant throughout the depth.",
+          "explanation": "Equation (13.24), used in the substitution, was obtained for uniform stratification.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.25",
+          "equations": [
+            "13.17",
+            "13.24",
+            "13.23"
+          ]
+        },
+        {
+          "key": "positive_vertical_mode_index_13_25",
+          "statement": "i = 1, 2, 3, ... so that k_z = iπ/H is nonzero.",
+          "explanation": "Displayed in (13.23).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.25",
+          "equations": [
+            "13.17",
+            "13.24",
+            "13.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving (13.17) for the separation constant and inserting ω² from the uniform-stratification dispersion relation (13.24), with k_z=iπ/H from (13.23), gives the discrete set gh^(i)=(N²−f²)/[k_x²+k_y²+(iπ/H)²].",
+        "steps": [
+          {
+            "previousExpression": "13.17: ω² = f² + g h^(i)(k_x²+k_y²)",
+            "resultExpression": "g h^(i) = (ω²−f²)/(k_x²+k_y²)",
+            "operation": "Solve the horizontal dispersion relation for the equivalent depth.",
+            "explanation": "This is the first equality in (13.25).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.17",
+              "13.24",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ω²−f² with ω² from 13.24: ω² = [(k_x²+k_y²)N² + k_z²f²]/(k_x²+k_y²+k_z²)",
+            "resultExpression": "ω²−f² = (k_x²+k_y²)(N²−f²)/(k_x²+k_y²+k_z²)",
+            "operation": "Subtract f² and simplify the numerator.",
+            "explanation": "The k_z²f² terms cancel, leaving the horizontal wavenumber times N²−f².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.17",
+              "13.24",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Divide ω²−f² by k_x²+k_y² and use k_z = iπ/H from 13.23",
+            "resultExpression": "g h^(i) = (N²−f²)/(k_x²+k_y²+(iπ/H)²)",
+            "operation": "Perform the division and substitute the quantized vertical wavenumber.",
+            "explanation": "This is the second equality in (13.25) and defines the discrete values of the separation constant.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stratification_13_25",
+              "positive_vertical_mode_index_13_25"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.17",
+              "13.24",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "n is the positive integer mode index i; hi is h^(i)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "equivalent_depth_13_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq25\n    (g hi omega f kx ky N2 H : ℝ) (n : ℕ) : Prop :=\n  g * hi = (omega ^ 2 - f ^ 2) / (kx ^ 2 + ky ^ 2) ∧\n    g * hi = (N2 - f ^ 2) / (kx ^ 2 + ky ^ 2 + ((n : ℝ) * Real.pi / H) ^ 2)",
+        "declarationCode": "theorem equivalent_depth_13_25\n    (g hi omega f kx ky N2 H : ℝ) (n : ℕ) :\n    gfd13_eq25 g hi omega f kx ky N2 H n ↔\n      g * hi = (omega ^ 2 - f ^ 2) / (kx ^ 2 + ky ^ 2) ∧\n        g * hi = (N2 - f ^ 2) /\n          (kx ^ 2 + ky ^ 2 + ((n : ℝ) * Real.pi / H) ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "g",
+          "hi",
+          "omega",
+          "f",
+          "kx",
+          "ky",
+          "N2",
+          "H",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "equivalent_depth_13_25",
+            "description": "Equivalent depth for constant N"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.25"
+    },
+    {
+      "title": "Mode deformation radius",
+      "summary": "Replacing the shallow-water depth H by the equivalent depth h^(i) in the Rossby-radius definition (9.12) gives the internal radius of deformation R_i=√(g h^(i))/f; via (13.25) this equals √[(ω²−f²)/(k_x²+k_y²)]/f for mode i.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.26",
+        "9.12",
+        "13.25"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "equivalent_depth_analogy_13_26",
+          "statement": "g h^(i) plays the same role for the horizontal wave structure as gH does in a shallow-water system, so the deformation-radius definition carries over with H → h^(i).",
+          "explanation": "Stated immediately before (13.26): 'Since gh^(i) plays the same role for the horizontal structures as gH in a shallow water system'.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.26",
+          "equations": [
+            "9.12",
+            "13.25"
+          ]
+        },
+        {
+          "key": "constant_f_13_26",
+          "statement": "The Coriolis parameter f is constant and nonzero (f-plane).",
+          "explanation": "The f-plane approximation was reinstated at the start of Section 13.4.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.26",
+          "equations": [
+            "9.12",
+            "13.25"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Replacing the shallow-water depth H by the equivalent depth h^(i) in the Rossby-radius definition (9.12) gives the internal radius of deformation R_i=√(g h^(i))/f; via (13.25) this equals √[(ω²−f²)/(k_x²+k_y²)]/f for mode i.",
+        "steps": [
+          {
+            "previousExpression": "9.12: R = √(gH)/f, with H replaced by the equivalent depth h^(i) of mode i",
+            "resultExpression": "R_i = √(g h^(i))/f",
+            "operation": "Apply the shallow-water deformation-radius definition to the internal-wave equivalent depth.",
+            "explanation": "The analogy gH ↔ g h^(i) is the stated reason the same formula applies.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "equivalent_depth_analogy_13_26",
+              "constant_f_13_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.12",
+              "13.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "13.25: g h^(i) = (ω²−f²)/(k_x²+k_y²)",
+            "resultExpression": "R_i = √[(ω²−f²)/(k_x²+k_y²)] / f",
+            "operation": "Substitute the equivalent depth from (13.25) into the radius formula.",
+            "explanation": "This is an equivalent form of (13.26) obtained from the dispersion relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "constant_f_13_26"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.12",
+              "13.25"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.sqrt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "deformation_radius_mode_13_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq26 (Ri g hi f : ℝ) : Prop :=\n  Ri = Real.sqrt (g * hi) / f",
+        "declarationCode": "theorem deformation_radius_mode_13_26 (Ri g hi f : ℝ) :\n    gfd13_eq26 Ri g hi f ↔ Ri = Real.sqrt (g * hi) / f :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ri",
+          "g",
+          "hi",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "deformation_radius_mode_13_26",
+            "description": "Mode deformation radius"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.26"
+    },
+    {
+      "title": "Asymptotic deformation radius",
+      "summary": "In (13.25), neglect k_x²+k_y² compared with k_z²=(iπ/H)² and f² compared with N²; then g h^(i)≈N²H²/(i²π²), and (13.26) gives R_i≈NH/(iπ f), i=1,2,... .",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "13.27",
+        "13.25",
+        "13.26",
+        "13.23"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_horizontal_aspect_ratio_13_27",
+          "statement": "k_x²+k_y² ≪ k_z² = (iπ/H)².",
+          "explanation": "The text states 'For small aspect ratios k_x²+k_y² ≪ k_z²' immediately before (13.27).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.27",
+          "equations": [
+            "13.25",
+            "13.26",
+            "13.23"
+          ]
+        },
+        {
+          "key": "strong_stratification_13_27",
+          "statement": "N² ≫ f².",
+          "explanation": "The same sentence assumes 'with strong stratification N² ≫ f²'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.27",
+          "equations": [
+            "13.25",
+            "13.26",
+            "13.23"
+          ]
+        },
+        {
+          "key": "positive_mode_index_13_27",
+          "statement": "i = 1, 2, ... so the positive square root and the denominator iπ are unambiguous.",
+          "explanation": "The display (13.27) states i=1,2,... and R_i is a radius.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.27",
+          "equations": [
+            "13.25",
+            "13.26",
+            "13.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In (13.25), neglect k_x²+k_y² compared with k_z²=(iπ/H)² and f² compared with N²; then g h^(i)≈N²H²/(i²π²), and (13.26) gives R_i≈NH/(iπ f), i=1,2,... .",
+        "steps": [
+          {
+            "previousExpression": "13.25: g h^(i) = (N²−f²)/(k_x²+k_y²+(iπ/H)²)",
+            "resultExpression": "g h^(i) ≈ N²/(iπ/H)² = N²H²/(i²π²)",
+            "operation": "Apply k_x²+k_y² ≪ (iπ/H)² in the denominator and N² ≫ f² in the numerator.",
+            "explanation": "The horizontal wavenumber and f² are dropped as small compared with the retained terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_horizontal_aspect_ratio_13_27",
+              "strong_stratification_13_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.25",
+              "13.26",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "g h^(i) ≈ N²H²/(i²π²) and 13.26: R_i = √(g h^(i))/f",
+            "resultExpression": "R_i ≈ √(N²H²/(i²π²))/f = NH/(iπ f)",
+            "operation": "Substitute the approximate equivalent depth into the deformation-radius formula and take the positive square root.",
+            "explanation": "This is the small-aspect-ratio, strongly stratified approximation (13.27).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_mode_index_13_27"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.25",
+              "13.26",
+              "13.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The asymptotic sign ~ is encoded as equality; n is the positive mode number."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "deformation_radius_asymptotic_13_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq27 (Ri N H f : ℝ) (n : ℕ) : Prop :=\n  1 ≤ n ∧ Ri = N * H / ((n : ℝ) * Real.pi * f)",
+        "declarationCode": "theorem deformation_radius_asymptotic_13_27 (Ri N H f : ℝ) (n : ℕ) :\n    gfd13_eq27 Ri N H f n ↔\n      1 ≤ n ∧ Ri = N * H / ((n : ℝ) * Real.pi * f) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ri",
+          "N",
+          "H",
+          "f",
+          "n"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "deformation_radius_asymptotic_13_27",
+            "description": "Asymptotic deformation radius"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.27"
+    },
+    {
+      "title": "Finite-difference vertical-mode equation",
+      "summary": "Replacing d²W/dz² in (13.18) by its central second difference on a uniform grid and multiplying by Δz² gives the finite-difference eigenvalue equation (13.28) at interior points k=2,...,m−1.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "13.18",
+        "13.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_grid_eq049",
+          "statement": "The vertical grid is uniform, z_k = (k−1)Δz, with z_1=0 and z_m=H.",
+          "explanation": "The text says 'For the sake of simplicity, uniform grid spacing Δz is assumed'.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        },
+        {
+          "key": "central_second_difference_eq049",
+          "statement": "d²W/dz² at z_k is approximated by the second central difference (w_{k+1}−2w_k+w_{k−1})/Δz².",
+          "explanation": "The discretization is described as a straightforward finite-difference technique; the displayed stencil uses exactly this approximation.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        },
+        {
+          "key": "interior_points_only_eq049",
+          "statement": "The stencil is written for interior grid points k=2,...,m−1, with the boundary values w_1=w_m=0 supplied separately.",
+          "explanation": "The displayed range k=2,3,...,m−1 and the following (13.29) state this.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.18",
+            "13.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Replacing d²W/dz² in (13.18) by its central second difference on a uniform grid and multiplying by Δz² gives the finite-difference eigenvalue equation (13.28) at interior points k=2,...,m−1.",
+        "steps": [
+          {
+            "previousExpression": "Taylor expansion about z_k: W(z_k±Δz) = W_k ± Δz W'_k + (Δz²/2)W''_k ± ...",
+            "resultExpression": "W''(z_k) ≈ (W_{k+1}−2W_k+W_{k−1})/Δz² + O(Δz²)",
+            "operation": "Use the central second-difference approximation to the second derivative on the uniform grid.",
+            "explanation": "Adding the forward and backward expansions cancels the first-derivative terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_eq049",
+              "central_second_difference_eq049"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "13.18 at z=z_k with W_k replaced by w_k, W''_k by the central difference, and N² by N²(z_k)",
+            "resultExpression": "(w_{k+1}−2w_k+w_{k−1})/Δz² + (k_x²+k_y²)[(N²(z_k)−ω²)/(ω²−f²)]w_k = 0",
+            "operation": "Discretize the vertical eigenvalue equation at each interior grid point.",
+            "explanation": "The coefficient is evaluated locally at the grid level z_k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_grid_eq049",
+              "central_second_difference_eq049",
+              "interior_points_only_eq049"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Multiply the discretized equation by Δz²",
+            "resultExpression": "w_{k+1}+w_{k−1}−2w_k + Δz²(k_x²+k_y²)[(N²(z_k)−ω²)/(ω²−f²)]w_k = 0,   k=2,3,...,m−1",
+            "operation": "Multiply through by Δz² to remove the denominator of the difference quotient.",
+            "explanation": "This is the unnumbered finite-difference equation (13.28) displayed before (13.29).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_points_only_eq049"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "w,N2z are ℕ-indexed; includes the index range 2≤k≤m-1."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "finite_difference_vertical_mode_049",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq049\n    (w N2z : ℕ → ℝ) (kx ky dz omega f : ℝ) (m k : ℕ) : Prop :=\n  2 ≤ k ∧ k ≤ m - 1 ∧\n    w (k + 1) + w (k - 1) - 2 * w k +\n      dz ^ 2 * (kx ^ 2 + ky ^ 2) * ((N2z k - omega ^ 2) / (omega ^ 2 - f ^ 2)) * w k = 0",
+        "declarationCode": "theorem finite_difference_vertical_mode_049\n    (w N2z : ℕ → ℝ) (kx ky dz omega f : ℝ) (m k : ℕ) :\n    gfd13_eq049 w N2z kx ky dz omega f m k ↔\n      2 ≤ k ∧ k ≤ m - 1 ∧\n        w (k + 1) + w (k - 1) - 2 * w k +\n          dz ^ 2 * (kx ^ 2 + ky ^ 2) * ((N2z k - omega ^ 2) / (omega ^ 2 - f ^ 2)) * w k = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "N2z",
+          "kx",
+          "ky",
+          "dz",
+          "omega",
+          "f",
+          "m",
+          "k"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "finite_difference_vertical_mode_049",
+            "description": "Finite-difference vertical-mode equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch13-eq049"
+    },
+    {
+      "title": "Discrete boundary conditions",
+      "summary": "Evaluating the continuum boundary conditions (13.19) at the grid points on z=0 and z=H gives the discrete Dirichlet conditions w_1=0 and w_m=0.",
+      "category": "boundary_or_initial_condition",
+      "sourceEquationNumbers": [
+        "13.29",
+        "13.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "boundary_grid_alignment_13_29",
+          "statement": "The grid is chosen so that z_1=0 and z_m=H (the first and last grid points lie on the rigid bottom and rigid lid).",
+          "explanation": "The text says 'The first and last grid points are chosen on the rigid bottom and rigid-lid surface'.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.29",
+          "equations": [
+            "13.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Evaluating the continuum boundary conditions (13.19) at the grid points on z=0 and z=H gives the discrete Dirichlet conditions w_1=0 and w_m=0.",
+        "steps": [
+          {
+            "previousExpression": "13.19: W(0)=0, W(H)=0",
+            "resultExpression": "w_1 = W(z_1) = W(0) = 0,   w_m = W(z_m) = W(H) = 0",
+            "operation": "Evaluate the exact boundary values at the first and last vertical grid points.",
+            "explanation": "Pinning z_1=0 and z_m=H turns the continuum Dirichlet conditions into the two endpoint conditions (13.29).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "boundary_grid_alignment_13_29"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "w is ℕ-indexed."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "discrete_boundary_conditions_13_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq29 (w : ℕ → ℝ) (m : ℕ) : Prop :=\n  w 1 = 0 ∧ w m = 0",
+        "declarationCode": "theorem discrete_boundary_conditions_13_29 (w : ℕ → ℝ) (m : ℕ) :\n    gfd13_eq29 w m ↔ w 1 = 0 ∧ w m = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "m"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "discrete_boundary_conditions_13_29",
+            "description": "Discrete boundary conditions"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.29"
+    },
+    {
+      "title": "Matrix eigenvalue system",
+      "summary": "Collecting the interior unknowns w_2,...,w_{m−1} and moving the known zero boundary values from (13.29) to the right-hand side writes the finite-difference eigenproblem as the homogeneous matrix equation A(ω²)w=0.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "13.30",
+        "13.18",
+        "13.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "interior_unknown_vector_13_30",
+          "statement": "w collects the m−2 unknown interior values w_2,...,w_{m−1}; the boundary values w_1=w_m=0 are eliminated using (13.29).",
+          "explanation": "The text says 'by collecting all W_k into an array w'; the boundary rows are fixed by (13.29).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.30",
+          "equations": [
+            "13.18",
+            "13.29"
+          ]
+        },
+        {
+          "key": "omega_dependent_tridiagonal_matrix_13_30",
+          "statement": "A(ω²) is the tridiagonal matrix whose rows are the interior finite-difference equations (13.28), with off-diagonal entries 1 and diagonal entries −2+Δz²(k_x²+k_y²)(N²(z_k)−ω²)/(ω²−f²).",
+          "explanation": "The text states that A is tridiagonal and depends on ω², as follows from the displayed stencil.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.30",
+          "equations": [
+            "13.18",
+            "13.29"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Collecting the interior unknowns w_2,...,w_{m−1} and moving the known zero boundary values from (13.29) to the right-hand side writes the finite-difference eigenproblem as the homogeneous matrix equation A(ω²)w=0.",
+        "steps": [
+          {
+            "previousExpression": "The interior finite-difference equations (13.28), k=2,...,m−1, with w_1=w_m=0 (13.29)",
+            "resultExpression": "w_{k+1}+w_{k−1}+[−2+Δz²(k_x²+k_y²)(N²(z_k)−ω²)/(ω²−f²)]w_k=0, k=2,...,m−1",
+            "operation": "Write each interior stencil in the form row_k · w = 0 and include the zero boundary values.",
+            "explanation": "The off-diagonal entries are 1 and the diagonal entries are the bracketed quantity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_unknown_vector_13_30",
+              "omega_dependent_tridiagonal_matrix_13_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "The system of m−2 homogeneous linear equations for w_2,...,w_{m−1}",
+            "resultExpression": "A(ω²) w = 0   (13.30)",
+            "operation": "Collect the unknowns into the column vector w and the coefficients into the matrix A(ω²).",
+            "explanation": "This is the matrix form of the discrete vertical eigenvalue problem; A is tridiagonal and depends on ω² only through the diagonal ratio (N²(z_k)−ω²)/(ω²−f²).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "interior_unknown_vector_13_30",
+              "omega_dependent_tridiagonal_matrix_13_30"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.18",
+              "13.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix (Fin m) (Fin m) ℝ and Matrix.mulVec."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "matrix_eigenvalue_system_13_30",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq30 (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ)\n    (w : Fin m → ℝ) : Prop :=\n  A.mulVec w = 0",
+        "declarationCode": "theorem matrix_eigenvalue_system_13_30 (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ)\n    (w : Fin m → ℝ) :\n    gfd13_eq30 m A w ↔ A.mulVec w = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "A",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "matrix_eigenvalue_system_13_30",
+            "description": "Matrix eigenvalue system"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.30"
+    },
+    {
+      "title": "Determinant solvability condition",
+      "summary": "The homogeneous linear system A(ω²)w=0 has a nontrivial solution if and only if A(ω²) is singular, which is the determinant condition det A=0 in (13.31).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "13.31",
+        "13.30"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "nontrivial_vertical_mode_13_31",
+          "statement": "A permitted frequency must support a nonzero discretized vertical velocity w, i.e. a nontrivial null vector of A(ω²).",
+          "explanation": "The text requires 'a non-zero vertical velocity w'; the zero solution is not an eigenmode.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.31",
+          "equations": [
+            "13.30"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The homogeneous linear system A(ω²)w=0 has a nontrivial solution if and only if A(ω²) is singular, which is the determinant condition det A=0 in (13.31).",
+        "steps": [
+          {
+            "previousExpression": "A(ω²)w = 0  (13.30), w ≠ 0",
+            "resultExpression": "A(ω²) is singular  ⇔  det A(ω²) = 0   (13.31)",
+            "operation": "Apply the standard criterion that a square homogeneous linear system has a nonzero solution if and only if its determinant vanishes.",
+            "explanation": "This turns the eigenfrequency search into a root-finding problem for the determinant as a function of ω².",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nontrivial_vertical_mode_13_31"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix.det."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "determinant_solvability_13_31",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq31 (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ) : Prop :=\n  Matrix.det A = 0",
+        "declarationCode": "theorem determinant_solvability_13_31 (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ) :\n    gfd13_eq31 m A ↔ Matrix.det A = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "A"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "determinant_solvability_13_31",
+            "description": "Determinant solvability condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.31"
+    },
+    {
+      "title": "Generalized eigenproblem",
+      "summary": "Equation (13.32) states the standard linear eigenvalue problem Ax=λx; it is introduced as a comparison/template for reformulating (13.30), not derived from an earlier numbered equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "standard_eigenvalue_problem_template_13_32",
+          "statement": "A is a generic square matrix, x a nonzero eigenvector and λ its eigenvalue; (13.32) is the classic linear eigenvalue problem introduced for comparison, not the ω-dependent matrix of (13.30).",
+          "explanation": "The text calls it 'a classic linear eigenvalue problem' and then recasts (13.30) into a generalized eigenproblem in (13.33)-(13.35).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.32",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.32) states the standard linear eigenvalue problem Ax=λx; it is introduced as a comparison/template for reformulating (13.30), not derived from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "A generic square matrix A, a nonzero vector x, and a scalar λ",
+            "resultExpression": "A x = λ x   (13.32)",
+            "operation": "Introduce the classic (standard) linear eigenvalue problem as the template for the numerical reformulation.",
+            "explanation": "This is a reference form: the actual reduction of the discretized problem (13.30) to an eigenvalue problem is carried out through the generalized problem (13.34)-(13.35).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "standard_eigenvalue_problem_template_13_32"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Matrix.mulVec and scalar multiplication of a vector."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "generalized_eigenproblem_13_32",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq32 (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ)\n    (x : Fin m → ℝ) (lam : ℝ) : Prop :=\n  A.mulVec x = lam • x",
+        "declarationCode": "theorem generalized_eigenproblem_13_32 (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ)\n    (x : Fin m → ℝ) (lam : ℝ) :\n    gfd13_eq32 m A x lam ↔ A.mulVec x = lam • x :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "A",
+          "x",
+          "lam"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "generalized_eigenproblem_13_32",
+            "description": "Generalized eigenproblem"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.32"
+    },
+    {
+      "title": "Lee-wave surface displacement",
+      "summary": "In the frame translating with the wind, the sinusoidal terrain b(x)=H cos(k_x x) is replaced by H cos[k_x(x+Ut)]; using the frequency definition ω=−k_xU (13.37) turns the phase into k_x x−ωt, giving (13.36).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.36",
+        "13.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "sinusoidal_terrain_13_36",
+          "statement": "The ground elevation is b(x) = H cos(k_x x): a sinusoid of amplitude H and horizontal wavenumber k_x.",
+          "explanation": "This is the lee-wave model stated just before (13.36); the trough-to-crest height difference is 2H.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.36",
+          "equations": [
+            "13.37"
+          ]
+        },
+        {
+          "key": "wind_following_translation_13_36",
+          "statement": "We translate the x-axis with the uniform wind speed U, so the fixed-frame argument x becomes x+Ut in the moving frame.",
+          "explanation": "The text: 'we translate the x-axis with the wind speed. The topography then appears to move at speed U in the negative x-direction'.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.36",
+          "equations": [
+            "13.37"
+          ]
+        },
+        {
+          "key": "uniform_wind_U_13_36",
+          "statement": "The background flow has a constant horizontal speed U along x and is two-dimensional (no variation in y).",
+          "explanation": "The model consists of stratified air flowing at speed U over the sinusoidal terrain; the problem is taken two-dimensional.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.36",
+          "equations": [
+            "13.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In the frame translating with the wind, the sinusoidal terrain b(x)=H cos(k_x x) is replaced by H cos[k_x(x+Ut)]; using the frequency definition ω=−k_xU (13.37) turns the phase into k_x x−ωt, giving (13.36).",
+        "steps": [
+          {
+            "previousExpression": "b(x) = H cos(k_x x) in the fixed frame",
+            "resultExpression": "b(x+Ut) = H cos[k_x(x+Ut)]",
+            "operation": "Translate to the frame moving with the wind speed U: x → x+Ut.",
+            "explanation": "In that frame the topography appears to move at speed U in the negative x-direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sinusoidal_terrain_13_36",
+              "wind_following_translation_13_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "H cos[k_x(x+Ut)] = H cos(k_x x + k_x U t)",
+            "resultExpression": "H cos(k_x x − ω t) with ω = −k_x U   (13.37)",
+            "operation": "Expand the argument and substitute ω=−k_xU from (13.37).",
+            "explanation": "This gives the final form in (13.36) and shows the terrain wave propagates with frequency ω.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_wind_U_13_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "b is a function ℝ→ℝ; uses Real.cos."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lee_wave_surface_13_36",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq36 (b : ℝ → ℝ) (z x t U H kx omega : ℝ) : Prop :=\n  z = b (x + U * t) ∧ z = H * Real.cos (kx * (x + U * t)) ∧\n    z = H * Real.cos (kx * x - omega * t)",
+        "declarationCode": "theorem lee_wave_surface_13_36 (b : ℝ → ℝ) (z x t U H kx omega : ℝ) :\n    gfd13_eq36 b z x t U H kx omega ↔\n      z = b (x + U * t) ∧ z = H * Real.cos (kx * (x + U * t)) ∧\n        z = H * Real.cos (kx * x - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "b",
+          "z",
+          "x",
+          "t",
+          "U",
+          "H",
+          "kx",
+          "omega"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lee_wave_surface_13_36",
+            "description": "Lee-wave surface displacement"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.36"
     }
   ]
 }

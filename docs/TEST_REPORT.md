@@ -1582,3 +1582,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 13.10–13.15 and eq035 (combined 1004→1022; progressive 916→934). Results: 17 kernel_verified + 13.14b semantic_reviewed.
 - Formalization: vertical group velocity 13.10; stratification/rotation condition 13.11 (conjunction incl. N²>f²>0); rotating linearized equations 13.12a–e; complex modal ansatz 13.13a–e (ℂ, Complex.exp/Complex.I); modal momentum/separation relations 13.14a–d; vertical-structure constant eq035 (as printed); vertical-mode ODE 13.15. Complex scalar placeholders for modal amplitudes; derivative terms scalar placeholders.
 - Chapter 13: 18→36/73 verified (32 kernel_verified + 4 semantic_reviewed; 37 extracted). Global: 1022 verified (833 kernel_verified + 189 semantic_reviewed), extracted 570. Reinsert: ch13 inserted 37 / skipped 36; derivations 1237. typecheck, lake build (20495 jobs), npm test 38/38 pass.
+
+
+## 135. Chapter 13 Lean batch 3: eigenvalue problem, constant-N modes and numerical discretization (18 equations)
+
+- Added fixtures for 13.16–13.27, 13.29–13.32, 13.36 and eq049 (combined 1022→1040; progressive 934→952). Results: 17 kernel_verified + 13.19 semantic_reviewed. Fixed a fixture category typo to the schema enum boundary_or_initial_condition.
+- Formalization: modal continuity 13.16 and Poincare dispersion 13.17; vertical eigenvalue ODE 13.18, rigid-lid BCs 13.19 (functions, W(0)=W(H)=0), vertical energy identity 13.20 (actual interval integrals and deriv), bounds 13.21, imaginary frequency coefficient 13.22, constant-N modes 13.23 and dispersion 13.24, equivalent depth 13.25, deformation radius 13.26 and asymptotic 13.27; finite-difference mode eq049 and discrete BCs 13.29; matrix system A(ω²)w=0 13.30, det A=0 13.31, eigenproblem 13.32 (Matrix/mulVec/det); lee-wave surface 13.36 (Real.cos).
+- Chapter 13: 36→54/73 verified (49 kernel_verified + 5 semantic_reviewed; 19 extracted). Global: 1040 verified (850 kernel_verified + 190 semantic_reviewed), extracted 552. Reinsert: ch13 inserted 19 / skipped 54; derivations 1237. typecheck, lake build (20531 jobs), npm test 38/38 pass.
