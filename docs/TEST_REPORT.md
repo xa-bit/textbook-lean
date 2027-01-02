@@ -1597,3 +1597,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: lee-wave frequency 13.37; kinematic surface condition 13.38 and surface vertical velocity 13.39 (boundary); lee-wave u/w/p/rho solutions 13.40a–d; vertical wavenumber relations 13.41/13.42 (± as disjunction, Real.sqrt); phase angle 13.43; group velocities 13.44/13.45 (k2 placeholder for k²); radiating-wave drag eq067; trapped-wave decay 13.46, u/w/p/rho solutions 13.47–13.50 (Real.exp); zero drag for trapped waves eq073. All trig/exp factors explicit.
 - Chapter 13: 54→73/73 verified (66 kernel_verified + 7 semantic_reviewed; 0 extracted). Global: 1059 verified (867 kernel_verified + 192 semantic_reviewed), extracted 533. Reinsert: ch13 skipped 73; derivations 1237. typecheck, lake build (20569 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapter 14.
+
+
+## 137. Chapter 14 Lean batch 1: shear instability, Richardson criterion and Taylor-Goldstein equation (18 equations)
+
+- Added fixtures for 14.1–14.18 (combined 1059→1077; progressive 971→989). All 18 kernel_verified.
+- Formalization: potential-energy gain 14.1 and kinetic-energy loss 14.2 (final simplified expressions); Richardson criterion 14.3 and shear-instability conditions 14.4/14.5; minimum layer depth 14.6 (~ as equality) and depth bound 14.7 (≲ as ≤); nonlinear Boussinesq equations 14.8–14.11; linearized equations 14.12–14.15; Taylor-Goldstein equation 14.16; boundary conditions 14.17 (function psi); Howard transformation 14.18 (Real.sqrt). Derivative terms are scalar placeholders.
+- Chapter 14: 0→18/75 verified (18 kernel_verified; 57 extracted). Global: 1077 verified (885 kernel_verified + 192 semantic_reviewed), extracted 515. Reinsert: ch14 inserted 57 / skipped 18; derivations 1237. typecheck, lake build (20605 jobs), npm test 38/38 pass.
