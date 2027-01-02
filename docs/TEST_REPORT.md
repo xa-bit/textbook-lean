@@ -1721,3 +1721,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: isentropic pressure advection/PV/Ekman scale eq029–eq031; layer depth 20.26 (Real.sqrt); wind-stress profile 20.27 (Real.sin); coordinate transformation rules eq034; Jacobian definition 20.28; material derivatives 20.29/20.30; vertical velocity 20.31; Jacobian continuity 20.32; layer-thickness continuity 20.33; vertical integral and transport 20.34/20.35; advective flux and divergence 20.36, eq043; diffusion and tracer conservation 20.37/20.38; sigma coordinates 20.39; pressure-gradient identities 20.40–20.42d; coordinate/thickness slope bounds 20.43/20.44; horizontal diffusion and eddy fluxes 20.45–20.48, eq059. Derivative/integral terms remain scalar placeholders where noted.
 - lake build (21493 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
 - Remaining: chapter 22 only, 71 equations (rounds 59–60).
+
+
+## 153. Chapter 22 Lean batch 1: data assimilation, Kalman filter and ensemble uncertainty (36 equations)
+
+- Added fixtures for 22.1–22.32, eq006 and eq035 (combined 1521→1557; progressive 1433→1469). Results: ch22 0→36/71 verified (34 kernel_verified + 2 semantic_reviewed, 35 extracted); global 1557 verified (1334 kernel_verified + 223 semantic_reviewed), extracted 35; derivations 1557.
+- Formalization: skill score 22.1; Lorenz equations 22.2a–c; autocorrelation 22.3 (actual interval integrals); general/nudging dynamics eq006, 22.4, 22.5 (Real.exp); unbiased observation and weighted-mean/variance derivations 22.6–22.16; Kalman update, innovation, errors and covariances 22.17–22.27; optimality conditions 22.28–22.31, eq035; Kalman gain 22.32. Matrix/vector expressions are scalar surrogates and are marked as such in limitations.
+- A new semantic-audit JSON failure appeared for derivation ch22-10 (invalid JSON, attempts 3), in addition to the two pre-existing failures, so resume reports failed=3/blocked=1. This is an audit/LLM-output failure, not a Lean verification failure, and does not affect the 1557 verified count.
+- lake build (21565 jobs), typecheck and npm test 38/38 pass.
+- Remaining: chapter 22 final 35 equations (round 60).
