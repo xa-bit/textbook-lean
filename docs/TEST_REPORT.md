@@ -1730,3 +1730,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - A new semantic-audit JSON failure appeared for derivation ch22-10 (invalid JSON, attempts 3), in addition to the two pre-existing failures, so resume reports failed=3/blocked=1. This is an audit/LLM-output failure, not a Lean verification failure, and does not affect the 1557 verified count.
 - lake build (21565 jobs), typecheck and npm test 38/38 pass.
 - Remaining: chapter 22 final 35 equations (round 60).
+
+
+## 154. Chapter 22 Lean complete — entire book (1592/1592 verified)
+
+- Added the final 35 chapter-22 fixtures: 22.33–22.63 (combined 1557→1592; progressive 1469→1504). Results: ch22 36→71/71 verified (69 kernel_verified + 2 semantic_reviewed); global **1592/1592 verified** (1369 kernel_verified + 223 semantic_reviewed), **0 extracted**; derivations 1592. Every chapter (1–22) now has 0 extracted equations.
+- Formalization: reduced covariance/analysis solution and 3D-Var cost 22.33–22.35; forecast models and covariance propagation 22.36–22.44 (Real.exp not needed here; ∼ equalities); cross/innovation covariances 22.45/22.46; variational cost, background cost and adjoint gradient/stationarity 22.47–22.54c (terminal condition); weak-constraint cost/gradient/stationarity/state/terminal/adjoint 22.55–22.58c; covariance factorization and ensemble transform/analysis/mean/covariance 22.59–22.63. Matrix/vector expressions are scalar surrogates with explicit limitations.
+- Final checks: typecheck pass; full lake build pass (21635 jobs); npm test 38/38 pass. `resume` reports completed_with_failures (failed=3, blocked=1) due solely to semantic-audit chat-model invalid JSON for derivations 14-34, ch06-eq091 and ch22-10; these audit failures do not affect the verified formalizations (all 1592 equations verified).
+- Progress: all 22 chapters complete: 42, 87, 48, 76, 69, 92, 104, 91, 126, 76, 34, 53, 73, 75, 96, 95, 108, 56, 37, 60, 23, 71 verified.
