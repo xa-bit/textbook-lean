@@ -1626,3 +1626,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: eddy viscosity/diffusivity 14.94, 14.96/14.97 (Real.rpow/Real.sqrt); stability parameters 14.95; c_mu and c'_mu rational parameterizations 14.98/14.99; quadratic decay 14.100/14.101; vector ODEs and matrix schemes 14.102–14.106 (Fin vectors, Matrix.mulVec); linearized source 14.107 and Patankar ratio 14.108; explicit/implicit Patankar steps eq070/eq071; production-consumption ODE 14.109, Patankar source step 14.110, positivity condition 14.111 and timestep bound 14.112.
 - Chapter 14: 54→75/75 verified (70 kernel_verified + 5 semantic_reviewed; 0 extracted). Global: 1134 verified (937 kernel_verified + 197 semantic_reviewed), extracted 458. Reinsert: ch14 skipped 75; derivations 1237. typecheck, lake build (20719 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapters 15–16 remaining equations, then chapters 17–22.
+
+
+## 141. Chapter 15 Lean complete: thermal wind, energy functional and TVD schemes (11 equations)
+
+- Added the final 11 chapter-15 fixtures: unnumbered eq005, eq025, eq031–eq033, eq080–eq083, eq087, eq088 (combined 1134→1145; progressive 1046→1057). Results: 9 kernel_verified + 2 semantic_reviewed (eq080, eq081).
+- Formalization: thermal-wind relation eq005; energy functional eq025 (actual ∫_{-∞}^0 integral and Real.deriv); energy-gradient balances eq031/eq032 and geostrophic balance eq033 (Real.deriv); TVD update/difference/total-variation inequalities eq080–eq083 (ℤ-indexed half-step coefficients, Finset.range sums); continuation term eq087 as the second line of 15.76; flux-form limited update eq088.
+- Chapter 15: 85→96/96 verified (60 kernel_verified + 36 semantic_reviewed; 0 extracted). Global: 1145 verified (946 kernel_verified + 199 semantic_reviewed), extracted 447. Reinsert: ch15 skipped 96; derivations 1237. typecheck, lake build (20741 jobs), npm test 38/38 pass.
+- Next: chapter 16's remaining 92 equations.

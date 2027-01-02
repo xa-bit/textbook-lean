@@ -150393,6 +150393,1512 @@
         "fidelityGaps": []
       },
       "equationNumber": "14.112"
+    },
+    {
+      "title": "Thermal-wind relation",
+      "summary": "The unnumbered equation is the finite-difference (layered) version of the thermal-wind relation (15.3): replacing dv/dz and drho/dx by the jumps Delta v/Delta z and Delta rho/Delta x gives Delta v/Delta z = -(g/(rho0 f)) Delta rho/Delta x. The next sentence identifies Delta v = v1-v2 and Delta rho = rho2-rho1, which turns it into the Margules relation (15.5).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_eq005_finite_difference_replacement_eq005",
+          "statement": "The continuous derivatives of (15.3) are replaced by finite differences Delta v/Delta z and Delta rho/Delta x over the layer thickness and the horizontal density transition.",
+          "explanation": "The text says 'Relation (15.3) can be discretized into' this equation, so the target is the finite-difference thermal-wind relation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.3"
+          ]
+        },
+        {
+          "key": "c15_eq005_two_layer_representation_eq005",
+          "statement": "The front is idealized as two homogeneous layers with densities rho1 and rho2 and velocities v1 and v2, so the density and velocity contrasts are the jumps across the interface.",
+          "explanation": "The preceding sentence represents the front by two densities (rho1, rho2) and two velocities (v1, v2); these are the increments used in the displayed Delta ratios.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.3"
+          ]
+        },
+        {
+          "key": "c15_eq005_constant_boussinesq_parameters_eq005",
+          "statement": "rho0 and f are constant reference parameters and g is constant, as in (15.3).",
+          "explanation": "The prefactor g/(rho0 f) of the finite-difference relation is the same constant coefficient as in (15.3).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.3"
+          ]
+        },
+        {
+          "key": "c15_eq005_interface_scale_eq005",
+          "statement": "Delta z is the vertical increment over which v changes from v2 to v1, and Delta x is the horizontal increment over which rho changes from rho1 to rho2.",
+          "explanation": "The text later identifies Delta z/Delta x as the slope of the interface, so the increments measure the layer jumps across the front.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The unnumbered equation is the finite-difference (layered) version of the thermal-wind relation (15.3): replacing dv/dz and drho/dx by the jumps Delta v/Delta z and Delta rho/Delta x gives Delta v/Delta z = -(g/(rho0 f)) Delta rho/Delta x. The next sentence identifies Delta v = v1-v2 and Delta rho = rho2-rho1, which turns it into the Margules relation (15.5).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial z}=-\\frac{g}{\\rho_0 f}\\frac{\\partial \\rho}{\\partial x}\\quad(15.3)",
+            "resultExpression": "\\frac{\\Delta v}{\\Delta z}=-\\frac{g}{\\rho_0 f}\\frac{\\Delta \\rho}{\\Delta x}",
+            "operation": "Discretize the derivatives of (15.3) as finite differences over the layer: dv/dz -> Delta v/Delta z and drho/dx -> Delta rho/Delta x.",
+            "explanation": "The text introduces this unnumbered equation with 'Relation (15.3) can be discretized into', and the Delta quantities are then identified with the two-layer jumps.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_eq005_finite_difference_replacement_eq005",
+              "c15_eq005_two_layer_representation_eq005",
+              "c15_eq005_constant_boussinesq_parameters_eq005",
+              "c15_eq005_interface_scale_eq005"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The discretized relation itself is unnumbered (equation_number is NULL in the database), so the numbered continuous relation (15.3) is cited as its source and the finite-difference step is shown explicitly.",
+          "Finite differences are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "thermal_wind_005",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq005 (dvdz g rho0 f drhodx : ℝ) : Prop :=\n  dvdz = -(g / (rho0 * f)) * drhodx",
+        "declarationCode": "theorem thermal_wind_005 (dvdz g rho0 f drhodx : ℝ) :\n    gfd15_eq005 dvdz g rho0 f drhodx ↔\n      dvdz = -(g / (rho0 * f)) * drhodx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dvdz",
+          "g",
+          "rho0",
+          "f",
+          "drhodx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "thermal_wind_005",
+            "description": "Thermal-wind relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq005"
+    },
+    {
+      "title": "Energy functional",
+      "summary": "The constrained energy-minimization problem is turned into the unnumbered functional (15.24): take the energy (15.22), subtract its pointwise potential-vorticity constraint (15.23) multiplied by a Lagrange-multiplier function λ(x) and a factor 2, and integrate over −∞<x<0. This yields F(h,u,v,λ)=(ρ0/2)∫[g′h²+h(u²+v²)−2λ(f+∂v/∂x−fh/H)]dx.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_024_energy_integrand_eq025",
+          "statement": "The objective is the energy density g′h²+h(u²+v²) with prefactor ρ0/2 from (15.22).",
+          "explanation": "The first two terms inside the brackets of (15.24) are exactly the energy integrand (15.22).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.22",
+            "15.23"
+          ]
+        },
+        {
+          "key": "c15_024_constraint_encoded_eq025",
+          "statement": "The constraint is written in the zero form C=f+∂v/∂x−fh/H=0 and is subtracted from the energy density as −2λC.",
+          "explanation": "The bracket in (15.24) contains −2λ(f+∂v/∂x−fh/H), which is the transposed form of (15.23).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.22",
+            "15.23"
+          ]
+        },
+        {
+          "key": "c15_024_lagrange_multiplier_function_eq025",
+          "statement": "An undetermined Lagrange-multiplier function λ(x) enforces the constraint pointwise.",
+          "explanation": "The functional is written F(h,u,v,λ) and (15.28) contains ∂λ/∂x, so λ depends on x.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.22",
+            "15.23"
+          ]
+        },
+        {
+          "key": "c15_024_minimum_eq025",
+          "statement": "The constrained extremum is a minimum: (15.22) is positive definite in the absence of the constraint.",
+          "explanation": "The sentence following (15.25) explicitly says the extremum will be a minimum for this reason.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.22",
+            "15.23"
+          ]
+        },
+        {
+          "key": "c15_024_half_line_domain_eq025",
+          "statement": "The variational integral is posed on −∞<x<0, exactly as written in (15.24), with admissible variations vanishing at the endpoints.",
+          "explanation": "The printed integral has those limits; the boundary condition on variations is required for the integration by parts in (15.28).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.22",
+            "15.23"
+          ]
+        },
+        {
+          "key": "c15_024_factor_two_eq025",
+          "statement": "The multiplier term is written −2λC, the factor 2 being a convention that makes the variations below come out with the displayed coefficients.",
+          "explanation": "This factor is displayed explicitly in (15.24).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.22",
+            "15.23"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The constrained energy-minimization problem is turned into the unnumbered functional (15.24): take the energy (15.22), subtract its pointwise potential-vorticity constraint (15.23) multiplied by a Lagrange-multiplier function λ(x) and a factor 2, and integrate over −∞<x<0. This yields F(h,u,v,λ)=(ρ0/2)∫[g′h²+h(u²+v²)−2λ(f+∂v/∂x−fh/H)]dx.",
+        "steps": [
+          {
+            "previousExpression": "E=\\frac{\\rho_0}{2}\\int_{-\\infty}^{a}\\left[g'h^2+h(u^2+v^2)\\right]dx\\ (15.22),\\qquad C\\equiv f+\\partial_x v-\\frac{f}{H}h=0\\ (15.23)",
+            "resultExpression": "\\mathcal F(h,u,v,\\lambda)=\\frac{\\rho_0}{2}\\int_{-\\infty}^{0}\\left[g'h^2+h(u^2+v^2)-2\\lambda\\left(f+\\frac{\\partial v}{\\partial x}-\\frac{fh}{H}\\right)\\right]dx",
+            "operation": "Form the augmented functional by subtracting the pointwise constraint C=0 with a Lagrange-multiplier function λ(x) and a factor −2λ; pose the integral on the half-line −∞<x<0.",
+            "explanation": "The bracket is the energy density (15.22) minus 2λ times the order-zero form of (15.23); this is the variational principle displayed as (15.24).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_024_energy_integrand_eq025",
+              "c15_024_constraint_encoded_eq025",
+              "c15_024_lagrange_multiplier_function_eq025",
+              "c15_024_half_line_domain_eq025",
+              "c15_024_factor_two_eq025",
+              "c15_024_minimum_eq025"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.22",
+              "15.23"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses an actual ∫_{-∞}^0 integral and Real.deriv; h,u,v are functions ℝ→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "energy_functional_025",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq025\n    (F rho0 gprime lam f H : ℝ) (h u v : ℝ → ℝ) : Prop :=\n  F = rho0 / 2 * ∫ x in Set.Iic (0:ℝ),\n    (gprime * (h x) ^ 2 + h x * ((u x) ^ 2 + (v x) ^ 2) -\n      2 * lam * (f + deriv v x - f * h x / H))",
+        "declarationCode": "theorem energy_functional_025\n    (F rho0 gprime lam f H : ℝ) (h u v : ℝ → ℝ) :\n    gfd15_eq025 F rho0 gprime lam f H h u v ↔\n      F = rho0 / 2 * ∫ x in Set.Iic (0:ℝ),\n        (gprime * (h x) ^ 2 + h x * ((u x) ^ 2 + (v x) ^ 2) -\n          2 * lam * (f + deriv v x - f * h x / H)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "F",
+          "rho0",
+          "gprime",
+          "lam",
+          "f",
+          "H",
+          "h",
+          "u",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_functional_025",
+            "description": "Energy functional"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq025"
+    },
+    {
+      "title": "Energy-gradient balance (expanded)",
+      "summary": "Using u=0 from (15.27), equation (15.26) gives λ=−(H/f)(g′h+v²/2). Differentiating this in x and substituting into (15.28), h v+∂λ/∂x=0, gives h v−(H/f)∂x(g′h+v²/2)=0. Multiplying by −f/H yields the unnumbered equation ∂x(g′h+v²/2)+(f/H)(−hv)=0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_031_u_zero_from_hu_eq031",
+          "statement": "Equation (15.27), h u=0 with h>0, gives u=0, so the u² term in (15.26) drops out.",
+          "explanation": "The text immediately says 'Equation (15.27) provides u=0' before the elimination.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_031_h_positive_eq031",
+          "statement": "h>0 inside the layer, allowing division by h and by f.",
+          "explanation": "Needed when solving for λ and rearranging the constraint.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_031_lambda_smooth_eq031",
+          "statement": "λ is differentiable with respect to x, so ∂λ/∂x exists and can be substituted.",
+          "explanation": "Equation (15.28) contains ∂λ/∂x; its x-derivative is used in the substitution.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_031_f_H_constant_eq031",
+          "statement": "f and H are positive constants (f-plane, fixed mean depth).",
+          "explanation": "The model is posed on an f-plane and H is the undisturbed layer thickness.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_031_stationarity_equations_eq031",
+          "statement": "Equations (15.26)-(15.28) hold simultaneously as the Euler-Lagrange equations of F.",
+          "explanation": "All four equations are listed as the result of δF=0.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_031_elimination_strategy_eq031",
+          "statement": "Eliminate λ by solving (15.26) for λ, differentiating in x and substituting into (15.28).",
+          "explanation": "The text says 'the elimination of λ between (15.26) and (15.28) leads to' the displayed equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using u=0 from (15.27), equation (15.26) gives λ=−(H/f)(g′h+v²/2). Differentiating this in x and substituting into (15.28), h v+∂λ/∂x=0, gives h v−(H/f)∂x(g′h+v²/2)=0. Multiplying by −f/H yields the unnumbered equation ∂x(g′h+v²/2)+(f/H)(−hv)=0.",
+        "steps": [
+          {
+            "previousExpression": "g'h+\\frac{1}{2}v^2+\\frac{f}{H}\\lambda=0\\quad(15.26),\\qquad u=0\\ \\text{from (15.27)}",
+            "resultExpression": "\\lambda=-\\frac{H}{f}\\left(g'h+\\frac{1}{2}v^2\\right)",
+            "operation": "Set u=0 in (15.26), subtract g′h+v²/2 and multiply by H/f.",
+            "explanation": "This expresses the multiplier λ in terms of the layer thickness and transverse velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_031_u_zero_from_hu_eq031",
+              "c15_031_f_H_constant_eq031",
+              "c15_031_stationarity_equations_eq031"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h v+\\partial_x\\lambda=0\\quad(15.28),\\qquad \\lambda=-\\frac{H}{f}\\left(g'h+\\frac{1}{2}v^2\\right)",
+            "resultExpression": "h v-\\frac{H}{f}\\,\\partial_x\\left(g'h+\\frac{1}{2}v^2\\right)=0",
+            "operation": "Differentiate the λ expression with respect to x and substitute it into (15.28).",
+            "explanation": "The derivative of λ is −(H/f)∂x(g′h+v²/2); moving it to the left gives this relation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_031_lambda_smooth_eq031",
+              "c15_031_f_H_constant_eq031",
+              "c15_031_h_positive_eq031",
+              "c15_031_elimination_strategy_eq031"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h v-\\frac{H}{f}\\,\\partial_x\\left(g'h+\\frac{1}{2}v^2\\right)=0",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\left(g'h+\\frac{1}{2}v^2\\right)+\\frac{f}{H}(-h v)=0",
+            "operation": "Multiply by −f/H and write the last term as (f/H)(−hv).",
+            "explanation": "This is the unnumbered equation following (15.29), the first form obtained after eliminating λ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_031_f_H_constant_eq031",
+              "c15_031_h_positive_eq031"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv; h,v are functions ℝ→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "energy_gradient_balance_031",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq031 (h v : ℝ → ℝ) (gprime f H x : ℝ) : Prop :=\n  deriv (fun ξ : ℝ => gprime * h ξ + (1 / 2) * (v ξ) ^ 2) x +\n    f / H * (-(h x * v x)) = 0",
+        "declarationCode": "theorem energy_gradient_balance_031\n    (h v : ℝ → ℝ) (gprime f H x : ℝ) :\n    gfd15_eq031 h v gprime f H x ↔\n      deriv (fun ξ : ℝ => gprime * h ξ + (1 / 2) * (v ξ) ^ 2) x +\n        f / H * (-(h x * v x)) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "h",
+          "v",
+          "gprime",
+          "f",
+          "H",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_gradient_balance_031",
+            "description": "Energy-gradient balance (expanded)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq031"
+    },
+    {
+      "title": "Energy-gradient balance (flux form)",
+      "summary": "Expanding the x-derivative in the eliminated equation ∂x(g′h+v²/2)+(f/H)(−hv)=0 gives g′∂h/∂x+v∂v/∂x−(f/H)h v=0. Factoring v yields g′∂h/∂x+v(∂v/∂x−(f/H)h)=0, the unnumbered equation printed after 'or,' and immediately before the use of (15.29).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_032_u_zero_eq032",
+          "statement": "Equation (15.27) gives u=0, so the u² term is absent from (15.26) and its eliminated form.",
+          "explanation": "The textbook states 'Equation (15.27) provides u=0' before the elimination.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_032_eliminated_form_eq032",
+          "statement": "Eliminating λ between (15.26) and (15.28) gives ∂x(g′h+v²/2)+(f/H)(−hv)=0.",
+          "explanation": "This is the unnumbered equation immediately preceding the 'or,' that precedes the target.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_032_derivative_expansion_eq032",
+          "statement": "Expanding the x-derivative gives ∂x(g′h)=g′∂h/∂x and ∂x(v²/2)=v∂v/∂x.",
+          "explanation": "Ordinary product/chain rule; g′ is constant.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_032_hv_differentiable_eq032",
+          "statement": "h and v are differentiable in x so their derivatives and the product v∂v/∂x exist.",
+          "explanation": "Implicit in applying the chain rule to the displayed equation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_032_f_H_constant_eq032",
+          "statement": "f and H are positive constants (f-plane, fixed mean depth).",
+          "explanation": "The model is posed on an f-plane and H is the undisturbed layer thickness.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        },
+        {
+          "key": "c15_032_h_positive_eq032",
+          "statement": "h>0 in the interior so the relation is nonsingular.",
+          "explanation": "The equation itself is not divided by h here, but the layer interior has positive depth.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Expanding the x-derivative in the eliminated equation ∂x(g′h+v²/2)+(f/H)(−hv)=0 gives g′∂h/∂x+v∂v/∂x−(f/H)h v=0. Factoring v yields g′∂h/∂x+v(∂v/∂x−(f/H)h)=0, the unnumbered equation printed after 'or,' and immediately before the use of (15.29).",
+        "steps": [
+          {
+            "previousExpression": "\\partial_x\\left(g'h+\\frac{1}{2}v^2\\right)+\\frac{f}{H}(-h v)=0\\quad(\\text{after eliminating }\\lambda\\text{ between 15.26 and 15.28, with }u=0\\text{ from 15.27})",
+            "resultExpression": "g'\\,\\partial_x h+v\\,\\partial_x v-\\frac{f}{H}h v=0",
+            "operation": "Expand the derivative ∂x(g′h)=g′∂x h and ∂x(v²/2)=v∂x v.",
+            "explanation": "The constraint term (f/H)(−hv) is unchanged; the derivative of the kinetic term contributes v v_x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_032_u_zero_eq032",
+              "c15_032_eliminated_form_eq032",
+              "c15_032_derivative_expansion_eq032",
+              "c15_032_hv_differentiable_eq032",
+              "c15_032_f_H_constant_eq032"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "g'\\,\\partial_x h+v\\,\\partial_x v-\\frac{f}{H}h v=0",
+            "resultExpression": "g'\\,\\frac{\\partial h}{\\partial x}+v\\left(\\frac{\\partial v}{\\partial x}-\\frac{f}{H}h\\right)=0",
+            "operation": "Factor v from the last two terms.",
+            "explanation": "This is the second unnumbered equation, after 'or,'. It is subsequently simplified with (15.29) to g′∂h/∂x−fv=0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_032_derivative_expansion_eq032",
+              "c15_032_h_positive_eq032"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv; h,v are functions ℝ→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "energy_gradient_balance_032",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq032 (h v : ℝ → ℝ) (gprime f H x : ℝ) : Prop :=\n  gprime * deriv h x + v x * (deriv v x - f / H * h x) = 0",
+        "declarationCode": "theorem energy_gradient_balance_032\n    (h v : ℝ → ℝ) (gprime f H x : ℝ) :\n    gfd15_eq032 h v gprime f H x ↔\n      gprime * deriv h x + v x * (deriv v x - f / H * h x) = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "h",
+          "v",
+          "gprime",
+          "f",
+          "H",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_gradient_balance_032",
+            "description": "Energy-gradient balance (flux form)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq032"
+    },
+    {
+      "title": "Geostrophic balance",
+      "summary": "Starting from the minimum-energy Euler-Lagrange conditions (15.26)-(15.29), (15.27) gives u=0. Differentiating the delta-h condition in x and eliminating lambda_x with the delta-v condition gives the intermediate (unnumbered) equation g'h_x + v(v_x - (f/H)h)=0. The delta-lambda condition (15.29) replaces v_x - (f/H)h by -f, leaving the steady geostrophic balance g' dh/dx - f v = 0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_eq033_smooth_fields_eq033",
+          "statement": "h, v, and lambda are differentiable in x so the x-derivative of the delta-h condition may be taken and the product rule applied.",
+          "explanation": "The derivation differentiates the stationarity conditions in x, which presumes sufficient smoothness of the minimizer (apart from the front discussed later).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28",
+            "15.29"
+          ]
+        },
+        {
+          "key": "c15_eq033_positive_layer_depth_eq033",
+          "statement": "In the interior of the layer h>0, so h u=0 implies u=0.",
+          "explanation": "Equation (15.27) is divided by h to reach u=0; the front where h vanishes is not part of the interior minimum-energy state considered here.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28",
+            "15.29"
+          ]
+        },
+        {
+          "key": "c15_eq033_variational_extremum_eq033",
+          "statement": "The state of minimum energy is a stationary point of the constrained energy functional (15.24), so the Euler-Lagrange conditions (15.26)-(15.29) hold.",
+          "explanation": "The text states delta F = 0 for arbitrary delta h, delta u, delta v, and delta lambda and notes that the extremum is a minimum.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.26",
+            "15.27",
+            "15.28",
+            "15.29"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the minimum-energy Euler-Lagrange conditions (15.26)-(15.29), (15.27) gives u=0. Differentiating the delta-h condition in x and eliminating lambda_x with the delta-v condition gives the intermediate (unnumbered) equation g'h_x + v(v_x - (f/H)h)=0. The delta-lambda condition (15.29) replaces v_x - (f/H)h by -f, leaving the steady geostrophic balance g' dh/dx - f v = 0.",
+        "steps": [
+          {
+            "previousExpression": "15.26 with u=0: g' h + (1/2) v^2 + (f/H) lambda = 0;  15.28: h v + lambda_x = 0",
+            "resultExpression": "d/dx (g' h + (1/2) v^2) - (f/H) h v = 0",
+            "operation": "Set u=0 using (15.27), differentiate (15.26) in x, and replace lambda_x by -h v using (15.28).",
+            "explanation": "The lambda term becomes (f/H)lambda_x = -(f/H)h v, so the derivative of g'h + v^2/2 balances it.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_eq033_positive_layer_depth_eq033",
+              "c15_eq033_smooth_fields_eq033",
+              "c15_eq033_variational_extremum_eq033"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28",
+              "15.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d/dx (g' h + (1/2) v^2) - (f/H) h v = 0",
+            "resultExpression": "g' h_x + v (v_x - (f/H) h) = 0",
+            "operation": "Expand the x-derivative and factor v from the velocity terms.",
+            "explanation": "The chain rule gives g'h_x + v v_x; combining v v_x and -(f/H)h v gives the displayed bracket.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_eq033_smooth_fields_eq033"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28",
+              "15.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "g' h_x + v (v_x - (f/H) h) = 0 and 15.29: f + v_x - (f/H) h = 0",
+            "resultExpression": "g' h_x - f v = 0",
+            "operation": "Use (15.29) to replace the bracket v_x - (f/H)h by -f.",
+            "explanation": "The result is the geostrophic balance for the u=0 minimum-energy state.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_eq033_variational_extremum_eq033"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.26",
+              "15.27",
+              "15.28",
+              "15.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv; h,v are functions ℝ→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "geostrophic_balance_033",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq033 (h v : ℝ → ℝ) (gprime f x : ℝ) : Prop :=\n  gprime * deriv h x - f * v x = 0",
+        "declarationCode": "theorem geostrophic_balance_033\n    (h v : ℝ → ℝ) (gprime f x : ℝ) :\n    gfd15_eq033 h v gprime f x ↔ gprime * deriv h x - f * v x = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "h",
+          "v",
+          "gprime",
+          "f",
+          "x"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "geostrophic_balance_033",
+            "description": "Geostrophic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq033"
+    },
+    {
+      "title": "TVD update at i+1",
+      "summary": "The unnumbered equation at point i+1 is (15.72) with every index shifted by one: a_{i-1/2}→a_{i+1/2}, b_{i+1/2}→b_{i+3/2}, c̃_i→c̃_{i+1}, c̃_{i+1}→c̃_{i+2}. Subtracting (15.72) from it produces the difference relation that drives the TVD proof.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_080_index_shift_eq080",
+          "statement": "The scheme has the same functional form at every node, so the index i may be replaced by i+1.",
+          "explanation": "The text introduces the display with 'The scheme (15.72) can also be written in point i+1'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.72"
+          ]
+        },
+        {
+          "key": "c15_080_coefficient_dependence_eq080",
+          "statement": "The coefficients a,b may depend on c̃, and their indices shift with the node: a_{i-1/2}→a_{i+1/2} and b_{i+1/2}→b_{i+3/2}.",
+          "explanation": "The text notes that a and b can depend on c̃; these are exactly the shorthands used in the shifted display.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.72"
+          ]
+        },
+        {
+          "key": "c15_080_old_time_level_eq080",
+          "statement": "All right-hand-side values in the shifted display are at the old time level n.",
+          "explanation": "The display and (15.72) use only superscripts n on the right.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.72"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The unnumbered equation at point i+1 is (15.72) with every index shifted by one: a_{i-1/2}→a_{i+1/2}, b_{i+1/2}→b_{i+3/2}, c̃_i→c̃_{i+1}, c̃_{i+1}→c̃_{i+2}. Subtracting (15.72) from it produces the difference relation that drives the TVD proof.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c_i^{n+1}=\\tilde c_i^n-a_{i-1/2}(\\tilde c_i^n-\\tilde c_{i-1}^n)+b_{i+1/2}(\\tilde c_{i+1}^n-\\tilde c_i^n)\\quad(15.72)",
+            "resultExpression": "\\tilde c_{i+1}^{n+1}=\\tilde c_{i+1}^n-a_{i+1/2}(\\tilde c_{i+1}^n-\\tilde c_i^n)+b_{i+3/2}(\\tilde c_{i+2}^n-\\tilde c_{i+1}^n)",
+            "operation": "Replace i by i+1 in every occurrence in (15.72).",
+            "explanation": "This is the unnumbered display at point i+1; subtracting it from (15.72) yields the difference equation used in the TVD proof.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_080_index_shift_eq080",
+              "c15_080_coefficient_dependence_eq080",
+              "c15_080_old_time_level_eq080"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ℤ-indexed sequences; a k means a_{k+1/2} and b k means b_{k+1/2}."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tvd_update_080",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq080\n    (cOld cNew a b : ℤ → ℝ) (i : ℤ) : Prop :=\n  cNew (i + 1) = cOld (i + 1) -\n    a i * (cOld (i + 1) - cOld i) +\n    b (i + 1) * (cOld (i + 2) - cOld (i + 1))",
+        "declarationCode": "theorem tvd_update_080 (cOld cNew a b : ℤ → ℝ) (i : ℤ) :\n    gfd15_eq080 cOld cNew a b i ↔\n      cNew (i + 1) = cOld (i + 1) -\n        a i * (cOld (i + 1) - cOld i) +\n        b (i + 1) * (cOld (i + 2) - cOld (i + 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cOld",
+          "cNew",
+          "a",
+          "b",
+          "i"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tvd_update_080",
+            "description": "TVD update at i+1"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq080"
+    },
+    {
+      "title": "TVD difference equation",
+      "summary": "This unnumbered equation is the difference of scheme (15.72) evaluated at i+1 and at i. Subtracting the two expressions makes the three adjacent solution differences appear; the coefficient of c~_{i+1}^n-c~_i^n is 1-a_{i+1/2}-b_{i+1/2}, while the outer differences carry b_{i+3/2} and a_{i-1/2}.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_081_shifted_application_eq081",
+          "statement": "The scheme (15.72) is also applied at node i+1 with all indices shifted by one.",
+          "explanation": "The text states that the scheme can also be written at point i+1, which is the equation being subtracted from.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.72"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "This unnumbered equation is the difference of scheme (15.72) evaluated at i+1 and at i. Subtracting the two expressions makes the three adjacent solution differences appear; the coefficient of c~_{i+1}^n-c~_i^n is 1-a_{i+1/2}-b_{i+1/2}, while the outer differences carry b_{i+3/2} and a_{i-1/2}.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c_{i+1}^{n+1}=\\tilde c_{i+1}^{n}-a_{i+1/2}(\\tilde c_{i+1}^{n}-\\tilde c_i^{n})+b_{i+3/2}(\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n});\\quad \\tilde c_i^{n+1}=\\tilde c_i^{n}-a_{i-1/2}(\\tilde c_i^{n}-\\tilde c_{i-1}^{n})+b_{i+1/2}(\\tilde c_{i+1}^{n}-\\tilde c_i^{n})\\quad(15.72)",
+            "resultExpression": "\\tilde c_{i+1}^{n+1}-\\tilde c_i^{n+1}=\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left(\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right)+b_{i+3/2}\\left(\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n}\\right)+a_{i-1/2}\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)",
+            "operation": "Subtract the node-i equation from the node-(i+1) equation and collect the three adjacent differences.",
+            "explanation": "Subtraction gives (c~_{i+1}^n-c~_i^n) - a_{i+1/2}(c~_{i+1}^n-c~_i^n) - b_{i+1/2}(c~_{i+1}^n-c~_i^n) plus the b_{i+3/2} and a_{i-1/2} terms, hence the displayed coefficient 1-a_{i+1/2}-b_{i+1/2}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_081_shifted_application_eq081"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ℤ-indexed sequences; a k and b k mean half-index coefficients."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tvd_difference_081",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq081\n    (cOld cNew a b : ℤ → ℝ) (i : ℤ) : Prop :=\n  cNew (i + 1) - cNew i =\n    (1 - a i - b i) * (cOld (i + 1) - cOld i) +\n    b (i + 1) * (cOld (i + 2) - cOld (i + 1)) +\n    a (i - 1) * (cOld i - cOld (i - 1))",
+        "declarationCode": "theorem tvd_difference_081 (cOld cNew a b : ℤ → ℝ) (i : ℤ) :\n    gfd15_eq081 cOld cNew a b i ↔\n      cNew (i + 1) - cNew i =\n        (1 - a i - b i) * (cOld (i + 1) - cOld i) +\n        b (i + 1) * (cOld (i + 2) - cOld (i + 1)) +\n        a (i - 1) * (cOld i - cOld (i - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cOld",
+          "cNew",
+          "a",
+          "b",
+          "i"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tvd_difference_081",
+            "description": "TVD difference equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq081"
+    },
+    {
+      "title": "TVD total-variation inequality",
+      "summary": "Taking absolute values of the preceding difference equation, bounding the absolute value of the sum by the sum of absolute values, and summing over i gives this intermediate inequality. The weights are nonnegative under the TVD condition (15.73), so they move outside the absolute values.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_082_triangle_inequality_eq082",
+          "statement": "The absolute value of a sum is no larger than the sum of the absolute values of its terms.",
+          "explanation": "The text explicitly says it uses 'the fact that the absolute value of a sum is smaller than the sum of absolute values'.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.73",
+            "15.72"
+          ]
+        },
+        {
+          "key": "c15_082_nonnegative_weights_eq082",
+          "statement": "The coefficients (1-a_{i+1/2}-b_{i+1/2}), b_{i+3/2} and a_{i-1/2} are nonnegative.",
+          "explanation": "Nonnegativity of b_{i+3/2} and a_{i-1/2} and 1-a_{i+1/2}-b_{i+1/2}>=0 follow from (15.73), whose conditions are assumed when taking absolute values.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.73",
+            "15.72"
+          ]
+        },
+        {
+          "key": "c15_082_sum_over_domain_eq082",
+          "statement": "The local bound is summed over all grid indices i.",
+          "explanation": "The text says 'summing over the domain' to obtain the displayed inequality.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.73",
+            "15.72"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking absolute values of the preceding difference equation, bounding the absolute value of the sum by the sum of absolute values, and summing over i gives this intermediate inequality. The weights are nonnegative under the TVD condition (15.73), so they move outside the absolute values.",
+        "steps": [
+          {
+            "previousExpression": "\\left|\\tilde c_{i+1}^{n+1}-\\tilde c_i^{n+1}\\right|=\\left|\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left(\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right)+b_{i+3/2}\\left(\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n}\\right)+a_{i-1/2}\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)\\right|",
+            "resultExpression": "\\left|\\tilde c_{i+1}^{n+1}-\\tilde c_i^{n+1}\\right|\\leq\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+b_{i+3/2}\\left|\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n}\\right|+a_{i-1/2}\\left|\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right|",
+            "operation": "Apply the triangle inequality and use nonnegative coefficients to move them outside the absolute values.",
+            "explanation": "Each term is bounded separately; the factor 1-a_{i+1/2}-b_{i+1/2} is nonnegative because a+b<=1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_082_triangle_inequality_eq082",
+              "c15_082_nonnegative_weights_eq082"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.73",
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left|\\tilde c_{i+1}^{n+1}-\\tilde c_i^{n+1}\\right|\\leq\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+b_{i+3/2}\\left|\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n}\\right|+a_{i-1/2}\\left|\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right|",
+            "resultExpression": "\\sum_i\\left|\\tilde c_{i+1}^{n+1}-\\tilde c_i^{n+1}\\right|\\leq\\sum_i\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+\\sum_i b_{i+3/2}\\left|\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n}\\right|+\\sum_i a_{i-1/2}\\left|\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right|",
+            "operation": "Sum the local inequality over all grid indices i.",
+            "explanation": "This is the inequality following the sentence about summing over the domain; its left side is the numerator of TV^{n+1}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_082_sum_over_domain_eq082"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.73",
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Finite sum over Finset.range N; ℤ-indexed sequences with half-index convention."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tvd_total_variation_082",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq082\n    (cOld cNew a b : ℤ → ℝ) (N : ℕ) : Prop :=\n  Finset.sum (Finset.range N) (fun i : ℕ => |cNew ((i : ℤ) + 1) - cNew (i : ℤ)|) ≤\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      (1 - a (i : ℤ) - b (i : ℤ)) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      b ((i : ℤ) + 1) * |cOld ((i : ℤ) + 2) - cOld ((i : ℤ) + 1)|) +\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      a ((i : ℤ) - 1) * |cOld (i : ℤ) - cOld ((i : ℤ) - 1)|)",
+        "declarationCode": "theorem tvd_total_variation_082 (cOld cNew a b : ℤ → ℝ) (N : ℕ) :\n    gfd15_eq082 cOld cNew a b N ↔\n      Finset.sum (Finset.range N) (fun i : ℕ => |cNew ((i : ℤ) + 1) - cNew (i : ℤ)|) ≤\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          (1 - a (i : ℤ) - b (i : ℤ)) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          b ((i : ℤ) + 1) * |cOld ((i : ℤ) + 2) - cOld ((i : ℤ) + 1)|) +\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          a ((i : ℤ) - 1) * |cOld (i : ℤ) - cOld ((i : ℤ) - 1)|) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cOld",
+          "cNew",
+          "a",
+          "b",
+          "N"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tvd_total_variation_082",
+            "description": "TVD total-variation inequality"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq082"
+    },
+    {
+      "title": "TVD total-variation bound",
+      "summary": "Relabeling the two outer sums and using a+b<=1 combines all coefficients of |c~_{i+1}^n-c~_i^n|: (1-a-b)+b+a=1. The right side is therefore TV^n by (15.70), while the left side is TV^{n+1}; the inequality proves that (15.72) is TVD when (15.73) holds, i.e. it establishes (15.71).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_083_boundary_terms_negligible_eq083",
+          "statement": "Boundary effects are neglected or the grid is cyclic, so shifting the summation index creates no boundary contribution.",
+          "explanation": "The text says: 'Neglecting boundary effects or assuming cyclic conditions, the last two terms can be rewritten by shifting the index i'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.73",
+            "15.70",
+            "15.72"
+          ]
+        },
+        {
+          "key": "c15_083_index_shift_allowed_eq083",
+          "statement": "A dummy summation index can be shifted by unity without changing the sum; b_{i+3/2}|c~_{i+2}^n-c~_{i+1}^n| becomes b_{i+1/2}|c~_{i+1}^n-c~_i^n| and a_{i-1/2}|c~_i^n-c~_{i-1}^n| becomes a_{i+1/2}|c~_{i+1}^n-c~_i^n|.",
+          "explanation": "This is the index shifting described in the sentence following the intermediate inequality.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.73",
+            "15.70",
+            "15.72"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Relabeling the two outer sums and using a+b<=1 combines all coefficients of |c~_{i+1}^n-c~_i^n|: (1-a-b)+b+a=1. The right side is therefore TV^n by (15.70), while the left side is TV^{n+1}; the inequality proves that (15.72) is TVD when (15.73) holds, i.e. it establishes (15.71).",
+        "steps": [
+          {
+            "previousExpression": "\\sum_i\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+\\sum_i b_{i+3/2}\\left|\\tilde c_{i+2}^{n}-\\tilde c_{i+1}^{n}\\right|+\\sum_i a_{i-1/2}\\left|\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right|",
+            "resultExpression": "\\sum_i\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+\\sum_i b_{i+1/2}\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+\\sum_i a_{i+1/2}\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|",
+            "operation": "Shift the summation index in the b and a sums (i -> i+1 for b and i -> i-1 for a).",
+            "explanation": "Under cyclic conditions or after neglecting boundary terms, the relabeled sums have the same values as the original outer terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_083_boundary_terms_negligible_eq083",
+              "c15_083_index_shift_allowed_eq083"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.73",
+              "15.70",
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\sum_i\\left(1-a_{i+1/2}-b_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+\\sum_i b_{i+1/2}\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|+\\sum_i a_{i+1/2}\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|",
+            "resultExpression": "\\sum_i\\left(1-a_{i+1/2}-b_{i+1/2}+b_{i+1/2}+a_{i+1/2}\\right)\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|=\\sum_i\\left|\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right|=\\mathrm{TV}^{n}",
+            "operation": "Collect the common differences and use the TV definition (15.70); the coefficient sum equals one.",
+            "explanation": "Combining the three brackets gives 1, so the summed bound reduces to TV^n. The starting left side is TV^{n+1}, hence TV^{n+1}<=TV^n, which is (15.71).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_083_index_shift_allowed_eq083"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.73",
+              "15.70",
+              "15.72"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Chained inequality encoded as conjunction; finite sum over Finset.range N."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tvd_total_variation_bound_083",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq083\n    (cOld cNew a b : ℤ → ℝ) (N : ℕ) : Prop :=\n  Finset.sum (Finset.range N) (fun i : ℕ => |cNew ((i : ℤ) + 1) - cNew (i : ℤ)|) ≤\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      (1 - a (i : ℤ) - b (i : ℤ)) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      b (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      a (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|)\n  ∧\n  Finset.sum (Finset.range N) (fun i : ℕ =>\n      (1 - a (i : ℤ) - b (i : ℤ)) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      b (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n    Finset.sum (Finset.range N) (fun i : ℕ =>\n      a (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) ≤\n  Finset.sum (Finset.range N) (fun i : ℕ => |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|)",
+        "declarationCode": "theorem tvd_total_variation_bound_083 (cOld cNew a b : ℤ → ℝ) (N : ℕ) :\n    gfd15_eq083 cOld cNew a b N ↔\n      Finset.sum (Finset.range N) (fun i : ℕ => |cNew ((i : ℤ) + 1) - cNew (i : ℤ)|) ≤\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          (1 - a (i : ℤ) - b (i : ℤ)) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          b (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          a (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|)\n      ∧\n      Finset.sum (Finset.range N) (fun i : ℕ =>\n          (1 - a (i : ℤ) - b (i : ℤ)) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          b (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) +\n        Finset.sum (Finset.range N) (fun i : ℕ =>\n          a (i : ℤ) * |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) ≤\n      Finset.sum (Finset.range N) (fun i : ℕ => |cOld ((i : ℤ) + 1) - cOld (i : ℤ)|) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cOld",
+          "cNew",
+          "a",
+          "b",
+          "N"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tvd_total_variation_bound_083",
+            "description": "TVD total-variation bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq083"
+    },
+    {
+      "title": "Limited-update second term",
+      "summary": "This row is the continuation (second line) of the two-line equation (15.76), namely the +C factor multiplying the lower-face upwind value and its limiter correction. It is not an independent numbered equation: it is the i-1/2 contribution obtained after inserting the weighted flux (15.75) into (15.74) and using C=uΔt/Δx.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_087_positive_velocity_eq087",
+          "statement": "The velocity u is positive, so the upwind contribution at the lower face is u c~_{i-1}^n.",
+          "explanation": "This is the one-dimensional positive-velocity case of Section 15.7.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.74",
+            "15.75",
+            "6.22"
+          ]
+        },
+        {
+          "key": "c15_087_low_order_upwind_flux_eq087",
+          "statement": "q~^L_{i-1/2}=u c~_{i-1}^n.",
+          "explanation": "The lower-order upwind flux is quoted below (15.75).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.74",
+            "15.75",
+            "6.22"
+          ]
+        },
+        {
+          "key": "c15_087_high_order_flux_eq087",
+          "statement": "q~^H_{i-1/2}=u c~_{i-1}^n+u(1-C)/2(c~_i^n-c~_{i-1}^n).",
+          "explanation": "The second-order flux is quoted below (15.75).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.74",
+            "15.75",
+            "6.22"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "This row is the continuation (second line) of the two-line equation (15.76), namely the +C factor multiplying the lower-face upwind value and its limiter correction. It is not an independent numbered equation: it is the i-1/2 contribution obtained after inserting the weighted flux (15.75) into (15.74) and using C=uΔt/Δx.",
+        "steps": [
+          {
+            "previousExpression": "-\\frac{\\Delta t}{\\Delta x}\\tilde q_{i-1/2},\\qquad \\tilde q_{i-1/2}=\\tilde q^{L}_{i-1/2}+\\Phi_{i-1/2}\\left(\\tilde q^{H}_{i-1/2}-\\tilde q^{L}_{i-1/2}\\right),\\quad \\tilde q^{L}_{i-1/2}=u\\tilde c_{i-1}^{n},",
+            "resultExpression": "+C\\left(\\tilde c_{i-1}^{n}+\\Phi_{i-1/2}\\frac{1-C}{2}\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)\\right)",
+            "operation": "Evaluate the lower-face contribution to (15.74): substitute q~^L and q~^H into (15.75) and replace uΔt/Δx by C.",
+            "explanation": "This is the plus-C term on the second line of (15.76); the rest of that equation, including its left-hand side and the minus-C group, is the first line.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_087_positive_velocity_eq087",
+              "c15_087_low_order_upwind_flux_eq087",
+              "c15_087_high_order_flux_eq087"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.74",
+              "15.75",
+              "6.22"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "This is the second line of equation 15.76, whose first line is formalized separately; secondTerm names the continuation term."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "limited_update_second_term_087",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq087\n    (secondTerm C cPrev phiPrev cCur : ℝ) : Prop :=\n  secondTerm = C * (cPrev + phiPrev * ((1 - C) / 2) * (cCur - cPrev))",
+        "declarationCode": "theorem limited_update_second_term_087\n    (secondTerm C cPrev phiPrev cCur : ℝ) :\n    gfd15_eq087 secondTerm C cPrev phiPrev cCur ↔\n      secondTerm = C * (cPrev + phiPrev * ((1 - C) / 2) * (cCur - cPrev)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "secondTerm",
+          "C",
+          "cPrev",
+          "phiPrev",
+          "cCur"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "limited_update_second_term_087",
+            "description": "Limited-update second term"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq087"
+    },
+    {
+      "title": "Limited update in flux form",
+      "summary": "This unnumbered equation is the regrouped form of (15.76). Expanding the two C brackets, collecting the c~_i^n and c~_{i-1}^n terms, and factoring c~_i^n-c~_{i-1}^n produces the bracket [1-Φ_{i-1/2}(1-C)/2+Φ_{i+1/2}(1-C)/2 × (c~_{i+1}^n-c~_i^n)/(c~_i^n-c~_{i-1}^n)] multiplying the backward difference.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c15_088_nonzero_gradient_eq088",
+          "statement": "The difference c~_i^n-c~_{i-1}^n is nonzero when it is used as the denominator of the gradient ratio.",
+          "explanation": "The displayed form contains (c~_{i+1}^n-c~_i^n)/(c~_i^n-c~_{i-1}^n); if the denominator vanished, the equivalent unquotiented form would have to be used.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "15.76"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "This unnumbered equation is the regrouped form of (15.76). Expanding the two C brackets, collecting the c~_i^n and c~_{i-1}^n terms, and factoring c~_i^n-c~_{i-1}^n produces the bracket [1-Φ_{i-1/2}(1-C)/2+Φ_{i+1/2}(1-C)/2 × (c~_{i+1}^n-c~_i^n)/(c~_i^n-c~_{i-1}^n)] multiplying the backward difference.",
+        "steps": [
+          {
+            "previousExpression": "\\tilde c_i^{n+1}=\\tilde c_i^{n}-C\\left(\\tilde c_i^{n}+\\Phi_{i+1/2}\\frac{1-C}{2}\\left(\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right)\\right)+C\\left(\\tilde c_{i-1}^{n}+\\Phi_{i-1/2}\\frac{1-C}{2}\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)\\right)",
+            "resultExpression": "\\tilde c_i^{n+1}=\\tilde c_i^{n}-C\\left[\\tilde c_i^{n}-\\tilde c_{i-1}^{n}-\\Phi_{i-1/2}\\frac{1-C}{2}\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)+\\Phi_{i+1/2}\\frac{1-C}{2}\\left(\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right)\\right]",
+            "operation": "Expand the C terms and collect the c~_i^n and c~_{i-1}^n contributions.",
+            "explanation": "The first and third groups combine as C(c~_i^n-c~_{i-1}^n), leaving the two limiter corrections in the bracket.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.76"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\tilde c_i^{n+1}=\\tilde c_i^{n}-C\\left[\\tilde c_i^{n}-\\tilde c_{i-1}^{n}-\\Phi_{i-1/2}\\frac{1-C}{2}\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)+\\Phi_{i+1/2}\\frac{1-C}{2}\\left(\\tilde c_{i+1}^{n}-\\tilde c_i^{n}\\right)\\right]",
+            "resultExpression": "\\tilde c_i^{n+1}=\\tilde c_i^{n}-C\\left[1-\\Phi_{i-1/2}\\frac{1-C}{2}+\\Phi_{i+1/2}\\frac{1-C}{2}\\frac{\\tilde c_{i+1}^{n}-\\tilde c_i^{n}}{\\tilde c_i^{n}-\\tilde c_{i-1}^{n}}\\right]\\left(\\tilde c_i^{n}-\\tilde c_{i-1}^{n}\\right)",
+            "operation": "Factor out c~_i^n-c~_{i-1}^n and divide the remaining adjacent difference by it.",
+            "explanation": "This gives the compact expression immediately preceding (15.77); the quotient requires a nonzero backward gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c15_088_nonzero_gradient_eq088"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "15.76"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ℤ-indexed cOld,cNew,phi; phi k means Φ_{k+1/2}."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "limited_update_flux_form_088",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd15_eq088\n    (cOld cNew phi : ℤ → ℝ) (C : ℝ) (i : ℤ) : Prop :=\n  cNew i = cOld i - C *\n    (1 - phi (i - 1) * ((1 - C) / 2) +\n      phi i * ((1 - C) / 2) * ((cOld (i + 1) - cOld i) / (cOld i - cOld (i - 1)))) *\n    (cOld i - cOld (i - 1))",
+        "declarationCode": "theorem limited_update_flux_form_088\n    (cOld cNew phi : ℤ → ℝ) (C : ℝ) (i : ℤ) :\n    gfd15_eq088 cOld cNew phi C i ↔\n      cNew i = cOld i - C *\n        (1 - phi (i - 1) * ((1 - C) / 2) +\n          phi i * ((1 - C) / 2) * ((cOld (i + 1) - cOld i) / (cOld i - cOld (i - 1)))) *\n        (cOld i - cOld (i - 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cOld",
+          "cNew",
+          "phi",
+          "C",
+          "i"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "limited_update_flux_form_088",
+            "description": "Limited update in flux form"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch15-eq088"
     }
   ]
 }
