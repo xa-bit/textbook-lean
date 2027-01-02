@@ -1472,3 +1472,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 9.22–9.37c and eq047 (combined 730→747; progressive 642→659). Results: 15 kernel_verified + 9.34/9.36 semantic_reviewed.
 - Formalization: Rossby reduced momentum 9.22/9.23 and velocity diagnostics 9.24/9.25; Rossby PDE 9.26, dispersion relation 9.27, zonal phase speed 9.30, long-wave speed 9.31, slowness ellipse 9.32, maximum frequency 9.33 (omegaMax = |ω|_max); sloping depth 9.34, topographic β smallness 9.35 (0<α<1 encoding), total depth 9.36 (functions of x,y,t), continuity expansion eq047, topographic beta-plane equations 9.37a–c. Derivative terms are scalar placeholders; declarative.
 - Chapter 9: 33→50/126 verified (45 kernel_verified + 5 semantic_reviewed; 76 extracted). Global: 747 verified (591 kernel_verified + 156 semantic_reviewed), extracted 845. Reinsert: ch9 inserted 76 / skipped 50; derivations 1237. typecheck, lake build (19945 jobs), npm test 38/38 pass.
+
+
+## 120. Chapter 9 Lean batch 4: topographic Rossby waves and discretized shallow-water equations (18 equations)
+
+- Added fixtures for eq051 and 9.38a–9.49c (combined 747→765; progressive 659→677). Results: 17 kernel_verified + 9.49c semantic_reviewed.
+- Formalization: scale chain eq051 with same-order existential constants; topographic velocity diagnostics 9.38a/b; topographic Rossby PDE 9.39, radius 9.40, dispersion 9.41, phase speed 9.42, long-wave speed 9.43, slowness ellipse 9.44, max frequency 9.45 (Real abs); topographic PV 9.46 and linearized PV 9.47; one-dimensional shallow-water system 9.48a–c; centered-difference semi-discrete system 9.49a–c. Derivative terms are scalar placeholders; declarative statements.
+- Chapter 9: 50→68/126 verified (62 kernel_verified + 6 semantic_reviewed; 58 extracted). Global: 765 verified (608 kernel_verified + 157 semantic_reviewed), extracted 827. Reinsert: ch9 inserted 58 / skipped 68; derivations 1237. typecheck, lake build (19981 jobs), npm test 38/38 pass.
