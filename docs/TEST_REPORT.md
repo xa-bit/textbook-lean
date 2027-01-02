@@ -1713,3 +1713,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Chapter 20: geostrophic balance 20.1a/b; beta-plane f 20.2; hydrostatic 20.3; incompressibility and density advection 20.4/20.5; Sverdrup vorticity/stretching 20.6–20.8; integrated Sverdrup 20.9 (interval integral); Ekman pumping and transport 20.10/20.11; transport continuity 20.12–20.15b; Ekman-layer momentum 20.16/20.17; isentropic geostrophic/hydrostatic/continuity/vertical velocity/shear 20.18a–20.24 (Real.cos/sin for 20.23).
 - lake build (21429 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
 - Remaining: ch20 32, ch22 71 (103 equations; 3 rounds).
+
+
+## 152. Chapter 20 Lean complete: isentropic coordinates, Jacobian transforms and eddy fluxes (32 equations)
+
+- Added the remaining 32 chapter-20 fixtures: eq029–eq031, 20.26–20.48, eq034, eq043, eq059 (combined 1489→1521; progressive 1401→1433). Results: ch20 28→60/60 verified (56 kernel_verified + 4 semantic_reviewed); global 1521 verified (1300 kernel_verified + 221 semantic_reviewed), extracted 71; derivations 1521.
+- Formalization: isentropic pressure advection/PV/Ekman scale eq029–eq031; layer depth 20.26 (Real.sqrt); wind-stress profile 20.27 (Real.sin); coordinate transformation rules eq034; Jacobian definition 20.28; material derivatives 20.29/20.30; vertical velocity 20.31; Jacobian continuity 20.32; layer-thickness continuity 20.33; vertical integral and transport 20.34/20.35; advective flux and divergence 20.36, eq043; diffusion and tracer conservation 20.37/20.38; sigma coordinates 20.39; pressure-gradient identities 20.40–20.42d; coordinate/thickness slope bounds 20.43/20.44; horizontal diffusion and eddy fluxes 20.45–20.48, eq059. Derivative/integral terms remain scalar placeholders where noted.
+- lake build (21493 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
+- Remaining: chapter 22 only, 71 equations (rounds 59–60).
