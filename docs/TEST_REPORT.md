@@ -1695,3 +1695,12 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Chapter 19: radiative balance 19.1–19.6b (numeric values 227, 65.3, 0.64); Boussinesq momentum/hydrostatic/incompressibility/heat equations 19.7a–e; mean hydrostatic/continuity/meridional momentum/thermal-wind 19.8–19.11 (Reynolds-stress terms as scalar placeholders).
 - lake build (21285 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
 - Remaining: ch19 21, ch20 60, ch21 23, ch22 71 (175).
+
+
+## 150. Chapter 19 complete + chapter 21 batch 1: spherical harmonics/semi-Lagrangian advection and equatorial beta-plane waves (36 equations)
+
+- Added 21 remaining chapter-19 fixtures (19.12–19.30, eq037) and 15 chapter-21 fixtures (21.1–21.10, eq009) (combined 1417→1453; progressive 1329→1365). Results: ch19 16→37/37 verified (35 kernel_verified + 2 semantic_reviewed); ch21 0→15/23 (12 kernel_verified + 3 semantic_reviewed, 8 extracted). Global 1453 verified (1236 kernel_verified + 217 semantic_reviewed), extracted 139; derivations 1453.
+- Chapter 19: thermal wind/zonal budgets 19.12–19.16 (Reynolds-stress terms as placeholders); spherical-harmonic expansion and definition 19.17/19.18 (tsum over ℤ×ℕ, Complex.exp); associated Legendre 19.19/19.21 (iteratedDeriv, factorial, interval integral); Rodrigues formula 19.20; orthogonality 19.22; Laplacian 19.23; coefficient integrals/quadrature 19.24–19.28 (Gaussian weight uses deriv); semi-Lagrangian advection 19.29/19.30 (Int.floor) and interpolation eq037.
+- Chapter 21: equatorial beta-plane f=β0y 21.1; deformation radius/time scales 21.2–21.5; linear shallow-water equations 21.6a–c and eq009; Kelvin-wave solution 21.7a–c (Real.exp); normal-mode cos/sin forms 21.8–21.10.
+- lake build (21357 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
+- Remaining: ch21 8, ch20 60, ch22 71 (139).
