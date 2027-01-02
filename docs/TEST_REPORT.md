@@ -1604,3 +1604,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 14.1–14.18 (combined 1059→1077; progressive 971→989). All 18 kernel_verified.
 - Formalization: potential-energy gain 14.1 and kinetic-energy loss 14.2 (final simplified expressions); Richardson criterion 14.3 and shear-instability conditions 14.4/14.5; minimum layer depth 14.6 (~ as equality) and depth bound 14.7 (≲ as ≤); nonlinear Boussinesq equations 14.8–14.11; linearized equations 14.12–14.15; Taylor-Goldstein equation 14.16; boundary conditions 14.17 (function psi); Howard transformation 14.18 (Real.sqrt). Derivative terms are scalar placeholders.
 - Chapter 14: 0→18/75 verified (18 kernel_verified; 57 extracted). Global: 1077 verified (885 kernel_verified + 192 semantic_reviewed), extracted 515. Reinsert: ch14 inserted 57 / skipped 18; derivations 1237. typecheck, lake build (20605 jobs), npm test 38/38 pass.
+
+
+## 138. Chapter 14 Lean batch 2: Howard equation, Richardson number and semicircle theorem (18 equations)
+
+- Added fixtures for 14.19–14.33 and eq025/eq027/eq029 (combined 1077→1095; progressive 989→1007). Results: 17 kernel_verified + 14.24 semantic_reviewed.
+- Formalization: Howard equation 14.19 (Real.deriv) and boundary conditions 14.20; integral identities 14.21/14.22 (actual interval integrals and deriv); Richardson number 14.23, M² 14.24, Ri=N²/M² eq025 and threshold 14.25; shear/stratification scales eq027 and layer criterion 14.26; amplitude equation eq029, relation 14.27, amplitude ODEs 14.28 (deriv) and BCs 14.29; amplitude energy identities 14.30/14.32 (integrals); phase-speed bounds 14.31 and Howard semicircle bound 14.33. Complex quantities appear as real scalar placeholders in the integral identities.
+- Chapter 14: 18→36/75 verified (35 kernel_verified + 1 semantic_reviewed; 39 extracted). Global: 1095 verified (902 kernel_verified + 193 semantic_reviewed), extracted 497. Reinsert: ch14 inserted 39 / skipped 36; derivations 1237. typecheck, lake build (20641 jobs), npm test 38/38 pass.
