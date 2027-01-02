@@ -1611,3 +1611,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 14.19–14.33 and eq025/eq027/eq029 (combined 1077→1095; progressive 989→1007). Results: 17 kernel_verified + 14.24 semantic_reviewed.
 - Formalization: Howard equation 14.19 (Real.deriv) and boundary conditions 14.20; integral identities 14.21/14.22 (actual interval integrals and deriv); Richardson number 14.23, M² 14.24, Ri=N²/M² eq025 and threshold 14.25; shear/stratification scales eq027 and layer criterion 14.26; amplitude equation eq029, relation 14.27, amplitude ODEs 14.28 (deriv) and BCs 14.29; amplitude energy identities 14.30/14.32 (integrals); phase-speed bounds 14.31 and Howard semicircle bound 14.33. Complex quantities appear as real scalar placeholders in the integral identities.
 - Chapter 14: 18→36/75 verified (35 kernel_verified + 1 semantic_reviewed; 39 extracted). Global: 1095 verified (902 kernel_verified + 193 semantic_reviewed), extracted 497. Reinsert: ch14 inserted 39 / skipped 36; derivations 1237. typecheck, lake build (20641 jobs), npm test 38/38 pass.
+
+
+## 139. Chapter 14 Lean batch 3: Reynolds decomposition and turbulence closures (18 equations)
+
+- Added fixtures for 14.34–14.39 and 14.82–14.93 (combined 1095→1113; progressive 1007→1025). Results: 16 kernel_verified + 2 semantic_reviewed (14.82, 14.87).
+- Formalization: growth-rate bound 14.34; nonlinear/mean/fluctuation equations 14.35–14.39 (L operator terms as scalar placeholders); dissipation tendency 14.82 and epsilon equation 14.83; eddy viscosity 14.84 and k-klm closure 14.85; deformation tensor 14.86 (3×3 Matrix entrywise); shear production 14.87; diffusion operator 14.88; horizontal diffusivity scalings 14.89/14.90 (Real.rpow/Real.sqrt); energy balance 14.91; flux Richardson number 14.92; TKE from k-epsilon closure 14.93 (Real.rpow 3/2).
+- Chapter 14: 36→54/75 verified (51 kernel_verified + 3 semantic_reviewed; 21 extracted). Global: 1113 verified (918 kernel_verified + 195 semantic_reviewed), extracted 479. Reinsert: ch14 inserted 21 / skipped 54; derivations 1237. typecheck, lake build (20677 jobs), npm test 38/38 pass.

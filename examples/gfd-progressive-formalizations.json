@@ -144779,6 +144779,2680 @@
         "fidelityGaps": []
       },
       "equationNumber": "14.33"
+    },
+    {
+      "title": "Growth-rate bound",
+      "summary": "From the Howard semicircle inequality (14.33), dropping the nonnegative real-part term gives c_i≤(Umax−Umin)/2 for an unstable mode. Multiplying by k>0 gives the growth-rate bound (14.34), k c_i≤(k/2)(Umax−Umin).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.34",
+        "14.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_034_k_positive_14_34",
+          "statement": "The horizontal wavenumber k is real and positive.",
+          "explanation": "k is the wavenumber of the normal mode and is positive by convention.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.34",
+          "equations": [
+            "14.33"
+          ]
+        },
+        {
+          "key": "c14_034_unstable_ci_positive_14_34",
+          "statement": "An unstable mode has c_i>0, so the positive square root applies.",
+          "explanation": "The text says instability requires a positive imaginary value c_i.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.34",
+          "equations": [
+            "14.33"
+          ]
+        },
+        {
+          "key": "c14_034_drop_nonnegative_square_14_34",
+          "statement": "(c_r−(Umin+Umax)/2)²≥0, so it may be dropped from the right-hand side of (14.33).",
+          "explanation": "Dropping a nonnegative term from an upper bound preserves the inequality.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.34",
+          "equations": [
+            "14.33"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "From the Howard semicircle inequality (14.33), dropping the nonnegative real-part term gives c_i≤(Umax−Umin)/2 for an unstable mode. Multiplying by k>0 gives the growth-rate bound (14.34), k c_i≤(k/2)(Umax−Umin).",
+        "steps": [
+          {
+            "previousExpression": "(c_r−midpoint)²+c_i² ≤ ((Umax−Umin)/2)²",
+            "resultExpression": "c_i² ≤ ((Umax−Umin)/2)²",
+            "operation": "Drop the nonnegative square (c_r−midpoint)² from the left-hand side.",
+            "explanation": "The inequality remains valid because the dropped term is at least zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_034_drop_nonnegative_square_14_34"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_i² ≤ ((Umax−Umin)/2)², with c_i>0 and k>0",
+            "resultExpression": "k c_i ≤ (k/2)(Umax−Umin)",
+            "operation": "Take the positive square root and multiply the resulting inequality by k.",
+            "explanation": "This is the useful upper bound on the growth rate of unstable perturbations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_034_k_positive_14_34",
+              "c14_034_unstable_ci_positive_14_34"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "kw is the wavenumber k."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "growth_rate_bound_14_34",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq34 (kw ci Umax Umin : ℝ) : Prop :=\n  kw * ci ≤ kw / 2 * (Umax - Umin)",
+        "declarationCode": "theorem growth_rate_bound_14_34 (kw ci Umax Umin : ℝ) :\n    gfd14_eq34 kw ci Umax Umin ↔ kw * ci ≤ kw / 2 * (Umax - Umin) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "kw",
+          "ci",
+          "Umax",
+          "Umin"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "growth_rate_bound_14_34",
+            "description": "Growth-rate bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.34"
+    },
+    {
+      "title": "Nonlinear advection equation",
+      "summary": "Equation (14.35) is the simplified nonlinear model equation ∂u/∂t+L(uu)=0 introduced as the starting point for Reynolds averaging. It is not derived from an earlier numbered equation; L is an abstract linear operator and the quadratic term L(uu) is the only retained nonlinearity.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "14.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_35_linear_operator_14_35",
+          "statement": "L is a linear operator representing the advection term; here it is applied to the quadratic quantity u u.",
+          "explanation": "The text introduces a linear operator L and writes the nonlinear term L(uu).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.35",
+          "equations": []
+        },
+        {
+          "key": "c14_35_simplified_model_equation_14_35",
+          "statement": "The equation is a very simplified formal model containing only the time derivative and the quadratic nonlinear term; viscosity, rotation, stratification, forcing and pressure terms are omitted.",
+          "explanation": "The text calls it a \"very simplified equation of the type\" used to illustrate Reynolds averaging.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.35",
+          "equations": []
+        },
+        {
+          "key": "c14_35_generic_scalar_field_14_35",
+          "statement": "u is a generic scalar dependent variable depending on space and time, with the specific form of L and the spatial dependence suppressed by this notation.",
+          "explanation": "This is the formal model introduced at the start of Section 14.3.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.35",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.35) is the simplified nonlinear model equation ∂u/∂t+L(uu)=0 introduced as the starting point for Reynolds averaging. It is not derived from an earlier numbered equation; L is an abstract linear operator and the quadratic term L(uu) is the only retained nonlinearity.",
+        "steps": [
+          {
+            "previousExpression": "A generic scalar evolution equation with a linear operator L and quadratic nonlinearity",
+            "resultExpression": "∂u/∂t + L(uu) = 0",
+            "operation": "Adopt the simplified model equation of Section 14.3 as the primitive starting point.",
+            "explanation": "This formal equation is used to derive the Reynolds-averaged equation (14.36) and the fluctuation budget below it.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_35_linear_operator_14_35",
+              "c14_35_simplified_model_equation_14_35",
+              "c14_35_generic_scalar_field_14_35"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Luu aggregates L(uu)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "nonlinear_advection_14_35",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq35 (ut Luu : ℝ) : Prop :=\n  ut + Luu = 0",
+        "declarationCode": "theorem nonlinear_advection_14_35 (ut Luu : ℝ) :\n    gfd14_eq35 ut Luu ↔ ut + Luu = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "Luu"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "nonlinear_advection_14_35",
+            "description": "Nonlinear advection equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.35"
+    },
+    {
+      "title": "Mean-flow equation",
+      "summary": "Reynolds-averaging (14.35) with u = <u> + u' and <u'> = 0 gives (14.36): the mean-flow equation keeps L(<u><u>) and acquires the Reynolds-stress term -L(<u'u'>) on its right-hand side.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "14.36",
+        "14.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_36_reynolds_decomposition_14_36",
+          "statement": "Write u = <u> + u', where <u> is the Reynolds mean and u' is the fluctuating part.",
+          "explanation": "The symbols <u> and u' in (14.36), and the surrounding discussion of (14.35), use the Reynolds decomposition.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.36",
+          "equations": [
+            "14.35"
+          ]
+        },
+        {
+          "key": "c14_36_zero_mean_fluctuation_14_36",
+          "statement": "The Reynolds average of the fluctuation vanishes: <u'> = 0.",
+          "explanation": "The chapter states that fluctuations average to zero (explicitly just after 14.39) and uses this to discard linear fluctuation terms.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.36",
+          "equations": [
+            "14.35"
+          ]
+        },
+        {
+          "key": "c14_36_average_linearity_14_36",
+          "statement": "Reynolds averaging is linear and commutes with the time derivative and with the linear operator L.",
+          "explanation": "The chapter's footnote allows the averaging operation to be applied before or after time and space derivatives and uses linearity of the average.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.36",
+          "equations": [
+            "14.35"
+          ]
+        },
+        {
+          "key": "c14_36_L_linear_14_36",
+          "statement": "L is a linear operator, so L applied to an expanded quadratic product can be split term by term.",
+          "explanation": "The text introduces L as a linear operator in (14.35); linearity lets us separate the mean, cross and fluctuation terms.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.36",
+          "equations": [
+            "14.35"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Reynolds-averaging (14.35) with u = <u> + u' and <u'> = 0 gives (14.36): the mean-flow equation keeps L(<u><u>) and acquires the Reynolds-stress term -L(<u'u'>) on its right-hand side.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t u + \\mathcal{L}(uu)=0,\\quad u=\\langle u\\rangle+u'",
+            "resultExpression": "\\partial_t\\langle u\\rangle+\\partial_t u'+\\mathcal{L}(\\langle u\\rangle\\langle u\\rangle)+2\\mathcal{L}(\\langle u\\rangle u')+\\mathcal{L}(u'u')=0",
+            "operation": "Substitute the Reynolds decomposition and expand the quadratic argument of L.",
+            "explanation": "Expanding (<u>+u')(<u>+u') gives the mean product, two identical cross terms, and u'u'; linearity of L splits them.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_36_reynolds_decomposition_14_36",
+              "c14_36_L_linear_14_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_t\\langle u\\rangle+\\partial_t u'+\\mathcal{L}(\\langle u\\rangle\\langle u\\rangle)+2\\mathcal{L}(\\langle u\\rangle u')+\\mathcal{L}(u'u')=0",
+            "resultExpression": "\\partial_t\\langle u\\rangle+\\mathcal{L}(\\langle u\\rangle\\langle u\\rangle)+\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "operation": "Apply the Reynolds average term by term and use <u'> = 0.",
+            "explanation": "Averaging commutes with partial_t and L. Both cross terms are proportional to <u'>, so they vanish; the remaining fluctuation term is the Reynolds stress L(<u'u'>).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_36_average_linearity_14_36",
+              "c14_36_zero_mean_fluctuation_14_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_t\\langle u\\rangle+\\mathcal{L}(\\langle u\\rangle\\langle u\\rangle)+\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "resultExpression": "\\partial_t\\langle u\\rangle+\\mathcal{L}(\\langle u\\rangle\\langle u\\rangle)=-\\mathcal{L}(\\langle u'u'\\rangle)",
+            "operation": "Move the Reynolds-stress term to the right-hand side.",
+            "explanation": "This is the displayed form (14.36); the minus sign records that the Reynolds stress is a loss from the mean-flow budget (a flux divergence in the simplified operator notation).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_36_average_linearity_14_36"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "L operator terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "mean_equation_14_36",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq36 (meanUT LL Lpp : ℝ) : Prop :=\n  meanUT + LL = -Lpp",
+        "declarationCode": "theorem mean_equation_14_36 (meanUT LL Lpp : ℝ) :\n    gfd14_eq36 meanUT LL Lpp ↔ meanUT + LL = -Lpp :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "meanUT",
+          "LL",
+          "Lpp"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "mean_equation_14_36",
+            "description": "Mean-flow equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.36"
+    },
+    {
+      "title": "Fluctuation equation",
+      "summary": "Subtracting the Reynolds-averaged equation (14.36) from the expanded (14.35) isolates the fluctuation equation (14.37): partial_t u' + 2 L(<u>u') + L(u'u') - L(<u'u'>) = 0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "14.37",
+        "14.35",
+        "14.36"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_37_reynolds_decomposition_14_37",
+          "statement": "Decompose the dependent field as u = <u> + u' and regard u' as the fluctuation to be solved for.",
+          "explanation": "This is the same Reynolds split used to write (14.36), now used to isolate the evolution of u'.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.37",
+          "equations": [
+            "14.35",
+            "14.36"
+          ]
+        },
+        {
+          "key": "c14_37_zero_mean_fluctuation_14_37",
+          "statement": "<u'> = 0.",
+          "explanation": "This is what makes the mean equation contain no linear-in-u' term and lets (14.36) be subtracted cleanly.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.37",
+          "equations": [
+            "14.35",
+            "14.36"
+          ]
+        },
+        {
+          "key": "c14_37_L_linear_14_37",
+          "statement": "L is linear, so L((<u>+u')^2) expands, and the two mean-fluctuation cross terms add to 2L(<u>u').",
+          "explanation": "Linearity of L is needed to combine the two identical cross terms into the single 2 L(<u>u') in (14.37).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.37",
+          "equations": [
+            "14.35",
+            "14.36"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Subtracting the Reynolds-averaged equation (14.36) from the expanded (14.35) isolates the fluctuation equation (14.37): partial_t u' + 2 L(<u>u') + L(u'u') - L(<u'u'>) = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t u+\\mathcal{L}(uu)=0,\\quad u=\\langle u\\rangle+u'",
+            "resultExpression": "\\partial_t\\langle u\\rangle+\\partial_t u'+\\mathcal{L}(\\langle u\\rangle\\langle u\\rangle)+2\\mathcal{L}(\\langle u\\rangle u')+\\mathcal{L}(u'u')=0",
+            "operation": "Expand (14.35) with the Reynolds decomposition.",
+            "explanation": "This is the expanded instantaneous balance, before subtracting the mean equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_37_reynolds_decomposition_14_37",
+              "c14_37_L_linear_14_37"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.35",
+              "14.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\text{(expanded 14.35)}-\\text{(14.36)}",
+            "resultExpression": "\\partial_t u'+2\\mathcal{L}(\\langle u\\rangle u')+\\mathcal{L}(u'u')-\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "operation": "Subtract (14.36) from the expanded (14.35).",
+            "explanation": "The mean time derivative and L(<u><u>) cancel. Since (14.36) has -L(<u'u'>) on the right, A - B gives +L(<u'u'>) on the right of the expanded balance; moving it to the left produces the negative term shown in (14.37).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_37_zero_mean_fluctuation_14_37"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.35",
+              "14.36"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "L operator terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fluctuation_equation_14_37",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq37 (uprimeT Lcross Lself Lmean : ℝ) : Prop :=\n  uprimeT + 2 * Lcross + Lself - Lmean = 0",
+        "declarationCode": "theorem fluctuation_equation_14_37 (uprimeT Lcross Lself Lmean : ℝ) :\n    gfd14_eq37 uprimeT Lcross Lself Lmean ↔\n      uprimeT + 2 * Lcross + Lself - Lmean = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "uprimeT",
+          "Lcross",
+          "Lself",
+          "Lmean"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fluctuation_equation_14_37",
+            "description": "Fluctuation equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.37"
+    },
+    {
+      "title": "Fluctuation-energy equation",
+      "summary": "Multiplying the fluctuation equation (14.37) by u' and using the product rule turns it into the pointwise equation (14.38) for u'u'.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "14.38",
+        "14.37"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_38_smooth_fluctuation_field_14_38",
+          "statement": "u'(x,t) is a sufficiently smooth real field so that the pointwise product rule applies.",
+          "explanation": "Standard differentiability is implicit in the algebra leading from (14.37) to (14.38).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.38",
+          "equations": [
+            "14.37"
+          ]
+        },
+        {
+          "key": "c14_38_pointwise_product_rule_14_38",
+          "statement": "u' partial_t u' = (1/2) partial_t (u'u').",
+          "explanation": "This is the elementary chain rule used to write the first term of (14.38).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.38",
+          "equations": [
+            "14.37"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Multiplying the fluctuation equation (14.37) by u' and using the product rule turns it into the pointwise equation (14.38) for u'u'.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t u'+2\\mathcal{L}(\\langle u\\rangle u')+\\mathcal{L}(u'u')-\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "resultExpression": "u'\\partial_t u'+2u'\\mathcal{L}(\\langle u\\rangle u')+u'\\mathcal{L}(u'u')-u'\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "operation": "Multiply (14.37) pointwise by u'.",
+            "explanation": "This step has not yet applied any averaging; it just creates the quadratic fluctuation quantities whose average will become the Reynolds stress.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_38_smooth_fluctuation_field_14_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u'\\partial_t u'+\\ldots=0",
+            "resultExpression": "\\frac{1}{2}\\partial_t(u'u')+2u'\\mathcal{L}(\\langle u\\rangle u')+u'\\mathcal{L}(u'u')-u'\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "operation": "Use u' partial_t u' = (1/2) partial_t(u'u').",
+            "explanation": "This is exactly the pointwise form displayed as (14.38); the next step takes its Reynolds average.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_38_pointwise_product_rule_14_38"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.37"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Product terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "fluctuation_energy_equation_14_38",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq38 (halfT crossProduct selfProduct meanProduct : ℝ) : Prop :=\n  halfT + 2 * crossProduct + selfProduct - meanProduct = 0",
+        "declarationCode": "theorem fluctuation_energy_equation_14_38\n    (halfT crossProduct selfProduct meanProduct : ℝ) :\n    gfd14_eq38 halfT crossProduct selfProduct meanProduct ↔\n      halfT + 2 * crossProduct + selfProduct - meanProduct = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "halfT",
+          "crossProduct",
+          "selfProduct",
+          "meanProduct"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "fluctuation_energy_equation_14_38",
+            "description": "Fluctuation-energy equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.38"
+    },
+    {
+      "title": "Mean fluctuation-energy equation",
+      "summary": "Taking the Reynolds average of (14.38) and using <u'> = 0 removes the final term and yields the Reynolds-stress equation (14.39).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "14.39",
+        "14.38"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_39_zero_mean_fluctuation_14_39",
+          "statement": "<u'> = 0.",
+          "explanation": "The text explicitly uses this after (14.39) to remove the last term.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.39",
+          "equations": [
+            "14.38"
+          ]
+        },
+        {
+          "key": "c14_39_average_linearity_14_39",
+          "statement": "Reynolds averaging is linear and commutes with partial_t and with L.",
+          "explanation": "This permits averaging each term of (14.38) separately and moving the average inside the time derivative.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.39",
+          "equations": [
+            "14.38"
+          ]
+        },
+        {
+          "key": "c14_39_L_linear_14_39",
+          "statement": "L is a linear operator and its argument <u'u'> is already an averaged field, so <u' L(<u'u'>)> = <u'> L(<u'u'>).",
+          "explanation": "Linearity plus <u'> = 0 accounts for the disappearance of the last term of (14.38).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.39",
+          "equations": [
+            "14.38"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the Reynolds average of (14.38) and using <u'> = 0 removes the final term and yields the Reynolds-stress equation (14.39).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{1}{2}\\partial_t(u'u')+2u'\\mathcal{L}(\\langle u\\rangle u')+u'\\mathcal{L}(u'u')-u'\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "resultExpression": "\\frac{1}{2}\\partial_t\\langle u'u'\\rangle+2\\langle u'\\mathcal{L}(\\langle u\\rangle u')\\rangle+\\langle u'\\mathcal{L}(u'u')\\rangle-\\langle u'\\mathcal{L}(\\langle u'u'\\rangle)\\rangle=0",
+            "operation": "Apply the Reynolds average to (14.38).",
+            "explanation": "Averaging is linear and commutes with partial_t. At this stage the last term is kept for inspection.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_39_average_linearity_14_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\langle u'\\mathcal{L}(\\langle u'u'\\rangle)\\rangle=\\langle u'\\rangle\\mathcal{L}(\\langle u'u'\\rangle)=0",
+            "resultExpression": "\\frac{1}{2}\\partial_t\\langle u'u'\\rangle+2\\langle u'\\mathcal{L}(\\langle u\\rangle u')\\rangle+\\langle u'\\mathcal{L}(u'u')\\rangle=0",
+            "operation": "Drop the last term because <u'> = 0 and L is linear.",
+            "explanation": "The mean product <u'u'> is a deterministic field, so linearity of L factors <u'> out of the average; <u'> = 0 kills the term and gives (14.39).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_39_zero_mean_fluctuation_14_39",
+              "c14_39_L_linear_14_39"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.38"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Averaged terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "mean_fluctuation_energy_14_39",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq39 (halfMeanT crossAvg selfAvg : ℝ) : Prop :=\n  halfMeanT + 2 * crossAvg + selfAvg = 0",
+        "declarationCode": "theorem mean_fluctuation_energy_14_39\n    (halfMeanT crossAvg selfAvg : ℝ) :\n    gfd14_eq39 halfMeanT crossAvg selfAvg ↔\n      halfMeanT + 2 * crossAvg + selfAvg = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "halfMeanT",
+          "crossAvg",
+          "selfAvg"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "mean_fluctuation_energy_14_39",
+            "description": "Mean fluctuation-energy equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.39"
+    },
+    {
+      "title": "Dissipation tendency",
+      "summary": "Equation (14.82) is the exact dissipation budget obtained from the velocity-fluctuation equations; all complicated and unclosed correlations are collected into Q, so the equation is a formal balance rather than a closed model.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.82",
+        "3.21",
+        "3.22",
+        "3.24",
+        "4.7a",
+        "4.7b",
+        "4.7c",
+        "14.39"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_82_reynolds_decomposition_14_82",
+          "statement": "Split the instantaneous fields into Reynolds mean and fluctuation, u_i = <u_i> + u_i'.",
+          "explanation": "The text refers to manipulating the governing equations for the velocity fluctuations, which presupposes the Reynolds decomposition used throughout the chapter.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.82",
+          "equations": [
+            "3.21",
+            "3.22",
+            "3.24",
+            "4.7a",
+            "4.7b",
+            "4.7c",
+            "14.39"
+          ]
+        },
+        {
+          "key": "c14_82_average_rules_14_82",
+          "statement": "Reynolds averaging commutes with time and space derivatives, is linear, and <u_i'> = 0.",
+          "explanation": "The chapter's averaging footnote supplies these rules for the fluctuation-budget construction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.82",
+          "equations": [
+            "3.21",
+            "3.22",
+            "3.24",
+            "4.7a",
+            "4.7b",
+            "4.7c",
+            "14.39"
+          ]
+        },
+        {
+          "key": "c14_82_epsilon_definition_14_82",
+          "statement": "<epsilon> is the turbulent kinetic-energy dissipation rate, formed from correlations of the fluctuating velocity gradients with molecular viscosity.",
+          "explanation": "The text calls epsilon the dissipation rate and refers to its governing equation; the standard gradient-correlation definition is the quantity whose budget is (14.82).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.82",
+          "equations": [
+            "3.21",
+            "3.22",
+            "3.24",
+            "4.7a",
+            "4.7b",
+            "4.7c",
+            "14.39"
+          ]
+        },
+        {
+          "key": "c14_82_exact_budget_no_closure_14_82",
+          "statement": "At this stage Q is simply the collection of all remaining terms of the exact dissipation budget; no terms have yet been dropped or modeled.",
+          "explanation": "The text explicitly says that without approximations the right-hand side contains complicated expressions involving unknown correlations, so Q is unclosed but exact.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.82",
+          "equations": [
+            "3.21",
+            "3.22",
+            "3.24",
+            "4.7a",
+            "4.7b",
+            "4.7c",
+            "14.39"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.82) is the exact dissipation budget obtained from the velocity-fluctuation equations; all complicated and unclosed correlations are collected into Q, so the equation is a formal balance rather than a closed model.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t u_i+\\partial_j(u_i u_j)+\\cdots=0\\quad\\text{and its Reynolds average}",
+            "resultExpression": "\\partial_t u_i'+\\partial_j(\\langle u_i\\rangle u_j'+u_i'\\langle u_j\\rangle)+\\cdots=0",
+            "operation": "Subtract the Reynolds-averaged momentum equations (4.7a)-(4.7c) from the instantaneous equations (3.21), (3.22) and (3.24) to isolate the fluctuation equations.",
+            "explanation": "This is the fluctuation equation written schematically; the terms shown are the mean advection of the fluctuation. The full expression also contains pressure, buoyancy, rotation and viscous terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_82_reynolds_decomposition_14_82",
+              "c14_82_average_rules_14_82"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.21",
+              "3.22",
+              "3.24",
+              "4.7a",
+              "4.7b",
+              "4.7c",
+              "14.39"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\partial_t u_i'+\\partial_j(\\langle u_i\\rangle u_j'+u_i'\\langle u_j\\rangle)+\\cdots=0",
+            "resultExpression": "\\frac{d\\epsilon}{dt}=Q",
+            "operation": "Differentiate the fluctuation equation, multiply by fluctuating velocity gradients, average, and collect every term into Q.",
+            "explanation": "This is the dissipation-budget procedure analogous to the Reynolds-stress construction in (14.39). Because no approximation is made yet, Q contains the full set of production, redistribution, stratification and viscous correlations; the text notes that most are unknown.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_82_epsilon_definition_14_82",
+              "c14_82_exact_budget_no_closure_14_82",
+              "c14_82_average_rules_14_82"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "3.21",
+              "3.22",
+              "3.24",
+              "4.7a",
+              "4.7b",
+              "4.7c",
+              "14.39"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "depsdt is a scalar placeholder for dε/dt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "dissipation_tendency_14_82",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq82 (depsdt Q : ℝ) : Prop :=\n  depsdt = Q",
+        "declarationCode": "theorem dissipation_tendency_14_82 (depsdt Q : ℝ) :\n    gfd14_eq82 depsdt Q ↔ depsdt = Q :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "depsdt",
+          "Q"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "dissipation_tendency_14_82",
+            "description": "Dissipation tendency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.82"
+    },
+    {
+      "title": "Epsilon equation",
+      "summary": "Equation (14.83) is the modeled dissipation equation: the exact budget (14.82) is closed with a k-equation-inspired linear combination of shear and buoyancy production and epsilon, multiplied by epsilon/k, plus a turbulent diffusion term.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.83",
+        "14.82"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_83_production_terms_14_83",
+          "statement": "Use the shear production P_s and buoyancy production P_b of the turbulent kinetic-energy equation as the energy-production inputs for the dissipation source.",
+          "explanation": "The text says the common approach is to use the energy-production terms from the k equation and a linear combination of them to model the dissipation source.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.83",
+          "equations": [
+            "14.82"
+          ]
+        },
+        {
+          "key": "c14_83_epsilon_over_k_scaling_14_83",
+          "statement": "Model the source and sink terms with the time scale k/epsilon, giving the factor epsilon/k multiplying energy-rate quantities.",
+          "explanation": "The factor epsilon/k appears explicitly in (14.83) and converts the production and dissipation rates (energy per unit mass per time) to a rate of change of epsilon.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.83",
+          "equations": [
+            "14.82"
+          ]
+        },
+        {
+          "key": "c14_83_linear_calibration_14_83",
+          "statement": "Model the dissipation source as c_1 P_s + c_3 P_b - c_2 epsilon with calibration constants c_1, c_2 and c_3.",
+          "explanation": "Equation (14.83) and the following text introduce these coefficients; c_1 is about 1.44, c_2 about 1.92, and c_3 lies in [-0.6, 0.3].",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.83",
+          "equations": [
+            "14.82"
+          ]
+        },
+        {
+          "key": "c14_83_turbulent_diffusion_14_83",
+          "statement": "Model the spatial redistribution of epsilon by a turbulent diffusion term D(epsilon).",
+          "explanation": "The text says terms related to redistribution in space are modeled by turbulent diffusion.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.83",
+          "equations": [
+            "14.82"
+          ]
+        },
+        {
+          "key": "c14_83_strong_closure_hypotheses_14_83",
+          "statement": "Closing the epsilon budget requires strong additional hypotheses (the Q correlations are not naturally modeled by the eddy-viscosity approach alone).",
+          "explanation": "The text states that, unlike the k equation, these terms require strong additional hypotheses or educated guesses.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.83",
+          "equations": [
+            "14.82"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.83) is the modeled dissipation equation: the exact budget (14.82) is closed with a k-equation-inspired linear combination of shear and buoyancy production and epsilon, multiplied by epsilon/k, plus a turbulent diffusion term.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\epsilon}{dt}=Q\\quad\\text{(exact, unclosed)}",
+            "resultExpression": "\\frac{d\\epsilon}{dt}=\\frac{\\epsilon}{k}\\left(c_1P_s+c_3P_b-c_2\\epsilon\\right)+\\text{(remaining spatial terms)}",
+            "operation": "Replace the production/dissipation part of Q by the calibrated linear combination with the epsilon/k prefactor.",
+            "explanation": "P_s and P_b are taken from the k equation; c_1, c_2 and c_3 are calibration constants. The remaining terms are still to be modeled.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_83_production_terms_14_83",
+              "c14_83_epsilon_over_k_scaling_14_83",
+              "c14_83_linear_calibration_14_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.82"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{d\\epsilon}{dt}=\\frac{\\epsilon}{k}\\left(c_1P_s+c_3P_b-c_2\\epsilon\\right)+\\text{(remaining spatial terms)}",
+            "resultExpression": "\\frac{d\\epsilon}{dt}=\\frac{\\epsilon}{k}\\left(c_1P_s+c_3P_b-c_2\\epsilon\\right)+\\mathcal{D}(\\epsilon)",
+            "operation": "Model the remaining spatial redistribution as turbulent diffusion.",
+            "explanation": "This yields (14.83). The coefficients are empirical closure choices rather than exact consequences of (14.82); the strong hypotheses behind them are explicitly acknowledged in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_83_turbulent_diffusion_14_83",
+              "c14_83_strong_closure_hypotheses_14_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.82"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "kSq is a placeholder for k²; diss for D(ε)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "epsilon_equation_14_83",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq83\n    (depsdt eps kSq c1 Ps c3 Pb c2 diss : ℝ) : Prop :=\n  depsdt = (eps / kSq) * (c1 * Ps + c3 * Pb - c2 * eps) + diss",
+        "declarationCode": "theorem epsilon_equation_14_83\n    (depsdt eps kSq c1 Ps c3 Pb c2 diss : ℝ) :\n    gfd14_eq83 depsdt eps kSq c1 Ps c3 Pb c2 diss ↔\n      depsdt = (eps / kSq) * (c1 * Ps + c3 * Pb - c2 * eps) + diss :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "depsdt",
+          "eps",
+          "kSq",
+          "c1",
+          "Ps",
+          "c3",
+          "Pb",
+          "c2",
+          "diss"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "epsilon_equation_14_83",
+            "description": "Epsilon equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.83"
+    },
+    {
+      "title": "Eddy viscosity from k and epsilon",
+      "summary": "Eliminating l_m between the Kolmogorov relations epsilon ~ k^(3/2)/l_m and nu_E ~ k^(1/2) l_m gives nu_E = c_mu k^2/epsilon, the standard k-epsilon eddy viscosity (14.84).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "14.84",
+        "14.83",
+        "5.5",
+        "5.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_84_tke_velocity_scale_14_84",
+          "statement": "The macro-scale turbulent velocity is u_m ~ k^(1/2), since k is the turbulent kinetic energy per unit mass.",
+          "explanation": "The chapter states k = u_m^2/2 in the text and uses sqrt(2k) as the velocity scale of the largest eddies.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.84",
+          "equations": [
+            "14.83",
+            "5.5",
+            "5.12"
+          ]
+        },
+        {
+          "key": "c14_84_dissipation_cascade_14_84",
+          "statement": "epsilon ~ u_m^3/l_m (equivalently l_m ~ k^(3/2)/epsilon).",
+          "explanation": "This is the Kolmogorov cascade relation (5.5); it links the dissipation rate to the macro-scale velocity and mixing length.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.84",
+          "equations": [
+            "14.83",
+            "5.5",
+            "5.12"
+          ]
+        },
+        {
+          "key": "c14_84_eddy_viscosity_length_speed_14_84",
+          "statement": "The eddy viscosity has the mixing-length form nu_E ~ u_m l_m, a turbulent velocity times a turbulent length.",
+          "explanation": "The chapter justifies this dimensional form using the analogy with molecular diffusion (5.12) and the eddy-viscosity definition.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.84",
+          "equations": [
+            "14.83",
+            "5.5",
+            "5.12"
+          ]
+        },
+        {
+          "key": "c14_84_calibration_constant_14_84",
+          "statement": "Absorb the order-one cascade and mixing-length constants into the single calibration coefficient c_mu.",
+          "explanation": "The equation defines nu_E=c_mu k^2/epsilon, with c_mu a calibration parameter of the k-epsilon closure.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.84",
+          "equations": [
+            "14.83",
+            "5.5",
+            "5.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Eliminating l_m between the Kolmogorov relations epsilon ~ k^(3/2)/l_m and nu_E ~ k^(1/2) l_m gives nu_E = c_mu k^2/epsilon, the standard k-epsilon eddy viscosity (14.84).",
+        "steps": [
+          {
+            "previousExpression": "\\epsilon\\sim u_m^3/l_m,\\qquad k\\sim u_m^2",
+            "resultExpression": "l_m\\sim k^{3/2}/\\epsilon",
+            "operation": "Solve the cascade relation for the mixing length.",
+            "explanation": "The velocity scale is set by the turbulent kinetic energy, and the Kolmogorov scaling gives the length scale in terms of k and epsilon.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_84_tke_velocity_scale_14_84",
+              "c14_84_dissipation_cascade_14_84"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.83",
+              "5.5",
+              "5.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nu_E\\sim u_m l_m,\\qquad u_m\\sim k^{1/2},\\quad l_m\\sim k^{3/2}/\\epsilon",
+            "resultExpression": "\\nu_E\\sim k^{1/2}\\,k^{3/2}/\\epsilon=k^2/\\epsilon\\quad\\Rightarrow\\quad \\nu_E=c_\\mu k^2/\\epsilon",
+            "operation": "Substitute the length scale into the mixing-length expression for the eddy viscosity.",
+            "explanation": "The dimensional product of turbulent velocity and length is k^2/epsilon; the proportionality is absorbed into c_mu, giving (14.84).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_84_eddy_viscosity_length_speed_14_84",
+              "c14_84_calibration_constant_14_84"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.83",
+              "5.5",
+              "5.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "kSq is a placeholder for k²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "eddy_viscosity_14_84",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq84 (nuE cMu kSq eps : ℝ) : Prop :=\n  nuE = cMu * kSq / eps",
+        "declarationCode": "theorem eddy_viscosity_14_84 (nuE cMu kSq eps : ℝ) :\n    gfd14_eq84 nuE cMu kSq eps ↔ nuE = cMu * kSq / eps :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "nuE",
+          "cMu",
+          "kSq",
+          "eps"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "eddy_viscosity_14_84",
+            "description": "Eddy viscosity from k and epsilon"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.84"
+    },
+    {
+      "title": "k-klm equation",
+      "summary": "The Mellor-Yamada k-l_m equation (14.85) transports k l_m instead of epsilon. It uses the same k-equation production terms as (14.83), a linear calibrated source, a boundary-enforcing length scale l_z, and turbulent diffusion.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.85",
+        "14.83",
+        "5.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_85_transported_variable_14_85",
+          "statement": "The transported turbulent quantity is k l_m, not epsilon.",
+          "explanation": "The text introduces the Mellor-Yamada model specifically by its governing equation for k l_m.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.85",
+          "equations": [
+            "14.83",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_85_kolmogorov_relation_14_85",
+          "statement": "Use the Kolmogorov relation epsilon ~ k^(3/2)/l_m to express the same production/dissipation source terms in the k l_m variable.",
+          "explanation": "The text says that in the absence of spatial variations the two formulations are equivalent because of the mixing-length relation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.85",
+          "equations": [
+            "14.83",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_85_linear_source_14_85",
+          "statement": "The source term is a linear combination E_1 P_s + E_3 P_b - (1 - E_2 l_m^2/l_z^2) epsilon, with calibration constants E_1, E_2 and E_3.",
+          "explanation": "This is the source term displayed in (14.85); the text calls E_1, E_2 and E_3 calibration constants.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.85",
+          "equations": [
+            "14.83",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_85_boundary_length_scale_14_85",
+          "statement": "Introduce a prescribed length scale l_z so that the factor 1 - E_2 l_m^2/l_z^2 forces l_m to decrease toward zero near solid boundaries.",
+          "explanation": "The text states this purpose for the prescribed length scale l_z in the Mellor-Yamada model.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.85",
+          "equations": [
+            "14.83",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_85_diffusion_14_85",
+          "statement": "Model the spatial redistribution of k l_m by a turbulent diffusion term D(k l_m).",
+          "explanation": "The displayed equation includes D(k l_m), analogous to the diffusion term in (14.83).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.85",
+          "equations": [
+            "14.83",
+            "5.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The Mellor-Yamada k-l_m equation (14.85) transports k l_m instead of epsilon. It uses the same k-equation production terms as (14.83), a linear calibrated source, a boundary-enforcing length scale l_z, and turbulent diffusion.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{d\\epsilon}{dt}=\\frac{\\epsilon}{k}\\left(c_1P_s+c_3P_b-c_2\\epsilon\\right)+\\mathcal{D}(\\epsilon)",
+            "resultExpression": "\\frac{d(k l_m)}{dt}=\\frac{l_m}{2}\\left[E_1P_s+E_3P_b-\\left(1-E_2\\frac{l_m^2}{l_z^2}\\right)\\epsilon\\right]+\\mathcal{D}(k l_m)",
+            "operation": "Replace the transported variable by k l_m, use the same production terms, and introduce the calibrated Mellor-Yamada coefficients and boundary scale.",
+            "explanation": "The structural replacement is the Mellor-Yamada closure posited in the text; the Kolmogorov relation makes the two source structures equivalent in the homogeneous limit. The constants E_1, E_2 and E_3 are calibration parameters, with l_z added to control the near-boundary decay of l_m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_85_transported_variable_14_85",
+              "c14_85_kolmogorov_relation_14_85",
+              "c14_85_linear_source_14_85",
+              "c14_85_boundary_length_scale_14_85",
+              "c14_85_diffusion_14_85"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.83",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "dklmdt is a placeholder for d(k lm)/dt; diss for D(k lm)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "klm_equation_14_85",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq85\n    (dklmdt lm E1 Ps E3 Pb E2 lz eps diss : ℝ) : Prop :=\n  dklmdt = lm / 2 *\n    (E1 * Ps + E3 * Pb - (1 - E2 * lm ^ 2 / lz ^ 2) * eps) + diss",
+        "declarationCode": "theorem klm_equation_14_85\n    (dklmdt lm E1 Ps E3 Pb E2 lz eps diss : ℝ) :\n    gfd14_eq85 dklmdt lm E1 Ps E3 Pb E2 lz eps diss ↔\n      dklmdt = lm / 2 *\n        (E1 * Ps + E3 * Pb - (1 - E2 * lm ^ 2 / lz ^ 2) * eps) + diss :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dklmdt",
+          "lm",
+          "E1",
+          "Ps",
+          "E3",
+          "Pb",
+          "E2",
+          "lz",
+          "eps",
+          "diss"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "klm_equation_14_85",
+            "description": "k-klm equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.85"
+    },
+    {
+      "title": "Deformation-rate tensor",
+      "summary": "For a small-aspect-ratio mean flow the symmetric strain-rate tensor (14.86) retains only the vertical shears: D_13=D_31=(1/2)u_z, D_23=D_32=(1/2)v_z, with all other entries negligible.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "14.86"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_86_strain_rate_definition_14_86",
+          "statement": "D_ij = (1/2)(partial u_i/partial x_j + partial u_j/partial x_i) is the symmetric strain-rate tensor of the mean flow.",
+          "explanation": "The text calls D the strain rate; the symmetric tensor form is the one being simplified in (14.86).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.86",
+          "equations": []
+        },
+        {
+          "key": "c14_86_small_aspect_ratio_14_86",
+          "statement": "The mean-flow aspect ratio is small (H/L << 1), so horizontal derivatives are negligible compared with vertical derivatives.",
+          "explanation": "The text says the turbulence models are simplified by exploiting the small aspect ratio of geophysical mean flows, leading to (14.86).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.86",
+          "equations": []
+        },
+        {
+          "key": "c14_86_vertical_velocity_small_14_86",
+          "statement": "Horizontal derivatives of w and the vertical normal strain w_z are negligible: w_x, w_y, w_z ~ 0.",
+          "explanation": "In the displayed simplified matrix the (1,3), (2,3), (3,1), (3,2) entries retain only the vertical shears and the diagonal entries are marked zero.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.86",
+          "equations": []
+        },
+        {
+          "key": "c14_86_negligible_horizontal_shears_14_86",
+          "statement": "The horizontal normal strains u_x, v_y and horizontal shear u_y+v_x are dropped relative to the vertical shears u_z and v_z.",
+          "explanation": "The text's small-aspect-ratio approximation and the zero labels in (14.86) remove the horizontal entries.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.86",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "For a small-aspect-ratio mean flow the symmetric strain-rate tensor (14.86) retains only the vertical shears: D_13=D_31=(1/2)u_z, D_23=D_32=(1/2)v_z, with all other entries negligible.",
+        "steps": [
+          {
+            "previousExpression": "D_{ij}=\\frac{1}{2}\\left(\\partial_j u_i+\\partial_i u_j\\right)",
+            "resultExpression": "\\mathbf{D}\\approx\\frac{1}{2}\\begin{pmatrix}0&0&u_z\\\\0&0&v_z\\\\u_z&v_z&0\\end{pmatrix}",
+            "operation": "Drop horizontal derivatives and vertical-velocity derivatives in the symmetric strain-rate tensor using the small-aspect-ratio approximation.",
+            "explanation": "u_x, v_y, u_y, v_x, w_x, w_y and w_z are negligible compared with u_z and v_z; the off-diagonal vertical-shear entries are half their sum. This is exactly the matrix in (14.86).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_86_strain_rate_definition_14_86",
+              "c14_86_small_aspect_ratio_14_86",
+              "c14_86_vertical_velocity_small_14_86",
+              "c14_86_negligible_horizontal_shears_14_86"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "D is a 3×3 Matrix (Fin 3) (Fin 3) ℝ encoded entrywise."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "deformation_tensor_14_86",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq86 (D : Matrix (Fin 3) (Fin 3) ℝ) (dudz dvdz : ℝ) : Prop :=\n  D 0 0 = 0 ∧ D 0 1 = 0 ∧ D 0 2 = (1 / 2) * dudz ∧\n    D 1 0 = 0 ∧ D 1 1 = 0 ∧ D 1 2 = (1 / 2) * dvdz ∧\n    D 2 0 = (1 / 2) * dudz ∧ D 2 1 = (1 / 2) * dvdz ∧ D 2 2 = 0",
+        "declarationCode": "theorem deformation_tensor_14_86\n    (D : Matrix (Fin 3) (Fin 3) ℝ) (dudz dvdz : ℝ) :\n    gfd14_eq86 D dudz dvdz ↔\n      D 0 0 = 0 ∧ D 0 1 = 0 ∧ D 0 2 = (1 / 2) * dudz ∧\n        D 1 0 = 0 ∧ D 1 1 = 0 ∧ D 1 2 = (1 / 2) * dvdz ∧\n        D 2 0 = (1 / 2) * dudz ∧ D 2 1 = (1 / 2) * dvdz ∧ D 2 2 = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "dudz",
+          "dvdz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "deformation_tensor_14_86",
+            "description": "Deformation-rate tensor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.86"
+    },
+    {
+      "title": "Shear production and M²",
+      "summary": "Contracting the simplified strain-rate tensor (14.86) with the eddy-viscosity closure gives the shear production P_s=nu_E M^2 with M^2=(u_z)^2+(v_z)^2, the three-dimensional generalization of (14.24).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "14.87",
+        "14.86",
+        "14.24"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_87_small_aspect_ratio_14_87",
+          "statement": "Only vertical shear survives in the simplified strain tensor, so the production depends only on u_z and v_z.",
+          "explanation": "Equation (14.86) retains only the vertical shear entries; (14.87) keeps both horizontal velocity components.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.87",
+          "equations": [
+            "14.86",
+            "14.24"
+          ]
+        },
+        {
+          "key": "c14_87_eddy_viscosity_production_14_87",
+          "statement": "The shear production is P_s = 2 nu_E D:D, so with the simplified strain tensor it becomes nu_E M^2.",
+          "explanation": "The text calls (14.87) the shear production obtained from the eddy-viscosity closure; the factor 2 and the simplified D reduce it to nu_E times the squared vertical shear.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.87",
+          "equations": [
+            "14.86",
+            "14.24"
+          ]
+        },
+        {
+          "key": "c14_87_generalized_prandtl_frequency_14_87",
+          "statement": "The Prandtl frequency squared is generalized from (14.24) to M^2=(partial u/partial z)^2+(partial v/partial z)^2.",
+          "explanation": "The text states explicitly that M is the direct generalization of (14.24).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.87",
+          "equations": [
+            "14.86",
+            "14.24"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Contracting the simplified strain-rate tensor (14.86) with the eddy-viscosity closure gives the shear production P_s=nu_E M^2 with M^2=(u_z)^2+(v_z)^2, the three-dimensional generalization of (14.24).",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{D}=\\frac{1}{2}\\begin{pmatrix}0&0&u_z\\\\0&0&v_z\\\\u_z&v_z&0\\end{pmatrix}",
+            "resultExpression": "2\\mathbf{D}:\\mathbf{D}=u_z^2+v_z^2",
+            "operation": "Contract the simplified strain-rate tensor with itself.",
+            "explanation": "Each off-diagonal shear appears twice: 2 D:D = 2[(u_z/2)^2+(v_z/2)^2+(u_z/2)^2+(v_z/2)^2] = u_z^2+v_z^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_87_small_aspect_ratio_14_87"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.86",
+              "14.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P_s=2\\nu_E\\mathbf{D}:\\mathbf{D},\\qquad 2\\mathbf{D}:\\mathbf{D}=u_z^2+v_z^2",
+            "resultExpression": "P_s=\\nu_E M^2,\\qquad M^2=(\\partial u/\\partial z)^2+(\\partial v/\\partial z)^2",
+            "operation": "Insert the contraction into the eddy-viscosity production and identify M^2.",
+            "explanation": "This yields (14.87): the factor 2 cancels the 1/2 from contracting D, and M^2 is the generalized squared Prandtl frequency.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_87_eddy_viscosity_production_14_87",
+              "c14_87_generalized_prandtl_frequency_14_87"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.86",
+              "14.24"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Conjunction of the production and M² definitions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shear_production_14_87",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq87\n    (Ps nuE M2 dudz dvdz : ℝ) : Prop :=\n  Ps = nuE * M2 ∧ M2 = dudz ^ 2 + dvdz ^ 2",
+        "declarationCode": "theorem shear_production_14_87\n    (Ps nuE M2 dudz dvdz : ℝ) :\n    gfd14_eq87 Ps nuE M2 dudz dvdz ↔\n      Ps = nuE * M2 ∧ M2 = dudz ^ 2 + dvdz ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ps",
+          "nuE",
+          "M2",
+          "dudz",
+          "dvdz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shear_production_14_87",
+            "description": "Shear production and M²"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.87"
+    },
+    {
+      "title": "Eddy-diffusion operator",
+      "summary": "Equation (14.88) defines the turbulent diffusion operator D(): the divergence of downgradient fluxes with horizontal diffusivity A and vertical eddy viscosity nu_E, following the anisotropic eddy-diffusion template of (5.15).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.88",
+        "5.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_88_down_gradient_flux_14_88",
+          "statement": "Horizontal and vertical turbulent fluxes are modeled down the gradients: q_x=-A partial_x chi, q_y=-A partial_y chi, q_z=-nu_E partial_z chi.",
+          "explanation": "This is the eddy-diffusion flux law that underlies (5.15) and is reused for the turbulent diffusion terms in the chapter.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.88",
+          "equations": [
+            "5.15"
+          ]
+        },
+        {
+          "key": "c14_88_anisotropic_coefficients_14_88",
+          "statement": "Horizontal unresolved processes use coefficient A, while vertical turbulence uses the eddy viscosity nu_E.",
+          "explanation": "The text explains that nu_E models actual turbulence while A represents horizontally unresolved processes at larger scales; the displayed operator uses precisely these two coefficients.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.88",
+          "equations": [
+            "5.15"
+          ]
+        },
+        {
+          "key": "c14_88_horizontal_isotropy_14_88",
+          "statement": "The horizontal diffusivity A is the same in the x and y directions and cross-diffusion terms are neglected.",
+          "explanation": "Equation (14.88) uses the single symbol A for both horizontal derivatives and has no mixed horizontal derivatives.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.88",
+          "equations": [
+            "5.15"
+          ]
+        },
+        {
+          "key": "c14_88_divergence_form_14_88",
+          "statement": "The diffusion operator is the negative divergence of the turbulent flux.",
+          "explanation": "Equation (14.88) is written as partial_x(A partial_x .)+partial_y(A partial_y .)+partial_z(nu_E partial_z .), the divergence form used for all turbulent redistribution terms.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.88",
+          "equations": [
+            "5.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.88) defines the turbulent diffusion operator D(): the divergence of downgradient fluxes with horizontal diffusivity A and vertical eddy viscosity nu_E, following the anisotropic eddy-diffusion template of (5.15).",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t c=\\partial_x(\\mathcal{A}\\partial_x c)+\\partial_y(\\mathcal{A}\\partial_y c)+\\partial_z(\\kappa\\partial_z c)",
+            "resultExpression": "\\mathcal{D}(\\chi)=\\partial_x(\\mathcal{A}\\partial_x\\chi)+\\partial_y(\\mathcal{A}\\partial_y\\chi)+\\partial_z(\\nu_E\\partial_z\\chi)",
+            "operation": "Replace the scalar c by a general transported field chi and replace the vertical diffusivity kappa by nu_E.",
+            "explanation": "This preserves the divergence form of (5.15). The vertical coefficient is nu_E because it models actual turbulence, while the horizontal coefficient A represents unresolved horizontal scales; this yields (14.88).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_88_down_gradient_flux_14_88",
+              "c14_88_anisotropic_coefficients_14_88",
+              "c14_88_horizontal_isotropy_14_88",
+              "c14_88_divergence_form_14_88"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The three derivative-diffusion terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "diffusivity_operator_14_88",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq88 (D termX termY termZ : ℝ) : Prop :=\n  D = termX + termY + termZ",
+        "declarationCode": "theorem diffusivity_operator_14_88 (D termX termY termZ : ℝ) :\n    gfd14_eq88 D termX termY termZ ↔ D = termX + termY + termZ :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "D",
+          "termX",
+          "termY",
+          "termZ"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "diffusivity_operator_14_88",
+            "description": "Eddy-diffusion operator"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.88"
+    },
+    {
+      "title": "Horizontal diffusivity scaling",
+      "summary": "For horizontally unresolved motions the Kolmogorov scaling u(d)~epsilon_H^(1/3)d^(1/3), multiplied by d and evaluated at the grid cutoff d=Delta x, gives A ~ (Delta x)^(4/3) epsilon_H^(1/3) in (14.89).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "14.89",
+        "5.2",
+        "5.12",
+        "5.5",
+        "14.84"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_89_horizontal_cascade_14_89",
+          "statement": "The horizontally unresolved motions form a Kolmogorov cascade with dissipation rate epsilon_H.",
+          "explanation": "The text introduces epsilon_H as the energy dissipation of the horizontally unresolved processes and assumes a cascade there.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.89",
+          "equations": [
+            "5.2",
+            "5.12",
+            "5.5",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_89_grid_cutoff_14_89",
+          "statement": "The largest unresolved horizontal eddy has size Delta x, the horizontal grid spacing.",
+          "explanation": "The text says the closure is for horizontal scales below the grid scale and uses Delta x.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.89",
+          "equations": [
+            "5.2",
+            "5.12",
+            "5.5",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_89_same_kolmogorov_law_14_89",
+          "statement": "The horizontal cascade obeys the same Kolmogorov scaling u(d) ~ (epsilon_H d)^(1/3) as the molecular-to-turbulent cascade in Chapter 5.",
+          "explanation": "The text says the closure is directly inspired by the vertical cascade scaling obtained from the mixing-length relations.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.89",
+          "equations": [
+            "5.2",
+            "5.12",
+            "5.5",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_89_order_one_constant_14_89",
+          "statement": "The dimensionless proportionality constant is absorbed by the ~ relation and taken as O(1).",
+          "explanation": "Equation (14.89) is a scaling relation with ~, so the order-one constants are not tracked.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.89",
+          "equations": [
+            "5.2",
+            "5.12",
+            "5.5",
+            "14.84"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "For horizontally unresolved motions the Kolmogorov scaling u(d)~epsilon_H^(1/3)d^(1/3), multiplied by d and evaluated at the grid cutoff d=Delta x, gives A ~ (Delta x)^(4/3) epsilon_H^(1/3) in (14.89).",
+        "steps": [
+          {
+            "previousExpression": "u(d)=A(\\epsilon_H d)^{1/3}",
+            "resultExpression": "\\mathcal{A}\\sim u(d)d\\sim\\epsilon_H^{1/3}d^{4/3}",
+            "operation": "Multiply the Kolmogorov eddy velocity by its length scale.",
+            "explanation": "This is the same velocity-times-length construction as (5.12), with epsilon_H the cascade rate of the horizontal unresolved motions.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_89_horizontal_cascade_14_89",
+              "c14_89_same_kolmogorov_law_14_89"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.12",
+              "5.5",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathcal{A}\\sim\\epsilon_H^{1/3}d^{4/3}",
+            "resultExpression": "\\mathcal{A}\\sim(\\Delta x)^{4/3}\\epsilon_H^{1/3}",
+            "operation": "Evaluate at the grid cutoff d=Delta x.",
+            "explanation": "The largest unresolved horizontal scale is the grid spacing, so all smaller-scale eddy diffusion is represented by (14.89); the order-one prefactor is suppressed by ~.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_89_grid_cutoff_14_89",
+              "c14_89_order_one_constant_14_89"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.12",
+              "5.5",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\nu_E=c_\\mu k^2/\\epsilon,\\qquad k\\sim(\\epsilon L)^{2/3}",
+            "resultExpression": "\\nu_E\\sim\\epsilon^{1/3}L^{4/3}",
+            "operation": "Eliminate k using the Kolmogorov energy scaling to check the inspiration for the horizontal formula.",
+            "explanation": "The same epsilon^(1/3)L^(4/3) scaling is obtained from the vertical two-equation closure; replacing L by Delta x and epsilon by epsilon_H gives (14.89).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_89_horizontal_cascade_14_89",
+              "c14_89_same_kolmogorov_law_14_89"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "5.2",
+              "5.12",
+              "5.5",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ~ relation is encoded as equality; uses Real.rpow."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "horizontal_diffusivity_14_89",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq89 (A dx epsH : ℝ) : Prop :=\n  A = Real.rpow dx (4 / 3 : ℝ) * Real.rpow epsH (1 / 3 : ℝ)",
+        "declarationCode": "theorem horizontal_diffusivity_14_89 (A dx epsH : ℝ) :\n    gfd14_eq89 A dx epsH ↔\n      A = Real.rpow dx (4 / 3 : ℝ) * Real.rpow epsH (1 / 3 : ℝ) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "A",
+          "dx",
+          "epsH"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "horizontal_diffusivity_14_89",
+            "description": "Horizontal diffusivity scaling"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.89"
+    },
+    {
+      "title": "Horizontal diffusivity from strain",
+      "summary": "Equation (14.90) is the Smagorinsky horizontal subgrid-scale closure already stated in (4.10): A ~ Delta x Delta y S with S the horizontal strain invariant, obtained by replacing the Prandtl mixing length with grid spacing.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "14.90",
+        "4.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_90_grid_length_14_90",
+          "statement": "The Prandtl mixing length is replaced by the average grid spacing, squared as (Delta x Delta y).",
+          "explanation": "The text states that the mixing length is replaced by the average grid spacing so that all sub-grid scales are modeled.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.90",
+          "equations": [
+            "4.10"
+          ]
+        },
+        {
+          "key": "c14_90_horizontal_strain_invariant_14_90",
+          "statement": "The horizontal strain magnitude is S=[(u_x)^2+(v_y)^2+(1/2)(u_y+v_x)^2]^(1/2).",
+          "explanation": "The bracket in (14.90) is exactly this combination of horizontal velocity gradients.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.90",
+          "equations": [
+            "4.10"
+          ]
+        },
+        {
+          "key": "c14_90_eddy_diffusivity_scaling_14_90",
+          "statement": "The horizontal eddy diffusivity scales as the grid area times the horizontal strain invariant, A ~ Delta x Delta y S.",
+          "explanation": "This is the Smagorinsky scaling displayed in (14.90): a squared length (Delta x Delta y) times a velocity gradient.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.90",
+          "equations": [
+            "4.10"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (14.90) is the Smagorinsky horizontal subgrid-scale closure already stated in (4.10): A ~ Delta x Delta y S with S the horizontal strain invariant, obtained by replacing the Prandtl mixing length with grid spacing.",
+        "steps": [
+          {
+            "previousExpression": "\\mathcal{A}\\sim l_m^2\\left[(u_x)^2+(v_y)^2+\\tfrac{1}{2}(u_y+v_x)^2\\right]^{1/2},\\qquad l_m^2\\to\\Delta x\\Delta y",
+            "resultExpression": "\\mathcal{A}\\sim\\Delta x\\Delta y\\left[(u_x)^2+(v_y)^2+\\tfrac{1}{2}(u_y+v_x)^2\\right]^{1/2}",
+            "operation": "Use the Smagorinsky/Prandtl eddy-diffusivity scaling and replace the mixing length by the grid spacing.",
+            "explanation": "This is (14.90), identical to (4.10). Substituting it into the horizontal diffusion operator gives a numerical filter acting at the grid scale with intensity set by the local horizontal shear.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_90_grid_length_14_90",
+              "c14_90_horizontal_strain_invariant_14_90",
+              "c14_90_eddy_diffusivity_scaling_14_90"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ~ relation is encoded as equality; the 1/2 power is Real.sqrt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "horizontal_diffusivity_strain_14_90",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq90\n    (A dx dy dudx dvdy dudy dvdx : ℝ) : Prop :=\n  A = dx * dy *\n    Real.sqrt (dudx ^ 2 + dvdy ^ 2 + (1 / 2) * (dudy + dvdx) ^ 2)",
+        "declarationCode": "theorem horizontal_diffusivity_strain_14_90\n    (A dx dy dudx dvdy dudy dvdx : ℝ) :\n    gfd14_eq90 A dx dy dudx dvdy dudy dvdx ↔\n      A = dx * dy *\n        Real.sqrt (dudx ^ 2 + dvdy ^ 2 + (1 / 2) * (dudy + dvdx) ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "A",
+          "dx",
+          "dy",
+          "dudx",
+          "dvdy",
+          "dudy",
+          "dvdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "horizontal_diffusivity_strain_14_90",
+            "description": "Horizontal diffusivity from strain"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.90"
+    },
+    {
+      "title": "Turbulent energy balance",
+      "summary": "In the locally steady, transport-free limit of the turbulent kinetic-energy budget, production balances dissipation: P_s + P_b = epsilon.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.91"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_91_turbulence_equilibrium_14_91",
+          "statement": "The turbulence field is in local equilibrium: production is instantaneously balanced by dissipation, with no unsteady accumulation and no turbulent transport.",
+          "explanation": "The text says it assumes no transport of turbulence and an instant adaptation of the energy level to changes in production, after which the turbulent kinetic-energy budget reduces to (14.91).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.91",
+          "equations": []
+        },
+        {
+          "key": "c14_91_k_budget_terms_14_91",
+          "statement": "P_s is shear production, P_b is buoyancy production and epsilon is the dissipation rate of turbulent kinetic energy.",
+          "explanation": "Equation (14.91) uses the same symbols as the turbulent kinetic-energy budget and the production terms of the modeled epsilon equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.91",
+          "equations": []
+        },
+        {
+          "key": "c14_91_no_transport_14_91",
+          "statement": "The spatial transport (divergence) term of the turbulent kinetic-energy budget is neglected.",
+          "explanation": "The text assumes there is no transport of turbulence when reducing the k budget to (14.91).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.91",
+          "equations": []
+        },
+        {
+          "key": "c14_91_steady_mean_14_91",
+          "statement": "The statistically steady state is considered, so the time derivative of turbulent kinetic energy vanishes.",
+          "explanation": "Instant adaptation of the energy level to production is the steady-balance statement used to obtain (14.91).",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.91",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "In the locally steady, transport-free limit of the turbulent kinetic-energy budget, production balances dissipation: P_s + P_b = epsilon.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{dk}{dt}=P_s+P_b-\\epsilon+\\mathcal{D}(k)",
+            "resultExpression": "0=P_s+P_b-\\epsilon+\\mathcal{D}(k)",
+            "operation": "Set the time derivative of turbulent kinetic energy to zero (statistically steady state).",
+            "explanation": "This is the steady form of the k budget; the mean flow is assumed to be in a state of instantaneous adaptation to production.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_91_steady_mean_14_91",
+              "c14_91_k_budget_terms_14_91"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "0=P_s+P_b-\\epsilon+\\mathcal{D}(k)",
+            "resultExpression": "P_s+P_b=\\epsilon",
+            "operation": "Neglect the turbulent transport term D(k).",
+            "explanation": "With no transport of turbulence, the only remaining sink is dissipation, giving (14.91); this is the local-equilibrium assumption used to simplify the closure.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_91_no_transport_14_91",
+              "c14_91_turbulence_equilibrium_14_91"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The turbulent kinetic-energy budget whose steady, transport-free limit gives this equilibrium balance is not present among the extracted equations (the extraction has a gap in the chapter's numbered equations). The balance is reconstructed from the text's explicit assumptions of steady state, no turbulence transport and instantaneous adaptation to production."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "energy_balance_14_91",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq91 (Ps Pb eps : ℝ) : Prop :=\n  Ps + Pb = eps",
+        "declarationCode": "theorem energy_balance_14_91 (Ps Pb eps : ℝ) :\n    gfd14_eq91 Ps Pb eps ↔ Ps + Pb = eps :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Ps",
+          "Pb",
+          "eps"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "energy_balance_14_91",
+            "description": "Turbulent energy balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.91"
+    },
+    {
+      "title": "Flux Richardson number",
+      "summary": "Writing -P_b/P_s with the eddy-flux closures gives (kappa_E/nu_E)(N^2/M^2)=(c_mu'/c_mu)Ri; the displayed chain then calls this Pr Ri. The prefactor form is unambiguous, but see the unresolved note on the printed Pr convention.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.92",
+        "14.91",
+        "14.87",
+        "14.23",
+        "14.24",
+        "14.84"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_92_flux_richardson_definition_14_92",
+          "statement": "The flux Richardson number is defined as R_f = -P_b/P_s.",
+          "explanation": "The text defines R_f immediately before the displayed chain (14.92).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.92",
+          "equations": [
+            "14.91",
+            "14.87",
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_92_eddy_flux_closures_14_92",
+          "statement": "P_b = -kappa_E N^2 and P_s = nu_E M^2.",
+          "explanation": "The production terms in the closure budgets are modeled with the eddy diffusivity kappa_E and eddy viscosity nu_E; equation (14.87) gives the shear-production form P_s=nu_E M^2.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.92",
+          "equations": [
+            "14.91",
+            "14.87",
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_92_diffusivity_ratio_14_92",
+          "statement": "The eddy viscosity and eddy diffusivity share the same k-epsilon structure, so kappa_E/nu_E = c_mu'/c_mu.",
+          "explanation": "The coefficient ratio is the one displayed in (14.92); kappa_E=c_mu'k^2/epsilon and nu_E=c_mu k^2/epsilon have the same functional form with different calibration constants.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.92",
+          "equations": [
+            "14.91",
+            "14.87",
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_92_ri_definition_14_92",
+          "statement": "Ri = N^2/M^2, with M^2 the squared vertical shear (generalized to both horizontal components in 14.87).",
+          "explanation": "Equations (14.23) and (14.24) define Ri and M^2; (14.92) uses exactly this ratio.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.92",
+          "equations": [
+            "14.91",
+            "14.87",
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        },
+        {
+          "key": "c14_92_constant_calibration_14_92",
+          "statement": "c_mu and c_mu' are constants at this point of the closure, so their ratio may be called Pr.",
+          "explanation": "The text treats the calibration coefficients as constants when forming the flux Richardson number.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.92",
+          "equations": [
+            "14.91",
+            "14.87",
+            "14.23",
+            "14.24",
+            "14.84"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Writing -P_b/P_s with the eddy-flux closures gives (kappa_E/nu_E)(N^2/M^2)=(c_mu'/c_mu)Ri; the displayed chain then calls this Pr Ri. The prefactor form is unambiguous, but see the unresolved note on the printed Pr convention.",
+        "steps": [
+          {
+            "previousExpression": "R_f=-\\frac{P_b}{P_s}",
+            "resultExpression": "R_f=\\frac{\\kappa_E N^2}{\\nu_E M^2}=\\frac{\\kappa_E}{\\nu_E}\\frac{N^2}{M^2}",
+            "operation": "Substitute P_b=-kappa_E N^2 and P_s=nu_E M^2 into the definition of R_f.",
+            "explanation": "The minus signs cancel and the buoyancy flux brings in the vertical stratification N^2, while the shear production brings in M^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_92_flux_richardson_definition_14_92",
+              "c14_92_eddy_flux_closures_14_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.91",
+              "14.87",
+              "14.23",
+              "14.24",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "R_f=\\frac{\\kappa_E}{\\nu_E}\\frac{N^2}{M^2}",
+            "resultExpression": "R_f=\\frac{c_\\mu'}{c_\\mu}\\frac{N^2}{M^2}=\\frac{c_\\mu'}{c_\\mu}R_i",
+            "operation": "Use kappa_E/nu_E=c_mu'/c_mu and Ri=N^2/M^2.",
+            "explanation": "This is the coefficient form that follows from (14.23), (14.24), (14.84) and the eddy-diffusivity closure; it is the middle of the chain in (14.92).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_92_diffusivity_ratio_14_92",
+              "c14_92_ri_definition_14_92",
+              "c14_92_constant_calibration_14_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.91",
+              "14.87",
+              "14.23",
+              "14.24",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "R_f=\\frac{c_\\mu'}{c_\\mu}R_i",
+            "resultExpression": "R_f=\\frac{c_\\mu'}{c_\\mu}R_i=Pr\\,R_i\\quad\\text{(as printed)}",
+            "operation": "Identify the coefficient with the printed Pr factor.",
+            "explanation": "The target equation prints the final equality as Pr Ri. If Pr is the standard turbulent Prandtl number nu_E/kappa_E=c_mu/c_mu', the preceding factor equals 1/Pr and the last printed equality is reciprocal; the coefficient ratio itself is unaffected.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_92_constant_calibration_14_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.91",
+              "14.87",
+              "14.23",
+              "14.24",
+              "14.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Presentation note: the chain in (14.92) prints '= Pr Ri' after the factor c_mu'/c_mu. The chapter defines the turbulent Prandtl number as Pr=c_mu/c_mu'=nu_E/kappa_E, so standard algebra gives R_f=(c_mu'/c_mu)Ri=Ri/Pr. The proposal records the printed form but flags the reciprocal convention.",
+          "Chain of scalar equalities."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "flux_richardson_number_14_92",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq92\n    (Rf Pb Ps cMuPrime cMu N2 M2 Ri Pr : ℝ) : Prop :=\n  Rf = -Pb / Ps ∧ Rf = (cMuPrime / cMu) * (N2 / M2) ∧\n    Rf = (cMuPrime / cMu) * Ri ∧ Rf = Pr * Ri",
+        "declarationCode": "theorem flux_richardson_number_14_92\n    (Rf Pb Ps cMuPrime cMu N2 M2 Ri Pr : ℝ) :\n    gfd14_eq92 Rf Pb Ps cMuPrime cMu N2 M2 Ri Pr ↔\n      Rf = -Pb / Ps ∧ Rf = (cMuPrime / cMu) * (N2 / M2) ∧\n        Rf = (cMuPrime / cMu) * Ri ∧ Rf = Pr * Ri :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Rf",
+          "Pb",
+          "Ps",
+          "cMuPrime",
+          "cMu",
+          "N2",
+          "M2",
+          "Ri",
+          "Pr"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "flux_richardson_number_14_92",
+            "description": "Flux Richardson number"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.92"
+    },
+    {
+      "title": "Turbulent kinetic energy from k-epsilon closure",
+      "summary": "Combining equilibrium (14.91), the definition of R_f (14.92), P_s=nu_E M^2 (14.87), nu_E=c_mu k^2/epsilon (14.84) and the Kolmogorov length relation solves for k = c_mu/(c_mu^0)^(3/2) l_m^2 M^2 (1-R_f), which is (14.93).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "14.93",
+        "14.91",
+        "14.92",
+        "14.87",
+        "14.84",
+        "5.5"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c14_93_production_dissipation_equilibrium_14_93",
+          "statement": "P_s + P_b = epsilon (local equilibrium, 14.91).",
+          "explanation": "This is the equilibrium hypothesis stated at the start of the derivation of (14.92)-(14.94).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.93",
+          "equations": [
+            "14.91",
+            "14.92",
+            "14.87",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_93_flux_richardson_definition_14_93",
+          "statement": "R_f = -P_b/P_s, so P_b = -R_f P_s and P_s(1-R_f)=epsilon.",
+          "explanation": "Equation (14.92) defines the flux Richardson number.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.93",
+          "equations": [
+            "14.91",
+            "14.92",
+            "14.87",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_93_shear_production_closure_14_93",
+          "statement": "P_s = nu_E M^2 (14.87).",
+          "explanation": "This is the shear-production closure used in the k equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.93",
+          "equations": [
+            "14.91",
+            "14.92",
+            "14.87",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_93_eddy_viscosity_k_epsilon_14_93",
+          "statement": "nu_E = c_mu k^2/epsilon (14.84).",
+          "explanation": "This is the two-equation eddy-viscosity parameterization.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.93",
+          "equations": [
+            "14.91",
+            "14.92",
+            "14.87",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_93_kolmogorov_length_closure_14_93",
+          "statement": "Use epsilon = (c_mu^0)^(3/4) k^(3/2)/l_m, the calibrated Kolmogorov relation with prescribed mixing length l_m and calibration constant c_mu^0.",
+          "explanation": "The text says (14.93) is obtained using the closure relation between epsilon, k and l_m for a given mixing length.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.93",
+          "equations": [
+            "14.91",
+            "14.92",
+            "14.87",
+            "14.84",
+            "5.5"
+          ]
+        },
+        {
+          "key": "c14_93_constant_calibration_14_93",
+          "statement": "c_mu and c_mu^0 are constants for this closure.",
+          "explanation": "The text treats them as calibration parameters of the k-epsilon model.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "14.93",
+          "equations": [
+            "14.91",
+            "14.92",
+            "14.87",
+            "14.84",
+            "5.5"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Combining equilibrium (14.91), the definition of R_f (14.92), P_s=nu_E M^2 (14.87), nu_E=c_mu k^2/epsilon (14.84) and the Kolmogorov length relation solves for k = c_mu/(c_mu^0)^(3/2) l_m^2 M^2 (1-R_f), which is (14.93).",
+        "steps": [
+          {
+            "previousExpression": "P_s+P_b=\\epsilon,\\qquad R_f=-P_b/P_s",
+            "resultExpression": "P_s(1-R_f)=\\epsilon",
+            "operation": "Eliminate P_b using P_b=-R_f P_s and the equilibrium balance.",
+            "explanation": "This rewrites the local balance in terms of the flux Richardson number and the shear production alone.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_93_production_dissipation_equilibrium_14_93",
+              "c14_93_flux_richardson_definition_14_93"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.91",
+              "14.92",
+              "14.87",
+              "14.84",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P_s(1-R_f)=\\epsilon,\\qquad P_s=\\nu_E M^2,\\quad \\nu_E=c_\\mu k^2/\\epsilon",
+            "resultExpression": "\\frac{c_\\mu k^2M^2}{\\epsilon}(1-R_f)=\\epsilon\\quad\\Rightarrow\\quad c_\\mu k^2M^2(1-R_f)=\\epsilon^2",
+            "operation": "Substitute the shear-production and k-epsilon eddy-viscosity closures.",
+            "explanation": "Multiplying both sides by epsilon removes the denominator and prepares the equation for the Kolmogorov length substitution.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_93_shear_production_closure_14_93",
+              "c14_93_eddy_viscosity_k_epsilon_14_93"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.91",
+              "14.92",
+              "14.87",
+              "14.84",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c_\\mu k^2M^2(1-R_f)=\\epsilon^2,\\qquad \\epsilon=(c_\\mu^0)^{3/4}k^{3/2}/l_m",
+            "resultExpression": "k=\\frac{c_\\mu}{(c_\\mu^0)^{3/2}}l_m^2M^2(1-R_f)",
+            "operation": "Insert the Kolmogorov length relation and solve for k.",
+            "explanation": "The epsilon^2 on the right becomes (c_mu^0)^(3/2)k^3/l_m^2. Dividing both sides by k^2 leaves c_mu M^2(1-R_f)=(c_mu^0)^(3/2)k/l_m^2, whose rearrangement is (14.93).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c14_93_kolmogorov_length_closure_14_93",
+              "c14_93_constant_calibration_14_93"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "14.91",
+              "14.92",
+              "14.87",
+              "14.84",
+              "5.5"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.rpow for the 3/2 power."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "turbulent_kinetic_energy_14_93",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd14_eq93\n    (k cMu cMu0 lm M2 Rf : ℝ) : Prop :=\n  k = cMu / Real.rpow cMu0 (3 / 2 : ℝ) * lm ^ 2 * M2 * (1 - Rf)",
+        "declarationCode": "theorem turbulent_kinetic_energy_14_93\n    (k cMu cMu0 lm M2 Rf : ℝ) :\n    gfd14_eq93 k cMu cMu0 lm M2 Rf ↔\n      k = cMu / Real.rpow cMu0 (3 / 2 : ℝ) * lm ^ 2 * M2 * (1 - Rf) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "k",
+          "cMu",
+          "cMu0",
+          "lm",
+          "M2",
+          "Rf"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "turbulent_kinetic_energy_14_93",
+            "description": "Turbulent kinetic energy from k-epsilon closure"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "14.93"
     }
   ]
 }
