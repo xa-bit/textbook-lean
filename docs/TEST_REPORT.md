@@ -1568,3 +1568,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: pressure recursion/sum eq037/eq038/12.30, layered pressure-gradient sums eq040/12.31; advection terms 12.32–12.35; transport momentum equation 12.36; conserved scalar 12.37; Lagrangian kinematics 12.38a–c (Real.deriv); Lagrangian CFL 12.39; random-walk particle step 12.40 (sqrt term explicit); advection-diffusion 12.41. Per-layer sums use Finset/Fin m; eq040's missing RHS is left unspecified; integral term in 12.40 is aggregated.
 - Chapter 12: 36→53/53 verified (40 kernel_verified + 13 semantic_reviewed; 0 extracted). Global: 986 verified (801 kernel_verified + 185 semantic_reviewed), extracted 606. Reinsert: ch12 skipped 53; derivations 1237. typecheck, lake build (20423 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapter 13.
+
+
+## 133. Chapter 13 Lean batch 1: internal waves and plane-wave solutions (18 equations)
+
+- Added fixtures for 13.1–13.9, eq008 and eq016 (combined 986→1004; progressive 898→916). Results: 15 kernel_verified + 3 semantic_reviewed (eq008, 13.7d, eq016).
+- Formalization: density decomposition 13.1; linearized momentum/continuity/density equations 13.2a–e; Brunt-Väisälä definition 13.3; plane-wave phase factor eq008 (ℂ, Complex.exp); dispersion relation 13.4; frequency bound 13.5 and angle relation 13.6 (± as disjunction); internal-wave u/w/p/ρ solutions 13.7a–d and density amplitude eq016 (explicit sin/cos plane waves); phase speed 13.8 (sqrt) and horizontal group velocity 13.9. Fields and derivative terms are scalar placeholders.
+- Chapter 13: 0→18/73 verified (15 kernel_verified + 3 semantic_reviewed; 55 extracted). Global: 1004 verified (816 kernel_verified + 188 semantic_reviewed), extracted 588. Reinsert: ch13 inserted 55 / skipped 18; derivations 1237. typecheck, lake build (20459 jobs), npm test 38/38 pass.

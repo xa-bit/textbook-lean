@@ -129209,6 +129209,2662 @@
         "fidelityGaps": []
       },
       "equationNumber": "12.41"
+    },
+    {
+      "title": "Density decomposition",
+      "summary": "Equation (13.1) is the definitional split of the actual density into a pure constant rho0, an ambient vertical stratification bar rho(z), and the wave perturbation rho'. It sets up the small-anomaly and linear-perturbation assumptions used below.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_1_density_decomposition_13_1",
+          "statement": "The total density is decomposed into a constant reference density rho0, a z-dependent ambient equilibrium profile bar rho(z), and a wave-induced perturbation rho'(x,y,z,t).",
+          "explanation": "Equation (13.1) introduces this additive decomposition; it is a definition of the three density pieces.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.1",
+          "equations": []
+        },
+        {
+          "key": "c13_1_boussinesq_density_smallness_13_1",
+          "statement": "The ambient density anomaly is small compared with the reference density: |bar rho| << rho0.",
+          "explanation": "The text states that this inequality is enforced to justify the Boussinesq approximation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.1",
+          "equations": []
+        },
+        {
+          "key": "c13_1_linear_density_perturbation_13_1",
+          "statement": "The wave-induced density perturbation is small compared with the ambient stratification: |rho'| << |bar rho|.",
+          "explanation": "The text states that this further inequality is required to linearize the wave problem.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.1",
+          "equations": []
+        },
+        {
+          "key": "c13_1_vertically_stratified_background_13_1",
+          "statement": "The ambient equilibrium density depends only on the vertical coordinate z.",
+          "explanation": "The notation bar rho(z) in (13.1) makes the background horizontally uniform and time independent.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.1",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.1) is the definitional split of the actual density into a pure constant rho0, an ambient vertical stratification bar rho(z), and the wave perturbation rho'. It sets up the small-anomaly and linear-perturbation assumptions used below.",
+        "steps": [
+          {
+            "previousExpression": "\\rho(\\mathbf{x},t)",
+            "resultExpression": "\\rho(\\mathbf{x},t)=\\rho_0+\\bar{\\rho}(z)+\\rho'(x,y,z,t)",
+            "operation": "Introduce the additive decomposition of the density field.",
+            "explanation": "The three pieces are defined by this equation: rho0 is a pure constant, bar rho is the equilibrium stratification depending only on z, and rho' is the wave-induced fluctuation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_1_density_decomposition_13_1",
+              "c13_1_vertically_stratified_background_13_1",
+              "c13_1_boussinesq_density_smallness_13_1",
+              "c13_1_linear_density_perturbation_13_1"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Density fields are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_decomposition_13_1",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq1 (rhoActual rho0 rhobar rhoprime : ℝ) : Prop :=\n  rhoActual = rho0 + rhobar + rhoprime",
+        "declarationCode": "theorem density_decomposition_13_1 (rhoActual rho0 rhobar rhoprime : ℝ) :\n    gfd13_eq1 rhoActual rho0 rhobar rhoprime ↔\n      rhoActual = rho0 + rhobar + rhoprime :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoActual",
+          "rho0",
+          "rhobar",
+          "rhoprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_decomposition_13_1",
+            "description": "Density decomposition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.1"
+    },
+    {
+      "title": "Linearized u-momentum",
+      "summary": "Starting from the x-momentum budget (4.7a), imposing no rotation, no dissipation, and small perturbations about a resting basic state leaves the linear horizontal acceleration driven solely by the x-gradient of the pressure perturbation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.2a",
+        "4.7a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_2a_no_ambient_rotation_13_2a",
+          "statement": "The ambient rotation rate is zero, so both Coriolis terms in (4.7a) vanish (f = f_* = 0).",
+          "explanation": "The chapter explicitly assumes there is no ambient rotation for the pure internal-wave problem.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2a",
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "c13_2a_inviscid_13_2a",
+          "statement": "All viscous and eddy-viscous terms are neglected.",
+          "explanation": "The chapter assumes there is no dissipative mechanism of any kind.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2a",
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "c13_2a_small_amplitude_linearization_13_2a",
+          "statement": "The perturbation amplitudes are small enough that products of perturbation fields are discarded.",
+          "explanation": "This is the linearization assumption stated at the start of Section 13.2.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2a",
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "c13_2a_background_at_rest_13_2a",
+          "statement": "The unperturbed basic state has no mean flow, so advection of the perturbation by a background velocity vanishes.",
+          "explanation": "The pure internal-wave problem has an ambient equilibrium stratification but no stated mean current.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2a",
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "c13_2a_boussinesq_reference_density_13_2a",
+          "statement": "Density variations are neglected in the horizontal inertia, leaving the constant reference density rho0 in the denominator.",
+          "explanation": "The text invokes the Boussinesq approximation using |bar rho| << rho0.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2a",
+          "equations": [
+            "4.7a"
+          ]
+        },
+        {
+          "key": "c13_2a_pressure_decomposition_13_2a",
+          "statement": "The total pressure is split into a hydrostatic background pressure and a perturbation p'.",
+          "explanation": "The text states that the total pressure field is decomposed in a similar manner to the density.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2a",
+          "equations": [
+            "4.7a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Starting from the x-momentum budget (4.7a), imposing no rotation, no dissipation, and small perturbations about a resting basic state leaves the linear horizontal acceleration driven solely by the x-gradient of the pressure perturbation.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}+f_*w-fv=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}+\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial u}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "operation": "Set f = f_* = 0, drop the eddy-viscosity terms, drop quadratic advection terms by linearization, and take the basic state to be at rest.",
+            "explanation": "Each retained term is then linear in the perturbation fields; viscosity and rotation are absent by assumption.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2a_no_ambient_rotation_13_2a",
+              "c13_2a_inviscid_13_2a",
+              "c13_2a_small_amplitude_linearization_13_2a",
+              "c13_2a_background_at_rest_13_2a",
+              "c13_2a_boussinesq_reference_density_13_2a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "operation": "Decompose pressure into its hydrostatic background and perturbation; the background depends only on z, so its x-derivative is zero.",
+            "explanation": "Only the pressure perturbation contributes to the horizontal pressure-gradient force.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2a_pressure_decomposition_13_2a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ut,px are scalar partial-derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "momentum_linear_u_13_2a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq2a (ut rho0 px : ℝ) : Prop :=\n  ut = -(1 / rho0) * px",
+        "declarationCode": "theorem momentum_linear_u_13_2a (ut rho0 px : ℝ) :\n    gfd13_eq2a ut rho0 px ↔ ut = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "momentum_linear_u_13_2a",
+            "description": "Linearized u-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.2a"
+    },
+    {
+      "title": "Linearized v-momentum",
+      "summary": "Linearizing the y-momentum budget (4.7b) with no rotation, no dissipation, and a resting basic state gives the acceleration in the y-direction due solely to the y-gradient of the pressure perturbation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.2b",
+        "4.7b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_2b_no_ambient_rotation_13_2b",
+          "statement": "The ambient rotation rate is zero, so the Coriolis term fu in (4.7b) vanishes (f = 0).",
+          "explanation": "The chapter explicitly assumes there is no ambient rotation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2b",
+          "equations": [
+            "4.7b"
+          ]
+        },
+        {
+          "key": "c13_2b_inviscid_13_2b",
+          "statement": "All viscous and eddy-viscous terms are neglected.",
+          "explanation": "The chapter assumes no dissipative mechanism of any kind.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2b",
+          "equations": [
+            "4.7b"
+          ]
+        },
+        {
+          "key": "c13_2b_small_amplitude_linearization_13_2b",
+          "statement": "The perturbation amplitudes are small enough that products of perturbation fields are discarded.",
+          "explanation": "This is the linearization assumption stated at the start of Section 13.2.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2b",
+          "equations": [
+            "4.7b"
+          ]
+        },
+        {
+          "key": "c13_2b_background_at_rest_13_2b",
+          "statement": "The unperturbed basic state has no mean flow, so there is no mean advection of the perturbation.",
+          "explanation": "The pure internal-wave problem has no stated mean current.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2b",
+          "equations": [
+            "4.7b"
+          ]
+        },
+        {
+          "key": "c13_2b_boussinesq_reference_density_13_2b",
+          "statement": "Density variations are neglected in the horizontal inertia, leaving the constant reference density rho0 in the denominator.",
+          "explanation": "The text invokes the Boussinesq approximation using |bar rho| << rho0.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2b",
+          "equations": [
+            "4.7b"
+          ]
+        },
+        {
+          "key": "c13_2b_pressure_decomposition_13_2b",
+          "statement": "The total pressure is split into a hydrostatic background pressure and a perturbation p'.",
+          "explanation": "The text states that the total pressure field is decomposed in a similar manner to the density.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2b",
+          "equations": [
+            "4.7b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Linearizing the y-momentum budget (4.7b) with no rotation, no dissipation, and a resting basic state gives the acceleration in the y-direction due solely to the y-gradient of the pressure perturbation.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}+w\\frac{\\partial v}{\\partial z}+fu=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}+\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial v}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial v}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial v}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial v}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "Set f = 0, drop the eddy-viscosity terms, drop quadratic advection terms by linearization, and take the basic state to be at rest.",
+            "explanation": "The resulting balance is linear and retains only the pressure-gradient acceleration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2b_no_ambient_rotation_13_2b",
+              "c13_2b_inviscid_13_2b",
+              "c13_2b_small_amplitude_linearization_13_2b",
+              "c13_2b_background_at_rest_13_2b",
+              "c13_2b_boussinesq_reference_density_13_2b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y}",
+            "operation": "Decompose pressure into its hydrostatic background and perturbation; the background depends only on z, so its y-derivative is zero.",
+            "explanation": "Only the pressure perturbation contributes to the horizontal pressure-gradient force.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2b_pressure_decomposition_13_2b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "vt,py are scalar partial-derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "momentum_linear_v_13_2b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq2b (vt rho0 py : ℝ) : Prop :=\n  vt = -(1 / rho0) * py",
+        "declarationCode": "theorem momentum_linear_v_13_2b (vt rho0 py : ℝ) :\n    gfd13_eq2b vt rho0 py ↔ vt = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "momentum_linear_v_13_2b",
+            "description": "Linearized v-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.2b"
+    },
+    {
+      "title": "Linearized w-momentum",
+      "summary": "The vertical momentum equation (4.7c), restricted to a non-rotating inviscid linear perturbation about a hydrostatic basic state, becomes the non-hydrostatic balance between partial w/partial t, the perturbation pressure gradient and buoyancy. Equation (13.1) supplies the density split and (4.19) is the background balance that is subtracted.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.2c",
+        "4.7c",
+        "13.1",
+        "4.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_2c_no_ambient_rotation_13_2c",
+          "statement": "The ambient rotation rate is zero, so the Coriolis term -f_*u in (4.7c) vanishes.",
+          "explanation": "The chapter explicitly assumes there is no ambient rotation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        },
+        {
+          "key": "c13_2c_inviscid_13_2c",
+          "statement": "All viscous and eddy-viscous terms are neglected.",
+          "explanation": "The chapter assumes no dissipative mechanism of any kind.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        },
+        {
+          "key": "c13_2c_small_amplitude_linearization_13_2c",
+          "statement": "The perturbation amplitudes are small enough that products of perturbation fields are discarded.",
+          "explanation": "This is the linearization assumption stated at the start of Section 13.2.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        },
+        {
+          "key": "c13_2c_background_at_rest_13_2c",
+          "statement": "The unperturbed basic state has no mean flow, so there is no mean vertical advection.",
+          "explanation": "The pure internal-wave problem has no stated mean current.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        },
+        {
+          "key": "c13_2c_boussinesq_reference_density_13_2c",
+          "statement": "Density variations are neglected in inertia and retained only in the buoyancy term, with rho0 as the reference density.",
+          "explanation": "The text invokes the Boussinesq approximation using |bar rho| << rho0.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        },
+        {
+          "key": "c13_2c_pressure_density_decomposition_13_2c",
+          "statement": "The total pressure and density are each split into a hydrostatic background part and a perturbation, with the perturbation variables carrying primes.",
+          "explanation": "Equation (13.1) defines the density split and the text says the total pressure is decomposed in a similar manner.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        },
+        {
+          "key": "c13_2c_retain_vertical_acceleration_13_2c",
+          "statement": "The vertical acceleration partial w/partial t is retained instead of applying the hydrostatic approximation to the perturbation.",
+          "explanation": "The text explicitly states that the vertical acceleration term is reinstated, breaking hydrostatic balance.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2c",
+          "equations": [
+            "4.7c",
+            "13.1",
+            "4.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The vertical momentum equation (4.7c), restricted to a non-rotating inviscid linear perturbation about a hydrostatic basic state, becomes the non-hydrostatic balance between partial w/partial t, the perturbation pressure gradient and buoyancy. Equation (13.1) supplies the density split and (4.19) is the background balance that is subtracted.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial t}+u\\frac{\\partial w}{\\partial x}+v\\frac{\\partial w}{\\partial y}+w\\frac{\\partial w}{\\partial z}-f_*u=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}-\\frac{g\\rho}{\\rho_0}+\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial w}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial w}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial w}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial w}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}-\\frac{g\\rho}{\\rho_0}",
+            "operation": "Set f_* = 0, drop the eddy-viscous terms, drop quadratic advection terms by linearization, and take the basic state to be at rest while retaining partial w/partial t.",
+            "explanation": "This is the linear vertical momentum budget before the hydrostatic background is removed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2c_no_ambient_rotation_13_2c",
+              "c13_2c_inviscid_13_2c",
+              "c13_2c_small_amplitude_linearization_13_2c",
+              "c13_2c_background_at_rest_13_2c",
+              "c13_2c_boussinesq_reference_density_13_2c",
+              "c13_2c_retain_vertical_acceleration_13_2c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c",
+              "13.1",
+              "4.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial z}-\\frac{g\\rho}{\\rho_0}",
+            "resultExpression": "\\frac{\\partial w}{\\partial t}=-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial z}-\\frac{g\\rho'}{\\rho_0}",
+            "operation": "Insert p = p_back(z) + p' and rho = rho0 + bar rho(z) + rho' from (13.1), then subtract the background hydrostatic balance (4.19).",
+            "explanation": "The background terms cancel by (4.19); the remaining balance involves only the perturbation pressure and perturbation buoyancy and still contains the vertical acceleration.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2c_pressure_density_decomposition_13_2c",
+              "c13_2c_retain_vertical_acceleration_13_2c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7c",
+              "13.1",
+              "4.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "momentum_linear_w_13_2c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq2c (wt rho0 pz g rhoprime : ℝ) : Prop :=\n  wt = -(1 / rho0) * pz - (1 / rho0) * g * rhoprime",
+        "declarationCode": "theorem momentum_linear_w_13_2c (wt rho0 pz g rhoprime : ℝ) :\n    gfd13_eq2c wt rho0 pz g rhoprime ↔\n      wt = -(1 / rho0) * pz - (1 / rho0) * g * rhoprime :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wt",
+          "rho0",
+          "pz",
+          "g",
+          "rhoprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "momentum_linear_w_13_2c",
+            "description": "Linearized w-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.2c"
+    },
+    {
+      "title": "Linearized incompressibility",
+      "summary": "For the Boussinesq perturbation flow, the continuity equation remains the linear incompressibility condition div u = 0, identical to (4.9).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.2d",
+        "4.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_2d_boussinesq_incompressibility_13_2d",
+          "statement": "The Boussinesq perturbation flow is volume preserving, so the continuity equation has constant reference density and is linear in the velocity.",
+          "explanation": "The Boussinesq approximation reduces mass conservation to div u = 0, which is unchanged by the perturbation expansion.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2d",
+          "equations": [
+            "4.9"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "For the Boussinesq perturbation flow, the continuity equation remains the linear incompressibility condition div u = 0, identical to (4.9).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "operation": "Carry over the incompressibility condition (4.9) to the perturbation velocity fields; no additional terms arise under the Boussinesq approximation.",
+            "explanation": "The equation is already linear and has the same form for the basic state and the wave perturbation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2d_boussinesq_incompressibility_13_2d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "incompressibility_linear_13_2d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq2d (ux vy wz : ℝ) : Prop :=\n  ux + vy + wz = 0",
+        "declarationCode": "theorem incompressibility_linear_13_2d (ux vy wz : ℝ) :\n    gfd13_eq2d ux vy wz ↔ ux + vy + wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "incompressibility_linear_13_2d",
+            "description": "Linearized incompressibility"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.2d"
+    },
+    {
+      "title": "Linearized density equation",
+      "summary": "Linearizing the inviscid density budget (4.21e) about the resting, vertically stratified state of (13.1) gives the density anomaly equation: its time rate of change balances vertical advection of the ambient stratification.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.2e",
+        "4.21e",
+        "13.1"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_2e_no_diffusion_13_2e",
+          "statement": "The density diffusivity and all diffusive flux terms vanish because there is no dissipative mechanism.",
+          "explanation": "Section 13.2 assumes no dissipative mechanism of any kind.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2e",
+          "equations": [
+            "4.21e",
+            "13.1"
+          ]
+        },
+        {
+          "key": "c13_2e_small_amplitude_linearization_13_2e",
+          "statement": "Perturbation density and velocity are small, so products of perturbations such as u partial rho'/partial x are dropped.",
+          "explanation": "This is the linearization assumption stated at the start of Section 13.2.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2e",
+          "equations": [
+            "4.21e",
+            "13.1"
+          ]
+        },
+        {
+          "key": "c13_2e_background_at_rest_13_2e",
+          "statement": "The basic state has no mean flow, so only the perturbation w advects the background stratification.",
+          "explanation": "The pure internal-wave problem has no stated mean current.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2e",
+          "equations": [
+            "4.21e",
+            "13.1"
+          ]
+        },
+        {
+          "key": "c13_2e_boussinesq_reference_density_13_2e",
+          "statement": "The density budget is written in the Boussinesq approximation, with rho0 constant outside the buoyancy perturbation.",
+          "explanation": "The text invokes the Boussinesq approximation using |bar rho| << rho0.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2e",
+          "equations": [
+            "4.21e",
+            "13.1"
+          ]
+        },
+        {
+          "key": "c13_2e_vertical_background_stratification_13_2e",
+          "statement": "The equilibrium density depends only on z, so horizontal derivatives of bar rho vanish.",
+          "explanation": "Equation (13.1) denotes the ambient profile as bar rho(z).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.2e",
+          "equations": [
+            "4.21e",
+            "13.1"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Linearizing the inviscid density budget (4.21e) about the resting, vertically stratified state of (13.1) gives the density anomaly equation: its time rate of change balances vertical advection of the ambient stratification.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\rho}{\\partial t}+u\\frac{\\partial \\rho}{\\partial x}+v\\frac{\\partial \\rho}{\\partial y}+w\\frac{\\partial \\rho}{\\partial z}=\\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial \\rho}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial \\rho}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(\\kappa_E\\frac{\\partial \\rho}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial \\rho}{\\partial t}+u\\frac{\\partial \\rho}{\\partial x}+v\\frac{\\partial \\rho}{\\partial y}+w\\frac{\\partial \\rho}{\\partial z}=0",
+            "operation": "Set the diffusive flux terms to zero and take the basic state to be at rest.",
+            "explanation": "Without dissipation the material derivative of density vanishes; with no mean flow the advective terms act only on perturbations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2e_no_diffusion_13_2e",
+              "c13_2e_background_at_rest_13_2e",
+              "c13_2e_boussinesq_reference_density_13_2e"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21e",
+              "13.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial \\rho}{\\partial t}+u\\frac{\\partial \\rho}{\\partial x}+v\\frac{\\partial \\rho}{\\partial y}+w\\frac{\\partial \\rho}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial \\rho'}{\\partial t}+w\\frac{d\\bar{\\rho}}{dz}=0",
+            "operation": "Insert rho = rho0 + bar rho(z) + rho' from (13.1), use that bar rho has no horizontal or time dependence, and retain only first-order perturbation terms.",
+            "explanation": "The constant rho0 drops out, horizontal advection of bar rho vanishes, and the quadratic terms u partial rho'/partial x, etc. are discarded; vertical advection of bar rho gives w d bar rho/dz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_2e_small_amplitude_linearization_13_2e",
+              "c13_2e_vertical_background_stratification_13_2e"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21e",
+              "13.1"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "rhoprimet,drhobar are scalar partial-derivative placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_perturbation_equation_13_2e",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq2e (rhoprimet w drhobar : ℝ) : Prop :=\n  rhoprimet + w * drhobar = 0",
+        "declarationCode": "theorem density_perturbation_equation_13_2e (rhoprimet w drhobar : ℝ) :\n    gfd13_eq2e rhoprimet w drhobar ↔ rhoprimet + w * drhobar = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprimet",
+          "w",
+          "drhobar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_perturbation_equation_13_2e",
+            "description": "Linearized density equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.2e"
+    },
+    {
+      "title": "Brunt-Vaisala frequency",
+      "summary": "Equation (13.3) is the Brunt-Väisälä definition of (11.3) specialized to the ambient equilibrium stratification bar rho(z).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.3",
+        "11.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_3_ambient_stratification_definition_13_3",
+          "statement": "The Brunt-Väisälä frequency is evaluated from the ambient equilibrium density profile bar rho(z), not from the total or perturbation density.",
+          "explanation": "Equation (13.3) applies the definition (11.3) to the ambient profile introduced in (13.1).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.3",
+          "equations": [
+            "11.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.3) is the Brunt-Väisälä definition of (11.3) specialized to the ambient equilibrium stratification bar rho(z).",
+        "steps": [
+          {
+            "previousExpression": "N^2=-\\frac{g}{\\rho_0}\\frac{d\\rho}{dz}",
+            "resultExpression": "N^2=-\\frac{g}{\\rho_0}\\frac{d\\bar{\\rho}}{dz}",
+            "operation": "Replace the density in the definition (11.3) by the ambient equilibrium profile bar rho(z).",
+            "explanation": "This defines the stratification frequency that enters the linearized buoyancy equation; the chapter assumes it uniform in the constant-coefficient wave analysis.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_3_ambient_stratification_definition_13_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "11.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "drhobar is a scalar placeholder for dρ̄/dz."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "brunt_vaisala_definition_13_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq3 (N2 g rho0 drhobar : ℝ) : Prop :=\n  N2 = -(g / rho0) * drhobar",
+        "declarationCode": "theorem brunt_vaisala_definition_13_3 (N2 g rho0 drhobar : ℝ) :\n    gfd13_eq3 N2 g rho0 drhobar ↔ N2 = -(g / rho0) * drhobar :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "rho0",
+          "drhobar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "brunt_vaisala_definition_13_3",
+            "description": "Brunt-Vaisala frequency"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.3"
+    },
+    {
+      "title": "Plane-wave phase factor",
+      "summary": "This unnumbered equation is the normal-mode ansatz for the constant-coefficient, unbounded internal-wave problem: a single Fourier component with wavenumbers (kx,ky,kz) and frequency omega.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ceq008_unbounded_domain_eq008",
+          "statement": "The domain is unbounded in all directions, so continuous Fourier wavenumbers are admissible.",
+          "explanation": "Section 13.2 assumes an infinite domain in all directions.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "ceq008_constant_coefficients_eq008",
+          "statement": "The linearized governing equations have constant coefficients because the stratification N is uniform.",
+          "explanation": "The text says that because all coefficients are constant, a wave solution can be sought.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "ceq008_single_fourier_mode_ansatz_eq008",
+          "statement": "Seek a single complex exponential normal mode exp[i(kx x + ky y + kz z - omega t)] with real wavenumbers and frequency.",
+          "explanation": "The displayed unnumbered equation is the wave form explicitly sought in the text.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        },
+        {
+          "key": "ceq008_complex_exponential_representation_eq008",
+          "statement": "Complex exponential modes may be used because the equations are linear with real coefficients; the real part gives the physical wave.",
+          "explanation": "This is the standard Fourier representation used for linear wave problems.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "This unnumbered equation is the normal-mode ansatz for the constant-coefficient, unbounded internal-wave problem: a single Fourier component with wavenumbers (kx,ky,kz) and frequency omega.",
+        "steps": [
+          {
+            "previousExpression": "\\text{linear constant-coefficient system (13.2a--e)}",
+            "resultExpression": "e^{\\mathrm{i}(k_x x+k_y y+k_z z-\\omega t)}",
+            "operation": "Seek a single Fourier normal mode and factor out the common exponential.",
+            "explanation": "The ansatz makes every time derivative a factor -i omega and every spatial derivative a factor i k_i; substituting it converts the PDEs into an algebraic system.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ceq008_unbounded_domain_eq008",
+              "ceq008_constant_coefficients_eq008",
+              "ceq008_single_fourier_mode_ansatz_eq008",
+              "ceq008_complex_exponential_representation_eq008"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex-valued phase factor using Complex.exp and Complex.I."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "plane_wave_phase_008",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq008 (factor : ℂ) (kx ky kz x y z omega t : ℝ) : Prop :=\n  factor = Complex.exp (Complex.I *\n    ((kx : ℂ) * (x : ℂ) + (ky : ℂ) * (y : ℂ) + (kz : ℂ) * (z : ℂ) -\n      (omega : ℂ) * (t : ℂ)))",
+        "declarationCode": "theorem plane_wave_phase_008 (factor : ℂ) (kx ky kz x y z omega t : ℝ) :\n    gfd13_eq008 factor kx ky kz x y z omega t ↔\n      factor = Complex.exp (Complex.I *\n        ((kx : ℂ) * (x : ℂ) + (ky : ℂ) * (y : ℂ) + (kz : ℂ) * (z : ℂ) -\n          (omega : ℂ) * (t : ℂ))) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "factor",
+          "kx",
+          "ky",
+          "kz",
+          "x",
+          "y",
+          "z",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "plane_wave_phase_008",
+            "description": "Plane-wave phase factor"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch13-eq008"
+    },
+    {
+      "title": "Internal-wave dispersion relation",
+      "summary": "Substituting the single Fourier mode into the five linearized equations turns the derivatives into algebraic factors. Eliminating the velocity and density amplitudes in favor of pressure and vertical velocity yields the determinant condition, which simplifies to omega^2 = N^2 (kx^2+ky^2)/(kx^2+ky^2+kz^2).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.4",
+        "13.2a",
+        "13.2b",
+        "13.2c",
+        "13.2d",
+        "13.2e",
+        "13.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_4_fourier_exponential_ansatz_13_4",
+          "statement": "The perturbation fields are taken as complex exponentials exp[i(kx x + ky y + kz z - omega t)].",
+          "explanation": "This is the unnumbered wave form sought immediately before (13.4).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.4",
+          "equations": [
+            "13.2a",
+            "13.2b",
+            "13.2c",
+            "13.2d",
+            "13.2e",
+            "13.3"
+          ]
+        },
+        {
+          "key": "c13_4_uniform_stratification_13_4",
+          "statement": "The stratification frequency N is uniform, so the linear equations have constant coefficients.",
+          "explanation": "The text states: For simplicity, we will assume it to be uniform over the extent of the fluid.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.4",
+          "equations": [
+            "13.2a",
+            "13.2b",
+            "13.2c",
+            "13.2d",
+            "13.2e",
+            "13.3"
+          ]
+        },
+        {
+          "key": "c13_4_nonzero_disturbance_13_4",
+          "statement": "The wave disturbance is nonzero, so the homogeneous 5-by-5 algebraic system must have zero determinant.",
+          "explanation": "The text says the solution is non-zero if the determinant vanishes.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.4",
+          "equations": [
+            "13.2a",
+            "13.2b",
+            "13.2c",
+            "13.2d",
+            "13.2e",
+            "13.3"
+          ]
+        },
+        {
+          "key": "c13_4_real_frequency_and_wavenumbers_13_4",
+          "statement": "The wavenumbers kx, ky, kz and the frequency omega are real, as appropriate for the propagating wave modes considered here.",
+          "explanation": "The wave ansatz and dispersion analysis treat these quantities as real.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.4",
+          "equations": [
+            "13.2a",
+            "13.2b",
+            "13.2c",
+            "13.2d",
+            "13.2e",
+            "13.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the single Fourier mode into the five linearized equations turns the derivatives into algebraic factors. Eliminating the velocity and density amplitudes in favor of pressure and vertical velocity yields the determinant condition, which simplifies to omega^2 = N^2 (kx^2+ky^2)/(kx^2+ky^2+kz^2).",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t\\to-\\mathrm{i}\\omega,\\quad \\partial_x\\to\\mathrm{i}k_x,\\quad \\partial_y\\to\\mathrm{i}k_y,\\quad \\partial_z\\to\\mathrm{i}k_z",
+            "resultExpression": "\\begin{aligned}-\\mathrm{i}\\omega u&=-\\mathrm{i}k_x p'/\\rho_0\\\\ -\\mathrm{i}\\omega v&=-\\mathrm{i}k_y p'/\\rho_0\\\\ -\\mathrm{i}\\omega w&=-\\mathrm{i}k_z p'/\\rho_0-g\\rho'/\\rho_0\\\\ \\mathrm{i}(k_xu+k_yv+k_zw)&=0\\\\ -\\mathrm{i}\\omega\\rho'+w\\,d\\bar\\rho/dz&=0\\end{aligned}",
+            "operation": "Apply the plane-wave derivative multipliers to equations (13.2a-e).",
+            "explanation": "The common exponential cancels and the PDE system becomes five homogeneous algebraic equations for the complex amplitudes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_4_fourier_exponential_ansatz_13_4",
+              "c13_4_uniform_stratification_13_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.2b",
+              "13.2c",
+              "13.2d",
+              "13.2e",
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u=\\frac{k_x p'}{\\rho_0\\omega},\\quad v=\\frac{k_y p'}{\\rho_0\\omega},\\quad \\rho'=\\mathrm{i}\\frac{\\rho_0N^2}{g\\omega}w",
+            "resultExpression": "u=\\frac{k_x p'}{\\rho_0\\omega},\\quad v=\\frac{k_y p'}{\\rho_0\\omega},\\quad \\rho'=\\mathrm{i}\\frac{\\rho_0N^2}{g\\omega}w",
+            "operation": "Solve the x- and y-momentum equations for u and v, and use (13.2e) together with (13.3) to express rho' in terms of w.",
+            "explanation": "These relations substitute into the remaining continuity and vertical-momentum equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_4_fourier_exponential_ansatz_13_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.2b",
+              "13.2c",
+              "13.2d",
+              "13.2e",
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\begin{aligned}(\\omega^2-N^2)w&=\\omega k_z p'/\\rho_0\\\\ (k_x^2+k_y^2)p'/(\\rho_0\\omega)+k_zw&=0\\end{aligned}",
+            "resultExpression": "(\\omega^2-N^2)(k_x^2+k_y^2)+\\omega^2k_z^2=0",
+            "operation": "Eliminate w and p' from the vertical-momentum and continuity relations; equivalently set the determinant of the resulting 2-by-2 homogeneous system to zero.",
+            "explanation": "The two nonzero-amplitude conditions are compatible only when this determinant condition holds.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_4_nonzero_disturbance_13_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.2b",
+              "13.2c",
+              "13.2d",
+              "13.2e",
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\omega^2-N^2)(k_x^2+k_y^2)+\\omega^2k_z^2=0",
+            "resultExpression": "\\omega^2=N^2\\frac{k_x^2+k_y^2}{k_x^2+k_y^2+k_z^2}",
+            "operation": "Collect the omega^2 terms and divide by kx^2+ky^2+kz^2.",
+            "explanation": "This is the internal-gravity-wave dispersion relation (13.4).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_4_nonzero_disturbance_13_4",
+              "c13_4_real_frequency_and_wavenumbers_13_4"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "13.2b",
+              "13.2c",
+              "13.2d",
+              "13.2e",
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "internal_wave_dispersion_13_4",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq4 (omega N2 kx ky kz : ℝ) : Prop :=\n  omega ^ 2 = N2 * (kx ^ 2 + ky ^ 2) / (kx ^ 2 + ky ^ 2 + kz ^ 2)",
+        "declarationCode": "theorem internal_wave_dispersion_13_4 (omega N2 kx ky kz : ℝ) :\n    gfd13_eq4 omega N2 kx ky kz ↔\n      omega ^ 2 = N2 * (kx ^ 2 + ky ^ 2) / (kx ^ 2 + ky ^ 2 + kz ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "N2",
+          "kx",
+          "ky",
+          "kz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "internal_wave_dispersion_13_4",
+            "description": "Internal-wave dispersion relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.4"
+    },
+    {
+      "title": "Internal-wave frequency bound",
+      "summary": "The dispersion relation (13.4) has a numerator no larger than its denominator because kz^2 >= 0. Hence omega^2 <= N^2, and for positive waves omega <= N: the stratification frequency is an upper bound.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.5",
+        "13.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_5_positive_frequency_13_5",
+          "statement": "Only nonnegative (positive) frequencies are considered when taking the square root of the squared dispersion relation.",
+          "explanation": "The text states the inequality for positive frequencies.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.5",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_5_positive_stratification_frequency_13_5",
+          "statement": "N is positive (N^2 > 0), so dividing by N^2 and taking square roots preserves the inequality.",
+          "explanation": "The stable stratification assumed in Section 13.2 has N^2 > 0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.5",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_5_real_wavenumbers_13_5",
+          "statement": "The wavenumbers kx, ky, kz are real, so kz^2 is nonnegative and the denominator is at least the numerator.",
+          "explanation": "The plane-wave ansatz uses real wavenumber components.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.5",
+          "equations": [
+            "13.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The dispersion relation (13.4) has a numerator no larger than its denominator because kz^2 >= 0. Hence omega^2 <= N^2, and for positive waves omega <= N: the stratification frequency is an upper bound.",
+        "steps": [
+          {
+            "previousExpression": "\\omega^2=N^2\\frac{k_x^2+k_y^2}{k_x^2+k_y^2+k_z^2}",
+            "resultExpression": "\\frac{\\omega^2}{N^2}=\\frac{k_x^2+k_y^2}{k_x^2+k_y^2+k_z^2}",
+            "operation": "Divide the dispersion relation by the positive quantity N^2.",
+            "explanation": "This isolates the right-hand-side ratio whose size determines the frequency bound.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_5_positive_stratification_frequency_13_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\omega^2}{N^2}=\\frac{k_x^2+k_y^2}{k_x^2+k_y^2+k_z^2}",
+            "resultExpression": "\\frac{\\omega^2}{N^2}\\leq 1",
+            "operation": "Use kz^2 >= 0 to observe that kx^2+ky^2 <= kx^2+ky^2+kz^2, so the ratio is at most one.",
+            "explanation": "The denominator differs from the numerator by the nonnegative quantity kz^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_5_real_wavenumbers_13_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\omega^2}{N^2}\\leq 1",
+            "resultExpression": "\\omega\\leq N",
+            "operation": "Take the nonnegative square root using the positive-frequency convention.",
+            "explanation": "This gives the upper bound stated in (13.5); it is saturated in the limit kz = 0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_5_positive_frequency_13_5",
+              "c13_5_positive_stratification_frequency_13_5"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "frequency_bound_13_5",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq5 (omega N : ℝ) : Prop := omega ≤ N",
+        "declarationCode": "theorem frequency_bound_13_5 (omega N : ℝ) :\n    gfd13_eq5 omega N ↔ omega ≤ N :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "N"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "frequency_bound_13_5",
+            "description": "Internal-wave frequency bound"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.5"
+    },
+    {
+      "title": "Frequency-angle relation",
+      "summary": "Using spherical polar components of the wavevector in (13.4) makes the azimuth and magnitude cancel, leaving omega = ±N cos(theta): the frequency depends only on the angle of the wavevector from the horizontal.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.6",
+        "13.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_6_spherical_wavenumber_decomposition_13_6",
+          "statement": "The wavevector is parameterized by its magnitude k > 0, its angle theta from the horizontal, and the azimuth phi of its horizontal projection: kx = k cos theta cos phi, ky = k cos theta sin phi, kz = k sin theta.",
+          "explanation": "This decomposition is written explicitly just before (13.6).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.6",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_6_real_wavenumber_magnitude_13_6",
+          "statement": "The wavenumber magnitude k = sqrt(kx^2+ky^2+kz^2) is positive.",
+          "explanation": "It is the norm of the real wavevector.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.6",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_6_positive_stratification_frequency_13_6",
+          "statement": "The stratification frequency N is positive, so its square root is N.",
+          "explanation": "The stable stratification satisfies N^2 > 0.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.6",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_6_two_frequency_signs_13_6",
+          "statement": "Both square-root signs are retained, corresponding to waves propagating in opposite directions along the wavevector.",
+          "explanation": "The text says the fact that two signs are allowed indicates propagation upward or downward along the wavenumber direction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.6",
+          "equations": [
+            "13.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using spherical polar components of the wavevector in (13.4) makes the azimuth and magnitude cancel, leaving omega = ±N cos(theta): the frequency depends only on the angle of the wavevector from the horizontal.",
+        "steps": [
+          {
+            "previousExpression": "\\omega^2=N^2\\frac{k_x^2+k_y^2}{k_x^2+k_y^2+k_z^2}",
+            "resultExpression": "\\omega^2=N^2\\frac{k^2\\cos^2\\theta\\cos^2\\phi+k^2\\cos^2\\theta\\sin^2\\phi}{k^2\\cos^2\\theta\\cos^2\\phi+k^2\\cos^2\\theta\\sin^2\\phi+k^2\\sin^2\\theta}",
+            "operation": "Insert kx = k cos theta cos phi, ky = k cos theta sin phi, and kz = k sin theta into (13.4).",
+            "explanation": "The azimuthal dependence enters only through cos^2 phi + sin^2 phi.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_6_spherical_wavenumber_decomposition_13_6",
+              "c13_6_real_wavenumber_magnitude_13_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^2=N^2\\frac{k^2\\cos^2\\theta}{k^2}",
+            "resultExpression": "\\omega^2=N^2\\cos^2\\theta",
+            "operation": "Use cos^2 phi + sin^2 phi = 1 and cos^2 theta + sin^2 theta = 1, then cancel k^2.",
+            "explanation": "The wavenumber magnitude and azimuth drop out, leaving only the pitch theta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_6_spherical_wavenumber_decomposition_13_6",
+              "c13_6_real_wavenumber_magnitude_13_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^2=N^2\\cos^2\\theta",
+            "resultExpression": "\\omega=\\pm N\\cos\\theta",
+            "operation": "Take the square root and retain both signs.",
+            "explanation": "The sign labels the two counter-propagating wave branches along the wavevector.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_6_positive_stratification_frequency_13_6",
+              "c13_6_two_frequency_signs_13_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ± sign is encoded as a disjunction with Real.cos."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "frequency_angle_relation_13_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq6 (omega N theta : ℝ) : Prop :=\n  omega = N * Real.cos theta ∨ omega = -(N * Real.cos theta)",
+        "declarationCode": "theorem frequency_angle_relation_13_6 (omega N theta : ℝ) :\n    gfd13_eq6 omega N theta ↔\n      omega = N * Real.cos theta ∨ omega = -(N * Real.cos theta) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "N",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "frequency_angle_relation_13_6",
+            "description": "Frequency-angle relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.6"
+    },
+    {
+      "title": "Internal-wave u-velocity",
+      "summary": "In the rotated (x,z) plane (ky = 0, v = 0), continuity gives kx u_amp + kz w_amp = 0. Substituting the vertical-velocity amplitude of (13.7b) yields the horizontal velocity (13.7a).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.7a",
+        "13.2d",
+        "13.7b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_7a_wavevector_in_xz_plane_13_7a",
+          "statement": "The horizontal axes are rotated so that the wavevector lies in the x-z plane: ky = 0, no y-dependence, and v = 0.",
+          "explanation": "The text explicitly performs this rotation before displaying (13.7a-d).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7a",
+          "equations": [
+            "13.2d",
+            "13.7b"
+          ]
+        },
+        {
+          "key": "c13_7a_single_harmonic_phase_13_7a",
+          "statement": "All fields in this plane-wave solution share the phase phi = kx x + kz z - omega t, with the velocity amplitudes taken in phase with sin(phi).",
+          "explanation": "Equations (13.7a,b) display velocities proportional to sin(phi).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7a",
+          "equations": [
+            "13.2d",
+            "13.7b"
+          ]
+        },
+        {
+          "key": "c13_7a_nonzero_kx_13_7a",
+          "statement": "The horizontal wavenumber kx is nonzero, so continuity can be divided by kx.",
+          "explanation": "The displayed formula contains kx in its denominator; the kx = 0 limiting case is not covered by this expression.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7a",
+          "equations": [
+            "13.2d",
+            "13.7b"
+          ]
+        },
+        {
+          "key": "c13_7a_uniform_stratification_13_7a",
+          "statement": "The stratification frequency N is uniform, as used in the plane-wave solution.",
+          "explanation": "The text assumes N is constant over the fluid extent.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7a",
+          "equations": [
+            "13.2d",
+            "13.7b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In the rotated (x,z) plane (ky = 0, v = 0), continuity gives kx u_amp + kz w_amp = 0. Substituting the vertical-velocity amplitude of (13.7b) yields the horizontal velocity (13.7a).",
+        "steps": [
+          {
+            "previousExpression": "k_x u + k_z w=0,\\qquad u=U_a\\sin\\phi,\\quad w=W_a\\sin\\phi",
+            "resultExpression": "U_a=-\\frac{k_z}{k_x}W_a",
+            "operation": "Apply continuity (13.2d) with ky = 0 and v = 0 to the in-phase sinusoidal amplitudes.",
+            "explanation": "The common sin(phi) factor cancels; this is the velocity ratio -(kx/kz) quoted in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7a_wavevector_in_xz_plane_13_7a",
+              "c13_7a_single_harmonic_phase_13_7a",
+              "c13_7a_nonzero_kx_13_7a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d",
+              "13.7b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "U_a=-\\frac{k_z}{k_x}W_a,\\qquad W_a=\\frac{g\\omega}{\\rho_0N^2}A",
+            "resultExpression": "u=-\\frac{g\\omega k_z}{\\rho_0N^2k_x}A\\sin(k_xx+k_zz-\\omega t)",
+            "operation": "Insert the vertical-velocity amplitude from (13.7b) and restore the common phase.",
+            "explanation": "This gives the horizontal velocity component (13.7a); the opposite signs of u and w reflect the transverse character of the wave.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7a_uniform_stratification_13_7a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d",
+              "13.7b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric plane-wave solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "internal_wave_u_13_7a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq7a\n    (u g omega kz rho0 N2 kx A x z t : ℝ) : Prop :=\n  u = -((g * omega * kz) / (rho0 * N2 * kx)) * A *\n    Real.sin (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem internal_wave_u_13_7a\n    (u g omega kz rho0 N2 kx A x z t : ℝ) :\n    gfd13_eq7a u g omega kz rho0 N2 kx A x z t ↔\n      u = -((g * omega * kz) / (rho0 * N2 * kx)) * A *\n        Real.sin (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "g",
+          "omega",
+          "kz",
+          "rho0",
+          "N2",
+          "kx",
+          "A",
+          "x",
+          "z",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "internal_wave_u_13_7a",
+            "description": "Internal-wave u-velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.7a"
+    },
+    {
+      "title": "Internal-wave vertical velocity",
+      "summary": "Substituting rho' = A cos(phi) into the linearized density equation (13.2e), and using the definition of N from (13.3), gives w = +g omega A/(rho0 N^2) sin(phi).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.7b",
+        "13.7d",
+        "13.2e",
+        "13.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_7b_harmonic_density_mode_13_7b",
+          "statement": "The density perturbation is the single harmonic A cos(phi) with constant amplitude A and phase phi = kx x + kz z - omega t.",
+          "explanation": "Equation (13.7d) fixes this amplitude/phase convention.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7b",
+          "equations": [
+            "13.7d",
+            "13.2e",
+            "13.3"
+          ]
+        },
+        {
+          "key": "c13_7b_uniform_stratification_13_7b",
+          "statement": "The stratification frequency N is constant, so d bar rho/dz = -rho0 N^2/g is constant.",
+          "explanation": "The text assumes N is uniform for the plane-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7b",
+          "equations": [
+            "13.7d",
+            "13.2e",
+            "13.3"
+          ]
+        },
+        {
+          "key": "c13_7b_positive_phase_convention_13_7b",
+          "statement": "The phase is taken as kx x + kz z - omega t and the cosine density perturbation has positive amplitude A.",
+          "explanation": "This is the convention displayed in (13.7d).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7b",
+          "equations": [
+            "13.7d",
+            "13.2e",
+            "13.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting rho' = A cos(phi) into the linearized density equation (13.2e), and using the definition of N from (13.3), gives w = +g omega A/(rho0 N^2) sin(phi).",
+        "steps": [
+          {
+            "previousExpression": "\\rho'=A\\cos\\phi,\\qquad \\phi=k_xx+k_zz-\\omega t",
+            "resultExpression": "\\frac{\\partial\\rho'}{\\partial t}=A\\omega\\sin\\phi",
+            "operation": "Differentiate the density perturbation with respect to time at fixed position.",
+            "explanation": "Only the phase depends on t, and d cos(phi)/dt = omega sin(phi).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7b_harmonic_density_mode_13_7b",
+              "c13_7b_positive_phase_convention_13_7b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d",
+              "13.2e",
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\rho'}{\\partial t}+w\\frac{d\\bar{\\rho}}{dz}=0,\\qquad \\frac{d\\bar{\\rho}}{dz}=-\\frac{\\rho_0N^2}{g}",
+            "resultExpression": "w=\\frac{g\\omega}{\\rho_0N^2}A\\sin\\phi",
+            "operation": "Substitute the time derivative and the background gradient into (13.2e), solve for w, and restore phi.",
+            "explanation": "This is the vertical-velocity component (13.7b); its sine phase is a quarter wavelength out of phase with rho'.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7b_harmonic_density_mode_13_7b",
+              "c13_7b_uniform_stratification_13_7b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d",
+              "13.2e",
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric plane-wave solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "internal_wave_w_13_7b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq7b\n    (w g omega rho0 N2 A x kx z kz t : ℝ) : Prop :=\n  w = (g * omega) / (rho0 * N2) * A *\n    Real.sin (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem internal_wave_w_13_7b\n    (w g omega rho0 N2 A x kx z kz t : ℝ) :\n    gfd13_eq7b w g omega rho0 N2 A x kx z kz t ↔\n      w = (g * omega) / (rho0 * N2) * A *\n        Real.sin (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "g",
+          "omega",
+          "rho0",
+          "N2",
+          "A",
+          "x",
+          "kx",
+          "z",
+          "kz",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "internal_wave_w_13_7b",
+            "description": "Internal-wave vertical velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.7b"
+    },
+    {
+      "title": "Internal-wave pressure perturbation",
+      "summary": "Using w and rho' from (13.7b,d) in the vertical momentum equation (13.2c), and reducing omega^2/N^2 with the dispersion relation (13.4), gives p' = -g kz A/(kx^2+kz^2) sin(phi).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.7c",
+        "13.2c",
+        "13.7b",
+        "13.7d",
+        "13.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_7c_harmonic_pressure_ansatz_13_7c",
+          "statement": "The pressure perturbation is represented as p' = P sin(phi) with a constant real amplitude P, the same phase as u and w.",
+          "explanation": "The sinusoidal pressure form is the counterpart of (13.7a,b) used to solve the linear vertical-momentum equation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7c",
+          "equations": [
+            "13.2c",
+            "13.7b",
+            "13.7d",
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_7c_zero_mean_pressure_13_7c",
+          "statement": "The integration constant in the z-antiderivative of the pressure gradient is set to zero, so p' has no z-independent mean part.",
+          "explanation": "Only a wave part of the pressure perturbation is retained.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7c",
+          "equations": [
+            "13.2c",
+            "13.7b",
+            "13.7d",
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_7c_uniform_stratification_13_7c",
+          "statement": "The stratification frequency N is uniform, so N^2 may be treated as a constant in the algebra.",
+          "explanation": "The text assumes N is uniform for the plane-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7c",
+          "equations": [
+            "13.2c",
+            "13.7b",
+            "13.7d",
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_7c_wavevector_in_xz_plane_13_7c",
+          "statement": "The axes are rotated so that ky = 0 and the dispersion relation of (13.4) reduces to the two-dimensional form used here.",
+          "explanation": "The text explicitly rotates the axes before writing (13.7a-d).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7c",
+          "equations": [
+            "13.2c",
+            "13.7b",
+            "13.7d",
+            "13.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using w and rho' from (13.7b,d) in the vertical momentum equation (13.2c), and reducing omega^2/N^2 with the dispersion relation (13.4), gives p' = -g kz A/(kx^2+kz^2) sin(phi).",
+        "steps": [
+          {
+            "previousExpression": "p'=P\\sin\\phi,\\quad \\rho'=A\\cos\\phi,\\quad w=\\frac{g\\omega A}{\\rho_0N^2}\\sin\\phi",
+            "resultExpression": "-\\frac{g\\omega^2A}{\\rho_0N^2}\\cos\\phi=-\\frac{Pk_z}{\\rho_0}\\cos\\phi-\\frac{gA}{\\rho_0}\\cos\\phi",
+            "operation": "Insert the three sinusoidal fields into the vertical momentum equation (13.2c), with partial w/partial t = -omega W cos(phi) and partial p'/partial z = P kz cos(phi).",
+            "explanation": "The common cos(phi) factor cancels, leaving a relation for the pressure amplitude P.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7c_harmonic_pressure_ansatz_13_7c",
+              "c13_7c_wavevector_in_xz_plane_13_7c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2c",
+              "13.7b",
+              "13.7d",
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{g\\omega^2A}{\\rho_0N^2}=-\\frac{Pk_z}{\\rho_0}-\\frac{gA}{\\rho_0}",
+            "resultExpression": "Pk_z=-\\frac{gAk_z^2}{k_x^2+k_z^2}",
+            "operation": "Multiply by rho0, use the ky = 0 dispersion relation omega^2/N^2 = kx^2/(kx^2+kz^2), and collect terms: 1 - omega^2/N^2 = kz^2/(kx^2+kz^2).",
+            "explanation": "The pressure amplitude is proportional to the density amplitude and to kz.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7c_uniform_stratification_13_7c",
+              "c13_7c_wavevector_in_xz_plane_13_7c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2c",
+              "13.7b",
+              "13.7d",
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Pk_z=-\\frac{gAk_z^2}{k_x^2+k_z^2}",
+            "resultExpression": "p'=-\\frac{gk_z}{k_x^2+k_z^2}A\\sin(k_xx+k_zz-\\omega t)",
+            "operation": "Solve for P and restore the assumed sine phase.",
+            "explanation": "This is the pressure perturbation (13.7c); the choice of zero integration constant removes any additive mean pressure.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7c_harmonic_pressure_ansatz_13_7c",
+              "c13_7c_zero_mean_pressure_13_7c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2c",
+              "13.7b",
+              "13.7d",
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric plane-wave solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "internal_wave_pressure_13_7c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq7c\n    (pprime g kz kx A x z omega t : ℝ) : Prop :=\n  pprime = -((g * kz) / (kx ^ 2 + kz ^ 2)) * A *\n    Real.sin (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem internal_wave_pressure_13_7c\n    (pprime g kz kx A x z omega t : ℝ) :\n    gfd13_eq7c pprime g kz kx A x z omega t ↔\n      pprime = -((g * kz) / (kx ^ 2 + kz ^ 2)) * A *\n        Real.sin (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pprime",
+          "g",
+          "kz",
+          "kx",
+          "A",
+          "x",
+          "z",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "internal_wave_pressure_13_7c",
+            "description": "Internal-wave pressure perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.7c"
+    },
+    {
+      "title": "Internal-wave density perturbation",
+      "summary": "Equation (13.7d) chooses the density perturbation as a single cosine harmonic A cos(kx x + kz z - omega t). This fixes the amplitude and phase convention in terms of which the other fields are written.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.7d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_7d_monochromatic_density_ansatz_13_7d",
+          "statement": "The density perturbation is a single harmonic of the form rho' = A cos(phi) with constant amplitude A.",
+          "explanation": "This is the solution form displayed in (13.7d).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7d",
+          "equations": []
+        },
+        {
+          "key": "c13_7d_phase_definition_13_7d",
+          "statement": "The wave phase is phi = kx x + kz z - omega t, and A is a real positive amplitude.",
+          "explanation": "This is the phase shared by all four components (13.7a-d).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7d",
+          "equations": []
+        },
+        {
+          "key": "c13_7d_wavevector_in_xz_plane_13_7d",
+          "statement": "The axes are rotated so that ky = 0 and the wavevector lies in the x-z plane.",
+          "explanation": "The text states this rotation immediately before (13.7a-d).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7d",
+          "equations": []
+        },
+        {
+          "key": "c13_7d_uniform_stratification_13_7d",
+          "statement": "The stratification frequency N is uniform, so the harmonic plane-wave form applies.",
+          "explanation": "The text assumes N is uniform for the plane-wave solution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.7d",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.7d) chooses the density perturbation as a single cosine harmonic A cos(kx x + kz z - omega t). This fixes the amplitude and phase convention in terms of which the other fields are written.",
+        "steps": [
+          {
+            "previousExpression": "\\text{density perturbation in the rotated plane-wave problem}",
+            "resultExpression": "\\rho'=+A\\cos(k_xx+k_zz-\\omega t)",
+            "operation": "Introduce the density amplitude A and the cosine phase convention for the single plane wave.",
+            "explanation": "The positive sign and phase are conventions; the remaining components are subsequently expressed in terms of this amplitude A.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_7d_monochromatic_density_ansatz_13_7d",
+              "c13_7d_phase_definition_13_7d",
+              "c13_7d_wavevector_in_xz_plane_13_7d",
+              "c13_7d_uniform_stratification_13_7d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric plane-wave solution."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "internal_wave_density_13_7d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq7d\n    (rhoprime A x kx z kz omega t : ℝ) : Prop :=\n  rhoprime = A * Real.cos (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem internal_wave_density_13_7d\n    (rhoprime A x kx z kz omega t : ℝ) :\n    gfd13_eq7d rhoprime A x kx z kz omega t ↔\n      rhoprime = A * Real.cos (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprime",
+          "A",
+          "x",
+          "kx",
+          "z",
+          "kz",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "internal_wave_density_13_7d",
+            "description": "Internal-wave density perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.7d"
+    },
+    {
+      "title": "Density amplitude relation",
+      "summary": "The unnumbered commented variant is the amplitude-rescaled form of (13.7d): replacing A by rho0 A absorbs the reference density into the density amplitude and makes that amplitude dimensionless.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.7d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ceq016_amplitude_rescaled_by_rho0_eq016",
+          "statement": "The density amplitude is re-expressed as rho0 times a new amplitude A (equivalently the old amplitude is A_old = rho0 A).",
+          "explanation": "The commented variant displays the extra factor rho0 multiplying A.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.7d"
+          ]
+        },
+        {
+          "key": "ceq016_same_phase_and_wavenumbers_eq016",
+          "statement": "The phase, wavenumbers, and frequency are unchanged from (13.7d); only the amplitude normalization changes.",
+          "explanation": "The comment proposes a non-dimensional amplitude convention for the same solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.7d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The unnumbered commented variant is the amplitude-rescaled form of (13.7d): replacing A by rho0 A absorbs the reference density into the density amplitude and makes that amplitude dimensionless.",
+        "steps": [
+          {
+            "previousExpression": "\\rho'=A_{\\mathrm{old}}\\cos(k_xx+k_zz-\\omega t),\\qquad A_{\\mathrm{old}}=\\rho_0A",
+            "resultExpression": "\\rho'=+A\\rho_0\\cos(k_xx+k_zz-\\omega t)",
+            "operation": "Set the old density amplitude equal to rho0 times the new amplitude A and substitute into (13.7d).",
+            "explanation": "This is Benoit's proposed non-dimensional version of the density perturbation; no dynamics or phase are altered.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ceq016_amplitude_rescaled_by_rho0_eq016",
+              "ceq016_same_phase_and_wavenumbers_eq016"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Explicit trigonometric plane-wave solution with amplitude Aρ0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "density_amplitude_relation_016",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq016\n    (rhoprime A rho0 x kx z kz omega t : ℝ) : Prop :=\n  rhoprime = A * rho0 * Real.cos (kx * x + kz * z - omega * t)",
+        "declarationCode": "theorem density_amplitude_relation_016\n    (rhoprime A rho0 x kx z kz omega t : ℝ) :\n    gfd13_eq016 rhoprime A rho0 x kx z kz omega t ↔\n      rhoprime = A * rho0 * Real.cos (kx * x + kz * z - omega * t) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprime",
+          "A",
+          "rho0",
+          "x",
+          "kx",
+          "z",
+          "kz",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "density_amplitude_relation_016",
+            "description": "Density amplitude relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch13-eq016"
+    },
+    {
+      "title": "Horizontal phase speed",
+      "summary": "Holding the phase of (13.7d) constant and moving along the wavevector direction gives kx dx/dt + kz dz/dt = omega. With the displacement parallel to (kx,kz), the resulting translation speed is c = omega/sqrt(kx^2+kz^2).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.8",
+        "13.7d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_8_constant_phase_surface_13_8",
+          "statement": "A crest or trough is a surface of constant phase phi = kx x + kz z - omega t.",
+          "explanation": "The text follows lines of constant phase from the cosine solution.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.8",
+          "equations": [
+            "13.7d"
+          ]
+        },
+        {
+          "key": "c13_8_translation_along_wavenumber_13_8",
+          "statement": "The phase pattern translates in the direction of the two-dimensional wavenumber vector (kx,kz).",
+          "explanation": "The text states the phase translates in the direction (kx,kz) of the wavenumber.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.8",
+          "equations": [
+            "13.7d"
+          ]
+        },
+        {
+          "key": "c13_8_two_dimensional_wavenumber_magnitude_13_8",
+          "statement": "After rotation ky = 0, the in-plane wavenumber magnitude is k = sqrt(kx^2+kz^2).",
+          "explanation": "This is the length of the wavevector in the x-z plane used in (13.8).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.8",
+          "equations": [
+            "13.7d"
+          ]
+        },
+        {
+          "key": "c13_8_constant_omega_and_wavenumbers_13_8",
+          "statement": "The wavenumbers and frequency are treated as constants while following a phase surface.",
+          "explanation": "The phase function is differentiated at fixed wave parameters.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.8",
+          "equations": [
+            "13.7d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Holding the phase of (13.7d) constant and moving along the wavevector direction gives kx dx/dt + kz dz/dt = omega. With the displacement parallel to (kx,kz), the resulting translation speed is c = omega/sqrt(kx^2+kz^2).",
+        "steps": [
+          {
+            "previousExpression": "\\phi=k_xx+k_zz-\\omega t=\\mathrm{const}",
+            "resultExpression": "k_x\\frac{dx}{dt}+k_z\\frac{dz}{dt}=\\omega",
+            "operation": "Differentiate the constant-phase condition with respect to time.",
+            "explanation": "Along a crest or trough the phase does not change, so its time derivative vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_8_constant_phase_surface_13_8",
+              "c13_8_constant_omega_and_wavenumbers_13_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "k_x\\frac{dx}{dt}+k_z\\frac{dz}{dt}=\\omega,\\qquad \\left(\\frac{dx}{dt},\\frac{dz}{dt}\\right)=c\\,\\frac{(k_x,k_z)}{\\sqrt{k_x^2+k_z^2}}",
+            "resultExpression": "c=\\frac{\\omega}{\\sqrt{k_x^2+k_z^2}}",
+            "operation": "Impose that the phase point moves parallel to the wavenumber with speed c, substitute its velocity components, and solve for c.",
+            "explanation": "The result is the phase speed (13.8) along the wavenumber direction.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_8_translation_along_wavenumber_13_8",
+              "c13_8_two_dimensional_wavenumber_magnitude_13_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.7d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.sqrt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "horizontal_phase_speed_13_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq8 (c omega kx kz : ℝ) : Prop :=\n  c = omega / Real.sqrt (kx ^ 2 + kz ^ 2)",
+        "declarationCode": "theorem horizontal_phase_speed_13_8 (c omega kx kz : ℝ) :\n    gfd13_eq8 c omega kx kz ↔ c = omega / Real.sqrt (kx ^ 2 + kz ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "omega",
+          "kx",
+          "kz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "horizontal_phase_speed_13_8",
+            "description": "Horizontal phase speed"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.8"
+    },
+    {
+      "title": "Horizontal group velocity",
+      "summary": "Differentiating the ky = 0 dispersion relation omega = N kx/sqrt(kx^2+kz^2) with respect to kx yields the x-component of the group velocity, cgx = omega kz^2/[kx(kx^2+kz^2)].",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.9",
+        "13.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_9_wavevector_in_xz_plane_13_9",
+          "statement": "After the axis rotation ky = 0, so the dispersion relation used here is omega = N kx/sqrt(kx^2+kz^2).",
+          "explanation": "The text rotates the axes before deriving the group-velocity components (13.9)-(13.10).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.9",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_9_positive_frequency_branch_13_9",
+          "statement": "Choose the positive-frequency branch omega = +N kx/sqrt(kx^2+kz^2) to differentiate; the final formula also follows for the other branch with signed omega.",
+          "explanation": "The expression in (13.9) is written in terms of omega and is valid on either branch.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.9",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_9_nonzero_kx_13_9",
+          "statement": "The horizontal wavenumber kx is nonzero when writing the result in terms of omega.",
+          "explanation": "The displayed formula has kx in the denominator; kx = 0 is a limiting case.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.9",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_9_fixed_other_wavenumbers_13_9",
+          "statement": "The derivative is taken at fixed ky and kz.",
+          "explanation": "This is the definition of the partial derivative with respect to kx.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.9",
+          "equations": [
+            "13.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the ky = 0 dispersion relation omega = N kx/sqrt(kx^2+kz^2) with respect to kx yields the x-component of the group velocity, cgx = omega kz^2/[kx(kx^2+kz^2)].",
+        "steps": [
+          {
+            "previousExpression": "\\omega=\\frac{Nk_x}{\\sqrt{k_x^2+k_z^2}}",
+            "resultExpression": "\\frac{\\partial\\omega}{\\partial k_x}=N\\left[\\frac{1}{\\sqrt{k_x^2+k_z^2}}-\\frac{k_x^2}{(k_x^2+k_z^2)^{3/2}}\\right]",
+            "operation": "Differentiate the positive-frequency dispersion relation with respect to kx at fixed ky = 0 and kz.",
+            "explanation": "The product/chain rule produces the two terms shown.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_9_wavevector_in_xz_plane_13_9",
+              "c13_9_positive_frequency_branch_13_9",
+              "c13_9_fixed_other_wavenumbers_13_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\omega}{\\partial k_x}=N\\left[\\frac{1}{\\sqrt{k_x^2+k_z^2}}-\\frac{k_x^2}{(k_x^2+k_z^2)^{3/2}}\\right]",
+            "resultExpression": "\\frac{\\partial\\omega}{\\partial k_x}=\\frac{Nk_z^2}{(k_x^2+k_z^2)^{3/2}}",
+            "operation": "Combine the two terms over the common denominator (kx^2+kz^2)^(3/2).",
+            "explanation": "The numerator is (kx^2+kz^2) - kx^2 = kz^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_9_wavevector_in_xz_plane_13_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\omega}{\\partial k_x}=\\frac{Nk_z^2}{(k_x^2+k_z^2)^{3/2}},\\qquad N=\\frac{\\omega\\sqrt{k_x^2+k_z^2}}{k_x}",
+            "resultExpression": "c_{gx}=\\frac{\\omega k_z^2}{k_x(k_x^2+k_z^2)}",
+            "operation": "Eliminate N in favor of omega using the dispersion relation and collect factors.",
+            "explanation": "This is the group-velocity component (13.9); it shares the sign of omega/kx.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_9_nonzero_kx_13_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "x_group_velocity_13_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq9 (cgx omega kz kx : ℝ) : Prop :=\n  cgx = omega * kz ^ 2 / (kx * (kx ^ 2 + kz ^ 2))",
+        "declarationCode": "theorem x_group_velocity_13_9 (cgx omega kz kx : ℝ) :\n    gfd13_eq9 cgx omega kz kx ↔\n      cgx = omega * kz ^ 2 / (kx * (kx ^ 2 + kz ^ 2)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cgx",
+          "omega",
+          "kz",
+          "kx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "x_group_velocity_13_9",
+            "description": "Horizontal group velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.9"
     }
   ]
 }
