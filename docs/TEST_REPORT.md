@@ -1643,9 +1643,9 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Chapter 16: 3→27/95 verified (22 kernel_verified + 5 semantic_reviewed; 68 extracted). Global: 1169 verified (968 kernel_verified + 201 semantic_reviewed), extracted 423. Reinsert: ch16 inserted 68 / skipped 27; derivations 1237. typecheck, lake build (20789 jobs), npm test 38/38 pass.
 
 
-## 143. Chapter 16 Lean batch 2: energy identities, boundary conditions and Eady modes (35 equations)
+## 143. Chapter 16 Lean batch 2: energy identities, boundary conditions and Eady modes (34 equations)
 
-- Added 34 target fixtures for 16.17e–16.47, eq038, eq041 plus the corrected eq035; combined 1169→1203, progressive 1081→1115. Results: ch16 27→61/95 verified (56 kernel_verified + 5 semantic_reviewed); global 1203 verified (1002 kernel_verified + 201 semantic_reviewed), extracted 389.
+- Added 34 target fixtures: 16.17e–16.47, eq035, eq038 and eq041; combined 1169→1203, progressive 1081→1115. Results: ch16 27→61/95 verified (56 kernel_verified + 5 semantic_reviewed); global 1203 verified (1002 kernel_verified + 201 semantic_reviewed), extracted 389.
 - Formalization: streamfunction density 16.17e; PV diffusion 16.18; vorticity/stretching and Burger scales 16.19/16.20; deformation radius 16.21; buoyancy-frequency and radius scales 16.22/16.23; timescales 16.24/16.25; kinetic/available potential-energy identities 16.26–16.32 (triple integrals aggregated as scalar placeholders; eq038 is the kinetic-energy line); QG streamfunction tendency 16.33; Eady vertical structure 16.34, lower BC 16.35 (deriv), pressure relation 16.36 (actual interval integral), kinematic/dynamic BCs 16.37–16.40, Eady mode 16.41 (Real.cos), dispersion 16.42, tan BC 16.43, wavenumbers/frequencies 16.44–16.47 (Real.tan/sqrt/pi).
 - Fixed an eq035 naming collision: eq035 is the heat-budget scale Q/T ~ (UL/L)(Q/L), not the 16.35 boundary condition; the fixture now uses gfd16_eq035/heat_budget_scale_035 and was re-verified. Duplicate gfd16_eq35 with Eq_16_35 removed.
 - `resume --retry-failed` reports two pre-existing semantic-audit JSON failures (derivations 14-34 and ch06-eq091) and finalize blocked; these are unrelated to this batch's Lean verification and do not affect the counts above. lake build (20857 jobs), typecheck and npm test 38/38 pass.
