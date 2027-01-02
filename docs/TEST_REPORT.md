@@ -1516,3 +1516,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 10.12–10.29 (combined 841→859; progressive 753→771). All 18 kernel_verified.
 - Formalization: Rayleigh integral identity 10.12, imaginary-part condition 10.13, PV-gradient derivative identity 10.14 (Real.deriv), growth-rate identity 10.15, Fjortoft integral 10.16 and integrand 10.17, Rayleigh transformation 10.18, amplitude equation 10.19 (Real.deriv), real/imaginary integral conditions 10.20–10.22 (real interval integrals), phase-speed bounds 10.23, nonnegative integral 10.24, semicircle inequality/bound 10.25/10.26, growth-rate bound 10.27, sharper bounds 10.28/10.29. Some integral terms are aggregated scalar placeholders.
 - Chapter 10: 18→36/76 verified (32 kernel_verified + 4 semantic_reviewed; 40 extracted). Global: 859 verified (694 kernel_verified + 165 semantic_reviewed), extracted 733. Reinsert: ch10 inserted 40 / skipped 36; derivations 1237. typecheck, lake build (20169 jobs), npm test 38/38 pass.
+
+
+## 126. Chapter 10 Lean batch 3: Eady model, critical layers and numerical smoothing (18 equations)
+
+- Added fixtures for 10.30–10.42 and unnumbered eq040/eq042/eq043/eq044/eq045 (combined 859→877; progressive 771→789). Results: 15 kernel_verified + 3 semantic_reviewed (10.37, 10.40, 10.41).
+- Formalization: piecewise shear profile 10.30–10.32; Fjortoft curvature expression eq040; homogeneous Rayleigh eq 10.33; decay at ±∞ eq042 (Filter.Tendsto); critical-level continuity eq043 (∀ε>0); jump integral eq044 and jump flux eq045; unstable dispersion relation 10.34; fastest-growing wavelength 10.35, maximum growth rate 10.36; two-wave superposition 10.37 and quadratic harmonic 10.38 (ℂ, Complex.exp); aliasing wavenumbers 10.39; second-order smoothing 10.40/10.41 and fourth-order smoothing 10.42 (source's repeated i+2 read as symmetric i-2).
+- Chapter 10: 36→54/76 verified (47 kernel_verified + 7 semantic_reviewed; 22 extracted). Global: 877 verified (709 kernel_verified + 168 semantic_reviewed), extracted 715. Reinsert: ch10 inserted 22 / skipped 54; derivations 1237. typecheck, lake build (20205 jobs), npm test 38/38 pass.
