@@ -1502,3 +1502,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Duplicate-number handling: both `9.95b` equations initially generated `Eq_9_95b.lean`, clobbering one theorem and causing `unknown constant tidal_shallow_water_momentum_9_95b`; fixed `lean-codegen.ts` to fall back to the equationId-based module name whenever an equation number is shared. Re-ran: the two rows now use distinct hashed module names and both verify.
 - Chapter 9: 106→126/126 verified (116 kernel_verified + 10 semantic_reviewed; 0 extracted). Global: 823 verified (662 kernel_verified + 161 semantic_reviewed), extracted 769. Reinsert: ch9 skipped 126; derivations 1237. typecheck, lake build (20097 jobs), npm test 38/38 pass.
 - Next in the all-formula Lean sequence: chapter 10.
+
+
+## 124. Chapter 10 Lean batch 1: shear-flow instability and the Rayleigh equation (18 equations)
+
+- Added fixtures for 10.1a–10.11 (combined 823→841; progressive 735→753). Results: 14 kernel_verified + 4 semantic_reviewed (10.4b, 10.4c, 10.8, 10.11).
+- Formalization: nonlinear momentum 10.1a/b, hydrostatic balance 10.1c, incompressibility 10.1d; horizontally nondivergent 10.2; mean zonal geostrophic balance 10.3; velocity/pressure decompositions 10.4a–c (functions); linearized perturbation equations 10.5a–c; perturbation streamfunction 10.6; Rayleigh vorticity equation 10.7; complex normal-mode ansatz 10.8; Rayleigh equation 10.9; boundary conditions 10.10; complex phase-speed decomposition 10.11. Derivative terms are scalar placeholders; declarative statements.
+- Chapter 10: 0→18/76 verified (14 kernel_verified + 4 semantic_reviewed; 58 extracted). Global: 841 verified (676 kernel_verified + 165 semantic_reviewed), extracted 751. Reinsert: ch10 inserted 58 / skipped 18; derivations 1237. typecheck, lake build (20133 jobs), npm test 38/38 pass.

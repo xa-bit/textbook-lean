@@ -107884,6 +107884,2191 @@
         "fidelityGaps": []
       },
       "equationNumber": "9.96"
+    },
+    {
+      "title": "Nonlinear u-momentum equation",
+      "summary": "The target is the inviscid, homogeneous reduction of the Section 4.4 x-momentum equation, retaining the horizontal Coriolis term and dropping the exchange and vertical viscous terms.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "10.1a",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "inviscid_zero_friction_10_1a",
+          "statement": "The fluid is inviscid, so the friction terms vanish: \\mathcal{A}=0 and \\nu_E=0.",
+          "explanation": "These values remove the horizontal exchange and vertical viscous terms from the x-momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "homogeneous_reference_density_10_1a",
+          "statement": "The fluid is homogeneous, so density is represented by the constant reference value \\rho_0.",
+          "explanation": "This is consistent with the \\rho_0 factor already present in the cited Boussinesq-form x-momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1a",
+          "equations": [
+            "4.21c"
+          ]
+        },
+        {
+          "key": "coriolis_beta_plane_retained_10_1a",
+          "statement": "The Coriolis parameter is retained as f(y)=f_0+\\beta_0 y rather than replaced by a constant.",
+          "explanation": "The Coriolis contribution remains as -fv in the x-momentum balance while the beta dependence is kept in the model.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1a",
+          "equations": [
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the inviscid, homogeneous reduction of the Section 4.4 x-momentum equation, retaining the horizontal Coriolis term and dropping the exchange and vertical viscous terms.",
+        "steps": [
+          {
+            "previousExpression": "Section 4.4 x-momentum row of (4.21c)",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} + u\\frac{\\partial u}{\\partial x} + v\\frac{\\partial u}{\\partial y} + w\\frac{\\partial u}{\\partial z} - f v = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x} + \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "operation": "Select the x-momentum component of the cited governing equations and write it in expanded advective form",
+            "explanation": "The source already contains the material acceleration, -fv Coriolis term, and x pressure gradient required by the target.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x} + \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial u}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial u}{\\partial z}\\right)",
+            "resultExpression": "-\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial x}",
+            "operation": "Set the friction coefficients to zero and retain the pressure-gradient term",
+            "explanation": "Inviscidity gives \\mathcal{A}=0 and \\nu_E=0, leaving the target equation unchanged otherwise.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "inviscid_zero_friction_10_1a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "nonlinear_u_momentum_10_1a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq1a (ut u ux v uy w uz f rho0 px : ℝ) : Prop :=\n  ut + u * ux + v * uy + w * uz - f * v = -(1 / rho0) * px",
+        "declarationCode": "theorem nonlinear_u_momentum_10_1a (ut u ux v uy w uz f rho0 px : ℝ) :\n    gfd10_eq1a ut u ux v uy w uz f rho0 px ↔\n      ut + u * ux + v * uy + w * uz - f * v = -(1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "u",
+          "ux",
+          "v",
+          "uy",
+          "w",
+          "uz",
+          "f",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "nonlinear_u_momentum_10_1a",
+            "description": "Nonlinear u-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.1a"
+    },
+    {
+      "title": "Nonlinear v-momentum equation",
+      "summary": "Equation (10.1b) follows by specializing the y-momentum equation (4.7b) to an inviscid fluid, which sets the horizontal and vertical diffusion coefficients to zero while retaining all advective, Coriolis, and pressure-gradient terms.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "10.1b",
+        "4.7b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "inviscid_fluid_10_1b",
+          "statement": "The fluid is inviscid, so the horizontal and vertical diffusion coefficients satisfy \\mathcal{A} = 0 and \\nu_E = 0.",
+          "explanation": "This removes the three Reynolds-stress/diffusion terms from the y-momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1b",
+          "equations": [
+            "4.7b"
+          ]
+        },
+        {
+          "key": "homogeneous_reference_density_10_1b",
+          "statement": "The fluid is homogeneous, so the pressure-gradient acceleration is written with the constant reference density \\rho_0.",
+          "explanation": "This is consistent with the factor 1/\\rho_0 multiplying the pressure gradient in the retained momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1b",
+          "equations": [
+            "4.7b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.1b) follows by specializing the y-momentum equation (4.7b) to an inviscid fluid, which sets the horizontal and vertical diffusion coefficients to zero while retaining all advective, Coriolis, and pressure-gradient terms.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + w\\frac{\\partial v}{\\partial z} + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y} + \\frac{\\partial}{\\partial x}\\left(\\mathcal{A}\\frac{\\partial v}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\left(\\mathcal{A}\\frac{\\partial v}{\\partial y}\\right) + \\frac{\\partial}{\\partial z}\\left(\\nu_E\\frac{\\partial v}{\\partial z}\\right)",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + w\\frac{\\partial v}{\\partial z} + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "operation": "Set \\mathcal{A}=0 and \\nu_E=0, then drop the resulting zero diffusion terms.",
+            "explanation": "The inviscid assumption removes only the diffusion terms from Eq. (4.7b), leaving the target y-momentum balance unchanged in all other terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "inviscid_fluid_10_1b",
+              "homogeneous_reference_density_10_1b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.7b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "nonlinear_v_momentum_10_1b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq1b (vt u vx v vy w vz f rho0 py : ℝ) : Prop :=\n  vt + u * vx + v * vy + w * vz + f * u = -(1 / rho0) * py",
+        "declarationCode": "theorem nonlinear_v_momentum_10_1b (vt u vx v vy w vz f rho0 py : ℝ) :\n    gfd10_eq1b vt u vx v vy w vz f rho0 py ↔\n      vt + u * vx + v * vy + w * vz + f * u = -(1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "u",
+          "vx",
+          "v",
+          "vy",
+          "w",
+          "vz",
+          "f",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "nonlinear_v_momentum_10_1b",
+            "description": "Nonlinear v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.1b"
+    },
+    {
+      "title": "Hydrostatic balance",
+      "summary": "The textbook imports the Section 4.4 vertical balance (4.20), and multiplying it by the nonzero homogeneous reference density rho_0 gives 0 = -partial p/partial z in (10.1c).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "10.1c",
+        "4.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "homogeneous_fluid_10_1c",
+          "statement": "The fluid is homogeneous, so a single reference density rho_0 applies.",
+          "explanation": "This supports using the constant rho_0 already present in equation (4.20) when rewriting the vertical balance.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1c",
+          "equations": [
+            "4.20"
+          ]
+        },
+        {
+          "key": "nonzero_reference_density_10_1c",
+          "statement": "rho_0 != 0",
+          "explanation": "Multiplication by rho_0 from (4.20) to (10.1c) is meaningful and reversible only when rho_0 is nonzero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.1c",
+          "equations": [
+            "4.20"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The textbook imports the Section 4.4 vertical balance (4.20), and multiplying it by the nonzero homogeneous reference density rho_0 gives 0 = -partial p/partial z in (10.1c).",
+        "steps": [
+          {
+            "previousExpression": "0 = -(1/rho_0) partial p/partial z",
+            "resultExpression": "0 = - partial p/partial z",
+            "operation": "Multiply both sides by the nonzero constant rho_0.",
+            "explanation": "The factor rho_0 cancels from the vertical pressure-gradient term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "homogeneous_fluid_10_1c",
+              "nonzero_reference_density_10_1c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.20"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local passage cites Section 4.4 rather than restating equation (4.20); the identification of (4.20) as the operational source is reconstructed from the supplied candidate equations.",
+          "pz is a scalar placeholder for ∂p/∂z."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "hydrostatic_balance_10_1c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq1c (pz : ℝ) : Prop := 0 = -pz",
+        "declarationCode": "theorem hydrostatic_balance_10_1c (pz : ℝ) :\n    gfd10_eq1c pz ↔ 0 = -pz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "hydrostatic_balance_10_1c",
+            "description": "Hydrostatic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.1c"
+    },
+    {
+      "title": "Incompressibility condition",
+      "summary": "Equation 10.1d is the continuity relation already given earlier as equation 4.21d and cited here as part of the Section 4.4 governing equations.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "10.1d",
+        "4.21d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 10.1d is the continuity relation already given earlier as equation 4.21d and cited here as part of the Section 4.4 governing equations.",
+        "steps": [
+          {
+            "previousExpression": "\\text{continuity:} \\quad \\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0 \\qquad (4.21d)",
+            "resultExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0 \\qquad (10.1d)",
+            "operation": "Retain the earlier Section 4.4 continuity equation unchanged in the governing system for Chapter 10.",
+            "explanation": "The expressions are identical; the immediate context explicitly refers back to the governing equations of Section 4.4.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "4.21d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The immediate context points to Section 4.4 as a whole rather than naming equation 4.21d explicitly; 4.21d is identified from the candidate list as the matching earlier continuity equation.",
+          "Velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "incompressibility_10_1d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq1d (ux vy wz : ℝ) : Prop := ux + vy + wz = 0",
+        "declarationCode": "theorem incompressibility_10_1d (ux vy wz : ℝ) :\n    gfd10_eq1d ux vy wz ↔ ux + vy + wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "incompressibility_10_1d",
+            "description": "Incompressibility condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.1d"
+    },
+    {
+      "title": "Horizontally nondivergent perturbation",
+      "summary": "Equation (10.2) follows by substituting w=0, obtained from the z-independence and boundary zeros of w, into continuity equation (10.1d).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "10.2",
+        "10.1d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertically_uniform_horizontal_flow_10_2",
+          "statement": "The horizontal velocity is vertically uniform, so u and v are independent of z.",
+          "explanation": "In (10.1d), this makes the horizontal-divergence term independent of z, so the remaining derivative ∂w/∂z is also independent of z.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.2",
+          "equations": [
+            "10.1d"
+          ]
+        },
+        {
+          "key": "vertical_velocity_vanishes_at_boundaries_10_2",
+          "statement": "w equals zero at both the top and bottom boundaries.",
+          "explanation": "A function with z-independent derivative is linear in z; vanishing at two distinct boundary heights forces that linear function to be identically zero.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.2",
+          "equations": [
+            "10.1d"
+          ]
+        },
+        {
+          "key": "top_and_bottom_are_distinct_levels_10_2",
+          "statement": "The top and bottom boundary heights are distinct.",
+          "explanation": "Two distinct zeros are needed to force a linear function of z to be identically zero.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.2",
+          "equations": [
+            "10.1d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.2) follows by substituting w=0, obtained from the z-independence and boundary zeros of w, into continuity equation (10.1d).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0",
+            "resultExpression": "\\frac{\\partial w}{\\partial z} = -\\left(\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y}\\right)",
+            "operation": "Rearrange the continuity equation and use that u and v are independent of z",
+            "explanation": "The vertical derivative of w therefore depends only on x and y, not on z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertically_uniform_horizontal_flow_10_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial z} = F(x,y)",
+            "resultExpression": "w(x,y,z) = C_0(x,y) + C_1(x,y) z",
+            "operation": "Integrate a z-independent vertical derivative with respect to z",
+            "explanation": "Hence w is linear in z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertically_uniform_horizontal_flow_10_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w(z_{\\mathrm{bottom}})=0 \\quad\\mathrm{and}\\quad w(z_{\\mathrm{top}})=0",
+            "resultExpression": "C_0(x,y)=0 \\quad\\mathrm{and}\\quad C_1(x,y)=0",
+            "operation": "Apply the two boundary conditions to the linear expression for w",
+            "explanation": "A linear function of z that vanishes at two distinct levels is identically zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_vanishes_at_boundaries_10_2",
+              "top_and_bottom_are_distinct_levels_10_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "w(x,y,z)=0",
+            "resultExpression": "\\frac{\\partial w}{\\partial z}=0",
+            "operation": "Differentiate the identically zero vertical velocity",
+            "explanation": "The vertical derivative term in continuity vanishes everywhere.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_vanishes_at_boundaries_10_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0 \\quad\\mathrm{with}\\quad \\frac{\\partial w}{\\partial z}=0",
+            "resultExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 0",
+            "operation": "Substitute ∂w/∂z=0 and cancel the zero term",
+            "explanation": "This yields equation (10.2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertical_velocity_vanishes_at_boundaries_10_2"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "horizontally_nondivergent_10_2",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq2 (ux vy : ℝ) : Prop := ux + vy = 0",
+        "declarationCode": "theorem horizontally_nondivergent_10_2 (ux vy : ℝ) :\n    gfd10_eq2 ux vy ↔ ux + vy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "horizontally_nondivergent_10_2",
+            "description": "Horizontally nondivergent perturbation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.2"
+    },
+    {
+      "title": "Mean zonal geostrophic balance",
+      "summary": "The basic-state y-momentum equation gives f\\bar{u}(y)=-\\rho_0^{-1}d\\bar{p}/dy, and substituting f=f_0+\\beta_0 y yields equation (10.3).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.3",
+        "10.1b",
+        "9.19"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "basic_zonal_state_10_3",
+          "statement": "u = \\bar{u}(y) and v = 0 throughout the basic state.",
+          "explanation": "This eliminates all terms involving v and its derivatives and fixes the zonal velocity as a function of y alone.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.3",
+          "equations": [
+            "10.1b",
+            "9.19"
+          ]
+        },
+        {
+          "key": "meridional_pressure_profile_10_3",
+          "statement": "The basic-state pressure is p = \\bar{p}(y), so \\partial p/\\partial y = d\\bar{p}/dy.",
+          "explanation": "This converts the partial y derivative of pressure in the momentum equation into an ordinary derivative of the basic-state pressure.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.3",
+          "equations": [
+            "10.1b",
+            "9.19"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The basic-state y-momentum equation gives f\\bar{u}(y)=-\\rho_0^{-1}d\\bar{p}/dy, and substituting f=f_0+\\beta_0 y yields equation (10.3).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u \\frac{\\partial v}{\\partial x} + v \\frac{\\partial v}{\\partial y} + w \\frac{\\partial v}{\\partial z} + f u = - \\frac{1}{\\rho_0} \\frac{\\partial p}{\\partial y}",
+            "resultExpression": "f \\bar{u}(y) = - \\frac{1}{\\rho_0} \\frac{d \\bar{p}}{dy}",
+            "operation": "substitute v=0, u=\\bar{u}(y), and p=\\bar{p}(y)",
+            "explanation": "Every term containing v or a derivative of v vanishes, while \\partial p/\\partial y becomes d\\bar{p}/dy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_zonal_state_10_3",
+              "meridional_pressure_profile_10_3"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1b",
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f \\bar{u}(y) = - \\frac{1}{\\rho_0} \\frac{d \\bar{p}}{dy}",
+            "resultExpression": "(f_0 + \\beta_0 y)\\bar{u}(y) = - \\frac{1}{\\rho_0} \\frac{d \\bar{p}}{dy}",
+            "operation": "substitute the beta-plane Coriolis parameter f=f_0+\\beta_0 y",
+            "explanation": "This gives the Coriolis parameter appearing in the target geostrophic balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1b",
+              "9.19"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "pbary is a scalar placeholder for d p̄/dy."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "mean_geostrophic_balance_10_3",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq3 (f0 beta0 y ubar rho0 pbary : ℝ) : Prop :=\n  (f0 + beta0 * y) * ubar = -(1 / rho0) * pbary",
+        "declarationCode": "theorem mean_geostrophic_balance_10_3 (f0 beta0 y ubar rho0 pbary : ℝ) :\n    gfd10_eq3 f0 beta0 y ubar rho0 pbary ↔\n      (f0 + beta0 * y) * ubar = -(1 / rho0) * pbary :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "f0",
+          "beta0",
+          "y",
+          "ubar",
+          "rho0",
+          "pbary"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "mean_geostrophic_balance_10_3",
+            "description": "Mean zonal geostrophic balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.3"
+    },
+    {
+      "title": "Zonal velocity decomposition",
+      "summary": "Equation 10.4a is introduced directly as a basic-plus-perturbation decomposition ansatz, not derived algebraically from an earlier numbered equation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.4a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "basic_plus_perturbation_ansatz_10_4a",
+          "statement": "Represent the zonal velocity as a y-dependent basic component plus a perturbation depending on x, y, and t: u = \\bar{u}(y) + u'(x,y,t).",
+          "explanation": "The textbook introduces the decomposition directly with 'We write'; it is not stated as a consequence of an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.4a",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 10.4a is introduced directly as a basic-plus-perturbation decomposition ansatz, not derived algebraically from an earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "u",
+            "resultExpression": "\\bar{u}(y) + u'(x,y,t)",
+            "operation": "introduce the basic-plus-perturbation decomposition",
+            "explanation": "The text declares this decomposition directly with 'We write' rather than deriving it from the preceding equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_plus_perturbation_ansatz_10_4a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 10.3 characterizes a basic zonal balance involving \\bar{u}(y), but it does not algebraically produce the total-velocity decomposition in 10.4a.",
+          "The subsequent statement that the perturbations are much smaller than the basic-flow variables is used for the later linearization leading to 10.5a-b, not for introducing 10.4a.",
+          "u, ubar and uprime are functions of (x,y,t) or y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "decomposition_u_10_4a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq4a (u : ℝ → ℝ → ℝ → ℝ) (ubar : ℝ → ℝ) (uprime : ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ x y t : ℝ, u x y t = ubar y + uprime x y t",
+        "declarationCode": "theorem decomposition_u_10_4a (u : ℝ → ℝ → ℝ → ℝ) (ubar : ℝ → ℝ)\n    (uprime : ℝ → ℝ → ℝ → ℝ) :\n    gfd10_eq4a u ubar uprime ↔ ∀ x y t : ℝ, u x y t = ubar y + uprime x y t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "ubar",
+          "uprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "decomposition_u_10_4a",
+            "description": "Zonal velocity decomposition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.4a"
+    },
+    {
+      "title": "Meridional velocity decomposition",
+      "summary": "Writing total meridional velocity as basic plus perturbation and using the zonal basic-flow assumption v_bar = 0 gives v = v'(x, y, t), which is equation 10.4b.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.4b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "basic_perturbation_decomposition_10_4b",
+          "statement": "The velocity is decomposed into a basic part and a perturbation: v = v_bar + v_prime(x, y, t).",
+          "explanation": "The paragraph introduces the basic-flow/perturbation decomposition directly rather than deriving it from a preceding balance.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.4b",
+          "equations": []
+        },
+        {
+          "key": "basic_flow_purely_zonal_10_4b",
+          "statement": "The basic flow has no meridional component: v_bar = 0.",
+          "explanation": "The chosen basic state is zonal, with u_bar(y) and p_bar(y); equation 10.4b contains no basic-v term. The text does not separately state v_bar = 0 before displaying the result.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.4b",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Writing total meridional velocity as basic plus perturbation and using the zonal basic-flow assumption v_bar = 0 gives v = v'(x, y, t), which is equation 10.4b.",
+        "steps": [
+          {
+            "previousExpression": "v = v_bar + v_prime",
+            "resultExpression": "v = 0 + v_prime",
+            "operation": "Set the basic-state meridional velocity v_bar equal to zero.",
+            "explanation": "A purely zonal basic current contributes no meridional velocity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_perturbation_decomposition_10_4b",
+              "basic_flow_purely_zonal_10_4b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "v = v_prime",
+            "resultExpression": "v = v_prime(x, y, t)",
+            "operation": "Retain the stated coordinate dependence of the perturbation field.",
+            "explanation": "The perturbation is defined as a function of x, y, and t in the decomposition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_perturbation_decomposition_10_4b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No supplied numbered equation algebraically establishes v_bar = 0; the vanishing basic meridional component is implicit in the chosen zonal basic flow.",
+          "v and vprime are functions of (x,y,t)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "decomposition_v_10_4b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq4b (v vprime : ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ x y t : ℝ, v x y t = vprime x y t",
+        "declarationCode": "theorem decomposition_v_10_4b (v vprime : ℝ → ℝ → ℝ → ℝ) :\n    gfd10_eq4b v vprime ↔ ∀ x y t : ℝ, v x y t = vprime x y t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "vprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "decomposition_v_10_4b",
+            "description": "Meridional velocity decomposition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.4b"
+    },
+    {
+      "title": "Pressure decomposition",
+      "summary": "Equation (10.4c) is introduced by the textbook as a decomposition ansatz for total pressure, not derived algebraically from earlier numbered equations.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.4c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "basic_plus_perturbation_pressure_ansatz_10_4c",
+          "statement": "The total pressure is represented as a basic-pressure part depending only on y plus a perturbation-pressure part depending on x, y, and t.",
+          "explanation": "This decomposition is introduced directly by the textbook rather than obtained by manipulating an earlier numbered equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.4c",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.4c) is introduced by the textbook as a decomposition ansatz for total pressure, not derived algebraically from earlier numbered equations.",
+        "steps": [
+          {
+            "previousExpression": "p(x, y, t)",
+            "resultExpression": "p = \\bar {p} (y) + p ^ {\\prime} (x, y, t)",
+            "operation": "Introduce a basic-plus-perturbation pressure decomposition by declaration.",
+            "explanation": "The text precedes the decomposition with 'We write', marking it as an assumed representation rather than a consequence of earlier equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_plus_perturbation_pressure_ansatz_10_4c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation (10.4c) is an explicit ansatz rather than an algebraic consequence of the prior numbered equations; uniqueness of the split is not specified in the supplied context.",
+          "p, pbar and pprime are functions of (x,y,t) or y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "decomposition_p_10_4c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq4c (p : ℝ → ℝ → ℝ → ℝ) (pbar : ℝ → ℝ)\n    (pprime : ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ x y t : ℝ, p x y t = pbar y + pprime x y t",
+        "declarationCode": "theorem decomposition_p_10_4c (p : ℝ → ℝ → ℝ → ℝ) (pbar : ℝ → ℝ)\n    (pprime : ℝ → ℝ → ℝ → ℝ) :\n    gfd10_eq4c p pbar pprime ↔ ∀ x y t : ℝ, p x y t = pbar y + pprime x y t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "pbar",
+          "pprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "decomposition_p_10_4c",
+            "description": "Pressure decomposition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.4c"
+    },
+    {
+      "title": "Linearized perturbation u-momentum",
+      "summary": "Substituting 10.4a-c into the x-momentum equation 10.1a, dropping the z-derivative contribution, retaining only linear perturbation terms under the stated smallness assumption, and using the beta-plane Coriolis coefficient gives 10.5a.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.5a",
+        "10.1a",
+        "10.4a",
+        "10.4b",
+        "10.4c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_perturbation_linearization_10_5a",
+          "statement": "The perturbations satisfy |u'|, |v'| << |\\bar{u}| and |p'| << |\\bar{p}|, so products of perturbation quantities are neglected.",
+          "explanation": "This permits dropping the quadratic terms u'u'_x and v'u'_y after substitution.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5a",
+          "equations": [
+            "10.1a",
+            "10.4a",
+            "10.4b",
+            "10.4c"
+          ]
+        },
+        {
+          "key": "z_independent_horizontal_fields_10_5a",
+          "statement": "The horizontal velocity used in the x-momentum balance is independent of z, hence \\partial u/\\partial z = 0 and the term w \\partial u/\\partial z in 10.1a vanishes.",
+          "explanation": "Equation 10.1a contains w \\partial u/\\partial z while the target is the horizontal two-dimensional perturbation equation; consistent with the x,y,t and y dependences in 10.4a-c.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5a",
+          "equations": [
+            "10.1a",
+            "10.4a",
+            "10.4b",
+            "10.4c"
+          ]
+        },
+        {
+          "key": "beta_plane_coriolis_10_5a",
+          "statement": "The Coriolis coefficient in this perturbation balance is f(y) = f_0 + \\beta_0 y.",
+          "explanation": "Needed to replace the generic f in 10.1a by the beta-plane coefficient appearing in the target equation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5a",
+          "equations": [
+            "10.1a",
+            "10.4a",
+            "10.4b",
+            "10.4c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting 10.4a-c into the x-momentum equation 10.1a, dropping the z-derivative contribution, retaining only linear perturbation terms under the stated smallness assumption, and using the beta-plane Coriolis coefficient gives 10.5a.",
+        "steps": [
+          {
+            "previousExpression": "\\partial_t u + u\\partial_x u + v\\partial_y u + w\\partial_z u - f v = -\\frac{1}{\\rho_0}\\partial_x p",
+            "resultExpression": "u'_t + (\\bar{u}+u')u'_x + v'(d\\bar{u}/dy + u'_y) - f v' = -\\frac{1}{\\rho_0}p'_x",
+            "operation": "substitute u=\\bar{u}(y)+u'(x,y,t), v=v', p=\\bar{p}(y)+p', and use \\partial u/\\partial z=0",
+            "explanation": "Basic-flow derivatives with respect to t and x vanish, the basic meridional velocity is zero, and the vertical-shear advection term vanishes.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "z_independent_horizontal_fields_10_5a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1a",
+              "10.4a",
+              "10.4b",
+              "10.4c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u'_t + (\\bar{u}+u')u'_x + v'(d\\bar{u}/dy + u'_y) - f v' = -\\frac{1}{\\rho_0}p'_x",
+            "resultExpression": "u'_t + \\bar{u}u'_x + v'\\,d\\bar{u}/dy - f v' = -\\frac{1}{\\rho_0}p'_x",
+            "operation": "expand and drop perturbation products u'u'_x and v'u'_y",
+            "explanation": "Linearization retains the first-order perturbation terms and removes quadratic perturbation terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_perturbation_linearization_10_5a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1a",
+              "10.4a",
+              "10.4b",
+              "10.4c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "u'_t + \\bar{u}u'_x + v'\\,d\\bar{u}/dy - f v' = -\\frac{1}{\\rho_0}p'_x",
+            "resultExpression": "\\frac{\\partial u'}{\\partial t} + \\bar{u}\\frac{\\partial u'}{\\partial x} + v'\\frac{d\\bar{u}}{dy} - (f_0+\\beta_0 y)v' = -\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "operation": "replace f by f_0+\\beta_0 y",
+            "explanation": "This yields the beta-plane Coriolis coefficient shown in the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "beta_plane_coriolis_10_5a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1a",
+              "10.4a",
+              "10.4b",
+              "10.4c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The local surrounding prose explicitly states substitution and linearization, but it does not spell out z-independence or the beta-plane identification of f; these are recorded as assumptions, with z-independence consistent with the supplied forms of 10.4a-c.",
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "linear_perturbation_u_10_5a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq5a (ut ubar ux vp dubardy f0 beta0 y rho0 pxp : ℝ) : Prop :=\n  ut + ubar * ux + vp * dubardy - (f0 + beta0 * y) * vp = -(1 / rho0) * pxp",
+        "declarationCode": "theorem linear_perturbation_u_10_5a (ut ubar ux vp dubardy f0 beta0 y rho0 pxp : ℝ) :\n    gfd10_eq5a ut ubar ux vp dubardy f0 beta0 y rho0 pxp ↔\n      ut + ubar * ux + vp * dubardy - (f0 + beta0 * y) * vp = -(1 / rho0) * pxp :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "ubar",
+          "ux",
+          "vp",
+          "dubardy",
+          "f0",
+          "beta0",
+          "y",
+          "rho0",
+          "pxp"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_perturbation_u_10_5a",
+            "description": "Linearized perturbation u-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.5a"
+    },
+    {
+      "title": "Linearized perturbation v-momentum",
+      "summary": "Substituting the basic-plus-perturbation decompositions into Equation (10.1b), discarding quadratic perturbation terms, and cancelling the basic-state y-momentum balance from Equation (10.3) yields Equation (10.5b).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.5b",
+        "10.1b",
+        "10.3",
+        "10.4a",
+        "10.4b",
+        "10.4c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_perturbation_linearization_10_5b",
+          "statement": "Terms quadratic in the perturbation quantities, such as u' ∂v'/∂x and v' ∂v'/∂y, are discarded under linearization.",
+          "explanation": "The target equation is linear in the perturbations and therefore omits products of perturbation components.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5b",
+          "equations": [
+            "10.1b",
+            "10.3",
+            "10.4a",
+            "10.4b",
+            "10.4c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the basic-plus-perturbation decompositions into Equation (10.1b), discarding quadratic perturbation terms, and cancelling the basic-state y-momentum balance from Equation (10.3) yields Equation (10.5b).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} + u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} + w\\frac{\\partial v}{\\partial z} + f u = -\\frac{1}{\\rho_0}\\frac{\\partial p}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v'}{\\partial t} + (\\bar{u}(y)+u')\\frac{\\partial v'}{\\partial x} + v'\\frac{\\partial v'}{\\partial y} + (f_0+\\beta_0 y)(\\bar{u}(y)+u') = -\\frac{1}{\\rho_0}\\left(\\frac{d\\bar{p}}{dy}+\\frac{\\partial p'}{\\partial y}\\right)",
+            "operation": "Substitute Equations (10.4a)--(10.4c) and f = f0 + beta0 y; use that v' is independent of z so the w ∂v/∂z term vanishes.",
+            "explanation": "This expands Equation (10.1b) in basic-state and perturbation variables before applying linearization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1b",
+              "10.3",
+              "10.4a",
+              "10.4b",
+              "10.4c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v'}{\\partial t} + (\\bar{u}(y)+u')\\frac{\\partial v'}{\\partial x} + v'\\frac{\\partial v'}{\\partial y} + (f_0+\\beta_0 y)(\\bar{u}(y)+u') = -\\frac{1}{\\rho_0}\\left(\\frac{d\\bar{p}}{dy}+\\frac{\\partial p'}{\\partial y}\\right)",
+            "resultExpression": "\\frac{\\partial v'}{\\partial t} + \\bar{u}\\frac{\\partial v'}{\\partial x} + (f_0+\\beta_0 y)\\bar{u} + (f_0+\\beta_0 y)u' = -\\frac{1}{\\rho_0}\\frac{d\\bar{p}}{dy} - \\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y}",
+            "operation": "Discard the second-order terms u' ∂v'/∂x and v' ∂v'/∂y.",
+            "explanation": "Linearization retains only terms of first order in the perturbation quantities.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_perturbation_linearization_10_5b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1b",
+              "10.3",
+              "10.4a",
+              "10.4b",
+              "10.4c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial v'}{\\partial t} + \\bar{u}\\frac{\\partial v'}{\\partial x} + (f_0+\\beta_0 y)\\bar{u} + (f_0+\\beta_0 y)u' = -\\frac{1}{\\rho_0}\\frac{d\\bar{p}}{dy} - \\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y}",
+            "resultExpression": "\\frac{\\partial v'}{\\partial t} + \\bar{u}\\frac{\\partial v'}{\\partial x} + (f_0+\\beta_0 y)u' = -\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y}",
+            "operation": "Use the basic-state y-momentum balance (f0 + beta0 y) u_bar(y) = -(1/rho0) d p_bar/dy from Equation (10.3) to cancel the two mean terms.",
+            "explanation": "The remaining expression is exactly Equation (10.5b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.1b",
+              "10.3",
+              "10.4a",
+              "10.4b",
+              "10.4c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "linear_perturbation_v_10_5b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq5b (vt ubar vx up f0 beta0 y rho0 pyp : ℝ) : Prop :=\n  vt + ubar * vx + (f0 + beta0 * y) * up = -(1 / rho0) * pyp",
+        "declarationCode": "theorem linear_perturbation_v_10_5b (vt ubar vx up f0 beta0 y rho0 pyp : ℝ) :\n    gfd10_eq5b vt ubar vx up f0 beta0 y rho0 pyp ↔\n      vt + ubar * vx + (f0 + beta0 * y) * up = -(1 / rho0) * pyp :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "ubar",
+          "vx",
+          "up",
+          "f0",
+          "beta0",
+          "y",
+          "rho0",
+          "pyp"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "linear_perturbation_v_10_5b",
+            "description": "Linearized perturbation v-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.5b"
+    },
+    {
+      "title": "Perturbation continuity",
+      "summary": "Substituting u = \\bar{u}(y)+u' and v = v' into horizontal nondivergence (10.2), and using \\partial\\bar{u}/\\partial x = 0, gives \\partial u'/\\partial x + \\partial v'/\\partial y = 0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.5c",
+        "10.2"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "basic_u_depends_only_on_y_10_5c",
+          "statement": "u = \\bar{u}(y) + u'(x,y,t), so \\partial\\bar{u}/\\partial x = 0.",
+          "explanation": "The basic zonal flow is independent of x, so its contribution to the x derivative of the total zonal velocity vanishes.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5c",
+          "equations": [
+            "10.2"
+          ]
+        },
+        {
+          "key": "zero_basic_meridional_flow_10_5c",
+          "statement": "v = v'(x,y,t).",
+          "explanation": "The basic meridional velocity is zero, so the total meridional velocity appearing in equation (10.2) is the perturbation v'.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5c",
+          "equations": [
+            "10.2"
+          ]
+        },
+        {
+          "key": "horizontal_fields_differentiable_10_5c",
+          "statement": "u' and v' are sufficiently differentiable for their first partial derivatives in x and y to exist.",
+          "explanation": "The continuity equation uses the first partial derivatives of the horizontal velocity components.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.5c",
+          "equations": [
+            "10.2"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting u = \\bar{u}(y)+u' and v = v' into horizontal nondivergence (10.2), and using \\partial\\bar{u}/\\partial x = 0, gives \\partial u'/\\partial x + \\partial v'/\\partial y = 0.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 0",
+            "resultExpression": "\\frac{\\partial}{\\partial x}\\left(\\bar{u}(y) + u'\\right) + \\frac{\\partial}{\\partial y}\\left(v'\\right) = 0",
+            "operation": "substitute the basic-plus-perturbation velocity decompositions into equation (10.2)",
+            "explanation": "Equation (10.2) is written in total velocity components, while equation (10.5c) is expressed in perturbation components.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_u_depends_only_on_y_10_5c",
+              "zero_basic_meridional_flow_10_5c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial}{\\partial x}\\left(\\bar{u}(y) + u'\\right) + \\frac{\\partial}{\\partial y}\\left(v'\\right) = 0",
+            "resultExpression": "\\frac{\\partial u'}{\\partial x} + \\frac{\\partial v'}{\\partial y} = 0",
+            "operation": "use \\partial\\bar{u}(y)/\\partial x = 0 and distribute the derivatives",
+            "explanation": "The basic flow depends only on y, so its x derivative is zero; differentiating the perturbed components yields the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_u_depends_only_on_y_10_5c",
+              "horizontal_fields_differentiable_10_5c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.2"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Velocity derivatives are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "perturbation_continuity_10_5c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq5c (upx vpy : ℝ) : Prop := upx + vpy = 0",
+        "declarationCode": "theorem perturbation_continuity_10_5c (upx vpy : ℝ) :\n    gfd10_eq5c upx vpy ↔ upx + vpy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "upx",
+          "vpy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "perturbation_continuity_10_5c",
+            "description": "Perturbation continuity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.5c"
+    },
+    {
+      "title": "Perturbation streamfunction",
+      "summary": "From the divergence-free perturbation continuity equation 10.5c, integrability supplies a scalar streamfunction whose derivatives give u' and v', with the signs fixed by the stated streamline convention.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.6",
+        "10.5c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "smoothness_and_simply_connected_horizontal_domain_10_6",
+          "statement": "The perturbation velocity components u' and v' are sufficiently smooth, and the horizontal region is simply connected (or one works locally), so the mixed partial derivatives commute and a scalar streamfunction exists.",
+          "explanation": "Streamfunction existence from a divergence-free field uses equality of mixed partial derivatives and local exactness; the source states existence but does not spell out these regularity and topology conditions.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.6",
+          "equations": [
+            "10.5c"
+          ]
+        },
+        {
+          "key": "streamfunction_sign_convention_10_6",
+          "statement": "Choose the streamfunction convention u' = -∂ψ/∂y and v' = +∂ψ/∂x.",
+          "explanation": "The sign convention fixes the additive orientation of ψ and matches the target equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.6",
+          "equations": [
+            "10.5c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "From the divergence-free perturbation continuity equation 10.5c, integrability supplies a scalar streamfunction whose derivatives give u' and v', with the signs fixed by the stated streamline convention.",
+        "steps": [
+          {
+            "previousExpression": "∂u'/∂x + ∂v'/∂y = 0 (10.5c)",
+            "resultExpression": "There exists ψ(x,y,t), up to an additive function of time, with ψ_x = v' and ψ_y = -u'.",
+            "operation": "Apply the two-dimensional streamfunction construction to the zero-divergence field (u', v').",
+            "explanation": "The condition ∂v'/∂y = -∂u'/∂x is the integrability condition for the differential form dψ = v' dx - u' dy.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smoothness_and_simply_connected_horizontal_domain_10_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.5c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ψ_x = v', ψ_y = -u'",
+            "resultExpression": "u' = -∂ψ/∂y, v' = +∂ψ/∂x",
+            "operation": "Rearrange the two derivative relations and apply the stated sign convention.",
+            "explanation": "This is exactly equation 10.6; changing signs merely reverses the chosen streamfunction orientation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "streamfunction_sign_convention_10_6"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.5c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "psiy,psix are scalar placeholders for ∂ψ/∂y,∂ψ/∂x."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "streamfunction_perturbation_10_6",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq6 (up vp psiy psix : ℝ) : Prop :=\n  up = -psiy ∧ vp = psix",
+        "declarationCode": "theorem streamfunction_perturbation_10_6 (up vp psiy psix : ℝ) :\n    gfd10_eq6 up vp psiy psix ↔ up = -psiy ∧ vp = psix :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "up",
+          "vp",
+          "psiy",
+          "psix"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "streamfunction_perturbation_10_6",
+            "description": "Perturbation streamfunction"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.6"
+    },
+    {
+      "title": "Rayleigh vorticity equation",
+      "summary": "Cross-differentiating (10.5a) with respect to y and subtracting the x-derivative of (10.5b), then substituting the streamfunction relations (10.6), eliminates pressure and velocity and yields (10.7).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.7",
+        "10.5a",
+        "10.5b",
+        "10.6"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "mixed_partials_commute_10_7",
+          "statement": "u', v', ψ, and p' are sufficiently smooth that their mixed partial derivatives commute.",
+          "explanation": "Needed to combine cross-derivatives into derivatives of vorticity and to cancel the pressure terms.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.7",
+          "equations": [
+            "10.5a",
+            "10.5b",
+            "10.6"
+          ]
+        },
+        {
+          "key": "reference_density_nonzero_constant_10_7",
+          "statement": "ρ0 is a nonzero constant.",
+          "explanation": "The pressure-gradient terms have the common factor 1/ρ0 and cancel after cross-differentiation.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.7",
+          "equations": [
+            "10.5a",
+            "10.5b",
+            "10.6"
+          ]
+        },
+        {
+          "key": "basic_flow_depends_on_y_only_10_7",
+          "statement": "ū = ū(y), so ∂ū/∂x = 0 and derivatives of ū are ordinary y-derivatives.",
+          "explanation": "Allows ∂y(ū ∂x u') and ∂x(ū ∂x v') to be combined into a zonal derivative of vorticity.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.7",
+          "equations": [
+            "10.5a",
+            "10.5b",
+            "10.6"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Cross-differentiating (10.5a) with respect to y and subtracting the x-derivative of (10.5b), then substituting the streamfunction relations (10.6), eliminates pressure and velocity and yields (10.7).",
+        "steps": [
+          {
+            "previousExpression": "10.5a and 10.5b, with f = f0 + β0 y",
+            "resultExpression": "∂y∂t u' - ∂x∂t v' + ∂y(ū ∂x u') - ∂x(ū ∂x v') + ∂y(v' dū/dy) - ∂y(f v') - ∂x(f u') = 0, with pressure-gradient terms canceled",
+            "operation": "Take ∂/∂y of (10.5a) and subtract ∂/∂x of (10.5b).",
+            "explanation": "The pressure terms become mixed derivatives of p' and cancel because they enter both momentum equations with the same factor 1/ρ0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "mixed_partials_commute_10_7",
+              "reference_density_nonzero_constant_10_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.5a",
+              "10.5b",
+              "10.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂y∂t u' - ∂x∂t v' + ∂y(ū ∂x u') - ∂x(ū ∂x v') + ∂y(v' dū/dy) - ∂y(f v') - ∂x(f u') = 0",
+            "resultExpression": "∂t(∂y u' - ∂x v') + ū ∂x(∂y u' - ∂x v') + (dū/dy - f)(∂x u' + ∂y v') + (d²ū/dy² - β0)v' = 0",
+            "operation": "Expand derivatives, use ū = ū(y), f = f0 + β0 y, and group terms by perturbation divergence and vorticity.",
+            "explanation": "Since ∂f/∂y = β0 and f is independent of x, the divergent terms share the coefficient dū/dy - f, while the remaining velocity term has coefficient d²ū/dy² - β0.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "basic_flow_depends_on_y_only_10_7",
+              "mixed_partials_commute_10_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.5a",
+              "10.5b",
+              "10.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂t(∂y u' - ∂x v') + ū ∂x(∂y u' - ∂x v') + (dū/dy - f)(∂x u' + ∂y v') + (d²ū/dy² - β0)v' = 0",
+            "resultExpression": "-∂t(∇²ψ) - ū ∂x(∇²ψ) + (d²ū/dy² - β0) ∂ψ/∂x = 0",
+            "operation": "Substitute u' = -∂ψ/∂y and v' = ∂ψ/∂x from (10.6).",
+            "explanation": "Then ∂x v' - ∂y u' = ∂x²ψ + ∂y²ψ = ∇²ψ, ∂x u' + ∂y v' = 0 identically, and v' = ∂ψ/∂x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "mixed_partials_commute_10_7"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.5a",
+              "10.5b",
+              "10.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-∂t(∇²ψ) - ū ∂x(∇²ψ) + (d²ū/dy² - β0) ∂ψ/∂x = 0",
+            "resultExpression": "(∂/∂t + ū ∂/∂x)∇²ψ + (β0 - d²ū/dy²) ∂ψ/∂x = 0",
+            "operation": "Multiply by -1 and collect the time and zonal-advection terms.",
+            "explanation": "This is equation (10.7), with the ordinary derivative d²ū/dy² because ū depends only on y.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.5a",
+              "10.5b",
+              "10.6"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "t_lap is ∂t∇²ψ, lap_x=∂x∇²ψ, d2ubar=d²ū/dy² (scalar placeholders)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rayleigh_vorticity_equation_10_7",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq7 (t_lap ubar lap_x beta0 d2ubar psix : ℝ) : Prop :=\n  t_lap + ubar * lap_x + (beta0 - d2ubar) * psix = 0",
+        "declarationCode": "theorem rayleigh_vorticity_equation_10_7 (t_lap ubar lap_x beta0 d2ubar psix : ℝ) :\n    gfd10_eq7 t_lap ubar lap_x beta0 d2ubar psix ↔\n      t_lap + ubar * lap_x + (beta0 - d2ubar) * psix = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "t_lap",
+          "ubar",
+          "lap_x",
+          "beta0",
+          "d2ubar",
+          "psix"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rayleigh_vorticity_equation_10_7",
+            "description": "Rayleigh vorticity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.7"
+    },
+    {
+      "title": "Normal-mode ansatz",
+      "summary": "Because equation 10.7 has coefficients depending only on y, the textbook applies a zonal sinusoidal normal-mode separation with a y-dependent amplitude, giving equation 10.8.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.8",
+        "10.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "zonal_harmonic_normal_mode_10_8",
+          "statement": "The wave has a sinusoidal normal-mode dependence on x and t, represented by exp[i(k x - omega t)] with constant zonal wavenumber k and frequency omega.",
+          "explanation": "The target form specifies harmonic propagation in the zonal direction; this is a normal-mode ansatz rather than an algebraic consequence uniquely forced by equation 10.7.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.8",
+          "equations": [
+            "10.7"
+          ]
+        },
+        {
+          "key": "meridional_amplitude_only_10_8",
+          "statement": "The remaining wave amplitude is a function only of y, phi = phi(y).",
+          "explanation": "After accounting for the zonal-t temporal factor, the remaining separated amplitude depends only on the meridional coordinate.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.8",
+          "equations": [
+            "10.7"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Because equation 10.7 has coefficients depending only on y, the textbook applies a zonal sinusoidal normal-mode separation with a y-dependent amplitude, giving equation 10.8.",
+        "steps": [
+          {
+            "previousExpression": "\\left(\\frac{\\partial}{\\partial t}+\\bar{u}\\frac{\\partial}{\\partial x}\\right)\\bigtriangledown^{2}\\psi+\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\frac{\\partial\\psi}{\\partial x}=0",
+            "resultExpression": "\\psi(x,y,t)=\\phi(y)\\exp[\\mathrm{i}(kx-\\omega t)]",
+            "operation": "separate a zonal sinusoidal factor from the y-dependent amplitude",
+            "explanation": "Equation 10.7 and its coefficients are independent of x and t, while the text seeks a zonal sinusoidal wave; therefore the x,t dependence is represented by exp[i(k x - omega t)] and all remaining amplitude dependence is assigned to phi(y).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "zonal_harmonic_normal_mode_10_8",
+              "meridional_amplitude_only_10_8"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Equation 10.8 specifies the admissible separated wave ansatz; equation 10.7 does not by itself select a single Fourier component. The amplitude phi(y) must still satisfy the resulting equation 10.9 and the later boundary conditions.",
+          "Complex-valued streamfunction and amplitude; uses Complex.exp and Complex.I."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "normal_mode_ansatz_10_8",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq8 (psi : ℝ → ℝ → ℝ → ℂ) (phi : ℝ → ℂ) (k ω : ℝ) : Prop :=\n  ∀ x y t : ℝ, psi x y t = phi y * Complex.exp (Complex.I * ((k : ℂ) * x - (ω : ℂ) * t))",
+        "declarationCode": "theorem normal_mode_ansatz_10_8 (psi : ℝ → ℝ → ℝ → ℂ) (phi : ℝ → ℂ) (k ω : ℝ) :\n    gfd10_eq8 psi phi k ω ↔\n      ∀ x y t : ℝ, psi x y t = phi y * Complex.exp (Complex.I * ((k : ℂ) * x - (ω : ℂ) * t)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "psi",
+          "phi",
+          "k",
+          "ω"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "normal_mode_ansatz_10_8",
+            "description": "Normal-mode ansatz"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.8"
+    },
+    {
+      "title": "Rayleigh equation",
+      "summary": "Substituting the normal-mode form (10.8) into (10.7), using c=\\omega/k, cancelling the common wave factor, and dividing by \\bar{u}-c away from critical levels yields (10.9).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "10.9",
+        "10.7",
+        "10.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "phase_speed_definition_10_9",
+          "statement": "c = \\omega / k",
+          "explanation": "Needed to replace \\omega/k by c in the coefficient of the normal-mode equation.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.9",
+          "equations": [
+            "10.7",
+            "10.8"
+          ]
+        },
+        {
+          "key": "nonzero_zonal_wavenumber_10_9",
+          "statement": "k \\neq 0",
+          "explanation": "Needed so that c=\\omega/k is defined and the common factor \\mathrm{i}k\\exp^{\\mathrm{i}(kx-\\omega t)} may be cancelled.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.9",
+          "equations": [
+            "10.7",
+            "10.8"
+          ]
+        },
+        {
+          "key": "sufficient_y_regularity_10_9",
+          "statement": "\\bar{u}(y) and \\phi(y) are twice differentiable in y",
+          "explanation": "Needed to evaluate d^{2}\\bar{u}/dy^{2} and d^{2}\\phi/dy^{2} arising from the substitution.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.9",
+          "equations": [
+            "10.7",
+            "10.8"
+          ]
+        },
+        {
+          "key": "away_from_critical_level_10_9",
+          "statement": "Division by \\bar{u}(y)-c is performed where \\bar{u}(y)\\neq c; zeros of \\bar{u}-c are singular points.",
+          "explanation": "Needed to write the third term as a quotient; the source explicitly recognizes the possible zero denominator and singularity.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.9",
+          "equations": [
+            "10.7",
+            "10.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the normal-mode form (10.8) into (10.7), using c=\\omega/k, cancelling the common wave factor, and dividing by \\bar{u}-c away from critical levels yields (10.9).",
+        "steps": [
+          {
+            "previousExpression": "\\psi(x,y,t)=\\phi(y)\\exp^{\\mathrm{i}(kx-\\omega t)}",
+            "resultExpression": "\\frac{\\partial\\psi}{\\partial x}=\\mathrm{i}k\\psi,\\quad \\frac{\\partial\\psi}{\\partial t}=-\\mathrm{i}\\omega\\psi,\\quad \\nabla^{2}\\psi=\\left(\\frac{d^{2}\\phi}{dy^{2}}-k^{2}\\phi\\right)\\exp^{\\mathrm{i}(kx-\\omega t)}",
+            "operation": "differentiate the normal-mode ansatz",
+            "explanation": "The x and t dependence contributes factors \\mathrm{i}k and -\\mathrm{i}\\omega, while the y dependence acts only on \\phi(y).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_y_regularity_10_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.7",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\frac{\\partial}{\\partial t}+\\bar{u}\\frac{\\partial}{\\partial x}\\right)\\nabla^{2}\\psi+\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\frac{\\partial\\psi}{\\partial x}=0",
+            "resultExpression": "\\mathrm{i}(k\\bar{u}-\\omega)\\left(\\frac{d^{2}\\phi}{dy^{2}}-k^{2}\\phi\\right)+\\mathrm{i}k\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\phi=0",
+            "operation": "substitute the differentiated ansatz into (10.7) and factor out the exponential",
+            "explanation": "The operator produces \\mathrm{i}(k\\bar{u}-\\omega) on \\nabla^{2}\\psi, and \\partial\\psi/\\partial x produces \\mathrm{i}k\\phi.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "sufficient_y_regularity_10_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.7",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathrm{i}(k\\bar{u}-\\omega)\\left(\\frac{d^{2}\\phi}{dy^{2}}-k^{2}\\phi\\right)+\\mathrm{i}k\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\phi=0",
+            "resultExpression": "(\\bar{u}-c)\\left(\\frac{d^{2}\\phi}{dy^{2}}-k^{2}\\phi\\right)+\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\phi=0",
+            "operation": "use c=\\omega/k and cancel the common nonzero factor \\mathrm{i}k\\exp^{\\mathrm{i}(kx-\\omega t)}",
+            "explanation": "This converts the differential expression into an algebraic coefficient equation for \\phi.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "phase_speed_definition_10_9",
+              "nonzero_zonal_wavenumber_10_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.7",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "(\\bar{u}-c)\\left(\\frac{d^{2}\\phi}{dy^{2}}-k^{2}\\phi\\right)+\\left(\\beta_{0}-\\frac{d^{2}\\bar{u}}{dy^{2}}\\right)\\phi=0",
+            "resultExpression": "\\frac{d^{2}\\phi}{dy^{2}}-k^{2}\\phi+\\frac{\\beta_{0}-d^{2}\\bar{u}/dy^{2}}{\\bar{u}(y)-c}\\phi=0",
+            "operation": "divide by \\bar{u}-c away from its zeros",
+            "explanation": "This gives the Rayleigh equation (10.9); points where \\bar{u}=c remain singular.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "away_from_critical_level_10_9"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.7",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "phiYY is a scalar placeholder for d²φ/dy²; c is a scalar placeholder for the complex phase speed."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rayleigh_equation_10_9",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq9 (phiYY k phi beta0 d2ubar ubar c : ℝ) : Prop :=\n  phiYY - k ^ 2 * phi + (beta0 - d2ubar) / (ubar - c) * phi = 0",
+        "declarationCode": "theorem rayleigh_equation_10_9 (phiYY k phi beta0 d2ubar ubar c : ℝ) :\n    gfd10_eq9 phiYY k phi beta0 d2ubar ubar c ↔\n      phiYY - k ^ 2 * phi + (beta0 - d2ubar) / (ubar - c) * phi = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "phiYY",
+          "k",
+          "phi",
+          "beta0",
+          "d2ubar",
+          "ubar",
+          "c"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rayleigh_equation_10_9",
+            "description": "Rayleigh equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.9"
+    },
+    {
+      "title": "Boundary conditions for phi",
+      "summary": "Impermeability gives v' = ∂ψ/∂x = 0 at y = 0 and y = L; substituting the wave form ψ = φ(y) exp(i(kx - ωt)) and using k != 0 forces φ(0) = φ(L) = 0.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "10.10",
+        "10.6",
+        "10.8"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "impermeable_channel_walls_10_10",
+          "statement": "The boundaries at y = 0 and y = L prevent fluid from entering or leaving, so v' = 0 there.",
+          "explanation": "This supplies the boundary condition used with equation 10.6.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.10",
+          "equations": [
+            "10.6",
+            "10.8"
+          ]
+        },
+        {
+          "key": "nonzero_x_wavenumber_10_10",
+          "statement": "The wave mode has k != 0, so exp(i(kx - ωt)) is nonconstant in x along a wall.",
+          "explanation": "A nonzero x-dependent factor is needed to infer φ(0) = φ(L) = 0 rather than allowing an arbitrary spatially uniform wall value.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.10",
+          "equations": [
+            "10.6",
+            "10.8"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Impermeability gives v' = ∂ψ/∂x = 0 at y = 0 and y = L; substituting the wave form ψ = φ(y) exp(i(kx - ωt)) and using k != 0 forces φ(0) = φ(L) = 0.",
+        "steps": [
+          {
+            "previousExpression": "v' = ∂ψ/∂x and v'|_{y=0} = v'|_{y=L} = 0",
+            "resultExpression": "∂ψ/∂x|_{y=0} = ∂ψ/∂x|_{y=L} = 0",
+            "operation": "Substitute the impermeable-wall condition into equation 10.6.",
+            "explanation": "No normal flow through either wall makes the x derivative of the perturbation streamfunction vanish there.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "impermeable_channel_walls_10_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.6",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "ψ(x,y,t) = φ(y) exp(i(kx - ωt))",
+            "resultExpression": "∂ψ/∂x = i k φ(y) exp(i(kx - ωt))",
+            "operation": "Differentiate the wave form with respect to x.",
+            "explanation": "This evaluates the wall condition in terms of the wave amplitude φ.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.6",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "i k φ(0) exp(i(kx - ωt)) = 0 and i k φ(L) exp(i(kx - ωt)) = 0 for all x and t",
+            "resultExpression": "φ(0) = φ(L) = 0",
+            "operation": "Use k != 0 and the nonvanishing exponential factor, then cancel the common factor at each wall.",
+            "explanation": "This gives exactly equation 10.10.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_x_wavenumber_10_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "10.6",
+              "10.8"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "phi is a function of y."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "boundary_conditions_10_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq10 (phi : ℝ → ℝ) (L : ℝ) : Prop :=\n  phi 0 = 0 ∧ phi L = 0",
+        "declarationCode": "theorem boundary_conditions_10_10 (phi : ℝ → ℝ) (L : ℝ) :\n    gfd10_eq10 phi L ↔ phi 0 = 0 ∧ phi L = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "phi",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "boundary_conditions_10_10",
+            "description": "Boundary conditions for phi"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.10"
+    },
+    {
+      "title": "Complex phase speed decomposition",
+      "summary": "Equation (10.11) is the Cartesian complex decomposition of the eigenvalue/phase speed c into its real part c_r and imaginary part c_i.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "10.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c_is_complex_eigenvalue_10_11",
+          "statement": "The scalar c is an eigenvalue, equivalently the phase speed, and is allowed to be complex-valued.",
+          "explanation": "A real-and-imaginary decomposition requires c to be treated as a complex scalar.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.11",
+          "equations": []
+        },
+        {
+          "key": "real_imaginary_parts_defined_10_11",
+          "statement": "c_r = Re(c) and c_i = Im(c), with c_r and c_i real.",
+          "explanation": "These are the real and imaginary components into which the eigenvalue is being decomposed.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "10.11",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (10.11) is the Cartesian complex decomposition of the eigenvalue/phase speed c into its real part c_r and imaginary part c_i.",
+        "steps": [
+          {
+            "previousExpression": "Complex scalar c with c_r = Re(c) and c_i = Im(c)",
+            "resultExpression": "c = c_r + i c_i",
+            "operation": "Write c in standard Cartesian complex form as its real part plus i times its imaginary part.",
+            "explanation": "This is the definitional decomposition indicated by the source text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c_is_complex_eigenvalue_10_11",
+              "real_imaginary_parts_defined_10_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "No earlier numbered equation is needed for this definitional decomposition; the supplied surrounding text does not by itself show where c was first identified with the eigenvalue.",
+          "c is complex; cr,ci are its real and imaginary parts."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "complex_phase_speed_10_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd10_eq11 (c : ℂ) (cr ci : ℝ) : Prop :=\n  c = (cr : ℂ) + Complex.I * (ci : ℂ)",
+        "declarationCode": "theorem complex_phase_speed_10_11 (c : ℂ) (cr ci : ℝ) :\n    gfd10_eq11 c cr ci ↔ c = (cr : ℂ) + Complex.I * (ci : ℂ) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "c",
+          "cr",
+          "ci"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "complex_phase_speed_10_11",
+            "description": "Complex phase speed decomposition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "10.11"
     }
   ]
 }
