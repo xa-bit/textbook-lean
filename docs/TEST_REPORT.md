@@ -1679,3 +1679,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Formalization: 17.48b cutoff; 17.49–17.51 wavelength bounds; 17.52–17.61 growth-rate, amplitude, phase and D-ratio relations (complex ℂ for 17.53–17.55, 17.58–17.61; √2 and -i forms explicit); 17.62–17.66 meridional heat flux (integral terms and growth factor as scalar placeholders); 17.67a/b linearized PV; 17.68–17.69 mean PV and vertical-structure equation; 17.70/17.71 boundary conditions (Real.deriv/functions); 17.72–17.75 perturbation energy/instability integral conditions (aggregated scalar integrals); 17.76/17.77 linearized layer PV equations; eq090–eq092 amplitude phase relations; eq107/eq108 iterative inversions.
 - A first pass omitted eq090–eq092 from the fixture set; they were added and verified in a follow-up run (no net count change). lake build (21141 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
 - Next: chapters 18–22 (247 equations).
+
+
+## 148. Chapter 18 Lean batch 1: geostrophic turbulence scales, shallow-water equations and centroid dynamics (36 equations)
+
+- Added fixtures for 18.1–18.29b and eq025 (combined 1345→1381; progressive 1257→1293). Results: ch18 0→36/56 verified (34 kernel_verified + 2 semantic_reviewed); global 1381 verified (1169 kernel_verified + 212 semantic_reviewed), extracted 211; derivations 1381.
+- Formalization: thermal wind 18.1; scaling chains 18.2–18.6, 18.10, 18.14; vorticity/curvature 18.7; Rossby wavelength 18.8; beta scale 18.9; curved-flow balance 18.11; momentum scales 18.12; geostrophic scale 18.13; gradient-wind balance 18.15; vortex bound 18.16; shallow-water momentum/continuity 18.17a–c; mean and perturbation equations 18.18a–c, 18.19a/b, eq025; anomaly volume, volume tendency and centroid moments 18.20–18.22; centroid tendency/acceleration chains 18.23–18.25; pressure-height relation 18.26; centroid wave equations 18.27/18.28; solutions 18.29a/b (Real.cos/sin). Scaling ≈/∼ relations are equalities; integral terms and intermediate chains are scalar placeholders.
+- lake build (21213 jobs), typecheck and npm test 38/38 pass; two pre-existing semantic-audit failures remain.
