@@ -215,10 +215,22 @@ export function generateLeanForSpec(
     equation.chapterId,
   );
   const chapterNumber = String(chapterRow?.number ?? "0");
+  // A few source equations share an equation number (for example the two
+  // 9.95b rows in chapter 9). Give each occurrence a distinct module name by
+  // falling back to the equation-id-based name whenever the number is shared.
+  const moduleNumberFor = (eq: Equation): string | null => {
+    if (!eq.source.equationNumber) return null;
+    const count = Number(db.get<Record<string, unknown>>(
+      `SELECT COUNT(*) AS count FROM equations WHERE book_id = ? AND equation_number = ?`,
+      eq.bookId,
+      eq.source.equationNumber,
+    )?.count ?? 0);
+    return count > 1 ? null : eq.source.equationNumber;
+  };
   const moduleInfo = moduleForEquation(
     equation.bookId,
     chapterNumber,
-    equation.source.equationNumber,
+    moduleNumberFor(equation),
     equation.id,
   );
 
@@ -231,7 +243,7 @@ export function generateLeanForSpec(
     return moduleForEquation(
       equation.bookId,
       String(importedChapter?.number ?? "0"),
-      imported.source.equationNumber,
+      moduleNumberFor(imported),
       imported.id,
     ).moduleName;
   });

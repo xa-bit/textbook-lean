@@ -119567,6 +119567,3292 @@
         "fidelityGaps": []
       },
       "equationNumber": "9.78"
+    },
+    {
+      "title": "Tidal amplitude scale",
+      "summary": "Integrating the along-fetch elevation-slope estimate 9.78 over the wind-fetch distance L, while treating τ and h as representative constant values and taking the upwind setup as zero, gives A ≃ L τ/(ρ0 g h).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.79",
+        "9.78"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "wind_fetch_definition_9_79",
+          "statement": "L is the distance over which the wind acts on the water.",
+          "explanation": "This supplies the integration length used to convert elevation slope into elevation amplitude.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.79",
+          "equations": [
+            "9.78"
+          ]
+        },
+        {
+          "key": "stress_along_fetch_9_79",
+          "statement": "The scalar wind stress τ is directed along the fetch coordinate x.",
+          "explanation": "Allows the scalar slope in equation 9.78 to be integrated directly along L.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.79",
+          "equations": [
+            "9.78"
+          ]
+        },
+        {
+          "key": "uniform_stress_and_depth_9_79",
+          "statement": "τ and h are treated as representative constant values over the distance L.",
+          "explanation": "Permits τ/(ρ0 g h) to be pulled outside the spatial integral and yields the factor L.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.79",
+          "equations": [
+            "9.78"
+          ]
+        },
+        {
+          "key": "edge_elevation_baseline_9_79",
+          "statement": "The upwind reference elevation is zero, so η(L) - η(0) ≃ η(L), and the amplitude A is identified with this downwind setup.",
+          "explanation": "Converts the integrated elevation change into the storm-surge amplitude A.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.79",
+          "equations": [
+            "9.78"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating the along-fetch elevation-slope estimate 9.78 over the wind-fetch distance L, while treating τ and h as representative constant values and taking the upwind setup as zero, gives A ≃ L τ/(ρ0 g h).",
+        "steps": [
+          {
+            "previousExpression": "∂η/∂x ≃ τ/(ρ0 g h)",
+            "resultExpression": "η(L) - η(0) ≃ ∫₀ᴸ τ/(ρ0 g h) dx",
+            "operation": "Integrate the elevation gradient along the wind-fetch direction from x=0 to x=L.",
+            "explanation": "The accumulated elevation difference is the integral of the slope over the distance over which the wind blows.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "wind_fetch_definition_9_79",
+              "stress_along_fetch_9_79"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.78"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∫₀ᴸ τ/(ρ0 g h) dx",
+            "resultExpression": "L τ/(ρ0 g h)",
+            "operation": "Pull the representative constant factor τ/(ρ0 g h) outside the integral.",
+            "explanation": "With uniform representative wind stress and depth over the fetch, the remaining integral of dx is L.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "uniform_stress_and_depth_9_79"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.78"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "η(L) - η(0) ≃ L τ/(ρ0 g h)",
+            "resultExpression": "A ≃ L τ/(ρ0 g h)",
+            "operation": "Set the upwind elevation to zero and identify the resulting downwind setup with the storm-surge amplitude A.",
+            "explanation": "The surge amplitude is the accumulated surface displacement produced along the fetch.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "edge_elevation_baseline_9_79"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.78"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied text does not explicitly state that τ and h are uniform over L; they are treated as representative constant values to obtain the estimate.",
+          "The baseline η(0)=0 and the precise identification of A with the accumulated elevation difference are implicit.",
+          "The ≃ approximation is encoded as equality to Lτ/(ρ0gh)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tide_amplitude_scale_9_79",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq79 (A L tau rho0 g h : ℝ) : Prop :=\n  A = L * tau / (rho0 * g * h)",
+        "declarationCode": "theorem tide_amplitude_scale_9_79 (A L tau rho0 g h : ℝ) :\n    gfd09_eq79 A L tau rho0 g h ↔ A = L * tau / (rho0 * g * h) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "A",
+          "L",
+          "tau",
+          "rho0",
+          "g",
+          "h"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tide_amplitude_scale_9_79",
+            "description": "Tidal amplitude scale"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.79"
+    },
+    {
+      "title": "Tide-generating force balance",
+      "summary": "Equation (9.80) follows directly by writing Newton’s law for a fluid parcel in absolute solar-system axes and splitting the force density into lunar attraction rho*gamma and all remaining forces rho*f.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.80"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "newton_second_law_absolute_axes_9_80",
+          "statement": "In absolute inertial axes, the acceleration of a fluid parcel multiplied by its density equals the total force density acting on it.",
+          "explanation": "The equation is presented as Newton’s law written in solar-system axes rather than earth-fixed axes.",
+          "explicitInSource": true,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.80",
+          "equations": []
+        },
+        {
+          "key": "separate_lunar_attraction_and_group_other_forces_9_80",
+          "statement": "The lunar gravitational acceleration per unit mass is denoted gamma, while every other force per unit mass acting on the parcel is grouped into f.",
+          "explanation": "This decomposition converts the total force density in Newton’s law into the two terms rho*gamma and rho*f.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.80",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (9.80) follows directly by writing Newton’s law for a fluid parcel in absolute solar-system axes and splitting the force density into lunar attraction rho*gamma and all remaining forces rho*f.",
+        "steps": [
+          {
+            "previousExpression": "\\rho \\mathbf{A} = \\rho \\mathbf{F}_{\\mathrm{tot}}",
+            "resultExpression": "\\rho \\mathbf{A} = \\rho \\boldsymbol{\\gamma} + \\rho \\mathbf{f}",
+            "operation": "Separate the total force density into lunar gravitational attraction and all other forces, then substitute their definitions.",
+            "explanation": "Newton’s law supplies the left side and total force balance; the regrouping defines the two force-density terms.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "newton_second_law_absolute_axes_9_80",
+              "separate_lunar_attraction_and_group_other_forces_9_80"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "tide_force_balance_9_80",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq80 (rho A gamma f : ℝ) : Prop :=\n  rho * A = rho * gamma + rho * f",
+        "declarationCode": "theorem tide_force_balance_9_80 (rho A gamma f : ℝ) :\n    gfd09_eq80 rho A gamma f ↔ rho * A = rho * gamma + rho * f :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "A",
+          "gamma",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tide_force_balance_9_80",
+            "description": "Tide-generating force balance"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.80"
+    },
+    {
+      "title": "Tide-generating acceleration per unit mass",
+      "summary": "Applying Newton’s second law in the inertial solar-system axes to the Earth under the Moon’s attraction directly yields M_e A_e = M_e gamma_e.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.81"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "newton_second_law_in_inertial_axes_9_81",
+          "statement": "In the inertial axes fixed to the solar system, the net force on the Earth equals its mass times its absolute acceleration: F_net = M_e A_e.",
+          "explanation": "This supplies the left-hand side of the target equation.",
+          "explicitInSource": true,
+          "kind": "first-principle",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.81",
+          "equations": []
+        },
+        {
+          "key": "earth_lunar_force_is_mass_times_gamma_e_9_81",
+          "statement": "The lunar gravitational force accounted for here on the Earth is M_e gamma_e.",
+          "explanation": "This supplies the right-hand side of the target equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.81",
+          "equations": []
+        },
+        {
+          "key": "earth_represented_by_bulk_mass_and_acceleration_9_81",
+          "statement": "The Earth is treated through its total mass M_e and a single absolute acceleration A_e for its bulk motion.",
+          "explanation": "This permits Newton’s law to be written for the Earth as a single mass-acceleration product.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.81",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Applying Newton’s second law in the inertial solar-system axes to the Earth under the Moon’s attraction directly yields M_e A_e = M_e gamma_e.",
+        "steps": [
+          {
+            "previousExpression": "\\mathbf{F}_{\\mathrm{net,Earth}} = M_e \\boldsymbol{\\gamma}_e",
+            "resultExpression": "M_e \\mathbf{A}_e = M_e \\boldsymbol{\\gamma}_e",
+            "operation": "Apply Newton’s second law to the Earth and identify its net acceleration with the lunar gravitational acceleration gamma_e",
+            "explanation": "The absolute acceleration A_e of the Earth is produced by the lunar attraction per unit Earth mass, gamma_e.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "newton_second_law_in_inertial_axes_9_81",
+              "earth_lunar_force_is_mass_times_gamma_e_9_81",
+              "earth_represented_by_bulk_mass_and_acceleration_9_81"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "tide_force_per_mass_9_81",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq81 (Me Ae gammaE : ℝ) : Prop :=\n  Me * Ae = Me * gammaE",
+        "declarationCode": "theorem tide_force_per_mass_9_81 (Me Ae gammaE : ℝ) :\n    gfd09_eq81 Me Ae gammaE ↔ Me * Ae = Me * gammaE :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Me",
+          "Ae",
+          "gammaE"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tide_force_per_mass_9_81",
+            "description": "Tide-generating acceleration per unit mass"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.81"
+    },
+    {
+      "title": "Lunar and solar gravity",
+      "summary": "Equation (9.82) directly defines gamma and gamma_e as the two displayed inverse-square gravitational magnitudes; it is not derived from any supplied earlier numbered equation.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "9.82"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "direct_inverse_square_definitions_9_82",
+          "statement": "The magnitudes gamma and gamma_e are defined directly as inverse-square lunar gravitational accelerations, using G M_m with denominators d_m squared and D_m squared, respectively.",
+          "explanation": "The target equation itself states these two definitions and does not invoke any earlier numbered relation in the supplied evidence.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.82",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (9.82) directly defines gamma and gamma_e as the two displayed inverse-square gravitational magnitudes; it is not derived from any supplied earlier numbered equation.",
+        "steps": [
+          {
+            "previousExpression": "...",
+            "resultExpression": "...",
+            "operation": "Record the stated relation.",
+            "explanation": "Directly asserted or defined in the text.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not define G, M_m, d_m, or D_m and contains no prose derivation before Eq. (9.82)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lunar_solar_gravity_9_82",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq82 (gamma gammaE G Mm dm Dm : ℝ) : Prop :=\n  gamma = G * Mm / dm ^ 2 ∧ gammaE = G * Mm / Dm ^ 2",
+        "declarationCode": "theorem lunar_solar_gravity_9_82 (gamma gammaE G Mm dm Dm : ℝ) :\n    gfd09_eq82 gamma gammaE G Mm dm Dm ↔\n      gamma = G * Mm / dm ^ 2 ∧ gammaE = G * Mm / Dm ^ 2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gamma",
+          "gammaE",
+          "G",
+          "Mm",
+          "dm",
+          "Dm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lunar_solar_gravity_9_82",
+            "description": "Lunar and solar gravity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.82"
+    },
+    {
+      "title": "Relative tidal acceleration",
+      "summary": "Dividing equations 9.80 and 9.81 by rho and M_e gives A = gamma + f and A_e = gamma_e; substituting these into A = A_e + d^2 r/dt^2 and rearranging gives equation 9.83.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.83",
+        "9.80",
+        "9.81"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "absolute_relative_acceleration_decomposition_9_83",
+          "statement": "A = A_e + d^2 r / dt^2",
+          "explanation": "The absolute acceleration of the fluid parcel is the earth's acceleration plus its acceleration relative to the earth; this is the relation used to eliminate A_e.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.83",
+          "equations": [
+            "9.80",
+            "9.81"
+          ]
+        },
+        {
+          "key": "nonzero_fluid_density_9_83",
+          "statement": "rho != 0",
+          "explanation": "Needed to divide equation 9.80 by rho.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.83",
+          "equations": [
+            "9.80",
+            "9.81"
+          ]
+        },
+        {
+          "key": "nonzero_earth_mass_9_83",
+          "statement": "M_e != 0",
+          "explanation": "Needed to divide equation 9.81 by M_e.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.83",
+          "equations": [
+            "9.80",
+            "9.81"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dividing equations 9.80 and 9.81 by rho and M_e gives A = gamma + f and A_e = gamma_e; substituting these into A = A_e + d^2 r/dt^2 and rearranging gives equation 9.83.",
+        "steps": [
+          {
+            "previousExpression": "rho A = rho gamma + rho f",
+            "resultExpression": "A = gamma + f",
+            "operation": "Divide the fluid equation by rho.",
+            "explanation": "Isolates the absolute acceleration of the fluid parcel.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_fluid_density_9_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.80",
+              "9.81"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "M_e A_e = M_e gamma_e",
+            "resultExpression": "A_e = gamma_e",
+            "operation": "Divide the earth equation by M_e.",
+            "explanation": "Isolates the acceleration of the earth so that it can be eliminated.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_earth_mass_9_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.80",
+              "9.81"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "A = A_e + d^2 r/dt^2, with A = f + gamma and A_e = gamma_e",
+            "resultExpression": "d^2 r/dt^2 = f + (gamma - gamma_e)",
+            "operation": "Substitute for A and A_e, then subtract A_e from A.",
+            "explanation": "This eliminates the earth's acceleration and yields the required relative acceleration equation 9.83.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "absolute_relative_acceleration_decomposition_9_83"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.80",
+              "9.81"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "d2r is a scalar placeholder for d²r/dt²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "relative_tidal_acceleration_9_83",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq83 (d2r f gamma gammaE : ℝ) : Prop :=\n  d2r = f + (gamma - gammaE)",
+        "declarationCode": "theorem relative_tidal_acceleration_9_83 (d2r f gamma gammaE : ℝ) :\n    gfd09_eq83 d2r f gamma gammaE ↔ d2r = f + (gamma - gammaE) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "d2r",
+          "f",
+          "gamma",
+          "gammaE"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "relative_tidal_acceleration_9_83",
+            "description": "Relative tidal acceleration"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.83"
+    },
+    {
+      "title": "Tidal body force",
+      "summary": "Subtracting the non-astronomical acceleration f from equation 9.83 isolates gamma - gamma_e; identifying this residual as f_t and multiplying by rho produces equation 9.84.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.84",
+        "9.83"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "tidal_effect_is_astronomical_residual_9_84",
+          "statement": "\\mathbf{f}_{t} := \\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}}",
+          "explanation": "The text identifies the effect added by the astronomical force as the tidal force, namely the residual acceleration gamma - gamma_e.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.84",
+          "equations": [
+            "9.83"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Subtracting the non-astronomical acceleration f from equation 9.83 isolates gamma - gamma_e; identifying this residual as f_t and multiplying by rho produces equation 9.84.",
+        "steps": [
+          {
+            "previousExpression": "d^{2}\\mathbf{r}/dt^{2} = \\mathbf{f} + (\\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}})",
+            "resultExpression": "d^{2}\\mathbf{r}/dt^{2} - \\mathbf{f} = \\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}}",
+            "operation": "subtract the non-astronomical acceleration from both sides",
+            "explanation": "This isolates the acceleration contribution due to the astronomical forcing.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.83"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}}",
+            "resultExpression": "\\mathbf{f}_{t} := \\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}}",
+            "operation": "identify the residual acceleration as the tidal field",
+            "explanation": "The textbook calls the added astronomical effect a tidal force.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "tidal_effect_is_astronomical_residual_9_84"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.83"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{f}_{t} = \\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}}",
+            "resultExpression": "\\rho \\mathbf{f}_{t} = \\rho (\\boldsymbol{\\gamma} - \\boldsymbol{\\gamma}_{\\mathrm{e}})",
+            "operation": "multiply both sides by the fluid density rho",
+            "explanation": "This writes the tidal contribution as a force per unit volume, giving equation 9.84.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.83"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ft is a scalar placeholder for f_t."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tide_body_force_9_84",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq84 (rho ft gamma gammaE : ℝ) : Prop :=\n  rho * ft = rho * (gamma - gammaE)",
+        "declarationCode": "theorem tide_body_force_9_84 (rho ft gamma gammaE : ℝ) :\n    gfd09_eq84 rho ft gamma gammaE ↔ rho * ft = rho * (gamma - gammaE) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rho",
+          "ft",
+          "gamma",
+          "gammaE"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tide_body_force_9_84",
+            "description": "Tidal body force"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.84"
+    },
+    {
+      "title": "Tidal vertical force",
+      "summary": "Canceling rho in equation 9.84 and projecting the vector difference onto the local vertical yields gamma cos(theta + epsilon) minus gamma_e cos(theta), which is equation 9.85.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.85",
+        "9.84"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "local_vertical_component_9_85",
+          "statement": "f_uparrow is the component of the force vector along the local vertical direction k.",
+          "explanation": "The target is explicitly introduced as the first component in the local coordinate system, along its vertical k.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.85",
+          "equations": [
+            "9.84"
+          ]
+        },
+        {
+          "key": "density_nonzero_9_85",
+          "statement": "The density rho multiplying both sides of equation 9.84 is nonzero and can be canceled.",
+          "explanation": "Cancellation converts the density-weighted equation 9.84 into the force per unit mass vector whose vertical component is sought.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.85",
+          "equations": [
+            "9.84"
+          ]
+        },
+        {
+          "key": "gamma_magnitudes_9_85",
+          "statement": "gamma and gamma_e denote the magnitudes of the vectors gamma_vec and gamma_e_vec.",
+          "explanation": "The dot-product projections are written as a magnitude times the cosine of its angle with the vertical.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.85",
+          "equations": [
+            "9.84"
+          ]
+        },
+        {
+          "key": "gamma_angle_to_vertical_9_85",
+          "statement": "The vector gamma_vec makes angle theta + epsilon with the local vertical k.",
+          "explanation": "This supplies the cosine factor cos(theta + epsilon) in the vertical projection.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.85",
+          "equations": [
+            "9.84"
+          ]
+        },
+        {
+          "key": "gamma_e_angle_to_vertical_9_85",
+          "statement": "The vector gamma_e_vec makes angle theta with the local vertical k.",
+          "explanation": "This supplies the cosine factor cos(theta) in the vertical projection.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.85",
+          "equations": [
+            "9.84"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Canceling rho in equation 9.84 and projecting the vector difference onto the local vertical yields gamma cos(theta + epsilon) minus gamma_e cos(theta), which is equation 9.85.",
+        "steps": [
+          {
+            "previousExpression": "rho f_t = rho(gamma_vec - gamma_e_vec)",
+            "resultExpression": "f_t = gamma_vec - gamma_e_vec",
+            "operation": "Divide both sides by rho.",
+            "explanation": "The common nonzero density cancels from equation 9.84.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "density_nonzero_9_85"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_t = gamma_vec - gamma_e_vec",
+            "resultExpression": "f_uparrow = f_t dot k = gamma_vec dot k - gamma_e_vec dot k",
+            "operation": "Take the scalar component along the local vertical vector k.",
+            "explanation": "The text states that f_uparrow is the force component along the local vertical k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_vertical_component_9_85"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_uparrow = gamma_vec dot k - gamma_e_vec dot k",
+            "resultExpression": "f_uparrow = gamma cos(theta + epsilon) - gamma_e cos(theta)",
+            "operation": "Evaluate each dot product as magnitude times the cosine of the angle with k.",
+            "explanation": "The gamma vector is at angle theta + epsilon to k and the gamma_e vector is at angle theta to k.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "gamma_magnitudes_9_85",
+              "gamma_angle_to_vertical_9_85",
+              "gamma_e_angle_to_vertical_9_85"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not include the diagram or an earlier explicit statement fixing the angular assignments theta + epsilon for the gamma vector and theta for the gamma_e vector relative to the local vertical; those are therefore recorded here as implicit geometric assumptions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tidal_vertical_force_9_85",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq85 (fUp gamma gammaE theta eps : ℝ) : Prop :=\n  fUp = gamma * Real.cos (theta + eps) - gammaE * Real.cos theta",
+        "declarationCode": "theorem tidal_vertical_force_9_85 (fUp gamma gammaE theta eps : ℝ) :\n    gfd09_eq85 fUp gamma gammaE theta eps ↔\n      fUp = gamma * Real.cos (theta + eps) - gammaE * Real.cos theta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "fUp",
+          "gamma",
+          "gammaE",
+          "theta",
+          "eps"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_vertical_force_9_85",
+            "description": "Tidal vertical force"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.85"
+    },
+    {
+      "title": "Small-angle tide geometry",
+      "summary": "For small epsilon, cos epsilon is approximately one; combining this with the axial projection identity, the scale separation r much less than D_m gives d_m approximately D_m, which inserted into the transverse component relation yields D_m sin epsilon approximately r sin theta.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.86"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "epsilon_small_9_86",
+          "statement": "\\epsilon \\ll 1",
+          "explanation": "The angle epsilon is sufficiently small to replace cos epsilon by its leading-order value.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.86",
+          "equations": []
+        },
+        {
+          "key": "axial_projection_identity_9_86",
+          "statement": "D_m = r \\cos\\theta + d_m \\cos\\epsilon",
+          "explanation": "Projection onto the Earth-center-to-Moon axis gives this geometric component identity.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.86",
+          "equations": []
+        },
+        {
+          "key": "transverse_projection_relation_9_86",
+          "statement": "d_m \\sin\\epsilon = r \\sin\\theta",
+          "explanation": "This is the transverse component relation in the planar triangle containing the Earth center, observing point, and Moon.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.86",
+          "equations": []
+        },
+        {
+          "key": "distance_scale_separation_9_86",
+          "statement": "r \\ll D_m",
+          "explanation": "Allows d_m to be replaced by D_m to leading order in the transverse relation.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.86",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "For small epsilon, cos epsilon is approximately one; combining this with the axial projection identity, the scale separation r much less than D_m gives d_m approximately D_m, which inserted into the transverse component relation yields D_m sin epsilon approximately r sin theta.",
+        "steps": [
+          {
+            "previousExpression": "\\epsilon \\ll 1",
+            "resultExpression": "\\cos\\epsilon = 1 - \\frac{\\epsilon^2}{2} + \\mathcal{O}(\\epsilon^4) \\simeq 1",
+            "operation": "Expand cosine to leading order for small epsilon",
+            "explanation": "The quadratic and higher corrections are negligible when epsilon is extremely small.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "epsilon_small_9_86"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D_m = r\\cos\\theta + d_m\\cos\\epsilon",
+            "resultExpression": "D_m \\simeq r\\cos\\theta + d_m",
+            "operation": "Substitute cos epsilon approximately equal to 1",
+            "explanation": "Removes the factor cos epsilon from the axial projection identity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "epsilon_small_9_86",
+              "axial_projection_identity_9_86"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "D_m \\simeq r\\cos\\theta + d_m,\\qquad r \\ll D_m",
+            "resultExpression": "\\frac{d_m}{D_m} \\simeq 1 - \\frac{r}{D_m}\\cos\\theta \\simeq 1",
+            "operation": "Rearrange and retain the leading-order distance",
+            "explanation": "The Earth-radius offset r is negligible compared with the Earth-Moon distance D_m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "distance_scale_separation_9_86",
+              "axial_projection_identity_9_86"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d_m\\sin\\epsilon = r\\sin\\theta,\\qquad d_m \\simeq D_m",
+            "resultExpression": "D_m\\sin\\epsilon \\simeq r\\sin\\theta",
+            "operation": "Replace d_m by D_m in the transverse component relation",
+            "explanation": "This gives the second relation in the target equation to leading order.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "transverse_projection_relation_9_86",
+              "distance_scale_separation_9_86"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The transverse geometric relation is implicit rather than stated as a numbered equation in the supplied excerpt.",
+          "The excerpt does not quantify the error represented by the approximation signs; epsilon much less than 1 and r much less than D_m are only qualitatively available.",
+          "The ≃ relations are written with explicit remainders rem1,rem2."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "small_angle_geometry_9_86",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq86 (eps Dm r theta rem1 rem2 : ℝ) : Prop :=\n  Real.cos eps = 1 + rem1 ∧ Dm * Real.sin eps = r * Real.sin theta + rem2",
+        "declarationCode": "theorem small_angle_geometry_9_86 (eps Dm r theta rem1 rem2 : ℝ) :\n    gfd09_eq86 eps Dm r theta rem1 rem2 ↔\n      Real.cos eps = 1 + rem1 ∧ Dm * Real.sin eps = r * Real.sin theta + rem2 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "eps",
+          "Dm",
+          "r",
+          "theta",
+          "rem1",
+          "rem2"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "small_angle_geometry_9_86",
+            "description": "Small-angle tide geometry"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.86"
+    },
+    {
+      "title": "Expanded tidal vertical force",
+      "summary": "Substituting the gravitational accelerations (9.82) and the small-angle geometry (9.86) into the projected tidal acceleration (9.85), expanding cos(theta + epsilon), and factoring G M_m / D_m^2 yields (9.87).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.87",
+        "9.85",
+        "9.82",
+        "9.86"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Substituting the gravitational accelerations (9.82) and the small-angle geometry (9.86) into the projected tidal acceleration (9.85), expanding cos(theta + epsilon), and factoring G M_m / D_m^2 yields (9.87).",
+        "steps": [
+          {
+            "previousExpression": "f_up = gamma*cos(theta + epsilon) - gamma_e*cos(theta)",
+            "resultExpression": "f_up = gamma*(cos(theta)*cos(epsilon) - sin(theta)*sin(epsilon)) - gamma_e*cos(theta)",
+            "operation": "expand cos(theta + epsilon)",
+            "explanation": "Use the cosine addition identity to expose cos(epsilon) and sin(epsilon).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.85",
+              "9.82",
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_up = gamma*(cos(theta)*cos(epsilon) - sin(theta)*sin(epsilon)) - gamma_e*cos(theta)",
+            "resultExpression": "f_up = gamma*(cos(theta) - sin(theta)*(r*sin(theta)/D_m)) - gamma_e*cos(theta)",
+            "operation": "substitute the approximations in (9.86)",
+            "explanation": "Use cos(epsilon) approximately 1 and sin(epsilon) approximately r sin(theta)/D_m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.85",
+              "9.82",
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_up = gamma*(cos(theta) - sin(theta)*(r*sin(theta)/D_m)) - gamma_e*cos(theta)",
+            "resultExpression": "f_up = (G*M_m/d_m^2)*(cos(theta) - (r*sin(theta)/D_m)*sin(theta)) - (G*M_m/D_m^2)*cos(theta)",
+            "operation": "replace gamma and gamma_e using (9.82)",
+            "explanation": "Insert gamma = G M_m/d_m^2 and gamma_e = G M_m/D_m^2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.85",
+              "9.82",
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_up = (G*M_m/d_m^2)*(cos(theta) - (r*sin(theta)/D_m)*sin(theta)) - (G*M_m/D_m^2)*cos(theta)",
+            "resultExpression": "f_up = (G*M_m/D_m^2)*[(D_m^2/d_m^2 - 1)*cos(theta) - (D_m^2/d_m^2)*(r*sin(theta)/D_m)*sin(theta)]",
+            "operation": "factor G*M_m/D_m^2 and collect the cos(theta) terms",
+            "explanation": "Multiplying the first term by D_m^2/D_m^2 gives D_m^2/d_m^2 multiplying the bracket and the final -cos(theta) term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.85",
+              "9.82",
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "tidal_vertical_force_expanded_9_87",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq87 (fUp G Mm Dm dm r theta : ℝ) : Prop :=\n  fUp = G * Mm / Dm ^ 2 *\n    ((Dm ^ 2 / dm ^ 2 - 1) * Real.cos theta -\n      Dm ^ 2 / dm ^ 2 * (r * Real.sin theta / Dm) * Real.sin theta)",
+        "declarationCode": "theorem tidal_vertical_force_expanded_9_87 (fUp G Mm Dm dm r theta : ℝ) :\n    gfd09_eq87 fUp G Mm Dm dm r theta ↔\n      fUp = G * Mm / Dm ^ 2 *\n        ((Dm ^ 2 / dm ^ 2 - 1) * Real.cos theta -\n          Dm ^ 2 / dm ^ 2 * (r * Real.sin theta / Dm) * Real.sin theta) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "fUp",
+          "G",
+          "Mm",
+          "Dm",
+          "dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_vertical_force_expanded_9_87",
+            "description": "Expanded tidal vertical force"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.87"
+    },
+    {
+      "title": "Lunar distance approximation",
+      "summary": "Solving the projection identity for d_m cos epsilon and using cos epsilon ~= 1 yields d_m ~= D_m - r cos theta, which factors into equation (9.88).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.88",
+        "9.86"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "geometric_projection_identity_9_88",
+          "statement": "r \\cos \\theta + d_m \\cos \\epsilon = D_m.",
+          "explanation": "This geometric identity relates the Earth's radial position, the separation d_m from the moon, and the mean lunar distance D_m.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.88",
+          "equations": [
+            "9.86"
+          ]
+        },
+        {
+          "key": "small_epsilon_cosine_9_88",
+          "statement": "epsilon is small, so that \\cos \\epsilon \\simeq 1.",
+          "explanation": "Replacing cos epsilon by 1 converts the projection identity into an approximation for d_m.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.88",
+          "equations": [
+            "9.86"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Solving the projection identity for d_m cos epsilon and using cos epsilon ~= 1 yields d_m ~= D_m - r cos theta, which factors into equation (9.88).",
+        "steps": [
+          {
+            "previousExpression": "r \\cos \\theta + d_m \\cos \\epsilon = D_m",
+            "resultExpression": "d_m \\cos \\epsilon = D_m - r \\cos \\theta",
+            "operation": "Subtract r cos theta from both sides.",
+            "explanation": "Isolates the lunar-distance term containing d_m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "geometric_projection_identity_9_88"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d_m \\cos \\epsilon = D_m - r \\cos \\theta",
+            "resultExpression": "d_m \\simeq D_m - r \\cos \\theta",
+            "operation": "Apply cos epsilon ~= 1.",
+            "explanation": "Uses the smallness of epsilon, as recorded in equation (9.86).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_epsilon_cosine_9_88"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d_m \\simeq D_m - r \\cos \\theta",
+            "resultExpression": "d_m \\simeq D_m \\left(1 - \\frac{r}{D_m} \\cos \\theta\\right)",
+            "operation": "Factor out D_m.",
+            "explanation": "Produces the form stated in equation (9.88).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.86"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source sentence appears to omit the symbol after 'smallness of'; the identity and equation (9.86) indicate that the omitted symbol is epsilon.",
+          "The ≃ approximation is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lunar_distance_approx_9_88",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq88 (dm Dm r theta : ℝ) : Prop :=\n  dm = Dm * (1 - r / Dm * Real.cos theta)",
+        "declarationCode": "theorem lunar_distance_approx_9_88 (dm Dm r theta : ℝ) :\n    gfd09_eq88 dm Dm r theta ↔ dm = Dm * (1 - r / Dm * Real.cos theta) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dm",
+          "Dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lunar_distance_approx_9_88",
+            "description": "Lunar distance approximation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.88"
+    },
+    {
+      "title": "Squared-distance ratio approximation",
+      "summary": "Taking the inverse square of equation 9.88 and expanding to first order in the explicitly small ratio r/D_m gives equation 9.89.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.89",
+        "9.88"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_ratio_r_over_Dm_9_89",
+          "statement": "r/D_m << 1, so terms quadratic and higher in r/D_m may be dropped.",
+          "explanation": "The binomial expansion of (1 - (r/D_m) cos(theta))^(-2) is truncated after its first-order correction in r/D_m.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.89",
+          "equations": [
+            "9.88"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Taking the inverse square of equation 9.88 and expanding to first order in the explicitly small ratio r/D_m gives equation 9.89.",
+        "steps": [
+          {
+            "previousExpression": "d_m \\simeq D_m \\left(1 - \\frac{r}{D_m}\\cos\\theta\\right)",
+            "resultExpression": "\\frac{D_m}{d_m} \\simeq \\left(1 - \\frac{r}{D_m}\\cos\\theta\\right)^{-1}",
+            "operation": "divide D_m by d_m and factor out D_m",
+            "explanation": "Prepares the ratio appearing in the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{D_m}{d_m} \\simeq \\left(1 - \\frac{r}{D_m}\\cos\\theta\\right)^{-1}",
+            "resultExpression": "\\frac{D_m^2}{d_m^2} \\simeq \\left(1 - \\frac{r}{D_m}\\cos\\theta\\right)^{-2}",
+            "operation": "square both sides",
+            "explanation": "Produces the left-hand side of the target and the square of the inverse factor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{D_m^2}{d_m^2} \\simeq \\left(1 - \\frac{r}{D_m}\\cos\\theta\\right)^{-2}",
+            "resultExpression": "\\frac{D_m^2}{d_m^2} \\simeq 1 + 2\\frac{r}{D_m}\\cos\\theta",
+            "operation": "apply (1 - x)^(-2) = 1 + 2x + O(x^2) and retain the first-order term",
+            "explanation": "Terms beyond first order in r/D_m are explicitly dropped because r/D_m is considered small.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_ratio_r_over_Dm_9_89"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The ≃ approximation is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "distance_ratio_9_89",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq89 (Dm dm r theta : ℝ) : Prop :=\n  Dm ^ 2 / dm ^ 2 = 1 + 2 * (r / Dm) * Real.cos theta",
+        "declarationCode": "theorem distance_ratio_9_89 (Dm dm r theta : ℝ) :\n    gfd09_eq89 Dm dm r theta ↔\n      Dm ^ 2 / dm ^ 2 = 1 + 2 * (r / Dm) * Real.cos theta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Dm",
+          "dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "distance_ratio_9_89",
+            "description": "Squared-distance ratio approximation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.89"
+    },
+    {
+      "title": "Approximate tidal vertical force",
+      "summary": "Substituting Eq. (9.89) into Eq. (9.87), discarding quadratic and higher terms in r/D_m, and using sin^2(theta)=1-cos^2(theta) yields Eq. (9.90).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.90",
+        "9.87",
+        "9.89"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "small_r_over_Dm_first_order_9_90",
+          "statement": "Let a = r/D_m << 1 and retain only terms through O(a); terms of order O(a^2) are neglected in the approximate expression.",
+          "explanation": "The substitution in 9.89 and the final approximate equation 9.90 require truncation after the first power of r/D_m.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.90",
+          "equations": [
+            "9.87",
+            "9.89"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting Eq. (9.89) into Eq. (9.87), discarding quadratic and higher terms in r/D_m, and using sin^2(theta)=1-cos^2(theta) yields Eq. (9.90).",
+        "steps": [
+          {
+            "previousExpression": "f_up = (G M_m / D_m^2) * [((D_m^2/d_m^2)-1) cos(theta) - (D_m^2/d_m^2) (r sin(theta)/D_m) sin(theta)]",
+            "resultExpression": "f_up = (G M_m / D_m^2) * [(2 a cos(theta)) cos(theta) - (1 + 2 a cos(theta)) a sin^2(theta)] + O(a^2), where a = r/D_m",
+            "operation": "substitute D_m^2/d_m^2 = 1 + 2 a cos(theta)",
+            "explanation": "Insert Eq. (9.89) into both occurrences of D_m^2/d_m^2 in Eq. (9.87).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_r_over_Dm_first_order_9_90"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.87",
+              "9.89"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_up = (G M_m / D_m^2) * [(2 a cos(theta)) cos(theta) - (1 + 2 a cos(theta)) a sin^2(theta)] + O(a^2)",
+            "resultExpression": "f_up = (G M_m / D_m^2) * [2 a cos^2(theta) - a sin^2(theta)] + O(a^2)",
+            "operation": "expand and retain terms through O(a)",
+            "explanation": "The term 2 a cos(theta) multiplied by a sin^2(theta) is O(a^2) and is neglected under the first-order assumption.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_r_over_Dm_first_order_9_90"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.87",
+              "9.89"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_up = (G M_m / D_m^2) * [2 a cos^2(theta) - a sin^2(theta)] + O(a^2)",
+            "resultExpression": "f_up = (G M_m / D_m^2) * a * (3 cos^2(theta) - 1) + O(a^2)",
+            "operation": "use sin^2(theta) = 1 - cos^2(theta) and simplify",
+            "explanation": "Combining 2 cos^2(theta) - sin^2(theta) gives 3 cos^2(theta) - 1.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.87",
+              "9.89"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_up = (G M_m / D_m^2) * (r/D_m) * (3 cos^2(theta) - 1) + O((r/D_m)^2)",
+            "resultExpression": "f_up ≃ (G M_m / D_m^3) r (3 cos^2(theta) - 1)",
+            "operation": "restore a = r/D_m and multiply factors",
+            "explanation": "This is the leading-order vertical tidal force displayed as Eq. (9.90).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_r_over_Dm_first_order_9_90"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.87",
+              "9.89"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied target surroundingText starts only after Eqs. (9.87)-(9.89); their verbatim equation text is therefore used from candidateEquations for the evidenceQuote fields.",
+          "The ≃ approximation is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tidal_vertical_force_approx_9_90",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq90 (fUp G Mm Dm r theta : ℝ) : Prop :=\n  fUp = G * Mm / Dm ^ 3 * r * (3 * (Real.cos theta) ^ 2 - 1)",
+        "declarationCode": "theorem tidal_vertical_force_approx_9_90 (fUp G Mm Dm r theta : ℝ) :\n    gfd09_eq90 fUp G Mm Dm r theta ↔\n      fUp = G * Mm / Dm ^ 3 * r * (3 * (Real.cos theta) ^ 2 - 1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "fUp",
+          "G",
+          "Mm",
+          "Dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_vertical_force_approx_9_90",
+            "description": "Approximate tidal vertical force"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.90"
+    },
+    {
+      "title": "Tide-potential ratio",
+      "summary": "Substituting equation 9.90 and the Earth-surface gravity formula into delta = f_up/g cancels G, produces the claimed cubic ratio, and, after absorbing the bounded angular factor and using standard lunar-terrestrial orders, yields O(10^-7).",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "9.91",
+        "9.90"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ratio_definition_9_91",
+          "statement": "delta = f_up / g is the ratio of the vertical tidal acceleration to Earth-surface gravity g.",
+          "explanation": "Defines the left-hand side normalized by gravity.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.91",
+          "equations": [
+            "9.90"
+          ]
+        },
+        {
+          "key": "earth_surface_gravity_9_91",
+          "statement": "g = G M_e / r^2 is the gravitational acceleration of the Earth at its surface.",
+          "explanation": "Provides the denominator and allows cancellation of G and conversion of r factors.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.91",
+          "equations": [
+            "9.90"
+          ]
+        },
+        {
+          "key": "angular_factor_order_unity_9_91",
+          "statement": "The factor 3 cos^2(theta) - 1 is bounded and is treated as O(1) in the order-of-magnitude estimate.",
+          "explanation": "Equation 9.91 drops this dimensionless angular factor in the proportionality estimate.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.91",
+          "equations": [
+            "9.90"
+          ]
+        },
+        {
+          "key": "lunar_terrestrial_parameter_orders_9_91",
+          "statement": "Standard lunar-terrestrial parameters give (r/D_m)^3 (M_m/M_e) of order 10^-7; equivalently r/D_m and M_m/M_e are each of order 10^-2 under ordinary astronomical values.",
+          "explanation": "Needed to turn the dimensionless ratio into the stated numerical order 10^-7; the supplied surrounding text does not list the numerical constants.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.91",
+          "equations": [
+            "9.90"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting equation 9.90 and the Earth-surface gravity formula into delta = f_up/g cancels G, produces the claimed cubic ratio, and, after absorbing the bounded angular factor and using standard lunar-terrestrial orders, yields O(10^-7).",
+        "steps": [
+          {
+            "previousExpression": "f_up ≈ (G M_m / D_m^3) r (3 cos^2(theta) - 1), g = G M_e / r^2, delta = f_up / g",
+            "resultExpression": "delta ≈ [(G M_m / D_m^3) r (3 cos^2(theta) - 1)] / (G M_e / r^2)",
+            "operation": "Substitute equation 9.90 and the gravity formula into the ratio definition",
+            "explanation": "Places the vertical tidal acceleration over Earth-surface gravity.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ratio_definition_9_91",
+              "earth_surface_gravity_9_91"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.90"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "delta ≈ [(G M_m / D_m^3) r (3 cos^2(theta) - 1)] / (G M_e / r^2)",
+            "resultExpression": "delta ≈ (r^3 M_m / (D_m^3 M_e)) (3 cos^2(theta) - 1)",
+            "operation": "Cancel G and combine the r and r^2 factors",
+            "explanation": "Yields the dimensionless ratio appearing in equation 9.91, apart from the angular factor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.90"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "delta ≈ (r^3 M_m / (D_m^3 M_e)) (3 cos^2(theta) - 1)",
+            "resultExpression": "delta ~ r^3 M_m / (D_m^3 M_e)",
+            "operation": "Replace the bounded angular factor by its O(1) order and use order-of-magnitude equivalence",
+            "explanation": "The angular factor affects the numerical prefactor but not the scaling in r, D_m, M_m, and M_e.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "angular_factor_order_unity_9_91"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.90"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "delta ~ r^3 M_m / (D_m^3 M_e) = (r/D_m)^3 (M_m/M_e)",
+            "resultExpression": "delta ~ O(10^-7)",
+            "operation": "Insert standard order-of-magnitude lunar-terrestrial parameters",
+            "explanation": "Matches the textbook's final numerical order estimate.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "lunar_terrestrial_parameter_orders_9_91"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.90"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surroundingText does not show the explicit numerical values of r, D_m, M_m, and M_e used to obtain 10^-7; that final numerical step relies on standard lunar-terrestrial parameter orders not quoted in the supplied target context.",
+          "The ∼ chain is encoded via same-order positive constants; 10⁻⁷ is 1/10⁷."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tide_potential_ratio_9_91",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq91 (delta r Mm Dm Me : ℝ) : Prop :=\n  ∃ c1 c2 : ℝ, 0 < c1 ∧ 0 < c2 ∧\n    delta = c1 * (r ^ 3 * Mm / (Dm ^ 3 * Me)) ∧\n    delta = c2 * (1 / (10 : ℝ) ^ 7)",
+        "declarationCode": "theorem tide_potential_ratio_9_91 (delta r Mm Dm Me : ℝ) :\n    gfd09_eq91 delta r Mm Dm Me ↔\n      ∃ c1 c2 : ℝ, 0 < c1 ∧ 0 < c2 ∧\n        delta = c1 * (r ^ 3 * Mm / (Dm ^ 3 * Me)) ∧\n        delta = c2 * (1 / (10 : ℝ) ^ 7) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "delta",
+          "r",
+          "Mm",
+          "Dm",
+          "Me"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tide_potential_ratio_9_91",
+            "description": "Tide-potential ratio"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.91"
+    },
+    {
+      "title": "Tidal horizontal force",
+      "summary": "Dividing 9.84 by density, projecting gamma - gamma_e onto the local tangent, substituting the magnitudes in 9.82, and expanding d_m with 9.88 gives f_leftarrow approximately -3 G M_m r cos(theta)sin(theta)/D_m^3.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.92",
+        "9.84",
+        "9.82",
+        "9.88"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "local_tangent_geometry_9_92",
+          "statement": "Let k be the unit vector from Earth's center toward the moon, e_r the local radial unit vector, and e_theta a local horizontal tangent vector satisfying k·e_r = cos(theta) and k·e_theta = -sin(theta).",
+          "explanation": "This specifies the local horizontal projection and the sign convention used to obtain the component in 9.92.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.92",
+          "equations": [
+            "9.84",
+            "9.82",
+            "9.88"
+          ]
+        },
+        {
+          "key": "central_lunar_acceleration_directions_9_92",
+          "statement": "At a surface point r e_r, the lunar gravitational acceleration has magnitude gamma and points along D_m k - r e_r; the Earth-center acceleration has magnitude gamma_e and points along k.",
+          "explanation": "Equation 9.84 gives the vector difference gamma - gamma_e; its projection requires the directions of the two accelerations.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.92",
+          "equations": [
+            "9.84",
+            "9.82",
+            "9.88"
+          ]
+        },
+        {
+          "key": "small_radius_ratio_first_order_9_92",
+          "statement": "r/D_m is much less than 1, and terms of order (r/D_m)^2 and higher are neglected.",
+          "explanation": "The first-order expansion of d_m and (D_m/d_m)^3 produces the linear factor r in the target.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.92",
+          "equations": [
+            "9.84",
+            "9.82",
+            "9.88"
+          ]
+        },
+        {
+          "key": "positive_density_9_92",
+          "statement": "The fluid or mass density rho is nonzero, so equation 9.84 may be divided by rho.",
+          "explanation": "Equation 9.84 is written for force density; division by rho yields tidal acceleration.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.92",
+          "equations": [
+            "9.84",
+            "9.82",
+            "9.88"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Dividing 9.84 by density, projecting gamma - gamma_e onto the local tangent, substituting the magnitudes in 9.82, and expanding d_m with 9.88 gives f_leftarrow approximately -3 G M_m r cos(theta)sin(theta)/D_m^3.",
+        "steps": [
+          {
+            "previousExpression": "\\rho \\mathbf{f}_t = \\rho(\\boldsymbol{\\gamma}-\\boldsymbol{\\gamma}_{e})",
+            "resultExpression": "\\mathbf{f}_t = \\boldsymbol{\\gamma}-\\boldsymbol{\\gamma}_{e}",
+            "operation": "divide by nonzero density",
+            "explanation": "Eliminates rho from equation 9.84.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_density_9_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84",
+              "9.82",
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\mathbf{f}_t = \\gamma\\frac{D_m\\mathbf{k}-r\\mathbf{e}_r}{d_m}-\\gamma_e\\mathbf{k}",
+            "resultExpression": "f_\\theta = \\mathbf{f}_t\\cdot\\mathbf{e}_\\theta = -\\gamma\\frac{D_m\\sin\\theta}{d_m}+\\gamma_e\\sin\\theta",
+            "operation": "dot with the local tangent unit vector e_theta",
+            "explanation": "The radial term has zero tangential component, while k·e_theta = -sin(theta).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "local_tangent_geometry_9_92",
+              "central_lunar_acceleration_directions_9_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84",
+              "9.82",
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_\\theta = -\\gamma\\frac{D_m\\sin\\theta}{d_m}+\\gamma_e\\sin\\theta",
+            "resultExpression": "f_\\theta = \\frac{G M_m}{D_m^2}\\sin\\theta\\left[1-\\left(\\frac{D_m}{d_m}\\right)^3\\right]",
+            "operation": "substitute gamma = G M_m/d_m^2 and gamma_e = G M_m/D_m^2 and factor",
+            "explanation": "Combines the two gravitational terms using 9.82.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84",
+              "9.82",
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "d_m \\simeq D_m\\left(1-\\frac{r}{D_m}\\cos\\theta\\right)",
+            "resultExpression": "\\left(\\frac{D_m}{d_m}\\right)^3 \\simeq 1+3\\frac{r}{D_m}\\cos\\theta+\\mathcal{O}\\!\\left(\\frac{r^2}{D_m^2}\\right)",
+            "operation": "invert and expand the first-order distance approximation",
+            "explanation": "Uses 9.88 and retains only first-order terms in r/D_m.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_radius_ratio_first_order_9_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84",
+              "9.82",
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_\\theta = \\frac{G M_m}{D_m^2}\\sin\\theta\\left[1-\\left(\\frac{D_m}{d_m}\\right)^3\\right]",
+            "resultExpression": "f_{\\leftarrow} \\simeq f_\\theta \\simeq -3\\frac{G M_m}{D_m^3}r\\cos\\theta\\sin\\theta",
+            "operation": "substitute the expansion and identify the local horizontal component",
+            "explanation": "The constant and linear corrections cancel except for -3(r/D_m)cos(theta), yielding equation 9.92.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "small_radius_ratio_first_order_9_92",
+              "local_tangent_geometry_9_92"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.84",
+              "9.82",
+              "9.88"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The textbook does not display the intermediate tangential projection or explicitly define the sign convention for the arrow-labelled local horizontal component; the reconstruction relies on central lunar gravity and the stated small-r/D_m expansion.",
+          "The supplied surrounding text quotes only the phrase about simplifications above, so equation-by-equation textual evidence for 9.82, 9.84, and 9.88 is indirect.",
+          "The ≃ approximation is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tidal_horizontal_force_9_92",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq92 (fLeft G Mm Dm r theta : ℝ) : Prop :=\n  fLeft = -G * Mm / Dm ^ 3 * 3 * r * Real.cos theta * Real.sin theta",
+        "declarationCode": "theorem tidal_horizontal_force_9_92 (fLeft G Mm Dm r theta : ℝ) :\n    gfd09_eq92 fLeft G Mm Dm r theta ↔\n      fLeft = -G * Mm / Dm ^ 3 * 3 * r * Real.cos theta * Real.sin theta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "fLeft",
+          "G",
+          "Mm",
+          "Dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_horizontal_force_9_92",
+            "description": "Tidal horizontal force"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.92"
+    },
+    {
+      "title": "Tidal potential and gradient",
+      "summary": "The supplied immediate text introduces the tidal-potential representation directly rather than deriving it from an earlier numbered equation, and states that the force is obtained by taking local Cartesian derivatives of V.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.93"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "scalar_tidal_potential_9_93",
+          "statement": "A scalar tidal potential V exists, and the tidal force is obtained by locally differentiating it.",
+          "explanation": "The text introduces the tidal-potential representation directly; the displayed equation then writes the force as minus the gradient of V.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.93",
+          "equations": []
+        },
+        {
+          "key": "local_cartesian_derivatives_9_93",
+          "statement": "The partial derivatives of V are taken with respect to local Cartesian coordinates x, y, and z.",
+          "explanation": "This identifies the three components appearing in the vector on the right-hand side.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.93",
+          "equations": []
+        },
+        {
+          "key": "potential_derivatives_as_forcing_9_93",
+          "statement": "Local derivatives of the tidal potential are introduced as tidal forces in the shallow-water equations.",
+          "explanation": "The final sentence describes exactly how the potential representation is used after it has been introduced.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.93",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "The supplied immediate text introduces the tidal-potential representation directly rather than deriving it from an earlier numbered equation, and states that the force is obtained by taking local Cartesian derivatives of V.",
+        "steps": [
+          {
+            "previousExpression": "V = -(G M_m / D_m^3) (r^2 / 2) (3 cos^2(theta) - 1)",
+            "resultExpression": "f_t = -(partial V / partial x, partial V / partial y, partial V / partial z)",
+            "operation": "Represent the tidal force by the negative local Cartesian gradient of the specified scalar potential.",
+            "explanation": "The displayed target equation states this representation directly, and the text says to use local derivatives of the tidal potential as tidal forcing.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "scalar_tidal_potential_9_93",
+              "local_cartesian_derivatives_9_93",
+              "potential_derivatives_as_forcing_9_93"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The explicit origin of the displayed V is not shown in the supplied surrounding text; the text refers to Analytical Problem 9-8.",
+          "Candidate equations 9.90 and 9.92 contain tidal-force components consistent with this potential, but their surrounding text was not supplied, so a verbatim source quote linking them to this target cannot be provided here.",
+          "Vx,Vy,Vz are scalar placeholders for ∂V/∂x,∂V/∂y,∂V/∂z; ftx,fty,ftz for the force components."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tidal_potential_gradient_9_93",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq93 (V ftx fty ftz Vx Vy Vz G Mm Dm r theta : ℝ) : Prop :=\n  ftx = -Vx ∧ fty = -Vy ∧ ftz = -Vz ∧\n    V = -G * Mm / Dm ^ 3 * (r ^ 2 / 2) * (3 * (Real.cos theta) ^ 2 - 1)",
+        "declarationCode": "theorem tidal_potential_gradient_9_93 (V ftx fty ftz Vx Vy Vz G Mm Dm r theta : ℝ) :\n    gfd09_eq93 V ftx fty ftz Vx Vy Vz G Mm Dm r theta ↔\n      ftx = -Vx ∧ fty = -Vy ∧ ftz = -Vz ∧\n        V = -G * Mm / Dm ^ 3 * (r ^ 2 / 2) * (3 * (Real.cos theta) ^ 2 - 1) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "V",
+          "ftx",
+          "fty",
+          "ftz",
+          "Vx",
+          "Vy",
+          "Vz",
+          "G",
+          "Mm",
+          "Dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_potential_gradient_9_93",
+            "description": "Tidal potential and gradient"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.93"
+    },
+    {
+      "title": "Equilibrium tide elevation",
+      "summary": "In a stationary equilibrium state, the sea-surface pressure-gradient acceleration -g∇η_e cancels the tidal acceleration -∇V, so gη_e + V is constant and hence η_e = -V/g; substitution of V from 9.93 gives the displayed tidal expression and its order and numerical scale.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "9.94",
+        "9.93",
+        "9.4a",
+        "9.4b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "equilibrium_no_motion_9_94",
+          "statement": "At equilibrium the fluid is stationary and the tidal force is exactly cancelled by the pressure-gradient force.",
+          "explanation": "Eliminates velocity, acceleration, and Coriolis terms in the force balance and sets net force to zero.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.94",
+          "equations": [
+            "9.93",
+            "9.4a",
+            "9.4b"
+          ]
+        },
+        {
+          "key": "surface_height_pressure_gradient_9_94",
+          "statement": "A sea-surface elevation η produces horizontal pressure-gradient acceleration -g∇η.",
+          "explanation": "Provides the sea-surface contribution entering the equilibrium force balance.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.94",
+          "equations": [
+            "9.93",
+            "9.4a",
+            "9.4b"
+          ]
+        },
+        {
+          "key": "integration_constant_zero_9_94",
+          "statement": "The spatially constant in gη_e + V = C is set to zero, fixing zero elevation where the tidal potential is zero or by a zero-mean sea-level convention.",
+          "explanation": "Integration of zero gradient gives only a constant; the displayed η_e = -V/g selects C = 0.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.94",
+          "equations": [
+            "9.93",
+            "9.4a",
+            "9.4b"
+          ]
+        },
+        {
+          "key": "standard_earth_moon_constants_9_94",
+          "statement": "Evaluation of the numerical estimate uses standard terrestrial and lunar values, including r approximately Earth radius, lunar mass M_m, lunar distance D_m, gravitational constant G, and g.",
+          "explanation": "The surrounding text does not list these constants but the final 0.36 m figure requires them.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.94",
+          "equations": [
+            "9.93",
+            "9.4a",
+            "9.4b"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "In a stationary equilibrium state, the sea-surface pressure-gradient acceleration -g∇η_e cancels the tidal acceleration -∇V, so gη_e + V is constant and hence η_e = -V/g; substitution of V from 9.93 gives the displayed tidal expression and its order and numerical scale.",
+        "steps": [
+          {
+            "previousExpression": "V = -(G M_m / D_m^3)(r^2 / 2)(3 cos^2 θ - 1)",
+            "resultExpression": "f_t = -∇V",
+            "operation": "Take the negative gradient of the tidal potential.",
+            "explanation": "Equation 9.93 defines the tidal force as the negative gradient of the displayed potential.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "η_e(x,y)",
+            "resultExpression": "f_p = -g∇η_e",
+            "operation": "Form the pressure-gradient acceleration associated with sea-surface height.",
+            "explanation": "Equations 9.4a and 9.4b give this sea-height pressure-gradient contribution componentwise.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_height_pressure_gradient_9_94"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "f_t + f_p = -∇V - g∇η_e",
+            "resultExpression": "0",
+            "operation": "Impose zero net horizontal force in the no-motion equilibrium state.",
+            "explanation": "The tidal and pressure-gradient forces must cancel so that the water remains at rest.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "equilibrium_no_motion_9_94"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-∇V - g∇η_e = 0",
+            "resultExpression": "gη_e + V = C",
+            "operation": "Integrate the vanishing gradient.",
+            "explanation": "A vanishing gradient implies the scalar is spatially constant on the equilibrium surface.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "gη_e + V = C",
+            "resultExpression": "η_e = -V/g",
+            "operation": "Set the constant to zero and divide by g.",
+            "explanation": "This selects the standard zero-reference convention shown in the target equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "integration_constant_zero_9_94"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "η_e = -V/g and V = -(G M_m / D_m^3)(r^2 / 2)(3 cos^2 θ - 1)",
+            "resultExpression": "η_e = (G M_m / D_m^3)(r^2 / (2g))(3 cos^2 θ - 1)",
+            "operation": "Substitute V into η_e = -V/g and cancel the minus signs.",
+            "explanation": "This directly yields the main equality in 9.94.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "η_e = (G M_m / D_m^3)(r^2 / (2g))(3 cos^2 θ - 1)",
+            "resultExpression": "η_e = O((G M_m / D_m^3)(r^2 / g))",
+            "operation": "Bound the angular factor 3 cos^2 θ - 1 as order unity.",
+            "explanation": "For scale estimation on Earth the angular factor is O(1), leaving the gravitational prefactor.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "O((G M_m / D_m^3)(r^2 / g))",
+            "resultExpression": "η_e approximately 0.36 m",
+            "operation": "Insert standard Earth and Moon constants and evaluate the scale.",
+            "explanation": "The numerical figure is the order-of-magnitude equilibrium tide amplitude quoted in the textbook.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "standard_earth_moon_constants_9_94"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.93",
+              "9.4a",
+              "9.4b"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not list the numerical constants used to obtain 0.36 m; that evaluation is inferred using standard terrestrial and lunar values.",
+          "The O(.) estimate is encoded by a positive proportional bound on |etaE|; ∼0.36 m by same-order with 0.36; units are not encoded."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "equilibrium_tide_9_94",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq94 (etaE V g G Mm Dm r theta : ℝ) : Prop :=\n  etaE = -V / g ∧\n    etaE = G * Mm / Dm ^ 3 * r ^ 2 / (2 * g) * (3 * (Real.cos theta) ^ 2 - 1) ∧\n    (∃ c : ℝ, 0 < c ∧ etaE = c * (0.36 : ℝ)) ∧\n    (∃ c : ℝ, 0 < c ∧ |etaE| ≤ c * |G * Mm / Dm ^ 3 * r ^ 2 / g|)",
+        "declarationCode": "theorem equilibrium_tide_9_94 (etaE V g G Mm Dm r theta : ℝ) :\n    gfd09_eq94 etaE V g G Mm Dm r theta ↔\n      etaE = -V / g ∧\n        etaE = G * Mm / Dm ^ 3 * r ^ 2 / (2 * g) * (3 * (Real.cos theta) ^ 2 - 1) ∧\n        (∃ c : ℝ, 0 < c ∧ etaE = c * (0.36 : ℝ)) ∧\n        (∃ c : ℝ, 0 < c ∧ |etaE| ≤ c * |G * Mm / Dm ^ 3 * r ^ 2 / g|) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etaE",
+          "V",
+          "g",
+          "G",
+          "Mm",
+          "Dm",
+          "r",
+          "theta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "equilibrium_tide_9_94",
+            "description": "Equilibrium tide elevation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.94"
+    },
+    {
+      "title": "Tidal shallow-water momentum equations",
+      "summary": "The OCR-derived block numbered 9.95a in the raw text contains both shallow-water transport balances: the x-component labelled (9.95a) and the y-component labelled (9.95b); the database stores the combined block as a second 9.95b row (eq123), alongside the separate y-component row eq125. Using 7.19a/b, the depth-averaged and vertical-stress results 9.72/9.74, the tidal body force 9.93, the horizontal eddy closure 9.75, continuity 7.17 and pressure 9.95c yields the two transport balances.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.17",
+        "7.19b",
+        "9.72",
+        "9.74",
+        "9.75",
+        "9.93",
+        "9.95c",
+        "7.19a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shallow_water_depth_averaged_eq123",
+          "statement": "The layer is treated as a shallow-water layer: u and v are layer-averaged horizontal velocities, vertical acceleration and w∂v/∂z are absent from the layer momentum balance, and the layer thickness is positive.",
+          "explanation": "This permits replacing the three-dimensional momentum balance by a layer momentum balance for u and v and transport terms hu and hv.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "fixed_bottom_total_depth_continuity_eq123",
+          "statement": "The bottom is time independent, so h is the layer thickness satisfying ∂h/∂t = ∂η/∂t and (7.17) becomes ∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y = 0.",
+          "explanation": "This form of continuity is required to cancel the factor v in the expanded conservative momentum flux.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "barotropic_pressure_eq123",
+          "statement": "The shallow-water pressure p is vertically uniform, so integrating -(1/ρ0)∂p/∂y over thickness h gives -h/ρ0 ∂p/∂y.",
+          "explanation": "Equation (9.95c) has no z dependence, so the pressure gradient can be taken outside the vertical integral.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "y_component_stress_symmetry_eq123",
+          "statement": "The y-component stress balance is the component analogue of (9.74), obtained by u → v and τ^x → τ^y, giving τ^y/(ρ0 h) - τ_b^y/(ρ0 h).",
+          "explanation": "(9.74) is written for the x component; the target is its y-momentum counterpart.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "mean_field_and_eddy_closure_eq123",
+          "statement": "Depth averages of the advective products are represented by products of the mean velocities, while unresolved horizontal turbulent departures are absorbed into an eddy closure.",
+          "explanation": "(9.75) warns that averaging does not commute with the nonlinear forcing; the model equation must therefore invoke a mean-field/eddy closure.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "horizontal_mixing_on_layer_transport_eq123",
+          "statement": "Horizontal eddy mixing is modelled on the layer transport hv, contributing ∂x(A ∂x(hv)) + ∂y(A ∂y(hv)) to the integrated momentum balance, or (1/h) times this in the averaged equation.",
+          "explanation": "This closure supplies the final two terms of (9.95b); it is a model parameterization rather than an exact consequence of the depth average.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "tidal_force_body_force_eq123",
+          "statement": "The tidal acceleration -∂V/∂y acts throughout the water column, giving -h∂V/∂y before division by h.",
+          "explanation": "This distinguishes the tidal contribution from the surface wind stress, which scales as 1/h after averaging.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        },
+        {
+          "key": "positive_layer_thickness_eq123",
+          "statement": "h > 0 so that the integrated momentum balance can be divided by h.",
+          "explanation": "Division by h produces the stress terms divided by ρ0 h and the 1/h factors multiplying the horizontal-mixing divergences.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c",
+            "7.19a"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The OCR-derived block numbered 9.95a in the raw text contains both shallow-water transport balances: the x-component labelled (9.95a) and the y-component labelled (9.95b); the database stores the combined block as a second 9.95b row (eq123), alongside the separate y-component row eq125. Using 7.19a/b, the depth-averaged and vertical-stress results 9.72/9.74, the tidal body force 9.93, the horizontal eddy closure 9.75, continuity 7.17 and pressure 9.95c yields the two transport balances.",
+        "steps": [
+          {
+            "previousExpression": "7.19b together with 9.95c: ∂v/∂t + u∂v/∂x + v∂v/∂y + f u = -(1/ρ0)∂p/∂y",
+            "resultExpression": "∂(hv)/∂t + ∂(huv)/∂x + ∂(hv²)/∂y + f h u = -(h/ρ0)∂p/∂y + τ^y/ρ0 - τ_b^y/ρ0 - h∂V/∂y + ∂x(A∂x(hv)) + ∂y(A∂y(hv))",
+            "operation": "Form the layer-integrated y-momentum balance: use the depth average and transport definitions, integrate the vertical stresses, add the tidal body force, and insert the horizontal eddy closure.",
+            "explanation": "This is the conservative layer balance before converting the material derivative to advective form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shallow_water_depth_averaged_eq123",
+              "barotropic_pressure_eq123",
+              "y_component_stress_symmetry_eq123",
+              "tidal_force_body_force_eq123",
+              "mean_field_and_eddy_closure_eq123",
+              "horizontal_mixing_on_layer_transport_eq123"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c",
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂(hv)/∂t + ∂(huv)/∂x + ∂(hv²)/∂y",
+            "resultExpression": "h(∂v/∂t + u∂v/∂x + v∂v/∂y) + v(∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y)",
+            "operation": "Apply the product rule and collect the critical-point continuity factor multiplying v.",
+            "explanation": "Expanding the time derivative and both advective flux divergences exposes the continuity combination.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c",
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y",
+            "resultExpression": "0",
+            "operation": "Use the layer-thickness form of continuity (7.17).",
+            "explanation": "Cancellation of the continuity factor removes the extra v terms from the conservative momentum flux.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_bottom_total_depth_continuity_eq123"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c",
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "conservative integrated momentum balance with the expanded flux terms",
+            "resultExpression": "h(∂v/∂t + u∂v/∂x + v∂v/∂y) + f h u = -(h/ρ0)∂p/∂y + τ^y/ρ0 - τ_b^y/ρ0 - h∂V/∂y + ∂x(A∂x(hv)) + ∂y(A∂y(hv))",
+            "operation": "Substitute the expanded flux identity and the continuity result.",
+            "explanation": "The nonlinear and time-derivative terms now carry the common factor h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_bottom_total_depth_continuity_eq123"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c",
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h[∂v/∂t + u∂v/∂x + v∂v/∂y + f u] = -(h/ρ0)∂p/∂y + τ^y/ρ0 - τ_b^y/ρ0 - h∂V/∂y + ∂x(A∂x(hv)) + ∂y(A∂y(hv))",
+            "resultExpression": "∂v/∂t + u∂v/∂x + v∂v/∂y + f u = -(1/ρ0)∂p/∂y + τ^y/(ρ0 h) - τ_b^y/(ρ0 h) - ∂V/∂y + (1/h)∂x(A∂x(hv)) + (1/h)∂y(A∂y(hv))",
+            "operation": "Divide the integrated balance by h.",
+            "explanation": "This produces the target equation exactly, with wind and bottom stress scaled by 1/(ρ0 h) and horizontal mixing scaled by 1/h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_layer_thickness_eq123"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c",
+              "7.19a"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The horizontal eddy term acting on transport hv is a model closure; it is not uniquely implied by the exact depth average, consistent with the warning in (9.75).",
+          "Equation (9.74) is displayed for the x component, so its y-component analogue is used by symmetry rather than cited as a separate numbered equation.",
+          "The bottom stress τ_b^y is retained symbolically in (9.95b); substituting a drag law such as (9.77) is not part of deriving the displayed target.",
+          "The extracted block combines the equations printed as (9.95a) and (9.95b) and was indexed under the duplicate number 9.95b; this proposal is keyed by equationId so it does not collide with eq125.",
+          "This is the two-equation grouped 9.95b row (textbook tag 9.95a); keyed by equationId because 9.95b is duplicated in the extraction. Horizontal eddy-viscosity terms viscux,viscuy,viscvx,viscvy are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tidal_shallow_water_momentum_9_95b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq95b_pair\n    (ut u ux uy v f rho0 px taux taubx h Vx viscux viscuy\n     vt vx vy py tauy tauby Vy viscvx viscvy : ℝ) : Prop :=\n  ut + u * ux + v * uy - f * v =\n      -(1 / rho0) * px + taux / (rho0 * h) - taubx / (rho0 * h) - Vx + viscux + viscuy ∧\n    vt + u * vx + v * vy + f * u =\n      -(1 / rho0) * py + tauy / (rho0 * h) - tauby / (rho0 * h) - Vy + viscvx + viscvy",
+        "declarationCode": "theorem tidal_shallow_water_momentum_9_95b\n    (ut u ux uy v f rho0 px taux taubx h Vx viscux viscuy\n     vt vx vy py tauy tauby Vy viscvx viscvy : ℝ) :\n    gfd09_eq95b_pair ut u ux uy v f rho0 px taux taubx h Vx viscux viscuy\n        vt vx vy py tauy tauby Vy viscvx viscvy ↔\n      ut + u * ux + v * uy - f * v =\n          -(1 / rho0) * px + taux / (rho0 * h) - taubx / (rho0 * h) - Vx + viscux + viscuy ∧\n        vt + u * vx + v * vy + f * u =\n          -(1 / rho0) * py + tauy / (rho0 * h) - tauby / (rho0 * h) - Vy + viscvx + viscvy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "u",
+          "ux",
+          "uy",
+          "v",
+          "f",
+          "rho0",
+          "px",
+          "taux",
+          "taubx",
+          "h",
+          "Vx",
+          "viscux",
+          "viscuy",
+          "vt",
+          "vx",
+          "vy",
+          "py",
+          "tauy",
+          "tauby",
+          "Vy",
+          "viscvx",
+          "viscvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_shallow_water_momentum_9_95b",
+            "description": "Tidal shallow-water momentum equations"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq123"
+    },
+    {
+      "title": "Hydrostatic pressure with atmospheric pressure",
+      "summary": "Integrating the hydrostatic balance from the free surface z = eta down to the shallow-water reference level z = 0 and applying p(eta) = p_atm gives p = rho_0 g eta + p_atm.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "9.95c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shallow_water_model_context_9_95c",
+          "statement": "Equation 9.95c is part of a shallow-water model used to predict tides and storm surges.",
+          "explanation": "This identifies the governing-equation set as shallow-water equations, for which the pressure closure is reconstructed.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.95c",
+          "equations": []
+        },
+        {
+          "key": "hydrostatic_balance_9_95c",
+          "statement": "Vertical momentum reduces to hydrostatic balance, dp/dz = -rho_0 g.",
+          "explanation": "Hydrostatic balance relates pressure at a reference level to the sea-surface elevation.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.95c",
+          "equations": []
+        },
+        {
+          "key": "constant_reference_density_9_95c",
+          "statement": "The water column has constant reference density rho_0 in the shallow-water pressure relation.",
+          "explanation": "This permits integrating -rho_0 g over the vertical displacement eta.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.95c",
+          "equations": []
+        },
+        {
+          "key": "surface_atmospheric_pressure_9_95c",
+          "statement": "Pressure at the free surface z = eta equals the atmospheric pressure p_atm.",
+          "explanation": "This supplies the integration constant for the hydrostatic pressure profile.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.95c",
+          "equations": []
+        },
+        {
+          "key": "pressure_reference_level_9_95c",
+          "statement": "The p appearing in the shallow-water momentum equations is evaluated at the reference level z = 0, or equivalently represents a vertically uniform horizontal pressure gradient.",
+          "explanation": "Under hydrostatic balance the horizontal pressure gradient is independent of depth, so the diagnostic pressure can be written at z = 0.",
+          "explicitInSource": false,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.95c",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Integrating the hydrostatic balance from the free surface z = eta down to the shallow-water reference level z = 0 and applying p(eta) = p_atm gives p = rho_0 g eta + p_atm.",
+        "steps": [
+          {
+            "previousExpression": "dp/dz = -rho_0 g",
+            "resultExpression": "p(0) = p(eta) + rho_0 g eta",
+            "operation": "Integrate the hydrostatic balance vertically from z = eta to z = 0.",
+            "explanation": "Constant reference density makes the vertical pressure difference equal to rho_0 g eta.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "hydrostatic_balance_9_95c",
+              "constant_reference_density_9_95c",
+              "pressure_reference_level_9_95c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "p(eta) = p_atm",
+            "resultExpression": "p = rho_0 g eta + p_atm",
+            "operation": "Apply the free-surface pressure boundary condition and identify p with p(0).",
+            "explanation": "Substituting the atmospheric pressure at z = eta gives the pressure used in equation 9.95c.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "surface_atmospheric_pressure_9_95c",
+              "pressure_reference_level_9_95c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The supplied surrounding text does not explicitly write the hydrostatic balance or the free-surface pressure boundary condition, so these were reconstructed as implicit shallow-water assumptions."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "hydrostatic_pressure_9_95c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq95c (p rho0 g eta patm : ℝ) : Prop :=\n  p = rho0 * g * eta + patm",
+        "declarationCode": "theorem hydrostatic_pressure_9_95c (p rho0 g eta patm : ℝ) :\n    gfd09_eq95c p rho0 g eta patm ↔ p = rho0 * g * eta + patm :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "p",
+          "rho0",
+          "g",
+          "eta",
+          "patm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "hydrostatic_pressure_9_95c",
+            "description": "Hydrostatic pressure with atmospheric pressure"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.95c"
+    },
+    {
+      "title": "Tidal shallow-water v-momentum equation",
+      "summary": "The target is the y-component shallow-water transport balance obtained from the base shallow-water momentum equation, integrated vertical stresses, tidal body force, and a horizontal eddy closure on transport; expanding the conservative transport terms, using continuity (7.17) to cancel the flux-divergence factor, and dividing by h yields (9.95b).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "7.17",
+        "7.19b",
+        "9.72",
+        "9.74",
+        "9.75",
+        "9.93",
+        "9.95c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "shallow_water_depth_averaged_eq125",
+          "statement": "The layer is treated as a shallow-water layer: u and v are layer-averaged horizontal velocities, vertical acceleration and w∂v/∂z are absent from the layer momentum balance, and the layer thickness is positive.",
+          "explanation": "This permits replacing the three-dimensional momentum balance by a layer momentum balance for u and v and transport terms hu and hv.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "fixed_bottom_total_depth_continuity_eq125",
+          "statement": "The bottom is time independent, so h is the layer thickness satisfying ∂h/∂t = ∂η/∂t and (7.17) becomes ∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y = 0.",
+          "explanation": "This form of continuity is required to cancel the factor v in the expanded conservative momentum flux.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "barotropic_pressure_eq125",
+          "statement": "The shallow-water pressure p is vertically uniform, so integrating -(1/ρ0)∂p/∂y over thickness h gives -h/ρ0 ∂p/∂y.",
+          "explanation": "Equation (9.95c) has no z dependence, so the pressure gradient can be taken outside the vertical integral.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "y_component_stress_symmetry_eq125",
+          "statement": "The y-component stress balance is the component analogue of (9.74), obtained by u → v and τ^x → τ^y, giving τ^y/(ρ0 h) - τ_b^y/(ρ0 h).",
+          "explanation": "(9.74) is written for the x component; the target is its y-momentum counterpart.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "mean_field_and_eddy_closure_eq125",
+          "statement": "Depth averages of the advective products are represented by products of the mean velocities, while unresolved horizontal turbulent departures are absorbed into an eddy closure.",
+          "explanation": "(9.75) warns that averaging does not commute with the nonlinear forcing; the model equation must therefore invoke a mean-field/eddy closure.",
+          "explicitInSource": false,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "horizontal_mixing_on_layer_transport_eq125",
+          "statement": "Horizontal eddy mixing is modelled on the layer transport hv, contributing ∂x(A ∂x(hv)) + ∂y(A ∂y(hv)) to the integrated momentum balance, or (1/h) times this in the averaged equation.",
+          "explanation": "This closure supplies the final two terms of (9.95b); it is a model parameterization rather than an exact consequence of the depth average.",
+          "explicitInSource": false,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "tidal_force_body_force_eq125",
+          "statement": "The tidal acceleration -∂V/∂y acts throughout the water column, giving -h∂V/∂y before division by h.",
+          "explanation": "This distinguishes the tidal contribution from the surface wind stress, which scales as 1/h after averaging.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        },
+        {
+          "key": "positive_layer_thickness_eq125",
+          "statement": "h > 0 so that the integrated momentum balance can be divided by h.",
+          "explanation": "Division by h produces the stress terms divided by ρ0 h and the 1/h factors multiplying the horizontal-mixing divergences.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "7.17",
+            "7.19b",
+            "9.72",
+            "9.74",
+            "9.75",
+            "9.93",
+            "9.95c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The target is the y-component shallow-water transport balance obtained from the base shallow-water momentum equation, integrated vertical stresses, tidal body force, and a horizontal eddy closure on transport; expanding the conservative transport terms, using continuity (7.17) to cancel the flux-divergence factor, and dividing by h yields (9.95b).",
+        "steps": [
+          {
+            "previousExpression": "7.19b together with 9.95c: ∂v/∂t + u∂v/∂x + v∂v/∂y + f u = -(1/ρ0)∂p/∂y",
+            "resultExpression": "∂(hv)/∂t + ∂(huv)/∂x + ∂(hv²)/∂y + f h u = -(h/ρ0)∂p/∂y + τ^y/ρ0 - τ_b^y/ρ0 - h∂V/∂y + ∂x(A∂x(hv)) + ∂y(A∂y(hv))",
+            "operation": "Form the layer-integrated y-momentum balance: use the depth average and transport definitions, integrate the vertical stresses, add the tidal body force, and insert the horizontal eddy closure.",
+            "explanation": "This is the conservative layer balance before converting the material derivative to advective form.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "shallow_water_depth_averaged_eq125",
+              "barotropic_pressure_eq125",
+              "y_component_stress_symmetry_eq125",
+              "tidal_force_body_force_eq125",
+              "mean_field_and_eddy_closure_eq125",
+              "horizontal_mixing_on_layer_transport_eq125"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂(hv)/∂t + ∂(huv)/∂x + ∂(hv²)/∂y",
+            "resultExpression": "h(∂v/∂t + u∂v/∂x + v∂v/∂y) + v(∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y)",
+            "operation": "Apply the product rule and collect the critical-point continuity factor multiplying v.",
+            "explanation": "Expanding the time derivative and both advective flux divergences exposes the continuity combination.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y",
+            "resultExpression": "0",
+            "operation": "Use the layer-thickness form of continuity (7.17).",
+            "explanation": "Cancellation of the continuity factor removes the extra v terms from the conservative momentum flux.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_bottom_total_depth_continuity_eq125"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "conservative integrated momentum balance with the expanded flux terms",
+            "resultExpression": "h(∂v/∂t + u∂v/∂x + v∂v/∂y) + f h u = -(h/ρ0)∂p/∂y + τ^y/ρ0 - τ_b^y/ρ0 - h∂V/∂y + ∂x(A∂x(hv)) + ∂y(A∂y(hv))",
+            "operation": "Substitute the expanded flux identity and the continuity result.",
+            "explanation": "The nonlinear and time-derivative terms now carry the common factor h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fixed_bottom_total_depth_continuity_eq125"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "h[∂v/∂t + u∂v/∂x + v∂v/∂y + f u] = -(h/ρ0)∂p/∂y + τ^y/ρ0 - τ_b^y/ρ0 - h∂V/∂y + ∂x(A∂x(hv)) + ∂y(A∂y(hv))",
+            "resultExpression": "∂v/∂t + u∂v/∂x + v∂v/∂y + f u = -(1/ρ0)∂p/∂y + τ^y/(ρ0 h) - τ_b^y/(ρ0 h) - ∂V/∂y + (1/h)∂x(A∂x(hv)) + (1/h)∂y(A∂y(hv))",
+            "operation": "Divide the integrated balance by h.",
+            "explanation": "This produces the target equation exactly, with wind and bottom stress scaled by 1/(ρ0 h) and horizontal mixing scaled by 1/h.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "positive_layer_thickness_eq125"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "7.17",
+              "7.19b",
+              "9.72",
+              "9.74",
+              "9.75",
+              "9.93",
+              "9.95c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The horizontal eddy term acting on transport hv is a model closure; it is not uniquely implied by the exact depth average, consistent with the warning in (9.75).",
+          "Equation (9.74) is displayed for the x component, so its y-component analogue is used by symmetry rather than cited as a separate numbered equation.",
+          "The bottom stress τ_b^y is retained symbolically in (9.95b); substituting a drag law such as (9.77) is not part of deriving the displayed target.",
+          "This is the v-component 9.95b row; keyed by equationId because 9.95b is duplicated in the extraction. Horizontal eddy-viscosity terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "tidal_shallow_water_v_momentum_9_95b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq95b_v\n    (vt u vx v vy f rho0 py tauy tauby h Vy viscvx viscvy : ℝ) : Prop :=\n  vt + u * vx + v * vy + f * u =\n    -(1 / rho0) * py + tauy / (rho0 * h) - tauby / (rho0 * h) - Vy + viscvx + viscvy",
+        "declarationCode": "theorem tidal_shallow_water_v_momentum_9_95b\n    (vt u vx v vy f rho0 py tauy tauby h Vy viscvx viscvy : ℝ) :\n    gfd09_eq95b_v vt u vx v vy f rho0 py tauy tauby h Vy viscvx viscvy ↔\n      vt + u * vx + v * vy + f * u =\n        -(1 / rho0) * py + tauy / (rho0 * h) - tauby / (rho0 * h) - Vy + viscvx + viscvy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "u",
+          "vx",
+          "v",
+          "vy",
+          "f",
+          "rho0",
+          "py",
+          "tauy",
+          "tauby",
+          "h",
+          "Vy",
+          "viscvx",
+          "viscvy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "tidal_shallow_water_v_momentum_9_95b",
+            "description": "Tidal shallow-water v-momentum equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch09-eq125"
+    },
+    {
+      "title": "Patankar bottom-stress discretization",
+      "summary": "Equation 9.96 follows by applying the suggested Patankar time-level treatment to the quadratic bottom-stress relation 9.77, evaluating the speed factor at time level n and the velocity factors at time level n+1.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "9.96",
+        "9.77"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "quadratic_bottom_drag_selected_9_96",
+          "statement": "The bottom stress uses the nonlinear quadratic drag relation from equation 9.77 rather than the linear relation.",
+          "explanation": "The target retains the quadratic factor sqrt(u^2+v^2) and the drag coefficient C_d, so the nonlinear rather than linear bottom-stress option is selected.",
+          "explicitInSource": true,
+          "kind": "source-premise",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.96",
+          "equations": [
+            "9.77"
+          ]
+        },
+        {
+          "key": "patankar_time_level_split_9_96",
+          "statement": "In the Patankar discretization, the nonlinear magnitude sqrt((u^n)^2+(v^n)^2) is evaluated at the known time level n, while the multiplied velocity component is treated implicitly at the new time level n+1.",
+          "explanation": "This time-level split converts the nonlinear expression in 9.77 into a linear-in-the-new-velocity coefficient multiplying u^{n+1} or v^{n+1}.",
+          "explicitInSource": true,
+          "kind": "discretization",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "9.96",
+          "equations": [
+            "9.77"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 9.96 follows by applying the suggested Patankar time-level treatment to the quadratic bottom-stress relation 9.77, evaluating the speed factor at time level n and the velocity factors at time level n+1.",
+        "steps": [
+          {
+            "previousExpression": "tau_b^x = -rho_0 C_d sqrt(u^2 + v^2) u",
+            "resultExpression": "tau_b^x = -rho_0 C_d sqrt((u^n)^2 + (v^n)^2) u^{n+1}",
+            "operation": "Lag the nonlinear speed factor to time level n and replace u by the implicit unknown u^{n+1}.",
+            "explanation": "This is the x-component of the Patankar time discretization of the quadratic bottom-stress law.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "quadratic_bottom_drag_selected_9_96",
+              "patankar_time_level_split_9_96"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.77"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "tau_b^y = -rho_0 C_d sqrt(u^2 + v^2) v",
+            "resultExpression": "tau_b^y = -rho_0 C_d sqrt((u^n)^2 + (v^n)^2) v^{n+1}",
+            "operation": "Lag the nonlinear speed factor to time level n and replace v by the implicit unknown v^{n+1}.",
+            "explanation": "This is the y-component of the same discretization and yields the second expression in 9.96.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "quadratic_bottom_drag_selected_9_96",
+              "patankar_time_level_split_9_96"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "9.77"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Section 14.6 is not included in the supplied context, so the general Patankar procedure is not reproduced; the particular lagging/implicit split used here is explicit in equation 9.96 itself.",
+          "un,vn are the nth-level velocities; unext,vnext the (n+1)th-level velocities."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "patankar_bottom_stress_9_96",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd09_eq96 (taubx tauby rho0 Cd un vn unext vnext : ℝ) : Prop :=\n  taubx = -rho0 * Cd * Real.sqrt (un ^ 2 + vn ^ 2) * unext ∧\n    tauby = -rho0 * Cd * Real.sqrt (un ^ 2 + vn ^ 2) * vnext",
+        "declarationCode": "theorem patankar_bottom_stress_9_96 (taubx tauby rho0 Cd un vn unext vnext : ℝ) :\n    gfd09_eq96 taubx tauby rho0 Cd un vn unext vnext ↔\n      taubx = -rho0 * Cd * Real.sqrt (un ^ 2 + vn ^ 2) * unext ∧\n        tauby = -rho0 * Cd * Real.sqrt (un ^ 2 + vn ^ 2) * vnext :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "taubx",
+          "tauby",
+          "rho0",
+          "Cd",
+          "un",
+          "vn",
+          "unext",
+          "vnext"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "patankar_bottom_stress_9_96",
+            "description": "Patankar bottom-stress discretization"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "9.96"
     }
   ]
 }
