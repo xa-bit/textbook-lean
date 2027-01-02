@@ -1553,3 +1553,10 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq001, 12.1–12.14, eq005 and eq018 (combined 933→951; progressive 845→863). Results: 15 kernel_verified + 3 semantic_reviewed (12.4, 12.10, 12.13).
 - Formalization: isopycnal chain-rule identities eq001/12.1/12.2; hydrostatic relation 12.3 and pressure-gradient transformation eq005; Montgomery potential 12.4/12.5; isopycnal vertical velocity 12.6 and material derivative 12.7; momentum equations 12.8a/b and layer continuity 12.9; layer thickness 12.10, bottom interface 12.11, interface recursion 12.12, first-interface pressure 12.13, pressure recursion 12.14, two-layer example eq018. Derivative terms are scalar placeholders; chained equalities are conjunctions.
 - Chapter 12: 0→18/53 verified (15 kernel_verified + 3 semantic_reviewed; 35 extracted). Global: 951 verified (776 kernel_verified + 175 semantic_reviewed), extracted 641. Reinsert: ch12 inserted 35 / skipped 18; derivations 1237. typecheck, lake build (20353 jobs), npm test 38/38 pass.
+
+
+## 131. Chapter 12 Lean batch 2: layered models, reduced gravity, PV and CFL (18 equations)
+
+- Added fixtures for eq019, eq020, 12.15–12.29 and eq023/eq024/eq025 (combined 951→969; progressive 863→881). Results: 10 kernel_verified + 8 semantic_reviewed (eq019/eq020/eq023/eq024/eq025/12.20/12.27/12.29).
+- Formalization: two/three-layer interface and pressure examples eq019/eq020; reduced gravity 12.15; zero-pressure interface 12.16 (implication); one/two/three-layer reduced-gravity setups eq023–eq025 (variable pressures left free); stratification scale 12.17; relative vorticity 12.20, PV 12.21; CFL conditions 12.22/12.23 (O(1) encoded by a positive bounding constant); total-depth 12.24 (source RHS missing, interpreted as 0) and surface continuity 12.25; depth/transport sums 12.26–12.28 (Fin m sums); surface pressure 12.29.
+- Chapter 12: 18→36/53 verified (25 kernel_verified + 11 semantic_reviewed; 17 extracted). Global: 969 verified (786 kernel_verified + 183 semantic_reviewed), extracted 623. Reinsert: ch12 inserted 17 / skipped 36; derivations 1237. typecheck, lake build (20389 jobs), npm test 38/38 pass.

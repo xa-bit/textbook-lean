@@ -126466,6 +126466,1540 @@
         "fidelityGaps": []
       },
       "equationId": "book_gfd_ce60786f-ch12-eq018"
+    },
+    {
+      "title": "Two-layer interface and pressure example",
+      "summary": "Two-layer entry of Table 12.1: recursively applying z_{k−1}=z_k+h_k and P_{k+1}=P_k+Δρ g z_k gives the two interface depths and two Montgomery potentials.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.11",
+        "12.12",
+        "12.13",
+        "12.14",
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "atmospheric_pressure_constant_eq019",
+          "statement": "Atmospheric pressure is spatially constant and omitted from P1.",
+          "explanation": "Standard simplification in Table 12.1.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "12.11",
+            "12.12",
+            "12.13",
+            "12.14",
+            "12.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Two-layer entry of Table 12.1: recursively applying z_{k−1}=z_k+h_k and P_{k+1}=P_k+Δρ g z_k gives the two interface depths and two Montgomery potentials.",
+        "steps": [
+          {
+            "previousExpression": "z2=b; z1=z2+h2; z0=z1+h1",
+            "resultExpression": "z0=h1+h2+b, z1=h2+b",
+            "operation": "Apply 12.12 upward with m=2.",
+            "explanation": "Two active layers above bottom b.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.11",
+              "12.12",
+              "12.13",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P1=ρ0 g z0; P2=P1+Δρ g z1",
+            "resultExpression": "P1=ρ0 g(h1+h2+b); P2=ρ0 g h1+ρ0(g+g′)(h2+b)",
+            "operation": "Apply 12.13-12.14 and substitute g′=Δρ g/ρ0.",
+            "explanation": "Gives the Table 12.1 two-layer potentials.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.11",
+              "12.12",
+              "12.13",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "A conjunction of the five layer-interface/pressure equalities."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_layer_example_019",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq019\n    (z0 z1 z2 h1 h2 b P1 P2 rho0 g gprime : ℝ) : Prop :=\n  z0 = h1 + h2 + b ∧ P1 = rho0 * g * (h1 + h2 + b) ∧\n    z1 = h2 + b ∧ P2 = rho0 * g * h1 + rho0 * (g + gprime) * (h2 + b) ∧\n    z2 = b",
+        "declarationCode": "theorem two_layer_example_019\n    (z0 z1 z2 h1 h2 b P1 P2 rho0 g gprime : ℝ) :\n    gfd12_eq019 z0 z1 z2 h1 h2 b P1 P2 rho0 g gprime ↔\n      z0 = h1 + h2 + b ∧ P1 = rho0 * g * (h1 + h2 + b) ∧\n        z1 = h2 + b ∧ P2 = rho0 * g * h1 + rho0 * (g + gprime) * (h2 + b) ∧\n        z2 = b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "z0",
+          "z1",
+          "z2",
+          "h1",
+          "h2",
+          "b",
+          "P1",
+          "P2",
+          "rho0",
+          "g",
+          "gprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_layer_example_019",
+            "description": "Two-layer interface and pressure example"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq019"
+    },
+    {
+      "title": "Three-layer interface and pressure example",
+      "summary": "Three-layer entry of Table 12.1: repeating the interface and potential recursions for m=3 produces the three depths and Montgomery potentials.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.11",
+        "12.12",
+        "12.13",
+        "12.14",
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "atmospheric_pressure_constant_eq020",
+          "statement": "Atmospheric pressure is spatially constant and omitted from P1.",
+          "explanation": "Standard simplification in Table 12.1.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "12.11",
+            "12.12",
+            "12.13",
+            "12.14",
+            "12.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Three-layer entry of Table 12.1: repeating the interface and potential recursions for m=3 produces the three depths and Montgomery potentials.",
+        "steps": [
+          {
+            "previousExpression": "z3=b; z2=z3+h3; z1=z2+h2; z0=z1+h1",
+            "resultExpression": "z0=h1+h2+h3+b; z1=h2+h3+b; z2=h3+b",
+            "operation": "Apply 12.12 upward with m=3.",
+            "explanation": "Three active layers.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.11",
+              "12.12",
+              "12.13",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P1=ρ0g z0; P2=P1+Δρg z1; P3=P2+Δρg z2",
+            "resultExpression": "P1=ρ0g(h1+h2+h3+b); P2=ρ0gh1+ρ0(g+g′)(h2+h3+b); P3=ρ0gh1+ρ0(g+g′)h2+ρ0(g+2g′)(h3+b)",
+            "operation": "Apply 12.14 and 12.15 repeatedly.",
+            "explanation": "Gives the Table 12.1 three-layer entries.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.11",
+              "12.12",
+              "12.13",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "A conjunction of the seven layer-interface/pressure equalities; P3 combines the source's line-broken terms."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "three_layer_example_020",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq020\n    (z0 z1 z2 z3 h1 h2 h3 b P1 P2 P3 rho0 g gprime : ℝ) : Prop :=\n  z0 = h1 + h2 + h3 + b ∧ P1 = rho0 * g * (h1 + h2 + h3 + b) ∧\n    z1 = h2 + h3 + b ∧ P2 = rho0 * g * h1 + rho0 * (g + gprime) * (h2 + h3 + b) ∧\n    z2 = h3 + b ∧\n    P3 = rho0 * g * h1 + rho0 * (g + gprime) * h2 + rho0 * (g + 2 * gprime) * (h3 + b) ∧\n    z3 = b",
+        "declarationCode": "theorem three_layer_example_020\n    (z0 z1 z2 z3 h1 h2 h3 b P1 P2 P3 rho0 g gprime : ℝ) :\n    gfd12_eq020 z0 z1 z2 z3 h1 h2 h3 b P1 P2 P3 rho0 g gprime ↔\n      z0 = h1 + h2 + h3 + b ∧ P1 = rho0 * g * (h1 + h2 + h3 + b) ∧\n        z1 = h2 + h3 + b ∧ P2 = rho0 * g * h1 + rho0 * (g + gprime) * (h2 + h3 + b) ∧\n        z2 = h3 + b ∧\n        P3 = rho0 * g * h1 + rho0 * (g + gprime) * h2 +\n          rho0 * (g + 2 * gprime) * (h3 + b) ∧\n        z3 = b :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "z0",
+          "z1",
+          "z2",
+          "z3",
+          "h1",
+          "h2",
+          "h3",
+          "b",
+          "P1",
+          "P2",
+          "P3",
+          "rho0",
+          "g",
+          "gprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "three_layer_example_020",
+            "description": "Three-layer interface and pressure example"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq020"
+    },
+    {
+      "title": "Reduced gravity definition",
+      "summary": "Equation 12.15 defines the reduced gravity g′ = (Δρ/ρ0) g as a notational convenience for layered models.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "reference_density_nonzero_12_15",
+          "statement": "ρ0 > 0 is the density of the uppermost layer.",
+          "explanation": "Needed for the definition.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.15",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation 12.15 defines the reduced gravity g′ = (Δρ/ρ0) g as a notational convenience for layered models.",
+        "steps": [
+          {
+            "previousExpression": "density jump Δρ and reference density ρ0",
+            "resultExpression": "g′ = Δρ g / ρ0",
+            "operation": "Define the reduced gravity.",
+            "explanation": "It replaces g in the buoyancy/pressure terms of layered equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "reduced_gravity_12_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq15 (gprime DeltaRho rho0 g : ℝ) : Prop :=\n  gprime = DeltaRho / rho0 * g",
+        "declarationCode": "theorem reduced_gravity_12_15 (gprime DeltaRho rho0 g : ℝ) :\n    gfd12_eq15 gprime DeltaRho rho0 g ↔ gprime = DeltaRho / rho0 * g :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gprime",
+          "DeltaRho",
+          "rho0",
+          "g"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "reduced_gravity_12_15",
+            "description": "Reduced gravity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.15"
+    },
+    {
+      "title": "Zero-pressure second interface relation",
+      "summary": "For a single reduced-gravity layer over a motionless abyss (P2=0), the layer recursions give P1=−Δρg z1=ρ0g z0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.16",
+        "12.12",
+        "12.13",
+        "12.14"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "motionless_abyss_12_16",
+          "statement": "The lowest layer is infinitely deep and at rest, so P_{m+1}=0.",
+          "explanation": "Figure 12-3 and the text preceding 12.16.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.16",
+          "equations": [
+            "12.12",
+            "12.13",
+            "12.14"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "For a single reduced-gravity layer over a motionless abyss (P2=0), the layer recursions give P1=−Δρg z1=ρ0g z0.",
+        "steps": [
+          {
+            "previousExpression": "P2=0 and P2=P1+Δρg z1 (12.14)",
+            "resultExpression": "P1=−Δρg z1",
+            "operation": "Set the abyssal Montgomery potential to zero.",
+            "explanation": "The deep layer is motionless and infinitely deep, so its potential is an arbitrary constant set to zero.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.13",
+              "12.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P1=−Δρg z1 and P1=ρ0g z0 (12.13)",
+            "resultExpression": "−Δρg z1 = ρ0g z0, i.e. P1=−Δρg z1=ρ0g z0",
+            "operation": "Equate the two expressions for P1.",
+            "explanation": "This is 12.16.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.13",
+              "12.14"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Stated as an implication from P2=0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_zero_interface_12_16",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq16 (P2 P1 DeltaRho g z1 rho0 z0 : ℝ) : Prop :=\n  P2 = 0 → P1 = -DeltaRho * g * z1 ∧ P1 = rho0 * g * z0",
+        "declarationCode": "theorem pressure_zero_interface_12_16 (P2 P1 DeltaRho g z1 rho0 z0 : ℝ) :\n    gfd12_eq16 P2 P1 DeltaRho g z1 rho0 z0 ↔\n      P2 = 0 → P1 = -DeltaRho * g * z1 ∧ P1 = rho0 * g * z0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "P2",
+          "P1",
+          "DeltaRho",
+          "g",
+          "z1",
+          "rho0",
+          "z0"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_zero_interface_12_16",
+            "description": "Zero-pressure second interface relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.16"
+    },
+    {
+      "title": "One-layer depth and pressure setup",
+      "summary": "One-layer rigid-lid entry of Table 12.2: z0=0 and h1=h fixed give z1=−h1; P1 remains the independent pressure variable.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.12",
+        "12.16"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_eq023",
+          "statement": "z0=0, so the free surface is absent; there are m−1 independent thicknesses.",
+          "explanation": "Definition of the rigid-lid approximation in section 12.2.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "12.12",
+            "12.16"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "One-layer rigid-lid entry of Table 12.2: z0=0 and h1=h fixed give z1=−h1; P1 remains the independent pressure variable.",
+        "steps": [
+          {
+            "previousExpression": "Rigid lid z0=0 and 12.12 with m=1",
+            "resultExpression": "z1=−h1; h1=h fixed",
+            "operation": "Set the surface displacement to zero and fix the layer thickness.",
+            "explanation": "Rigid-lid models remove surface gravity waves.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "One-layer hydrostatic relation",
+            "resultExpression": "P1 variable",
+            "operation": "The rigid lid eliminates the surface-degree-of-freedom constraint; P1 is solved from the momentum equations.",
+            "explanation": "See Table 12.2.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.16"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "P1 is an unrestricted variable (the source marks it 'variable'); only depth relations are constrained."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "one_layer_depth_023",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq023 (z1 h1 h P1 : ℝ) : Prop :=\n  z1 = -h1 ∧ h1 = h",
+        "declarationCode": "theorem one_layer_depth_023 (z1 h1 h P1 : ℝ) :\n    gfd12_eq023 z1 h1 h P1 ↔ z1 = -h1 ∧ h1 = h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "z1",
+          "h1",
+          "h",
+          "P1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "one_layer_depth_023",
+            "description": "One-layer depth and pressure setup"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq023"
+    },
+    {
+      "title": "Two-layer reduced-gravity pressure setup",
+      "summary": "Two-layer rigid-lid entry of Table 12.2: with z0=0 the interface recursion fixes z1=−h1, z2=−h1−h2, h1+h2=h, while 12.14 and 12.15 give P1=P2+ρ0g′h1.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.12",
+        "12.14",
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_eq024",
+          "statement": "z0=0 and h1+h2=h is fixed.",
+          "explanation": "Rigid-lid assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "12.12",
+            "12.14",
+            "12.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Two-layer rigid-lid entry of Table 12.2: with z0=0 the interface recursion fixes z1=−h1, z2=−h1−h2, h1+h2=h, while 12.14 and 12.15 give P1=P2+ρ0g′h1.",
+        "steps": [
+          {
+            "previousExpression": "z0=0; z1=z2+h2; z0=z1+h1",
+            "resultExpression": "z1=−h1, z2=−h1−h2, h1+h2=h",
+            "operation": "Apply 12.12 with z0=0 and m=2.",
+            "explanation": "The total depth h is fixed under the rigid lid.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "P1=P2+Δρg h1",
+            "resultExpression": "P1=P2+ρ0 g′ h1",
+            "operation": "Use 12.14 with z1=−h1 and 12.15.",
+            "explanation": "Table 12.2 two-layer entry.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "P2 is unrestricted (variable)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "two_layer_reduced_gravity_024",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq024\n    (z1 z2 h1 h2 h P1 P2 rho0 gprime : ℝ) : Prop :=\n  z1 = -h1 ∧ P1 = P2 + rho0 * gprime * h1 ∧\n    z2 = -h1 - h2 ∧ h1 + h2 = h",
+        "declarationCode": "theorem two_layer_reduced_gravity_024\n    (z1 z2 h1 h2 h P1 P2 rho0 gprime : ℝ) :\n    gfd12_eq024 z1 z2 h1 h2 h P1 P2 rho0 gprime ↔\n      z1 = -h1 ∧ P1 = P2 + rho0 * gprime * h1 ∧\n        z2 = -h1 - h2 ∧ h1 + h2 = h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "z1",
+          "z2",
+          "h1",
+          "h2",
+          "h",
+          "P1",
+          "P2",
+          "rho0",
+          "gprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "two_layer_reduced_gravity_024",
+            "description": "Two-layer reduced-gravity pressure setup"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq024"
+    },
+    {
+      "title": "Three-layer reduced-gravity pressure setup",
+      "summary": "Three-layer rigid-lid entry of Table 12.2: z0=0 fixes the interface depths by 12.12; repeated application of 12.14 with g′ gives the three Montgomery-potential relations.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.12",
+        "12.14",
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "rigid_lid_eq025",
+          "statement": "z0=0 and total thickness h is fixed.",
+          "explanation": "Rigid-lid assumption.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "12.12",
+            "12.14",
+            "12.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Three-layer rigid-lid entry of Table 12.2: z0=0 fixes the interface depths by 12.12; repeated application of 12.14 with g′ gives the three Montgomery-potential relations.",
+        "steps": [
+          {
+            "previousExpression": "z0=0 and m=3 in 12.12",
+            "resultExpression": "z1=−h1, z2=−h1−h2, z3=−h1−h2−h3, h1+h2+h3=h",
+            "operation": "Solve the interface recursions downward from the rigid lid.",
+            "explanation": "Total depth fixed.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "Apply 12.14 successively at z1 and z2",
+            "resultExpression": "P1=P3+ρ0g′(2h1+h2), P2=P3+ρ0g′(h1+h2), P3 variable",
+            "operation": "Substitute z1,z2 and use 12.15.",
+            "explanation": "Gives the Table 12.2 three-layer entries.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12",
+              "12.14",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "P3 is unrestricted (variable)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "three_layer_reduced_gravity_025",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq025\n    (z1 z2 z3 h1 h2 h3 h P1 P2 P3 rho0 gprime : ℝ) : Prop :=\n  z1 = -h1 ∧ P1 = P3 + rho0 * gprime * (2 * h1 + h2) ∧\n    z2 = -h1 - h2 ∧ P2 = P3 + rho0 * gprime * (h1 + h2) ∧\n    z3 = -h1 - h2 - h3 ∧ h1 + h2 + h3 = h",
+        "declarationCode": "theorem three_layer_reduced_gravity_025\n    (z1 z2 z3 h1 h2 h3 h P1 P2 P3 rho0 gprime : ℝ) :\n    gfd12_eq025 z1 z2 z3 h1 h2 h3 h P1 P2 P3 rho0 gprime ↔\n      z1 = -h1 ∧ P1 = P3 + rho0 * gprime * (2 * h1 + h2) ∧\n        z2 = -h1 - h2 ∧ P2 = P3 + rho0 * gprime * (h1 + h2) ∧\n        z3 = -h1 - h2 - h3 ∧ h1 + h2 + h3 = h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "z1",
+          "z2",
+          "z3",
+          "h1",
+          "h2",
+          "h3",
+          "h",
+          "P1",
+          "P2",
+          "P3",
+          "rho0",
+          "gprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "three_layer_reduced_gravity_025",
+            "description": "Three-layer reduced-gravity pressure setup"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq025"
+    },
+    {
+      "title": "Stratification scale from density",
+      "summary": "The buoyancy frequency N² = −(g/ρ0)dρ/dz is approximated over a layer of thickness H by g′/H.",
+      "category": "approximation",
+      "sourceEquationNumbers": [
+        "12.17",
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "uniform_density_gradient_12_17",
+          "statement": "The density change Δρ occurs over a typical layer thickness H.",
+          "explanation": "The text says 'an approximate expression'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.17",
+          "equations": [
+            "12.15"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The buoyancy frequency N² = −(g/ρ0)dρ/dz is approximated over a layer of thickness H by g′/H.",
+        "steps": [
+          {
+            "previousExpression": "N² = −(g/ρ0) dρ/dz",
+            "resultExpression": "N² ≈ (g/ρ0) Δρ/H",
+            "operation": "Replace the density gradient by the finite difference Δρ/H across a layer.",
+            "explanation": "H is a typical layer thickness.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "N² ≈ (g/ρ0)Δρ/H",
+            "resultExpression": "N² = g′/H",
+            "operation": "Use 12.15.",
+            "explanation": "This is the layered analogue of the stratification frequency squared.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Chain of equalities; the ≃ approximation is encoded as equality."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "stratification_scale_12_17",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq17 (N2 g rho0 drho_dz DeltaRho H gprime : ℝ) : Prop :=\n  N2 = -(g / rho0) * drho_dz ∧ N2 = (g / rho0) * (DeltaRho / H) ∧ N2 = gprime / H",
+        "declarationCode": "theorem stratification_scale_12_17 (N2 g rho0 drho_dz DeltaRho H gprime : ℝ) :\n    gfd12_eq17 N2 g rho0 drho_dz DeltaRho H gprime ↔\n      N2 = -(g / rho0) * drho_dz ∧ N2 = (g / rho0) * (DeltaRho / H) ∧\n        N2 = gprime / H :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "rho0",
+          "drho_dz",
+          "DeltaRho",
+          "H",
+          "gprime"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "stratification_scale_12_17",
+            "description": "Stratification scale from density"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.17"
+    },
+    {
+      "title": "Relative vorticity definition",
+      "summary": "Equation 12.20 defines the relative vorticity ζ = ∂v/∂x − ∂u/∂y.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.20"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 12.20 defines the relative vorticity ζ = ∂v/∂x − ∂u/∂y.",
+        "steps": [
+          {
+            "previousExpression": "the horizontal velocity components u and v",
+            "resultExpression": "ζ = ∂v/∂x − ∂u/∂y",
+            "operation": "Define the relative vorticity from the horizontal velocity gradient.",
+            "explanation": "This is the conventional vertical component of the curl.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "dvdx,dudy are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "relative_vorticity_12_20",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq20 (zeta dvdx dudy : ℝ) : Prop :=\n  zeta = dvdx - dudy",
+        "declarationCode": "theorem relative_vorticity_12_20 (zeta dvdx dudy : ℝ) :\n    gfd12_eq20 zeta dvdx dudy ↔ zeta = dvdx - dudy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "zeta",
+          "dvdx",
+          "dudy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "relative_vorticity_12_20",
+            "description": "Relative vorticity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.20"
+    },
+    {
+      "title": "Potential vorticity definition",
+      "summary": "Substituting the definition of ζ into (f+ζ)/h gives q = (f + ∂v/∂x − ∂u/∂y)/h, the layered potential vorticity.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.21",
+        "12.20",
+        "12.10"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "constant_rotation_and_layer_thickness_12_21",
+          "statement": "f and h are well-defined fields in the layer.",
+          "explanation": "Notation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.21",
+          "equations": [
+            "12.20",
+            "12.10"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the definition of ζ into (f+ζ)/h gives q = (f + ∂v/∂x − ∂u/∂y)/h, the layered potential vorticity.",
+        "steps": [
+          {
+            "previousExpression": "q = (f+ζ)/h",
+            "resultExpression": "q = (f + ∂v/∂x − ∂u/∂y)/h",
+            "operation": "Use ζ = ∂v/∂x − ∂u/∂y from 12.20.",
+            "explanation": "h is the layer thickness defined via 12.10.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.20",
+              "12.10"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "potential_vorticity_12_21",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq21 (q f zeta h dvdx dudy : ℝ) : Prop :=\n  q = (f + zeta) / h ∧ q = (f + dvdx - dudy) / h",
+        "declarationCode": "theorem potential_vorticity_12_21 (q f zeta h dvdx dudy : ℝ) :\n    gfd12_eq21 q f zeta h dvdx dudy ↔\n      q = (f + zeta) / h ∧ q = (f + dvdx - dudy) / h :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "q",
+          "f",
+          "zeta",
+          "h",
+          "dvdx",
+          "dudy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "potential_vorticity_12_21",
+            "description": "Potential vorticity definition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.21"
+    },
+    {
+      "title": "Surface gravity-wave CFL condition",
+      "summary": "Explicit shallow-water gravity waves travel at c = √(gh), so stability of an explicit scheme requires the Courant-type constraint √(gh) Δt / Δx ≤ O(1).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "12.22"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "explicit_shallow_water_scheme_12_22",
+          "statement": "The surface gravity-wave terms are advanced explicitly on a horizontal grid with spacing Δx and step Δt.",
+          "explanation": "The text refers to Section 9.7.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.22",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Explicit shallow-water gravity waves travel at c = √(gh), so stability of an explicit scheme requires the Courant-type constraint √(gh) Δt / Δx ≤ O(1).",
+        "steps": [
+          {
+            "previousExpression": "linear shallow-water gravity-wave speed c = √(gh)",
+            "resultExpression": "c Δt / Δx ≤ O(1)",
+            "operation": "Apply the CFL condition to the fastest surface gravity wave.",
+            "explanation": "The O(1) constant depends on the chosen discretization.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "c = √(gh)",
+            "resultExpression": "√(gh) Δt / Δx ≤ O(1)",
+            "operation": "Substitute c.",
+            "explanation": "Equation 12.22.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "O(1) is encoded as existence of a positive bounding constant C."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "surface_gravity_cfl_12_22",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq22 (g h dt dx : ℝ) : Prop :=\n  ∃ C : ℝ, 0 < C ∧ Real.sqrt (g * h) * dt / dx ≤ C",
+        "declarationCode": "theorem surface_gravity_cfl_12_22 (g h dt dx : ℝ) :\n    gfd12_eq22 g h dt dx ↔\n      ∃ C : ℝ, 0 < C ∧ Real.sqrt (g * h) * dt / dx ≤ C :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "g",
+          "h",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "surface_gravity_cfl_12_22",
+            "description": "Surface gravity-wave CFL condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.22"
+    },
+    {
+      "title": "Reduced-gravity CFL condition",
+      "summary": "Replacing g by the reduced gravity g′ in the shallow-water stability condition (12.22) gives the reduced-gravity CFL condition √(g′h) Δt/Δx ≤ O(1).",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "12.23",
+        "12.22",
+        "12.15"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Replacing g by the reduced gravity g′ in the shallow-water stability condition (12.22) gives the reduced-gravity CFL condition √(g′h) Δt/Δx ≤ O(1).",
+        "steps": [
+          {
+            "previousExpression": "√(g h) Δt/Δx ≤ O(1)",
+            "resultExpression": "√(g′ h) Δt/Δx ≤ O(1)",
+            "operation": "Use reduced gravity g′ in place of g.",
+            "explanation": "The reduced-gravity model no longer supports the fast surface gravity waves.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.22",
+              "12.15"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "O(1) is encoded as existence of a positive bounding constant C."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "reduced_gravity_cfl_12_23",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq23 (gprime h dt dx : ℝ) : Prop :=\n  ∃ C : ℝ, 0 < C ∧ Real.sqrt (gprime * h) * dt / dx ≤ C",
+        "declarationCode": "theorem reduced_gravity_cfl_12_23 (gprime h dt dx : ℝ) :\n    gfd12_eq23 gprime h dt dx ↔\n      ∃ C : ℝ, 0 < C ∧ Real.sqrt (gprime * h) * dt / dx ≤ C :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "gprime",
+          "h",
+          "dt",
+          "dx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "reduced_gravity_cfl_12_23",
+            "description": "Reduced-gravity CFL condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.23"
+    },
+    {
+      "title": "Layered total-depth continuity equation",
+      "summary": "Summing the layer continuity equations 12.9 over all m layers gives a total-depth divergence equation for h and the transports Ũ, Ṽ (as printed, 12.24).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.24",
+        "12.9",
+        "12.27",
+        "12.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Summing the layer continuity equations 12.9 over all m layers gives a total-depth divergence equation for h and the transports Ũ, Ṽ (as printed, 12.24).",
+        "steps": [
+          {
+            "previousExpression": "∂h_k/∂t + ∂(h_k u_k)/∂x + ∂(h_k v_k)/∂y = 0 for k=1..m",
+            "resultExpression": "∂h/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0",
+            "operation": "Sum 12.9 over all layers and introduce 12.27-12.28.",
+            "explanation": "This is the total-depth equation, obtained before using 12.26.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.9",
+              "12.27",
+              "12.28"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source raw text ends at '='; the RHS is taken as 0, matching the following 12.25 continuity form."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "layered_total_depth_continuity_12_24",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq24 (ht hUx hVy : ℝ) : Prop :=\n  ht + hUx + hVy = 0",
+        "declarationCode": "theorem layered_total_depth_continuity_12_24 (ht hUx hVy : ℝ) :\n    gfd12_eq24 ht hUx hVy ↔ ht + hUx + hVy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ht",
+          "hUx",
+          "hVy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "layered_total_depth_continuity_12_24",
+            "description": "Layered total-depth continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.24"
+    },
+    {
+      "title": "Layered surface-elevation continuity equation",
+      "summary": "Using h = H − b + η (12.26) in the total-depth divergence equation 12.24 gives ∂η/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0 when the bottom b is time-independent.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.25",
+        "12.24",
+        "12.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Using h = H − b + η (12.26) in the total-depth divergence equation 12.24 gives ∂η/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0 when the bottom b is time-independent.",
+        "steps": [
+          {
+            "previousExpression": "∂h/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0 (12.24)",
+            "resultExpression": "∂η/∂t + ∂Ũ/∂x + ∂Ṽ/∂y = 0",
+            "operation": "Differentiate 12.26 in time: ∂h/∂t = ∂η/∂t, since H and b are time-independent.",
+            "explanation": "This is the external (barotropic) mode continuity equation 12.25.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.24",
+              "12.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Flux-divergence terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "layered_surface_continuity_12_25",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq25 (etat hUx hVy : ℝ) : Prop :=\n  etat + hUx + hVy = 0",
+        "declarationCode": "theorem layered_surface_continuity_12_25 (etat hUx hVy : ℝ) :\n    gfd12_eq25 etat hUx hVy ↔ etat + hUx + hVy = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "etat",
+          "hUx",
+          "hVy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "layered_surface_continuity_12_25",
+            "description": "Layered surface-elevation continuity equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.25"
+    },
+    {
+      "title": "Total depth as layer sum",
+      "summary": "The total layer depth equals the sum of the layer thicknesses and, geometrically, the mean depth H minus bottom elevation b plus the free-surface displacement η.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.26",
+        "12.12"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "bottom_time_independent_12_26",
+          "statement": "b(x,y) is fixed in time.",
+          "explanation": "Geometry of the layered domain.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.26",
+          "equations": [
+            "12.12"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "The total layer depth equals the sum of the layer thicknesses and, geometrically, the mean depth H minus bottom elevation b plus the free-surface displacement η.",
+        "steps": [
+          {
+            "previousExpression": "h = h1+h2+...+hm; z0=η; z_m=b",
+            "resultExpression": "h = H − b + η",
+            "operation": "Sum z_{k−1}=z_k+h_k over k=1..m and identify the mean depth H with the z0=0 reference.",
+            "explanation": "The depth representation 12.26.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.12"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses a Fin m sum for the m layers."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "total_depth_sum_12_26",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq26 (m : ℕ) (h : ℝ) (h_i : Fin m → ℝ) (H b eta : ℝ) : Prop :=\n  h = ∑ i : Fin m, h_i i ∧ h = H - b + eta",
+        "declarationCode": "theorem total_depth_sum_12_26 (m : ℕ) (h : ℝ) (h_i : Fin m → ℝ) (H b eta : ℝ) :\n    gfd12_eq26 m h h_i H b eta ↔\n      h = ∑ i : Fin m, h_i i ∧ h = H - b + eta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "h",
+          "h_i",
+          "H",
+          "b",
+          "eta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "total_depth_sum_12_26",
+            "description": "Total depth as layer sum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.26"
+    },
+    {
+      "title": "Zonal transport as layer sum",
+      "summary": "Equation 12.27 defines the depth-integrated zonal transport Ũ = ∑ h_k u_k.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.27"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 12.27 defines the depth-integrated zonal transport Ũ = ∑ h_k u_k.",
+        "steps": [
+          {
+            "previousExpression": "layer thicknesses h_k and zonal velocities u_k",
+            "resultExpression": "Ũ = h1 u1 + h2 u2 + ... + hm um",
+            "operation": "Define the sum of layer zonal transports.",
+            "explanation": "This is the vertically integrated zonal mass flux per unit density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses a Fin m sum."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "zonal_transport_12_27",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq27 (m : ℕ) (U : ℝ) (h_i u_i : Fin m → ℝ) : Prop :=\n  U = ∑ i : Fin m, h_i i * u_i i",
+        "declarationCode": "theorem zonal_transport_12_27 (m : ℕ) (U : ℝ) (h_i u_i : Fin m → ℝ) :\n    gfd12_eq27 m U h_i u_i ↔ U = ∑ i : Fin m, h_i i * u_i i :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "U",
+          "h_i",
+          "u_i"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "zonal_transport_12_27",
+            "description": "Zonal transport as layer sum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.27"
+    },
+    {
+      "title": "Meridional transport as layer sum",
+      "summary": "Equation 12.28 defines the depth-integrated meridional transport Ṽ = ∑ h_k v_k.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.28"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 12.28 defines the depth-integrated meridional transport Ṽ = ∑ h_k v_k.",
+        "steps": [
+          {
+            "previousExpression": "layer thicknesses h_k and meridional velocities v_k",
+            "resultExpression": "Ṽ = h1 v1 + h2 v2 + ... + hm vm",
+            "operation": "Define the sum of layer meridional transports.",
+            "explanation": "This is the vertically integrated meridional mass flux per unit density.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses a Fin m sum."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "meridional_transport_12_28",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq28 (m : ℕ) (V : ℝ) (h_i v_i : Fin m → ℝ) : Prop :=\n  V = ∑ i : Fin m, h_i i * v_i i",
+        "declarationCode": "theorem meridional_transport_12_28 (m : ℕ) (V : ℝ) (h_i v_i : Fin m → ℝ) :\n    gfd12_eq28 m V h_i v_i ↔ V = ∑ i : Fin m, h_i i * v_i i :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "V",
+          "h_i",
+          "v_i"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "meridional_transport_12_28",
+            "description": "Meridional transport as layer sum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.28"
+    },
+    {
+      "title": "Surface pressure with atmospheric pressure",
+      "summary": "With the free-surface height z0 = η, the top value (12.13) of the Montgomery potential becomes P1 = p_atm + ρ0 g η.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.29",
+        "12.13"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "With the free-surface height z0 = η, the top value (12.13) of the Montgomery potential becomes P1 = p_atm + ρ0 g η.",
+        "steps": [
+          {
+            "previousExpression": "P1 = p_atm + ρ0 g z0 (12.13)",
+            "resultExpression": "P1 = p_atm + ρ0 g η",
+            "operation": "Identify z0 with the surface elevation η.",
+            "explanation": "Equation 12.29.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.13"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "surface_pressure_12_29",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq29 (P1 patm rho0 g eta : ℝ) : Prop :=\n  P1 = patm + rho0 * g * eta",
+        "declarationCode": "theorem surface_pressure_12_29 (P1 patm rho0 g eta : ℝ) :\n    gfd12_eq29 P1 patm rho0 g eta ↔ P1 = patm + rho0 * g * eta :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "P1",
+          "patm",
+          "rho0",
+          "g",
+          "eta"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "surface_pressure_12_29",
+            "description": "Surface pressure with atmospheric pressure"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.29"
     }
   ]
 }
