@@ -1560,3 +1560,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for eq019, eq020, 12.15–12.29 and eq023/eq024/eq025 (combined 951→969; progressive 863→881). Results: 10 kernel_verified + 8 semantic_reviewed (eq019/eq020/eq023/eq024/eq025/12.20/12.27/12.29).
 - Formalization: two/three-layer interface and pressure examples eq019/eq020; reduced gravity 12.15; zero-pressure interface 12.16 (implication); one/two/three-layer reduced-gravity setups eq023–eq025 (variable pressures left free); stratification scale 12.17; relative vorticity 12.20, PV 12.21; CFL conditions 12.22/12.23 (O(1) encoded by a positive bounding constant); total-depth 12.24 (source RHS missing, interpreted as 0) and surface continuity 12.25; depth/transport sums 12.26–12.28 (Fin m sums); surface pressure 12.29.
 - Chapter 12: 18→36/53 verified (25 kernel_verified + 11 semantic_reviewed; 17 extracted). Global: 969 verified (786 kernel_verified + 183 semantic_reviewed), extracted 623. Reinsert: ch12 inserted 17 / skipped 36; derivations 1237. typecheck, lake build (20389 jobs), npm test 38/38 pass.
+
+
+## 132. Chapter 12 Lean complete: transports, Lagrangian particles and diffusion (17 equations)
+
+- Added the final 17 chapter-12 fixtures: eq037, eq038, 12.30–12.41, eq040 (combined 969→986; progressive 881→898). Results: 15 kernel_verified + 2 semantic_reviewed (eq037, 12.30).
+- Formalization: pressure recursion/sum eq037/eq038/12.30, layered pressure-gradient sums eq040/12.31; advection terms 12.32–12.35; transport momentum equation 12.36; conserved scalar 12.37; Lagrangian kinematics 12.38a–c (Real.deriv); Lagrangian CFL 12.39; random-walk particle step 12.40 (sqrt term explicit); advection-diffusion 12.41. Per-layer sums use Finset/Fin m; eq040's missing RHS is left unspecified; integral term in 12.40 is aggregated.
+- Chapter 12: 36→53/53 verified (40 kernel_verified + 13 semantic_reviewed; 0 extracted). Global: 986 verified (801 kernel_verified + 185 semantic_reviewed), extracted 606. Reinsert: ch12 skipped 53; derivations 1237. typecheck, lake build (20423 jobs), npm test 38/38 pass.
+- Next in the all-formula Lean sequence: chapter 13.

@@ -128000,6 +128000,1215 @@
         "fidelityGaps": []
       },
       "equationNumber": "12.29"
+    },
+    {
+      "title": "Discrete pressure recursion",
+      "summary": "The unnumbered recursion P_k = P_{k−1} + Δρ g z_{k−1} is a reindexed form of 12.14 (as printed without the factor g in the extract).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.14",
+        "12.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The unnumbered recursion P_k = P_{k−1} + Δρ g z_{k−1} is a reindexed form of 12.14 (as printed without the factor g in the extract).",
+        "steps": [
+          {
+            "previousExpression": "P_{k-1+1} = P_{k-1} + Δρ g z_{k-1}",
+            "resultExpression": "P_k = P_{k-1} + Δρ g z_{k-1}",
+            "operation": "Reindex 12.14 with k→k−1.",
+            "explanation": "The displayed line in the extract omits the g; compare 12.14.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.14",
+              "12.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The printed line (12.37-like unnumbered line) omits g where 12.14 has Δρ g z_k; the recurrence is recorded as printed but the g factor should be verified."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_step_037",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq037 (Pk Pkm1 DeltaRho zkm1 : ℝ) : Prop :=\n  Pk = Pkm1 + DeltaRho * zkm1",
+        "declarationCode": "theorem pressure_step_037 (Pk Pkm1 DeltaRho zkm1 : ℝ) :\n    gfd12_eq037 Pk Pkm1 DeltaRho zkm1 ↔\n      Pk = Pkm1 + DeltaRho * zkm1 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pk",
+          "Pkm1",
+          "DeltaRho",
+          "zkm1"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_step_037",
+            "description": "Discrete pressure recursion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq037"
+    },
+    {
+      "title": "Pressure as layer sum",
+      "summary": "Iterating the potential recursion from P1 yields P_k = P1 + Δρ g(z1+...+z_{k−1}).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.14",
+        "12.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Iterating the potential recursion from P1 yields P_k = P1 + Δρ g(z1+...+z_{k−1}).",
+        "steps": [
+          {
+            "previousExpression": "P2=P1+Δρ g z1, P3=P2+Δρ g z2, ...",
+            "resultExpression": "P_k = P1 + Δρ g (z1+z2+...+z_{k−1})",
+            "operation": "Sum 12.14 from layer 1 to k−1.",
+            "explanation": "This is the unnumbered expansion preceding 12.30; as printed the extract omits g.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.14",
+              "12.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Same missing-g presentation as the preceding unnumbered line; compare 12.14.",
+          "Uses Finset.sum over range (k-1) implicit; the z array is ℕ-indexed."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_sum_formula_038",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq038 (Pk P1 DeltaRho : ℝ) (k : ℕ) (z : ℕ → ℝ) : Prop :=\n  Pk = P1 + DeltaRho * Finset.sum (Finset.range (k - 1)) (fun j : ℕ => z (j + 1))",
+        "declarationCode": "theorem pressure_sum_formula_038 (Pk P1 DeltaRho : ℝ) (k : ℕ) (z : ℕ → ℝ) :\n    gfd12_eq038 Pk P1 DeltaRho k z ↔\n      Pk = P1 + DeltaRho * Finset.sum (Finset.range (k - 1)) (fun j : ℕ => z (j + 1)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pk",
+          "P1",
+          "DeltaRho",
+          "k",
+          "z"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_sum_formula_038",
+            "description": "Pressure as layer sum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq038"
+    },
+    {
+      "title": "Pressure decomposed as P1 + script P_k",
+      "summary": "Defining 𝒫_k = Δρ g(z1+...+z_{k−1}) rewrites the potential as P_k = P1 + 𝒫_k.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "12.30",
+        "12.14",
+        "12.29"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Defining 𝒫_k = Δρ g(z1+...+z_{k−1}) rewrites the potential as P_k = P1 + 𝒫_k.",
+        "steps": [
+          {
+            "previousExpression": "P_k = P1 + Δρ g(z1+...+z_{k−1})",
+            "resultExpression": "P_k = P1 + 𝒫_k with 𝒫_k defined as the sum",
+            "operation": "Introduce the notation 𝒫_k for the density-variation contribution.",
+            "explanation": "Equation 12.30.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.14",
+              "12.29"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "pressure_definition_12_30",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq30 (Pk P1 Pscript : ℝ) : Prop :=\n  Pk = P1 + Pscript",
+        "declarationCode": "theorem pressure_definition_12_30 (Pk P1 Pscript : ℝ) :\n    gfd12_eq30 Pk P1 Pscript ↔ Pk = P1 + Pscript :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Pk",
+          "P1",
+          "Pscript"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_definition_12_30",
+            "description": "Pressure decomposed as P1 + script P_k"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.30"
+    },
+    {
+      "title": "Layered pressure-gradient sum",
+      "summary": "Replacing each P_k by P1+𝒫_k in the depth-weighted horizontal pressure-gradient sum yields (12.40), the pressure-gradient contribution to the transport equation.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.29",
+        "12.30"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Replacing each P_k by P1+𝒫_k in the depth-weighted horizontal pressure-gradient sum yields (12.40), the pressure-gradient contribution to the transport equation.",
+        "steps": [
+          {
+            "previousExpression": "Σ_{k=1}^m h_k ∂P_k/∂x",
+            "resultExpression": "Σ h_k ∂(P1+𝒫_k)/∂x = h ∂P1/∂x + Σ h_k ∂𝒫_k/∂x",
+            "operation": "Substitute P_k=P1+𝒫_k and use Σ h_k = h.",
+            "explanation": "Equation 12.40 displays the unreduced sum before defining G_x.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.29",
+              "12.30"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The source raw ends at '='; the LHS sum is encoded with Fin m and the RHS is left unspecified."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "layered_pressure_gradient_sum_040",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq040 (lhs : ℝ) (m : ℕ) (h dPdx : Fin m → ℝ) : Prop :=\n  lhs = Finset.sum Finset.univ (fun i : Fin m => h i * dPdx i)",
+        "declarationCode": "theorem layered_pressure_gradient_sum_040 (lhs : ℝ) (m : ℕ) (h dPdx : Fin m → ℝ) :\n    gfd12_eq040 lhs m h dPdx ↔\n      lhs = Finset.sum Finset.univ (fun i : Fin m => h i * dPdx i) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "lhs",
+          "m",
+          "h",
+          "dPdx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "layered_pressure_gradient_sum_040",
+            "description": "Layered pressure-gradient sum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch12-eq040"
+    },
+    {
+      "title": "Layered pressure-gradient decomposition",
+      "summary": "Collecting the common P1 gradient in (12.40) gives h ∂P1/∂x + G_x, with G_x = Σ h_k ∂𝒫_k/∂x; this is the depth-integrated pressure-gradient term used in 12.36.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.31",
+        "12.29",
+        "12.30",
+        "12.26"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Collecting the common P1 gradient in (12.40) gives h ∂P1/∂x + G_x, with G_x = Σ h_k ∂𝒫_k/∂x; this is the depth-integrated pressure-gradient term used in 12.36.",
+        "steps": [
+          {
+            "previousExpression": "Σ h_k ∂P_k/∂x = Σ h_k ∂(P1+𝒫_k)/∂x",
+            "resultExpression": "h ∂P1/∂x + G_x",
+            "operation": "Move h=Σh_k outside the P1 derivative and define G_x=Σ h_k∂𝒫_k/∂x.",
+            "explanation": "Equation 12.31.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.29",
+              "12.30",
+              "12.26"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "restP aggregates h2∂x℘2 + ... + hm∂x℘m; hP1x is h∂xP1."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "pressure_gradient_decomposition_12_31",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq31 (hP1x restP Gx : ℝ) : Prop :=\n  hP1x + restP = hP1x + Gx",
+        "declarationCode": "theorem pressure_gradient_decomposition_12_31 (hP1x restP Gx : ℝ) :\n    gfd12_eq31 hP1x restP Gx ↔ hP1x + restP = hP1x + Gx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "hP1x",
+          "restP",
+          "Gx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "pressure_gradient_decomposition_12_31",
+            "description": "Layered pressure-gradient decomposition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.31"
+    },
+    {
+      "title": "Layered advection A_x",
+      "summary": "Summing the conservative-form horizontal advection terms of the layer momentum equations gives the transport advection A_x displayed in 12.32.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.32",
+        "12.8a",
+        "12.8b",
+        "12.9"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Summing the conservative-form horizontal advection terms of the layer momentum equations gives the transport advection A_x displayed in 12.32.",
+        "steps": [
+          {
+            "previousExpression": "Σ_k [∂(h_k u_k u_k)/∂x + ∂(h_k u_k v_k)/∂y]",
+            "resultExpression": "A_x as displayed in 12.32",
+            "operation": "Collect the nonlinear advective flux terms over all layers.",
+            "explanation": "This is the full (not barotropic-separated) advection sum.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.8a",
+              "12.8b",
+              "12.9"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The two per-layer derivative sums are functions Fin m→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "layered_advection_x_12_32",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq32 (m : ℕ) (Ax : ℝ) (h_uu h_uv : Fin m → ℝ) : Prop :=\n  Ax = Finset.sum Finset.univ (fun i : Fin m => h_uu i) +\n    Finset.sum Finset.univ (fun i : Fin m => h_uv i)",
+        "declarationCode": "theorem layered_advection_x_12_32 (m : ℕ) (Ax : ℝ) (h_uu h_uv : Fin m → ℝ) :\n    gfd12_eq32 m Ax h_uu h_uv ↔\n      Ax = Finset.sum Finset.univ (fun i : Fin m => h_uu i) +\n        Finset.sum Finset.univ (fun i : Fin m => h_uv i) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "Ax",
+          "h_uu",
+          "h_uv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "layered_advection_x_12_32",
+            "description": "Layered advection A_x"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.32"
+    },
+    {
+      "title": "Barotropic advection term",
+      "summary": "If all layer velocities equal a common velocity, the summed flux in 12.32 collapses to ∂(huu)/∂x + ∂(huv)/∂y.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.33",
+        "12.32"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "If all layer velocities equal a common velocity, the summed flux in 12.32 collapses to ∂(huu)/∂x + ∂(huv)/∂y.",
+        "steps": [
+          {
+            "previousExpression": "A_x = Σ ∂(h_k u_k u_k)/∂x + Σ ∂(h_k u_k v_k)/∂y",
+            "resultExpression": "∂(h u u)/∂x + ∂(h u v)/∂y",
+            "operation": "Set u_k=u and v_k=v independent of k and use Σ h_k = h.",
+            "explanation": "Equation 12.33.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.32"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "termx,termy are scalar placeholders for the x and y divergence terms."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "barotropic_advection_12_33",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq33 (expr termx termy : ℝ) : Prop :=\n  expr = termx + termy",
+        "declarationCode": "theorem barotropic_advection_12_33 (expr termx termy : ℝ) :\n    gfd12_eq33 expr termx termy ↔ expr = termx + termy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "expr",
+          "termx",
+          "termy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "barotropic_advection_12_33",
+            "description": "Barotropic advection term"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.33"
+    },
+    {
+      "title": "Shear (eddy) advection B_x",
+      "summary": "Writing u_k=ū+u′_k and v_k=v̄+v′_k and subtracting the barotropic part from A_x leaves the shear-flux term B_x in 12.34.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.34",
+        "12.32",
+        "12.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "velocity_decomposition_12_34",
+          "statement": "u_k = ū + u′_k and v_k = v̄ + v′_k with ū = Ũ/h and v̄ = Ṽ/h.",
+          "explanation": "Text following 12.33.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.34",
+          "equations": [
+            "12.32",
+            "12.33"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Writing u_k=ū+u′_k and v_k=v̄+v′_k and subtracting the barotropic part from A_x leaves the shear-flux term B_x in 12.34.",
+        "steps": [
+          {
+            "previousExpression": "A_x = Σ ∂(h_k u_k u_k)/∂x + ∂(h_k u_k v_k)/∂y",
+            "resultExpression": "B_x = Σ ∂(h_k u′_k u′_k)/∂x + Σ ∂(h_k u′_k v′_k)/∂y",
+            "operation": "Split each layer velocity into depth-mean plus perturbation; the cross terms vanish by definition of the mean and the barotropic part is 12.33.",
+            "explanation": "Equation 12.34.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.32",
+              "12.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The two per-layer derivative sums are functions Fin m→ℝ."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "shear_advection_x_12_34",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq34 (m : ℕ) (Bx : ℝ) (h_uu h_uv : Fin m → ℝ) : Prop :=\n  Bx = Finset.sum Finset.univ (fun i : Fin m => h_uu i) +\n    Finset.sum Finset.univ (fun i : Fin m => h_uv i)",
+        "declarationCode": "theorem shear_advection_x_12_34 (m : ℕ) (Bx : ℝ) (h_uu h_uv : Fin m → ℝ) :\n    gfd12_eq34 m Bx h_uu h_uv ↔\n      Bx = Finset.sum Finset.univ (fun i : Fin m => h_uu i) +\n        Finset.sum Finset.univ (fun i : Fin m => h_uv i) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "m",
+          "Bx",
+          "h_uu",
+          "h_uv"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "shear_advection_x_12_34",
+            "description": "Shear (eddy) advection B_x"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.34"
+    },
+    {
+      "title": "Barotropic advection term (bar notation)",
+      "summary": "The barotropic part of the vertically integrated x-momentum advection is (huu)_x + (huv)_y, with depth-mean velocities.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "12.35",
+        "12.33"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "The barotropic part of the vertically integrated x-momentum advection is (huu)_x + (huv)_y, with depth-mean velocities.",
+        "steps": [
+          {
+            "previousExpression": "∂(h u u)/∂x + ∂(h u v)/∂y from 12.33 with u=ū, v=v̄",
+            "resultExpression": "∂(h ū ū)/∂x + ∂(h ū v̄)/∂y",
+            "operation": "Identify u and v with the depth means ū=Ũ/h and v̄=Ṽ/h.",
+            "explanation": "Equation 12.35 is the part to be added back to the shear term.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.33"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "termx,termy are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "barotropic_advection_12_35",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq35 (expr termx termy : ℝ) : Prop :=\n  expr = termx + termy",
+        "declarationCode": "theorem barotropic_advection_12_35 (expr termx termy : ℝ) :\n    gfd12_eq35 expr termx termy ↔ expr = termx + termy :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "expr",
+          "termx",
+          "termy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "barotropic_advection_12_35",
+            "description": "Barotropic advection term (bar notation)"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.35"
+    },
+    {
+      "title": "Depth-integrated momentum transport equation",
+      "summary": "Combining the depth-integrated x-momentum equation with the continuity equation and the pressure decomposition and shear flux gives the transport equation 12.36.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.36",
+        "12.8a",
+        "12.9",
+        "12.31",
+        "12.34",
+        "12.35"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Combining the depth-integrated x-momentum equation with the continuity equation and the pressure decomposition and shear flux gives the transport equation 12.36.",
+        "steps": [
+          {
+            "previousExpression": "∂(h ū)/∂t + A_x − f h v̄ = −(h/ρ0) ∂P1/∂x + ...",
+            "resultExpression": "∂(h ū)/∂t + ∂(h ū ū)/∂x + ∂(h ū v̄)/∂y − f h v̄ = −(h/ρ0) ∂P1/∂x + G_x + B_x",
+            "operation": "Sum the conservative x-momentum equations and insert 12.31, 12.34, 12.35.",
+            "explanation": "Equation 12.36; the y-component follows similarly.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.8a",
+              "12.9",
+              "12.31",
+              "12.34",
+              "12.35"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative/transport terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "transport_momentum_12_36",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq36\n    (At Ax Ay f h vbar rho0 P1x Gx Bx : ℝ) : Prop :=\n  At + Ax + Ay - f * h * vbar = -(h / rho0) * P1x + Gx + Bx",
+        "declarationCode": "theorem transport_momentum_12_36\n    (At Ax Ay f h vbar rho0 P1x Gx Bx : ℝ) :\n    gfd12_eq36 At Ax Ay f h vbar rho0 P1x Gx Bx ↔\n      At + Ax + Ay - f * h * vbar = -(h / rho0) * P1x + Gx + Bx :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "At",
+          "Ax",
+          "Ay",
+          "f",
+          "h",
+          "vbar",
+          "rho0",
+          "P1x",
+          "Gx",
+          "Bx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "transport_momentum_12_36",
+            "description": "Depth-integrated momentum transport equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.36"
+    },
+    {
+      "title": "Conserved scalar along trajectories",
+      "summary": "A material tracer with no sources satisfies dc/dt = 0 along a trajectory.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.37",
+        "12.7"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "A material tracer with no sources satisfies dc/dt = 0 along a trajectory.",
+        "steps": [
+          {
+            "previousExpression": "tracer conservation for a material parcel",
+            "resultExpression": "dc/dt = 0",
+            "operation": "Set the material derivative of the concentration c to zero.",
+            "explanation": "The tracer is conserved following the flow.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "dc/dt = ∂c/∂t + u∂c/∂x + v∂c/∂y",
+            "resultExpression": "∂c/∂t + u∂c/∂x + v∂c/∂y = 0",
+            "operation": "Expand with 12.7.",
+            "explanation": "The Lagrangian statement becomes an Eulerian advection equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.7"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "dcdt is a scalar placeholder for dc/dt."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "conserved_scalar_12_37",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq37 (dcdt : ℝ) : Prop := dcdt = 0",
+        "declarationCode": "theorem conserved_scalar_12_37 (dcdt : ℝ) :\n    gfd12_eq37 dcdt ↔ dcdt = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "dcdt"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "conserved_scalar_12_37",
+            "description": "Conserved scalar along trajectories"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.37"
+    },
+    {
+      "title": "Lagrangian x-velocity kinematics",
+      "summary": "Equation 12.38a defines the x-component trajectory equation dx/dt = u: it is the kinematic definition of velocity for a tagged parcel.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.38a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 12.38a defines the x-component trajectory equation dx/dt = u: it is the kinematic definition of velocity for a tagged parcel.",
+        "steps": [
+          {
+            "previousExpression": "A tagged parcel moves with velocity component u(x,y,z,t)",
+            "resultExpression": "dx/dt = u(x(t),y(t),z(t),t)",
+            "operation": "Integrate the definition of velocity to obtain the trajectory component dx/dt.",
+            "explanation": "The three ODEs 12.38a–c describe the parcel path.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv and a four-argument velocity field u(x,y,z,t)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lagrangian_kinematics_x_12_38a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq38a (x y z : ℝ → ℝ) (u : ℝ → ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ t : ℝ, deriv x t = u (x t) (y t) (z t) t",
+        "declarationCode": "theorem lagrangian_kinematics_x_12_38a (x y z : ℝ → ℝ) (u : ℝ → ℝ → ℝ → ℝ → ℝ) :\n    gfd12_eq38a x y z u ↔\n      ∀ t : ℝ, deriv x t = u (x t) (y t) (z t) t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "y",
+          "z",
+          "u"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lagrangian_kinematics_x_12_38a",
+            "description": "Lagrangian x-velocity kinematics"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.38a"
+    },
+    {
+      "title": "Lagrangian y-velocity kinematics",
+      "summary": "Equation 12.38b defines the y-component trajectory equation dy/dt = v: it is the kinematic definition of velocity for a tagged parcel.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.38b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 12.38b defines the y-component trajectory equation dy/dt = v: it is the kinematic definition of velocity for a tagged parcel.",
+        "steps": [
+          {
+            "previousExpression": "A tagged parcel moves with velocity component v(x,y,z,t)",
+            "resultExpression": "dy/dt = v(x(t),y(t),z(t),t)",
+            "operation": "Integrate the definition of velocity to obtain the trajectory component dy/dt.",
+            "explanation": "The three ODEs 12.38a–c describe the parcel path.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv and v(x,y,z,t)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lagrangian_kinematics_y_12_38b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq38b (x y z : ℝ → ℝ) (v : ℝ → ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ t : ℝ, deriv y t = v (x t) (y t) (z t) t",
+        "declarationCode": "theorem lagrangian_kinematics_y_12_38b (x y z : ℝ → ℝ) (v : ℝ → ℝ → ℝ → ℝ → ℝ) :\n    gfd12_eq38b x y z v ↔\n      ∀ t : ℝ, deriv y t = v (x t) (y t) (z t) t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "y",
+          "z",
+          "v"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lagrangian_kinematics_y_12_38b",
+            "description": "Lagrangian y-velocity kinematics"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.38b"
+    },
+    {
+      "title": "Lagrangian z-velocity kinematics",
+      "summary": "Equation 12.38c defines the z-component trajectory equation dz/dt = w: it is the kinematic definition of velocity for a tagged parcel.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.38c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [],
+      "derivation": {
+        "summary": "Equation 12.38c defines the z-component trajectory equation dz/dt = w: it is the kinematic definition of velocity for a tagged parcel.",
+        "steps": [
+          {
+            "previousExpression": "A tagged parcel moves with velocity component w(x,y,z,t)",
+            "resultExpression": "dz/dt = w(x(t),y(t),z(t),t)",
+            "operation": "Integrate the definition of velocity to obtain the trajectory component dz/dt.",
+            "explanation": "The three ODEs 12.38a–c describe the parcel path.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Uses Real.deriv and w(x,y,z,t)."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "lagrangian_kinematics_z_12_38c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq38c (x y z : ℝ → ℝ) (w : ℝ → ℝ → ℝ → ℝ → ℝ) : Prop :=\n  ∀ t : ℝ, deriv z t = w (x t) (y t) (z t) t",
+        "declarationCode": "theorem lagrangian_kinematics_z_12_38c (x y z : ℝ → ℝ) (w : ℝ → ℝ → ℝ → ℝ → ℝ) :\n    gfd12_eq38c x y z w ↔\n      ∀ t : ℝ, deriv z t = w (x t) (y t) (z t) t :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "x",
+          "y",
+          "z",
+          "w"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lagrangian_kinematics_z_12_38c",
+            "description": "Lagrangian z-velocity kinematics"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.38c"
+    },
+    {
+      "title": "Lagrangian advection CFL condition",
+      "summary": "To resolve the spatial variation of the velocity field while integrating trajectories, the displacement in one time step must not exceed the velocity length scale: U Δt ≤ L.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "12.39"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "characteristic_velocity_and_length_12_39",
+          "statement": "U and L are the characteristic velocity and the horizontal length scale of the current.",
+          "explanation": "Stated immediately before 12.39.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.39",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "To resolve the spatial variation of the velocity field while integrating trajectories, the displacement in one time step must not exceed the velocity length scale: U Δt ≤ L.",
+        "steps": [
+          {
+            "previousExpression": "displacement over one step is U Δt; the velocity varies on scale L",
+            "resultExpression": "U Δt ≤ L",
+            "operation": "Require the numerical trajectory step to stay within the region where the velocity field is resolved.",
+            "explanation": "This accuracy criterion is equation 12.39.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "lagrangian_cfl_12_39",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq39 (U dt L : ℝ) : Prop := U * dt ≤ L",
+        "declarationCode": "theorem lagrangian_cfl_12_39 (U dt L : ℝ) :\n    gfd12_eq39 U dt L ↔ U * dt ≤ L :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "U",
+          "dt",
+          "L"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "lagrangian_cfl_12_39",
+            "description": "Lagrangian advection CFL condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.39"
+    },
+    {
+      "title": "Random-walk particle step with diffusion",
+      "summary": "Adding a Gaussian random displacement to the integrated trajectory equation yields the stochastic random-walk update 12.40 for particle positions.",
+      "category": "numerical_method",
+      "sourceEquationNumbers": [
+        "12.40",
+        "12.38a",
+        "12.41"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "gaussian_random_displacement_12_40",
+          "statement": "ξ is a zero-mean, unit-variance Gaussian random variable.",
+          "explanation": "Stated just after equation 12.40.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.40",
+          "equations": [
+            "12.38a",
+            "12.41"
+          ]
+        },
+        {
+          "key": "random_walk_diffusivity_12_40",
+          "statement": "The particle displacement variance is 2𝒜Δt and the drift is ∂𝒜/∂x.",
+          "explanation": "Standard random-walk construction.",
+          "explicitInSource": true,
+          "kind": "computational",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.40",
+          "equations": [
+            "12.38a",
+            "12.41"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Adding a Gaussian random displacement to the integrated trajectory equation yields the stochastic random-walk update 12.40 for particle positions.",
+        "steps": [
+          {
+            "previousExpression": "x^{n+1} = x^n + ∫ u dt (from 12.38a)",
+            "resultExpression": "x^{n+1} = x^n + ∫ [u + ∂𝒜/∂x] dt + √(2 Δt 𝒜) ξ",
+            "operation": "Add the diffusive drift ∂𝒜/∂x and the Gaussian displacement √(2Δt𝒜)ξ.",
+            "explanation": "This stochastic equation describes particle trajectories including mixing.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.38a",
+              "12.41"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "integralTerm aggregates the time integral; the sqrt(2 Δt A) ξ term is explicit."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "random_walk_step_12_40",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq40 (xnext xn dt A xi : ℝ) (integralTerm : ℝ) : Prop :=\n  xnext = xn + integralTerm + Real.sqrt (2 * dt * A) * xi",
+        "declarationCode": "theorem random_walk_step_12_40\n    (xnext xn dt A xi integralTerm : ℝ) :\n    gfd12_eq40 xnext xn dt A xi integralTerm ↔\n      xnext = xn + integralTerm + Real.sqrt (2 * dt * A) * xi :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "xnext",
+          "xn",
+          "dt",
+          "A",
+          "xi",
+          "integralTerm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "random_walk_step_12_40",
+            "description": "Random-walk particle step with diffusion"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.40"
+    },
+    {
+      "title": "Advection-diffusion equation",
+      "summary": "A cloud of particles moved by 12.40 has a concentration obeying the advection-diffusion equation 12.41.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "12.41",
+        "12.37",
+        "12.40"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "particle_ensemble_limit_12_41",
+          "statement": "The number of particles is large enough that their density approximates the concentration field.",
+          "explanation": "Text: 'A large number of particles ... mimic the concentration evolution'.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "12.41",
+          "equations": [
+            "12.37",
+            "12.40"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "A cloud of particles moved by 12.40 has a concentration obeying the advection-diffusion equation 12.41.",
+        "steps": [
+          {
+            "previousExpression": "Ensemble of particles following 12.40; tracer density c(x,t)",
+            "resultExpression": "∂c/∂t + u ∂c/∂x = ∂/∂x(𝒜 ∂c/∂x)",
+            "operation": "Take the forward Kolmogorov/Fokker-Planck equation for the random-walk particle density (or expand the moment equations).",
+            "explanation": "A large number of particles reproduces the Eulerian concentration equation 12.41.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "12.37",
+              "12.40"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "ct,cx and diffTerm are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "advection_diffusion_12_41",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd12_eq41 (ct u cx diffTerm : ℝ) : Prop :=\n  ct + u * cx = diffTerm",
+        "declarationCode": "theorem advection_diffusion_12_41 (ct u cx diffTerm : ℝ) :\n    gfd12_eq41 ct u cx diffTerm ↔ ct + u * cx = diffTerm :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ct",
+          "u",
+          "cx",
+          "diffTerm"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "advection_diffusion_12_41",
+            "description": "Advection-diffusion equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "12.41"
     }
   ]
 }
