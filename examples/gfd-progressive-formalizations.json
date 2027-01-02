@@ -131865,6 +131865,2619 @@
         "fidelityGaps": []
       },
       "equationNumber": "13.9"
+    },
+    {
+      "title": "Vertical group velocity",
+      "summary": "Differentiating the ky = 0 dispersion relation omega = N kx/sqrt(kx^2+kz^2) with respect to kz yields the z-component of the group velocity, cgz = -omega kz/(kx^2+kz^2), which is opposite in sign to kz.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.10",
+        "13.4"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "c13_10_wavevector_in_xz_plane_13_10",
+          "statement": "After the axis rotation ky = 0, so the dispersion relation used here is omega = N kx/sqrt(kx^2+kz^2).",
+          "explanation": "The text rotates the axes before deriving the group-velocity components (13.9)-(13.10).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.10",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_10_positive_frequency_branch_13_10",
+          "statement": "Choose the positive-frequency branch omega = +N kx/sqrt(kx^2+kz^2) to differentiate; the final formula also follows for signed omega.",
+          "explanation": "The expression in (13.10) is written in terms of omega and holds on either branch.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.10",
+          "equations": [
+            "13.4"
+          ]
+        },
+        {
+          "key": "c13_10_fixed_other_wavenumbers_13_10",
+          "statement": "The derivative is taken at fixed kx and ky.",
+          "explanation": "This is the definition of the partial derivative with respect to kz.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.10",
+          "equations": [
+            "13.4"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Differentiating the ky = 0 dispersion relation omega = N kx/sqrt(kx^2+kz^2) with respect to kz yields the z-component of the group velocity, cgz = -omega kz/(kx^2+kz^2), which is opposite in sign to kz.",
+        "steps": [
+          {
+            "previousExpression": "\\omega=\\frac{Nk_x}{\\sqrt{k_x^2+k_z^2}}",
+            "resultExpression": "\\frac{\\partial\\omega}{\\partial k_z}=-\\frac{Nk_xk_z}{(k_x^2+k_z^2)^{3/2}}",
+            "operation": "Differentiate the positive-frequency dispersion relation with respect to kz at fixed kx and ky = 0.",
+            "explanation": "Differentiating (kx^2+kz^2)^(-1/2) supplies the factor -kz/(kx^2+kz^2)^(3/2).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "c13_10_wavevector_in_xz_plane_13_10",
+              "c13_10_positive_frequency_branch_13_10",
+              "c13_10_fixed_other_wavenumbers_13_10"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial\\omega}{\\partial k_z}=-\\frac{Nk_xk_z}{(k_x^2+k_z^2)^{3/2}},\\qquad \\omega=\\frac{Nk_x}{\\sqrt{k_x^2+k_z^2}}",
+            "resultExpression": "c_{gz}=-\\frac{\\omega k_z}{k_x^2+k_z^2}",
+            "operation": "Replace N kx/sqrt(kx^2+kz^2) by omega and simplify the remaining factor.",
+            "explanation": "This is the group-velocity component (13.10); its sign is opposite to kz, so vertical energy propagation is opposite to the vertical phase propagation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.4"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [],
+        "unresolved": false
+      },
+      "lean": {
+        "theoremName": "z_group_velocity_13_10",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq10 (cgz omega kz kx : ℝ) : Prop :=\n  cgz = -omega * kz / (kx ^ 2 + kz ^ 2)",
+        "declarationCode": "theorem z_group_velocity_13_10 (cgz omega kz kx : ℝ) :\n    gfd13_eq10 cgz omega kz kx ↔\n      cgz = -omega * kz / (kx ^ 2 + kz ^ 2) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "cgz",
+          "omega",
+          "kz",
+          "kx"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "z_group_velocity_13_10",
+            "description": "Vertical group velocity"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.10"
+    },
+    {
+      "title": "Stratification and rotation condition",
+      "summary": "Equation (13.11) is the pointwise, z-dependent version of the Brunt–Väisälä definition (13.3), supplemented by the imposed strong-stratification bound N²(z)>f²>0.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.11",
+        "13.3"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "vertically_varying_ambient_stratification_13_11",
+          "statement": "The ambient equilibrium density is ρ̄(z) with a z-dependent vertical gradient, so the stratification frequency is a function N²(z) rather than a single constant.",
+          "explanation": "The section explicitly turns from constant to vertically varying stratification; this is what makes N² a function of z.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.11",
+          "equations": [
+            "13.3"
+          ]
+        },
+        {
+          "key": "strong_stratification_above_inertial_frequency_13_11",
+          "statement": "N²(z) > f² > 0 everywhere, with f>0 the constant f-plane Coriolis parameter.",
+          "explanation": "The text assumes stratification is sufficiently strong that N²(z)>f² holds everywhere. The strict lower bound is a modeling condition, not a consequence of the definition in (13.3).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.11",
+          "equations": [
+            "13.3"
+          ]
+        },
+        {
+          "key": "boussinesq_constant_reference_density_13_11",
+          "statement": "ρ0 is a constant reference density and |ρ̄| ≪ ρ0, so the factor ρ0 in the definition is fixed.",
+          "explanation": "The Boussinesq approximation keeps ρ0 constant in the denominator while ρ̄(z) carries the vertical stratification.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.11",
+          "equations": [
+            "13.3"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.11) is the pointwise, z-dependent version of the Brunt–Väisälä definition (13.3), supplemented by the imposed strong-stratification bound N²(z)>f²>0.",
+        "steps": [
+          {
+            "previousExpression": "N^{2} = -\\frac{g}{\\rho_0}\\frac{d\\bar{\\rho}}{dz} \\qquad (13.3)",
+            "resultExpression": "N^{2}(z) = -\\frac{g}{\\rho_0}\\frac{\\partial\\bar{\\rho}(z)}{\\partial z}",
+            "operation": "Apply the definition (13.3) pointwise at each level z, replacing the total derivative by a partial derivative at fixed x, y, t.",
+            "explanation": "For a horizontally uniform ambient state with stratification varying in z, the local buoyancy frequency is obtained from the same density gradient.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "vertically_varying_ambient_stratification_13_11",
+              "boussinesq_constant_reference_density_13_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "N^{2}(z) = -\\frac{g}{\\rho_0}\\frac{\\partial\\bar{\\rho}}{\\partial z}",
+            "resultExpression": "N^{2}(z) = -\\frac{g}{\\rho_0}\\frac{\\partial\\bar{\\rho}}{\\partial z} > f^{2} > 0",
+            "operation": "Append the assumed strong-stratification condition N²(z)>f²>0.",
+            "explanation": "The lower bound is imposed for the f-plane wave problem and is not derived from (13.3).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "strong_stratification_above_inertial_frequency_13_11"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.3"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Encoded as a conjunction with N2>f^2>0."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "stratification_condition_13_11",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq11 (N2 g rho0 drhobar f : ℝ) : Prop :=\n  N2 = -(g / rho0) * drhobar ∧ N2 > f ^ 2 ∧ f ^ 2 > 0",
+        "declarationCode": "theorem stratification_condition_13_11 (N2 g rho0 drhobar f : ℝ) :\n    gfd13_eq11 N2 g rho0 drhobar f ↔\n      N2 = -(g / rho0) * drhobar ∧ N2 > f ^ 2 ∧ f ^ 2 > 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "N2",
+          "g",
+          "rho0",
+          "drhobar",
+          "f"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "stratification_condition_13_11",
+            "description": "Stratification and rotation condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.11"
+    },
+    {
+      "title": "Rotating linearized u-momentum",
+      "summary": "Restoring the f-plane rotation to the linearized x-momentum equation (13.2a) adds the Coriolis acceleration −fv on the left, equivalently +fv on the right of (13.12a).",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.12a",
+        "13.2a",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fplane_rotation_restored_x_13_12a",
+          "statement": "Rotation is restored in the f-plane approximation: f is constant and the x-momentum Coriolis acceleration is −fv on the left-hand side.",
+          "explanation": "The text states that rotation effects are reinstated in the f-plane approximation; this is the source of the fv term in (13.12a).",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12a",
+          "equations": [
+            "13.2a",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "small_amplitude_linear_wave_13_12a",
+          "statement": "Wave perturbations are small about a resting, horizontally uniform state, so quadratic advection terms are neglected and the pressure is the perturbation p′.",
+          "explanation": "The chapter assumes small wave amplitudes and linearizes the governing equations.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12a",
+          "equations": [
+            "13.2a",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "inviscid_no_dissipation_13_12a",
+          "statement": "There is no viscous or other dissipative mechanism.",
+          "explanation": "The internal-wave problem is stated to be inviscid and non-dissipative, removing the friction terms of the general momentum equation.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12a",
+          "equations": [
+            "13.2a",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "boussinesq_constant_reference_density_13_12a",
+          "statement": "The Boussinesq reference density ρ0 is constant and |ρ̄|≪ρ0.",
+          "explanation": "This keeps the factor 1/ρ0 in front of the pressure gradient independent of the stratification.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12a",
+          "equations": [
+            "13.2a",
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Restoring the f-plane rotation to the linearized x-momentum equation (13.2a) adds the Coriolis acceleration −fv on the left, equivalently +fv on the right of (13.12a).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} = -\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x} \\qquad (13.2a)",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} - f v = -\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "operation": "Restore the f-plane Coriolis acceleration −fv on the left-hand side, following the x-momentum component of (4.21c) after its nonlinear and friction terms are omitted.",
+            "explanation": "Equation (13.2a) is already the linearized, inviscid x-momentum balance without rotation; adding the Coriolis acceleration gives the rotating balance.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fplane_rotation_restored_x_13_12a",
+              "small_amplitude_linear_wave_13_12a",
+              "inviscid_no_dissipation_13_12a",
+              "boussinesq_constant_reference_density_13_12a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t} - f v = -\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "resultExpression": "\\frac{\\partial u}{\\partial t} = f v - \\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x}",
+            "operation": "Move the −fv term to the right-hand side.",
+            "explanation": "This rearrangement gives the displayed equation (13.12a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2a",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rotating_momentum_u_13_12a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq12a (ut f v rho0 px : ℝ) : Prop :=\n  ut = f * v - (1 / rho0) * px",
+        "declarationCode": "theorem rotating_momentum_u_13_12a (ut f v rho0 px : ℝ) :\n    gfd13_eq12a ut f v rho0 px ↔\n      ut = f * v - (1 / rho0) * px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ut",
+          "f",
+          "v",
+          "rho0",
+          "px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rotating_momentum_u_13_12a",
+            "description": "Rotating linearized u-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.12a"
+    },
+    {
+      "title": "Rotating linearized v-momentum",
+      "summary": "Equation (13.12b) is the rotating continuation of (13.2b). Restoring the f-plane Coriolis acceleration to the y-momentum balance is the intended operation, but the extracted equation prints +fu on the right while (4.21c) and (13.14b) imply the standard −fu sign.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.12b",
+        "13.2b",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fplane_rotation_restored_y_13_12b",
+          "statement": "Rotation is restored in the f-plane approximation with constant f and a y-momentum Coriolis term as displayed in (13.12b).",
+          "explanation": "The chapter reinstates rotation in the f-plane approximation. The sign actually printed in (13.12b) is the one taken over here.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12b",
+          "equations": [
+            "13.2b",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "small_amplitude_linear_wave_13_12b",
+          "statement": "Wave perturbations are small about a resting, horizontally uniform state, so quadratic advection terms are neglected and the pressure is the perturbation p′.",
+          "explanation": "The linear perturbation equations are obtained by neglecting products of perturbation fields.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12b",
+          "equations": [
+            "13.2b",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "inviscid_no_dissipation_13_12b",
+          "statement": "There is no viscous or other dissipative mechanism.",
+          "explanation": "The internal-wave problem is inviscid and non-dissipative.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12b",
+          "equations": [
+            "13.2b",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "boussinesq_constant_reference_density_13_12b",
+          "statement": "The Boussinesq reference density ρ0 is constant and |ρ̄|≪ρ0.",
+          "explanation": "This keeps the factor 1/ρ0 in front of the pressure gradient constant.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12b",
+          "equations": [
+            "13.2b",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "coriolis_sign_as_printed_13_12b",
+          "statement": "Equation (13.12b) is retained with its printed sign, +fu on the right-hand side, even though the standard f-plane sign obtained from (4.21c) is −fu there.",
+          "explanation": "Needed to reproduce the extracted equation literally. The inconsistency with (4.21c) and with (13.14b) is flagged as unresolved.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12b",
+          "equations": [
+            "13.2b",
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.12b) is the rotating continuation of (13.2b). Restoring the f-plane Coriolis acceleration to the y-momentum balance is the intended operation, but the extracted equation prints +fu on the right while (4.21c) and (13.14b) imply the standard −fu sign.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t} = -\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y} \\qquad (13.2b)",
+            "resultExpression": "\\frac{\\partial v}{\\partial t} = f u - \\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y}",
+            "operation": "Add the y-momentum Coriolis acceleration to the linearized balance, using the sign printed in (13.12b).",
+            "explanation": "This is the rotating counterpart of (13.2b) as extracted. The standard f-plane term would be −fu on the right; the printed +fu is inconsistent with (4.21c) and (13.14b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fplane_rotation_restored_y_13_12b",
+              "small_amplitude_linear_wave_13_12b",
+              "inviscid_no_dissipation_13_12b",
+              "boussinesq_constant_reference_density_13_12b",
+              "coriolis_sign_as_printed_13_12b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2b",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Sign discrepancy: the extracted (13.12b) reads ∂v/∂t = +fu − (1/ρ0)∂p′/∂y, whereas the standard f-plane y-momentum equation (the y-component of 4.21c) has +fu on the left, i.e. −fu on the right. Equation (13.14b), obtained by substituting the normal-mode forms, uses −fU. The target equation is recorded as extracted; its printed Coriolis sign appears to be a typographical/extraction error.",
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rotating_momentum_v_13_12b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq12b (vt f u rho0 py : ℝ) : Prop :=\n  vt = f * u - (1 / rho0) * py",
+        "declarationCode": "theorem rotating_momentum_v_13_12b (vt f u rho0 py : ℝ) :\n    gfd13_eq12b vt f u rho0 py ↔\n      vt = f * u - (1 / rho0) * py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "vt",
+          "f",
+          "u",
+          "rho0",
+          "py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rotating_momentum_v_13_12b",
+            "description": "Rotating linearized v-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.12b"
+    },
+    {
+      "title": "Rotating linearized w-momentum",
+      "summary": "Equation (13.12c) is exactly the non-hydrostatic linear vertical momentum balance (13.2c): restoring f-plane rotation modifies only the horizontal momentum equations.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.12c",
+        "13.2c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "fplane_no_vertical_coriolis_13_12c",
+          "statement": "The f-plane Coriolis acceleration is horizontal and contributes no vertical momentum term.",
+          "explanation": "This is why restoring rotation leaves the vertical momentum equation (13.2c) unchanged in (13.12c).",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12c",
+          "equations": [
+            "13.2c"
+          ]
+        },
+        {
+          "key": "linearized_nonhydrostatic_wave_13_12c",
+          "statement": "The perturbations are small and the vertical acceleration ∂w/∂t is retained, so the hydrostatic approximation is not used.",
+          "explanation": "The text explicitly says the hydrostatic approximation was not made; small amplitudes linearize the advection terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12c",
+          "equations": [
+            "13.2c"
+          ]
+        },
+        {
+          "key": "boussinesq_constant_reference_density_13_12c",
+          "statement": "The Boussinesq reference density ρ0 is constant and |ρ̄|≪ρ0.",
+          "explanation": "Justifies the fixed factor 1/ρ0 in the buoyancy and pressure-gradient terms.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12c",
+          "equations": [
+            "13.2c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.12c) is exactly the non-hydrostatic linear vertical momentum balance (13.2c): restoring f-plane rotation modifies only the horizontal momentum equations.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial t} = -\\frac{1}{\\rho_0}g\\rho' - \\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial z} \\qquad (13.2c)",
+            "resultExpression": "\\frac{\\partial w}{\\partial t} = -\\frac{g}{\\rho_0}\\rho' - \\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial z}",
+            "operation": "Carry the vertical momentum equation over unchanged: the f-plane Coriolis force has no vertical component and ∂w/∂t is retained (no hydrostatic approximation).",
+            "explanation": "The buoyancy and pressure-gradient terms are identical to (13.2c), so (13.12c) repeats that balance under the f-plane equations.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "fplane_no_vertical_coriolis_13_12c",
+              "linearized_nonhydrostatic_wave_13_12c",
+              "boussinesq_constant_reference_density_13_12c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rotating_momentum_w_13_12c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq12c (wt rho0 g rhoprime pz : ℝ) : Prop :=\n  wt = -(1 / rho0) * g * rhoprime - (1 / rho0) * pz",
+        "declarationCode": "theorem rotating_momentum_w_13_12c (wt rho0 g rhoprime pz : ℝ) :\n    gfd13_eq12c wt rho0 g rhoprime pz ↔\n      wt = -(1 / rho0) * g * rhoprime - (1 / rho0) * pz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "wt",
+          "rho0",
+          "g",
+          "rhoprime",
+          "pz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rotating_momentum_w_13_12c",
+            "description": "Rotating linearized w-momentum"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.12c"
+    },
+    {
+      "title": "Rotating incompressibility condition",
+      "summary": "Equation (13.12d) is the same incompressible continuity constraint as (13.2d); only the horizontal momentum equations acquire Coriolis terms.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.12d",
+        "13.2d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "incompressible_boussinesq_flow_13_12d",
+          "statement": "The Boussinesq fluid is incompressible: ∇·u=0, with constant reference density ρ0.",
+          "explanation": "The continuity equation is the incompressibility constraint of the Boussinesq model.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12d",
+          "equations": [
+            "13.2d"
+          ]
+        },
+        {
+          "key": "fplane_rotation_no_continuity_effect_13_12d",
+          "statement": "Restoring f-plane rotation affects only the momentum equations, not the kinematic continuity equation.",
+          "explanation": "The Coriolis acceleration has no divergence source, so continuity is unchanged.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12d",
+          "equations": [
+            "13.2d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.12d) is the same incompressible continuity constraint as (13.2d); only the horizontal momentum equations acquire Coriolis terms.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0 \\qquad (13.2d)",
+            "resultExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0",
+            "operation": "Retain the continuity equation unchanged when f-plane rotation is reinstated.",
+            "explanation": "The continuity constraint is kinematic and unaffected by the Coriolis force.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "incompressible_boussinesq_flow_13_12d",
+              "fplane_rotation_no_continuity_effect_13_12d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rotating_incompressibility_13_12d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq12d (ux vy wz : ℝ) : Prop :=\n  ux + vy + wz = 0",
+        "declarationCode": "theorem rotating_incompressibility_13_12d (ux vy wz : ℝ) :\n    gfd13_eq12d ux vy wz ↔ ux + vy + wz = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "ux",
+          "vy",
+          "wz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rotating_incompressibility_13_12d",
+            "description": "Rotating incompressibility condition"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.12d"
+    },
+    {
+      "title": "Rotating density equation",
+      "summary": "Equation (13.12e) is the linearized density equation (13.2e) with the ambient gradient written as ∂ρ̄/∂z for ρ̄(z), unchanged by rotation.",
+      "category": "physical_model_equation",
+      "sourceEquationNumbers": [
+        "13.12e",
+        "13.2e"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "ambient_density_depends_only_on_z_13_12e",
+          "statement": "The equilibrium density ρ̄ is a function of z only, so its derivative can be written as the partial derivative ∂ρ̄/∂z.",
+          "explanation": "The ambient stratification is horizontally uniform, so dρ̄/dz and ∂ρ̄/∂z coincide.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12e",
+          "equations": [
+            "13.2e"
+          ]
+        },
+        {
+          "key": "linearized_density_advection_13_12e",
+          "statement": "Perturbation density is small; only the linear advection term w ∂ρ̄/∂z is retained and advection of ρ′ by the horizontal perturbation velocities is neglected.",
+          "explanation": "The small-amplitude assumption linearizes the density equation.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12e",
+          "equations": [
+            "13.2e"
+          ]
+        },
+        {
+          "key": "no_density_diffusion_13_12e",
+          "statement": "Density diffusion and other dissipative terms are neglected.",
+          "explanation": "The problem assumes no dissipative mechanism.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.12e",
+          "equations": [
+            "13.2e"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.12e) is the linearized density equation (13.2e) with the ambient gradient written as ∂ρ̄/∂z for ρ̄(z), unchanged by rotation.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\rho'}{\\partial t} + w\\frac{d\\bar{\\rho}}{dz} = 0 \\qquad (13.2e)",
+            "resultExpression": "\\frac{\\partial \\rho'}{\\partial t} + w\\frac{\\partial \\bar{\\rho}}{\\partial z} = 0",
+            "operation": "Carry over the linearized density equation and replace the total derivative of the z-only ambient density by its partial derivative.",
+            "explanation": "The restoring f-plane rotation acts on the horizontal momentum equations and adds no source term to the density equation.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "ambient_density_depends_only_on_z_13_12e",
+              "linearized_density_advection_13_12e",
+              "no_density_diffusion_13_12e"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.2e"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Derivative terms are scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "rotating_density_equation_13_12e",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq12e (rhoprimet w drhobar : ℝ) : Prop :=\n  rhoprimet + w * drhobar = 0",
+        "declarationCode": "theorem rotating_density_equation_13_12e (rhoprimet w drhobar : ℝ) :\n    gfd13_eq12e rhoprimet w drhobar ↔ rhoprimet + w * drhobar = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprimet",
+          "w",
+          "drhobar"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "rotating_density_equation_13_12e",
+            "description": "Rotating density equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.12e"
+    },
+    {
+      "title": "Modal ansatz for u",
+      "summary": "Equation (13.13a) is a normal-mode ansatz for u, not an algebraic consequence of (13.12); it assumes separable vertical structure F(z), horizontal amplitude U(x,y), and harmonic time dependence e^{-iωt}.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.13a"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_of_variables_ansatz_13_13a",
+          "statement": "A normal mode is sought with the vertical dependence factored from the horizontal dependence: each perturbation field is a function of z times a function of (x,y) times e^{-iωt}.",
+          "explanation": "The text applies separation of variables and searches for solutions of the displayed type (13.13a-e).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13a",
+          "equations": []
+        },
+        {
+          "key": "uniform_topography_13_13a",
+          "statement": "The domain has uniform topography and horizontally uniform coefficients, so the vertical structure can be separated from the horizontal structure.",
+          "explanation": "The text states that for a uniform topography the separation-of-variables technique can be applied.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13a",
+          "equations": []
+        },
+        {
+          "key": "harmonic_time_dependence_13_13a",
+          "statement": "The time dependence of the wave mode is the single exponential e^{-iωt} with constant frequency ω.",
+          "explanation": "All fields in (13.13a-e) carry the common factor e^{-iωt}.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13a",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.13a) is a normal-mode ansatz for u, not an algebraic consequence of (13.12); it assumes separable vertical structure F(z), horizontal amplitude U(x,y), and harmonic time dependence e^{-iωt}.",
+        "steps": [
+          {
+            "previousExpression": "u is a small perturbation field in a horizontally uniform, uniformly topographed domain",
+            "resultExpression": "u = \\mathcal{F}(z)\\,\\mathcal{U}(x,y)\\,e^{-\\mathrm{i}\\omega t}",
+            "operation": "Postulate separation of variables for u: a vertical structure F(z), a horizontal complex amplitude U(x,y), and a harmonic time factor e^{-iωt}.",
+            "explanation": "This is the normal-mode ansatz that reduces the three-dimensional linear system (13.12) to the algebraic and vertical eigenvalue problems (13.14)-(13.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_of_variables_ansatz_13_13a",
+              "uniform_topography_13_13a",
+              "harmonic_time_dependence_13_13a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders at a point; Complex.exp and Complex.I."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_ansatz_u_13_13a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq13a (u F U omega t : ℂ) : Prop :=\n  u = F * U * Complex.exp (-(Complex.I * omega * t))",
+        "declarationCode": "theorem modal_ansatz_u_13_13a (u F U omega t : ℂ) :\n    gfd13_eq13a u F U omega t ↔\n      u = F * U * Complex.exp (-(Complex.I * omega * t)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "u",
+          "F",
+          "U",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_ansatz_u_13_13a",
+            "description": "Modal ansatz for u"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.13a"
+    },
+    {
+      "title": "Modal ansatz for v",
+      "summary": "Equation (13.13b) is the normal-mode ansatz for v with the same vertical factor F(z) and harmonic time dependence as u in (13.13a).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.13b"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_of_variables_ansatz_13_13b",
+          "statement": "A normal mode is sought with the vertical dependence factored from the horizontal dependence: each perturbation field is a function of z times a function of (x,y) times e^{-iωt}.",
+          "explanation": "The text applies separation of variables and searches for solutions of the displayed type (13.13a-e).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13b",
+          "equations": []
+        },
+        {
+          "key": "uniform_topography_13_13b",
+          "statement": "The domain has uniform topography and horizontally uniform coefficients, so the vertical structure can be separated from the horizontal structure.",
+          "explanation": "The text states that for a uniform topography the separation-of-variables technique can be applied.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13b",
+          "equations": []
+        },
+        {
+          "key": "harmonic_time_dependence_13_13b",
+          "statement": "The time dependence of the wave mode is the single exponential e^{-iωt} with constant frequency ω.",
+          "explanation": "All fields in (13.13a-e) carry the common factor e^{-iωt}.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13b",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.13b) is the normal-mode ansatz for v with the same vertical factor F(z) and harmonic time dependence as u in (13.13a).",
+        "steps": [
+          {
+            "previousExpression": "v is a small perturbation field in a horizontally uniform, uniformly topographed domain",
+            "resultExpression": "v = \\mathcal{F}(z)\\,\\mathcal{V}(x,y)\\,e^{-\\mathrm{i}\\omega t}",
+            "operation": "Apply the same separation-of-variables and harmonic ansatz to v, using the common vertical structure F(z) and a horizontal amplitude V(x,y).",
+            "explanation": "The uniform coefficients and flat topography allow u and v to share the same vertical structure F(z).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_of_variables_ansatz_13_13b",
+              "uniform_topography_13_13b",
+              "harmonic_time_dependence_13_13b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_ansatz_v_13_13b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq13b (v F V omega t : ℂ) : Prop :=\n  v = F * V * Complex.exp (-(Complex.I * omega * t))",
+        "declarationCode": "theorem modal_ansatz_v_13_13b (v F V omega t : ℂ) :\n    gfd13_eq13b v F V omega t ↔\n      v = F * V * Complex.exp (-(Complex.I * omega * t)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "v",
+          "F",
+          "V",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_ansatz_v_13_13b",
+            "description": "Modal ansatz for v"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.13b"
+    },
+    {
+      "title": "Modal ansatz for pressure",
+      "summary": "Equation (13.13c) writes the pressure perturbation as ρ0 F(z)P(x,y)e^{-iωt}, using the same separation and harmonic time factor as the velocity fields.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_of_variables_ansatz_13_13c",
+          "statement": "A normal mode is sought with the vertical dependence factored from the horizontal dependence: each perturbation field is a function of z times a function of (x,y) times e^{-iωt}.",
+          "explanation": "The text applies separation of variables and searches for solutions of the displayed type (13.13a-e).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13c",
+          "equations": []
+        },
+        {
+          "key": "uniform_topography_13_13c",
+          "statement": "The domain has uniform topography and horizontally uniform coefficients, so the vertical structure can be separated from the horizontal structure.",
+          "explanation": "The text states that for a uniform topography the separation-of-variables technique can be applied.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13c",
+          "equations": []
+        },
+        {
+          "key": "harmonic_time_dependence_13_13c",
+          "statement": "The time dependence of the wave mode is the single exponential e^{-iωt} with constant frequency ω.",
+          "explanation": "All fields in (13.13a-e) carry the common factor e^{-iωt}.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13c",
+          "equations": []
+        },
+        {
+          "key": "pressure_scaling_by_reference_density_13_13c",
+          "statement": "The pressure perturbation is written as ρ0 times the separated product F(z)P(x,y)e^{-iωt}, absorbing the constant ρ0 into P.",
+          "explanation": "The factor ρ0 is included so that the pressure-gradient term in (13.12a,b) has the same normalization as the velocity terms.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13c",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.13c) writes the pressure perturbation as ρ0 F(z)P(x,y)e^{-iωt}, using the same separation and harmonic time factor as the velocity fields.",
+        "steps": [
+          {
+            "previousExpression": "p′ is a small perturbation field in a horizontally uniform, uniformly topographed domain",
+            "resultExpression": "p' = \\rho_0\\,\\mathcal{F}(z)\\,\\mathcal{P}(x,y)\\,e^{-\\mathrm{i}\\omega t}",
+            "operation": "Apply the same normal-mode separation to p′, using the common vertical structure F(z) and scaling the horizontal amplitude by ρ0.",
+            "explanation": "The factor ρ0 cancels the 1/ρ0 in front of the pressure gradient, leaving F P_x and F P_y in (13.14a,b).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_of_variables_ansatz_13_13c",
+              "uniform_topography_13_13c",
+              "harmonic_time_dependence_13_13c",
+              "pressure_scaling_by_reference_density_13_13c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders; rho_o is the reference density."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_ansatz_pressure_13_13c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq13c (pprime rho_o F P omega t : ℂ) : Prop :=\n  pprime = rho_o * F * P * Complex.exp (-(Complex.I * omega * t))",
+        "declarationCode": "theorem modal_ansatz_pressure_13_13c (pprime rho_o F P omega t : ℂ) :\n    gfd13_eq13c pprime rho_o F P omega t ↔\n      pprime = rho_o * F * P * Complex.exp (-(Complex.I * omega * t)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "pprime",
+          "rho_o",
+          "F",
+          "P",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_ansatz_pressure_13_13c",
+            "description": "Modal ansatz for pressure"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.13c"
+    },
+    {
+      "title": "Modal ansatz for w",
+      "summary": "Equation (13.13d) is the normal-mode ansatz for w, with horizontal factor P(x,y), vertical structure W(z), and an absorbed factor iω.",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.13d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_of_variables_ansatz_13_13d",
+          "statement": "A normal mode is sought with the vertical dependence factored from the horizontal dependence: each perturbation field is a function of z times a function of (x,y) times e^{-iωt}.",
+          "explanation": "The text applies separation of variables and searches for solutions of the displayed type (13.13a-e).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13d",
+          "equations": []
+        },
+        {
+          "key": "uniform_topography_13_13d",
+          "statement": "The domain has uniform topography and horizontally uniform coefficients, so the vertical structure can be separated from the horizontal structure.",
+          "explanation": "The text states that for a uniform topography the separation-of-variables technique can be applied.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13d",
+          "equations": []
+        },
+        {
+          "key": "harmonic_time_dependence_13_13d",
+          "statement": "The time dependence of the wave mode is the single exponential e^{-iωt} with constant frequency ω.",
+          "explanation": "All fields in (13.13a-e) carry the common factor e^{-iωt}.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13d",
+          "equations": []
+        },
+        {
+          "key": "vertical_velocity_scaling_iomega_13_13d",
+          "statement": "The vertical velocity is represented with the common horizontal pressure amplitude P(x,y), a vertical structure W(z), and an explicit factor iω.",
+          "explanation": "The factor iω is absorbed into the definition of the vertical mode so that continuity produces the clean separated relation (13.14d).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13d",
+          "equations": []
+        }
+      ],
+      "derivation": {
+        "summary": "Equation (13.13d) is the normal-mode ansatz for w, with horizontal factor P(x,y), vertical structure W(z), and an absorbed factor iω.",
+        "steps": [
+          {
+            "previousExpression": "w is a small perturbation field in a horizontally uniform, uniformly topographed domain",
+            "resultExpression": "w = \\mathrm{i}\\omega\\,\\mathcal{W}(z)\\,\\mathcal{P}(x,y)\\,e^{-\\mathrm{i}\\omega t}",
+            "operation": "Apply the same separation and harmonic time ansatz to w, using the common horizontal amplitude P(x,y) and absorbing a factor iω into the vertical structure W(z).",
+            "explanation": "This choice pairs w with the horizontal pressure amplitude and makes the density equation produce (13.13e) and the continuity equation produce (13.14d).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_of_variables_ansatz_13_13d",
+              "uniform_topography_13_13d",
+              "harmonic_time_dependence_13_13d",
+              "vertical_velocity_scaling_iomega_13_13d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_ansatz_w_13_13d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq13d (w W P omega t : ℂ) : Prop :=\n  w = Complex.I * omega * W * P * Complex.exp (-(Complex.I * omega * t))",
+        "declarationCode": "theorem modal_ansatz_w_13_13d (w W P omega t : ℂ) :\n    gfd13_eq13d w W P omega t ↔\n      w = Complex.I * omega * W * P * Complex.exp (-(Complex.I * omega * t)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "w",
+          "W",
+          "P",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_ansatz_w_13_13d",
+            "description": "Modal ansatz for w"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.13d"
+    },
+    {
+      "title": "Modal ansatz for density",
+      "summary": "Substituting the w normal mode (13.13d) into the linearized density equation (13.12e) and using ∂ρ̄/∂z=−(ρ0/g)N² from (13.11) fixes the density amplitude to −N²ρ0/g, yielding (13.13e).",
+      "category": "definition",
+      "sourceEquationNumbers": [
+        "13.13e",
+        "13.12e",
+        "13.13d",
+        "13.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_of_variables_ansatz_13_13e",
+          "statement": "The density perturbation is a normal mode with the common harmonic time factor e^{-iωt} and the same horizontal P(x,y) and vertical W(z) structure as w.",
+          "explanation": "The ansatz (13.13) is being applied to the density field.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13e",
+          "equations": [
+            "13.12e",
+            "13.13d",
+            "13.11"
+          ]
+        },
+        {
+          "key": "harmonic_time_dependence_13_13e",
+          "statement": "The time dependence is e^{-iωt}, so ∂ρ′/∂t = −iωρ′.",
+          "explanation": "All normal-mode fields carry the factor e^{-iωt}.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13e",
+          "equations": [
+            "13.12e",
+            "13.13d",
+            "13.11"
+          ]
+        },
+        {
+          "key": "normal_mode_density_structure_13_13e",
+          "statement": "The density perturbation has the same separated structure W(z)P(x,y) as the vertical velocity, with its amplitude to be fixed by (13.12e).",
+          "explanation": "This is the structural content of equation (13.13e).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13e",
+          "equations": [
+            "13.12e",
+            "13.13d",
+            "13.11"
+          ]
+        },
+        {
+          "key": "zero_time_independent_density_mode_13_13e",
+          "statement": "The time-independent function left by integrating the density equation in time is set to zero for this wave normal mode.",
+          "explanation": "Equation (13.12e) determines ρ′ only up to a time-independent function of x,y,z; the wave-mode ansatz excludes that non-wave part.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13e",
+          "equations": [
+            "13.12e",
+            "13.13d",
+            "13.11"
+          ]
+        },
+        {
+          "key": "nonzero_wave_frequency_13_13e",
+          "statement": "The wave frequency ω is nonzero.",
+          "explanation": "Comparing the coefficients of the e^{-iωt} harmonic requires the nontrivial wave frequency.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.13e",
+          "equations": [
+            "13.12e",
+            "13.13d",
+            "13.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the w normal mode (13.13d) into the linearized density equation (13.12e) and using ∂ρ̄/∂z=−(ρ0/g)N² from (13.11) fixes the density amplitude to −N²ρ0/g, yielding (13.13e).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial \\rho'}{\\partial t} + w\\frac{\\partial \\bar{\\rho}}{\\partial z}=0,\\qquad w=\\mathrm{i}\\omega W P e^{-\\mathrm{i}\\omega t},\\qquad \\frac{\\partial\\bar{\\rho}}{\\partial z}=-\\frac{\\rho_0}{g}N^2(z)",
+            "resultExpression": "\\frac{\\partial \\rho'}{\\partial t} = \\mathrm{i}\\omega\\frac{\\rho_0 N^2}{g} W P e^{-\\mathrm{i}\\omega t}",
+            "operation": "Substitute the normal-mode form (13.13d) and the definition (13.11) of N² into the density equation (13.12e).",
+            "explanation": "The advective term is w∂ρ̄/∂z = iω W P e^{-iωt}(−ρ0N²/g), so its negative gives the stated right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_of_variables_ansatz_13_13e",
+              "harmonic_time_dependence_13_13e",
+              "normal_mode_density_structure_13_13e"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12e",
+              "13.13d",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial \\rho'}{\\partial t} = \\mathrm{i}\\omega\\frac{\\rho_0 N^2}{g} W P e^{-\\mathrm{i}\\omega t}",
+            "resultExpression": "\\rho' = -N^{2}\\frac{\\rho_0}{g}\\,\\mathcal{W}(z)\\,\\mathcal{P}(x,y)\\,e^{-\\mathrm{i}\\omega t}",
+            "operation": "Integrate in time within the harmonic normal-mode form ρ′=C W P e^{-iωt}; the coefficient comparison gives C=−N²ρ0/g, with the time-independent integration function set to zero.",
+            "explanation": "This is exactly the density fluctuation (13.13e), chosen so that (13.12e) is satisfied identically.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "harmonic_time_dependence_13_13e",
+              "normal_mode_density_structure_13_13e",
+              "zero_time_independent_density_mode_13_13e",
+              "nonzero_wave_frequency_13_13e"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12e",
+              "13.13d",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_ansatz_density_13_13e",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq13e (rhoprime N2 rho0 g W P omega t : ℂ) : Prop :=\n  rhoprime = -(N2 * rho0 / g) * W * P *\n    Complex.exp (-(Complex.I * omega * t))",
+        "declarationCode": "theorem modal_ansatz_density_13_13e (rhoprime N2 rho0 g W P omega t : ℂ) :\n    gfd13_eq13e rhoprime N2 rho0 g W P omega t ↔\n      rhoprime = -(N2 * rho0 / g) * W * P *\n        Complex.exp (-(Complex.I * omega * t)) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "rhoprime",
+          "N2",
+          "rho0",
+          "g",
+          "W",
+          "P",
+          "omega",
+          "t"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_ansatz_density_13_13e",
+            "description": "Modal ansatz for density"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.13e"
+    },
+    {
+      "title": "Modal u-momentum relation",
+      "summary": "Substituting the normal-mode forms u=13.13a and p′=13.13c into the x-momentum equation (13.12a) and cancelling the common factor F(z)e^{-iωt} gives the horizontal amplitude equation (13.14a).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.14a",
+        "13.12a",
+        "13.13a",
+        "13.13c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_ansatz_13_14a",
+          "statement": "The perturbation fields have the separated harmonic forms (13.13a) and (13.13c), with a common vertical factor F(z).",
+          "explanation": "The text substitutes the normal-mode forms into the governing equations.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14a",
+          "equations": [
+            "13.12a",
+            "13.13a",
+            "13.13c"
+          ]
+        },
+        {
+          "key": "nonzero_common_factor_13_14a",
+          "statement": "F(z)e^{-iωt} is not identically zero and may be cancelled from both sides.",
+          "explanation": "The text states that the equations are simplified assuming non-zero solutions.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14a",
+          "equations": [
+            "13.12a",
+            "13.13a",
+            "13.13c"
+          ]
+        },
+        {
+          "key": "constant_reference_density_13_14a",
+          "statement": "The reference density ρ0 is constant.",
+          "explanation": "The Boussinesq reference density in the pressure-gradient term of (13.12a) is constant.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14a",
+          "equations": [
+            "13.12a",
+            "13.13a",
+            "13.13c"
+          ]
+        },
+        {
+          "key": "smooth_fields_13_14a",
+          "statement": "F, U, V and P have the derivatives used in the substitution.",
+          "explanation": "Taking ∂p′/∂x requires x differentiability of P and F.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14a",
+          "equations": [
+            "13.12a",
+            "13.13a",
+            "13.13c"
+          ]
+        },
+        {
+          "key": "fplane_constant_coriolis_parameter_13_14a",
+          "statement": "The Coriolis parameter f is constant in the f-plane approximation.",
+          "explanation": "The wave problem is set on the f-plane, so f passes through the substitution unchanged.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14a",
+          "equations": [
+            "13.12a",
+            "13.13a",
+            "13.13c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the normal-mode forms u=13.13a and p′=13.13c into the x-momentum equation (13.12a) and cancelling the common factor F(z)e^{-iωt} gives the horizontal amplitude equation (13.14a).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial t}=f v-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial x},\\quad u=\\mathcal F\\mathcal U e^{-\\mathrm i\\omega t},\\quad v=\\mathcal F\\mathcal V e^{-\\mathrm i\\omega t},\\quad p'=\\rho_0\\mathcal F\\mathcal P e^{-\\mathrm i\\omega t}",
+            "resultExpression": "-\\mathrm{i}\\omega \\mathcal F\\mathcal U e^{-\\mathrm i\\omega t}=f\\mathcal F\\mathcal V e^{-\\mathrm i\\omega t}-\\mathcal F\\frac{\\partial \\mathcal P}{\\partial x}e^{-\\mathrm i\\omega t}",
+            "operation": "Differentiate the separated form of u in time and substitute the normal-mode forms of u, v and p′ into (13.12a).",
+            "explanation": "The pressure gradient gives ρ0 F P_x e^{-iωt}, whose prefactor ρ0 cancels the 1/ρ0 in (13.12a).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_13_14a",
+              "constant_reference_density_13_14a",
+              "smooth_fields_13_14a",
+              "fplane_constant_coriolis_parameter_13_14a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12a",
+              "13.13a",
+              "13.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\mathrm{i}\\omega \\mathcal F\\mathcal U e^{-\\mathrm i\\omega t}=f\\mathcal F\\mathcal V e^{-\\mathrm i\\omega t}-\\mathcal F\\frac{\\partial \\mathcal P}{\\partial x}e^{-\\mathrm i\\omega t}",
+            "resultExpression": "-\\mathrm{i}\\omega\\mathcal U=f\\mathcal V-\\frac{\\partial\\mathcal P}{\\partial x}",
+            "operation": "Cancel the common nonzero factor F(z)e^{-iωt}.",
+            "explanation": "This leaves the horizontal x-momentum equation (13.14a) for U, V and P.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_common_factor_13_14a"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12a",
+              "13.13a",
+              "13.13c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_momentum_u_13_14a",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq14a (omega U f V Px : ℂ) : Prop :=\n  -(Complex.I * omega * U) = f * V - Px",
+        "declarationCode": "theorem modal_momentum_u_13_14a (omega U f V Px : ℂ) :\n    gfd13_eq14a omega U f V Px ↔\n      -(Complex.I * omega * U) = f * V - Px :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "U",
+          "f",
+          "V",
+          "Px"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_momentum_u_13_14a",
+            "description": "Modal u-momentum relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.14a"
+    },
+    {
+      "title": "Modal v-momentum relation",
+      "summary": "Substituting the normal-mode forms (13.13b,c) into the y-momentum equation gives (13.14b), but the substitution uses the standard f-plane Coriolis sign −fU (as in 4.21c); the extracted (13.12b) prints the opposite sign, so that step corrects an inconsistency.",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.14b",
+        "13.12b",
+        "13.13b",
+        "13.13c",
+        "4.21c"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_ansatz_13_14b",
+          "statement": "The perturbation fields have the separated harmonic forms (13.13b) and (13.13c), with a common vertical factor F(z).",
+          "explanation": "The text substitutes the normal-mode forms into the governing equations.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14b",
+          "equations": [
+            "13.12b",
+            "13.13b",
+            "13.13c",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "nonzero_common_factor_13_14b",
+          "statement": "F(z)e^{-iωt} is not identically zero and may be cancelled from both sides.",
+          "explanation": "The text states that the equations are simplified assuming non-zero solutions.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14b",
+          "equations": [
+            "13.12b",
+            "13.13b",
+            "13.13c",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "constant_reference_density_13_14b",
+          "statement": "The reference density ρ0 is constant.",
+          "explanation": "The Boussinesq reference density in the pressure-gradient term of (13.12b) is constant.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14b",
+          "equations": [
+            "13.12b",
+            "13.13b",
+            "13.13c",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "smooth_fields_13_14b",
+          "statement": "F, U, V and P have the derivatives used in the substitution.",
+          "explanation": "Taking ∂p′/∂y requires y differentiability of P and F.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14b",
+          "equations": [
+            "13.12b",
+            "13.13b",
+            "13.13c",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "fplane_constant_coriolis_parameter_13_14b",
+          "statement": "The Coriolis parameter f is constant in the f-plane approximation.",
+          "explanation": "The wave problem is set on the f-plane, so f is constant.",
+          "explicitInSource": true,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14b",
+          "equations": [
+            "13.12b",
+            "13.13b",
+            "13.13c",
+            "4.21c"
+          ]
+        },
+        {
+          "key": "standard_coriolis_sign_used_13_14b",
+          "statement": "The y-momentum Coriolis term is taken with the standard f-plane sign −fu on the right-hand side (equivalently +fu on the left), as in (4.21c), instead of the +fu printed in (13.12b).",
+          "explanation": "Needed to reproduce the printed (13.14b); the extracted (13.12b) has the opposite sign, so this sign assumption is an explicit correction of that inconsistency.",
+          "explicitInSource": false,
+          "kind": "physical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14b",
+          "equations": [
+            "13.12b",
+            "13.13b",
+            "13.13c",
+            "4.21c"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the normal-mode forms (13.13b,c) into the y-momentum equation gives (13.14b), but the substitution uses the standard f-plane Coriolis sign −fU (as in 4.21c); the extracted (13.12b) prints the opposite sign, so that step corrects an inconsistency.",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial v}{\\partial t}=f u-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial y},\\quad v=\\mathcal F\\mathcal V e^{-\\mathrm i\\omega t},\\quad p'=\\rho_0\\mathcal F\\mathcal P e^{-\\mathrm i\\omega t}",
+            "resultExpression": "-\\mathrm{i}\\omega \\mathcal F\\mathcal V e^{-\\mathrm i\\omega t}=f\\mathcal F\\mathcal U e^{-\\mathrm i\\omega t}-\\mathcal F\\frac{\\partial \\mathcal P}{\\partial y}e^{-\\mathrm i\\omega t}",
+            "operation": "Differentiate the separated form of v in time and substitute the normal-mode forms of v and p′ into (13.12b) as extracted.",
+            "explanation": "With the sign as printed in (13.12b) this intermediate expression has +fU on the right-hand side; the ρ0 factors cancel in the pressure-gradient term as usual.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_13_14b",
+              "constant_reference_density_13_14b",
+              "smooth_fields_13_14b",
+              "fplane_constant_coriolis_parameter_13_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12b",
+              "13.13b",
+              "13.13c",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\mathrm{i}\\omega \\mathcal F\\mathcal V e^{-\\mathrm i\\omega t}=f\\mathcal F\\mathcal U e^{-\\mathrm i\\omega t}-\\mathcal F\\frac{\\partial \\mathcal P}{\\partial y}e^{-\\mathrm i\\omega t}",
+            "resultExpression": "-\\mathrm{i}\\omega\\mathcal V=f\\mathcal U-\\frac{\\partial\\mathcal P}{\\partial y}",
+            "operation": "Cancel the common nonzero factor F(z)e^{-iωt}.",
+            "explanation": "This is the intermediate amplitude equation implied by the extracted (13.12b) before the Coriolis sign is corrected.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_common_factor_13_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12b",
+              "13.13b",
+              "13.13c",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\mathrm{i}\\omega\\mathcal V=f\\mathcal U-\\frac{\\partial\\mathcal P}{\\partial y}",
+            "resultExpression": "-\\mathrm{i}\\omega\\mathcal V=-f\\mathcal U-\\frac{\\partial\\mathcal P}{\\partial y}",
+            "operation": "Use the standard f-plane Coriolis sign −fU on the right, as in the y-momentum component of (4.21c) and in the printed target (13.14b).",
+            "explanation": "This corrects the +fU sign obtained from the extracted (13.12b). The sign inconsistency between (13.12b) and (13.14b) is unresolved in the source and recorded in unresolved.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "standard_coriolis_sign_used_13_14b"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12b",
+              "13.13b",
+              "13.13c",
+              "4.21c"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Sign inconsistency: substituting the normal-mode forms into the extracted (13.12b), which prints +fu on the right, gives −iωV = fU − P_y, whereas the printed target (13.14b) is −iωV = −fU − P_y. The standard f-plane y-momentum equation (y-component of 4.21c) has +fu on the left, i.e. −fu on the right, which agrees with (13.14b) and not with (13.12b). The proposal records (13.14b) as printed and uses the standard sign.",
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_momentum_v_13_14b",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq14b (omega V f U Py : ℂ) : Prop :=\n  -(Complex.I * omega * V) = -(f * U) - Py",
+        "declarationCode": "theorem modal_momentum_v_13_14b (omega V f U Py : ℂ) :\n    gfd13_eq14b omega V f U Py ↔\n      -(Complex.I * omega * V) = -(f * U) - Py :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "V",
+          "f",
+          "U",
+          "Py"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_momentum_v_13_14b",
+            "description": "Modal v-momentum relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.14b"
+    },
+    {
+      "title": "Modal vertical separation relation",
+      "summary": "Substituting the normal-mode forms (13.13c)-(13.13e) into the non-hydrostatic vertical momentum equation (13.12c) gives ω²W=N²W−∂F/∂z, which rearranges to (13.14c).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.14c",
+        "13.12c",
+        "13.13c",
+        "13.13d",
+        "13.13e",
+        "13.11"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_ansatz_13_14c",
+          "statement": "The perturbation fields have the separated harmonic forms (13.13c)-(13.13e), with common horizontal factor P(x,y).",
+          "explanation": "The text substitutes these forms into the governing equations.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14c",
+          "equations": [
+            "13.12c",
+            "13.13c",
+            "13.13d",
+            "13.13e",
+            "13.11"
+          ]
+        },
+        {
+          "key": "nonzero_common_factor_13_14c",
+          "statement": "P(x,y)e^{-iωt} is not identically zero and may be cancelled.",
+          "explanation": "The text states that the equations are simplified assuming non-zero solutions.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14c",
+          "equations": [
+            "13.12c",
+            "13.13c",
+            "13.13d",
+            "13.13e",
+            "13.11"
+          ]
+        },
+        {
+          "key": "constant_reference_density_13_14c",
+          "statement": "The reference density ρ0 is constant.",
+          "explanation": "The Boussinesq reference density in (13.12c) is constant.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14c",
+          "equations": [
+            "13.12c",
+            "13.13c",
+            "13.13d",
+            "13.13e",
+            "13.11"
+          ]
+        },
+        {
+          "key": "smooth_fields_13_14c",
+          "statement": "F, W and P have the derivatives used in the substitution.",
+          "explanation": "Taking ∂p′/∂z requires z differentiability of F and W.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14c",
+          "equations": [
+            "13.12c",
+            "13.13c",
+            "13.13d",
+            "13.13e",
+            "13.11"
+          ]
+        },
+        {
+          "key": "nonhydrostatic_vertical_momentum_13_14c",
+          "statement": "The vertical momentum equation retains ∂w/∂t; the hydrostatic approximation is not used.",
+          "explanation": "The text explicitly states that the hydrostatic approximation was not made.",
+          "explicitInSource": true,
+          "kind": "approximation",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14c",
+          "equations": [
+            "13.12c",
+            "13.13c",
+            "13.13d",
+            "13.13e",
+            "13.11"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the normal-mode forms (13.13c)-(13.13e) into the non-hydrostatic vertical momentum equation (13.12c) gives ω²W=N²W−∂F/∂z, which rearranges to (13.14c).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial w}{\\partial t}=-\\frac{g}{\\rho_0}\\rho'-\\frac{1}{\\rho_0}\\frac{\\partial p'}{\\partial z},\\quad w=\\mathrm{i}\\omega W P e^{-\\mathrm i\\omega t},\\quad p'=\\rho_0F P e^{-\\mathrm i\\omega t},\\quad \\rho'=-N^2\\frac{\\rho_0}{g}W P e^{-\\mathrm i\\omega t}",
+            "resultExpression": "\\omega^2 W P e^{-\\mathrm i\\omega t}=\\left(N^2 W-\\frac{\\partial F}{\\partial z}\\right)P e^{-\\mathrm i\\omega t}",
+            "operation": "Substitute (13.13c)-(13.13e) into (13.12c); evaluate ∂w/∂t=ω²W P e^{-iωt} and (1/ρ0)∂p′/∂z=F_z P e^{-iωt}, and use (13.11) for N².",
+            "explanation": "The buoyancy term −(g/ρ0)ρ′ becomes +N²W P e^{-iωt} and the pressure-gradient term is −F_z P e^{-iωt}.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_13_14c",
+              "constant_reference_density_13_14c",
+              "smooth_fields_13_14c",
+              "nonhydrostatic_vertical_momentum_13_14c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12c",
+              "13.13c",
+              "13.13d",
+              "13.13e",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^2 W P e^{-\\mathrm i\\omega t}=\\left(N^2 W-\\frac{\\partial F}{\\partial z}\\right)P e^{-\\mathrm i\\omega t}",
+            "resultExpression": "\\omega^2 W=N^2 W-\\frac{\\partial F}{\\partial z}",
+            "operation": "Cancel the common nonzero factor P(x,y)e^{-iωt}.",
+            "explanation": "This leaves an equation involving only the vertical structures W and F.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_common_factor_13_14c"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12c",
+              "13.13c",
+              "13.13d",
+              "13.13e",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\omega^2 W=N^2 W-\\frac{\\partial F}{\\partial z}",
+            "resultExpression": "(\\omega^{2}-N^{2})\\mathcal W=-\\frac{\\partial\\mathcal F}{\\partial z}",
+            "operation": "Collect the W terms on the left and display the vertical-mode equation.",
+            "explanation": "This is the z-dependent equation (13.14c) used with (13.14d) to obtain (13.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12c",
+              "13.13c",
+              "13.13d",
+              "13.13e",
+              "13.11"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_separation_z_13_14c",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq14c (omega N2 W Fz : ℂ) : Prop :=\n  (omega ^ 2 - N2) * W = -Fz",
+        "declarationCode": "theorem modal_separation_z_13_14c (omega N2 W Fz : ℂ) :\n    gfd13_eq14c omega N2 W Fz ↔\n      (omega ^ 2 - N2) * W = -Fz :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "omega",
+          "N2",
+          "W",
+          "Fz"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_separation_z_13_14c",
+            "description": "Modal vertical separation relation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.14c"
+    },
+    {
+      "title": "Modal horizontal-vertical separation",
+      "summary": "Substituting the normal-mode velocity forms (13.13a,b,d) into the continuity equation (13.12d) gives F(U_x+V_y)+iωP W_z=0; dividing by P and F yields (13.14d).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.14d",
+        "13.12d",
+        "13.13a",
+        "13.13b",
+        "13.13d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_ansatz_13_14d",
+          "statement": "The velocity fields have the separated harmonic forms (13.13a), (13.13b) and (13.13d) with the same horizontal pressure amplitude P(x,y) in w.",
+          "explanation": "The text substitutes these expressions into the continuity equation.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14d",
+          "equations": [
+            "13.12d",
+            "13.13a",
+            "13.13b",
+            "13.13d"
+          ]
+        },
+        {
+          "key": "nonzero_common_factor_13_14d",
+          "statement": "F(z), P(x,y) and e^{-iωt} are not identically zero where needed, so common factors may be cancelled and one may divide by P.",
+          "explanation": "The text states that the equations are simplified assuming non-zero solutions.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14d",
+          "equations": [
+            "13.12d",
+            "13.13a",
+            "13.13b",
+            "13.13d"
+          ]
+        },
+        {
+          "key": "smooth_fields_13_14d",
+          "statement": "F, U, V, W and P have the derivatives used in the substitution.",
+          "explanation": "The continuity equation requires ∂u/∂x, ∂v/∂y and ∂w/∂z to exist.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.14d",
+          "equations": [
+            "13.12d",
+            "13.13a",
+            "13.13b",
+            "13.13d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Substituting the normal-mode velocity forms (13.13a,b,d) into the continuity equation (13.12d) gives F(U_x+V_y)+iωP W_z=0; dividing by P and F yields (13.14d).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}+\\frac{\\partial w}{\\partial z}=0,\\quad u=F U e^{-\\mathrm i\\omega t},\\quad v=F V e^{-\\mathrm i\\omega t},\\quad w=\\mathrm{i}\\omega W P e^{-\\mathrm i\\omega t}",
+            "resultExpression": "F\\left(\\frac{\\partial U}{\\partial x}+\\frac{\\partial V}{\\partial y}\\right)e^{-\\mathrm i\\omega t}+\\mathrm{i}\\omega P\\frac{\\partial W}{\\partial z}e^{-\\mathrm i\\omega t}=0",
+            "operation": "Differentiate the separated forms (13.13a,b,d) and substitute them into the continuity equation (13.12d).",
+            "explanation": "The horizontal divergence contributes F(U_x+V_y); the vertical derivative of w contributes iωP W_z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_13_14d",
+              "smooth_fields_13_14d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12d",
+              "13.13a",
+              "13.13b",
+              "13.13d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "F\\left(\\frac{\\partial U}{\\partial x}+\\frac{\\partial V}{\\partial y}\\right)e^{-\\mathrm i\\omega t}+\\mathrm{i}\\omega P\\frac{\\partial W}{\\partial z}e^{-\\mathrm i\\omega t}=0",
+            "resultExpression": "\\frac{1}{\\mathcal P}\\left(\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}\\right)=-\\mathrm{i}\\frac{\\omega}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}",
+            "operation": "Divide by F e^{-iωt}, then rearrange and divide by P to put the equation in the displayed separated form.",
+            "explanation": "This is (13.14d); it is the continuity constraint that later supplies the horizontal divergence equation (13.16).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_common_factor_13_14d"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.12d",
+              "13.13a",
+              "13.13b",
+              "13.13d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Complex scalar placeholders."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "modal_continuity_separation_13_14d",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq14d (P omega F Wz Ux Vy : ℂ) : Prop :=\n  (1 / P) * (Ux + Vy) = -(Complex.I * (omega / F) * Wz)",
+        "declarationCode": "theorem modal_continuity_separation_13_14d\n    (P omega F Wz Ux Vy : ℂ) :\n    gfd13_eq14d P omega F Wz Ux Vy ↔\n      (1 / P) * (Ux + Vy) = -(Complex.I * (omega / F) * Wz) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "P",
+          "omega",
+          "F",
+          "Wz",
+          "Ux",
+          "Vy"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "modal_continuity_separation_13_14d",
+            "description": "Modal horizontal-vertical separation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.14d"
+    },
+    {
+      "title": "Vertical-structure separation constant",
+      "summary": "Separating the variables in (13.14d) makes both sides a common constant; defining that constant as iω/(g h^(i)) and cancelling iω gives the unnumbered relation −i(1/F)∂W/∂z=i/(g h^(i)).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.14d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separated_sides_force_common_constant_eq035",
+          "statement": "The left side of (13.14d) depends only on x,y and the right side only on z; equality for all x,y,z forces both sides to equal the same constant.",
+          "explanation": "The text explicitly draws this conclusion after equation (13.14d).",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.14d"
+          ]
+        },
+        {
+          "key": "equivalent_depth_definition_eq035",
+          "statement": "The common constant is called iω/(g h^(i)), where h^(i) is a constant with the dimension of depth (the equivalent depth).",
+          "explanation": "The text introduces the equivalent depth by dimensional reasoning at this point.",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.14d"
+          ]
+        },
+        {
+          "key": "nonzero_mode_amplitudes_eq035",
+          "statement": "F(z) and P(x,y) are not identically zero for the nontrivial wave mode, so the quotients in (13.14d) are defined.",
+          "explanation": "The text assumes non-zero solutions when simplifying the governing equations.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.14d"
+          ]
+        },
+        {
+          "key": "nonzero_wave_frequency_eq035",
+          "statement": "The wave frequency ω is nonzero.",
+          "explanation": "The common factor iω is cancelled to reach the final form of the unnumbered relation.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": null,
+          "equations": [
+            "13.14d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Separating the variables in (13.14d) makes both sides a common constant; defining that constant as iω/(g h^(i)) and cancelling iω gives the unnumbered relation −i(1/F)∂W/∂z=i/(g h^(i)).",
+        "steps": [
+          {
+            "previousExpression": "\\frac{1}{\\mathcal P}\\left(\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}\\right)=-\\mathrm{i}\\frac{\\omega}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z} \\qquad (13.14d)",
+            "resultExpression": "\\left(\\frac{1}{\\mathcal P}\\left(\\frac{\\partial \\mathcal U}{\\partial x}+\\frac{\\partial \\mathcal V}{\\partial y}\\right)\\right)(x,y)=\\left(-\\mathrm{i}\\frac{\\omega}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}\\right)(z)=\\text{constant}",
+            "operation": "Use the fact that the left-hand side of (13.14d) depends only on x,y while the right-hand side depends only on z, so both must equal a common constant.",
+            "explanation": "This is the separation-of-variables argument stated immediately after (13.14d).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separated_sides_force_common_constant_eq035",
+              "nonzero_mode_amplitudes_eq035"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\text{constant}",
+            "resultExpression": "\\text{constant}=\\frac{\\mathrm{i}\\omega}{g h^{(i)}}",
+            "operation": "Name the separation constant iω/(g h^(i)); g h^(i) has dimensions of velocity squared, so h^(i) is the equivalent depth.",
+            "explanation": "The equivalent depth h^(i) is introduced as a constant by this definition.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "equivalent_depth_definition_eq035"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "-\\mathrm{i}\\omega\\frac{1}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}=\\frac{\\mathrm{i}\\omega}{g h^{(i)}}",
+            "resultExpression": "-\\mathrm{i}\\frac{1}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}=\\frac{\\mathrm{i}}{g h^{(i)}}",
+            "operation": "Cancel the common factor iω from both sides of the identified constant relation.",
+            "explanation": "This is the unnumbered relation used to eliminate F_z in favour of W_zz for (13.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "nonzero_wave_frequency_eq035"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "Formalized exactly as printed in the source; all scalar placeholders are complex."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_structure_constant_035",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq035 (F Wz g hi : ℂ) : Prop :=\n  -(Complex.I * (1 / F) * Wz) = Complex.I / (g * hi)",
+        "declarationCode": "theorem vertical_structure_constant_035 (F Wz g hi : ℂ) :\n    gfd13_eq035 F Wz g hi ↔\n      -(Complex.I * (1 / F) * Wz) = Complex.I / (g * hi) :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "F",
+          "Wz",
+          "g",
+          "hi"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_structure_constant_035",
+            "description": "Vertical-structure separation constant"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationId": "book_gfd_ce60786f-ch13-eq035"
+    },
+    {
+      "title": "Vertical mode equation",
+      "summary": "Using the separated continuity relation W_z=−F/(g h^(i)) obtained from (13.14d), differentiating it and eliminating F_z with the vertical amplitude equation (13.14c) gives the vertical-mode equation (13.15).",
+      "category": "mathematical_derivation",
+      "sourceEquationNumbers": [
+        "13.15",
+        "13.14c",
+        "13.14d"
+      ],
+      "dependsOn": [],
+      "symbols": [],
+      "assumptions": [
+        {
+          "key": "separation_ansatz_13_15",
+          "statement": "The normal-mode forms (13.13a-e) still apply, so the separated relation from (13.14d) relates F and W.",
+          "explanation": "Equation (13.15) is obtained within the separation-of-variables reduction.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.15",
+          "equations": [
+            "13.14c",
+            "13.14d"
+          ]
+        },
+        {
+          "key": "equivalent_depth_constant_13_15",
+          "statement": "h^(i) is the constant equivalent depth introduced after (13.14d), independent of z and the other coordinates.",
+          "explanation": "This allows h^(i) to be treated as a constant when differentiating W_z=−F/(g h^(i)).",
+          "explicitInSource": true,
+          "kind": "definitional",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.15",
+          "equations": [
+            "13.14c",
+            "13.14d"
+          ]
+        },
+        {
+          "key": "nonzero_mode_amplitudes_13_15",
+          "statement": "F(z) and W(z) are not identically zero, so the separated relation may be divided by F and rearranged.",
+          "explanation": "The derivation assumes non-zero normal-mode solutions.",
+          "explicitInSource": true,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.15",
+          "equations": [
+            "13.14c",
+            "13.14d"
+          ]
+        },
+        {
+          "key": "nonzero_wave_frequency_13_15",
+          "statement": "The wave frequency ω is nonzero, so the common factor iω can be cancelled in the separated relation.",
+          "explanation": "Cancelling iω in the relation from (13.14d) requires ω≠0.",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.15",
+          "equations": [
+            "13.14c",
+            "13.14d"
+          ]
+        },
+        {
+          "key": "smooth_vertical_structure_13_15",
+          "statement": "W(z) and F(z) are twice differentiable in z, and h^(i) is constant in z.",
+          "explanation": "The derivation differentiates W_z=−F/(g h^(i)) once and uses the vertical momentum equation (13.14c).",
+          "explicitInSource": false,
+          "kind": "mathematical",
+          "necessaryForTheorem": false,
+          "leanRepresentation": null,
+          "introducedDuringFormalization": false,
+          "sourceEquationNumber": "13.15",
+          "equations": [
+            "13.14c",
+            "13.14d"
+          ]
+        }
+      ],
+      "derivation": {
+        "summary": "Using the separated continuity relation W_z=−F/(g h^(i)) obtained from (13.14d), differentiating it and eliminating F_z with the vertical amplitude equation (13.14c) gives the vertical-mode equation (13.15).",
+        "steps": [
+          {
+            "previousExpression": "-\\mathrm{i}\\frac{1}{\\mathcal F}\\frac{\\partial \\mathcal W}{\\partial z}=\\frac{\\mathrm{i}}{g h^{(i)}} \\quad\\text{(separated relation from 13.14d)}",
+            "resultExpression": "\\frac{\\partial \\mathcal W}{\\partial z}=-\\frac{\\mathcal F}{g h^{(i)}}",
+            "operation": "Cancel i and multiply the separated relation by i F.",
+            "explanation": "This expresses the vertical derivative of the vertical mode W in terms of F.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "separation_ansatz_13_15",
+              "equivalent_depth_constant_13_15",
+              "nonzero_mode_amplitudes_13_15",
+              "nonzero_wave_frequency_13_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14c",
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial \\mathcal W}{\\partial z}=-\\frac{\\mathcal F}{g h^{(i)}}",
+            "resultExpression": "\\frac{\\partial^2 \\mathcal W}{\\partial z^2}=-\\frac{1}{g h^{(i)}}\\frac{\\partial \\mathcal F}{\\partial z}",
+            "operation": "Differentiate with respect to z, treating h^(i) as constant.",
+            "explanation": "This relates W_zz to F_z.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_vertical_structure_13_15",
+              "equivalent_depth_constant_13_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14c",
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\left(\\omega^2-N^2\\right)\\mathcal W=-\\frac{\\partial \\mathcal F}{\\partial z}\\quad(13.14c),\\qquad \\frac{\\partial^2 \\mathcal W}{\\partial z^2}=-\\frac{1}{g h^{(i)}}\\frac{\\partial \\mathcal F}{\\partial z}",
+            "resultExpression": "\\frac{\\partial^2 \\mathcal W}{\\partial z^2}=\\frac{\\omega^2-N^2}{g h^{(i)}}\\mathcal W",
+            "operation": "Eliminate F_z between the differentiated separated relation and (13.14c).",
+            "explanation": "Substituting F_z=−(ω²−N²)W from (13.14c) gives the right-hand side.",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [
+              "smooth_vertical_structure_13_15"
+            ],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14c",
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          },
+          {
+            "previousExpression": "\\frac{\\partial^2 \\mathcal W}{\\partial z^2}=\\frac{\\omega^2-N^2}{g h^{(i)}}\\mathcal W",
+            "resultExpression": "\\frac{d^{2}\\mathcal W}{dz^{2}}+\\frac{N^{2}-\\omega^{2}}{g h^{(i)}}\\mathcal W=0",
+            "operation": "Move the right-hand side to the left and write ordinary derivatives because W depends only on z.",
+            "explanation": "This is the vertical-mode equation (13.15).",
+            "validity": "LLM-reconstructed from the source text; not a Lean-checked proof step.",
+            "assumptionKeys": [],
+            "definitionsUsed": [],
+            "sourceRefs": [
+              "13.14c",
+              "13.14d"
+            ],
+            "leanHelperNames": [],
+            "provenance": "inferred",
+            "verificationStatus": "not_started"
+          }
+        ],
+        "unresolvedQuestions": [
+          "The relation W_z=−F/(g h^(i)) comes from the unnumbered separation result immediately after (13.14d); that unnumbered line is not a citable source equation, so it is represented through the numbered (13.14d) plus the separation assumption.",
+          "Real scalar placeholders; Wzz represents d²W/dz²."
+        ],
+        "unresolved": true
+      },
+      "lean": {
+        "theoremName": "vertical_mode_equation_13_15",
+        "imports": [],
+        "definitionsCode": "noncomputable def gfd13_eq15 (Wzz N2 omega g hi W : ℝ) : Prop :=\n  Wzz + ((N2 - omega ^ 2) / (g * hi)) * W = 0",
+        "declarationCode": "theorem vertical_mode_equation_13_15 (Wzz N2 omega g hi W : ℝ) :\n    gfd13_eq15 Wzz N2 omega g hi W ↔\n      Wzz + ((N2 - omega ^ 2) / (g * hi)) * W = 0 :=\n  Iff.rfl",
+        "additionalAssumptionKeys": []
+      },
+      "semantic": {
+        "expectedParameters": [
+          "Wzz",
+          "N2",
+          "omega",
+          "g",
+          "hi",
+          "W"
+        ],
+        "expectedPatterns": [
+          {
+            "pattern": "vertical_mode_equation_13_15",
+            "description": "Vertical mode equation"
+          }
+        ],
+        "quantifierMode": "universal_over_parameters",
+        "requiresExactNotApproximate": true,
+        "physicalModelAssumption": false,
+        "limitations": [
+          "Declarative statement unfolding."
+        ],
+        "fidelityGaps": []
+      },
+      "equationNumber": "13.15"
     }
   ]
 }
