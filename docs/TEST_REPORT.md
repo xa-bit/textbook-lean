@@ -1443,3 +1443,11 @@ Continuing the hypothesis→proof direction on chapter 4:
 - Added fixtures for 8.31–8.39c and eq061/eq062/eq065 (combined 656→674; progressive 568→586). All 18 kernel_verified.
 - Formalization: sloping-bottom pumping 8.31; surface Ekman equations 8.32a/b, stress conditions 8.32c (dudz/dvdz placeholders), interior matching 8.32d; profiles 8.33a/b with Real.exp/cos/sin and Real.pi; transports 8.34a/b; pumping eq061/eq062 and divergence 8.35; depth/viscosity estimates 8.37/8.38 and scaling chain eq065 via same-order existential constants; time-dependent variable-viscosity momentum 8.39a/b and hydrostatic 8.39c. Complex derivative blocks are scalar placeholders; declarative statements.
 - Chapter 8: 50→68/91 verified (65 kernel_verified + 3 semantic_reviewed; 23 extracted). Global: 674 verified (526 kernel_verified + 148 semantic_reviewed), extracted 918. Reinsert: ch8 inserted 23 / skipped 68; derivations 1237. typecheck, lake build (19799 jobs), npm test 38/38 pass.
+
+
+## 116. Chapter 8 Lean complete: spectral method for the Ekman layer (23 equations)
+
+- Added the final 23 chapter-8 fixtures: 8.40a–8.54b and eq088/eq089/eq090/eq091 (combined 674→697; progressive 586→609). Results: 20 kernel_verified + 3 semantic_reviewed (8.40a/8.40b/8.50).
+- Formalization uses real interval integrals `∫ z in 0..h`, `Real.deriv`, `Fin N` vectors and matrices: spectral expansions 8.40a/b; residual 8.41 and weighted residual projections 8.42/8.43; Galerkin coefficient equation 8.44; weighted mass/stiffness/load integrals 8.45 and orthonormal integrals 8.47; spectral vector systems 8.46a/b (`Matrix.mulVec`); Sturm–Liouville eigenproblem 8.48a with boundary conditions 8.48b; weak eigenrelations 8.49/8.50 and orthogonality 8.51–8.53; modal equations 8.54a/b; explicit sine basis, eigenvalues, integrals and boundary values eq088–eq091.
+- Chapter 8: 68→91/91 verified (85 kernel_verified + 6 semantic_reviewed; 0 extracted). Global: 697 verified (546 kernel_verified + 151 semantic_reviewed), extracted 895. Reinsert: ch8 inserted 0 / skipped 91; derivations 1237. typecheck, lake build (19845 jobs), npm test 38/38 pass.
+- Next in the all-formula Lean sequence: chapter 9.
