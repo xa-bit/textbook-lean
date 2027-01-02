@@ -19,6 +19,8 @@ export interface ParsedStructure {
   bodyStartLine: number;
   chapters: ParsedChapter[];
   sections: ParsedSection[];
+  /** True for course-notes sources whose equation tags restart at 1 in each chapter. */
+  chapterLocalEquationNumbers?: boolean;
 }
 
 export interface SourceBlock {
@@ -124,10 +126,94 @@ export function parseBookStructure(content: string): ParsedStructure {
     const key = `${item.chapterNumber}:${item.number}:${item.lineStart}`;
     seen.set(key, (seen.get(key) ?? 0) + 1);
   }
+  if (chapters.length === 0) {
+    const courseNotes = parseCourseNotesStructure(lines);
+    if (courseNotes) return courseNotes;
+  }
   return {
     bodyStartLine: bodyStart + 1,
     chapters,
     sections,
+  };
+}
+
+/**
+ * Parse course-notes Markdown in which chapter headings are bare `# Title`
+ * headings and top-level sections are `## 1 Title` (the chapter number is
+ * implied by the surrounding chapter). This pattern occurs in lecture-note
+ * sources such as Atmospheric and Oceanic Turbulence; it deliberately does
+ * not fabricate chapters for front-matter H1 headings that contain no
+ * numbered sections.
+ *
+ * Nested `## 2.1 Subsection` headings remain inside their parent section.
+ * Unnumbered `## Appendix` / `## References` headings end the current
+ * numbered section, matching the treatment of back matter in the standard
+ * `Chapter N` / `## N.M` format.
+ */
+function parseCourseNotesStructure(lines: string[]): ParsedStructure | null {
+  const chapterHeadingIndexes: number[] = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (/^#\s+\S/.test(lines[i]!.trim())) chapterHeadingIndexes.push(i);
+  }
+  if (chapterHeadingIndexes.length === 0) return null;
+
+  const chapters: ParsedChapter[] = [];
+  const sections: ParsedSection[] = [];
+  let ordinal = 0;
+
+  for (let h = 0; h < chapterHeadingIndexes.length; h += 1) {
+    const start = chapterHeadingIndexes[h]!;
+    const end = h + 1 < chapterHeadingIndexes.length
+      ? chapterHeadingIndexes[h + 1]!
+      : lines.length;
+    const hasNumberedSection = lines
+      .slice(start + 1, end)
+      .some((line) => /^##\s+\d+\s+\S/.test(line.trim()));
+    if (!hasNumberedSection) continue;
+
+    ordinal += 1;
+    const chapterNumber = String(ordinal);
+    const title = lines[start]!.trim().replace(/^#\s+/, "").trim();
+    chapters.push({ number: chapterNumber, title, ordinal: ordinal - 1, lineStart: start + 1 });
+
+    let section: ParsedSection | null = null;
+    for (let i = start + 1; i < end; i += 1) {
+      const trimmed = lines[i]!.trim();
+      if (!trimmed) continue;
+
+      const topLevel = /^##\s+(\d+)\s+(.*)$/.exec(trimmed);
+      if (topLevel) {
+        if (section) section.lineEnd = i;
+        section = {
+          number: `${chapterNumber}.${topLevel[1]}`,
+          title: (topLevel[2] ?? "").trim(),
+          chapterNumber,
+          lineStart: i + 1,
+          lineEnd: lines.length,
+        };
+        sections.push(section);
+        continue;
+      }
+
+      // Numbered subsections stay inside the enclosing top-level section.
+      if (/^##\s+\d+\.\d+/.test(trimmed)) continue;
+
+      if (/^##\s+/.test(trimmed)) {
+        if (section) {
+          section.lineEnd = i;
+          section = null;
+        }
+      }
+    }
+    if (section) section.lineEnd = end;
+  }
+
+  if (chapters.length === 0) return null;
+  return {
+    bodyStartLine: chapters[0]!.lineStart,
+    chapters,
+    sections,
+    chapterLocalEquationNumbers: true,
   };
 }
 

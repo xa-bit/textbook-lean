@@ -228,6 +228,7 @@ export async function ingestBook(
   }
 
   const structure = parseBookStructure(text);
+  const chapterLocalEquationNumbers = structure.chapterLocalEquationNumbers === true;
   if (structure.chapters.length === 0) {
     throw new Error(
       "No '# Chapter N' headings were found. textbook-lean needs explicit chapter and numbered section headings; it refuses to invent structure.",
@@ -375,6 +376,10 @@ export async function ingestBook(
           (segment) => !isStructuralFragment(segment.latex),
         );
         for (const segment of segments) {
+          const equationNumber = segment.equationNumber &&
+              chapterLocalEquationNumbers && /^\d+$/.test(segment.equationNumber)
+            ? `${section.chapterNumber}.${segment.equationNumber}`
+            : segment.equationNumber;
           const sequence = (chapterEquationCounters.get(section.chapterNumber) ?? 0) + 1;
           chapterEquationCounters.set(section.chapterNumber, sequence);
           const equationId = `${chapterId}-eq${String(sequence).padStart(3, "0")}`;
@@ -384,6 +389,9 @@ export async function ingestBook(
           if (!segment.equationNumber) notes.push("No equation number was recoverable.");
           if (segment.labelStyle === "inline_label") notes.push("Equation label was embedded inline in OCR-style LaTeX.");
           if (segment.labelStyle === "tag") notes.push("Equation label recovered from LaTeX \\tag.");
+          if (equationNumber && equationNumber !== segment.equationNumber) {
+            notes.push(`Chapter-local source label (${segment.equationNumber}) was qualified as (${equationNumber}) for book-wide uniqueness.`);
+          }
           notes.push(
             block.page === null
               ? "Page number unavailable in the source extraction; line range is preserved."
@@ -405,7 +413,7 @@ export async function ingestBook(
               sourceFile: sourcePath,
               page: block.page,
               section: section.number,
-              equationNumber: segment.equationNumber,
+              equationNumber,
               lineStart: block.lineStart,
               lineEnd: block.lineEnd,
             },

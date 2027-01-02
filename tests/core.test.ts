@@ -85,6 +85,43 @@ describe("source structure", () => {
     expect(structure.sections[0]).toMatchObject({ number: "15.1", chapterNumber: "15" });
   });
 
+  it("parses course-notes Markdown with bare chapter headings and chapter-local section numbers", () => {
+    const markdown = [
+      "# Front Matter",
+      "",
+      "Not a chapter.",
+      "",
+      "# First Topic",
+      "",
+      "## 1 Alpha",
+      "text",
+      "",
+      "## 2 Beta",
+      "text",
+      "## 2.1 Nested",
+      "nested text",
+      "",
+      "## Appendix",
+      "back matter",
+      "",
+      "# Second Topic",
+      "",
+      "## 1 Gamma",
+      "text",
+    ].join("\n");
+    const structure = parseBookStructure(markdown);
+    expect(structure.chapters.map((chapter) => chapter.title)).toEqual(["First Topic", "Second Topic"]);
+    expect(structure.chapters.map((chapter) => chapter.number)).toEqual(["1", "2"]);
+    expect(structure.chapters[0]?.lineStart).toBe(5);
+    expect(structure.bodyStartLine).toBe(5);
+    expect(structure.chapterLocalEquationNumbers).toBe(true);
+    expect(structure.sections.map((section) => section.number)).toEqual(["1.1", "1.2", "2.1"]);
+    expect(structure.sections.map((section) => section.chapterNumber)).toEqual(["1", "1", "2"]);
+    expect(structure.sections[0]).toMatchObject({ lineStart: 7, lineEnd: 9, title: "Alpha" });
+    expect(structure.sections[1]).toMatchObject({ lineStart: 10, lineEnd: 14, title: "Beta" });
+    expect(structure.sections[2]).toMatchObject({ lineStart: 20, title: "Gamma" });
+  });
+
   it("keeps display equations and their lead-in follow-up in extracted context", () => {
     const lines = [
       "Lead-in paragraph.",
