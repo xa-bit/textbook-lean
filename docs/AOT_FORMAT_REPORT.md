@@ -73,25 +73,28 @@ Decide whether the formalization scope should include these (e.g. synthetic sect
 - Multi-line `array` blocks, `\text{and}`, tensor/index notation, averages and vector operators are common; scalar placeholders lose that structure.
 - Section titles include Unicode (e.g. `Kolmogorov’s`, `β`, `$R_d$`); metadata is fine, but avoid them as Lean identifiers.
 
-## 7. End-to-end pilot (7 chapter-1 equations)
+## 7. Chapter 1 Lean formalization (65/65 verified)
 
-Pilot fixtures: 1.1, 1.2, 1.3, 1.4, 1.8, 1.10, 1.13. Full pipeline in the main workspace:
+Chapter 1 has 65 extracted equations: 47 numbered (1.1–1.47) and 18 unnumbered. All 65 are now formalized:
 
-- `run` → `completed`, 25 succeeded tasks
-- 7 generated modules under `lean/Books/Aot/Chapter01/`, all **kernel_verified**
-- Semantic audits: all 7 `changes_requested` (0 `semantic_reviewed`, 0 failed) — scalar placeholders, `Iff.rfl` definitional aliases, and missing nonzero hypotheses for division (e.g. `rho0 ≠ 0`, `nu ≠ 0`, `kappa ≠ 0`). These are formalization-fidelity findings, not format failures.
-- AOT status after pilot: **7 kernel_verified, 125 extracted**. GFD unchanged: 1592 verified.
+- 7 initial pilot fixtures: 1.1, 1.2, 1.3, 1.4, 1.8, 1.10, 1.13
+- Batch 1 (20): 1.5–1.21 (excluding pilot equations), plus unnumbered eq001, eq002, eq009, eq011, eq014, eq026
+- Batch 2 (20): 1.22–1.37, plus eq028, eq029, eq033, eq034
+- Batch 3 (18): 1.38–1.47, plus eq050, eq054, eq057, eq058, eq059, eq060, eq062, eq063
+
+Final chapter-1 status: **65/65 verified** — 61 `kernel_verified` and 4 `semantic_reviewed` (1.6, 1.18 and the unnumbered eq026, eq033). The other 61 are kernel-verified with semantic status `changes_requested` (scalar placeholders / `Iff.rfl` definitional aliases / missing nonzero/positivity hypotheses). Chapter 2 remains 67 extracted; no chapter-2 fixture has been added yet.
 
 ## 8. Workspace migration and lean root
 
 - An initial trial in `workspace-aot` produced a book id based on the raw source (`book_aot_1998009d`) and also showed that `syncLeanRoot` rebuilds `lean/Books.lean` from the current workspace DB alone: a separate workspace run drops other books' imports.
 - For the final state the old AOT book was removed from the main workspace DB, and the same `bookSlug` was re-ingested from md-clean → `book_aot_df958725`. Main workspace now has only GFD + AOT(md-clean).
-- `lean/Books.lean` has **1600** imports: Basic + 1592 GFD + 7 AOT; `lake build` passes **21649 jobs**.
+- `lean/Books.lean` has **1658** imports: Basic + 1592 GFD + 65 AOT; `lake build` passes **21765 jobs**.
 
 ## 9. Final verification
 
 - `npm run typecheck`: pass
 - `npm test`: **40/40** pass (includes both course-notes parser tests)
-- full `lake build`: pass (21649 jobs)
-- GFD: 1592 verified (1369 kernel + 223 semantic)
-- AOT: 132 extracted, 7 kernel_verified, 125 extracted remaining
+- full `lake build`: pass (21765 jobs)
+- GFD: **1592 verified** (1369 kernel + 223 semantic), unchanged
+- AOT: chapter 1 **65/65 verified** (61 kernel + 4 semantic); chapter 2 67 extracted; derivations 65
+- `lean/Books/Aot/Chapter01/`: 65 generated Lean modules
